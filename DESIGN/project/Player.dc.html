@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>P2P Edu — ตัวเล่นวิดีโอ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+button{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93FF;outline-offset:2px}
+@keyframes p2pspin{to{transform:rotate(360deg)}}
+.seek{position:absolute;left:0;top:-9px;width:100%;height:24px;margin:0;opacity:0;cursor:pointer}
+.seekwrap:focus-within{outline:2px solid #8B93FF;outline-offset:7px;border-radius:4px}
+.cbtn{cursor:pointer}
+.cbtn:hover{filter:brightness(1.15)}
+.vol{accent-color:#8B93FF}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; overflow: hidden; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: 'Inter', 'Noto Sans Thai', system-ui, sans-serif">
+
+  <sc-if value="{{notFull}}" hint-placeholder-val="{{ true }}">
+    <dc-import name="WindowBar" theme="{{theme}}" os="{{os}}" label="บทที่ 3 — [ชื่อบทเรียน] · P2P Edu" hint-size="1280px,40px"></dc-import>
+    <div style="height: 56px; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 16px 0 10px; background: {{c.side}}; border-bottom: 1px solid {{c.line}}">
+      <a href="{{mainHref}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 10px; color: {{c.text}}; text-decoration: none; font-size: 13px; font-weight: 500">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+        บทเรียนของฉัน
+      </a>
+      <span style="width: 1px; height: 24px; background: {{c.line}}"></span>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+        <strong style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">บทที่ 3 — [ชื่อบทเรียน]</strong>
+        <span style="font-size: 12px; color: {{c.dim}}">[ชื่อคอร์ส] · [ชื่อครู]</span>
+      </div>
+      <button type="button" class="cbtn" onClick="{{toggleDrawer}}" aria-expanded="{{drawer}}" aria-label="ดูรายละเอียดการโหลด" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid {{pillLine}}; background: {{pillBg}}; color: {{c.text}}; font-size: 13px">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: {{pillDot}}" aria-hidden="true"></span>
+        <span><strong style="font-weight: 600">{{pillMain}}</strong> <span style="color: {{c.dim}}">{{pillSub}}</span></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+  </sc-if>
+
+  <div style="flex: 1; min-height: 0; display: flex">
+
+    <div style="flex: 1; min-width: 0; position: relative; background: #000">
+
+      <div style="position: absolute; left: 0; right: 0; top: 0; bottom: {{stageBottom}}px; overflow: hidden; background: #050608; display: flex; align-items: center; justify-content: center">
+        <sc-if value="{{notCasting}}" hint-placeholder-val="{{ true }}">
+          <span style="font-size: 14px; color: #4D5563; letter-spacing: 1px" aria-hidden="true">[ ภาพวิดีโอบทเรียน ]</span>
+        </sc-if>
+        <sc-if value="{{casting}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; color: #ECEEF2; text-align: center; padding: 0 24px" role="status">
+            <span style="width: 96px; height: 96px; border-radius: 28px; background: #1A1E27; border: 1px solid #2A2F3A; color: #8B93FF; display: flex; align-items: center; justify-content: center">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"></path><path d="M3 12a8 8 0 0 1 8 8"></path><path d="M3 16a4 4 0 0 1 4 4"></path><circle cx="3.5" cy="19.5" r="1" fill="currentColor"></circle></svg>
+            </span>
+            <strong style="font-size: 22px; font-weight: 600">กำลังเล่นบน {{castName}}</strong>
+            <span style="max-width: 460px; font-size: 13px; line-height: 1.6; color: #A9B1BE">ทีวีดึงวิดีโอจากเครื่องนี้ผ่าน Wi-Fi โดยตรง ใช้ปุ่มด้านล่างเป็นรีโมตได้เลย · เปิดแอปค้างไว้จนดูจบ</span>
+            <span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: #1A1E27; border: 1px solid #2A2F3A; font-size: 12px; color: #C9CED8">{{castType}} · คำบรรยาย: {{castSubNote}}</span>
+            <button type="button" class="cbtn" onClick="{{stopCast}}" style="margin-top: 4px; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #ECEEF2; font-size: 13px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+              หยุดส่ง กลับมาเล่นบนเครื่องนี้
+            </button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}">
+          <div style="position: absolute; left: 0; right: 0; bottom: 36px; display: flex; justify-content: center; pointer-events: none">
+            <span style="max-width: 80%; text-align: center; padding: 4px 12px; border-radius: 6px; background: {{subBg}}; color: #FFFFFF; font-size: {{subPx}}px; line-height: 1.35; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,.9)">{{subText}}</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{full}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 0; right: 0; top: 0; height: 64px; box-sizing: border-box; padding: 0 16px 0 24px; display: flex; align-items: center; gap: 14px; background: rgba(8,10,14,.72); color: #ECEEF2">
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+              <strong style="font-size: 16px; font-weight: 600">บทที่ 3 — [ชื่อบทเรียน]</strong>
+              <span style="font-size: 12px; color: #A9B1BE">โหลดแล้ว {{pct}}% · เพื่อน 12 · ↓ 3.4 MB/s</span>
+            </div>
+            <button type="button" class="cbtn" onClick="{{toggleFull}}" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #ECEEF2; font-size: 13px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"></path></svg>
+              ออกจากเต็มจอ <span style="color: #A9B1BE; font-family: 'Geist Mono', monospace; font-size: 11px">Esc</span>
+            </button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{buffering}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 0; background: rgba(5,6,8,.7); color: #ECEEF2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px" role="status">
+            <span style="width: 42px; height: 42px; border-radius: 50%; border: 3px solid #2A2F3A; border-top-color: #F5B64A; animation: p2pspin .9s linear infinite" aria-hidden="true"></span>
+            <strong style="font-size: 17px; font-weight: 600">กำลังโหลดช่วงนี้ก่อน…</strong>
+            <span style="font-size: 13px; color: #A9B1BE">ข้ามมาที่ {{curTime}} · ดึงจากเพื่อน 12 คน อีกไม่กี่วินาที</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{showBigPlay}}" hint-placeholder-val="{{ true }}">
+          <button type="button" class="cbtn" onClick="{{togglePlay}}" aria-label="เล่น" style="position: absolute; width: 80px; height: 80px; border-radius: 50%; border: 0; background: rgba(255,255,255,.94); color: #10131A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(255,255,255,.12), 0 12px 34px rgba(0,0,0,.45)">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>
+          </button>
+        </sc-if>
+      </div>
+
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 104px; box-sizing: border-box; background: {{k.bar}}; color: {{k.text}}; border-top: 1px solid {{k.barLine}}; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 14px; padding: 14px 20px 0">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 12px; min-width: 44px">{{curTime}}</span>
+          <div class="seekwrap" style="flex: 1; position: relative; height: 6px; border-radius: 3px; background: {{k.track}}">
+            <sc-for list="{{segs}}" as="s" hint-placeholder-count="2">
+              <div style="position: absolute; top: 0; bottom: 0; left: {{s.left}}%; width: {{s.w}}%; background: {{k.have}}; border-radius: 3px"></div>
+            </sc-for>
+            <sc-for list="{{playedSegs}}" as="s" hint-placeholder-count="1">
+              <div style="position: absolute; top: 0; bottom: 0; left: {{s.left}}%; width: {{s.w}}%; background: {{k.accent}}; border-radius: 3px"></div>
+            </sc-for>
+            <div style="position: absolute; top: -5px; left: {{pos}}%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 4px {{k.ring}}, 0 1px 4px rgba(0,0,0,.4)" aria-hidden="true"></div>
+            <input class="seek" type="range" min="0" max="100" step="0.1" value="{{pos}}" onChange="{{onSeek}}" aria-label="ตำแหน่งในวิดีโอ" aria-valuetext="{{curTime}} จาก {{totalTime}}">
+          </div>
+          <span style="font-family: 'Geist Mono', monospace; font-size: 12px; min-width: 52px; text-align: right; color: {{k.dim}}">-{{remain}}</span>
+        </div>
+
+        <div style="flex: 1; display: flex; align-items: center; gap: 4px; padding: 0 12px 0 14px">
+          <button type="button" class="cbtn" onClick="{{togglePlay}}" aria-label="{{playLabel}}" title="{{playLabel}} (Space)" style="width: 46px; height: 46px; border-radius: 50%; border: 0; background: {{k.primary}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; margin-right: 6px; box-shadow: {{k.glow}}">
+            <sc-if value="{{playing}}" hint-placeholder-val="{{ false }}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"></rect><rect x="14" y="4.5" width="4" height="15" rx="1"></rect></svg>
+            </sc-if>
+            <sc-if value="{{paused}}" hint-placeholder-val="{{ true }}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>
+            </sc-if>
+          </button>
+          <button type="button" class="cbtn" onClick="{{back10}}" aria-label="ย้อน 10 วินาที" title="ย้อน 10 วินาที (←)" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: {{k.text}}; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"></path><path d="M4 4v4.5h4.5"></path><text x="12" y="15.5" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7.5" font-weight="600" fill="currentColor" stroke="none">10</text></svg>
+          </button>
+          <button type="button" class="cbtn" onClick="{{fwd10}}" aria-label="ข้ามไป 10 วินาที" title="ข้ามไป 10 วินาที (→)" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: {{k.text}}; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"></path><path d="M20 4v4.5h-4.5"></path><text x="12" y="15.5" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7.5" font-weight="600" fill="currentColor" stroke="none">10</text></svg>
+          </button>
+          <button type="button" class="cbtn" aria-label="บทถัดไป" title="บทถัดไป (N)" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: {{k.text}}; display: flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5v14l11-7z"></path><rect x="17" y="5" width="2.5" height="14" rx="1"></rect></svg>
+          </button>
+
+          <span style="width: 1px; height: 24px; background: {{k.barLine}}; margin: 0 8px"></span>
+
+          <button type="button" class="cbtn" onClick="{{toggleMute}}" aria-label="{{muteLabel}}" title="{{muteLabel}} (M)" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: {{k.text}}; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{soundOn}}" hint-placeholder-val="{{ true }}">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"></path><path d="M15.5 9a4.2 4.2 0 0 1 0 6"></path><path d="M18 6.5a8 8 0 0 1 0 11"></path></svg>
+            </sc-if>
+            <sc-if value="{{soundOff}}" hint-placeholder-val="{{ false }}">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg>
+            </sc-if>
+          </button>
+          <label for="vol" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">ระดับเสียง</label>
+          <input id="vol" class="vol" type="range" min="0" max="{{volMax}}" value="{{volShown}}" onChange="{{onVol}}" style="width: 104px; accent-color: {{k.accent}}">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 12px; min-width: 44px; padding-left: 6px; color: {{k.dim}}">{{volShown}}%</span>
+
+          <span style="flex: 1"></span>
+
+          <button type="button" class="cbtn" onClick="{{openSpeed}}" aria-label="ความเร็ว" aria-expanded="{{menuSpeed}}" title="ความเร็ว ( [ / ] )" style="min-width: 52px; height: 40px; padding: 0 8px; border-radius: 10px; border: 0; background: {{bSpeed}}; color: {{k.text}}; font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 500">{{speedLabel}}</button>
+          <button type="button" class="cbtn" onClick="{{openSubs}}" aria-label="คำบรรยาย" aria-expanded="{{menuSubs}}" title="คำบรรยาย (S)" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: {{bSubs}}; color: {{subIconInk}}; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><text x="12" y="15" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="700" fill="currentColor" stroke="none">CC</text></svg>
+          </button>
+          <button type="button" class="cbtn" onClick="{{openAudio}}" aria-label="เสียงและแทร็กเสียง" aria-expanded="{{menuAudio}}" title="แทร็กเสียง (B)" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: {{bAudio}}; color: {{k.text}}; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"></path><rect x="3.5" y="14" width="4" height="6" rx="1.5"></rect><rect x="16.5" y="14" width="4" height="6" rx="1.5"></rect></svg>
+          </button>
+          <button type="button" class="cbtn" onClick="{{openSettings}}" aria-label="ภาพและตัวเลือกอื่น" aria-expanded="{{menuSettings}}" title="ภาพและตัวเลือกอื่น" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: {{bSettings}}; color: {{k.text}}; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg>
+          </button>
+          <button type="button" class="cbtn" onClick="{{openCast}}" aria-label="ส่งไปทีวี" aria-expanded="{{menuCast}}" title="ส่งไปทีวี (C)" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: {{bCast}}; color: {{castBtnInk}}; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"></path><path d="M3 12a8 8 0 0 1 8 8"></path><path d="M3 16a4 4 0 0 1 4 4"></path><circle cx="3.5" cy="19.5" r="1" fill="currentColor"></circle></svg>
+          </button>
+          <button type="button" class="cbtn" aria-label="จอเล็กลอย" title="จอเล็กลอย (P)" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: {{k.text}}; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor"></rect></svg>
+          </button>
+          <button type="button" class="cbtn" onClick="{{toggleFull}}" aria-label="{{fullLabel}}" title="{{fullLabel}} (F)" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: {{k.text}}; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{notFull}}" hint-placeholder-val="{{ true }}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
+            </sc-if>
+            <sc-if value="{{full}}" hint-placeholder-val="{{ false }}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"></path></svg>
+            </sc-if>
+          </button>
+        </div>
+      </div>
+
+      <sc-if value="{{menuSubs}}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="คำบรรยาย" style="position: absolute; right: 232px; bottom: 112px; width: 312px; box-sizing: border-box; padding: 8px; border-radius: 16px; background: {{k.pop}}; border: 1px solid {{k.barLine}}; color: {{k.text}}; box-shadow: 0 16px 40px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 8px"><strong style="font-size: 13px">คำบรรยาย</strong><span style="font-size: 11px; color: {{k.dim}}; font-family: 'Geist Mono', monospace">S</span></div>
+          <sc-for list="{{subOpts}}" as="o" hint-placeholder-count="3">
+            <button type="button" class="cbtn" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 10px; border: 0; background: {{o.bg}}; color: {{k.text}}; font-size: 14px; text-align: left">
+              <span style="width: 16px; color: {{k.accent}}">{{o.mark}}</span>
+              <span style="flex: 1">{{o.label}}</span>
+              <span style="font-size: 12px; color: {{k.dim}}">{{o.note}}</span>
+            </button>
+          </sc-for>
+          <button type="button" class="cbtn" style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 10px; border: 0; background: transparent; color: {{k.link}}; font-size: 14px; text-align: left">
+            <span style="width: 16px">+</span><span style="flex: 1">เพิ่มไฟล์คำบรรยาย…</span><span style="font-size: 12px; color: {{k.dim}}">.srt .ass .vtt</span>
+          </button>
+          <div style="height: 1px; background: {{k.barLine}}; margin: 6px 4px"></div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px">
+            <span style="font-size: 13px">ขนาดตัวอักษร</span>
+            <div style="display: flex; padding: 3px; border-radius: 10px; background: {{k.hi}}">
+              <sc-for list="{{sizeOpts}}" as="o" hint-placeholder-count="4">
+                <button type="button" class="cbtn" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="min-width: 34px; height: 30px; border-radius: 8px; border: 0; background: {{o.bg}}; color: {{o.ink}}; font-size: 12px; font-weight: 600">{{o.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px">
+            <span style="font-size: 13px">เลื่อนเวลาคำบรรยาย</span>
+            <div style="display: flex; align-items: center; gap: 4px">
+              <button type="button" class="cbtn" onClick="{{subEarlier}}" aria-label="คำบรรยายเร็วขึ้น 0.1 วินาที" style="width: 32px; height: 32px; border-radius: 8px; border: 0; background: {{k.hi}}; color: {{k.text}}; font-size: 16px">−</button>
+              <span style="min-width: 64px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 12px">{{subDelayLabel}}</span>
+              <button type="button" class="cbtn" onClick="{{subLater}}" aria-label="คำบรรยายช้าลง 0.1 วินาที" style="width: 32px; height: 32px; border-radius: 8px; border: 0; background: {{k.hi}}; color: {{k.text}}; font-size: 16px">+</button>
+            </div>
+          </div>
+          <label style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; font-size: 13px; cursor: pointer">
+            พื้นหลังดำหลังตัวอักษร
+            <input type="checkbox" checked="{{subBox}}" onChange="{{toggleSubBox}}" style="width: 18px; height: 18px; accent-color: {{k.accent}}">
+          </label>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{menuAudio}}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="เสียง" style="position: absolute; right: 188px; bottom: 112px; width: 312px; box-sizing: border-box; padding: 8px; border-radius: 16px; background: {{k.pop}}; border: 1px solid {{k.barLine}}; color: {{k.text}}; box-shadow: 0 16px 40px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 8px"><strong style="font-size: 13px">แทร็กเสียง</strong><span style="font-size: 11px; color: {{k.dim}}; font-family: 'Geist Mono', monospace">B</span></div>
+          <sc-for list="{{audioOpts}}" as="o" hint-placeholder-count="2">
+            <button type="button" class="cbtn" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 10px; border: 0; background: {{o.bg}}; color: {{k.text}}; font-size: 14px; text-align: left">
+              <span style="width: 16px; color: {{k.accent}}">{{o.mark}}</span>
+              <span style="flex: 1">{{o.label}}</span>
+              <span style="font-size: 12px; color: {{k.dim}}">{{o.note}}</span>
+            </button>
+          </sc-for>
+          <div style="height: 1px; background: {{k.barLine}}; margin: 6px 4px"></div>
+          <label style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; font-size: 13px; cursor: pointer">
+            <span style="display: flex; flex-direction: column; gap: 2px">เพิ่มความดังเกิน 100%<span style="font-size: 12px; color: {{k.dim}}">ปรับได้ถึง 200% สำหรับคลิปเสียงเบา</span></span>
+            <input type="checkbox" checked="{{boost}}" onChange="{{toggleBoost}}" style="width: 18px; height: 18px; accent-color: {{k.accent}}">
+          </label>
+          <label style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; font-size: 13px; cursor: pointer">
+            <span style="display: flex; flex-direction: column; gap: 2px">ทำให้เสียงพูดชัดขึ้น<span style="font-size: 12px; color: {{k.dim}}">เกลี่ยเสียงดัง–เบาให้เท่ากัน</span></span>
+            <input type="checkbox" checked="{{voice}}" onChange="{{toggleVoice}}" style="width: 18px; height: 18px; accent-color: {{k.accent}}">
+          </label>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px">
+            <span style="font-size: 13px">เลื่อนเวลาเสียง</span>
+            <div style="display: flex; align-items: center; gap: 4px">
+              <button type="button" class="cbtn" onClick="{{audEarlier}}" aria-label="เสียงเร็วขึ้น 50 มิลลิวินาที" style="width: 32px; height: 32px; border-radius: 8px; border: 0; background: {{k.hi}}; color: {{k.text}}; font-size: 16px">−</button>
+              <span style="min-width: 64px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 12px">{{audDelayLabel}}</span>
+              <button type="button" class="cbtn" onClick="{{audLater}}" aria-label="เสียงช้าลง 50 มิลลิวินาที" style="width: 32px; height: 32px; border-radius: 8px; border: 0; background: {{k.hi}}; color: {{k.text}}; font-size: 16px">+</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{menuSpeed}}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="ความเร็ว" style="position: absolute; right: 276px; bottom: 112px; width: 200px; box-sizing: border-box; padding: 8px; border-radius: 16px; background: {{k.pop}}; border: 1px solid {{k.barLine}}; color: {{k.text}}; box-shadow: 0 16px 40px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 2px">
+          <strong style="font-size: 13px; padding: 6px 10px 8px">ความเร็วการเล่น</strong>
+          <sc-for list="{{speedOpts}}" as="o" hint-placeholder-count="7">
+            <button type="button" class="cbtn" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 10px; border: 0; background: {{o.bg}}; color: {{k.text}}; font-size: 14px; text-align: left">
+              <span style="width: 16px; color: {{k.accent}}">{{o.mark}}</span>
+              <span style="flex: 1; font-family: 'Geist Mono', monospace">{{o.label}}</span>
+              <span style="font-size: 12px; color: {{k.dim}}">{{o.note}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{menuCast}}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="ส่งไปทีวี" style="position: absolute; right: 100px; bottom: 112px; width: 348px; box-sizing: border-box; padding: 8px; border-radius: 16px; background: {{k.pop}}; border: 1px solid {{k.barLine}}; color: {{k.text}}; box-shadow: 0 16px 40px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 8px">
+            <strong style="font-size: 13px">ส่งไปทีวี</strong>
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: {{k.dim}}"><span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid {{k.track}}; border-top-color: {{k.accent}}; animation: p2pspin .9s linear infinite" aria-hidden="true"></span>กำลังค้นหาใน Wi-Fi นี้…</span>
+          </div>
+          <sc-for list="{{castOpts}}" as="o" hint-placeholder-count="3">
+            <button type="button" class="cbtn" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 10px; border-radius: 12px; border: 0; background: {{o.bg}}; color: {{k.text}}; text-align: left">
+              <span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: {{k.hi}}; color: {{o.ink}}; display: flex; align-items: center; justify-content: center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="13" rx="2"></rect><path d="M8 21h8M12 17.5V21"></path></svg>
+              </span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+                <span style="font-size: 14px; font-weight: 500">{{o.name}}</span>
+                <span style="font-size: 12px; color: {{k.dim}}">{{o.note}}</span>
+              </span>
+              <span style="font-size: 12px; font-weight: 600; color: {{k.accent}}">{{o.mark}}</span>
+            </button>
+          </sc-for>
+          <sc-if value="{{casting}}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="cbtn" onClick="{{stopCast}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; margin: 6px 4px 0; border-radius: 10px; border: 1px solid {{k.barLine}}; background: transparent; color: {{k.text}}; font-size: 13px">หยุดส่ง · เล่นบนเครื่องนี้</button>
+          </sc-if>
+          <div style="height: 1px; background: {{k.barLine}}; margin: 8px 4px 4px"></div>
+          <p style="margin: 0; padding: 4px 10px; font-size: 12px; line-height: 1.55; color: {{k.dim}}">ทีวีต้องต่อ Wi-Fi เดียวกับเครื่องนี้ · ข้ามไปตรงไหนบนทีวี ช่วงนั้นก็โหลดก่อนเหมือนเดิม</p>
+          <p style="margin: 0; padding: 4px 10px 8px; font-size: 12px; line-height: 1.55; color: {{k.dim}}">ไม่เจอทีวี? สะท้อนทั้งหน้าจอแทนได้ด้วย <strong style="color: {{k.text}}; font-weight: 600">{{mirrorHint}}</strong></p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{menuSettings}}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="ภาพและตัวเลือกอื่น" style="position: absolute; right: 144px; bottom: 112px; width: 320px; box-sizing: border-box; padding: 8px; border-radius: 16px; background: {{k.pop}}; border: 1px solid {{k.barLine}}; color: {{k.text}}; box-shadow: 0 16px 40px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 2px">
+          <strong style="font-size: 13px; padding: 6px 10px 8px">ภาพและตัวเลือกอื่น</strong>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 4px 10px 10px">
+            <span style="font-size: 13px">อัตราส่วนภาพ</span>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 3px; border-radius: 10px; background: {{k.hi}}">
+              <sc-for list="{{aspectOpts}}" as="o" hint-placeholder-count="4">
+                <button type="button" class="cbtn" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="height: 30px; border-radius: 8px; border: 0; background: {{o.bg}}; color: {{o.ink}}; font-size: 12px; font-weight: 600">{{o.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="height: 1px; background: {{k.barLine}}; margin: 2px 4px 4px"></div>
+          <sc-for list="{{moreOpts}}" as="o" hint-placeholder-count="12">
+            <button type="button" class="cbtn" onClick="{{o.pick}}" aria-pressed="{{o.check}}" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 8px; border: 0; background: transparent; color: {{k.text}}; font-size: 13px; text-align: left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{k.dim}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{o.d}}"></path></svg>
+              <span style="flex: 1">{{o.label}}</span>
+              <sc-if value="{{o.check}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{k.accent}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+              <span style="font-size: 11px; color: {{k.dim}}; font-family: 'Geist Mono', monospace">{{o.key}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{showDrawer}}" hint-placeholder-val="{{ false }}">
+      <aside style="width: 340px; flex-shrink: 0; box-sizing: border-box; background: {{c.side}}; border-left: 1px solid {{c.line}}; display: flex; flex-direction: column" aria-label="การโหลดบทนี้">
+        <div style="height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 18px; border-bottom: 1px solid {{c.line}}">
+          <strong style="font-size: 14px; font-weight: 600">การโหลดบทนี้</strong>
+          <button type="button" class="cbtn" onClick="{{toggleDrawer}}" aria-label="ปิดแผงการโหลด" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow: auto; padding: 18px; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; align-items: baseline; justify-content: space-between">
+              <span style="font-family: 'Geist Mono', monospace; font-size: 30px; font-weight: 500">{{pct}}%</span>
+              <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{c.dim}}">{{doneMB}} / 1,240 MB</span>
+            </div>
+            <div style="height: 6px; border-radius: 3px; background: {{c.track}}; overflow: hidden"><div style="height: 100%; width: {{pct}}%; background: {{c.have}}"></div></div>
+            <p style="margin: 0; font-size: 12px; line-height: 1.55; color: {{c.dim}}">ดูได้เลยไม่ต้องรอ — ช่วงที่กำลังจะดูถูกโหลดก่อนเสมอ ที่เหลือตามมาเอง</p>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <div style="background: {{c.bg}}; border-radius: 12px; padding: 10px 12px"><div style="font-size: 11px; color: {{c.dim}}">↓ รับจากเพื่อน</div><div style="font-family: 'Geist Mono', monospace; font-size: 15px; margin-top: 2px">3.4 MB/s</div></div>
+            <div style="background: {{c.bg}}; border-radius: 12px; padding: 10px 12px"><div style="font-size: 11px; color: {{c.dim}}">↑ ส่งให้เพื่อน</div><div style="font-family: 'Geist Mono', monospace; font-size: 15px; margin-top: 2px">220 KB/s</div></div>
+            <div style="background: {{c.bg}}; border-radius: 12px; padding: 10px 12px"><div style="font-size: 11px; color: {{c.dim}}">เพื่อนที่เชื่อมอยู่</div><div style="font-family: 'Geist Mono', monospace; font-size: 15px; margin-top: 2px">12 <span style="font-size: 11px; color: {{c.dim}}">(ครบ 3)</span></div></div>
+            <div style="background: {{c.bg}}; border-radius: 12px; padding: 10px 12px"><div style="font-size: 11px; color: {{c.dim}}">ครบทั้งไฟล์ในอีก</div><div style="font-family: 'Geist Mono', monospace; font-size: 15px; margin-top: 2px">~{{eta}} นาที</div></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12px; font-weight: 600">ชิ้นส่วนไฟล์</span>
+            <div style="display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 2px" aria-hidden="true">
+              <sc-for list="{{cells}}" as="cell" hint-placeholder-count="100">
+                <div style="height: 10px; border-radius: 2px; background: {{cell.bg}}"></div>
+              </sc-for>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: {{c.dim}}">
+              <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{c.accent}}"></span>ดูแล้ว</span>
+              <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{c.have}}"></span>โหลดแล้ว</span>
+              <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{c.rush}}"></span>กำลังเร่งโหลด</span>
+              <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{c.track}}; border: 1px solid {{c.line}}"></span>ยังไม่มี</span>
+            </div>
+          </div>
+          <label style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-radius: 12px; background: {{c.bg}}; cursor: pointer">
+            <input type="checkbox" checked="{{share}}" onChange="{{toggleShare}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: {{c.accent}}">
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600">แชร์ต่อหลังดูจบ</span><span style="font-size: 12px; color: {{c.dim}}; line-height: 1.5">เปิดแอปค้างไว้ เพื่อนในห้องโหลดบทนี้ได้เร็วขึ้น</span></span>
+          </label>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 600">ไฟล์ในบทนี้</span>
+            <div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; background: {{c.accentSoft}}; font-size: 13px"><span style="flex: 1">บทที่-3.mp4</span><span style="font-size: 11px; color: {{c.link}}; font-weight: 600">กำลังเล่น</span></div>
+            <div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; background: {{c.bg}}; font-size: 13px; color: {{c.dim}}"><span style="flex: 1">เอกสารประกอบ.pdf</span><button type="button" class="cbtn" style="height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid {{c.line}}; background: transparent; color: {{c.link}}; font-size: 12px">โหลดด้วย</button></div>
+            <div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; background: {{c.bg}}; font-size: 13px; color: {{c.dim}}"><span style="flex: 1">บทที่-3.th.srt</span><span style="font-size: 11px">ใช้เป็นคำบรรยาย</span></div>
+          </div>
+        </div>
+      </aside>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"menu":{"editor":"enum","options":["none","subs","audio","speed","settings","cast"],"default":"none"},"casting":{"editor":"enum","options":["none","living","bed","atv"],"default":"none"},"drawer":{"editor":"boolean","default":false},"full":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
+const TOTAL = 2895;
+const MB = 1240;
+function mergeRanges(rs) {
+  const a = rs.map((r) => [r[0], r[1]]).sort((x, y) => x[0] - y[0]);
+  const out = [];
+  for (const r of a) {
+    const last = out[out.length - 1];
+    if (last && r[0] <= last[1] + 0.05) last[1] = Math.max(last[1], r[1]);
+    else out.push(r);
+  }
+  return out;
+}
+function fmt(sec) {
+  sec = Math.max(0, Math.round(sec));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { pos: 26.2, playing: false, ranges: [[0, 34], [97, 100]], vol: 80, muted: false, speed: 1, sub: 'th', subSize: 'M', subDelay: 0, subBox: true, audio: 'th', boost: false, voice: false, audDelay: 0, aspect: 'auto', share: true };
+  }
+  componentDidMount() { this.timer = setInterval(() => this.tick(), 400); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  ready(pos, ranges) {
+    const need = Math.min(pos + 0.6, 100);
+    return ranges.some((r) => r[0] <= pos + 0.01 && r[1] >= need);
+  }
+  tick() {
+    // Mirrors the Streamer: pieces under the playhead get deadlines first,
+    // otherwise the earliest gap fills in sequentially.
+    const s = this.state;
+    let ranges = s.ranges.map((r) => [r[0], r[1]]);
+    let active = null;
+    for (const r of ranges) if (r[0] <= s.pos + 0.01) active = r;
+    if (active && active[1] < 100) active[1] = Math.min(100, active[1] + 0.45);
+    else {
+      const gap = ranges.find((r, i) => r[1] < 100 && (!ranges[i + 1] || ranges[i + 1][0] > r[1]));
+      if (gap) gap[1] = Math.min(100, gap[1] + 0.25);
+    }
+    ranges = mergeRanges(ranges);
+    let pos = s.pos;
+    if (s.playing && this.ready(pos, ranges)) pos = Math.min(100, pos + 0.04 * s.speed);
+    this.setState({ ranges, pos, playing: s.playing && pos < 100 });
+  }
+  seekTo(p) {
+    p = Math.max(0, Math.min(100, p));
+    const s = this.state;
+    const inside = s.ranges.some((r) => r[0] <= p && r[1] >= p);
+    const ranges = inside ? s.ranges : mergeRanges(s.ranges.concat([[p, p + 0.05]]));
+    this.setState({ pos: p, ranges });
+  }
+  get(key, prop, dflt) {
+    const s = this.state;
+    if (s[key] !== undefined) return s[key];
+    return this.props[prop] !== undefined ? this.props[prop] : dflt;
+  }
+  renderVals() {
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const T = {
+      light: { primary: 'linear-gradient(180deg, #6470EA 0%, #4A55CF 100%)', glow: '0 6px 16px rgba(79,91,213,.38), inset 0 1px 0 rgba(255,255,255,.28)', bg: '#F3F4F7', side: '#FAFAFC', line: '#E3E6EC', text: '#12151C', dim: '#5A6272', accent: '#4F5BD5', accentSoft: '#ECEEFC', link: '#3B47C2', amberDot: '#E39A1B', amberSoft: '#FFF1D9', track: '#E3E6EC', have: '#A9B2C4', rush: '#E39A1B', bar: '#FFFFFF', barLine: '#E3E6EC', pop: '#FFFFFF', hi: '#EEF0F4', ring: 'rgba(79,91,213,.25)' },
+      dark: { primary: 'linear-gradient(180deg, #8F97FF 0%, #6E77EE 100%)', glow: '0 6px 20px rgba(124,132,245,.42), inset 0 1px 0 rgba(255,255,255,.25)', bg: '#0B0D12', side: '#0F1218', line: '#262B36', text: '#ECEEF2', dim: '#9AA3B2', accent: '#8B93FF', accentSoft: '#22264A', link: '#B4B9FF', amberDot: '#F5B64A', amberSoft: '#3A2C12', track: '#2A2F3A', have: '#5A6477', rush: '#F5B64A', bar: '#13161D', barLine: '#262B36', pop: '#1A1E27', hi: '#232835', ring: 'rgba(139,147,255,.35)' }
+    };
+    const c = T[theme];
+    const s = this.state;
+    const menu = this.get('menu', 'menu', 'none');
+    const full = !!this.get('full', 'full', false);
+    const drawer = !!this.get('drawer', 'drawer', false);
+    const castId = this.get('casting', 'casting', 'none');
+    const casting = castId !== 'none';
+    const TVS = [
+      { id: 'living', name: 'ทีวีห้องนั่งเล่น', type: 'Chromecast', note: 'Chromecast · ส่งคำบรรยายไปด้วย', subs: 'ส่งไปด้วย' },
+      { id: 'bed', name: 'สมาร์ททีวี ห้องนอน', type: 'DLNA', note: 'สมาร์ททีวี (DLNA) · คำบรรยายขึ้นกับรุ่น', subs: 'ขึ้นกับรุ่นทีวี' },
+      { id: 'atv', name: 'Apple TV', type: 'AirPlay', note: 'AirPlay · ส่งคำบรรยายไปด้วย', subs: 'ส่งไปด้วย' }
+    ];
+    const tv = TVS.find((t) => t.id === castId);
+    // Full screen: controls float over the video, always in the dark palette.
+    const k = full ? { ...T.dark, bar: 'rgba(12,14,19,.88)', barLine: 'rgba(255,255,255,.08)' } : c;
+    const setMenu = (m) => () => this.setState({ menu: menu === m ? 'none' : m });
+    const opt = (cur, id, pick) => ({ sel: cur === id, mark: cur === id ? '✓' : '', bg: cur === id ? k.hi : 'transparent', pick });
+    const seg = (cur, id, pick) => ({ sel: cur === id, bg: cur === id ? k.pop : 'transparent', ink: cur === id ? k.text : k.dim, pick });
+
+    const ranges = s.ranges;
+    const pct = ranges.reduce((a, r) => a + (r[1] - r[0]), 0);
+    const cells = [];
+    for (let i = 0; i < 100; i++) {
+      const a = i, b = i + 1;
+      const covered = ranges.reduce((acc, r) => acc + Math.max(0, Math.min(b, r[1]) - Math.max(a, r[0])), 0);
+      let bg = c.track;
+      if (covered >= 0.99) bg = b <= s.pos + 0.5 ? c.accent : c.have;
+      else if (a >= Math.floor(s.pos) && a < Math.floor(s.pos) + 8) bg = c.rush;
+      cells.push({ bg });
+    }
+    const buffering = !this.ready(s.pos, ranges);
+    const boostOn = s.boost;
+    const volMax = boostOn ? 200 : 100;
+    const volShown = s.muted ? 0 : Math.min(s.vol, volMax);
+    const subPx = { S: 18, M: 24, L: 30, XL: 38 }[s.subSize];
+    const subTexts = { th: 'ตัวอย่างคำบรรยายภาษาไทย ขนาดและเวลาปรับได้', en: 'Sample English subtitle — size and timing adjustable' };
+    const sign = (v, unit, dp) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(dp) + ' ' + unit;
+
+    return {
+      c, k, theme,
+      os: this.props.os === 'mac' ? 'mac' : 'windows',
+      mainHref: theme === 'dark' ? 'MainDark.dc.html' : 'Main.dc.html',
+      full, notFull: !full,
+      drawer, showDrawer: drawer && !full,
+      stageBottom: full ? 0 : 104,
+      pillBg: drawer ? c.accentSoft : c.bg,
+      pillLine: drawer ? c.accent : c.line,
+      pos: s.pos.toFixed(2),
+      pct: pct.toFixed(0),
+      doneMB: Math.round(pct / 100 * MB).toLocaleString('en-US'),
+      eta: Math.max(1, Math.round((100 - pct) / 100 * MB / 3.4 / 60)),
+      curTime: fmt(s.pos / 100 * TOTAL),
+      remain: fmt(TOTAL - s.pos / 100 * TOTAL),
+      totalTime: fmt(TOTAL),
+      segs: ranges.map((r) => ({ left: r[0].toFixed(2), w: (r[1] - r[0]).toFixed(2) })),
+      playedSegs: ranges.filter((r) => r[0] < s.pos).map((r) => ({ left: r[0].toFixed(2), w: (Math.min(r[1], s.pos) - r[0]).toFixed(2) })),
+      cells, buffering,
+      playing: s.playing, paused: !s.playing,
+      playLabel: s.playing ? 'หยุดชั่วคราว' : 'เล่น',
+      showBigPlay: !s.playing && !buffering && menu === 'none' && !casting,
+      casting, notCasting: !casting,
+      castName: tv ? tv.name : '',
+      castType: tv ? tv.type : '',
+      castSubNote: tv ? (s.sub === 'off' ? 'ปิดอยู่' : tv.subs) : '',
+      menuCast: menu === 'cast',
+      bCast: menu === 'cast' ? k.hi : (casting ? k.accentSoft : 'transparent'),
+      castBtnInk: casting ? k.accent : k.text,
+      castOpts: TVS.map((t) => ({ name: t.name, note: t.note, sel: t.id === castId, mark: t.id === castId ? 'กำลังเล่น' : '', bg: t.id === castId ? k.hi : 'transparent', ink: t.id === castId ? k.accent : k.text, pick: () => this.setState({ casting: t.id, menu: 'none', playing: true }) })),
+      mirrorHint: this.props.os === 'mac' ? 'Screen Mirroring ใน Control Center' : 'ปุ่ม Win + K',
+      openCast: setMenu('cast'),
+      stopCast: () => this.setState({ casting: 'none', menu: 'none' }),
+      pillDot: casting ? k.accent : c.amberDot,
+      pillMain: casting ? 'กำลังเล่นบน ' + tv.name : 'โหลดแล้ว ' + pct.toFixed(0) + '%',
+      pillSub: casting ? '· โหลดแล้ว ' + pct.toFixed(0) + '% · เพื่อน 12' : '· ดูได้เลยไม่ต้องรอ · เพื่อน 12',
+      soundOn: !s.muted && s.vol > 0, soundOff: s.muted || s.vol === 0,
+      muteLabel: s.muted ? 'เปิดเสียง' : 'ปิดเสียง',
+      volMax, volShown,
+      fullLabel: full ? 'ออกจากเต็มจอ' : 'เต็มจอ',
+      speedLabel: (s.speed === 1 ? '1' : String(s.speed)) + '×',
+      menuSubs: menu === 'subs', menuAudio: menu === 'audio', menuSpeed: menu === 'speed', menuSettings: menu === 'settings',
+      bSubs: menu === 'subs' ? k.hi : 'transparent',
+      bAudio: menu === 'audio' ? k.hi : 'transparent',
+      bSpeed: menu === 'speed' ? k.hi : 'transparent',
+      bSettings: menu === 'settings' ? k.hi : 'transparent',
+      subIconInk: s.sub === 'off' ? k.dim : k.accent,
+      showSub: s.sub !== 'off' && !casting,
+      subText: subTexts[s.sub] || '',
+      subPx, subBg: s.subBox ? 'rgba(0,0,0,.62)' : 'transparent',
+      subBox: s.subBox,
+      subDelayLabel: sign(s.subDelay, 'วิ', 1),
+      audDelayLabel: sign(s.audDelay, 'ms', 0),
+      boost: s.boost, voice: s.voice, share: s.share,
+      subOpts: [
+        { id: 'off', label: 'ปิด', note: '' },
+        { id: 'th', label: 'ไทย', note: 'บทที่-3.th.srt' },
+        { id: 'en', label: 'English', note: 'ฝังในไฟล์' }
+      ].map((o) => ({ ...o, ...opt(s.sub, o.id, () => this.setState({ sub: o.id })) })),
+      sizeOpts: ['S', 'M', 'L', 'XL'].map((id) => ({ label: id, ...seg(s.subSize, id, () => this.setState({ subSize: id })) })),
+      audioOpts: [
+        { id: 'th', label: 'ไทย', note: 'AAC สเตอริโอ' },
+        { id: 'en', label: 'English', note: 'AAC สเตอริโอ' }
+      ].map((o) => ({ ...o, ...opt(s.audio, o.id, () => this.setState({ audio: o.id })) })),
+      speedOpts: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((v) => ({ label: v + '×', note: v === 1 ? 'ปกติ' : '', ...opt(s.speed, v, () => this.setState({ speed: v, menu: 'none' })) })),
+      aspectOpts: [['auto', 'อัตโนมัติ'], ['16:9', '16:9'], ['4:3', '4:3'], ['fill', 'เต็มจอ']].map(([id, label]) => ({ label, ...seg(s.aspect, id, () => this.setState({ aspect: id })) })),
+      moreOpts: [
+        { d: 'M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM15 12.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0', label: 'ถ่ายภาพหน้าจอ', key: 'Shift+S' },
+        { d: 'M7 5H5v14h2M17 5h2v14h-2M10 12h4', label: 'วนซ้ำช่วง A–B', key: 'L' },
+        { d: 'M17 2.5l3 3-3 3M4 11V9.5a4 4 0 0 1 4-4h12M7 21.5l-3-3 3-3M20 13v1.5a4 4 0 0 1-4 4H4', label: 'วนซ้ำทั้งบท', key: '', check: !!s.loop, pick: () => this.setState({ loop: !s.loop }) },
+        { d: 'M5 5.5v13l9-6.5zM18 5.5v13', label: 'เล่นบทถัดไปอัตโนมัติ', key: '', check: s.autoNext !== false, pick: () => this.setState({ autoNext: s.autoNext === false }) },
+        { d: 'M3 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM12.5 12h6.5v5h-6.5z', label: 'จอเล็กลอย', key: 'P' },
+        { d: 'M9 3.5h6l-1 5.5 3 3v2H7v-2l3-3zM12 14v6.5', label: 'อยู่บนสุดเสมอ', key: '', check: !!s.onTop, pick: () => this.setState({ onTop: !s.onTop }) },
+        { d: 'M4 4v5h5M4.6 13a8 8 0 1 0 1.9-7.6L4 9', label: 'หมุนภาพ 90°', key: 'Ctrl+R' },
+        { d: 'M10.5 17a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13zM20 20l-4.8-4.8M10.5 8v5M8 10.5h5', label: 'ซูมภาพ', key: 'Z' },
+        { d: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 3v18M12 8l5-3.5M12 13l7.5-4M12 18l6-3', label: 'ปรับสี / ความสว่าง…', key: 'Ctrl+E' },
+        { d: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 11v5.5M12 7.5h.01', label: 'ข้อมูลไฟล์และ codec…', key: 'Ctrl+I' },
+        { d: 'M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4', label: 'เปิดในโปรแกรมอื่น (VLC)', key: '' },
+        { d: 'M3 7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM7 10h.01M11 10h.01M15 10h.01M7 14h10', label: 'ปุ่มลัดทั้งหมด', key: '?' }
+      ].map((o) => ({ check: false, pick: () => {}, ...o })),
+      togglePlay: () => this.setState({ playing: !s.playing, menu: 'none' }),
+      back10: () => this.seekTo(s.pos - 10 / TOTAL * 100),
+      fwd10: () => this.seekTo(s.pos + 10 / TOTAL * 100),
+      onSeek: (e) => this.seekTo(parseFloat(e.target.value)),
+      toggleMute: () => this.setState({ muted: !s.muted }),
+      onVol: (e) => this.setState({ vol: parseInt(e.target.value, 10), muted: false }),
+      toggleFull: () => this.setState({ full: !full, menu: 'none' }),
+      toggleDrawer: () => this.setState({ drawer: !drawer }),
+      openSubs: setMenu('subs'), openAudio: setMenu('audio'), openSpeed: setMenu('speed'), openSettings: setMenu('settings'),
+      subEarlier: () => this.setState({ subDelay: Math.round((s.subDelay - 0.1) * 10) / 10 }),
+      subLater: () => this.setState({ subDelay: Math.round((s.subDelay + 0.1) * 10) / 10 }),
+      audEarlier: () => this.setState({ audDelay: s.audDelay - 50 }),
+      audLater: () => this.setState({ audDelay: s.audDelay + 50 }),
+      toggleSubBox: () => this.setState({ subBox: !s.subBox }),
+      toggleBoost: () => this.setState({ boost: !s.boost }),
+      toggleVoice: () => this.setState({ voice: !s.voice }),
+      toggleShare: () => this.setState({ share: !s.share })
+    };
+  }
+}
+</script>
+</body>
+</html>

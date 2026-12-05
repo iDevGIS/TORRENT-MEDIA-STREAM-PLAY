@@ -1,0 +1,532 @@
+"""
+MpvVideo: a QML item that draws libmpv video through the OpenGL render API.
+
+QML gets one item with properties (source, paused, position, duration, volume, ...)
+and methods (seek, cycle tracks, add subtitle). The video sits under ordinary QML
+items, so controls can float over it in fullscreen.
+
+Needs: QQuickWindow.setGraphicsApi(OpenGL) before the first window is created,
+and libmpv on the loader path (see p2pedu.platform.load_libmpv).
+"""
+from __future__ import annotations
+
+import locale
+import os
+import sys
+import threading
+import time
+
+from PySide6.QtCore import Property, QCoreApplication, QRunnable, Qt, QUrl, Signal, Slot
+from PySide6.QtGui import QOpenGLContext
+from PySide6.QtOpenGL import QOpenGLFramebufferObject
+from PySide6.QtQml import QmlElement
+from PySide6.QtQuick import QQuickFramebufferObject, QQuickWindow
+
+import mpv
+
+QML_IMPORT_NAME = "P2PEdu.Video"
+QML_IMPORT_MAJOR_VERSION = 1
+
+from .platform import shader_dir
+
+# Upscaler modes. "standard" and "sharp" use mpv's own scalers; the others are GLSL
+# user shaders that must be present in vendor/shaders (see vendor/shaders/README.md).
+SHADERS = {
+    "fsr": "FSR.glsl",                       # AMD FidelityFX Super Resolution 1 (MIT)
+    "nis": "NVScaler.glsl",                  # NVIDIA Image Scaling (MIT)
+    "ai": "FSRCNNX_x2_8-0-4-1.glsl",         # FSRCNNX neural-net 2x, good on text (LGPL-3.0)
+}
+SHARP = {"scale": "ewa_lanczossharp", "cscale": "ewa_lanczossharp", "dscale": "mitchell",
+         "correct-downscaling": True, "linear-downscaling": True, "sigmoid-upscaling": True}
+
+
+def upscalers_available() -> list[str]:
+    out = ["standard", "sharp"]
+    for mode, name in SHADERS.items():
+        if os.path.isfile(os.path.join(shader_dir(), name)):
+            out.append(mode)
+    return out
+
+
+# Keep references so ctypes callbacks are never garbage-collected.
+_KEEP = []
+
+
+def _get_proc_address(_ctx, name: bytes) -> int:
+    glctx = QOpenGLContext.currentContext()
+    if glctx is None:
+        return 0
+    addr = glctx.getProcAddress(name)
+    return int(addr) if addr else 0
+
+
+def _log(level, prefix, text):
+    line = f"[mpv {level}] {prefix}: {text}"
+    sys.stderr.buffer.write(line.encode("utf-8", "replace"))
+    sys.stderr.flush()
+
+
+_GPA = mpv.MpvGlGetProcAddressFn(_get_proc_address)
+_KEEP.append(_GPA)
+
+
+def _report_swap(ctx, item):
+    if not item._dead and item._render_ctx is ctx:
+        try:
+            ctx.report_swap()
+        except Exception:
+            pass
+
+
+class _Renderer(QQuickFramebufferObject.Renderer):
+    """Lives on Qt's render thread. Owns the mpv render context."""
+
+    def __init__(self, item: "MpvVideo"):
+        super().__init__()
+        self._item = item
+        self._ctx: mpv.MpvRenderContext | None = None
+
+    def createFramebufferObject(self, size):
+        fmt = QOpenGLFramebufferObject.Attachment.CombinedDepthStencil
+        # Same PySide ownership trap as createRenderer: hold the wrapper.
+        self._fbo = QOpenGLFramebufferObject(size, fmt)
+        return self._fbo
+
+    def render(self):
+        item = self._item
+        if item is None or item._player is None or item._dead:
+            return
+        if self._ctx is None:
+            self._ctx = mpv.MpvRenderContext(
+                item._player, "opengl",
+                opengl_init_params={"get_proc_address": _GPA},
+            )
+            self._ctx.update_cb = item._on_mpv_frame
+            item._render_ctx = self._ctx
+            item._renderer_ref = self
+            # display-sync modes (smooth motion) need to know when frames reach the screen
+            win = item.window()
+            if win is not None:
+                ctx = self._ctx
+                win.frameSwapped.connect(lambda: _report_swap(ctx, item), Qt.DirectConnection)
+            item._ctxReady.emit()   # queued to the GUI thread: load the pending file
+        fbo = self.framebufferObject()
+        self._ctx.render(
+            flip_y=False,
+            opengl_fbo={"w": fbo.width(), "h": fbo.height(), "fbo": fbo.handle()},
+        )
+
+
+@QmlElement
+class MpvVideo(QQuickFramebufferObject):
+    """libmpv player as a QML item."""
+
+    sourceChanged = Signal()
+    pausedChanged = Signal()
+    positionChanged = Signal()
+    durationChanged = Signal()
+    volumeChanged = Signal()
+    mutedChanged = Signal()
+    speedChanged = Signal()
+    bufferingChanged = Signal()
+    tracksChanged = Signal()
+    pictureChanged = Signal()
+    subDelayChanged = Signal()
+    audioDelayChanged = Signal()
+    endReached = Signal()
+    fileLoaded = Signal()
+    errorOccurred = Signal(str)
+    _frameReady = Signal()
+    _ctxReady = Signal()
+    _propChanged = Signal(str, object)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._render_ctx = None
+        self._renderer_ref = None
+        self._dead = False
+        self._source = ""
+        self._paused = False
+        self._position = 0.0
+        self._duration = 0.0
+        self._volume = 100.0
+        self._muted = False
+        self._speed = 1.0
+        self._buffering = False
+        self._sub_delay = 0.0
+        self._audio_delay = 0.0
+        self._tracks: list[dict] = []
+        self._upscale = "standard"
+        self._smooth = False
+        self._scaler_defaults: dict = {}
+        self.setMirrorVertically(False)
+        self.windowChanged.connect(self._track_screen)
+
+        # mpv needs the C numeric locale, or it refuses to start.
+        locale.setlocale(locale.LC_NUMERIC, "C")
+        self._player = mpv.MPV(
+            vo="libmpv",
+            hwdec="auto-safe",
+            keep_open="yes",          # stay on the last frame at the end
+            idle="yes",
+            volume_max=200,           # VLC-style boost up to 200 %
+            cache="yes",
+            demuxer_max_bytes="64MiB",
+            network_timeout=600,      # the stream blocks while pieces arrive
+            sub_auto="fuzzy",
+            input_default_bindings=False,
+            input_vo_keyboard=False,
+            osc=False,
+            ytdl=False,
+            log_handler=_log if os.environ.get("P2PEDU_MPV_LOG") else None,
+            loglevel=os.environ.get("P2PEDU_MPV_LOG") or "warn",
+        )
+        for k in SHARP:
+            try:
+                self._scaler_defaults[k] = self._player[k]
+            except Exception:
+                pass
+        self._frameReady.connect(self.update)
+        self._ctxReady.connect(self._load_source)
+        self._propChanged.connect(self._apply_prop)
+        for name in ("pause", "time-pos", "duration", "volume", "mute", "speed",
+                     "paused-for-cache", "track-list", "sub-delay", "audio-delay",
+                     "eof-reached"):
+            self._player.observe_property(name, self._make_observer(name))
+
+        @self._player.event_callback("file-loaded")
+        def _loaded(_ev):
+            self._propChanged.emit("__loaded", None)
+
+        @self._player.event_callback("end-file")
+        def _ended(ev):
+            try:
+                reason = ev.data.reason
+                err = ev.data.error
+            except Exception:
+                return
+            if reason == mpv.MpvEventEndFile.ERROR:
+                self._propChanged.emit("__error", str(err))
+
+        _KEEP.append((_loaded, _ended))
+
+    # -- mpv thread -> GUI thread ----------------------------------------------
+    def _make_observer(self, name):
+        def cb(_n, value):
+            self._propChanged.emit(name, value)
+        _KEEP.append(cb)
+        return cb
+
+    def _on_mpv_frame(self):
+        self._frameReady.emit()
+
+    @Slot(str, object)
+    def _apply_prop(self, name, value):
+        if name == "pause":
+            self._paused = bool(value); self.pausedChanged.emit()
+        elif name == "time-pos":
+            self._position = float(value or 0.0); self.positionChanged.emit()
+        elif name == "duration":
+            self._duration = float(value or 0.0); self.durationChanged.emit()
+        elif name == "volume":
+            self._volume = float(value or 0.0); self.volumeChanged.emit()
+        elif name == "mute":
+            self._muted = bool(value); self.mutedChanged.emit()
+        elif name == "speed":
+            self._speed = float(value or 1.0); self.speedChanged.emit()
+        elif name == "paused-for-cache":
+            self._buffering = bool(value); self.bufferingChanged.emit()
+        elif name == "sub-delay":
+            self._sub_delay = float(value or 0.0); self.subDelayChanged.emit()
+        elif name == "audio-delay":
+            self._audio_delay = float(value or 0.0); self.audioDelayChanged.emit()
+        elif name == "track-list":
+            self._tracks = [
+                {"id": t.get("id"), "type": t.get("type"), "title": t.get("title") or "",
+                 "lang": t.get("lang") or "", "selected": bool(t.get("selected")),
+                 "external": bool(t.get("external"))}
+                for t in (value or [])
+            ]
+            self.tracksChanged.emit()
+        elif name == "eof-reached":
+            if value:
+                self.endReached.emit()
+        elif name == "__loaded":
+            self.fileLoaded.emit()
+        elif name == "__error":
+            self.errorOccurred.emit(value)
+
+    # -- display refresh -----------------------------------------------------
+    @Slot()
+    def _track_screen(self, *_):
+        win = self.window()
+        if win is None:
+            return
+        win.screenChanged.connect(self._apply_display_fps)
+        self._apply_display_fps()
+
+    @Slot()
+    def _apply_display_fps(self, *_):
+        win = self.window()
+        if win is None or self._player is None or win.screen() is None:
+            return
+        hz = win.screen().refreshRate()
+        if hz and hz > 1:
+            self._player["display-fps-override"] = float(hz)
+
+    # -- Qt Quick ------------------------------------------------------------
+    def createRenderer(self):
+        # Keep a Python reference: otherwise the wrapper is collected right after
+        # returning and Qt ends up with a dangling renderer (heap corruption).
+        self._renderer = _Renderer(self)
+        return self._renderer
+
+    def releaseResources(self):
+        super().releaseResources()
+
+    @Slot()
+    def shutdown(self):
+        """Call while the window still exists (on closing / aboutToQuit).
+
+        mpv requires the render context to be freed, with its GL context current,
+        before the core is destroyed. That has to happen on Qt's render thread.
+        """
+        if self._player is None:
+            return
+        self._dead = True
+        ctx = self._render_ctx
+        freed = ctx is None
+        if ctx is not None:
+            done = threading.Event()
+
+            def job():
+                try:
+                    ctx.free()
+                finally:
+                    done.set()
+
+            win = self.window()
+            if win is not None:
+                win.scheduleRenderJob(QRunnable.create(job), QQuickWindow.RenderStage.NoStage)
+                win.update()
+                end = time.monotonic() + 2.0
+                while not done.is_set() and time.monotonic() < end:
+                    QCoreApplication.processEvents()
+                    done.wait(0.01)
+            freed = done.is_set()
+            self._render_ctx = None
+            if self._renderer_ref is not None:
+                self._renderer_ref._ctx = None
+        p, self._player = self._player, None
+        if freed:
+            try:
+                p.terminate()
+            except Exception:
+                pass
+        # else: leave the core alone; destroying it with a live render context
+        # can hang, and the process is exiting anyway.
+
+    @Slot()
+    def _load_source(self):
+        if self._player is None or self._render_ctx is None:
+            return
+        if self._source:
+            self._player.loadfile(self._source, "replace")
+            self._player.pause = False
+
+    # -- properties ----------------------------------------------------------
+    def _get_source(self):
+        return self._source
+
+    def _set_source(self, url):
+        url = url.toString() if isinstance(url, QUrl) else str(url or "")
+        if url == self._source:
+            return
+        self._source = url
+        if self._player is not None:
+            if not url:
+                self._player.command("stop")
+            elif self._render_ctx is not None:
+                self._load_source()
+            else:
+                self.update()      # first render creates the context, then loads
+        self.sourceChanged.emit()
+
+    source = Property(str, _get_source, _set_source, notify=sourceChanged)
+
+    def _get_paused(self):
+        return self._paused
+
+    def _set_paused(self, v):
+        if self._player is not None:
+            self._player.pause = bool(v)
+
+    paused = Property(bool, _get_paused, _set_paused, notify=pausedChanged)
+
+    def _get_position(self):
+        return self._position
+
+    position = Property(float, _get_position, notify=positionChanged)
+
+    def _get_duration(self):
+        return self._duration
+
+    duration = Property(float, _get_duration, notify=durationChanged)
+
+    def _get_volume(self):
+        return self._volume
+
+    def _set_volume(self, v):
+        if self._player is not None:
+            self._player.volume = max(0.0, min(200.0, float(v)))
+
+    volume = Property(float, _get_volume, _set_volume, notify=volumeChanged)
+
+    def _get_muted(self):
+        return self._muted
+
+    def _set_muted(self, v):
+        if self._player is not None:
+            self._player.mute = bool(v)
+
+    muted = Property(bool, _get_muted, _set_muted, notify=mutedChanged)
+
+    def _get_speed(self):
+        return self._speed
+
+    def _set_speed(self, v):
+        if self._player is not None:
+            self._player.speed = max(0.25, min(4.0, float(v)))
+
+    speed = Property(float, _get_speed, _set_speed, notify=speedChanged)
+
+    def _get_buffering(self):
+        return self._buffering
+
+    buffering = Property(bool, _get_buffering, notify=bufferingChanged)
+
+    def _get_sub_delay(self):
+        return self._sub_delay
+
+    def _set_sub_delay(self, v):
+        if self._player is not None:
+            self._player["sub-delay"] = float(v)
+
+    subDelay = Property(float, _get_sub_delay, _set_sub_delay, notify=subDelayChanged)
+
+    def _get_audio_delay(self):
+        return self._audio_delay
+
+    def _set_audio_delay(self, v):
+        if self._player is not None:
+            self._player["audio-delay"] = float(v)
+
+    audioDelay = Property(float, _get_audio_delay, _set_audio_delay, notify=audioDelayChanged)
+
+    def _get_tracks(self):
+        return self._tracks
+
+    tracks = Property("QVariantList", _get_tracks, notify=tracksChanged)
+
+    # -- commands --------------------------------------------------------------
+    @Slot(float)
+    def seekTo(self, seconds):
+        # No duration check: right after file-loaded mpv may not have reported it yet.
+        if self._player is not None:
+            self._player.command_async("seek", max(0.0, float(seconds)), "absolute")
+
+    @Slot(float)
+    def seekBy(self, seconds):
+        if self._player is not None:
+            self._player.command_async("seek", float(seconds), "relative")
+
+    @Slot()
+    def togglePause(self):
+        if self._player is not None:
+            self._player.pause = not self._paused
+
+    @Slot(str, "QVariant")
+    def setTrack(self, kind, track_id):
+        """kind: 'sub' | 'audio'. track_id: int id, or False/'no' to turn off."""
+        if self._player is None:
+            return
+        prop = "sid" if kind == "sub" else "aid"
+        self._player[prop] = "no" if track_id in (None, False, "no", 0) else int(track_id)
+
+    @Slot(str)
+    def addSubtitle(self, path_or_url):
+        if self._player is None or not path_or_url:
+            return
+        path = QUrl(path_or_url).toLocalFile() if path_or_url.startswith("file:") else path_or_url
+        self._player.command_async("sub-add", path, "select")
+
+    @Slot(str)
+    def setSubScale(self, scale):
+        if self._player is not None:
+            self._player["sub-scale"] = float(scale)
+
+    # -- picture quality -------------------------------------------------------
+    def _get_upscale(self):
+        return self._upscale
+
+    def _set_upscale(self, mode):
+        mode = str(mode or "standard")
+        if mode not in upscalers_available():
+            mode = "sharp" if mode in SHADERS else "standard"
+        self._upscale = mode
+        p = self._player
+        if p is not None:
+            scalers = SHARP if mode != "standard" else self._scaler_defaults
+            for k, v in scalers.items():
+                try:
+                    p[k] = v
+                except Exception:
+                    pass
+            shader = SHADERS.get(mode)
+            p["glsl-shaders"] = [os.path.join(shader_dir(), shader)] if shader else []
+        self.pictureChanged.emit()
+
+    upscale = Property(str, _get_upscale, _set_upscale, notify=pictureChanged)
+
+    def _get_smooth(self):
+        return self._smooth
+
+    def _set_smooth(self, on):
+        """Smooth motion: resample video to the display refresh and blend frames (mpv interpolation).
+        Not AI frame generation: it removes judder, it doesn't invent motion."""
+        self._smooth = bool(on)
+        p = self._player
+        if p is not None:
+            p["video-sync"] = "display-resample" if on else "audio"
+            p["interpolation"] = bool(on)
+            p["tscale"] = "oversample"
+        self.pictureChanged.emit()
+
+    smoothMotion = Property(bool, _get_smooth, _set_smooth, notify=pictureChanged)
+
+    @Slot(result="QVariantMap")
+    def pictureInfo(self):
+        """For the menu: source size, output size, display Hz, dropped frames."""
+        p = self._player
+        info = {"videoH": 0, "videoW": 0, "hz": 0.0, "dropped": 0, "syncing": False}
+        if p is None:
+            return info
+        try:
+            vp = p.video_params or {}
+            info["videoW"], info["videoH"] = int(vp.get("w") or 0), int(vp.get("h") or 0)
+            info["hz"] = float(p.display_fps or 0)
+            info["dropped"] = int(p.frame_drop_count or 0)
+            info["syncing"] = bool(p.display_sync_active)
+        except Exception:
+            pass
+        return info
+
+    @Slot(str, result=bool)
+    def screenshot(self, path):
+        if self._player is None:
+            return False
+        try:
+            self._player.command("screenshot-to-file", path, "subtitles")
+            return True
+        except Exception:
+            return False

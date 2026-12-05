@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>P2P Edu — system tray</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2px}
+.mi{cursor:default;border:0;width:100%;text-align:left}
+.mi:hover{background:rgba(127,127,127,.16) !important}
+.cbtn{cursor:pointer}
+.cbtn:hover{filter:brightness(1.06)}
+</style>
+</helmet>
+<div style="width: 960px; height: 800px; position: relative; overflow: hidden; background: {{c.wall}}; color: {{c.text}}; font-family: 'Inter', 'Noto Sans Thai', system-ui, sans-serif">
+
+  <sc-if value="{{mac}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; right: 0; top: 0; height: 28px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; gap: 4px; background: {{c.bar}}; color: {{c.barText}}; font-size: 13px">
+      <span style="font-weight: 600; padding: 0 10px">P2P Edu</span>
+      <span style="padding: 0 8px; color: {{c.barDim}}">ไฟล์</span><span style="padding: 0 8px; color: {{c.barDim}}">เล่น</span><span style="padding: 0 8px; color: {{c.barDim}}">หน้าต่าง</span>
+      <span style="flex: 1"></span>
+      <button type="button" class="cbtn" onClick="{{openPanel}}" onContextMenu="{{openMenu}}" aria-label="P2P Edu" aria-expanded="{{panel}}" style="height: 22px; padding: 0 6px; border-radius: 5px; border: 0; background: {{iconBg}}; color: {{c.barText}}; display: flex; align-items: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{logo}}"></path></svg>
+      </button>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin: 0 6px"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"></path></svg>
+      <svg width="24" height="18" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="margin: 0 6px"><rect x="1" y="3" width="22" height="12" rx="3"></rect><rect x="3" y="5" width="14" height="8" rx="1.5" fill="currentColor" stroke="none"></rect><path d="M25.5 7v4"></path></svg>
+      <span style="padding: 0 6px">ส. 5 ธ.ค. 14:32</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{win}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 48px; box-sizing: border-box; padding: 0 8px 0 12px; display: flex; align-items: center; gap: 2px; background: {{c.bar}}; color: {{c.barText}}; border-top: 1px solid {{c.barLine}}">
+      <span style="flex: 1"></span>
+      <span style="width: 32px; height: 40px; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></span>
+      <button type="button" class="cbtn" onClick="{{openPanel}}" onContextMenu="{{openMenu}}" aria-label="P2P Edu (คลิกขวาเพื่อเปิดเมนู)" aria-expanded="{{panel}}" title="P2P Edu · แชร์อยู่ 2 บท · เพื่อน 12" style="width: 36px; height: 40px; border-radius: 6px; border: 0; background: {{iconBg}}; color: {{c.trayIcon}}; display: flex; align-items: center; justify-content: center; position: relative">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{logo}}"></path></svg>
+        <span style="position: absolute; right: 6px; bottom: 9px; width: 7px; height: 7px; border-radius: 50%; background: {{dot}}; box-shadow: 0 0 0 2px {{c.bar}}" aria-hidden="true"></span>
+      </button>
+      <span style="width: 32px; height: 40px; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"></path></svg></span>
+      <span style="width: 32px; height: 40px; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6"></path></svg></span>
+      <span style="display: flex; flex-direction: column; align-items: flex-end; padding: 0 8px; font-size: 12px; line-height: 1.35"><span>14:32</span><span>5/12/2026</span></span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showPanel}}" hint-placeholder-val="{{ true }}">
+    <section aria-label="P2P Edu" style="position: absolute; top: {{p.top}}; bottom: {{p.bottom}}; right: {{p.right}}; width: 380px; box-sizing: border-box; border-radius: 16px; background: {{c.panel}}; border: 1px solid {{c.line}}; box-shadow: 0 18px 48px rgba(0,0,0,.28); display: flex; flex-direction: column; overflow: hidden">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px">
+        <span style="width: 42px; height: 42px; border-radius: 12px; background: {{c.accent}}; color: {{c.onAccent}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{logo}}"></path></svg>
+        </span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <strong style="font-size: 15px; font-weight: 700">P2P Edu</strong>
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{c.dim}}"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{dot}}" aria-hidden="true"></span>{{statusText}}</span>
+        </span>
+        <a href="{{appHref}}" class="cbtn" aria-label="เปิดหน้าต่าง P2P Edu" title="เปิดหน้าต่าง P2P Edu" style="width: 36px; height: 36px; border-radius: 10px; background: {{c.hi}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.external}}"></path></svg>
+        </a>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 16px 12px">
+        <div style="padding: 9px 11px; border-radius: 10px; background: {{c.hi}}"><div style="font-size: 11px; color: {{c.dim}}">↓ รับ</div><div style="font-family: 'Geist Mono', monospace; font-size: 14px; margin-top: 2px">{{down}}</div></div>
+        <div style="padding: 9px 11px; border-radius: 10px; background: {{c.hi}}"><div style="font-size: 11px; color: {{c.dim}}">↑ ส่ง</div><div style="font-family: 'Geist Mono', monospace; font-size: 14px; margin-top: 2px">{{up}}</div></div>
+        <div style="padding: 9px 11px; border-radius: 10px; background: {{c.hi}}"><div style="font-size: 11px; color: {{c.dim}}">เพื่อน</div><div style="font-family: 'Geist Mono', monospace; font-size: 14px; margin-top: 2px">{{peers}}</div></div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0 12px 12px">
+        <sc-for list="{{quick}}" as="q" hint-placeholder-count="4">
+          <button type="button" class="cbtn" onClick="{{q.pick}}" style="height: 62px; border-radius: 12px; border: 1px solid {{q.line}}; background: {{q.bg}}; color: {{q.ink}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 11px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{q.d}}"></path></svg>
+            {{q.label}}
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="border-top: 1px solid {{c.line}}; padding: 12px 16px 6px; font-size: 11px; font-weight: 600; letter-spacing: .3px; color: {{c.dim}}">กำลังโหลด</div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 4px 16px 12px">
+        <span style="width: 52px; height: 30px; border-radius: 6px; background: {{c.tone1}}; display: flex; align-items: flex-end; padding: 0 0 2px 5px; box-sizing: border-box; font-size: 13px; font-weight: 700; color: {{c.ink}}; flex-shrink: 0">03</span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+          <span style="font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">บทที่ 3 — [ชื่อบทเรียน]</span>
+          <span style="height: 4px; border-radius: 2px; background: {{c.track}}; overflow: hidden"><span style="display: block; height: 100%; width: 34%; background: {{c.amber}}"></span></span>
+          <span style="font-size: 11px; color: {{c.dim}}">{{loadNote}}</span>
+        </span>
+        <a href="{{playerHref}}" class="cbtn" style="height: 32px; padding: 0 12px; border-radius: 8px; background: {{c.accent}}; color: {{c.onAccent}}; font-size: 12px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; flex-shrink: 0"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>ดูต่อ</a>
+      </div>
+
+      <div style="border-top: 1px solid {{c.line}}; padding: 12px 16px 6px; font-size: 11px; font-weight: 600; letter-spacing: .3px; color: {{c.dim}}">กำลังแชร์ให้เพื่อน · 2 บท</div>
+      <sc-for list="{{seeds}}" as="sd" hint-placeholder-count="2">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 6px 16px">
+          <span style="width: 52px; height: 30px; border-radius: 6px; background: {{sd.tone}}; display: flex; align-items: flex-end; padding: 0 0 2px 5px; box-sizing: border-box; font-size: 13px; font-weight: 700; color: {{c.ink}}; flex-shrink: 0">{{sd.num}}</span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sd.title}}</span>
+            <span style="font-size: 11px; color: {{c.dim}}">{{sd.note}}</span>
+          </span>
+          <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{c.dim}}">{{sd.rate}}</span>
+        </div>
+      </sc-for>
+
+      <div style="margin-top: 10px; border-top: 1px solid {{c.line}}; padding: 10px 12px; display: flex; align-items: center; gap: 8px; background: {{c.foot}}">
+        <button type="button" class="cbtn" onClick="{{togglePause}}" aria-pressed="{{paused}}" style="flex: 1; height: 36px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.panel}}; color: {{c.text}}; font-size: 13px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pauseIcon}}"></path></svg>
+          {{pauseLabel}}
+        </button>
+        <sc-for list="{{footBtns}}" as="f" hint-placeholder-count="3">
+          <button type="button" class="cbtn" aria-label="{{f.label}}" title="{{f.label}}" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.panel}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.d}}"></path></svg></button>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{showMenu}}" hint-placeholder-val="{{ false }}">
+    <div role="menu" aria-label="เมนู P2P Edu" style="position: absolute; top: {{m.top}}; bottom: {{m.bottom}}; right: {{m.right}}; width: 300px; box-sizing: border-box; padding: 5px; border-radius: {{menuRadius}}; background: {{c.menu}}; border: 1px solid {{c.line}}; box-shadow: 0 14px 36px rgba(0,0,0,.28); font-size: 13px; color: {{c.text}}">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px 9px">
+        <span style="width: 26px; height: 26px; border-radius: 8px; background: {{c.accent}}; color: {{c.onAccent}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{logo}}"></path></svg></span>
+        <span style="display: flex; flex-direction: column"><strong style="font-size: 13px">P2P Edu</strong><span style="font-size: 11px; color: {{c.dim}}">{{statusText}}</span></span>
+      </div>
+      <sc-for list="{{menu}}" as="it" hint-placeholder-count="18">
+        <sc-if value="{{it.isSep}}" hint-placeholder-val="{{ false }}"><div style="height: 1px; background: {{c.line}}; margin: 4px 8px"></div></sc-if>
+        <sc-if value="{{it.isItem}}" hint-placeholder-val="{{ true }}">
+          <button type="button" class="mi" role="menuitem" onClick="{{it.pick}}" onMouseEnter="{{it.hover}}" aria-haspopup="{{it.sub}}" style="display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 10px; border-radius: 6px; background: {{it.bg}}; color: {{it.ink}}; font-size: 13px; font-weight: {{it.weight}}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{it.iconInk}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{it.d}}"></path></svg>
+            <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.label}}</span>
+            <sc-if value="{{it.check}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="เปิดอยู่" role="img"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+            <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">{{it.key}}</span>
+            <sc-if value="{{it.sub}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></sc-if>
+          </button>
+        </sc-if>
+      </sc-for>
+
+      <sc-if value="{{hasSub}}" hint-placeholder-val="{{ true }}">
+        <div role="menu" aria-label="{{subTitle}}" style="position: absolute; right: 100%; top: {{subTop}}px; margin-right: 4px; width: 236px; box-sizing: border-box; padding: 5px; border-radius: {{menuRadius}}; background: {{c.menu}}; border: 1px solid {{c.line}}; box-shadow: 0 14px 36px rgba(0,0,0,.28)">
+          <sc-for list="{{subItems}}" as="it" hint-placeholder-count="4">
+            <sc-if value="{{it.isSep}}" hint-placeholder-val="{{ false }}"><div style="height: 1px; background: {{c.line}}; margin: 4px 8px"></div></sc-if>
+            <sc-if value="{{it.isHead}}" hint-placeholder-val="{{ false }}"><div style="padding: 6px 10px 2px; font-size: 11px; font-weight: 600; color: {{c.dim}}">{{it.label}}</div></sc-if>
+            <sc-if value="{{it.isItem}}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="mi" role="menuitemradio" aria-checked="{{it.check}}" onClick="{{it.pick}}" style="display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 10px; border-radius: 6px; background: transparent; color: {{c.text}}; font-size: 13px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{it.d}}"></path></svg>
+                <span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.label}}</span>
+                <sc-if value="{{it.check}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+                <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">{{it.key}}</span>
+              </button>
+            </sc-if>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; top: {{t.top}}; bottom: {{t.bottom}}; right: {{t.right}}; width: 372px; box-sizing: border-box; padding: 16px; border-radius: 12px; background: {{c.panel}}; border: 1px solid {{c.line}}; box-shadow: 0 18px 48px rgba(0,0,0,.28); display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; gap: 12px">
+        <span style="width: 32px; height: 32px; border-radius: 9px; background: {{c.accent}}; color: {{c.onAccent}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{logo}}"></path></svg>
+        </span>
+        <span style="display: flex; flex-direction: column; gap: 4px">
+          <strong style="font-size: 14px; font-weight: 600">P2P Edu ยังทำงานอยู่</strong>
+          <span style="font-size: 13px; line-height: 1.55; color: {{c.dim}}">ปิดหน้าต่างแล้ว แต่ยังแชร์บทเรียนให้เพื่อนอยู่ที่{{whereTray}} คลิกไอคอนเพื่อเปิดอีกครั้ง</span>
+        </span>
+      </div>
+      <div style="display: flex; gap: 8px; justify-content: flex-end">
+        <button type="button" class="cbtn" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid {{c.line}}; background: transparent; color: {{c.text}}; font-size: 13px">ออกจากโปรแกรมเลย</button>
+        <button type="button" class="cbtn" style="height: 34px; padding: 0 16px; border-radius: 8px; border: 0; background: {{c.accent}}; color: {{c.onAccent}}; font-size: 13px; font-weight: 600">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"view":{"editor":"enum","options":["panel","menu","toast"],"default":"panel"},"$preview":{"width":960,"height":800}}'>
+const O = (cx, cy, r) => 'M' + (cx + r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 1 ' + (-2 * r) + ' 0a' + r + ' ' + r + ' 0 1 1 ' + (2 * r) + ' 0';
+const I = {
+  logo: O(5, 12, 2.5) + O(19, 5, 2.5) + O(19, 19, 2.5) + 'M7.3 10.9 16.7 6.1M7.3 13.1l9.4 4.8M19 7.5v9',
+  window: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 9h18M6 7h.01M8.5 7h.01',
+  play: 'M8 5.5v13l10.5-6.5z',
+  recent: 'M3.5 12a8.5 8.5 0 1 0 2.8-6.3L3.5 8.3M3.5 4v4.3h4.3M12 7.5V12l3 2',
+  plus: O(12, 12, 9) + 'M12 8v8M8 12h8',
+  clipboard: 'M9 3.5h6v3H9zM9 5H6.5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H15M9 12h6M9 16h4',
+  share: 'M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4',
+  pauseTimer: O(12, 13, 8) + 'M10 10v6M14 10v6M9 2.5h6',
+  gauge: 'M4.5 18a8.5 8.5 0 1 1 15 0M12 14l4.5-5M12 14h.01',
+  tv: 'M3 8V6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4M3.5 19.5h.01',
+  folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  stats: 'M4 20V11M10 20V5M16 20v-6M21 20H3',
+  settings: 'M4 7h9M17 7h3M4 17h3M11 17h9' + O(15, 7, 2) + O(9, 17, 2),
+  power: 'M12 3v8M6.3 6.6a8 8 0 1 0 11.4 0',
+  bell: 'M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0',
+  help: O(12, 12, 9) + 'M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.3M12 17h.01',
+  update: 'M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5M12 8v4l2.5 1.5',
+  quit: 'M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10',
+  external: 'M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4',
+  down: 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14',
+  up: 'M12 20V9M7.5 13.5 12 9l4.5 4.5M5 4.5h14',
+  pause: 'M8.5 5.5v13M15.5 5.5v13',
+  resume: 'M8 5.5v13l10.5-6.5z',
+  infinity: 'M7 15.5a3.5 3.5 0 1 1 0-7c3.5 0 6.5 7 10 7a3.5 3.5 0 1 0 0-7c-3.5 0-6.5 7-10 7z',
+  dot: O(12, 12, 3),
+  lesson: 'M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM10.5 8.5v5l4-2.5zM8 21h8'
+};
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const mac = this.props.os === 'mac';
+    const T = {
+      light: { wall: '#C9D3E3', bar: mac ? 'rgba(246,247,250,.94)' : '#EEF0F3', barLine: '#D8DCE3', barText: '#1A1D24', barDim: '#3A4150', trayIcon: '#4F5BD5', panel: '#FFFFFF', foot: '#F7F8FA', menu: '#FAFAFC', menuHi: '#E8EBF6', line: '#E3E6EC', text: '#12151C', dim: '#5A6272', hi: '#F1F3F7', accent: '#4F5BD5', accentSoft: '#ECEEFC', onAccent: '#FFFFFF', link: '#3B47C2', green: '#1E9E5A', amber: '#C77700', amberDot: '#E39A1B', err: '#B42318', track: '#E3E6EC', tone1: '#DDE2FF', tone2: '#FFE6D1', tone3: '#D6F1E3', ink: '#1C2140' },
+      dark: { wall: '#1A2133', bar: mac ? 'rgba(30,33,40,.94)' : '#1C1F26', barLine: '#2A2F3A', barText: '#E6E8EC', barDim: '#C2C7D0', trayIcon: '#8B93FF', panel: '#1A1E27', foot: '#161A22', menu: '#23262E', menuHi: '#30354A', line: '#30353F', text: '#ECEEF2', dim: '#9AA3B2', hi: '#232835', accent: '#8B93FF', accentSoft: '#22264A', onAccent: '#0F1117', link: '#B4B9FF', green: '#5FD39A', amber: '#F5B64A', amberDot: '#F5B64A', err: '#FFB4A8', track: '#2A2F3A', tone1: '#2B3060', tone2: '#4A3324', tone3: '#1E3D30', ink: '#ECEEF2' }
+    };
+    const c = T[theme];
+    const s = this.state || {};
+    const view = s.view || this.props.view || 'panel';
+    const paused = !!s.paused;
+    const upLimit = s.upLimit || 'none';
+    const downLimit = s.downLimit || 'none';
+    const autostart = s.autostart !== undefined ? s.autostart : true;
+    const notify = s.notify !== undefined ? s.notify : true;
+    const sub = s.sub !== undefined ? s.sub : 'limit';
+    const UP = [['none', 'ไม่จำกัด'], ['1m', '1 MB/s'], ['500k', '500 KB/s'], ['100k', '100 KB/s']];
+    const DOWN = [['none', 'ไม่จำกัด'], ['5m', '5 MB/s'], ['2m', '2 MB/s']];
+    const lbl = (L, id) => L.find((x) => x[0] === id)[1];
+
+    // Tray menu: one row per action. '-' is a separator. sub = id of the submenu it opens.
+    const ROWS = [
+      { d: I.window, label: 'เปิด P2P Edu', bold: true },
+      '-',
+      { d: I.play, label: 'ดูต่อ: บทที่ 3 · 34%' },
+      { d: I.recent, label: 'บทเรียนล่าสุด', sub: 'recent' },
+      { d: I.plus, label: 'เปิดบทเรียนใหม่…', key: 'Ctrl+O' },
+      { d: I.clipboard, label: 'เปิดลิงก์ magnet จากคลิปบอร์ด' },
+      '-',
+      { d: I.share, label: 'แชร์บทเรียนให้เพื่อน', check: !paused, pick: () => this.setState({ paused: !paused }) },
+      { d: I.pauseTimer, label: 'หยุดแชร์ชั่วคราว', sub: 'pause' },
+      { d: I.gauge, label: 'จำกัดความเร็ว', sub: 'limit' },
+      { d: I.tv, label: 'ส่งไปทีวี', sub: 'tv' },
+      '-',
+      { d: I.folder, label: 'เปิดโฟลเดอร์บทเรียน' },
+      { d: I.stats, label: 'สถิติการแชร์…' },
+      { d: I.settings, label: 'ตั้งค่า…', key: 'Ctrl+,' },
+      { d: I.power, label: 'เปิดเองตอนเปิดเครื่อง', check: autostart, pick: () => this.setState({ autostart: !autostart }) },
+      { d: I.bell, label: 'แจ้งเตือนเมื่อโหลดเสร็จ', check: notify, pick: () => this.setState({ notify: !notify }) },
+      '-',
+      { d: I.help, label: 'ช่วยเหลือ', key: 'F1' },
+      { d: I.update, label: 'ตรวจหาอัปเดต' },
+      { d: I.quit, label: 'ออกจาก P2P Edu', key: 'Ctrl+Q', danger: true }
+    ];
+    const SUBS = {
+      recent: [
+        { d: I.lesson, label: 'บทที่ 3 — [ชื่อบทเรียน]', key: '34%' },
+        { d: I.lesson, label: 'บทที่ 2 — [ชื่อบทเรียน]' },
+        { d: I.lesson, label: 'บทที่ 1 — [ชื่อบทเรียน]' },
+        '-',
+        { d: I.folder, label: 'ดูทั้งหมด…' }
+      ],
+      pause: [
+        { d: I.pauseTimer, label: '30 นาที' },
+        { d: I.pauseTimer, label: '1 ชั่วโมง' },
+        { d: I.pauseTimer, label: '3 ชั่วโมง' },
+        { d: I.pause, label: 'จนกว่าจะกดแชร์ต่อ' }
+      ],
+      limit: [{ head: 'ส่งให้เพื่อน' }].concat(
+        UP.map(([id, label]) => ({ d: I.up, label, check: id === upLimit, pick: () => this.setState({ upLimit: id }) })),
+        ['-', { head: 'รับจากเพื่อน' }],
+        DOWN.map(([id, label]) => ({ d: I.down, label, check: id === downLimit, pick: () => this.setState({ downLimit: id }) }))
+      ),
+      tv: [
+        { d: I.tv, label: 'ทีวีห้องนั่งเล่น', key: 'Cast' },
+        { d: I.tv, label: 'สมาร์ททีวี ห้องนอน', key: 'DLNA' },
+        { d: I.tv, label: 'Apple TV', key: 'AirPlay' }
+      ]
+    };
+    const ROW = 30, SEP = 9, PAD = 5, HEAD = 46;
+    let y = PAD + HEAD, subTop = 0;
+    const menu = ROWS.map((r) => {
+      if (r === '-') { y += SEP; return { isSep: true, isItem: false }; }
+      if (r.sub === sub) subTop = y - PAD;
+      y += ROW;
+      const open = !!r.sub && r.sub === sub;
+      return {
+        isSep: false, isItem: true, d: r.d, label: r.label, key: r.key || '', check: !!r.check, sub: !!r.sub,
+        weight: r.bold ? 700 : 400,
+        bg: open ? c.menuHi : 'transparent',
+        ink: r.danger ? c.err : c.text,
+        iconInk: r.danger ? c.err : (open ? c.accent : c.dim),
+        pick: r.pick || (r.sub ? () => this.setState({ sub: r.sub }) : () => {}),
+        hover: r.sub ? () => this.setState({ sub: r.sub }) : () => {}
+      };
+    });
+    const subRows = SUBS[sub] || [];
+    const subH = PAD * 2 + subRows.reduce((a, r) => a + (r === '-' ? SEP : r.head ? 22 : ROW), 0);
+    const menuH = y + PAD;
+    const subItems = subRows.map((r) => r === '-' ? { isSep: true, isHead: false, isItem: false }
+      : r.head ? { isSep: false, isHead: true, isItem: false, label: r.head }
+      : { isSep: false, isHead: false, isItem: true, d: r.d, label: r.label, key: r.key || '', check: !!r.check, pick: r.pick || (() => {}) });
+
+    const at = (top, bottom, right) => ({ top, bottom, right });
+    const anchor = mac
+      ? { panel: at('34px', 'auto', '150px'), menu: at('32px', 'auto', '150px'), toast: at('40px', 'auto', '12px') }
+      : { panel: at('auto', '58px', '96px'), menu: at('auto', '54px', '120px'), toast: at('auto', '60px', '12px') };
+    const quickDefs = [
+      { d: I.plus, label: 'เปิดบทเรียน' },
+      { d: I.folder, label: 'โฟลเดอร์' },
+      { d: I.tv, label: 'ส่งไปทีวี' },
+      { d: I.stats, label: 'สถิติ' }
+    ];
+    return {
+      c, I, mac, win: !mac, logo: I.logo,
+      panel: view === 'panel',
+      showPanel: view === 'panel', showMenu: view === 'menu', showToast: view === 'toast',
+      p: anchor.panel, m: anchor.menu, t: anchor.toast,
+      menuRadius: mac ? '10px' : '8px',
+      iconBg: view === 'panel' || view === 'menu' ? (theme === 'dark' ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.07)') : 'transparent',
+      dot: paused ? c.amberDot : c.green,
+      statusText: paused ? 'หยุดแชร์ชั่วคราว' : 'แชร์อยู่ 2 บท · เพื่อนออนไลน์ 12 คน',
+      down: paused ? '0' : (downLimit === 'none' ? '3.4 MB/s' : lbl(DOWN, downLimit)),
+      up: paused ? '0' : (upLimit === 'none' ? '220 KB/s' : lbl(UP, upLimit)),
+      peers: paused ? '0' : '12',
+      loadNote: paused ? '34% · หยุดไว้' : '34% · ดูได้แล้ว · ครบในอีก ~4 นาที',
+      quick: quickDefs.map((q) => ({ ...q, bg: c.hi, line: 'transparent', ink: c.text, pick: () => {} })),
+      seeds: [
+        { num: '02', title: 'บทที่ 2 — [ชื่อบทเรียน]', note: 'ส่งให้เพื่อนแล้ว 2.3 GB · 5 คน', rate: paused ? '—' : '160 KB/s', tone: c.tone2 },
+        { num: '01', title: 'บทที่ 1 — [ชื่อบทเรียน]', note: 'ส่งให้เพื่อนแล้ว 4.1 GB · 2 คน', rate: paused ? '—' : '60 KB/s', tone: c.tone3 }
+      ],
+      paused, running: !paused,
+      pauseLabel: paused ? 'แชร์ต่อ' : 'หยุดแชร์ชั่วคราว',
+      pauseIcon: paused ? I.resume : I.pause,
+      footBtns: [{ d: I.settings, label: 'ตั้งค่า' }, { d: I.help, label: 'ช่วยเหลือ' }, { d: I.quit, label: 'ออกจาก P2P Edu' }],
+      menu,
+      hasSub: subRows.length > 0,
+      subTitle: sub,
+      subItems,
+      subTop: Math.max(0, Math.min(subTop, menuH - subH)),
+      whereTray: mac ? 'แถบเมนูด้านบน' : ' system tray มุมขวาล่าง',
+      appHref: theme === 'dark' ? 'MainDark.dc.html' : 'Main.dc.html',
+      playerHref: theme === 'dark' ? 'PlayerDark.dc.html' : 'Player.dc.html',
+      openPanel: () => this.setState({ view: view === 'panel' ? 'none' : 'panel' }),
+      openMenu: (e) => { e.preventDefault(); this.setState({ view: 'menu' }); },
+      togglePause: () => this.setState({ paused: !paused })
+    };
+  }
+}
+</script>
+</body>
+</html>

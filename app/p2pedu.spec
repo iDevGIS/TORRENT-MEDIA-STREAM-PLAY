@@ -1,0 +1,71 @@
+# PyInstaller spec: python -m PyInstaller p2pedu.spec --noconfirm   (or tools/build_exe.py)
+# Output: dist/TORRENT-MEDIA-STREAM-PLAY/TORRENT-MEDIA-STREAM-PLAY.exe  (one folder; copy the whole folder)
+import os
+import sys
+
+from PyInstaller.utils.hooks import collect_dynamic_libs
+
+APP = os.path.abspath(SPECPATH)
+is_win = sys.platform == "win32"
+
+datas = [
+    (os.path.join(APP, "p2pedu", "qml"), os.path.join("p2pedu", "qml")),
+    (os.path.join(APP, "p2pedu", "i18n", "*.qm"), os.path.join("p2pedu", "i18n")),
+    (os.path.join(APP, "vendor", "shaders"), os.path.join("vendor", "shaders")),
+]
+binaries = collect_dynamic_libs("libtorrent")
+mpv_lib = "libmpv-2.dll" if is_win else "libmpv.2.dylib"
+binaries.append((os.path.join(APP, "vendor", "mpv", mpv_lib), os.path.join("vendor", "mpv")))
+
+a = Analysis(
+    [os.path.join(APP, "tools", "launch.py")],
+    pathex=[APP],
+    binaries=binaries,
+    datas=datas,
+    hiddenimports=["p2pedu.mpvitem", "PySide6.QtSvg", "PySide6.QtQuickControls2", "PySide6.QtOpenGL"],
+    excludes=["tkinter", "PySide6.QtWebEngineCore", "PySide6.QtWebEngineQuick", "PySide6.Qt3DCore",
+              "PySide6.QtCharts", "PySide6.QtDataVisualization", "PySide6.QtMultimedia", "PySide6.QtPdf",
+              "PySide6.QtQuick3D", "pytest", "numpy", "PIL"],
+    noarchive=False,
+)
+
+# PySide6's hooks collect every QML module and Qt library. Keep only what the app uses:
+# QtQuick (+Controls Basic, Layouts, Shapes, Effects, Dialogs, Window), QtQml, Svg, OpenGL.
+DROP = (
+    "webengine", "qt6pdf", "qt3d", "quick3d", "qt6charts", "qtcharts", "datavis", "qt6graphs", "qtgraphs",
+    "multimedia", "qt6location", "qtlocation", "positioning", "qt6sensors", "qtsensors", "virtualkeyboard",
+    "qt6scxml", "qtscxml", "statemachine", "remoteobjects", "qt6texttospeech", "texttospeech",
+    "qt6spatialaudio", "qt6httpserver", "qt6websockets", "qtwebsockets", "qt6webchannel", "qtwebchannel",
+    "qt6webview", "qtwebview", "qt6bluetooth", "qt6nfc", "qt6serial", "qt6designer", "qt6help", "qt6uitools",
+    "qt6test", "qt6sql", "qt6quicktest", "opengl32sw", "qt6quicktimeline", "qtquicktimeline",
+    "qt6lottie", "qtlottie", "qt6shadertools",
+    os.sep + "numpy", "numpy.libs", os.sep + "pil" + os.sep,
+    # Controls styles we don't use (the app forces "Basic")
+    os.path.join("controls", "material"), os.path.join("controls", "universal"),
+    os.path.join("controls", "fusion"), os.path.join("controls", "imagine"),
+    os.path.join("controls", "fluentwinui3"), os.path.join("controls", "windows"),
+    os.path.join("controls", "ios"), os.path.join("controls", "macos"),
+)
+
+
+def keep(entry):
+    dest = entry[0].lower()
+    path = (entry[1] or "").lower()
+    return not any(d in dest or d in path for d in DROP)
+
+
+a.binaries = [b for b in a.binaries if keep(b)]
+a.datas = [d for d in a.datas if keep(d)]
+
+pyz = PYZ(a.pure)
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name="TORRENT-MEDIA-STREAM-PLAY",
+    console=False,
+    icon=os.path.join(APP, "assets", "p2pedu.ico") if is_win else os.path.join(APP, "assets", "p2pedu.png"),
+    version=os.path.join(APP, "assets", "version_info.txt") if is_win else None,
+)
+coll = COLLECT(exe, a.binaries, a.datas, name="TORRENT-MEDIA-STREAM-PLAY")

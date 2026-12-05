@@ -1,0 +1,24 @@
+# Third-party torrent with a personal tracker passkey: never commit (see CLAUDE.md)
+POC/test.torrent
+*.torrent
+
+# Build output (PyInstaller)
+app/build/
+app/dist/
+app/dist-next/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local settings and editors
+.claude/settings.local.json
+.vscode/
+.idea/
+.env
+.env.*
+Thumbs.db
+desktop.ini

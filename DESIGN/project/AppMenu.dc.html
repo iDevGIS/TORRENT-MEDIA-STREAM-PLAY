@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>P2P Edu — เมนูโปรแกรม</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+button{font:inherit}
+button:focus-visible{outline:2px solid #8B93FF;outline-offset:-2px}
+.mi{cursor:default;border:0;width:100%;text-align:left}
+.mi:hover{background:rgba(127,127,127,.16) !important}
+.hit{cursor:default;border:0;background:transparent;padding:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; position: relative; overflow: hidden; font-family: 'Inter', 'Noto Sans Thai', system-ui, sans-serif; color: {{c.text}}">
+  <sc-if value="{{onPlayer}}" hint-placeholder-val="{{ true }}">
+    <dc-import name="Player" theme="{{theme}}" hint-size="1280px,800px"></dc-import>
+  </sc-if>
+  <sc-if value="{{onMain}}" hint-placeholder-val="{{ false }}">
+    <dc-import name="Main" theme="{{theme}}" hint-size="1280px,800px"></dc-import>
+  </sc-if>
+
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 40px">
+    <dc-import name="WindowBar" theme="{{theme}}" open="{{open}}" label="{{barLabel}}" hint-size="1280px,40px"></dc-import>
+  </div>
+  <div style="position: absolute; left: 42px; top: 6px; height: 28px; display: flex">
+    <sc-for list="{{hits}}" as="h" hint-placeholder-count="8">
+      <button type="button" class="hit" onClick="{{h.pick}}" onMouseEnter="{{h.pick}}" aria-label="เมนู {{h.label}}" aria-expanded="{{h.on}}" style="width: {{h.w}}px; height: 28px"></button>
+    </sc-for>
+  </div>
+
+  <div role="menu" aria-label="{{openLabel}}" style="position: absolute; top: 38px; left: {{menuLeft}}px; width: 320px; box-sizing: border-box; padding: 5px; border-radius: 8px; background: {{c.menu}}; border: 1px solid {{c.line}}; box-shadow: 0 16px 40px rgba(0,0,0,.30); font-size: 13px">
+    <sc-for list="{{items}}" as="it" hint-placeholder-count="12">
+      <sc-if value="{{it.isSep}}" hint-placeholder-val="{{ false }}"><div style="height: 1px; background: {{c.line}}; margin: 4px 8px"></div></sc-if>
+      <sc-if value="{{it.isItem}}" hint-placeholder-val="{{ true }}">
+        <button type="button" class="mi" role="menuitem" onClick="{{it.pick}}" onMouseEnter="{{it.hover}}" aria-haspopup="{{it.sub}}" style="display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 10px; border-radius: 6px; background: {{it.bg}}; color: {{it.ink}}; font-size: 13px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{it.iconInk}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{it.d}}"></path></svg>
+          <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.label}}</span>
+          <sc-if value="{{it.check}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="เปิดอยู่"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+          <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">{{it.key}}</span>
+          <sc-if value="{{it.sub}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></sc-if>
+        </button>
+      </sc-if>
+    </sc-for>
+
+    <sc-if value="{{hasSub}}" hint-placeholder-val="{{ false }}">
+      <div role="menu" style="position: absolute; left: 100%; top: {{subTop}}px; margin-left: 4px; width: 236px; box-sizing: border-box; padding: 5px; border-radius: 8px; background: {{c.menu}}; border: 1px solid {{c.line}}; box-shadow: 0 16px 40px rgba(0,0,0,.30)">
+        <sc-for list="{{subItems}}" as="it" hint-placeholder-count="4">
+          <sc-if value="{{it.isSep}}" hint-placeholder-val="{{ false }}"><div style="height: 1px; background: {{c.line}}; margin: 4px 8px"></div></sc-if>
+          <sc-if value="{{it.isItem}}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="mi" role="menuitemradio" aria-checked="{{it.check}}" onClick="{{it.pick}}" style="display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 10px; border-radius: 6px; background: transparent; color: {{c.text}}; font-size: 13px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{it.d}}"></path></svg>
+              <span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.label}}</span>
+              <sc-if value="{{it.check}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+              <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">{{it.key}}</span>
+            </button>
+          </sc-if>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"open":{"editor":"enum","options":["file","play","audio","subs","video","tools","view","help"],"default":"play"},"screen":{"editor":"enum","options":["player","main"],"default":"player"},"sub":{"editor":null,"default":""},"$preview":{"width":1280,"height":800}}'>
+const O = (cx, cy, r) => 'M' + (cx + r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 1 ' + (-2 * r) + ' 0a' + r + ' ' + r + ' 0 1 1 ' + (2 * r) + ' 0';
+const I = {
+  plus: O(12, 12, 9) + 'M12 8v8M8 12h8',
+  file: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5',
+  clipboard: 'M9 3.5h6v3H9zM9 5H6.5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H15M9 12h6M9 16h4',
+  recent: 'M3.5 12a8.5 8.5 0 1 0 2.8-6.3L3.5 8.3M3.5 4v4.3h4.3M12 7.5V12l3 2',
+  folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  link: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',
+  close: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9.5 10l5 5M14.5 10l-5 5',
+  quit: 'M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10',
+  play: 'M8 5.5v13l10.5-6.5z',
+  stop: 'M6.5 6.5h11v11h-11z',
+  back: 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5',
+  fwd: 'M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5',
+  clock: O(12, 12, 9) + 'M12 7v5l3.5 2',
+  speed: 'M4.5 18a8.5 8.5 0 1 1 15 0M12 14l4.5-5M12 14h.01',
+  ab: 'M7 5H5v14h2M17 5h2v14h-2M10 12h4',
+  loop: 'M17 2.5l3 3-3 3M4 11V9.5a4 4 0 0 1 4-4h12M7 21.5l-3-3 3-3M20 13v1.5a4 4 0 0 1-4 4H4',
+  next: 'M5 5.5v13l9-6.5zM18 5.5v13',
+  prev: 'M19 5.5v13l-9-6.5zM6 5.5v13',
+  tv: 'M3 8V6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4M3.5 19.5h.01',
+  volUp: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11',
+  volDown: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6',
+  mute: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5',
+  headphones: 'M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z',
+  boost: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM17 8v8M13 12h8',
+  voice: 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21',
+  sync: 'M3 12h4l2-5 4 10 2-5h6',
+  output: 'M4 6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 19h6M12 15v4',
+  subs: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 13h3M13 13h4M7 16h6',
+  subAdd: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4M3 7v10a2 2 0 0 0 2 2h7M7 13h3M18 15v6M15 18h6',
+  textSize: 'M4 18l5-12 5 12M5.8 14h6.4M15 18l3-7 3 7M16 16h4',
+  bg: 'M4 6h16v12H4zM8 12h8',
+  full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  pip: 'M3 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM12.5 12h6.5v5h-6.5z',
+  pin: 'M9 3.5h6l-1 5.5 3 3v2H7v-2l3-3zM12 14v6.5',
+  aspect: 'M3 6h18v12H3zM7 9H6v2M17 15h1v-2',
+  zoom: 'M10.5 17a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13zM20 20l-4.8-4.8M10.5 8v5M8 10.5h5',
+  rotate: 'M4 4v5h5M4.6 13a8 8 0 1 0 1.9-7.6L4 9',
+  color: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 3v18M12 8l5-3.5M12 13l7.5-4M12 18l6-3',
+  camera: 'M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM15 12.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+  settings: 'M4 7h9M17 7h3M4 17h3M11 17h9' + O(15, 7, 2) + O(9, 17, 2),
+  keyboard: 'M3 7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM7 10h.01M11 10h.01M15 10h.01M7 14h10',
+  stats: 'M4 20V11M10 20V5M16 20v-6M21 20H3',
+  info: O(12, 12, 9) + 'M12 11v5.5M12 7.5h.01',
+  gauge: 'M4.5 18a8.5 8.5 0 1 1 15 0M12 14l4.5-5M12 14h.01',
+  pauseTimer: O(12, 13, 8) + 'M10 10v6M14 10v6M9 2.5h6',
+  external: 'M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4',
+  sidebar: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 5v14',
+  panel: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM15 5v14M17.5 9h1M17.5 12h1',
+  theme: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
+  sun: O(12, 12, 4) + 'M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4',
+  globe: O(12, 12, 9) + 'M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
+  zoomUi: 'M4 18l4-10 4 10M5.5 14.5h5M15 10h6M18 7v6',
+  help: O(12, 12, 9) + 'M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.3M12 17h.01',
+  share: 'M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4',
+  network: 'M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01',
+  update: 'M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5M12 8v4l2.5 1.5',
+  bug: 'M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0zM12 9v9M4 13h4M16 13h4M5 8l3 2M19 8l-3 2M5 19l3-2M19 19l-3-2',
+  about: O(12, 12, 2.5) + O(5, 5, 2) + O(19, 19, 2) + 'M6.5 6.5l3.6 3.6M13.9 13.9l3.6 3.6',
+  lesson: 'M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM10.5 8.5v5l4-2.5zM8 21h8',
+  dot: O(12, 12, 3)
+};
+const MENUBAR = [['file', 'ไฟล์', 46], ['play', 'เล่น', 40], ['audio', 'เสียง', 46], ['subs', 'คำบรรยาย', 70], ['video', 'ภาพ', 40], ['tools', 'เครื่องมือ', 68], ['view', 'มุมมอง', 56], ['help', 'ช่วยเหลือ', 62]];
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const T = {
+      light: { menu: '#FAFAFC', menuHi: '#E8EBF6', line: '#E3E6EC', text: '#12151C', dim: '#5A6272', accent: '#4F5BD5', err: '#B42318' },
+      dark: { menu: '#23262E', menuHi: '#30354A', line: '#30353F', text: '#ECEEF2', dim: '#9AA3B2', accent: '#8B93FF', err: '#FFB4A8' }
+    };
+    const c = T[theme];
+    const s = this.state || {};
+    const open = s.open || this.props.open || 'play';
+    const tog = (k, dflt) => ({ check: s[k] !== undefined ? s[k] : dflt, pick: () => this.setState({ [k]: !(s[k] !== undefined ? s[k] : dflt) }) });
+    const radio = (k, dflt, id) => ({ check: (s[k] || dflt) === id, pick: () => this.setState({ [k]: id }) });
+
+    // Every menu of the program, VLC-style. '-' = separator, sub = submenu id.
+    const MENUS = {
+      file: [
+        { d: I.plus, label: 'เปิดบทเรียนใหม่…', key: 'Ctrl+O' },
+        { d: I.file, label: 'เปิดไฟล์ .torrent…', key: 'Ctrl+Shift+O' },
+        { d: I.clipboard, label: 'เปิดลิงก์ magnet จากคลิปบอร์ด', key: 'Ctrl+V' },
+        { d: I.recent, label: 'บทเรียนล่าสุด', sub: 'recent' },
+        '-',
+        { d: I.folder, label: 'เปิดโฟลเดอร์บทเรียน', key: 'Ctrl+Shift+F' },
+        { d: I.link, label: 'คัดลอกลิงก์ magnet ของบทนี้', key: 'Ctrl+Shift+C' },
+        '-',
+        { d: I.close, label: 'ปิดหน้าต่าง (ยังแชร์ต่อใน tray)', key: 'Ctrl+W' },
+        { d: I.quit, label: 'ออกจาก P2P Edu', key: 'Ctrl+Q', danger: true }
+      ],
+      play: [
+        { d: I.play, label: 'เล่น / หยุดชั่วคราว', key: 'Space' },
+        { d: I.stop, label: 'หยุดและกลับไปต้น', key: '.' },
+        { d: I.back, label: 'ย้อน 10 วินาที', key: '←' },
+        { d: I.fwd, label: 'ข้าม 10 วินาที', key: '→' },
+        { d: I.clock, label: 'ไปที่เวลา…', key: 'Ctrl+T' },
+        '-',
+        { d: I.speed, label: 'ความเร็ว', sub: 'speed' },
+        { d: I.ab, label: 'วนซ้ำช่วง A–B', key: 'L' },
+        { d: I.loop, label: 'วนซ้ำทั้งบท', ...tog('loop', false) },
+        { d: I.next, label: 'เล่นบทถัดไปอัตโนมัติ', ...tog('autoNext', true) },
+        '-',
+        { d: I.prev, label: 'บทก่อนหน้า', key: 'Shift+N' },
+        { d: I.next, label: 'บทถัดไป', key: 'N' },
+        '-',
+        { d: I.tv, label: 'ส่งไปทีวี', sub: 'tv', key: 'C' }
+      ],
+      audio: [
+        { d: I.volUp, label: 'เพิ่มเสียง', key: '↑' },
+        { d: I.volDown, label: 'ลดเสียง', key: '↓' },
+        { d: I.mute, label: 'ปิดเสียง', key: 'M' },
+        '-',
+        { d: I.headphones, label: 'แทร็กเสียง', sub: 'atrack', key: 'B' },
+        { d: I.output, label: 'อุปกรณ์เสียงออก', sub: 'device' },
+        '-',
+        { d: I.boost, label: 'เพิ่มความดังเกิน 100%', ...tog('boost', false) },
+        { d: I.voice, label: 'ทำให้เสียงพูดชัดขึ้น', ...tog('voice', false) },
+        { d: I.sync, label: 'เลื่อนเวลาเสียง…', key: 'Ctrl+K' }
+      ],
+      subs: [
+        { d: I.subs, label: 'แทร็กคำบรรยาย', sub: 'strack', key: 'S' },
+        { d: I.subAdd, label: 'เพิ่มไฟล์คำบรรยาย (.srt .ass .vtt)…' },
+        '-',
+        { d: I.textSize, label: 'ขนาดตัวอักษร', sub: 'ssize' },
+        { d: I.sync, label: 'เลื่อนเวลาคำบรรยาย…', key: 'Ctrl+J' },
+        { d: I.bg, label: 'พื้นหลังดำหลังตัวอักษร', ...tog('subBox', true) }
+      ],
+      video: [
+        { d: I.full, label: 'เต็มจอ', key: 'F' },
+        { d: I.pip, label: 'จอเล็กลอย', key: 'P' },
+        { d: I.pin, label: 'อยู่บนสุดเสมอ', ...tog('onTop', false) },
+        '-',
+        { d: I.aspect, label: 'อัตราส่วนภาพ', sub: 'aspect' },
+        { d: I.zoom, label: 'ซูมภาพ', sub: 'zoom', key: 'Z' },
+        { d: I.rotate, label: 'หมุนภาพ', sub: 'rotate' },
+        { d: I.color, label: 'ปรับสี / ความสว่าง…', key: 'Ctrl+E' },
+        '-',
+        { d: I.camera, label: 'ถ่ายภาพหน้าจอ', key: 'Shift+S' }
+      ],
+      tools: [
+        { d: I.settings, label: 'ตั้งค่า…', key: 'Ctrl+,' },
+        { d: I.keyboard, label: 'ปุ่มลัดทั้งหมด', key: '?' },
+        { d: I.stats, label: 'สถิติการแชร์…' },
+        { d: I.info, label: 'ข้อมูลไฟล์และ codec…', key: 'Ctrl+I' },
+        '-',
+        { d: I.share, label: 'แชร์บทเรียนให้เพื่อน', ...tog('sharing', true) },
+        { d: I.pauseTimer, label: 'หยุดแชร์ชั่วคราว', sub: 'pause' },
+        { d: I.gauge, label: 'จำกัดความเร็ว', sub: 'limit' },
+        '-',
+        { d: I.external, label: 'เปิดในโปรแกรมอื่น (VLC)' }
+      ],
+      view: [
+        { d: I.sidebar, label: 'แถบด้านข้าง', key: 'Ctrl+B', ...tog('sidebar', true) },
+        { d: I.panel, label: 'แผงการโหลด', key: 'Ctrl+D', ...tog('drawer', false) },
+        '-',
+        { d: I.theme, label: 'ธีม', sub: 'theme' },
+        { d: I.globe, label: 'ภาษา', sub: 'lang' },
+        { d: I.zoomUi, label: 'ขนาดตัวอักษรแอป', sub: 'uisize' }
+      ],
+      help: [
+        { d: I.help, label: 'วิธีใช้ P2P Edu', key: 'F1' },
+        { d: I.share, label: 'ทำไมต้องแชร์ต่อ?' },
+        { d: I.keyboard, label: 'ปุ่มลัดทั้งหมด', key: '?' },
+        '-',
+        { d: I.network, label: 'ทดสอบการเชื่อมต่อ (พอร์ต / NAT)' },
+        { d: I.update, label: 'ตรวจหาอัปเดต' },
+        { d: I.bug, label: 'รายงานปัญหา…' },
+        '-',
+        { d: I.about, label: 'เกี่ยวกับ P2P Edu' }
+      ]
+    };
+    const r3 = (k, dflt, list, d) => list.map(([id, label]) => ({ d, label, ...radio(k, dflt, id) }));
+    const SUBS = {
+      recent: [{ d: I.lesson, label: 'บทที่ 3 — [ชื่อบทเรียน]', key: '34%' }, { d: I.lesson, label: 'บทที่ 2 — [ชื่อบทเรียน]' }, { d: I.lesson, label: 'บทที่ 1 — [ชื่อบทเรียน]' }],
+      speed: r3('speed', '1', [['0.5', '0.5×'], ['0.75', '0.75×'], ['1', '1× ปกติ'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']], I.speed),
+      tv: [{ d: I.tv, label: 'ทีวีห้องนั่งเล่น', key: 'Cast' }, { d: I.tv, label: 'สมาร์ททีวี ห้องนอน', key: 'DLNA' }, { d: I.tv, label: 'Apple TV', key: 'AirPlay' }],
+      atrack: r3('atrack', 'th', [['th', 'ไทย · AAC สเตอริโอ'], ['en', 'English · AAC สเตอริโอ']], I.headphones),
+      device: r3('device', 'sys', [['sys', 'ตามระบบ'], ['spk', 'ลำโพง'], ['hp', 'หูฟัง']], I.output),
+      strack: r3('strack', 'th', [['off', 'ปิด'], ['th', 'ไทย'], ['en', 'English']], I.subs),
+      ssize: r3('ssize', 'M', [['S', 'เล็ก'], ['M', 'กลาง'], ['L', 'ใหญ่'], ['XL', 'ใหญ่มาก']], I.textSize),
+      aspect: r3('aspect', 'auto', [['auto', 'อัตโนมัติ'], ['169', '16:9'], ['43', '4:3'], ['fill', 'เต็มจอ (ครอป)']], I.aspect),
+      zoom: r3('zoom', '1', [['1', '100%'], ['15', '150%'], ['2', '200%']], I.zoom),
+      rotate: r3('rotate', '0', [['0', 'ปกติ'], ['90', '90° ตามเข็ม'], ['270', '90° ทวนเข็ม'], ['180', '180°']], I.rotate),
+      pause: [{ d: I.pauseTimer, label: '30 นาที' }, { d: I.pauseTimer, label: '1 ชั่วโมง' }, { d: I.pauseTimer, label: '3 ชั่วโมง' }, { d: I.pauseTimer, label: 'จนกว่าจะกดแชร์ต่อ' }],
+      limit: r3('limit', 'none', [['none', 'ส่ง: ไม่จำกัด'], ['1m', 'ส่ง: 1 MB/s'], ['500k', 'ส่ง: 500 KB/s'], ['100k', 'ส่ง: 100 KB/s']], I.gauge),
+      theme: [{ d: I.sun, label: 'สว่าง', ...radio('thm', 'sys', 'light') }, { d: I.theme, label: 'มืด', ...radio('thm', 'sys', 'dark') }, { d: I.settings, label: 'ตามระบบ', ...radio('thm', 'sys', 'sys') }],
+      lang: r3('lang', 'th', [['th', 'ไทย'], ['en', 'English'], ['ja', '日本語'], ['ko', '한국어'], ['zh', '简体中文'], ['vi', 'Tiếng Việt'], ['id', 'Bahasa Indonesia']], I.globe),
+      uisize: r3('ui', '100', [['90', 'เล็ก'], ['100', 'ปกติ'], ['125', 'ใหญ่']], I.zoomUi)
+    };
+    const list = MENUS[open];
+    const want = s.sub !== undefined ? s.sub : (this.props.sub || null);
+    const sub = want && list.some((r) => r !== '-' && r.sub === want) ? want : null;
+    const ROW = 30, SEP = 9, PAD = 5;
+    let y = PAD, subTop = 0;
+    const items = list.map((r) => {
+      if (r === '-') { y += SEP; return { isSep: true, isItem: false }; }
+      if (r.sub && r.sub === sub) subTop = y - PAD;
+      y += ROW;
+      const on = !!r.sub && r.sub === sub;
+      return {
+        isSep: false, isItem: true, d: r.d, label: r.label, key: r.key || '', check: !!r.check, sub: !!r.sub,
+        bg: on ? c.menuHi : 'transparent',
+        ink: r.danger ? c.err : c.text,
+        iconInk: r.danger ? c.err : (on ? c.accent : c.dim),
+        pick: r.pick || (r.sub ? () => this.setState({ sub: r.sub }) : () => {}),
+        hover: () => this.setState({ sub: r.sub || null })
+      };
+    });
+    const subRows = sub ? SUBS[sub] : [];
+    let left = 42;
+    for (const [id, , w] of MENUBAR) { if (id === open) break; left += w; }
+    return {
+      c, theme, open,
+      onPlayer: (this.props.screen || 'player') === 'player',
+      onMain: this.props.screen === 'main',
+      barLabel: this.props.screen === 'main' ? 'P2P Edu' : 'บทที่ 3 — [ชื่อบทเรียน] · P2P Edu',
+      openLabel: MENUBAR.find((m) => m[0] === open)[1],
+      hits: MENUBAR.map(([id, label, w]) => ({ label, w, on: id === open, pick: () => this.setState({ open: id, sub: null }) })),
+      menuLeft: left,
+      items,
+      hasSub: subRows.length > 0,
+      subTop,
+      subItems: subRows.map((r) => r === '-' ? { isSep: true, isItem: false } : { isSep: false, isItem: true, d: r.d, label: r.label, key: r.key || '', check: !!r.check, pick: r.pick || (() => {}) })
+    };
+  }
+}
+</script>
+</body>
+</html>

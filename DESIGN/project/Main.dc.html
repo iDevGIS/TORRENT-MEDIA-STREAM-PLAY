@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>P2P Edu — บทเรียนของฉัน</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+button{font:inherit}
+input::placeholder{color:#8A93A3}
+input:focus{outline:none}
+button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2px}
+.btn{cursor:pointer;transition:transform .12s,filter .12s,box-shadow .12s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+.nav:hover{background:rgba(127,127,127,.10)}
+.lcard{transition:transform .18s,box-shadow .18s}
+.lcard:hover{transform:translateY(-3px)}
+.cmd:focus-within{box-shadow:0 0 0 3px rgba(124,132,245,.35)}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; overflow: hidden; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: {{font}}" lang="{{lang}}">
+  <dc-import name="WindowBar" theme="{{theme}}" os="{{os}}" lang="{{lang}}" label="P2P Edu" hint-size="1280px,40px"></dc-import>
+
+  <div style="flex: 1; min-height: 0; display: flex">
+
+    <aside style="width: 248px; flex-shrink: 0; box-sizing: border-box; padding: 18px 14px 14px; background: {{c.side}}; border-right: 1px solid {{c.line}}; display: flex; flex-direction: column; gap: 2px" aria-label="{{t.menu}}">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 2px 8px 20px">
+        <span style="width: 38px; height: 38px; border-radius: 11px; background: {{c.primary}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: {{c.glowSm}}">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.logo}}"></path></svg>
+        </span>
+        <span style="display: flex; flex-direction: column; gap: 1px">
+          <strong style="font-size: 16px; font-weight: 800; letter-spacing: -0.3px">P2P Edu</strong>
+          <span style="font-size: 11px; color: {{c.dim}}">{{t.tagline}}</span>
+        </span>
+      </div>
+
+      <span style="padding: 4px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{c.faint}}">{{t.secLib}}</span>
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+        <a class="nav" href="{{n.href}}" aria-current="{{n.current}}" style="display: flex; align-items: center; gap: 11px; height: 42px; padding: 0 8px; border-radius: 11px; background: {{n.bg}}; color: {{n.ink}}; text-decoration: none; font-size: 14px; font-weight: {{n.weight}}; box-shadow: {{n.shadow}}">
+          <span style="width: 28px; height: 28px; border-radius: 8px; background: {{n.tile}}; color: {{n.iconInk}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+          </span>
+          <span style="flex: 1">{{n.label}}</span>
+          <span style="font-size: 12px; color: {{c.dim}}; font-family: 'Geist Mono', monospace">{{n.count}}</span>
+        </a>
+      </sc-for>
+
+      <span style="padding: 18px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{c.faint}}">{{t.secTeacher}}</span>
+      <a class="nav" href="#" style="display: flex; align-items: center; gap: 11px; height: 42px; padding: 0 8px; border-radius: 11px; color: {{c.dim}}; text-decoration: none; font-size: 14px">
+        <span style="width: 28px; height: 28px; border-radius: 8px; background: {{c.tile}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.publish}}"></path></svg></span>
+        <span style="flex: 1">{{t.publish}}</span>
+        <span style="font-size: 10px; font-weight: 600; padding: 3px 7px; border-radius: 999px; background: {{c.tile}}; color: {{c.dim}}">{{t.soon}}</span>
+      </a>
+
+      <span style="flex: 1"></span>
+
+      <div style="padding: 14px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadowSm}}; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <span style="position: relative; width: 8px; height: 8px; border-radius: 50%; background: {{c.green}}; box-shadow: 0 0 0 4px {{c.greenRing}}" aria-hidden="true"></span>
+          <strong style="font-size: 13px; font-weight: 600">{{t.online}}</strong>
+          <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: {{c.dim}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.users}}"></path></svg>{{t.peers}}</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <div style="display: flex; align-items: center; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px"><span style="width: 22px; height: 22px; border-radius: 6px; background: {{c.accentSoft}}; color: {{c.link}}; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.down}}"></path></svg></span>3.4 MB/s</div>
+          <div style="display: flex; align-items: center; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px"><span style="width: 22px; height: 22px; border-radius: 6px; background: {{c.greenSoft}}; color: {{c.greenInk}}; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.up}}"></path></svg></span>220 KB/s</div>
+        </div>
+      </div>
+      <div style="margin-top: 6px; position: relative; display: flex; align-items: center; gap: 4px">
+        <a class="nav" href="#" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 11px; height: 40px; padding: 0 8px; border-radius: 11px; color: {{c.text}}; text-decoration: none; font-size: 14px">
+          <span style="width: 28px; height: 28px; border-radius: 8px; background: {{c.tile}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.settings}}"></path></svg></span>
+          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.settings}}</span>
+        </a>
+        <button type="button" class="btn" onClick="{{toggleLang}}" aria-haspopup="menu" aria-expanded="{{langOpen}}" aria-label="{{t.lang}}: {{langName}}" title="{{t.lang}}" style="height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{langBtnBg}}; color: {{c.text}}; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; flex-shrink: 0">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.globe}}"></path></svg>
+          {{langCode}}
+        </button>
+        <sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}">
+          <div role="menu" aria-label="{{t.lang}}" style="position: absolute; left: 0; right: 0; bottom: 44px; box-sizing: border-box; padding: 6px; border-radius: 14px; background: {{c.card2}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadow}}; z-index: 5">
+            <div style="padding: 6px 8px 8px; font-size: 11px; font-weight: 600; letter-spacing: .3px; color: {{c.faint}}">{{t.lang}}</div>
+            <sc-for list="{{langs}}" as="lg" hint-placeholder-count="7">
+              <button type="button" class="nav" role="menuitemradio" aria-checked="{{lg.on}}" onClick="{{lg.pick}}" lang="{{lg.code}}" style="width: 100%; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 9px; background: {{lg.bg}}; color: {{c.text}}; font-size: 13px; text-align: left; cursor: pointer; font-family: {{lg.font}}">
+                <span style="width: 30px; height: 22px; border-radius: 6px; background: {{c.tile}}; color: {{c.dim}}; font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{lg.short}}</span>
+                <span style="flex: 1">{{lg.name}}</span>
+                <sc-if value="{{lg.on}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </aside>
+
+    <main style="flex: 1; min-width: 0; position: relative; box-sizing: border-box; padding: 24px 36px 28px; display: flex; flex-direction: column; gap: 24px" onDragOver="{{onDragOver}}" onDragLeave="{{onDragLeave}}" onDrop="{{onDrop}}">
+
+      <div style="display: flex; align-items: center; gap: 12px">
+        <div class="cmd" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 6px 0 14px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{cmdLine}}; box-shadow: {{c.shadowSm}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.link}}"></path></svg>
+          <label for="magnet" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{t.magnetLabel}}</label>
+          <input id="magnet" type="text" value="{{magnet}}" onChange="{{onMagnet}}" placeholder="{{t.cmdPh}}" spellcheck="false" style="flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: {{c.text}}; font: inherit; font-size: 14px">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}; padding: 3px 6px; border-radius: 6px; border: 1px solid {{c.line}}">Ctrl+V</span>
+          <a class="btn" href="{{playerHref}}" style="height: 36px; padding: 0 16px; border-radius: 10px; background: {{c.primary}}; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; box-shadow: {{c.glowSm}}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.arrow}}"></path></svg>
+            {{t.open}}
+          </a>
+        </div>
+        <button type="button" class="btn" onClick="{{showDrop}}" style="height: 48px; padding: 0 16px; border-radius: 14px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; box-shadow: {{c.shadowSm}}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.file}}"></path></svg>
+          {{t.openFile}}
+        </button>
+      </div>
+      <sc-if value="{{badMagnet}}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: -16px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{c.err}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{I.alert}}"></path></svg>{{t.bad}}</div>
+      </sc-if>
+
+      <section aria-label="{{t.resume}}" style="display: flex; gap: 28px; padding: 18px; border-radius: 22px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadow}}">
+        <a href="{{playerHref}}" aria-label="{{t.watch}}" style="position: relative; width: 384px; height: 216px; flex-shrink: 0; border-radius: 16px; overflow: hidden; background: {{c.hero}}; display: block">
+          <svg width="384" height="216" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" fill="none" stroke="{{c.heroInk}}" stroke-width=".6" stroke-linecap="round" opacity=".35" aria-hidden="true" style="position: absolute; inset: 0"><path d="{{motif}}"></path></svg>
+          <span style="position: absolute; left: 20px; bottom: 26px; font-size: 92px; font-weight: 800; line-height: .8; letter-spacing: -4px; color: {{c.heroInk}}">03</span>
+          <span style="position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(255,255,255,.94); color: #10131A; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,.35)"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 4.8v14.4L19 12z"></path></svg></span>
+          <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(0,0,0,.25)"><span style="display: block; height: 100%; width: 26%; background: {{c.accentBright}}"></span></span>
+        </a>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding-right: 8px">
+          <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; letter-spacing: .3px; color: {{c.link}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.recent}}"></path></svg>{{t.resume}}</span>
+          <h1 style="margin: 0; font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -0.5px">{{heroTitle}}</h1>
+          <span style="font-size: 14px; color: {{c.dim}}">{{t.course}}</span>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="flex: 1; max-width: 280px; height: 6px; border-radius: 3px; background: {{c.track}}; overflow: hidden"><span style="display: block; height: 100%; width: 26%; border-radius: 3px; background: {{c.primary}}"></span></span>
+            <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{c.dim}}">12:40 / 48:15</span>
+          </div>
+          <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: {{c.amberSoft}}; color: {{c.amber}}; font-size: 12px; font-weight: 600">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.down}}"></path></svg>
+            {{t.heroChip}}
+          </span>
+          <div style="display: flex; gap: 10px; margin-top: 4px">
+            <a class="btn" href="{{playerHref}}" style="height: 46px; padding: 0 24px; border-radius: 13px; background: {{c.primary}}; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 9px; box-shadow: {{c.glow}}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>
+              {{t.watch}}
+            </a>
+            <button type="button" class="btn" style="height: 46px; padding: 0 18px; border-radius: 13px; border: 1px solid {{c.line}}; background: {{c.card2}}; color: {{c.text}}; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; box-shadow: {{c.shadowSm}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.tv}}"></path></svg>
+              {{t.castTv}}
+            </button>
+            <button type="button" class="btn" aria-label="{{t.more}}" title="{{t.more}}" style="width: 46px; height: 46px; border-radius: 13px; border: 1px solid {{c.line}}; background: {{c.card2}}; color: {{c.text}}; display: inline-flex; align-items: center; justify-content: center; box-shadow: {{c.shadowSm}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="18.5" cy="12" r="1.7"></circle></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 14px" aria-label="{{t.local}}">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.2px">{{t.local}}</h2>
+          <span style="flex: 1"></span>
+          <div style="display: flex; gap: 4px; padding: 3px; border-radius: 11px; background: {{c.tile}}" role="tablist" aria-label="{{t.filter}}">
+            <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+              <button type="button" class="btn" role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="height: 30px; padding: 0 12px; border-radius: 8px; border: 0; background: {{f.bg}}; color: {{f.ink}}; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; box-shadow: {{f.shadow}}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.d}}"></path></svg>
+                {{f.label}}
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+          <sc-for list="{{lessons}}" as="l" hint-placeholder-count="4">
+            <a class="lcard" href="{{playerHref}}" style="display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: {{c.card}}; border: 1px solid {{c.line}}; color: {{c.text}}; text-decoration: none; box-shadow: {{c.shadowSm}}">
+              <div style="position: relative; aspect-ratio: 16 / 9; background: {{l.tone}}; overflow: hidden">
+                <svg width="100%" height="100%" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" fill="none" stroke="{{l.ink}}" stroke-width=".7" stroke-linecap="round" opacity=".28" aria-hidden="true" style="position: absolute; inset: 0"><path d="{{motif}}"></path></svg>
+                <span style="position: absolute; left: 12px; bottom: 10px; font-size: 38px; font-weight: 800; line-height: .85; letter-spacing: -1.5px; color: {{l.ink}}">{{l.num}}</span>
+                <span style="position: absolute; left: 10px; top: 10px; width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,.9); color: {{l.badgeInk}}; display: flex; align-items: center; justify-content: center" title="{{l.status}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{l.d}}"></path></svg></span>
+                <span style="position: absolute; right: 10px; bottom: 10px; padding: 2px 7px; border-radius: 6px; background: rgba(10,12,16,.72); color: #FFFFFF; font-family: 'Geist Mono', monospace; font-size: 11px">{{l.dur}}</span>
+                <span style="position: absolute; left: 0; bottom: 0; height: 3px; width: {{l.watched}}%; background: {{c.accentBright}}"></span>
+              </div>
+              <div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px">
+                <strong style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.title}}</strong>
+                <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: {{l.chipInk}}">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{l.d}}"></path></svg>
+                  {{l.status}}
+                </span>
+              </div>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+
+      <sc-if value="{{dropping}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; inset: 14px; border-radius: 24px; border: 2px dashed {{c.accent}}; background: {{c.dropBg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px" role="status">
+          <span style="width: 76px; height: 76px; border-radius: 22px; background: {{c.primary}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: {{c.glow}}">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.down}}"></path></svg>
+          </span>
+          <strong style="font-size: 24px; font-weight: 700">{{t.drop}}</strong>
+          <span style="font-size: 14px; color: {{c.dim}}">{{t.dropSub}}</span>
+          <button type="button" class="btn" onClick="{{hideDrop}}" style="margin-top: 6px; height: 38px; padding: 0 16px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font-size: 13px">{{t.cancel}}</button>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"dropping":{"editor":"boolean","default":false},"lang":{"editor":"enum","options":["th","en","ja","ko","zh","vi","id"],"default":"th"},"langMenu":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
+const O = (cx, cy, r) => 'M' + (cx + r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 1 ' + (-2 * r) + ' 0a' + r + ' ' + r + ' 0 1 1 ' + (2 * r) + ' 0';
+const I = {
+  logo: O(5, 12, 2.5) + O(19, 5, 2.5) + O(19, 19, 2.5) + 'M7.3 10.9 16.7 6.1M7.3 13.1l9.4 4.8M19 7.5v9',
+  library: 'M4 4h6v7H4zM14 4h6v4h-6zM14 12h6v8h-6zM4 15h6v5H4z',
+  down: 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14',
+  up: 'M12 20V9M7.5 13.5 12 9l4.5 4.5M5 4.5h14',
+  share: 'M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4',
+  done: O(12, 12, 9) + 'M8 12.5l2.7 2.7L16 9.8',
+  pause: 'M9 6v12M15 6v12',
+  publish: 'M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM12 14V8M9.5 10.5 12 8l2.5 2.5M8 21h8',
+  settings: 'M4 7h9M17 7h3M4 17h3M11 17h9' + O(15, 7, 2) + O(9, 17, 2),
+  users: O(9, 8, 3.5) + 'M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14a5 5 0 0 1 3 6',
+  link: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',
+  file: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 18v-6M9.5 14.5 12 12l2.5 2.5',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  tv: 'M3 8V6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4M3.5 19.5h.01',
+  recent: 'M3.5 12a8.5 8.5 0 1 0 2.8-6.3L3.5 8.3M3.5 4v4.3h4.3M12 7.5V12l3 2',
+  alert: O(12, 12, 9) + 'M12 7.5v5.5M12 16.5h.01',
+  globe: O(12, 12, 9) + 'M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'
+};
+// Decorative network motif for thumbnails (nodes + links), in a 160x90 box.
+const MOTIF = 'M-5 70L30 48 62 62 96 30 128 44 170 14M30 48 40 12M62 62 70 100M96 30 112 -6M128 44 142 96M62 62 96 30'
+  + O(30, 48, 3) + O(62, 62, 3) + O(96, 30, 3) + O(128, 44, 3) + O(40, 12, 2) + O(142, 80, 2);
+
+const LANGS = [
+  ['th', 'ไทย', 'TH', "'Inter', 'Noto Sans Thai', system-ui, sans-serif"],
+  ['en', 'English', 'EN', "'Inter', system-ui, sans-serif"],
+  ['ja', '日本語', 'JA', "'Inter', 'Noto Sans JP', system-ui, sans-serif"],
+  ['ko', '한국어', 'KO', "'Inter', 'Noto Sans KR', system-ui, sans-serif"],
+  ['zh', '简体中文', 'ZH', "'Inter', 'Noto Sans SC', system-ui, sans-serif"],
+  ['vi', 'Tiếng Việt', 'VI', "'Inter', system-ui, sans-serif"],
+  ['id', 'Bahasa Indonesia', 'ID', "'Inter', system-ui, sans-serif"]
+];
+// UI strings for the main screen. The real app keeps these in Qt .ts files per language.
+const STR = {
+  th: { menu: 'เมนู', tagline: 'ห้องเรียนแบบแบ่งปัน', secLib: 'คลังของฉัน', navAll: 'บทเรียนทั้งหมด', navLoading: 'กำลังโหลด', navSharing: 'แชร์อยู่', navDone: 'ดูจบแล้ว', secTeacher: 'สำหรับครู', publish: 'แชร์บทเรียน', soon: 'เร็ว ๆ นี้', online: 'ออนไลน์', peers: '12 เพื่อน', settings: 'ตั้งค่า', lang: 'ภาษา', magnetLabel: 'ลิงก์ magnet', cmdPh: 'วางลิงก์ magnet ที่ครูส่งมา หรือลากไฟล์ .torrent มาวาง…', open: 'เปิด', openFile: 'เปิดไฟล์ .torrent', bad: 'ลิงก์นี้ยังไม่ใช่ magnet — ต้องขึ้นต้นด้วย magnet:?', resume: 'ดูต่อจากครั้งก่อน', lesson: 'บทที่ {n} — [ชื่อบทเรียน]', course: '[ชื่อคอร์ส] · [ชื่อครู]', heroChip: 'โหลดแล้ว 34% · ดูได้เลย ไม่ต้องรอ', watch: 'ดูต่อ', castTv: 'ส่งไปทีวี', more: 'ตัวเลือกเพิ่มเติม', local: 'บทเรียนในเครื่อง', filter: 'กรอง', fAll: 'ทั้งหมด', fLoading: 'กำลังโหลด', fSharing: 'แชร์อยู่', fPaused: 'หยุดไว้', sLoading: 'กำลังโหลด 34% · ดูได้แล้ว', sReady: 'พร้อมดู · แชร์ให้เพื่อนอยู่', sDone: 'ดูจบแล้ว · แชร์อยู่', sPaused: 'หยุดโหลดไว้', drop: 'ปล่อยไฟล์เพื่อเปิดบทเรียน', dropSub: 'รับไฟล์ .torrent · เริ่มเล่นได้ทันทีที่โหลดหัวไฟล์เสร็จ', cancel: 'ยกเลิก' },
+  en: { menu: 'Menu', tagline: 'Shared classroom', secLib: 'My library', navAll: 'All lessons', navLoading: 'Downloading', navSharing: 'Sharing', navDone: 'Watched', secTeacher: 'For teachers', publish: 'Share a lesson', soon: 'Soon', online: 'Online', peers: '12 peers', settings: 'Settings', lang: 'Language', magnetLabel: 'Magnet link', cmdPh: 'Paste the magnet link from your teacher, or drop a .torrent file…', open: 'Open', openFile: 'Open .torrent', bad: 'This isn’t a magnet link — it must start with magnet:?', resume: 'Continue watching', lesson: 'Lesson {n} — [Lesson title]', course: '[Course name] · [Teacher name]', heroChip: '34% downloaded · Watch now, no waiting', watch: 'Resume', castTv: 'Cast to TV', more: 'More options', local: 'Lessons on this computer', filter: 'Filter', fAll: 'All', fLoading: 'Downloading', fSharing: 'Sharing', fPaused: 'Paused', sLoading: 'Downloading 34% · Playable', sReady: 'Ready · Sharing with peers', sDone: 'Watched · Sharing', sPaused: 'Download paused', drop: 'Drop to open the lesson', dropSub: '.torrent files · Plays as soon as the start arrives', cancel: 'Cancel' },
+  ja: { menu: 'メニュー', tagline: '共有型クラスルーム', secLib: 'マイライブラリ', navAll: 'すべてのレッスン', navLoading: 'ダウンロード中', navSharing: '共有中', navDone: '視聴済み', secTeacher: '先生向け', publish: 'レッスンを共有', soon: '近日公開', online: 'オンライン', peers: '12人', settings: '設定', lang: '言語', magnetLabel: 'magnet リンク', cmdPh: '先生から届いた magnet リンクを貼り付け、または .torrent をドロップ…', open: '開く', openFile: '.torrent を開く', bad: 'magnet リンクではありません — magnet:? で始まる必要があります', resume: '続きから見る', lesson: 'レッスン {n} — [レッスン名]', course: '[コース名] · [先生の名前]', heroChip: '34% ダウンロード済み · 待たずに再生できます', watch: '続きを見る', castTv: 'テレビで再生', more: 'その他', local: 'このPCのレッスン', filter: '絞り込み', fAll: 'すべて', fLoading: 'ダウンロード中', fSharing: '共有中', fPaused: '一時停止', sLoading: 'ダウンロード中 34% · 再生可能', sReady: '視聴可能 · 共有中', sDone: '視聴済み · 共有中', sPaused: 'ダウンロード一時停止', drop: 'ドロップしてレッスンを開く', dropSub: '.torrent ファイルに対応 · 先頭が届けばすぐ再生', cancel: 'キャンセル' },
+  ko: { menu: '메뉴', tagline: '함께 나누는 교실', secLib: '내 보관함', navAll: '모든 강의', navLoading: '다운로드 중', navSharing: '공유 중', navDone: '시청 완료', secTeacher: '선생님용', publish: '강의 공유', soon: '곧 제공', online: '온라인', peers: '친구 12명', settings: '설정', lang: '언어', magnetLabel: 'magnet 링크', cmdPh: '선생님이 보낸 magnet 링크를 붙여넣거나 .torrent 파일을 끌어다 놓으세요…', open: '열기', openFile: '.torrent 열기', bad: 'magnet 링크가 아닙니다 — magnet:? 으로 시작해야 합니다', resume: '이어서 보기', lesson: '{n}강 — [강의 제목]', course: '[과정 이름] · [선생님 이름]', heroChip: '34% 다운로드됨 · 기다리지 않고 바로 재생', watch: '이어서 보기', castTv: 'TV로 보내기', more: '더 보기', local: '이 PC의 강의', filter: '필터', fAll: '전체', fLoading: '다운로드 중', fSharing: '공유 중', fPaused: '일시 정지', sLoading: '다운로드 중 34% · 재생 가능', sReady: '시청 가능 · 공유 중', sDone: '시청 완료 · 공유 중', sPaused: '다운로드 일시 정지', drop: '놓아서 강의 열기', dropSub: '.torrent 파일 지원 · 앞부분만 받으면 바로 재생', cancel: '취소' },
+  zh: { menu: '菜单', tagline: '共享课堂', secLib: '我的资料库', navAll: '全部课程', navLoading: '下载中', navSharing: '分享中', navDone: '已看完', secTeacher: '教师专区', publish: '分享课程', soon: '即将推出', online: '在线', peers: '12 位同学', settings: '设置', lang: '语言', magnetLabel: 'magnet 链接', cmdPh: '粘贴老师发来的 magnet 链接，或拖入 .torrent 文件…', open: '打开', openFile: '打开 .torrent', bad: '这不是 magnet 链接 — 需以 magnet:? 开头', resume: '继续观看', lesson: '第 {n} 课 — [课程标题]', course: '[课程名称] · [老师姓名]', heroChip: '已下载 34% · 无需等待即可观看', watch: '继续观看', castTv: '投屏到电视', more: '更多选项', local: '本机课程', filter: '筛选', fAll: '全部', fLoading: '下载中', fSharing: '分享中', fPaused: '已暂停', sLoading: '下载中 34% · 可观看', sReady: '可观看 · 正在分享', sDone: '已看完 · 分享中', sPaused: '已暂停下载', drop: '松开以打开课程', dropSub: '支持 .torrent 文件 · 开头下载完即可播放', cancel: '取消' },
+  vi: { menu: 'Menu', tagline: 'Lớp học chia sẻ', secLib: 'Thư viện của tôi', navAll: 'Tất cả bài học', navLoading: 'Đang tải', navSharing: 'Đang chia sẻ', navDone: 'Đã xem xong', secTeacher: 'Dành cho giáo viên', publish: 'Chia sẻ bài học', soon: 'Sắp có', online: 'Trực tuyến', peers: '12 bạn', settings: 'Cài đặt', lang: 'Ngôn ngữ', magnetLabel: 'Liên kết magnet', cmdPh: 'Dán liên kết magnet giáo viên gửi, hoặc kéo tệp .torrent vào đây…', open: 'Mở', openFile: 'Mở tệp .torrent', bad: 'Đây chưa phải liên kết magnet — phải bắt đầu bằng magnet:?', resume: 'Xem tiếp', lesson: 'Bài {n} — [Tên bài học]', course: '[Tên khóa học] · [Tên giáo viên]', heroChip: 'Đã tải 34% · Xem ngay, không cần chờ', watch: 'Xem tiếp', castTv: 'Truyền lên TV', more: 'Tùy chọn khác', local: 'Bài học trên máy', filter: 'Lọc', fAll: 'Tất cả', fLoading: 'Đang tải', fSharing: 'Đang chia sẻ', fPaused: 'Tạm dừng', sLoading: 'Đang tải 34% · Xem được', sReady: 'Sẵn sàng · Đang chia sẻ', sDone: 'Đã xem xong · Đang chia sẻ', sPaused: 'Đã tạm dừng tải', drop: 'Thả tệp để mở bài học', dropSub: 'Hỗ trợ tệp .torrent · Phát ngay khi tải xong phần đầu', cancel: 'Hủy' },
+  id: { menu: 'Menu', tagline: 'Kelas berbagi', secLib: 'Pustaka saya', navAll: 'Semua pelajaran', navLoading: 'Sedang diunduh', navSharing: 'Dibagikan', navDone: 'Selesai ditonton', secTeacher: 'Untuk guru', publish: 'Bagikan pelajaran', soon: 'Segera', online: 'Online', peers: '12 teman', settings: 'Pengaturan', lang: 'Bahasa', magnetLabel: 'Tautan magnet', cmdPh: 'Tempel tautan magnet dari guru, atau seret file .torrent ke sini…', open: 'Buka', openFile: 'Buka .torrent', bad: 'Ini bukan tautan magnet — harus diawali magnet:?', resume: 'Lanjutkan menonton', lesson: 'Pelajaran {n} — [Judul pelajaran]', course: '[Nama kursus] · [Nama guru]', heroChip: 'Terunduh 34% · Tonton sekarang tanpa menunggu', watch: 'Lanjutkan', castTv: 'Kirim ke TV', more: 'Opsi lainnya', local: 'Pelajaran di perangkat ini', filter: 'Saring', fAll: 'Semua', fLoading: 'Diunduh', fSharing: 'Dibagikan', fPaused: 'Dijeda', sLoading: 'Mengunduh 34% · Bisa ditonton', sReady: 'Siap ditonton · Dibagikan', sDone: 'Selesai · Dibagikan', sPaused: 'Unduhan dijeda', drop: 'Lepaskan untuk membuka pelajaran', dropSub: 'File .torrent · Langsung diputar setelah bagian awal terunduh', cancel: 'Batal' }
+};
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const T = {
+      light: {
+        bg: '#F3F4F7', side: '#FAFAFC', card: '#FFFFFF', card2: '#FFFFFF', tile: '#EDEFF4', line: '#E4E7ED',
+        text: '#0E1116', dim: '#5B6372', faint: '#6B7383', accent: '#4F5BD5', accentBright: '#6C77F0', accentSoft: '#ECEEFC', link: '#3B47C2',
+        primary: 'linear-gradient(180deg, #6470EA 0%, #4A55CF 100%)',
+        glow: '0 8px 22px rgba(79,91,213,.38), inset 0 1px 0 rgba(255,255,255,.28)',
+        glowSm: '0 4px 12px rgba(79,91,213,.32), inset 0 1px 0 rgba(255,255,255,.28)',
+        shadow: '0 1px 2px rgba(14,17,22,.04), 0 12px 32px rgba(14,17,22,.07)',
+        shadowSm: '0 1px 2px rgba(14,17,22,.05), 0 3px 10px rgba(14,17,22,.04)',
+        green: '#1E9E5A', greenRing: 'rgba(30,158,90,.16)', greenSoft: '#E3F5EA', greenInk: '#146B3B',
+        amber: '#8F5400', amberSoft: '#FFF0D6', track: '#E6E8EE', err: '#B42318', dropBg: 'rgba(236,238,252,.96)',
+        hero: '#C9CFFF', heroInk: '#26306E',
+        tones: ['#C9CFFF', '#FFD9BD', '#BFE8D3', '#E3D2F7'], inks: ['#26306E', '#6B3A12', '#174A33', '#4A2A6E'],
+        navOn: '#FFFFFF', navOnShadow: '0 1px 2px rgba(14,17,22,.06), 0 2px 8px rgba(14,17,22,.05)'
+      },
+      dark: {
+        bg: '#0B0D12', side: '#0F1218', card: '#151922', card2: '#1B2029', tile: '#1E232D', line: 'rgba(255,255,255,.07)',
+        text: '#F1F3F7', dim: '#9CA4B3', faint: '#8A93A3', accent: '#8B93FF', accentBright: '#9EA5FF', accentSoft: '#232853', link: '#B4B9FF',
+        primary: 'linear-gradient(180deg, #8F97FF 0%, #6E77EE 100%)',
+        glow: '0 8px 26px rgba(124,132,245,.40), inset 0 1px 0 rgba(255,255,255,.25)',
+        glowSm: '0 4px 14px rgba(124,132,245,.34), inset 0 1px 0 rgba(255,255,255,.25)',
+        shadow: '0 1px 0 rgba(255,255,255,.04) inset, 0 16px 40px rgba(0,0,0,.35)',
+        shadowSm: '0 1px 0 rgba(255,255,255,.04) inset, 0 4px 14px rgba(0,0,0,.25)',
+        green: '#5FD39A', greenRing: 'rgba(95,211,154,.18)', greenSoft: '#173326', greenInk: '#7EE2AE',
+        amber: '#F5B64A', amberSoft: '#33270F', track: '#262B36', err: '#FFB4A8', dropBg: 'rgba(18,21,40,.96)',
+        hero: '#262C66', heroInk: '#C7CCFF',
+        tones: ['#262C66', '#4A2F1C', '#163A2C', '#35244D'], inks: ['#C7CCFF', '#FFD2AE', '#A6E8C7', '#DCC6FA'],
+        navOn: '#1B2029', navOnShadow: '0 1px 0 rgba(255,255,255,.05) inset, 0 2px 8px rgba(0,0,0,.3)'
+      }
+    };
+    const c = T[theme];
+    const s = this.state || {};
+    const m = (s.magnet || '').trim();
+    const bad = m.length > 0 && !m.startsWith('magnet:?');
+    const dropping = s.dropping !== undefined ? s.dropping : !!this.props.dropping;
+    const filter = s.filter || 'all';
+    const lang = s.lang || this.props.lang || 'th';
+    const L = STR[lang] || STR.th;
+    const LG = LANGS.find((x) => x[0] === lang) || LANGS[0];
+    const langOpen = s.langOpen !== undefined ? s.langOpen : !!this.props.langMenu;
+    const title = (n) => L.lesson.replace('{n}', n);
+    const ST = {
+      loading: { d: I.down, chipInk: c.amber, badgeInk: '#8F5400' },
+      sharing: { d: I.share, chipInk: c.greenInk, badgeInk: '#146B3B' },
+      done: { d: I.done, chipInk: c.dim, badgeInk: '#3A4150' },
+      paused: { d: I.pause, chipInk: c.dim, badgeInk: '#3A4150' }
+    };
+    const all = [
+      { num: '03', title: title(3), dur: '48:15', status: L.sLoading, watched: 26, k: 'loading' },
+      { num: '02', title: title(2), dur: '41:02', status: L.sReady, watched: 0, k: 'sharing' },
+      { num: '01', title: title(1), dur: '36:47', status: L.sDone, watched: 100, k: 'sharing' },
+      { num: '04', title: title(4), dur: '52:10', status: L.sPaused, watched: 0, k: 'paused' }
+    ].map((l, i) => ({ ...l, ...ST[l.k], tone: c.tones[i], ink: c.inks[i] }));
+    const FIL = [['all', L.fAll, I.library], ['loading', L.fLoading, I.down], ['sharing', L.fSharing, I.share], ['paused', L.fPaused, I.pause]];
+    const NAV = [
+      { label: L.navAll, d: I.library, count: '4', on: true },
+      { label: L.navLoading, d: I.down, count: '1' },
+      { label: L.navSharing, d: I.share, count: '2' },
+      { label: L.navDone, d: I.done, count: '1' }
+    ];
+    return {
+      c, I, theme, motif: MOTIF,
+      t: L, lang, font: LG[3], langCode: LG[2], langName: LG[1], langOpen,
+      heroTitle: title(3),
+      langBtnBg: langOpen ? c.tile : c.card,
+      langs: LANGS.map(([code, name, short, font]) => ({ code, name, short, font, on: code === lang, bg: code === lang ? c.accentSoft : 'transparent', pick: () => this.setState({ lang: code, langOpen: false }) })),
+      toggleLang: () => this.setState({ langOpen: !langOpen }),
+      os: this.props.os === 'mac' ? 'mac' : 'windows',
+      playerHref: theme === 'dark' ? 'PlayerDark.dc.html' : 'Player.dc.html',
+      nav: NAV.map((n) => ({
+        ...n, href: '#', current: n.on ? 'page' : 'false',
+        bg: n.on ? c.navOn : 'transparent', shadow: n.on ? c.navOnShadow : 'none',
+        ink: n.on ? c.text : c.text, weight: n.on ? 600 : 500,
+        tile: n.on ? c.accentSoft : c.tile, iconInk: n.on ? c.link : c.dim
+      })),
+      magnet: s.magnet || '',
+      badMagnet: bad,
+      cmdLine: bad ? c.err : c.line,
+      filters: FIL.map(([id, label, d]) => ({ label, d, on: id === filter, bg: id === filter ? c.card : 'transparent', ink: id === filter ? c.text : c.dim, shadow: id === filter ? c.shadowSm : 'none', pick: () => this.setState({ filter: id }) })),
+      lessons: filter === 'all' ? all : all.filter((l) => l.k === filter),
+      dropping,
+      onMagnet: (e) => this.setState({ magnet: e.target.value }),
+      showDrop: () => this.setState({ dropping: true }),
+      hideDrop: () => this.setState({ dropping: false }),
+      onDragOver: (e) => { e.preventDefault(); if (!dropping) this.setState({ dropping: true }); },
+      onDragLeave: (e) => { if (e.currentTarget === e.target) this.setState({ dropping: false }); },
+      onDrop: (e) => { e.preventDefault(); this.setState({ dropping: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

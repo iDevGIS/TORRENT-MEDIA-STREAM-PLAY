@@ -1,0 +1,127 @@
+import QtQuick
+import QtQuick.Controls.Basic
+import QtQuick.Dialogs
+import QtQuick.Window
+
+ApplicationWindow {
+    id: win
+    width: 1280
+    height: 800
+    minimumWidth: 960
+    minimumHeight: 620
+    visible: true
+    title: backend.page === "player" && backend.current.name ? backend.current.name + " — " + appName : appName
+    color: Theme.bg
+    font.family: Theme.font
+
+    property bool trayAvailable: false
+    signal hiddenToTray()
+
+    Binding { target: Theme; property: "dark"; value: backend.dark }
+    Binding { target: Theme; property: "lang"; value: backend.lang }
+
+    // Called from Python right before quitting.
+    function saveAndStop() {
+        if (playerLoader.item)
+            playerLoader.item.saveAndStop()
+    }
+
+    onClosing: (close) => {
+        if (trayAvailable && backend.closeToTray) {
+            close.accepted = false
+            if (win.visibility === Window.FullScreen)
+                win.showNormal()
+            win.hide()
+            win.hiddenToTray()
+        } else {
+            close.accepted = false
+            backend.requestQuit()
+        }
+    }
+
+    LibraryPage {
+        id: library
+        anchors.fill: parent
+        visible: backend.page === "library"
+        onOpenTorrentFile: fileDialog.open()
+    }
+
+    Loader {
+        id: playerLoader
+        anchors.fill: parent
+        active: backend.page === "player"
+        sourceComponent: PlayerPage {
+            appWindow: win
+        }
+    }
+
+    FileDialog {
+        id: fileDialog
+        title: qsTr("Open a .torrent file")
+        nameFilters: [qsTr("Torrent files (*.torrent)")]
+        onAccepted: {
+            const err = backend.openSource(selectedFile.toString())
+            if (err) toast.show("error", library.errorText(err))
+        }
+    }
+
+    // Drop a .torrent (or a magnet link as text) anywhere in the window.
+    DropArea {
+        id: drop
+        anchors.fill: parent
+        enabled: backend.page === "library"
+        keys: ["text/uri-list", "text/plain"]
+        onDropped: (ev) => {
+            let src = ""
+            if (ev.hasUrls && ev.urls.length) src = ev.urls[0].toString()
+            else if (ev.hasText) src = ev.text
+            const err = backend.openSource(src)
+            if (err) toast.show("error", library.errorText(err))
+            ev.acceptProposedAction()
+        }
+    }
+    Rectangle {
+        anchors.fill: parent
+        visible: drop.containsDrag
+        color: Theme.dark ? Qt.rgba(18/255, 21/255, 40/255, 0.96) : Qt.rgba(236/255, 238/255, 252/255, 0.96)
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 24
+            radius: 24
+            color: "transparent"
+            border.width: 2
+            border.color: Theme.accent
+            Column {
+                anchors.centerIn: parent
+                spacing: 14
+                Rectangle {
+                    width: 88; height: 88; radius: 26
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    color: Theme.card
+                    Icon { anchors.centerIn: parent; name: "file"; size: 40; color: Theme.accent }
+                }
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: qsTr("Drop to open")
+                    font.family: Theme.font; font.pixelSize: 24; font.weight: Font.DemiBold
+                    color: Theme.text
+                }
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: qsTr(".torrent files · Plays as soon as the start arrives")
+                    font.family: Theme.font; font.pixelSize: 14
+                    color: Theme.dim
+                }
+            }
+        }
+    }
+
+    Toast { id: toast }
+
+    Connections {
+        target: backend
+        function onToast(kind, text) {
+            toast.show(kind, text === "copied" ? qsTr("Link copied. Anyone with it can watch.") : text)
+        }
+    }
+}

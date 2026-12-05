@@ -1,0 +1,110 @@
+# Changelog
+
+All notable changes to TORRENT-MEDIA-STREAM-PLAY (formerly "P2P Edu") are listed here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/). The day-by-day log, with the reasons behind each decision,
+is in `บันทึกการทำงาน.md`.
+
+## [Unreleased]
+
+## [0.2.0] - 2026-12-06
+
+The app gets a new name, a details-and-files window, speed limits and a new icon.
+
+### Added
+- **Video details window** (`LessonDetails.qml`). Open it from the ⓘ button on a card, from the card menu, or from the hero. It shows:
+  - the percentage done, "x of y" and the time left
+  - eight stat tiles: download speed, upload speed, peers, shared with others, size, files, date added, watched
+  - where the files are saved, with an *Open folder* button
+- **File management.** The details window lists every file in the torrent with its own progress bar.
+  - Untick a file to skip it. The video file cannot be skipped.
+  - Copy the magnet link, pause or continue, or remove the video and choose whether to keep or delete its files. Deleting asks for confirmation.
+- **Speed limits** for download and upload, set separately. Click the *Online* card to choose a limit: none, 512 KB/s, or 1, 2, 5, 10 or 20 MB/s.
+  - The choice is remembered.
+  - When a limit is set, the card shows a "Limit ↓ … ↑ …" line.
+  - Computers on the same local network are never limited.
+- More detail on library cards: "21 MB of 44 MB · x left" while downloading, and "size · n files · shared x" when done.
+- Engine: `files()`, `set_file_wanted()`, `set_rate_limits()` / `rate_limits()`. The status now also reports downloaded bytes, ETA, files and location.
+- Test `test_files_skip_and_speed_limits`. The suite now has 6 tests.
+- Dev hooks: `P2PEDU_SCREENSHOT_WINDOW=1` grabs only the app window, and `P2PEDU_DEV_OPEN=details|limits` opens those panels at start.
+- Git repository, with `libmpv-2.dll` stored in Git LFS. `*.torrent` files and build output are ignored.
+
+### Changed
+- **New name.** The app is now shown as **TORRENT-MEDIA-STREAM-PLAY**, with the tagline *P2P Media Stream*. This applies to:
+  - the window title, sidebar and tray
+  - the `.exe` name and its version info
+  - The data and settings folder keeps the name `P2P Edu`, so existing libraries are not lost.
+- **Neutral wording everywhere.** 25 strings changed in all 7 languages:
+  - "lessons" became "videos"
+  - "classmates" became "peers"
+  - "For teachers" became "Publish"
+- **New app icon.** A ring of arriving pieces surrounds a raised violet glass play button whose three corners are peers. It is used for:
+  - the `.exe`, the window and the tray
+  - the sidebar header and the empty library screen
+  - The single source file is `app/p2pedu/qml/logo.svg`. Design options are on board 06 of the design canvas.
+- The status pill in the player was redesigned:
+  - a status dot with a halo
+  - speed and peer icons
+  - tabular figures, with a fixed width so the pill does not jump when the speed changes
+  - a softer border while the drawer is open
+
+### Fixed
+- Unticking a file no longer flips back for a moment. libtorrent applies file priorities asynchronously, so the engine now caches pending priorities.
+- The streamer no longer re-enables files that the user chose to skip.
+- The tick in the file list is now centred. The location path now uses consistent slashes.
+
+## [0.1.1] - 2026-12-05
+
+The first version of the real app, in `app/`. It is built with Python 3.12, PySide6 (QML), libtorrent 2.1.3 and libmpv.
+
+### Added
+- **Library**
+  - Open a video by pasting a magnet link, or by opening or dragging in a `.torrent` file.
+  - Live status cards, filters and a "Continue watching" hero.
+  - A right-click menu on each card: watch, open folder, copy magnet, pause, remove.
+- **Player** (libmpv inside QML)
+  - Starts playing while the video downloads, and seeking jumps to parts not downloaded yet.
+  - Play/pause, ±10 s, volume boost up to 200 % and playback speed.
+  - Subtitles: found inside the torrent or added from `.srt`, with adjustable size and delay.
+  - Audio track choice and audio delay.
+  - Screenshot, fullscreen with auto-hiding controls, and VLC-style shortcuts.
+  - Remembers where you stopped.
+  - A download panel with a piece map. The seek bar shows the parts already downloaded.
+- **Picture quality** (shortcut U):
+  - Sharp (`ewa_lanczossharp`)
+  - Smooth motion (interpolation synced to the display refresh rate)
+  - Hooks for FSR, NIS and FSRCNNX shaders, which load from `vendor/shaders/` when present
+- **Tray**
+  - Closing the window keeps sharing in the background.
+  - Tray menu: open, downloads folder, pause all sharing, quit.
+  - A notification when a download finishes.
+- **Resume data.** Videos come back after a restart and keep sharing, without re-hashing.
+- **Languages and themes.** 7 languages (en, th, ja, ko, zh, vi, id) and light, dark or system theme.
+- A Windows build with PyInstaller (onedir, about 284 MB), plus a log file in the data folder.
+- Tests (`pytest`):
+  - joining by magnet only
+  - byte-exact Range reads while downloading
+  - resume after a restart
+  - mpv playback and seeking over HTTP
+  - picture-quality modes
+
+### Fixed
+- libtorrent 2.x can report a piece as done before its data reaches the disk. The streamer now checks each piece's SHA-1 before serving it.
+- Several crashes and black screens in the libmpv/QML bridge:
+  - PySide objects being garbage-collected
+  - no render context set before `loadfile`
+  - the video drawn upside down
+  - errors at shutdown
+- A noisy "of null" log at exit, fixed by deleting the QML engine right after `app.exec()`.
+- "Continue watching" did not seek, because it waited for mpv to know the duration.
+
+## POC - 2026-12-05
+
+A prototype in `POC/` that proves streaming over BitTorrent works.
+- `p2p_core.py` is the engine: sequential download, head and tail piece deadlines, and a local HTTP server with Range support.
+- `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
+- `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
+
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/tag/v0.2.0
+[0.1.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/commits/main

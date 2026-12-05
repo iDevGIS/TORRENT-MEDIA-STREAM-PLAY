@@ -1,0 +1,363 @@
+"""
+Backend: the one QObject the QML talks to. Wraps the engine Library, keeps UI state
+(page, player phase, theme, language) and polls libtorrent on a timer.
+"""
+from __future__ import annotations
+
+
+from PySide6.QtCore import (Property, QObject, QSettings, Qt, QTimer, QUrl, Signal, Slot)
+from PySide6.QtGui import QDesktopServices, QGuiApplication
+
+import libtorrent as lt
+
+from . import __version__
+from .engine import Library, SourceError
+from .mpvitem import upscalers_available
+
+LANGUAGES = [
+    {"code": "th", "name": "ไทย", "short": "TH"},
+    {"code": "en", "name": "English", "short": "EN"},
+    {"code": "ja", "name": "日本語", "short": "JA"},
+    {"code": "ko", "name": "한국어", "short": "KO"},
+    {"code": "zh", "name": "简体中文", "short": "ZH"},
+    {"code": "vi", "name": "Tiếng Việt", "short": "VI"},
+    {"code": "id", "name": "Bahasa Indonesia", "short": "ID"},
+]
+LANG_CODES = [l["code"] for l in LANGUAGES]
+
+
+class Backend(QObject):
+    lessonsChanged = Signal()
+    totalsChanged = Signal()
+    pageChanged = Signal()
+    playerChanged = Signal()
+    themeChanged = Signal()
+    langChanged = Signal()
+    settingsChanged = Signal()
+    toast = Signal(str, str)                 # kind (info|error), text key or message
+    lessonFinished = Signal(str)             # name (tray notification)
+    showWindowRequested = Signal()
+    quitRequested = Signal()
+
+    def __init__(self, library: Library, settings: QSettings, set_language, parent=None):
+        super().__init__(parent)
+        self.lib = library
+        self.settings = settings
+        self._set_language = set_language
+        self._lessons: list[dict] = []
+        self._totals: dict = {"down": 0, "up": 0, "peers": 0, "paused": False}
+        self._page = "library"
+        self._lesson_id = ""
+        self._phase = "idle"         # idle | metadata | buffering | ready | error
+        self._stream_url = ""
+        self._segments: list = []
+        self._cells: list = []
+        self._current: dict = {}
+        self._resume_at = 0.0
+        self._subs_sent: set[str] = set()
+        self._theme = str(settings.value("theme", "system"))
+        self._lang = str(settings.value("lang", "")) or self._system_lang()
+        if self._lang not in LANG_CODES:
+            self._lang = "en"
+        self.lib.set_rate_limits(int(settings.value("downLimit", 0)), int(settings.value("upLimit", 0)))
+        hints = QGuiApplication.styleHints()
+        hints.colorSchemeChanged.connect(lambda *_: self.themeChanged.emit())
+
+        self._timer = QTimer(self)
+        self._timer.setInterval(500)
+        self._timer.timeout.connect(self._tick)
+        self._timer.start()
+        self._tick()
+
+    @staticmethod
+    def _system_lang() -> str:
+        from PySide6.QtCore import QLocale
+        return QLocale.system().name().split("_")[0].lower()
+
+    # -- polling ----------------------------------------------------------------
+    def _tick(self):
+        for kind, lid, detail in self.lib.poll():
+            if kind == "finished" and lid in self.lib.lessons:
+                self.lessonFinished.emit(self.lib.lessons[lid].name)
+            elif kind == "error":
+                self.toast.emit("error", detail)
+        self._lessons = self.lib.snapshot()
+        self.lessonsChanged.emit()
+        self._totals = self.lib.totals()
+        self.totalsChanged.emit()
+        if self._page == "player":
+            self._tick_player()
+
+    def _tick_player(self):
+        st = self.lib.streamer
+        lid = self._lesson_id
+        if st is None or lid not in self.lib.lessons:
+            return
+        changed = False
+        if not st.ready:
+            if st.has_metadata():
+                try:
+                    st.setup()
+                    st.serve()
+                    self._phase = "buffering"
+                except Exception as e:  # noqa: BLE001 - show any engine failure to the user
+                    self._phase = "error"
+                    self.toast.emit("error", str(e))
+            else:
+                self._phase = "metadata"
+            changed = True
+        elif not self._stream_url and st.head_ready():
+            self._stream_url = st.url or ""
+            self._phase = "ready"
+            changed = True
+        self._current = self.lib.status(lid)
+        if st.ready:
+            self._segments = st.segments()
+            self._cells = st.cells(100)
+            self._current["rushing"] = st.rush_piece >= 0
+        self.playerChanged.emit()
+
+    # -- properties ---------------------------------------------------------------
+    @Property(str, constant=True)
+    def version(self):
+        return __version__
+
+    @Property("QVariantList", notify=lessonsChanged)
+    def lessons(self):
+        return self._lessons
+
+    @Property("QVariantMap", notify=totalsChanged)
+    def totals(self):
+        return self._totals
+
+    @Property(str, notify=pageChanged)
+    def page(self):
+        return self._page
+
+    @Property(str, notify=playerChanged)
+    def lessonId(self):
+        return self._lesson_id
+
+    @Property(str, notify=playerChanged)
+    def phase(self):
+        return self._phase
+
+    @Property(str, notify=playerChanged)
+    def streamUrl(self):
+        return self._stream_url
+
+    @Property("QVariantList", notify=playerChanged)
+    def segments(self):
+        return self._segments
+
+    @Property("QVariantList", notify=playerChanged)
+    def cells(self):
+        return self._cells
+
+    @Property("QVariantMap", notify=playerChanged)
+    def current(self):
+        return self._current
+
+    @Property(float, notify=playerChanged)
+    def resumeAt(self):
+        return self._resume_at
+
+    @Property("QVariantList", constant=True)
+    def languages(self):
+        return LANGUAGES
+
+    def _get_theme(self):
+        return self._theme
+
+    def _set_theme(self, v):
+        if v in ("light", "dark", "system") and v != self._theme:
+            self._theme = v
+            self.settings.setValue("theme", v)
+            self.themeChanged.emit()
+
+    theme = Property(str, _get_theme, _set_theme, notify=themeChanged)
+
+    @Property(bool, notify=themeChanged)
+    def dark(self):
+        if self._theme == "system":
+            return QGuiApplication.styleHints().colorScheme() == Qt.ColorScheme.Dark
+        return self._theme == "dark"
+
+    def _get_lang(self):
+        return self._lang
+
+    def _set_lang(self, v):
+        if v in LANG_CODES and v != self._lang:
+            self._lang = v
+            self.settings.setValue("lang", v)
+            self._set_language(v)
+            self.langChanged.emit()
+
+    lang = Property(str, _get_lang, _set_lang, notify=langChanged)
+
+    def _get_close_to_tray(self):
+        return self.settings.value("closeToTray", True, type=bool)
+
+    def _set_close_to_tray(self, v):
+        self.settings.setValue("closeToTray", bool(v))
+        self.settingsChanged.emit()
+
+    closeToTray = Property(bool, _get_close_to_tray, _set_close_to_tray, notify=settingsChanged)
+
+    # -- picture quality (applied by MpvVideo, remembered here) ----------------------
+    @Property("QVariantList", constant=True)
+    def upscalers(self):
+        return upscalers_available()
+
+    def _get_upscale(self):
+        v = str(self.settings.value("upscale", "standard"))
+        return v if v in upscalers_available() else "standard"
+
+    def _set_upscale(self, v):
+        self.settings.setValue("upscale", str(v))
+        self.settingsChanged.emit()
+
+    upscale = Property(str, _get_upscale, _set_upscale, notify=settingsChanged)
+
+    def _get_smooth(self):
+        return self.settings.value("smoothMotion", False, type=bool)
+
+    def _set_smooth(self, v):
+        self.settings.setValue("smoothMotion", bool(v))
+        self.settingsChanged.emit()
+
+    smoothMotion = Property(bool, _get_smooth, _set_smooth, notify=settingsChanged)
+
+    @Property(str, constant=True)
+    def downloadDir(self):
+        return self.lib.download_dir
+
+    # -- opening lessons -----------------------------------------------------------
+    @Slot(str, result=str)
+    def openSource(self, text: str) -> str:
+        """Add a magnet / .torrent and start watching. Returns an error code or ''."""
+        src = text.strip()
+        if src.startswith("file:"):
+            src = QUrl(src).toLocalFile()
+        try:
+            lesson, _new = self.lib.add(src)
+        except SourceError as e:
+            return e.code
+        except Exception:  # noqa: BLE001
+            return "bad_torrent"
+        self.play(lesson.id)
+        return ""
+
+    @Slot(result=str)
+    def clipboardText(self) -> str:
+        return QGuiApplication.clipboard().text() or ""
+
+    @Slot(str)
+    def play(self, lid: str):
+        if lid not in self.lib.lessons:
+            return
+        st = self.lib.start_stream(lid)
+        lesson = self.lib.lessons[lid]
+        self._lesson_id = lid
+        self._stream_url = st.url if st.ready and st.head_ready() else ""
+        self._phase = "ready" if self._stream_url else "metadata"
+        near_end = lesson.duration and lesson.position > lesson.duration - 15
+        self._resume_at = 0.0 if (lesson.watched or near_end) else lesson.position
+        self._segments, self._cells = [], []
+        self._current = self.lib.status(lid)
+        self._page = "player"
+        self.pageChanged.emit()
+        self.playerChanged.emit()
+        self._tick_player()
+
+    @Slot(float, float)
+    def savePosition(self, position: float, duration: float):
+        if self._lesson_id:
+            self.lib.set_position(self._lesson_id, position, duration)
+
+    @Slot(float, float)
+    def leavePlayer(self, position: float, duration: float):
+        self.savePosition(position, duration)
+        self.lib.stop_stream()
+        self.lib.save_index()
+        self._lesson_id = ""
+        self._stream_url = ""
+        self._phase = "idle"
+        self._page = "library"
+        self.pageChanged.emit()
+        self.playerChanged.emit()
+
+    @Slot(result="QVariantList")
+    def subtitleFiles(self):
+        st = self.lib.streamer
+        return st.subtitle_paths() if st is not None else []
+
+    # -- lesson actions ------------------------------------------------------------
+    @Slot(str, bool)
+    def setPaused(self, lid: str, paused: bool):
+        self.lib.set_paused(lid, paused)
+        self._tick()
+
+    @Slot(str, bool)
+    def remove(self, lid: str, delete_files: bool):
+        self.lib.remove(lid, delete_files)
+        self._tick()
+
+    # -- lesson details: files and speed limits ---------------------------------------
+    @Slot(str, result="QVariantList")
+    def lessonFiles(self, lid: str):
+        return self.lib.files(lid) if lid in self.lib.lessons else []
+
+    @Slot(str, int, bool)
+    def setFileWanted(self, lid: str, index: int, wanted: bool):
+        self.lib.set_file_wanted(lid, index, wanted)
+        self._tick()
+
+    @Slot(int, int)
+    def setRateLimits(self, down: int, up: int):
+        """Bytes per second, 0 = no limit. Remembered across restarts."""
+        self.settings.setValue("downLimit", int(down))
+        self.settings.setValue("upLimit", int(up))
+        self.lib.set_rate_limits(down, up)
+        self._tick()
+
+    @Slot(str)
+    def openFolder(self, lid: str):
+        if lid in self.lib.lessons:
+            QDesktopServices.openUrl(QUrl.fromLocalFile(self.lib.folder_of(lid)))
+
+    @Slot(str)
+    def copyLink(self, lid: str):
+        h = self.lib.handles.get(lid)
+        lesson = self.lib.lessons.get(lid)
+        if h is None or lesson is None:
+            return
+        link = lesson.source if lesson.source.startswith("magnet:") else ""
+        if not link:
+            ti = h.torrent_file()
+            if ti is not None:
+                link = lt.make_magnet_uri(ti)
+        if link:
+            QGuiApplication.clipboard().setText(link)
+            self.toast.emit("info", "copied")
+
+    @Property(bool, notify=totalsChanged)
+    def allPaused(self):
+        return self.lib.all_paused
+
+    @Slot(bool)
+    def setAllPaused(self, paused: bool):
+        self.lib.set_all_paused(paused)
+        self._tick()
+
+    @Slot()
+    def openDownloads(self):
+        QDesktopServices.openUrl(QUrl.fromLocalFile(self.lib.download_dir))
+
+    @Slot()
+    def requestQuit(self):
+        self.quitRequested.emit()
+
+    @Slot()
+    def requestShow(self):
+        self.showWindowRequested.emit()

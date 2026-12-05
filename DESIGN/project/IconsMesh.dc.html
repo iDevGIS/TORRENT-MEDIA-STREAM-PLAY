@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Hex Orbit + mesh รอบปุ่ม play</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+button{font:inherit}
+</style>
+</helmet>
+<div style="width: 1280px; height: 920px; box-sizing: border-box; padding: 40px 48px; display: flex; flex-direction: column; gap: 22px; background: {{bg}}; color: {{text}}; font-family: Inter, 'Noto Sans Thai', system-ui, sans-serif">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em">Hex Orbit · mesh รอบปุ่ม play</h1>
+      <p style="margin: 0; font-size: 15px; color: {{dim}}">เปลี่ยนวงแหวนชิ้นส่วนเป็นเครือข่าย peer 6 จุด · J K = mesh ขนานขอบ, L M = mesh หมุน 30° มีเส้นส่งเข้าปุ่ม play · K M = มี peer กำลังเข้ามา</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: {{soft}}; color: {{accent}}; font-size: 14px; font-weight: 600; white-space: nowrap">
+      <img src="{{sel.url}}" alt="" style="width: 22px; height: 22px">
+      <span>เลือกอยู่: {{sel.letter}} · {{sel.name}}</span>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+    <sc-for list="{{icons}}" as="item" hint-placeholder-count="5">
+      <button type="button" onClick="{{ item.pick }}" aria-pressed="{{ item.selected }}" style="all: unset; cursor: pointer; box-sizing: border-box; height: 236px; padding: 20px; border-radius: 18px; background: {{card}}; border: 2px solid {{ item.border }}; box-shadow: {{ item.shadow }}; display: flex; gap: 20px; align-items: flex-start">
+        <img src="{{ item.url }}" alt="ไอคอนแบบ {{ item.name }}" style="width: 128px; height: 128px; flex: none">
+        <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 7px; background: {{soft}}; color: {{accent}}; font-size: 13px; font-weight: 700">{{ item.letter }}</span>
+            <span style="font-size: 18px; font-weight: 700">{{ item.name }}</span>
+          </div>
+          <span style="font-size: 13px; line-height: 1.45; color: {{dim}}">{{ item.desc }}</span>
+          <div style="display: flex; align-items: flex-end; gap: 12px; margin-top: 4px">
+            <img src="{{ item.url }}" alt="" style="width: 48px; height: 48px">
+            <img src="{{ item.url }}" alt="" style="width: 32px; height: 32px">
+            <img src="{{ item.url }}" alt="" style="width: 24px; height: 24px">
+            <img src="{{ item.url }}" alt="" style="width: 16px; height: 16px">
+          </div>
+        </div>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; gap: 18px; flex: 1; min-height: 0">
+    <div style="flex: 1; border-radius: 18px; overflow: hidden; border: 1px solid {{line}}; display: flex; flex-direction: column">
+      <div style="height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: #2563EB; color: #fff; font-size: 13px">
+        <img src="{{sel.url}}" alt="" style="width: 16px; height: 16px">
+        <span>TORRENT-MEDIA-STREAM-PLAY</span>
+        <span style="flex: 1"></span>
+        <span style="font-family: 'Geist Mono', monospace; opacity: .85">—   ▢   ✕</span>
+      </div>
+      <div style="flex: 1; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: {{card}}">
+        <img src="{{sel.url}}" alt="" style="width: 40px; height: 40px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 14px; font-weight: 700">TORRENT-MEDIA-STREAM-PLAY</span>
+          <span style="font-size: 12px; color: {{dim}}">P2P Media Stream</span>
+        </div>
+      </div>
+    </div>
+    <div style="flex: 1.4; border-radius: 18px; background: {{taskbar}}; border: 1px solid {{line}}; display: flex; align-items: center; justify-content: center; gap: 10px">
+      <span style="width: 36px; height: 36px; border-radius: 8px; background: {{ghost}}"></span>
+      <span style="width: 36px; height: 36px; border-radius: 8px; background: {{ghost}}"></span>
+      <span style="width: 36px; height: 36px; border-radius: 8px; background: {{ghost}}"></span>
+      <span style="width: 48px; height: 48px; border-radius: 10px; background: {{hover}}; display: inline-flex; align-items: center; justify-content: center; position: relative">
+        <img src="{{sel.url}}" alt="" style="width: 28px; height: 28px">
+        <span style="position: absolute; bottom: 3px; width: 16px; height: 3px; border-radius: 2px; background: {{accent}}"></span>
+      </span>
+      <span style="width: 36px; height: 36px; border-radius: 8px; background: {{ghost}}"></span>
+      <span style="width: 36px; height: 36px; border-radius: 8px; background: {{ghost}}"></span>
+      <span style="width: 1px; height: 28px; background: {{line}}; margin: 0 8px"></span>
+      <img src="{{sel.url}}" alt="" style="width: 16px; height: 16px">
+      <span style="font-size: 12px; color: {{dim}}; font-family: 'Geist Mono', monospace">tray</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":920}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: 'hexpeers' };
+  }
+  renderVals() {
+    const dark = (this.props.theme ?? 'light') === 'dark';
+    const t = dark
+      ? { bg: '#0B0D12', card: '#151922', line: 'rgba(255,255,255,0.08)', text: '#F1F3F7', dim: '#A3ABBA', accent: '#8B93FF', soft: '#232853', taskbar: '#1B1F29', ghost: '#2A303C', hover: '#2E3442' }
+      : { bg: '#F3F4F7', card: '#FFFFFF', line: '#E4E7ED', text: '#0E1116', dim: '#545C6B', accent: '#4F5BD5', soft: '#ECEEFC', taskbar: '#E9ECF2', ghost: '#CDD2DC', hover: '#DADFE8' };
+    const list = [
+      { id: 'hexorbit', letter: 'G', name: 'Hex Orbit (เดิม)', url: '/_blob/578ae0b7c8a4a2b304fe7c4cb30b2340', desc: 'ตัวที่เฮียเลือก: วงแหวนชิ้นส่วนล้อม ▶' },
+      { id: 'hexmeshring', letter: 'J', name: 'Hex Orbit Mesh', url: '/_blob/4e8b208026868ea91ede774c4ab3cdea', desc: 'peer 6 จุดตรงมุมหกเหลี่ยม ต่อกันเป็นวง + เส้นดาวด้านหลัง · เส้นขนานกับขอบ ดูแน่นกว่า' },
+      { id: 'hexjoin', letter: 'K', name: 'Hex Orbit Mesh · joining', url: '/_blob/bbbf5e14707473cdb2802d7f34c978a5', desc: 'แบบ J แต่ peer 2 ตัวยังกำลังต่อเข้ามา (วงกลวง เส้นประ)' },
+      { id: 'hexpeers', letter: 'L', name: 'Hex Peers', url: '/_blob/8a2be932ec67f7479f85287f4158b0db', desc: 'วง peer หมุน 30° ไม่ทับแนวขอบ แต่ละจุดมีเส้นส่งเข้า ▶ = ทุกเครื่องช่วยกันส่งวิดีโอ · โปร่งสุด' },
+      { id: 'hexpeersjoin', letter: 'M', name: 'Hex Peers · joining', url: '/_blob/e2cddeb4385045f315cfbeb74d381fb7', desc: 'แบบ L แต่ peer 2 ตัวยังกำลังต่อเข้ามา · เล่าเรื่อง "ยังโหลดไม่ครบก็ดูได้"' },
+    ];
+    const picked = this.state.picked;
+    const icons = list.map((x) => ({
+      ...x,
+      selected: x.id === picked,
+      border: x.id === picked ? t.accent : t.line,
+      shadow: x.id === picked ? (dark ? '0 0 0 4px rgba(139,147,255,0.18)' : '0 0 0 4px rgba(79,91,213,0.12)') : 'none',
+      pick: () => this.setState({ picked: x.id }),
+    }));
+    const sel = icons.find((x) => x.selected) || icons[0];
+    return { ...t, icons, sel };
+  }
+}
+</script>
+</body>
+</html>

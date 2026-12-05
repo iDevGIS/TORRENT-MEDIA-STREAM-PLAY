@@ -1,0 +1,157 @@
+import QtQuick
+import QtQuick.Controls.Basic
+import QtQuick.Layouts
+
+Rectangle {
+    id: card
+    property var lesson
+    property int tone: 0
+    property string statusText: ""
+    property string statusIcon: "down"
+    signal detailsRequested()
+    implicitHeight: col.implicitHeight + 24
+    radius: 16
+    color: Theme.card
+    border.color: hover.hovered ? Theme.accent : Theme.line
+    border.width: 1
+
+    HoverHandler { id: hover }
+    TapHandler {
+        acceptedButtons: Qt.RightButton
+        onTapped: menu.popup()
+    }
+
+    ColumnLayout {
+        id: col
+        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
+        spacing: 10
+        Thumb {
+            Layout.fillWidth: true
+            lesson: card.lesson
+            tone: card.tone
+            onClicked: backend.play(card.lesson.id)
+        }
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 6
+            Text {
+                Layout.fillWidth: true
+                text: card.lesson.name
+                font.family: Theme.font; font.pixelSize: 14; font.weight: Font.DemiBold
+                color: Theme.text
+                elide: Text.ElideRight
+                maximumLineCount: 2
+                wrapMode: Text.Wrap
+            }
+            AppButton {
+                kind: "ghost"; compact: true
+                implicitWidth: 30; implicitHeight: 30
+                iconName: "info"
+                Accessible.name: qsTr("Details and files")
+                ToolTip.visible: hovered; ToolTip.delay: 500; ToolTip.text: qsTr("Details and files")
+                onClicked: card.detailsRequested()
+            }
+            AppButton {
+                kind: "ghost"; compact: true
+                implicitWidth: 30; implicitHeight: 30
+                iconName: "more"
+                Accessible.name: qsTr("More options")
+                onClicked: menu.popup()
+            }
+        }
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 6
+            Icon {
+                name: card.statusIcon; size: 14
+                color: card.lesson.state === "seeding" ? Theme.green : card.lesson.state === "error" ? Theme.err
+                     : card.lesson.state === "paused" ? Theme.amber : Theme.accent
+            }
+            Text {
+                Layout.fillWidth: true
+                text: card.statusText
+                font.family: Theme.font; font.pixelSize: 12
+                color: card.lesson.state === "error" ? Theme.err : Theme.dim
+                elide: Text.ElideRight
+            }
+            Text {
+                text: card.lesson.state === "downloading" ? "↓ " + Theme.rate(card.lesson.down)
+                    : card.lesson.up > 0 ? "↑ " + Theme.rate(card.lesson.up) : ""
+                font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
+                font.features: { "tnum": 1 }
+            }
+        }
+        Text {
+            Layout.fillWidth: true
+            Layout.topMargin: -4
+            visible: card.lesson.size > 0
+            text: card.lesson.progress < 1
+                  ? qsTr("%1 of %2").arg(Theme.bytes(card.lesson.done)).arg(Theme.bytes(card.lesson.size))
+                    + (card.lesson.eta >= 0 ? " · " + qsTr("%1 left").arg(Theme.time(card.lesson.eta)) : "")
+                  : Theme.bytes(card.lesson.size) + " · " + qsTr("%n file(s)", "", card.lesson.files)
+                    + (card.lesson.uploaded > 0 ? " · " + qsTr("shared %1").arg(Theme.bytes(card.lesson.uploaded)) : "")
+            font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
+            font.features: { "tnum": 1 }
+            elide: Text.ElideRight
+        }
+        Rectangle {
+            Layout.fillWidth: true
+            height: 4; radius: 2
+            color: Theme.track
+            visible: card.lesson.progress < 1
+            Rectangle {
+                height: parent.height; radius: 2
+                width: parent.width * card.lesson.progress
+                color: card.lesson.state === "paused" ? Theme.amberDot : Theme.accent
+            }
+        }
+    }
+
+    StyledMenu {
+        id: menu
+        StyledMenuItem { iconName: "play"; text: qsTr("Watch"); onTriggered: backend.play(card.lesson.id) }
+        StyledMenuItem { iconName: "info"; text: qsTr("Details and files"); onTriggered: card.detailsRequested() }
+        StyledMenuItem { iconName: "folder"; text: qsTr("Open folder"); onTriggered: backend.openFolder(card.lesson.id) }
+        StyledMenuItem { iconName: "link"; text: qsTr("Copy magnet link"); onTriggered: backend.copyLink(card.lesson.id) }
+        MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
+        StyledMenuItem {
+            iconName: card.lesson.state === "paused" ? "share" : "pause"
+            text: card.lesson.state === "paused" ? qsTr("Continue") : (card.lesson.progress >= 1 ? qsTr("Pause sharing") : qsTr("Pause download"))
+            onTriggered: backend.setPaused(card.lesson.id, card.lesson.state !== "paused")
+        }
+        MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
+        StyledMenuItem { iconName: "close"; text: qsTr("Remove from library"); onTriggered: backend.remove(card.lesson.id, false) }
+        StyledMenuItem { iconName: "trash"; danger: true; text: qsTr("Remove and delete files"); onTriggered: confirmDelete.open() }
+    }
+
+    Dialog {
+        id: confirmDelete
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        modal: true
+        width: 420
+        padding: 22
+        title: ""
+        background: Rectangle { radius: 18; color: Theme.pop; border.color: Theme.line }
+        contentItem: ColumnLayout {
+            spacing: 12
+            Text { text: qsTr("Delete this video?"); font.family: Theme.font; font.pixelSize: 18; font.weight: Font.Bold; color: Theme.text }
+            Text {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                text: qsTr("“%1” will be deleted from this computer and you stop sharing it.").arg(card.lesson.name)
+                font.family: Theme.font; font.pixelSize: 14; color: Theme.dim
+            }
+            RowLayout {
+                Layout.topMargin: 8
+                Layout.alignment: Qt.AlignRight
+                spacing: 8
+                AppButton { kind: "soft"; compact: true; text: qsTr("Cancel"); onClicked: confirmDelete.close() }
+                AppButton {
+                    kind: "primary"; compact: true; iconName: "trash"; text: qsTr("Delete")
+                    onClicked: { confirmDelete.close(); backend.remove(card.lesson.id, true) }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Component · แถบหน้าต่าง</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Sans+KR:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="height: 40px; display: flex; align-items: center; background: {{c.bg}}; color: {{c.text}}; border-bottom: 1px solid {{c.line}}; font-family: 'Inter', 'Noto Sans Thai', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', system-ui, sans-serif; font-size: 12px; user-select: none" lang="{{lang}}">
+  <sc-if value="{{mac}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; gap: 8px; padding: 0 14px; width: 76px; box-sizing: border-box" aria-hidden="true">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span>
+    </div>
+  </sc-if>
+  <sc-if value="{{win}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; align-items: center; gap: 8px; padding: 0 12px 0 14px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.3 10.9 16.7 6.1M7.3 13.1l9.4 4.8M19 7.5v9"></path></svg>
+    </div>
+  </sc-if>
+  <sc-if value="{{showMenus}}" hint-placeholder-val="{{ true }}">
+    <nav aria-label="{{a.menu}}" style="display: flex; align-items: center; height: 40px">
+      <sc-for list="{{menus}}" as="mn" hint-placeholder-count="8">
+        <span style="width: {{mn.w}}; padding: {{mn.pad}}; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; background: {{mn.bg}}; color: {{mn.ink}}; font-size: 12px">{{mn.label}}</span>
+      </sc-for>
+    </nav>
+  </sc-if>
+  <span style="flex: 1; min-width: 0; padding: 0 12px; color: {{titleInk}}; text-align: {{align}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500">{{label}}</span>
+  <sc-if value="{{mac}}" hint-placeholder-val="{{ false }}">
+    <span style="width: 76px"></span>
+  </sc-if>
+  <sc-if value="{{win}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex">
+      <button type="button" aria-label="{{a.min}}" style="width: 46px; height: 40px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5h10" stroke="currentColor"></path></svg></button>
+      <button type="button" aria-label="{{a.max}}" style="width: 46px; height: 40px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="9" height="9" stroke="currentColor"></rect></svg></button>
+      <button type="button" aria-label="{{a.close}}" style="width: 46px; height: 40px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 10M10 0 0 10" stroke="currentColor"></path></svg></button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"label":{"editor":null,"default":"P2P Edu"},"open":{"editor":"enum","options":["none","file","play","audio","subs","video","tools","view","help"],"default":"none"},"menus":{"editor":"boolean","default":true},"lang":{"editor":"enum","options":["th","en","ja","ko","zh","vi","id"],"default":"th"},"$preview":{"width":1280,"height":40}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      light: { bg: '#E9ECF1', line: '#D8DCE3', text: '#3A4150', dim: '#5A6272', strong: '#12151C', hi: '#D6DAE3', accent: '#4F5BD5' },
+      dark: { bg: '#0A0C10', line: '#1C2028', text: '#A9B1BE', dim: '#8A93A3', strong: '#ECEEF2', hi: '#262B36', accent: '#8B93FF' }
+    };
+    const c = T[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const mac = this.props.os === 'mac';
+    const open = this.props.open || 'none';
+    const lang = this.props.lang || 'th';
+    // Thai widths are fixed so the AppMenu overlay lines up; other languages size to their text.
+    const W = { file: 46, play: 40, audio: 46, subs: 70, video: 40, tools: 68, view: 56, help: 62 };
+    const LBL = {
+      th: ['ไฟล์', 'เล่น', 'เสียง', 'คำบรรยาย', 'ภาพ', 'เครื่องมือ', 'มุมมอง', 'ช่วยเหลือ'],
+      en: ['File', 'Playback', 'Audio', 'Subtitles', 'Video', 'Tools', 'View', 'Help'],
+      ja: ['ファイル', '再生', 'オーディオ', '字幕', 'ビデオ', 'ツール', '表示', 'ヘルプ'],
+      ko: ['파일', '재생', '오디오', '자막', '비디오', '도구', '보기', '도움말'],
+      zh: ['文件', '播放', '音频', '字幕', '视频', '工具', '视图', '帮助'],
+      vi: ['Tệp', 'Phát', 'Âm thanh', 'Phụ đề', 'Video', 'Công cụ', 'Xem', 'Trợ giúp'],
+      id: ['Berkas', 'Putar', 'Audio', 'Subtitle', 'Video', 'Alat', 'Tampilan', 'Bantuan']
+    };
+    const A = {
+      th: { menu: 'เมนูโปรแกรม', min: 'ย่อหน้าต่าง', max: 'ขยายหน้าต่าง', close: 'ปิดหน้าต่าง' },
+      en: { menu: 'App menu', min: 'Minimize', max: 'Maximize', close: 'Close' },
+      ja: { menu: 'アプリメニュー', min: '最小化', max: '最大化', close: '閉じる' },
+      ko: { menu: '앱 메뉴', min: '최소화', max: '최대화', close: '닫기' },
+      zh: { menu: '应用菜单', min: '最小化', max: '最大化', close: '关闭' },
+      vi: { menu: 'Menu ứng dụng', min: 'Thu nhỏ', max: 'Phóng to', close: 'Đóng' },
+      id: { menu: 'Menu aplikasi', min: 'Perkecil', max: 'Perbesar', close: 'Tutup' }
+    };
+    const ids = ['file', 'play', 'audio', 'subs', 'video', 'tools', 'view', 'help'];
+    const labels = LBL[lang] || LBL.th;
+    const fixed = !LBL[lang] || lang === 'th';
+    const MENUS = ids.map((id, i) => [id, labels[i], W[id]]);
+    const showMenus = !mac && this.props.menus !== false;
+    return {
+      c, mac, win: !mac, showMenus, lang, a: A[lang] || A.th,
+      align: mac || showMenus ? 'center' : 'left',
+      titleInk: showMenus ? c.dim : c.text,
+      label: this.props.label ?? 'P2P Edu',
+      menus: MENUS.map(([id, label, w]) => ({ label, w: fixed ? w + 'px' : 'auto', pad: fixed ? '0' : '0 9px', bg: id === open ? c.hi : 'transparent', ink: id === open ? c.strong : c.text }))
+    };
+  }
+}
+</script>
+</body>
+</html>
