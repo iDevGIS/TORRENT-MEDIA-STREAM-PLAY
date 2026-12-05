@@ -57,12 +57,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
             <span style="width: 96px; height: 96px; border-radius: 28px; background: #1A1E27; border: 1px solid #2A2F3A; color: #8B93FF; display: flex; align-items: center; justify-content: center">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"></path><path d="M3 12a8 8 0 0 1 8 8"></path><path d="M3 16a4 4 0 0 1 4 4"></path><circle cx="3.5" cy="19.5" r="1" fill="currentColor"></circle></svg>
             </span>
-            <strong style="font-size: 22px; font-weight: 600">Playing on {{castName}}</strong>
+            <strong style="font-size: 22px; font-weight: 600">{{castTitle}}</strong>
+            <sc-if value="{{castPin}}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 13px; color: #A9B1BE">Type the code shown on the TV. Only the first time: the pairing is remembered.</span>
+              <span style="display: inline-flex; align-items: center; gap: 8px">
+                <span style="width: 140px; height: 40px; box-sizing: border-box; border-radius: 10px; background: #1A1E27; border: 1px solid #8B93FF; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 18px; letter-spacing: 4px; color: #ECEEF2">4821</span>
+                <span style="height: 40px; padding: 0 18px; border-radius: 10px; background: linear-gradient(#8F97FF, #6E77EE); color: #FFFFFF; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center">Pair</span>
+              </span>
+            </sc-if>
+            <sc-if value="{{castPlaying}}" hint-placeholder-val="{{ true }}">
             <span style="max-width: 460px; font-size: 13px; line-height: 1.6; color: #A9B1BE">The TV pulls the video straight from this computer over Wi-Fi. Use the controls below as a remote · Keep the app open until you finish</span>
             <span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: #1A1E27; border: 1px solid #2A2F3A; font-size: 12px; color: #C9CED8">{{castType}} · Subtitles: {{castSubNote}}</span>
+            </sc-if>
             <button type="button" class="cbtn" onClick="{{stopCast}}" style="margin-top: 4px; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #ECEEF2; font-size: 13px">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
-              Stop casting and play here
+              {{castStopLabel}}
             </button>
           </div>
         </sc-if>
@@ -361,7 +370,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"menu":{"editor":"enum","options":["none","subs","audio","speed","settings","cast"],"default":"none"},"casting":{"editor":"enum","options":["none","living","bed","atv"],"default":"none"},"drawer":{"editor":"boolean","default":false},"full":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"menu":{"editor":"enum","options":["none","subs","audio","speed","settings","cast"],"default":"none"},"casting":{"editor":"enum","options":["none","living","bed","atv","atvpin"],"default":"none"},"drawer":{"editor":"boolean","default":false},"full":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
 const TOTAL = 2895;
 const MB = 1240;
 function mergeRanges(rs) {
@@ -432,12 +441,13 @@ class Component extends DCLogic {
     const drawer = !!this.get('drawer', 'drawer', false);
     const castId = this.get('casting', 'casting', 'none');
     const casting = castId !== 'none';
+    const castPin = castId === 'atvpin';   // AirPlay asks for a code the first time
     const TVS = [
       { id: 'living', name: 'Living room TV', type: 'Chromecast', note: 'Chromecast · Sends subtitles too', subs: 'sent along' },
-      { id: 'bed', name: 'Bedroom smart TV', type: 'DLNA', note: 'Smart TV (DLNA) · Subtitles depend on model', subs: 'depends on TV model' },
-      { id: 'atv', name: 'Apple TV', type: 'AirPlay', note: 'AirPlay · Sends subtitles too', subs: 'sent along' }
+      { id: 'bed', name: 'Bedroom smart TV', type: 'Smart TV (DLNA)', note: 'Smart TV (DLNA) · Subtitles depend on the TV', subs: 'sent along' },
+      { id: 'atv', name: 'Apple TV', type: 'AirPlay', note: 'AirPlay · Asks for a code the first time · No subtitles', subs: 'not supported' }
     ];
-    const tv = TVS.find((t) => t.id === castId);
+    const tv = TVS.find((t) => t.id === (castPin ? 'atv' : castId));
     // Full screen: controls float over the video, always in the dark palette.
     const k = full ? { ...T.dark, bar: 'rgba(12,14,19,.88)', barLine: 'rgba(255,255,255,.08)' } : c;
     const setMenu = (m) => () => this.setState({ menu: menu === m ? 'none' : m });
@@ -487,6 +497,9 @@ class Component extends DCLogic {
       showBigPlay: !s.playing && !buffering && menu === 'none' && !casting,
       casting, notCasting: !casting,
       castName: tv ? tv.name : '',
+      castPin, castPlaying: casting && !castPin,
+      castTitle: tv ? (castPin ? 'Pair with ' + tv.name : 'Playing on ' + tv.name) : '',
+      castStopLabel: castPin ? 'Cancel' : 'Stop casting and play here',
       castType: tv ? tv.type : '',
       castSubNote: tv ? (s.sub === 'off' ? 'off' : tv.subs) : '',
       menuCast: menu === 'cast',

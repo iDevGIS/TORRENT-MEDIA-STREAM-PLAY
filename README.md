@@ -33,6 +33,8 @@ a source, so the more people watch a video, the faster it reaches the next perso
   - A details window shows size, speed, peers, amount shared and the files in the torrent.
   - Skip the files you don't need, then pause, continue or remove a video (keeping or deleting its files).
 - **Speed limits** for download and upload, set separately. Computers on the same LAN are never limited. **Don’t upload (0 B/s)** turns sharing off for everyone, LAN included.
+- **Cast to TV**: DLNA smart TVs, Chromecast and AirPlay on the same Wi-Fi. The TV pulls the video from your computer
+  while it downloads, and the player becomes the remote. Picked subtitles go along to DLNA TVs and Chromecast.
 - **Keeps sharing from the tray** after you close the window, and picks everything up again after a restart.
 - **7 languages** (English, Thai, Japanese, Korean, Chinese, Vietnamese, Indonesian), with light, dark and system themes.
 
@@ -52,6 +54,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 <td width="50%" valign="top"><img src="docs/screenshots/limits.png" alt="Speed limits"><br><b>Speed limits.</b> Separate download and upload limits, or don’t upload at all. Computers on the same LAN are never limited.</td>
 </tr>
 <tr>
+<td width="50%" valign="top"><img src="docs/screenshots/cast.jpg" alt="Cast to TV"><br><b>Cast to TV.</b> Finds DLNA TVs, Chromecast and AirPlay on your Wi-Fi. The TV pulls the video from your computer, and the player becomes its remote.</td>
 <td width="50%" valign="top"><img src="docs/screenshots/light-th.png" alt="7 languages, light and dark"><br><b>7 languages, light and dark.</b> Here in Thai with the light theme. It follows your system's language and theme until you pick one.</td>
 </tr>
 </table>
@@ -84,7 +87,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 10 passed
+python -m pytest -q                 # offline tests: must print 13 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).
@@ -111,7 +114,6 @@ To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/
 
 - Publish from the app: create a torrent from your own video and start sharing it
 - Single instance, plus `magnet:` and `.torrent` file associations
-- Cast to a TV (Chromecast, DLNA, AirPlay)
 - A signed catalog: a JSON list of magnets that a publisher can update
 - **macOS build (coming soon)**, an installer, and code signing
 - Web seeds and browser viewers (WebTorrent / WebRTC hybrid peers)

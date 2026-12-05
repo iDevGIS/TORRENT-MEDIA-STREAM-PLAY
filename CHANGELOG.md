@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Cast to TV.** A Cast button in the player (or press C) finds TVs on the same Wi-Fi and plays the video on one,
+  while this computer stays the remote: play, pause, skip and seek, with the seek bar following the TV.
+  The TV pulls the video from this computer, so skipping ahead on the TV still loads that part first.
+  - **DLNA smart TVs** (most Samsung, LG, Sony, Panasonic and Philips TVs). Tested on a Samsung Q60 (2020).
+    A subtitle file you picked is offered to the TV; whether it shows depends on the TV.
+  - **Chromecast** (Default Media Receiver), with the picked SRT/VTT subtitle sent as WebVTT. Not yet tested on a device.
+  - **AirPlay** (Apple TV and AirPlay 2 TVs) with one-time pairing: type the code the TV shows. No subtitles.
+  - "Stop casting and play here" carries on in the app from where the TV was. A TV that never fetches the video
+    (usually Windows Firewall) is reported after 20 seconds.
+- New dependencies: pychromecast 14.1 and pyatv 0.18 (MIT). New tests: `tests/test_cast.py` (a fake DLNA TV).
+
 ## [1.1.0] - 2026-12-06
 
 ### Added

@@ -39,7 +39,9 @@ python -m PyInstaller p2pstream.spec --noconfirm   # -> dist/TORRENT-MEDIA-STREA
 - The spec drops Qt modules the app doesn't use (WebEngine, 3D, Multimedia, PDF, unused Controls styles,
   `opengl32sw`). Adding a new QML import or Qt module? Check `DROP` in `p2pstream.spec` first.
 - Dev screenshots: `P2PSTREAM_SCREENSHOT=out.png` (+ `P2PSTREAM_SCREENSHOT_WINDOW=1` to render the window itself,
-  so other windows on screen don't get in; not for the player) and `P2PSTREAM_DEV_OPEN=details|limits`.
+  so other windows on screen don't get in; not for the player) and `P2PSTREAM_DEV_OPEN=details|limits|play`.
+  Casting: `P2PSTREAM_DEV_SHOW=cast` opens the Cast menu, `P2PSTREAM_DEV_CAST=<part of a TV name or dlna>` casts
+  to it (`P2PSTREAM_DEV_CAST_LEAD` ms before the shot).
 - Display name `TORRENT-MEDIA-STREAM-PLAY` lives in `p2pstream/__init__.py` (`DISPLAY_NAME`, `TAGLINE`).
   `APP_NAME` / `ORG_NAME` ("P2P Stream Play") name the data, settings and downloads folders; changing them
   needs a migration (see `p2pstream/migrate.py`).
@@ -55,6 +57,8 @@ python -m PyInstaller p2pstream.spec --noconfirm   # -> dist/TORRENT-MEDIA-STREA
 | `p2pstream/engine/` | No Qt. `session.py` (libtorrent settings), `library.py` (videos, resume data, `library.json`), `streamer.py` (HTTP + Range while downloading) |
 | `p2pstream/mpvitem.py` | `MpvVideo` QML item: libmpv drawn through the OpenGL render API |
 | `p2pstream/backend.py` | The QObject the QML talks to (`backend` in QML) |
+| `p2pstream/cast/` | No Qt. Cast to TV: `CastManager`, `dlna.py` (SSDP + SOAP), `chromecast.py` (pychromecast), `airplay.py` (pyatv, pairing) |
+| `p2pstream/caster.py` | The QObject for casting (`caster` in QML), polls `CastManager` |
 | `p2pstream/tray.py` | System tray: open, downloads folder, pause all sharing, quit |
 | `p2pstream/app.py` | Entry point: forces Qt Quick onto OpenGL, loads translations, wires everything |
 | `p2pstream/qml/` | `Main`, `LibraryPage`, `LessonCard`, `Thumb`, `PlayerPage`, `SeekBar`, `Theme` (design colours), `Icons.js` |
@@ -62,6 +66,7 @@ python -m PyInstaller p2pstream.spec --noconfirm   # -> dist/TORRENT-MEDIA-STREA
 | `tools/translations.py` | The translation table (edit this, then run `tools/i18n.py`) |
 | `tools/seed_lesson.py` | Dev: share a test file as the first seeder and print a magnet with `x.pe=127.0.0.1:port` |
 | `tests/test_engine.py` | Offline E2E: magnet-only join, Range reads mid-download, resume after restart, mpv seeking ahead |
+| `tests/test_cast.py` | Casting against a fake DLNA TV, subtitle conversion, the no-pull (firewall) error |
 
 Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.resume`).
 Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Stream Play`. `P2PSTREAM_PROFILE=<dir>` runs with a throwaway profile;
@@ -89,6 +94,9 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   settings. LAN peers are not limited (libtorrent's local peer class). "Don't upload" (upLimit -1) keeps every
   peer choked, LAN included: no unchoke slots, no allowed-fast pieces, and the local peer class stops ignoring
   the slot count. Turning it off reconnects the torrents, since libtorrent never unchokes those peers again.
+- Cast to TV (`C`): DLNA, Chromecast and AirPlay (one-time PIN pairing). The player is the remote; "Stop casting
+  and play here" carries on locally from the TV's position. Subtitles: a picked external SRT/VTT goes along to
+  Chromecast (as WebVTT) and DLNA (SRT, `sec:CaptionInfoEx` for Samsung); none over AirPlay.
 - Keeps sharing after the window closes (tray), restarts seeding from resume data on launch.
 - 7 languages, light / dark / match system.
 

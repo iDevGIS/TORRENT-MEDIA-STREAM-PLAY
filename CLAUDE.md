@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 10 passed
+python -m pytest -q              # must print 13 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -61,6 +61,18 @@ python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRE
   so switching it off pauses and resumes each torrent to reconnect them.
 - Run one libtorrent session per app, on port **6881**. The first run triggers a Windows Firewall prompt.
 
+## Casting (`app/p2pstream/cast/`)
+`CastManager` (plain Python, threads) finds TVs and runs one session per cast on a worker thread; `caster.py`
+is the QObject the player polls. The TV pulls the video from `Streamer.serve_lan()`, a second server on the
+LAN address that routes to the TV (same random token, closed when casting stops), so piece rushing works for
+the TV's reads too. DLNA is our own SSDP + SOAP code (`dlna.py`); Chromecast uses pychromecast; AirPlay uses pyatv.
+- **Send SSDP from every local IPv4.** On Windows with Hyper-V/VPN adapters, a plain multicast M-SEARCH goes out
+  on the wrong adapter and finds nothing.
+- Chromecast: pass `stream_type=BUFFERED`, or the receiver treats the video as live and can't seek.
+- pyatv `play_url()` only returns when playback ends, so it runs as a task. Samsung TVs need AirPlay pairing (PIN).
+- A DLNA TV that reaches the end just reports `STOPPED`: after it has played, idle means ended.
+- Test casting against `tests/test_cast.py`'s fake TV. A real TV is only for a final check: don't change its volume.
+
 ## The prototype (`POC/`)
 This is the first Tk prototype, kept for reference (see `POC/README.md`). The app never imports from `POC/`;
 copy ideas across instead. `cd POC && python test_stream.py` must print `ALL TESTS PASSED`.
@@ -68,7 +80,6 @@ copy ideas across instead. `cd POC && python test_stream.py` must print `ALL TES
 ## Roadmap ideas
 - Publish from the app
 - A signed catalog (a JSON list of magnets)
-- Cast to a TV
 - An installer and code signing
 - A macOS build
 - Browser viewers via WebTorrent (WebRTC hybrid)

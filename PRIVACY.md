@@ -19,7 +19,7 @@ It does not check for updates, report crashes or count usage.
 | Thumbnails | `…\P2P Stream Play\thumbs\<id>.jpg` | One frame from each video you have played, shown on its library card. Deleted when you remove the video |
 | Resume data | `…\P2P Stream Play\resume\<id>.resume` | Download progress and the torrent's metadata, so a video restarts without the original `.torrent` file. It may also list the addresses of peers seen recently |
 | Log | `…\P2P Stream Play\p2pstream.log` | When the app starts, its version, and warnings and errors. These can include file paths and video names |
-| Settings | Registry: `HKEY_CURRENT_USER\Software\P2P Stream Play\P2P Stream Play` | Theme, language, picture modes, speed limits, the downloads folder and whether closing the window keeps the app in the tray |
+| Settings | Registry: `HKEY_CURRENT_USER\Software\P2P Stream Play\P2P Stream Play` | Theme, language, picture modes, speed limits, the downloads folder, whether closing the window keeps the app in the tray, and the pairing keys of AirPlay TVs you paired with (so they don't ask for a code again) |
 | Videos | `Videos\P2P Stream Play\` by default, or the folder you choose | The downloaded files, and any snapshots you take (`snapshot-<time>.png`) |
 
 macOS is coming soon. On macOS the same files will be in the standard Application Support folder and preferences.
@@ -59,12 +59,25 @@ being shared (until you pause or remove it, or quit the app):
 When a video is playing, the player reads it from a server on `127.0.0.1` (this computer only), behind a random,
 one-time address. It cannot be reached from other computers.
 
+**Cast to TV** (only when you open the Cast menu or cast):
+
+- **Looking for TVs:** the app sends discovery messages on your local network (SSDP for DLNA TVs, mDNS/Bonjour
+  for Chromecast and AirPlay). Every device on the same network can see that this computer is looking.
+  It reads each TV's name and model from the TV itself.
+- **While casting:** the app opens a second server on this computer's address on your local network, so the TV
+  can pull the video (and the subtitle file you picked, for Chromecast and DLNA). Its address has the same random,
+  one-time part, and it closes when you stop casting. The TV gets the video's file name as its title.
+  Anyone on your network who has that address could play the video while you cast.
+- **AirPlay pairing:** the first time, the TV shows a code that you type into the app. The pairing key the TV
+  returns is stored in the settings (see section 2).
+- Nothing is sent to Google, Apple or any other service by the app; the TV talks to its maker as it always does.
+
 If you do not want your IP address to be seen by others, use a VPN, or do not use BitTorrent.
 
 ## 5. Third parties
 
 The trackers, peers, DHT nodes and web seeds above are run by other people, not by us. They have their own
-practices, and we cannot control what they log. The app's components (libtorrent, libmpv, Qt) run on your
+practices, and we cannot control what they log. The app's components (libtorrent, libmpv, Qt, pychromecast, pyatv) run on your
 computer and do not send data anywhere other than what is described above.
 
 ## 6. Children

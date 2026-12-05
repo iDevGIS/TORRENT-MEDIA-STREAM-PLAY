@@ -17,6 +17,7 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from . import APP_NAME, DISPLAY_NAME, ORG_NAME, TAGLINE, __version__  # noqa: E402
 from .backend import Backend  # noqa: E402
+from .caster import Caster  # noqa: E402
 from .engine import Library, make_session  # noqa: E402
 from .migrate import OLD_NAME, migrate  # noqa: E402
 from .tray import Tray, logo_icon  # noqa: E402
@@ -122,7 +123,9 @@ def main(argv: list[str] | None = None) -> int:
     backend = Backend(library, settings, set_language)
     set_language(backend.lang)
 
+    caster = Caster(library, settings)
     engine.rootContext().setContextProperty("backend", backend)
+    engine.rootContext().setContextProperty("caster", caster)
     engine.rootContext().setContextProperty("appName", DISPLAY_NAME)
     engine.rootContext().setContextProperty("appTagline", TAGLINE)
     engine.addImportPath(os.path.join(PKG, "qml"))
@@ -148,7 +151,8 @@ def main(argv: list[str] | None = None) -> int:
         if quitting["done"]:
             return
         quitting["done"] = True
-        window.saveAndStop()                    # QML: save watch position, stop the player
+        window.saveAndStop()                    # QML: save watch position, stop the player (and the TV)
+        caster.stop()
         for item in window.findChildren(mpvitem.MpvVideo):
             item.shutdown()
         library.shutdown()
@@ -198,11 +202,22 @@ def main(argv: list[str] | None = None) -> int:
             obj = window.findChild(QObject, "player")
             if obj is not None:
                 QMetaObject.invokeMethod(obj, "devShow", Q_ARG("QVariant", os.environ["P2PSTREAM_DEV_SHOW"]))
+        def dev_cast():   # P2PSTREAM_DEV_CAST=<part of a TV name or kind>: cast the playing video to it
+            part = os.environ["P2PSTREAM_DEV_CAST"].lower()
+            dev = next((d for d in caster.mgr.devices() if part in (d["name"] + " " + d["kind"]).lower()), None)
+            obj = window.findChild(QObject, "player")
+            if dev is None or obj is None:
+                logging.getLogger("p2pstream").warning("dev cast: no TV matching %r", part)
+                return
+            QMetaObject.invokeMethod(obj, "devShow", Q_ARG("QVariant", "castTo:" + dev["id"]))
         delay = int(os.environ.get("P2PSTREAM_SCREENSHOT_DELAY", "2500"))
+        if os.environ.get("P2PSTREAM_DEV_CAST"):
+            caster.scan()
+            QTimer.singleShot(max(500, delay - int(os.environ.get("P2PSTREAM_DEV_CAST_LEAD", "8000"))), dev_cast)
         if os.environ.get("P2PSTREAM_DEV_OPEN"):
             QTimer.singleShot(max(500, delay - int(os.environ.get("P2PSTREAM_DEV_LEAD", "1200"))), dev_open)
         if os.environ.get("P2PSTREAM_DEV_SHOW"):
-            QTimer.singleShot(max(500, delay - 700), dev_show)
+            QTimer.singleShot(max(500, delay - int(os.environ.get("P2PSTREAM_DEV_SHOW_LEAD", "700"))), dev_show)
         QTimer.singleShot(delay, grab)
 
     code = app.exec()

@@ -24,6 +24,10 @@ mimetypes.add_type("video/x-matroska", ".mkv")
 mimetypes.add_type("video/webm", ".webm")
 mimetypes.add_type("video/mp2t", ".ts")
 
+# DLNA renderers (TVs) want these on the video response: byte seeks allowed, streaming transfer.
+DLNA_FEATURES = "DLNA.ORG_OP=01;DLNA.ORG_CI=0;DLNA.ORG_FLAGS=01700000000000000000000000000000"
+CAST_SUB_EXT = (".srt", ".vtt")   # subtitle formats a TV can be sent (as WebVTT or SRT)
+
 CHUNK = 256 * 1024
 HEAD_PIECES = 6
 TAIL_BYTES = 2 * 1024 * 1024  # the end of the file gets rushed too: the MP4/MOV `moov` and the MKV cues live there
@@ -45,6 +49,46 @@ def pick_video(fs) -> int:
     return max(videos or real, key=fs.file_size)
 
 
+def read_text(path: str) -> str:
+    """A subtitle file as text: UTF-8 (with or without BOM), else Thai Windows-874, else Latin-1."""
+    with open(path, "rb") as f:
+        raw = f.read()
+    for enc in ("utf-8-sig", "cp874"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            pass
+    return raw.decode("latin-1")
+
+
+def srt_to_vtt(text: str) -> str:
+    """SubRip to WebVTT: a header, and a dot instead of the comma in the times."""
+    import re
+    text = text.replace("\r\n", "\n").replace("\r", "\n").lstrip("\ufeff")
+    if text.startswith("WEBVTT"):
+        return text
+    text = re.sub(r"(\d{1,2}:\d{2}:\d{2}),(\d{3})", r"\1.\2", text)
+    return "WEBVTT\n\n" + text
+
+
+def vtt_to_srt(text: str) -> str:
+    """WebVTT to SubRip, for TVs that only read SRT: numbered cues, comma times, no header."""
+    import re
+    text = text.replace("\r\n", "\n").replace("\r", "\n").lstrip("\ufeff")
+    if not text.startswith("WEBVTT"):
+        return text
+    out = []
+    for block in re.split(r"\n\s*\n", text):
+        lines = [l for l in block.split("\n") if l.strip()]
+        for i, line in enumerate(lines):
+            if "-->" in line:
+                a, _, b = line.partition("-->")
+                fix = lambda s: re.sub(r"^(\d{2}:\d{2})\.", r"00:\1.", s.strip().split(" ")[0]).replace(".", ",")  # noqa: E731
+                out.append(f"{len(out) + 1}\n{fix(a)} --> {fix(b)}\n" + "\n".join(lines[i + 1:]))
+                break
+    return "\n\n".join(out) + "\n"
+
+
 class _QuietServer(ThreadingHTTPServer):
     daemon_threads = True
 
@@ -64,6 +108,11 @@ class Streamer:
         self.stopped = False
         self.httpd: ThreadingHTTPServer | None = None
         self.url: str | None = None
+        # Casting: a second server on the LAN address the TV can reach, and the subtitle sent along
+        self.lan_httpd: ThreadingHTTPServer | None = None
+        self.lan_url: str | None = None
+        self.lan_seen = 0.0           # time of the last request on the LAN server (the TV is pulling)
+        self.cast_sub: str | None = None
         self.rush_piece = -1          # piece the player is currently waiting for
         self._cache: OrderedDict[int, bytes] = OrderedDict()
         self._lock = threading.Lock()
@@ -302,10 +351,19 @@ class Streamer:
                 pos += n
 
     # -- HTTP -----------------------------------------------------------------
-    def serve(self, port: int = 0) -> str:
-        """Start the HTTP server. Returns the video URL (contains a random token)."""
+    def _paths(self) -> tuple[str, str]:
+        return f"/v/{self.token}/video" + os.path.splitext(self.name)[1].lower(), f"/s/{self.token}/sub"
+
+    def sub_urls(self, base: str) -> dict:
+        """URLs of the cast subtitle on the server at `base` (http://host:port): vtt and srt. Empty if none."""
+        if not self.cast_sub:
+            return {}
+        sub = self._paths()[1]
+        return {"vtt": f"{base}{sub}.vtt", "srt": f"{base}{sub}.srt"}
+
+    def _handler(self, lan: bool):
         st = self
-        video_path = f"/v/{self.token}/" + "video" + os.path.splitext(self.name)[1].lower()
+        video_path, sub_path = self._paths()
 
         class Handler(BaseHTTPRequestHandler):
             protocol_version = "HTTP/1.1"
@@ -320,7 +378,13 @@ class Streamer:
                 self._handle(head=False)
 
             def _handle(self, head: bool):
-                if self.path.split("?")[0] != video_path:
+                if lan:
+                    st.lan_seen = time.monotonic()
+                path = self.path.split("?")[0]
+                if path in (sub_path + ".vtt", sub_path + ".srt") and st.cast_sub:
+                    self._subtitle(head, path.endswith(".vtt"))
+                    return
+                if path != video_path:
                     self.send_error(404)
                     return
                 size = st.size
@@ -349,6 +413,13 @@ class Streamer:
                 self.send_header("Content-Type", st.mime)
                 self.send_header("Accept-Ranges", "bytes")
                 self.send_header("Content-Length", str(end - start + 1))
+                if lan:
+                    self.send_header("Access-Control-Allow-Origin", "*")
+                    self.send_header("transferMode.dlna.org", "Streaming")
+                    self.send_header("contentFeatures.dlna.org", DLNA_FEATURES)
+                    if self.headers.get("getcaptionInfo.sec") and st.cast_sub:
+                        # Samsung TVs ask for the subtitle URL this way
+                        self.send_header("CaptionInfo.sec", f"http://{self.headers.get('Host', '')}{sub_path}.srt")
                 self.end_headers()
                 if head:
                     return
@@ -358,14 +429,57 @@ class Streamer:
                 except (ConnectionError, OSError):
                     pass  # player seeked or closed
 
-        self.httpd = _QuietServer((self.host, port), Handler)
-        self.httpd.daemon_threads = True
-        threading.Thread(target=self.httpd.serve_forever, name="streamer-http", daemon=True).start()
-        self.url = f"http://{self.host}:{self.httpd.server_address[1]}{video_path}"
+            def _subtitle(self, head: bool, vtt: bool):
+                try:
+                    text = read_text(st.cast_sub)
+                except OSError:
+                    self.send_error(404)
+                    return
+                body = (srt_to_vtt(text) if vtt else vtt_to_srt(text)).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/vtt; charset=utf-8" if vtt else "text/srt; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.end_headers()
+                if not head:
+                    self.wfile.write(body)
+
+        return Handler
+
+    def _start(self, host: str, port: int, lan: bool) -> ThreadingHTTPServer:
+        httpd = _QuietServer((host, port), self._handler(lan))
+        httpd.daemon_threads = True
+        threading.Thread(target=httpd.serve_forever, name="streamer-http-lan" if lan else "streamer-http",
+                         daemon=True).start()
+        return httpd
+
+    def serve(self, port: int = 0) -> str:
+        """Start the HTTP server for the built-in player. Returns the video URL (contains a random token)."""
+        self.httpd = self._start(self.host, port, lan=False)
+        self.url = f"http://{self.host}:{self.httpd.server_address[1]}{self._paths()[0]}"
         return self.url
+
+    def serve_lan(self, ip: str, port: int = 0) -> str:
+        """Also serve the video on a LAN address, for a TV to pull while casting. Same random token.
+        Only one LAN server at a time; stop_lan() closes it when casting ends."""
+        if self.lan_httpd is not None and self.lan_httpd.server_address[0] != ip:
+            self.stop_lan()
+        if self.lan_httpd is None:
+            self.lan_httpd = self._start(ip, port, lan=True)
+            self.lan_seen = 0.0
+        self.lan_url = f"http://{ip}:{self.lan_httpd.server_address[1]}{self._paths()[0]}"
+        return self.lan_url
+
+    def stop_lan(self) -> None:
+        if self.lan_httpd is not None:
+            self.lan_httpd.shutdown()
+            self.lan_httpd.server_close()
+            self.lan_httpd = None
+            self.lan_url = None
 
     def stop(self) -> None:
         self.stopped = True
+        self.stop_lan()
         if self.httpd:
             self.httpd.shutdown()
             self.httpd.server_close()

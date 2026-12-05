@@ -440,6 +440,22 @@
    "h": 920,
    "title": "06d Orbit Mesh play · dark",
    "is_interactive": true
+  },
+  "PlayerCastPin.dc.html": {
+   "x": 14960,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "02i AirPlay · type the code the TV shows (first time only)",
+   "is_interactive": true
+  },
+  "PlayerCastPinDark.dc.html": {
+   "x": 13600,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "02i AirPlay pairing code · dark",
+   "is_interactive": true
   }
  },
  "order": [
@@ -454,6 +470,7 @@
   "PlayerMac.dc.html",
   "PlayerCast.dc.html",
   "PlayerCasting.dc.html",
+  "PlayerCastPin.dc.html",
   "MainDark.dc.html",
   "MainDropDark.dc.html",
   "PlayerDark.dc.html",
@@ -464,6 +481,7 @@
   "MainMacDark.dc.html",
   "PlayerCastDark.dc.html",
   "PlayerCastingDark.dc.html",
+  "PlayerCastPinDark.dc.html",
   "Tray.dc.html",
   "TrayMenu.dc.html",
   "TrayToast.dc.html",

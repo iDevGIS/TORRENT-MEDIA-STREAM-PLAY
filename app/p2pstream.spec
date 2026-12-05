@@ -3,7 +3,7 @@
 import os
 import sys
 
-from PyInstaller.utils.hooks import collect_dynamic_libs
+from PyInstaller.utils.hooks import collect_dynamic_libs, collect_submodules
 
 APP = os.path.abspath(SPECPATH)
 is_win = sys.platform == "win32"
@@ -22,7 +22,9 @@ a = Analysis(
     pathex=[APP],
     binaries=binaries,
     datas=datas,
-    hiddenimports=["p2pstream.mpvitem", "PySide6.QtSvg", "PySide6.QtQuickControls2", "PySide6.QtOpenGL"],
+    # cast/: pyatv and pychromecast import their protocol modules by name
+    hiddenimports=["p2pstream.mpvitem", "PySide6.QtSvg", "PySide6.QtQuickControls2", "PySide6.QtOpenGL"]
+    + collect_submodules("pyatv") + collect_submodules("pychromecast"),
     excludes=["tkinter", "PySide6.QtWebEngineCore", "PySide6.QtWebEngineQuick", "PySide6.Qt3DCore",
               "PySide6.QtCharts", "PySide6.QtDataVisualization", "PySide6.QtMultimedia", "PySide6.QtPdf",
               "PySide6.QtQuick3D", "pytest", "numpy", "PIL"],

@@ -14,6 +14,8 @@ Item {
     // Dev aid for screenshots (P2PSTREAM_DEV_SHOW): open one menu or the info panel.
     function devShow(what) {
         controlsShown = true
+        if (what === "cast") { openCast(); return }
+        if (what.startsWith("castTo:")) { startCast(what.slice(7)); return }
         if (what === "subs") subMenu.popup(subBtn, 0, -subMenu.implicitHeight - 8)
         else if (what === "audio") audioMenu.popup(audioBtn, 0, -audioMenu.implicitHeight - 8)
         else if (what === "speed") speedMenu.popup(speedBtn, 0, -speedMenu.implicitHeight - 8)
@@ -28,15 +30,65 @@ Item {
     readonly property bool ready: backend.phase === "ready"
 
     function saveAndStop() {
+        if (casting) { const p = caster.stop(); if (p > 1) video.seekTo(p) }
         if (video.position > 3) backend.captureThumb(video, true)
-        backend.savePosition(video.position, video.duration)
+        backend.savePosition(player.pos, player.dur)
         video.paused = true
     }
     function leave() {
         if (full) appWindow.showNormal()
+        const p = player.pos, d = player.dur
+        if (casting) caster.stop()
         // the card shows where you stopped (a dark frame is skipped and the old one kept)
         if (video.position > 3) backend.captureThumb(video, true)
-        backend.leavePlayer(video.position, video.duration)
+        backend.leavePlayer(p, d)
+    }
+
+    // ---- casting: the TV plays the video and this page is its remote (see caster.py)
+    readonly property bool casting: caster.active
+    readonly property real pos: casting ? caster.position : video.position
+    readonly property real dur: casting && caster.duration > 0 ? caster.duration : video.duration
+    readonly property bool isPaused: casting ? caster.state === "paused" : video.paused
+    function togglePlay() { if (casting) caster.togglePause(); else video.togglePause() }
+    function seekTo(s) { if (casting) caster.seek(s); else video.seekTo(s) }
+    function seekBy(d) { if (casting) caster.seekBy(d); else video.seekBy(d) }
+    function openCast() {
+        caster.scan()
+        castPopup.open()
+    }
+    function startCast(id) {
+        castPopup.close()
+        const t = selectedTrack("sub")      // a subtitle file you picked goes along to the TV
+        if (caster.start(id, video.position, t && t.external ? t.file : "")) video.paused = true
+    }
+    function stopCast() {
+        const p = caster.stop()
+        if (p > 1) video.seekTo(p)
+        video.paused = false
+    }
+    function castKindName(k) {
+        return k === "chromecast" ? "Chromecast" : k === "airplay" ? "AirPlay" : qsTr("Smart TV (DLNA)")
+    }
+    function castNote(d) {
+        if (d.kind === "chromecast") return qsTr("Chromecast · Sends subtitles too")
+        if (d.kind === "airplay") return d.needsPin ? qsTr("AirPlay · Asks for a code the first time · No subtitles")
+                                                    : qsTr("AirPlay · No subtitles")
+        return qsTr("Smart TV (DLNA) · Subtitles depend on the TV")
+    }
+    function castError(e) {
+        if (e === "no_pull") return qsTr("The TV couldn’t reach this computer. Allow %1 in Windows Firewall for private networks, and check the TV is on the same Wi-Fi.").arg(appName)
+        return qsTr("Casting stopped: %1").arg(e)
+    }
+    Connections {
+        target: caster
+        function onChanged() {
+            if (!caster.active || (caster.state !== "error" && caster.state !== "ended")) return
+            const ended = caster.state === "ended"
+            const msg = ended ? qsTr("Finished playing on %1.").arg(caster.deviceName) : player.castError(caster.error)
+            const p = caster.stop()
+            if (p > 1) video.seekTo(p)
+            backend.toast(ended ? "info" : "error", msg)
+        }
     }
     // First thumbnail: a frame a little way in (past the black or title frames at the start).
     readonly property real thumbAt: video.duration > 0 ? Math.max(4, Math.min(60, video.duration * 0.1)) : 1e9
@@ -111,7 +163,7 @@ Item {
                 Accessible.name: qsTr("Download details")
                 onClicked: player.drawer = !player.drawer
                 readonly property bool done: (player.cur.progress || 0) >= 1
-                readonly property color dot: done ? Theme.green : player.cur.state === "paused" ? Theme.amberDot : Theme.accent
+                readonly property color dot: player.casting ? Theme.accent : done ? Theme.green : player.cur.state === "paused" ? Theme.amberDot : Theme.accent
                 background: Rectangle {
                     radius: height / 2
                     color: player.drawer ? Theme.accentSoft : pill.hovered ? Theme.hover : Theme.card
@@ -132,7 +184,8 @@ Item {
                     Text {
                         Layout.leftMargin: 8
                         Layout.alignment: Qt.AlignVCenter
-                        text: pill.done ? ((backend.totals.upLimit || 0) < 0 ? qsTr("Downloaded · Not sharing") : qsTr("Downloaded · Sharing")) : qsTr("Downloaded %1%").arg(Math.floor((player.cur.progress || 0) * 100))
+                        text: player.casting ? qsTr("Playing on %1").arg(caster.deviceName)
+                            : pill.done ? ((backend.totals.upLimit || 0) < 0 ? qsTr("Downloaded · Not sharing") : qsTr("Downloaded · Sharing")) : qsTr("Downloaded %1%").arg(Math.floor((player.cur.progress || 0) * 100))
                         font.family: Theme.font; font.pixelSize: 13; font.weight: Font.Medium; color: Theme.text
                         font.features: { "tnum": 1 }
                     }
@@ -203,7 +256,7 @@ Item {
             hoverEnabled: true
             cursorShape: player.full && !player.controlsShown ? Qt.BlankCursor : Qt.ArrowCursor
             onPositionChanged: player.poke()
-            onClicked: { player.poke(); if (player.ready) video.togglePause() }
+            onClicked: { player.poke(); if (player.ready && !player.casting) video.togglePause() }
             onDoubleClicked: player.toggleFull()
         }
 
@@ -244,7 +297,7 @@ Item {
         // Seeking into a part that isn't downloaded yet
         Rectangle {
             anchors.centerIn: parent
-            visible: player.ready && video.buffering
+            visible: player.ready && video.buffering && !player.casting
             implicitWidth: bufRow.implicitWidth + 32
             height: 44; radius: 22
             color: Qt.rgba(0.07, 0.08, 0.1, 0.85)
@@ -264,7 +317,7 @@ Item {
         // Big play button while paused
         Rectangle {
             anchors.centerIn: parent
-            visible: player.ready && video.paused && !video.buffering
+            visible: player.ready && video.paused && !video.buffering && !player.casting
             width: 84; height: 84; radius: 42
             gradient: Gradient {
                 GradientStop { position: 0; color: Theme.primaryTop }
@@ -273,6 +326,122 @@ Item {
             layer.enabled: true
             layer.effect: MultiEffect { shadowEnabled: true; shadowColor: Theme.glow; shadowBlur: 1; autoPaddingEnabled: true }
             Icon { anchors.centerIn: parent; anchors.horizontalCenterOffset: 3; name: "play"; filled: true; size: 34; color: "white" }
+        }
+
+        // Casting: what the TV is doing (design board "Playing on TV")
+        Rectangle {
+            anchors.fill: parent
+            visible: player.casting
+            color: "#050608"
+            MouseArea { anchors.fill: parent }      // the video underneath is paused; clicks stay here
+            Column {
+                anchors.centerIn: parent
+                width: Math.min(480, parent.width - 48)
+                spacing: 14
+                Rectangle {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: 96; height: 96; radius: 28
+                    color: "#1A1E27"; border.color: "#2A2F3A"
+                    Icon { anchors.centerIn: parent; name: "tv"; size: 48; stroke: 1.6; color: "#8B93FF" }
+                    BusyIndicator {
+                        anchors.centerIn: parent; width: 120; height: 120
+                        running: visible
+                        visible: ["connecting", "buffering"].indexOf(caster.state) >= 0
+                        palette.dark: "#8B93FF"
+                    }
+                }
+                Text {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.Wrap
+                    text: caster.state === "connecting" ? qsTr("Connecting to %1…").arg(caster.deviceName)
+                        : caster.state === "pin" ? qsTr("Pair with %1").arg(caster.deviceName)
+                        : qsTr("Playing on %1").arg(caster.deviceName)
+                    font.family: Theme.font; font.pixelSize: 22; font.weight: Font.DemiBold; color: "#ECEEF2"
+                }
+                // One-time AirPlay pairing: the TV shows a code
+                Column {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    visible: caster.state === "pin"
+                    spacing: 10
+                    Text {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        text: caster.error === "wrong_pin" ? qsTr("That code didn’t match. Type the new code on the TV.")
+                                                           : qsTr("Type the code shown on the TV.")
+                        font.family: Theme.font; font.pixelSize: 13; color: caster.error === "wrong_pin" ? "#FFB4A8" : "#A9B1BE"
+                    }
+                    Row {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        spacing: 8
+                        TextField {
+                            id: pinField
+                            width: 140; height: 40
+                            horizontalAlignment: TextInput.AlignHCenter
+                            font.family: Theme.mono; font.pixelSize: 18; font.letterSpacing: 4
+                            color: "#ECEEF2"
+                            placeholderText: "0000"
+                            placeholderTextColor: "#4D5563"
+                            inputMethodHints: Qt.ImhDigitsOnly
+                            validator: RegularExpressionValidator { regularExpression: /[0-9]{0,8}/ }
+                            background: Rectangle { radius: 10; color: "#1A1E27"; border.color: pinField.activeFocus ? "#8B93FF" : "#2A2F3A" }
+                            onAccepted: if (text.length >= 4) { caster.sendPin(text); text = "" }
+                            onVisibleChanged: if (visible) forceActiveFocus()
+                        }
+                        AppButton {
+                            text: qsTr("Pair")
+                            enabled: pinField.text.length >= 4
+                            onClicked: { caster.sendPin(pinField.text); pinField.text = "" }
+                        }
+                    }
+                }
+                Text {
+                    width: parent.width
+                    visible: caster.state !== "pin"
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.Wrap
+                    lineHeight: 1.3
+                    text: caster.state === "buffering" ? qsTr("The TV is loading the video. Parts that aren’t downloaded yet load first.")
+                        : qsTr("The TV pulls the video straight from this computer over Wi-Fi. Use the controls below as a remote. Keep the app open until you finish.")
+                    font.family: Theme.font; font.pixelSize: 13; color: "#A9B1BE"
+                }
+                Rectangle {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    visible: caster.state !== "pin" && caster.state !== "connecting"
+                    implicitWidth: chipText.implicitWidth + 24; height: 26; radius: 13
+                    color: "#1A1E27"; border.color: "#2A2F3A"
+                    Text {
+                        id: chipText
+                        anchors.centerIn: parent
+                        text: player.castKindName(caster.kind) + " · "
+                              + (caster.subtitles ? qsTr("Subtitles: sent along")
+                                 : caster.kind === "airplay" ? qsTr("Subtitles: not supported") : qsTr("Subtitles: off"))
+                        font.family: Theme.font; font.pixelSize: 12; color: "#C9CED8"
+                    }
+                }
+                AbstractButton {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    implicitHeight: 40
+                    leftPadding: 16; rightPadding: 16
+                    hoverEnabled: true
+                    onClicked: player.stopCast()
+                    background: Rectangle { radius: 10; color: parent.hovered ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.06); border.color: Qt.rgba(1, 1, 1, 0.2) }
+                    contentItem: Item {
+                        implicitWidth: stopRow.implicitWidth
+                        implicitHeight: stopRow.implicitHeight
+                        Row {
+                            id: stopRow
+                            anchors.centerIn: parent
+                            spacing: 8
+                            Rectangle { width: 11; height: 11; radius: 2; color: "#ECEEF2"; anchors.verticalCenter: parent.verticalCenter }
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: caster.state === "pin" ? qsTr("Cancel") : qsTr("Stop casting and play here")
+                                font.family: Theme.font; font.pixelSize: 13; color: "#ECEEF2"
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         Text {
@@ -328,12 +497,12 @@ Item {
 
             SeekBar {
                 Layout.fillWidth: true
-                position: video.position
-                duration: video.duration
+                position: player.pos
+                duration: player.dur
                 segments: backend.segments
                 onVideo: player.full
-                enabled: player.ready
-                onSeek: (s) => video.seekTo(s)
+                enabled: player.ready && (!player.casting || caster.duration > 0)
+                onSeek: (s) => player.seekTo(s)
             }
 
             RowLayout {
@@ -345,8 +514,8 @@ Item {
                     implicitWidth: 48; implicitHeight: 48
                     enabled: player.ready
                     hoverEnabled: true
-                    Accessible.name: video.paused ? qsTr("Play") : qsTr("Pause")
-                    onClicked: video.togglePause()
+                    Accessible.name: player.isPaused ? qsTr("Play") : qsTr("Pause")
+                    onClicked: player.togglePlay()
                     background: Rectangle {
                         radius: 24
                         gradient: Gradient {
@@ -359,25 +528,29 @@ Item {
                     contentItem: Item {
                         Icon {
                             anchors.centerIn: parent
-                            anchors.horizontalCenterOffset: video.paused ? 2 : 0
-                            name: video.paused ? "play" : "pauseFill"; filled: true; size: 20; color: "white"
+                            anchors.horizontalCenterOffset: player.isPaused ? 2 : 0
+                            name: player.isPaused ? "play" : "pauseFill"; filled: true; size: 20; color: "white"
                         }
                     }
-                    ToolTip.visible: hovered; ToolTip.text: (video.paused ? qsTr("Play") : qsTr("Pause")) + "  (Space)"
+                    ToolTip.visible: hovered; ToolTip.text: (player.isPaused ? qsTr("Play") : qsTr("Pause")) + "  (Space)"
                 }
-                CtrlButton { iconName: "replay"; label: "10"; tip: qsTr("Back 10 seconds") + "  (←)"; onClicked: video.seekBy(-10) }
-                CtrlButton { iconName: "forward"; label: "10"; tip: qsTr("Forward 10 seconds") + "  (→)"; onClicked: video.seekBy(10) }
+                CtrlButton { iconName: "replay"; label: "10"; tip: qsTr("Back 10 seconds") + "  (←)"; onClicked: player.seekBy(-10) }
+                CtrlButton { iconName: "forward"; label: "10"; tip: qsTr("Forward 10 seconds") + "  (→)"; onClicked: player.seekBy(10) }
 
                 CtrlButton {
                     iconName: video.muted || video.volume === 0 ? "mute" : video.volume < 50 ? "volumeLow" : "volume"
                     tip: (video.muted ? qsTr("Unmute") : qsTr("Mute")) + "  (M)"
                     Layout.leftMargin: 6
+                    enabled: !player.casting
+                    opacity: enabled ? 1 : 0.4
                     onClicked: video.muted = !video.muted
                 }
                 Slider {
                     id: vol
                     Layout.preferredWidth: 110
                     from: 0; to: 200; stepSize: 5
+                    enabled: !player.casting
+                    opacity: enabled ? 1 : 0.4
                     value: video.volume
                     onMoved: { video.volume = value; if (video.muted) video.muted = false }
                     Accessible.name: qsTr("Volume")
@@ -400,13 +573,15 @@ Item {
 
                 Text {
                     Layout.leftMargin: 12
-                    text: Theme.time(video.position) + " / " + Theme.time(video.duration)
+                    text: Theme.time(player.pos) + " / " + Theme.time(player.dur)
                     font.family: Theme.mono; font.pixelSize: 13; color: controls.dimInk
                 }
                 Item { Layout.fillWidth: true }
 
                 CtrlButton {
                     id: speedBtn
+                    enabled: !player.casting
+                    opacity: enabled ? 1 : 0.4
                     label: video.speed === 1 ? "1×" : video.speed + "×"
                     wide: true
                     tip: qsTr("Playback speed") + "  ([ ])"
@@ -414,20 +589,26 @@ Item {
                 }
                 CtrlButton {
                     id: picBtn
+                    enabled: !player.casting
+                    opacity: enabled ? 1 : 0.4
                     iconName: "sparkle"
-                    on: backend.upscale !== "standard" || backend.smoothMotion
+                    on: !player.casting && (backend.upscale !== "standard" || backend.smoothMotion)
                     tip: qsTr("Picture quality") + "  (U)"
                     onClicked: player.openPicture()
                 }
                 CtrlButton {
                     id: subBtn
+                    enabled: !player.casting
+                    opacity: enabled ? 1 : 0.4
                     iconName: "cc"
-                    on: player.selectedTrack("sub") !== null
+                    on: !player.casting && player.selectedTrack("sub") !== null
                     tip: qsTr("Subtitles") + "  (S)"
                     onClicked: subMenu.popup(subBtn, 0, -subMenu.implicitHeight - 8)
                 }
                 CtrlButton {
                     id: audioBtn
+                    enabled: !player.casting
+                    opacity: enabled ? 1 : 0.4
                     iconName: "audio"
                     tip: qsTr("Audio")
                     onClicked: audioMenu.popup(audioBtn, 0, -audioMenu.implicitHeight - 8)
@@ -437,6 +618,14 @@ Item {
                     iconName: "more"
                     tip: qsTr("More")
                     onClicked: moreMenu.popup(moreBtn, 0, -moreMenu.implicitHeight - 8)
+                }
+                CtrlButton {
+                    id: castBtn
+                    iconName: "tv"
+                    on: player.casting || castPopup.opened
+                    enabled: player.ready
+                    tip: qsTr("Cast to TV") + "  (C)"
+                    onClicked: player.openCast()
                 }
                 CtrlButton {
                     iconName: player.full ? "exitFull" : "full"
@@ -656,6 +845,118 @@ Item {
         StyledMenuItem { iconName: "link"; text: qsTr("Copy magnet link"); onTriggered: backend.copyLink(backend.lessonId) }
     }
 
+    // Cast to TV (design board "Cast to TV menu")
+    Popup {
+        id: castPopup
+        parent: player
+        width: 348
+        y: controls.y - height - 8
+        onAboutToShow: x = Math.min(player.width - width - 16,
+                                    Math.max(16, castBtn.mapToItem(player, castBtn.width / 2, 0).x - width / 2))
+        padding: 8
+        background: Rectangle { radius: 16; color: Theme.pop; border.color: Theme.line }
+        contentItem: Column {
+            spacing: 2
+            Item {
+                width: parent.width; height: 34
+                Text {
+                    anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
+                    text: qsTr("Cast to TV")
+                    font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                }
+                Row {
+                    anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                    spacing: 6
+                    visible: caster.scanning
+                    Icon {
+                        anchors.verticalCenter: parent.verticalCenter
+                        name: "replay"; size: 13; stroke: 2.2; color: Theme.accent
+                        RotationAnimator on rotation { from: 0; to: 360; duration: 900; loops: Animation.Infinite; running: castPopup.visible && caster.scanning }
+                    }
+                    Text { text: qsTr("Searching this Wi-Fi…"); font.family: Theme.font; font.pixelSize: 11; color: Theme.dim; anchors.verticalCenter: parent.verticalCenter }
+                }
+                AbstractButton {
+                    anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                    visible: !caster.scanning
+                    implicitHeight: 26; leftPadding: 8; rightPadding: 8
+                    hoverEnabled: true
+                    onClicked: caster.scan()
+                    background: Rectangle { radius: 8; color: parent.hovered ? Theme.hover : "transparent" }
+                    contentItem: Text { text: qsTr("Search again"); verticalAlignment: Text.AlignVCenter; font.family: Theme.font; font.pixelSize: 11; color: Theme.link }
+                }
+            }
+            Text {
+                visible: caster.devices.length === 0 && !caster.scanning
+                width: parent.width
+                leftPadding: 10; rightPadding: 10; topPadding: 6; bottomPadding: 6
+                wrapMode: Text.Wrap
+                text: qsTr("No TV found on this network.")
+                font.family: Theme.font; font.pixelSize: 13; color: Theme.text
+            }
+            Repeater {
+                model: caster.devices
+                AbstractButton {
+                    id: devRow
+                    readonly property bool current: player.casting && caster.deviceName === modelData.name && caster.kind === modelData.kind
+                    width: parent.width
+                    implicitHeight: 52
+                    hoverEnabled: true
+                    onClicked: if (!current) player.startCast(modelData.id)
+                    background: Rectangle { radius: 12; color: devRow.current ? Theme.hover : devRow.hovered ? Theme.hover : "transparent" }
+                    contentItem: RowLayout {
+                        spacing: 12
+                        Rectangle {
+                            Layout.leftMargin: 10
+                            width: 36; height: 36; radius: 10; color: Theme.tile
+                            Icon { anchors.centerIn: parent; name: "screen"; size: 20; color: devRow.current ? Theme.accent : Theme.text }
+                        }
+                        Column {
+                            Layout.fillWidth: true
+                            spacing: 1
+                            Text { width: parent.width; text: modelData.name; elide: Text.ElideRight; font.family: Theme.font; font.pixelSize: 14; font.weight: Font.Medium; color: Theme.text }
+                            Text { width: parent.width; text: player.castNote(modelData); elide: Text.ElideRight; font.family: Theme.font; font.pixelSize: 12; color: Theme.dim }
+                        }
+                        Text {
+                            Layout.rightMargin: 10
+                            visible: devRow.current
+                            text: qsTr("Playing")
+                            font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.accent
+                        }
+                    }
+                }
+            }
+            AbstractButton {
+                visible: player.casting
+                width: parent.width - 8; x: 4
+                implicitHeight: 40
+                hoverEnabled: true
+                onClicked: { castPopup.close(); player.stopCast() }
+                background: Rectangle { radius: 10; color: parent.hovered ? Theme.hover : "transparent"; border.color: Theme.line }
+                contentItem: Text {
+                    text: qsTr("Stop casting · Play here")
+                    horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
+                    font.family: Theme.font; font.pixelSize: 13; color: Theme.text
+                }
+            }
+            Rectangle { width: parent.width - 8; x: 4; height: 1; color: Theme.line }
+            Text {
+                width: parent.width
+                leftPadding: 10; rightPadding: 10; topPadding: 6
+                wrapMode: Text.Wrap; lineHeight: 1.25
+                text: qsTr("The TV must be on the same Wi-Fi as this computer. Skip anywhere on the TV and that part still loads first.")
+                font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
+            }
+            Text {
+                width: parent.width
+                leftPadding: 10; rightPadding: 10; topPadding: 4; bottomPadding: 8
+                wrapMode: Text.Wrap; lineHeight: 1.25
+                textFormat: Text.StyledText
+                text: qsTr("No TV found? Mirror your whole screen instead with <b>%1</b>.").arg(Qt.platform.os === "osx" ? qsTr("Screen Mirroring") : "Win+K")
+                font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
+            }
+        }
+    }
+
     function snapshot() {
         const name = "snapshot-" + new Date().toISOString().replace(/[:.]/g, "-") + ".png"
         const path = backend.downloadDir + "/" + name
@@ -673,13 +974,14 @@ Item {
 
     // ------------------------------------------------------------------ behaviour
     Timer { id: hideTimer; interval: 2500; onTriggered: if (player.full && !video.paused) player.controlsShown = false }
-    Timer { interval: 5000; running: player.ready; repeat: true; onTriggered: backend.savePosition(video.position, video.duration) }
+    Timer { interval: 5000; running: player.ready; repeat: true; onTriggered: backend.savePosition(player.pos, player.dur) }
     onFullChanged: poke()
 
-    Shortcut { sequence: "Space"; onActivated: { player.poke(); video.togglePause() } }
-    Shortcut { sequence: "K"; onActivated: video.togglePause() }
-    Shortcut { sequence: "Left"; onActivated: { player.poke(); video.seekBy(-10) } }
-    Shortcut { sequence: "Right"; onActivated: { player.poke(); video.seekBy(10) } }
+    Shortcut { sequence: "Space"; enabled: !pinField.activeFocus; onActivated: { player.poke(); player.togglePlay() } }
+    Shortcut { sequence: "K"; enabled: !pinField.activeFocus; onActivated: player.togglePlay() }
+    Shortcut { sequence: "Left"; enabled: !pinField.activeFocus; onActivated: { player.poke(); player.seekBy(-10) } }
+    Shortcut { sequence: "Right"; enabled: !pinField.activeFocus; onActivated: { player.poke(); player.seekBy(10) } }
+    Shortcut { sequence: "C"; enabled: !pinField.activeFocus; onActivated: if (player.ready) player.openCast() }
     Shortcut { sequence: "Up"; onActivated: video.volume = Math.min(200, video.volume + 5) }
     Shortcut { sequence: "Down"; onActivated: video.volume = Math.max(0, video.volume - 5) }
     Shortcut { sequence: "M"; onActivated: video.muted = !video.muted }

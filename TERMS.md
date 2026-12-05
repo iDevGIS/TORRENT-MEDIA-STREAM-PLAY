@@ -33,7 +33,8 @@ the app. Files you download can contain anything the publisher put in them: only
 
 The app's source code is licensed under the **GNU General Public License v3.0** ([LICENSE](LICENSE)). You may use, study,
 change and share it under that license. It includes third-party components under their own licenses:
-libmpv (GPL), libtorrent (BSD) and Qt for Python / PySide6 (LGPLv3).
+libmpv (GPL), libtorrent (BSD), Qt for Python / PySide6 (LGPLv3), and for casting pychromecast (MIT), pyatv (MIT)
+and python-zeroconf (LGPL-2.1).
 
 "P2P Stream Play" and its logo identify this project. If you publish a changed version, give it a name that makes
 clear it is not the original.
