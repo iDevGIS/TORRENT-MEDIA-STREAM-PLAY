@@ -24,6 +24,27 @@ def make_session(port: int = DEFAULT_PORT, **overrides) -> lt.session:
     return lt.session(settings)
 
 
+_DEFAULTS = lt.default_settings()
+
+
+def set_upload_off(ses: lt.session, off: bool) -> None:
+    """Don't upload to anyone, LAN peers included. upload_rate_limit can't do it (0 means no limit, and LAN
+    peers ignore it), so keep every peer choked: no unchoke slots, no "allowed fast" pieces, and the local
+    peer class stops skipping the slot count (it does by default, so LAN peers are always unchoked)."""
+    ses.apply_settings({
+        "unchoke_slots_limit": 0 if off else _DEFAULTS["unchoke_slots_limit"],
+        "allowed_fast_set_size": 0 if off else _DEFAULTS["allowed_fast_set_size"],
+    })
+    lid = lt.session.local_peer_class_id
+    pc = ses.get_peer_class(lid)
+    pc["ignore_unchoke_slots"] = not off
+    ses.set_peer_class(lid, pc)
+
+
+def upload_is_off(ses: lt.session) -> bool:
+    return ses.get_settings()["unchoke_slots_limit"] == 0
+
+
 def set_local_download_limit(ses: lt.session, bytes_per_sec: int) -> None:
     """Throttle LAN/localhost peers too (they ignore download_rate_limit). Tests only."""
     lid = lt.session.local_peer_class_id

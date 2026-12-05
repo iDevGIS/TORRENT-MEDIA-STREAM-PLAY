@@ -204,5 +204,9 @@ T = {
     "Upload limit": ("จำกัดความเร็วอัปโหลด", "アップロード制限", "업로드 제한", "上传限速", "Giới hạn tải lên", "Batas unggah"),
     "No limit": ("ไม่จำกัด", "制限なし", "제한 없음", "不限速", "Không giới hạn", "Tanpa batas"),
     "Limit": ("จำกัด", "制限", "제한", "限速", "Giới hạn", "Batas"),
-    "Computers on the same local network are never limited.": ("เครื่องในวง LAN เดียวกันจะไม่ถูกจำกัดความเร็ว", "同じローカルネットワーク内のPCは制限されません。", "같은 로컬 네트워크의 PC는 제한되지 않습니다.", "同一局域网内的电脑不受限速。", "Máy trong cùng mạng nội bộ không bị giới hạn.", "Komputer di jaringan lokal yang sama tidak dibatasi."),
+    "Don’t upload (0 B/s)": ("ไม่อัปโหลด (0 B/s)", "アップロードしない (0 B/s)", "업로드 안 함 (0 B/s)", "不上传 (0 B/s)", "Không tải lên (0 B/s)", "Jangan unggah (0 B/s)"),
+    "Speed limits don’t apply to computers on the same local network. “Don’t upload” stops sharing with everyone.": ("เครื่องในวง LAN เดียวกันจะไม่ถูกจำกัดความเร็ว ส่วน “ไม่อัปโหลด” จะหยุดแชร์ให้ทุกเครื่อง", "同じローカルネットワーク内のPCには速度制限は適用されません。「アップロードしない」は全員への共有を止めます。", "같은 로컬 네트워크의 PC에는 속도 제한이 적용되지 않습니다. ‘업로드 안 함’은 모든 사람에게 공유를 멈춥니다.", "同一局域网内的电脑不受限速。“不上传”会停止向所有人分享。", "Giới hạn tốc độ không áp dụng cho máy trong cùng mạng nội bộ. “Không tải lên” dừng chia sẻ với mọi người.", "Batas kecepatan tidak berlaku untuk komputer di jaringan lokal yang sama. “Jangan unggah” menghentikan berbagi ke semua orang."),
+    "Ready · Not sharing": ("พร้อมดู · ไม่ได้แชร์", "視聴可能 · 共有していません", "시청 가능 · 공유 안 함", "可观看 · 未分享", "Sẵn sàng · Không chia sẻ", "Siap · Tidak dibagikan"),
+    "Watched · Not sharing": ("ดูจบแล้ว · ไม่ได้แชร์", "視聴済み · 共有していません", "시청 완료 · 공유 안 함", "已看完 · 未分享", "Đã xem xong · Không chia sẻ", "Sudah ditonton · Tidak dibagikan"),
+    "Downloaded · Not sharing": ("โหลดครบแล้ว · ไม่ได้แชร์", "ダウンロード完了 · 共有していません", "다운로드 완료 · 공유 안 함", "已下载 · 未分享", "Đã tải xong · Không chia sẻ", "Sudah diunduh · Tidak dibagikan"),
 }

@@ -219,7 +219,7 @@ class Component extends DCLogic {
     const autostart = s.autostart !== undefined ? s.autostart : true;
     const notify = s.notify !== undefined ? s.notify : true;
     const sub = s.sub !== undefined ? s.sub : 'limit';
-    const UP = [['none', 'No limit'], ['1m', '1 MB/s'], ['500k', '500 KB/s'], ['100k', '100 KB/s']];
+    const UP = [['none', 'No limit'], ['1m', '1 MB/s'], ['500k', '500 KB/s'], ['100k', '100 KB/s'], ['off', 'Don’t upload (0 B/s)']];
     const DOWN = [['none', 'No limit'], ['5m', '5 MB/s'], ['2m', '2 MB/s']];
     const lbl = (L, id) => L.find((x) => x[0] === id)[1];
 
@@ -316,7 +316,7 @@ class Component extends DCLogic {
       dot: paused ? c.amberDot : c.green,
       statusText: paused ? 'Sharing paused' : 'Sharing 2 videos · 12 peers online',
       down: paused ? '0' : (downLimit === 'none' ? '3.4 MB/s' : lbl(DOWN, downLimit)),
-      up: paused ? '0' : (upLimit === 'none' ? '220 KB/s' : lbl(UP, upLimit)),
+      up: paused || upLimit === 'off' ? '0' : (upLimit === 'none' ? '220 KB/s' : lbl(UP, upLimit)),
       peers: paused ? '0' : '12',
       loadNote: paused ? '34% · Paused' : '34% · Ready to watch · done in ~4 min',
       quick: quickDefs.map((q) => ({ ...q, bg: c.hi, line: 'transparent', ink: c.text, pick: () => {} })),

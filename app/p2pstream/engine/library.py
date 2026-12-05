@@ -20,6 +20,7 @@ from dataclasses import asdict, dataclass, field
 
 import libtorrent as lt
 
+from .session import set_upload_off, upload_is_off
 from .streamer import SUB_EXT, Streamer, pick_video
 
 SAVE_EVERY = 60.0  # seconds between periodic resume-data saves
@@ -451,14 +452,24 @@ class Library:
             return actual
         return list(pending)
 
-    # -- speed limits (bytes/s, 0 = no limit) -----------------------------------
+    # -- speed limits (bytes/s, 0 = no limit, up < 0 = don't upload) ----------------
     def set_rate_limits(self, down: int, up: int) -> None:
-        """Limits internet traffic. Classmates on the same LAN are not limited (libtorrent's local peer class)."""
+        """Limits internet traffic. Peers on the same LAN are not limited (libtorrent's local peer class),
+        but up < 0 (don't upload) stops uploads to everyone."""
+        was_off = upload_is_off(self.ses)
         self.ses.apply_settings({"download_rate_limit": max(0, int(down)), "upload_rate_limit": max(0, int(up))})
+        set_upload_off(self.ses, int(up) < 0)
+        if was_off and int(up) >= 0:
+            # libtorrent never unchokes the peers it choked while uploads were off, so reconnect them
+            for h in self.handles.values():
+                if h.is_valid() and not h.status().flags & lt.torrent_flags.paused:
+                    h.pause()
+                    h.resume()
 
     def rate_limits(self) -> tuple[int, int]:
         s = self.ses.get_settings()
-        return int(s["download_rate_limit"]), int(s["upload_rate_limit"])
+        up = -1 if upload_is_off(self.ses) else int(s["upload_rate_limit"])
+        return int(s["download_rate_limit"]), up
 
     def folder_of(self, lid: str) -> str:
         lesson = self.lessons[lid]

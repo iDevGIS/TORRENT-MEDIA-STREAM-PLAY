@@ -270,7 +270,47 @@ def test_files_skip_and_speed_limits(tmp_path, teacher):
     assert (t["downLimit"], t["upLimit"]) == (5 * 1024 * 1024, 512 * 1024)
     lib.set_rate_limits(0, 0)
     assert lib.rate_limits() == (0, 0)
+    lib.set_rate_limits(0, -1)                                  # don't upload
+    assert lib.rate_limits() == (0, -1) and lib.totals()["upLimit"] == -1
+    lib.set_rate_limits(0, 0)
+    assert lib.rate_limits() == (0, 0)
     lib.remove(lesson.id, delete_files=True)
+
+
+def test_dont_upload_stops_lan_peers(tmp_path):
+    """"Don't upload" (up < 0) must stop uploads to LAN peers too, which skip libtorrent's rate limits and
+    unchoke slots by default, and uploads must start again when it is switched off."""
+    seed_dir = tmp_path / "seeder"
+    (seed_dir / "Videos").mkdir(parents=True)
+    src = seed_dir / "Videos" / "film.mp4"
+    src.write_bytes(os.urandom(64 * 1024 * 1024))
+    t = lt.create_torrent(lt.list_files(str(src)), 256 * 1024)
+    lt.set_piece_hashes(t, str(src.parent))
+    torrent = tmp_path / "film.torrent"
+    torrent.write_bytes(lt.bencode(t.generate()))
+    seeder = Library(make_session(46895, **OFF), str(seed_dir / "data"), str(seed_dir / "Videos"))
+    sl, _ = seeder.add(str(torrent))
+    sh = seeder.handles[sl.id]
+    wait(lambda: sh.status().is_seeding, 60, "seeder ready")
+
+    lib = student_library(tmp_path)                           # 2 MB/s, about 32 s for the whole file
+    lesson, _ = lib.add(str(torrent))
+    h = lib.handles[lesson.id]
+    h.connect_peer(("127.0.0.1", 46895))
+    got = lambda: h.status().total_wanted_done                  # noqa: E731
+    wait(lambda: got() > 0, 30, "download starts")
+
+    seeder.set_rate_limits(0, -1)
+    time.sleep(3)                                               # let requests already in flight land
+    stalled = got()
+    time.sleep(5)
+    assert got() == stalled, "the seeder still uploads to a LAN peer"
+    assert h.status().progress < 0.5
+
+    seeder.set_rate_limits(0, 0)
+    wait(lambda: got() > stalled, 20, "uploads start again")
+    lib.remove(lesson.id, delete_files=True)
+    seeder.remove(sl.id, delete_files=False)
 
 
 FFMPEG = shutil.which("ffmpeg")

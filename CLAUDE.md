@@ -12,14 +12,14 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.0.1)
+## The app (`app/`, v1.1.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 9 passed
+python -m pytest -q              # must print 10 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -55,6 +55,10 @@ python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRE
 - `create_torrent` makes **hybrid v1+v2** torrents by default in libtorrent 2.x, so pad files appear in the file list.
 - libmpv needs a render context before `loadfile`. Keep Python references to the objects that PySide returns from
   virtual methods, or they get garbage-collected. Free the render context before `terminate()`.
+- **There is no upload limit of 0**: `upload_rate_limit = 0` means no limit, and LAN peers skip rate limits and
+  unchoke slots. "Don't upload" sets `unchoke_slots_limit` and `allowed_fast_set_size` to 0 and turns off the local
+  peer class's `ignore_unchoke_slots` (`session.set_upload_off`). Peers choked that way are never unchoked again,
+  so switching it off pauses and resumes each torrent to reconnect them.
 - Run one libtorrent session per app, on port **6881**. The first run triggers a Windows Firewall prompt.
 
 ## The prototype (`POC/`)

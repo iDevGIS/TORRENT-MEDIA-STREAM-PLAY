@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.0.1 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.1.0 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -21,7 +21,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
   This makes it a good fit for offices, schools and events.
 
-## Features (1.0.1)
+## Features (1.1.0)
 
 - **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
 - **VLC-style player**, built on libmpv:
@@ -32,7 +32,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Library.** Cards with real video thumbnails, live progress and a "Continue watching" hero.
   - A details window shows size, speed, peers, amount shared and the files in the torrent.
   - Skip the files you don't need, then pause, continue or remove a video (keeping or deleting its files).
-- **Speed limits** for download and upload, set separately. Computers on the same LAN are never limited.
+- **Speed limits** for download and upload, set separately. Computers on the same LAN are never limited. **Don’t upload (0 B/s)** turns sharing off for everyone, LAN included.
 - **Keeps sharing from the tray** after you close the window, and picks everything up again after a restart.
 - **7 languages** (English, Thai, Japanese, Korean, Chinese, Vietnamese, Indonesian), with light, dark and system themes.
 
@@ -49,7 +49,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/details.png" alt="Details and files"><br><b>Details and files.</b> Size, speed, peers, how much you shared, and the files in the torrent. Untick the ones you don't need.</td>
-<td width="50%" valign="top"><img src="docs/screenshots/limits.png" alt="Speed limits"><br><b>Speed limits.</b> Separate download and upload limits. Computers on the same LAN are never limited.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/limits.png" alt="Speed limits"><br><b>Speed limits.</b> Separate download and upload limits, or don’t upload at all. Computers on the same LAN are never limited.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/light-th.png" alt="7 languages, light and dark"><br><b>7 languages, light and dark.</b> Here in Thai with the light theme. It follows your system's language and theme until you pick one.</td>
@@ -70,7 +70,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 
 ## Download
 
-- **Windows 10/11 (64-bit):** get `TORRENT-MEDIA-STREAM-PLAY-1.0.1-windows-x64.zip` from the
+- **Windows 10/11 (64-bit):** get `TORRENT-MEDIA-STREAM-PLAY-1.1.0-windows-x64.zip` from the
   [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page, unzip it anywhere and run
   `TORRENT-MEDIA-STREAM-PLAY.exe`. Nothing is installed. The build is not code-signed yet, so Windows SmartScreen may
   ask you to confirm (More info → Run anyway). Allow it through the firewall when asked, so peers can reach you.
@@ -84,7 +84,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 9 passed
+python -m pytest -q                 # offline tests: must print 10 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).

@@ -132,7 +132,7 @@ Item {
                     Text {
                         Layout.leftMargin: 8
                         Layout.alignment: Qt.AlignVCenter
-                        text: pill.done ? qsTr("Downloaded · Sharing") : qsTr("Downloaded %1%").arg(Math.floor((player.cur.progress || 0) * 100))
+                        text: pill.done ? ((backend.totals.upLimit || 0) < 0 ? qsTr("Downloaded · Not sharing") : qsTr("Downloaded · Sharing")) : qsTr("Downloaded %1%").arg(Math.floor((player.cur.progress || 0) * 100))
                         font.family: Theme.font; font.pixelSize: 13; font.weight: Font.Medium; color: Theme.text
                         font.features: { "tnum": 1 }
                     }

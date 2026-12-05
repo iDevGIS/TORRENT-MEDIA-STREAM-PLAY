@@ -24,14 +24,16 @@ Item {
         case "metadata": return qsTr("Getting video info…")
         case "checking": return qsTr("Checking files…")
         case "downloading": return qsTr("Downloading %1%").arg(Math.floor(l.progress * 100))
-        case "seeding": return l.watched ? qsTr("Watched · Sharing") : qsTr("Ready · Sharing with peers")
+        case "seeding":
+            if (page.uploadOff) return l.watched ? qsTr("Watched · Not sharing") : qsTr("Ready · Not sharing")
+            return l.watched ? qsTr("Watched · Sharing") : qsTr("Ready · Sharing with peers")
         case "paused": return l.progress >= 1 ? qsTr("Sharing paused") : qsTr("Download paused")
         case "error": return qsTr("Problem: %1").arg(l.error)
         }
         return ""
     }
     function stateIcon(l) {
-        return l.state === "seeding" ? (l.watched ? "done" : "up")
+        return l.state === "seeding" ? (l.watched || page.uploadOff ? "done" : "up")
              : l.state === "paused" ? "pause" : l.state === "error" ? "alert" : "down"
     }
     function inFilter(l, f) {
@@ -169,10 +171,10 @@ Item {
                         }
                     }
                     Text {
-                        visible: (backend.totals.downLimit || 0) > 0 || (backend.totals.upLimit || 0) > 0
+                        visible: (backend.totals.downLimit || 0) > 0 || (backend.totals.upLimit || 0) !== 0
                         width: parent.width
                         text: qsTr("Limit") + "  ↓ " + page.limitName(backend.totals.downLimit || 0)
-                              + "  ↑ " + page.limitName(backend.totals.upLimit || 0)
+                              + "  ↑ " + (page.uploadOff ? Theme.rate(0) : page.limitName(backend.totals.upLimit || 0))
                         font.family: Theme.font; font.pixelSize: 11; color: Theme.accent
                         elide: Text.ElideRight
                     }
@@ -449,9 +451,10 @@ Item {
         stateIcon: page.stateIcon
     }
 
-    // Speed limits (bytes/s, 0 = none), opened from the Online card
+    // Speed limits (bytes/s, 0 = none, upload -1 = don't upload), opened from the Online card
     readonly property var limitSteps: [0, 512 * 1024, 1048576, 2 * 1048576, 5 * 1048576, 10 * 1048576, 20 * 1048576]
-    function limitName(v) { return v > 0 ? Theme.rate(v) : qsTr("No limit") }
+    readonly property bool uploadOff: (backend.totals.upLimit || 0) < 0
+    function limitName(v) { return v > 0 ? Theme.rate(v) : v < 0 ? qsTr("Don’t upload (0 B/s)") : qsTr("No limit") }
     StyledMenu {
         id: limitMenu
         width: 260
@@ -468,7 +471,7 @@ Item {
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         LimitHeader { text: qsTr("Upload limit") }
         Repeater {
-            model: page.limitSteps
+            model: page.limitSteps.concat([-1])
             StyledMenuItem {
                 implicitHeight: 32
                 text: page.limitName(modelData); checkable: true
@@ -480,7 +483,7 @@ Item {
             width: 248
             leftPadding: 10; rightPadding: 10; topPadding: 6; bottomPadding: 8
             wrapMode: Text.Wrap
-            text: qsTr("Computers on the same local network are never limited.")
+            text: qsTr("Speed limits don’t apply to computers on the same local network. “Don’t upload” stops sharing with everyone.")
             font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
         }
     }

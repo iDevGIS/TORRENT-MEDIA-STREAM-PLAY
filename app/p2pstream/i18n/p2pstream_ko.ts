@@ -286,48 +286,48 @@
         <translation>다운로드 중 %1%</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="27" />
+        <location filename="../qml/LibraryPage.qml" line="29" />
         <source>Watched · Sharing</source>
         <translation>시청 완료 · 공유 중</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="27" />
+        <location filename="../qml/LibraryPage.qml" line="29" />
         <source>Ready · Sharing with peers</source>
         <translation>시청 가능 · 공유 중</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="28" />
-        <location filename="../qml/LibraryPage.qml" line="151" />
+        <location filename="../qml/LibraryPage.qml" line="30" />
+        <location filename="../qml/LibraryPage.qml" line="153" />
         <source>Sharing paused</source>
         <translation>공유 일시 정지됨</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="28" />
+        <location filename="../qml/LibraryPage.qml" line="30" />
         <source>Download paused</source>
         <translation>다운로드 일시 정지</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="29" />
+        <location filename="../qml/LibraryPage.qml" line="31" />
         <source>Problem: %1</source>
         <translation>문제: %1</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="108" />
+        <location filename="../qml/LibraryPage.qml" line="110" />
         <source>My library</source>
         <translation>내 보관함</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="110" />
+        <location filename="../qml/LibraryPage.qml" line="112" />
         <source>Downloading</source>
         <translation>다운로드 중</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="111" />
+        <location filename="../qml/LibraryPage.qml" line="113" />
         <source>Sharing</source>
         <translation>공유 중</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="112" />
+        <location filename="../qml/LibraryPage.qml" line="114" />
         <source>Watched</source>
         <translation>시청 완료</translation>
     </message>
@@ -342,168 +342,183 @@
         <translation>동영상 정보를 가져오는 중…</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="109" />
+        <location filename="../qml/LibraryPage.qml" line="28" />
+        <source>Watched · Not sharing</source>
+        <translation>시청 완료 · 공유 안 함</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="28" />
+        <source>Ready · Not sharing</source>
+        <translation>시청 가능 · 공유 안 함</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="111" />
         <source>All videos</source>
         <translation>모든 동영상</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="114" />
+        <location filename="../qml/LibraryPage.qml" line="116" />
         <source>Publish</source>
         <translation>게시</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="115" />
+        <location filename="../qml/LibraryPage.qml" line="117" />
         <source>Soon</source>
         <translation>곧 제공</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="115" />
+        <location filename="../qml/LibraryPage.qml" line="117" />
         <source>Share a video</source>
         <translation>동영상 공유</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="133" />
+        <location filename="../qml/LibraryPage.qml" line="135" />
         <source>Speed limits</source>
         <translation>속도 제한</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="151" />
+        <location filename="../qml/LibraryPage.qml" line="153" />
         <source>Online</source>
         <translation>온라인</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LibraryPage.qml" line="155" />
-        <location filename="../qml/LibraryPage.qml" line="344" />
+        <location filename="../qml/LibraryPage.qml" line="157" />
+        <location filename="../qml/LibraryPage.qml" line="346" />
         <source>%n peer(s)</source>
         <translation><numerusform>피어 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="174" />
+        <location filename="../qml/LibraryPage.qml" line="176" />
         <source>Limit</source>
         <translation>제한</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="190" />
+        <location filename="../qml/LibraryPage.qml" line="192" />
         <source>Dark</source>
         <translation>어둡게</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="190" />
+        <location filename="../qml/LibraryPage.qml" line="192" />
         <source>Light</source>
         <translation>밝게</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="190" />
+        <location filename="../qml/LibraryPage.qml" line="192" />
         <source>Match system</source>
         <translation>시스템 설정</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="192" />
+        <location filename="../qml/LibraryPage.qml" line="194" />
         <source>Theme</source>
         <translation>테마</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="200" />
+        <location filename="../qml/LibraryPage.qml" line="202" />
         <source>Language</source>
         <translation>언어</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="261" />
+        <location filename="../qml/LibraryPage.qml" line="263" />
         <source>Paste a magnet link, or drop a .torrent file…</source>
         <translation>magnet 링크를 붙여넣거나 .torrent 파일을 끌어다 놓으세요…</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="387" />
+        <location filename="../qml/LibraryPage.qml" line="389" />
         <source>Open your first video</source>
         <translation>첫 동영상 열기</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="395" />
+        <location filename="../qml/LibraryPage.qml" line="397" />
         <source>Paste a magnet link or drop a .torrent file here. The video starts playing while it downloads, and you share it with others at the same time.</source>
         <translation>여기에 magnet 링크를 붙여넣거나 .torrent 파일을 끌어다 놓으세요. 다운로드하면서 바로 재생되고, 동시에 다른 사람에게도 공유됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="407" />
+        <location filename="../qml/LibraryPage.qml" line="409" />
         <source>Videos on this computer</source>
         <translation>이 PC의 동영상</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="483" />
-        <source>Computers on the same local network are never limited.</source>
-        <translation>같은 로컬 네트워크의 PC는 제한되지 않습니다.</translation>
-    </message>
-    <message>
-        <location filename="../qml/LibraryPage.qml" line="268" />
+        <location filename="../qml/LibraryPage.qml" line="270" />
         <source>Magnet link</source>
         <translation>magnet 링크</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="281" />
+        <location filename="../qml/LibraryPage.qml" line="283" />
         <source>Open</source>
         <translation>열기</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="293" />
+        <location filename="../qml/LibraryPage.qml" line="295" />
         <source>Open .torrent</source>
         <translation>.torrent 열기</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="330" />
+        <location filename="../qml/LibraryPage.qml" line="332" />
         <source>Continue watching</source>
         <translation>이어서 보기</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="342" />
+        <location filename="../qml/LibraryPage.qml" line="344" />
         <source>%1 of %2</source>
         <translation>%2 중 %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LibraryPage.qml" line="343" />
+        <location filename="../qml/LibraryPage.qml" line="345" />
         <source>%n file(s)</source>
         <translation><numerusform>파일 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="345" />
+        <location filename="../qml/LibraryPage.qml" line="347" />
         <source>shared %1</source>
         <translation>%1 공유함</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="354" />
+        <location filename="../qml/LibraryPage.qml" line="356" />
         <source>Resume</source>
         <translation>이어서 보기</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="356" />
+        <location filename="../qml/LibraryPage.qml" line="358" />
         <source>Details and files</source>
         <translation>상세 정보 및 파일</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="360" />
+        <location filename="../qml/LibraryPage.qml" line="362" />
         <source>Open folder</source>
         <translation>폴더 열기</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="420" />
+        <location filename="../qml/LibraryPage.qml" line="422" />
         <source>Nothing here yet.</source>
         <translation>아직 없습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="454" />
+        <location filename="../qml/LibraryPage.qml" line="457" />
         <source>No limit</source>
         <translation>제한 없음</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="458" />
+        <location filename="../qml/LibraryPage.qml" line="457" />
+        <source>Don’t upload (0 B/s)</source>
+        <translation>업로드 안 함 (0 B/s)</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="461" />
         <source>Download limit</source>
         <translation>다운로드 제한</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="469" />
+        <location filename="../qml/LibraryPage.qml" line="472" />
         <source>Upload limit</source>
         <translation>업로드 제한</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="572" />
+        <location filename="../qml/LibraryPage.qml" line="486" />
+        <source>Speed limits don’t apply to computers on the same local network. “Don’t upload” stops sharing with everyone.</source>
+        <translation>같은 로컬 네트워크의 PC에는 속도 제한이 적용되지 않습니다. ‘업로드 안 함’은 모든 사람에게 공유를 멈춥니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="575" />
         <source>Watch now, no waiting</source>
         <translation>기다리지 않고 바로 재생</translation>
     </message>
@@ -706,6 +721,11 @@
         <location filename="../qml/PlayerPage.qml" line="86" />
         <source>My videos</source>
         <translation>내 동영상</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="135" />
+        <source>Downloaded · Not sharing</source>
+        <translation>다운로드 완료 · 공유 안 함</translation>
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="222" />

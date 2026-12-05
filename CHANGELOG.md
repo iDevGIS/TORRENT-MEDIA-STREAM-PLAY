@@ -6,7 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
 ### Added
+- **Don't upload (0 B/s).** A new choice at the bottom of the upload limits stops sharing with everyone,
+  computers on the same LAN included, while downloads carry on. The cards then say "Not sharing". libtorrent has
+  no upload limit of 0 (0 means no limit), so the app keeps every peer choked instead. New test:
+  `test_dont_upload_stops_lan_peers`.
 - **Real video thumbnails on the library cards.** The player saves a frame of the video (about 10% in, at most
   one minute) the first time you watch it, and refreshes it with the frame you stopped on when you leave the player.
   Dark frames are skipped. Thumbnails are JPEGs in `thumbs\<id>.jpg` and are deleted with the video. Videos you
@@ -166,7 +172,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/tag/v0.2.0
