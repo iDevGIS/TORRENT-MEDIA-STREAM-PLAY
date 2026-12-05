@@ -11,7 +11,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   over BitTorrent while it downloads, then keep sharing it. Before, it was "P2P Edu" for teaching videos.
 - New root `README.md` with the concept, features, how it works, getting started and the roadmap.
   The old prototype guide moved to `POC/README.md` and is marked as historical.
-- `app/README.md`, `CLAUDE.md` and `DESIGN/README.md` now describe the new concept.
+- `app/README.md`, `CLAUDE.md` and `DESIGN/README.md` now describe the new concept. `CLAUDE.md` was rewritten
+  for contributors, and private notes moved to `CLAUDE.local.md`, which is not in git.
 - **Everything in the app now uses the new name.**
   - The Python package `p2pedu` is now `p2pstream`.
   - The data folder is now `%APPDATA%\P2P Stream Play`, the settings live under the `P2P Stream Play` registry key,
@@ -20,6 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - The BitTorrent user agent is now `P2P Stream Play/<version>`.
 
 ### Added
+- `LICENSE`: GPL-3.0, which matches the GPL build of libmpv that the app ships.
 - **Automatic move from the old name** (`p2pstream/migrate.py`). On the first start, the app moves:
   - the data folder
   - the settings

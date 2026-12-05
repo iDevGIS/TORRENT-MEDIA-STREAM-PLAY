@@ -83,7 +83,10 @@ To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/
 - An installer, code signing, and a macOS build
 - Web seeds and browser viewers (WebTorrent / WebRTC hybrid peers)
 
-## License notes
+## License
 
-`app/vendor/mpv/libmpv-2.dll` is a **GPL** build of libmpv. It is fine while the source is open.
-A closed-source release would need an LGPL build of libmpv, or a switch to libVLC.
+P2P Stream Play is free software under the **GNU General Public License v3.0**. See [LICENSE](LICENSE).
+
+The app ships `app/vendor/mpv/libmpv-2.dll`, a GPL build of libmpv from shinchiro/mpv-winbuild-cmake, and it uses
+libtorrent (BSD) and Qt for Python / PySide6 (LGPLv3). A closed-source release would need an LGPL build of libmpv
+or a switch to libVLC.

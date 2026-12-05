@@ -1,9 +1,9 @@
-# Third-party torrent with a personal tracker passkey: never commit (see CLAUDE.md)
-POC/test.torrent
+# Never commit .torrent files: third-party torrents can contain private tracker passkeys
 *.torrent
 
 # Private day-by-day work log (Thai); kept locally, not published
 บันทึกการทำงาน.md
+CLAUDE.local.md
 
 # Build output (PyInstaller)
 app/build/
