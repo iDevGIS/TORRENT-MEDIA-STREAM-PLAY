@@ -3,14 +3,11 @@
 UI mockups for the desktop app. The boards use the current concept: "videos" and "peers" (the first concept,
 "P2P Edu", talked about lessons and teachers). The boards default to English.
 
-Live canvas (Claude Design artifact): https://claude.ai/artifact/Ny41w5qQCr1jtdRiySk4eS
-
-`project/` holds the canvas source exactly as published (`canvas.json` + one `.dc.html` per board).
-Edit here, then republish these files to the same artifact.
+`project/` holds the board sources: `canvas.json` (the layout and notes) and one `.dc.html` per board.
 
 ## Offline viewer
 
-Open `DESIGN/index.html` to see the whole canvas without claude.ai: pan, zoom, and click a board to use it.
+Open `DESIGN/index.html` to see the whole canvas: pan, zoom, and click a board to use it.
 Any `DESIGN/project/<Board>.dc.html` also opens on its own. Both work straight from disk (`file://`), or serve
 the folder with `python -m http.server` inside `DESIGN/` and open http://localhost:8000/.
 
@@ -20,11 +17,11 @@ After editing a board or `canvas.json`, regenerate the bundle:
 python DESIGN/tools/build_viewer.py
 ```
 
-This writes `DESIGN/project/support.js` (every board + `canvas.json` + `viewer/dc-lite.js`). `support.js` is for
-the local viewer only: **do not upload it to the claude.ai canvas.**
+This writes `DESIGN/project/support.js` (every board + `canvas.json` + `viewer/dc-lite.js`). It is generated:
+don't edit it by hand.
 
-Images uploaded to the canvas appear in the boards as `/_blob/<id>` URLs. `viewer/assets.json` maps each one to the
-same file under `DESIGN/icons/`, so the viewer can show it offline. Add a line there when you upload a new image.
+Some boards refer to images by `/_blob/<id>` URLs. `viewer/assets.json` maps each one to the
+same file under `DESIGN/icons/`, so the viewer can show it offline. Add a line there when a board uses a new image.
 
 ## Boards
 

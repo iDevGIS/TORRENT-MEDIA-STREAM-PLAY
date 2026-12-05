@@ -7,7 +7,7 @@ Each board already loads ./support.js, so after this:
 Both work straight from disk (file://), no server needed.
 
 Run after changing a board or canvas.json:  python DESIGN/tools/build_viewer.py
-support.js is for the local viewer only: do not upload it to the claude.ai canvas.
+support.js is generated: do not edit it by hand.
 """
 import glob
 import json
@@ -27,7 +27,7 @@ def main() -> None:
         canvas = json.load(f)
     with open(os.path.join(DESIGN, "viewer", "dc-lite.js"), encoding="utf-8") as f:
         runtime = f.read()
-    # canvas image URL ("/_blob/<id>") -> local file under DESIGN/ (add a line when you upload a new image)
+    # image URL ("/_blob/<id>") used by a board -> local file under DESIGN/
     with open(os.path.join(DESIGN, "viewer", "assets.json"), encoding="utf-8") as f:
         assets = json.load(f)
     out = os.path.join(PROJECT, "support.js")

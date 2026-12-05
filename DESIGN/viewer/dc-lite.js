@@ -1,5 +1,5 @@
 /* dc-lite: a small, independent renderer for the design boards in DESIGN/project/*.dc.html,
- * so they can be viewed offline (open DESIGN/index.html) without the claude.ai canvas.
+ * so they can be viewed offline (open DESIGN/index.html).
  *
  * It supports the subset of the board format these files use:
  *   <x-dc> template, <helmet>, {{ dotted.path }} holes in text and attributes,
@@ -224,7 +224,7 @@
     Array.prototype.forEach.call(node.childNodes, function (c) { buildNode(c, scope, ctx, el); });
     parent.appendChild(el);
   }
-  // Images uploaded to the claude.ai canvas are "/_blob/<id>" URLs; offline, use the same file from DESIGN/icons/.
+  // Boards refer to some images by "/_blob/<id>" URLs; offline, use the same file from DESIGN/icons/ (viewer/assets.json).
   function localAsset(value) {
     var map = window.DC_ASSETS;
     return map && map[value] ? "../" + map[value] : value;
