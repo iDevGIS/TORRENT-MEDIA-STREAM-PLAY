@@ -16,6 +16,7 @@ It does not check for updates, report crashes or count usage.
 | What | Where (Windows) | Contents |
 |---|---|---|
 | Library | `%APPDATA%\P2P Stream Play\P2P Stream Play\library.json` | For each video: its name, the magnet link or the path of the `.torrent` file you opened, the save folder, when you added and last opened it, how far you watched, whether you finished it, and whether you paused it |
+| Thumbnails | `…\P2P Stream Play\thumbs\<id>.jpg` | One frame from each video you have played, shown on its library card. Deleted when you remove the video |
 | Resume data | `…\P2P Stream Play\resume\<id>.resume` | Download progress and the torrent's metadata, so a video restarts without the original `.torrent` file. It may also list the addresses of peers seen recently |
 | Log | `…\P2P Stream Play\p2pstream.log` | When the app starts, its version, and warnings and errors. These can include file paths and video names |
 | Settings | Registry: `HKEY_CURRENT_USER\Software\P2P Stream Play\P2P Stream Play` | Theme, language, picture modes, speed limits, the downloads folder and whether closing the window keeps the app in the tray |

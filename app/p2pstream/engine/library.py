@@ -5,6 +5,7 @@ Library: the lessons this computer has, kept across restarts.
 - resume/<id>.resume holds libtorrent resume data with the info dict, so a lesson
   added by magnet comes back without asking peers for metadata, and finished
   lessons start seeding again without re-hashing.
+- thumbs/<id>.jpg is a frame from the video, taken by the player (see thumb_path).
 
 No Qt here: the UI polls `poll()` and `snapshot()` on a timer.
 """
@@ -12,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import pathlib
 import shutil
 import time
 from dataclasses import asdict, dataclass, field
@@ -83,7 +85,9 @@ class Library:
         self.download_dir = download_dir
         self.resume_dir = os.path.join(data_dir, "resume")
         self.index_path = os.path.join(data_dir, "library.json")
+        self.thumb_dir = os.path.join(data_dir, "thumbs")
         os.makedirs(self.resume_dir, exist_ok=True)
+        os.makedirs(self.thumb_dir, exist_ok=True)
         os.makedirs(download_dir, exist_ok=True)
         self.lessons: dict[str, Lesson] = {}
         self.handles: dict[str, lt.torrent_handle] = {}
@@ -123,6 +127,18 @@ class Library:
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
         os.replace(tmp, self.index_path)
+
+    def thumb_path(self, lid: str) -> str:
+        return os.path.join(self.thumb_dir, lid + ".jpg")
+
+    def thumb_url(self, lid: str) -> str:
+        """file: URL of the thumbnail, with its time as a query so the UI reloads a new one. "" if none."""
+        path = self.thumb_path(lid)
+        try:
+            stamp = int(os.path.getmtime(path) * 1000)
+        except OSError:
+            return ""
+        return pathlib.Path(path).as_uri() + f"?v={stamp}"
 
     def _resume_path(self, lid: str) -> str:
         return os.path.join(self.resume_dir, lid + ".resume")
@@ -205,10 +221,11 @@ class Library:
         if h is not None and h.is_valid():
             flags = lt.session.delete_files if delete_files else 0
             self.ses.remove_torrent(h, flags)
-        try:
-            os.remove(self._resume_path(lid))
-        except OSError:
-            pass
+        for path in (self._resume_path(lid), self.thumb_path(lid)):
+            try:
+                os.remove(path)
+            except OSError:
+                pass
         self.errors.pop(lid, None)
         self._prio_pending.pop(lid, None)
         self.save_index()
@@ -337,7 +354,8 @@ class Library:
         d = lesson.record()
         d.update(state="missing", progress=0.0, down=0, up=0, peers=0, seeds=0,
                  size=0, done=0, uploaded=0, downloaded=0, total=0, eta=-1, files=0,
-                 location=os.path.normpath(lesson.save_path), error=self.errors.get(lid, ""), video="")
+                 location=os.path.normpath(lesson.save_path), error=self.errors.get(lid, ""), video="",
+                 thumb=self.thumb_url(lid))
         if h is None or not h.is_valid():
             return d
         s = h.status()

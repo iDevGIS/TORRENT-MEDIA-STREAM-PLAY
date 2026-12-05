@@ -19,6 +19,7 @@ AbstractButton {
         clip: true
         Shape {
             anchors.fill: parent
+            visible: shot.status !== Image.Ready
             opacity: 0.45
             preferredRendererType: Shape.CurveRenderer
             ShapePath {
@@ -32,6 +33,44 @@ AbstractButton {
                           + Icons.O(30, 48, 3) + Icons.O(62, 62, 3) + Icons.O(96, 30, 3) + Icons.O(128, 44, 3)
                           + Icons.O(40, 12, 2) + Icons.O(142, 80, 2)
                 }
+            }
+        }
+        // A frame from the video, once it has been played (thumbs/<id>.jpg); the motif until then.
+        Image {
+            id: shot
+            anchors.fill: parent
+            visible: false
+            source: th.lesson && th.lesson.thumb ? th.lesson.thumb : ""
+            fillMode: Image.PreserveAspectCrop
+            asynchronous: true
+            cache: false
+            sourceSize.width: th.big ? 768 : 480
+        }
+        Rectangle {
+            id: shotMask
+            anchors.fill: parent
+            radius: parent.radius
+            visible: false
+            layer.enabled: true
+        }
+        MultiEffect {
+            anchors.fill: parent
+            source: shot
+            visible: shot.status === Image.Ready
+            maskEnabled: true
+            maskSource: shotMask
+            maskThresholdMin: 0.5
+            maskSpreadAtMin: 1.0
+        }
+        // a soft shade so the play button and the time stay readable on bright frames
+        Rectangle {
+            anchors.fill: parent
+            radius: parent.radius
+            visible: shot.status === Image.Ready
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: Qt.rgba(0, 0, 0, 0.0) }
+                GradientStop { position: 0.65; color: Qt.rgba(0, 0, 0, 0.08) }
+                GradientStop { position: 1.0; color: Qt.rgba(0, 0, 0, 0.45) }
             }
         }
         // watched progress

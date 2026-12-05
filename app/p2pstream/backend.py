@@ -4,6 +4,7 @@ Backend: the one QObject the QML talks to. Wraps the engine Library, keeps UI st
 """
 from __future__ import annotations
 
+import os
 
 from PySide6.QtCore import (Property, QObject, QSettings, Qt, QTimer, QUrl, Signal, Slot)
 from PySide6.QtGui import QDesktopServices, QGuiApplication
@@ -274,6 +275,19 @@ class Backend(QObject):
     def savePosition(self, position: float, duration: float):
         if self._lesson_id:
             self.lib.set_position(self._lesson_id, position, duration)
+
+    @Slot(QObject, bool)
+    def captureThumb(self, video, replace: bool):
+        """Save the player's current frame as the card thumbnail of the playing video.
+        replace=False keeps an existing one (the first grab); True updates it (when leaving the player)."""
+        lid = self._lesson_id
+        if not lid or video is None:
+            return
+        path = self.lib.thumb_path(lid)
+        if not replace and os.path.exists(path):
+            return
+        if video.thumbnail(path):
+            self._tick()
 
     @Slot(float, float)
     def leavePlayer(self, position: float, duration: float):

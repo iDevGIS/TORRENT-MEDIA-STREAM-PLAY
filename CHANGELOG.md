@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Real video thumbnails on the library cards.** The player saves a frame of the video (about 10% in, at most
+  one minute) the first time you watch it, and refreshes it with the frame you stopped on when you leave the player.
+  Dark frames are skipped. Thumbnails are JPEGs in `thumbs\<id>.jpg` and are deleted with the video. Videos you
+  have not played yet keep the drawn placeholder.
+
 ## [1.0.1] - 2026-12-06
 
 ### Fixed

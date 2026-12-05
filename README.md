@@ -29,7 +29,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
   - volume boost up to 200 %, playback speed, screenshots, fullscreen
   - resume where you stopped
   - picture modes: Sharp upscaling and Smooth motion
-- **Library.** Cards with live progress and a "Continue watching" hero.
+- **Library.** Cards with real video thumbnails, live progress and a "Continue watching" hero.
   - A details window shows size, speed, peers, amount shared and the files in the torrent.
   - Skip the files you don't need, then pause, continue or remove a video (keeping or deleting its files).
 - **Speed limits** for download and upload, set separately. Computers on the same LAN are never limited.

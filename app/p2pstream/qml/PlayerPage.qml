@@ -28,12 +28,27 @@ Item {
     readonly property bool ready: backend.phase === "ready"
 
     function saveAndStop() {
+        if (video.position > 3) backend.captureThumb(video, true)
         backend.savePosition(video.position, video.duration)
         video.paused = true
     }
     function leave() {
         if (full) appWindow.showNormal()
+        // the card shows where you stopped (a dark frame is skipped and the old one kept)
+        if (video.position > 3) backend.captureThumb(video, true)
         backend.leavePlayer(video.position, video.duration)
+    }
+    // First thumbnail: a frame a little way in (past the black or title frames at the start).
+    readonly property real thumbAt: video.duration > 0 ? Math.max(4, Math.min(60, video.duration * 0.1)) : 1e9
+    property bool thumbTaken: false
+    Connections {
+        target: video
+        function onPositionChanged() {
+            if (!player.thumbTaken && !video.paused && video.position >= player.thumbAt) {
+                player.thumbTaken = true
+                backend.captureThumb(video, false)
+            }
+        }
     }
     function toggleFull() {
         if (full) appWindow.showNormal(); else appWindow.showFullScreen()

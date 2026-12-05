@@ -17,7 +17,7 @@ import threading
 import time
 
 from PySide6.QtCore import Property, QCoreApplication, QRunnable, Qt, QUrl, Signal, Slot
-from PySide6.QtGui import QOpenGLContext
+from PySide6.QtGui import QColor, QImage, QOpenGLContext
 from PySide6.QtOpenGL import QOpenGLFramebufferObject
 from PySide6.QtQml import QmlElement
 from PySide6.QtQuick import QQuickFramebufferObject, QQuickWindow
@@ -520,6 +520,36 @@ class MpvVideo(QQuickFramebufferObject):
         except Exception:
             pass
         return info
+
+    @Slot(str, result=bool)
+    def thumbnail(self, path):
+        """Save the current frame (video only, no subtitles) as a small JPEG for the library card.
+        A dark frame (a fade, a black screen) is not saved, so it never replaces a good one."""
+        if self._player is None:
+            return False
+        tmp = path + ".grab.png"
+        try:
+            self._player.command("screenshot-to-file", tmp, "video")
+            img = QImage(tmp)
+            if img.isNull():
+                return False
+            probe = img.scaled(32, 18, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
+            luma = [QColor(probe.pixel(x, y)).lightness() for x in range(32) for y in range(18)]
+            if sum(luma) / len(luma) < 28 or max(luma) - min(luma) < 12:
+                return False
+            small = img.scaledToWidth(min(640, img.width()), Qt.SmoothTransformation)
+            out = path + ".tmp.jpg"
+            if not small.save(out, "JPG", 82):
+                return False
+            os.replace(out, path)
+            return True
+        except Exception:
+            return False
+        finally:
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
 
     @Slot(str, result=bool)
     def screenshot(self, path):

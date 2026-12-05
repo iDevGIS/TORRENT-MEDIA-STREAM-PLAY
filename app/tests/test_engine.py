@@ -216,8 +216,17 @@ def test_resume_data_survives_restart(tmp_path, teacher):
     assert lib2.lessons[lesson.id].position == 30.0
     assert lib2.lessons[lesson.id].name == "short.mp4"
 
+    # Thumbnail: none until the player saves one; a file: URL with a cache-busting stamp after.
+    assert lib2.status(lesson.id)["thumb"] == ""
+    thumb = lib2.thumb_path(lesson.id)
+    with open(thumb, "wb") as f:
+        f.write(b"\xff\xd8 not really a jpeg")
+    url = lib2.status(lesson.id)["thumb"]
+    assert url.startswith("file:///") and "?v=" in url and url.split("?")[0].endswith(lesson.id + ".jpg")
+
     lib2.remove(lesson.id, delete_files=True)
     assert not lib2.lessons and not os.path.exists(lib2._resume_path(lesson.id))
+    assert not os.path.exists(thumb)
 
 
 def test_files_skip_and_speed_limits(tmp_path, teacher):
