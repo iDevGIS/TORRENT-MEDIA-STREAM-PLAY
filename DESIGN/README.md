@@ -1,31 +1,52 @@
 # DESIGN — P2P Stream Play app interface (TORRENT-MEDIA-STREAM-PLAY)
 
-The early boards (Draft 2–2.5) still use the first concept's words (lessons, teachers). The app now says "videos" and "peers".
+UI mockups for the desktop app. The boards use the current concept: "videos" and "peers" (the first concept,
+"P2P Edu", talked about lessons and teachers). The boards default to English.
 
 Live canvas (Claude Design artifact): https://claude.ai/artifact/Ny41w5qQCr1jtdRiySk4eS
 
 `project/` holds the canvas source exactly as published (`canvas.json` + one `.dc.html` per board).
 Edit here, then republish these files to the same artifact.
 
+## Offline viewer
+
+Open `DESIGN/index.html` to see the whole canvas without claude.ai: pan, zoom, and click a board to use it.
+Any `DESIGN/project/<Board>.dc.html` also opens on its own. Both work straight from disk (`file://`), or serve
+the folder with `python -m http.server` inside `DESIGN/` and open http://localhost:8000/.
+
+After editing a board or `canvas.json`, regenerate the bundle:
+
+```
+python DESIGN/tools/build_viewer.py
+```
+
+This writes `DESIGN/project/support.js` (every board + `canvas.json` + `viewer/dc-lite.js`). `support.js` is for
+the local viewer only: **do not upload it to the claude.ai canvas.**
+
+Images uploaded to the canvas appear in the boards as `/_blob/<id>` URLs. `viewer/assets.json` maps each one to the
+same file under `DESIGN/icons/`, so the viewer can show it offline. Add a line there when you upload a new image.
+
+## Boards
+
 **Draft 2 (2026-12-05):** a desktop program window (1280×800, Windows + macOS title bars) with a VLC-style player.
 
 | Board | File | What it shows |
 |---|---|---|
-| 01 บทเรียนของฉัน | `Main.dc.html` | Sidebar, library cards with status, one field to open a lesson (magnet or drop a .torrent) |
-| 01b ลากไฟล์มาวาง | `MainDrop.dc.html` | Whole-window drop overlay (`dropping` prop) |
-| 02 ตัวเล่น | `Player.dc.html` | Video stage + controls: play, ±10 s, next, volume/mute (boost to 200%), speed, subtitles, audio track, picture, PiP, fullscreen. Seek bar shows downloaded ranges |
+| 01 My videos | `Main.dc.html` | Sidebar, library cards with status, one field to open a video (magnet or drop a .torrent) |
+| 01b Drop a file | `MainDrop.dc.html` | Whole-window drop overlay (`dropping` prop) |
+| 02 Player | `Player.dc.html` | Video stage + controls: play, ±10 s, next, volume/mute (boost to 200%), speed, subtitles, audio track, picture, PiP, fullscreen. The seek bar shows downloaded ranges |
 | 02b–02d menus | `PlayerSubs` / `PlayerAudio` / `PlayerSettings` | `menu` prop: subtitles (track, add .srt, size, delay, background), audio (track, boost, voice, delay), picture (aspect, snapshot, A–B, VLC) |
-| 02e แผงการโหลด | `PlayerInfo.dc.html` | `drawer` prop: %, speeds, peers, piece map, keep sharing, files |
-| 02f เต็มจอ | `PlayerFull.dc.html` | `full` prop: controls float over the video |
-| 02g–02h ส่งไปทีวี | `PlayerCast` / `PlayerCasting` | `menu="cast"`: pick a TV (Chromecast / DLNA / AirPlay) · `casting="living"`: the video plays on the TV and the app becomes the remote |
+| 02e Download panel | `PlayerInfo.dc.html` | `drawer` prop: %, speeds, peers, piece map, keep sharing, files |
+| 02f Fullscreen | `PlayerFull.dc.html` | `full` prop: controls float over the video |
+| 02g–02h Cast to TV | `PlayerCast` / `PlayerCasting` | `menu="cast"`: pick a TV (Chromecast / DLNA / AirPlay) · `casting="living"`: the video plays on the TV and the app becomes the remote |
 | 03 System tray | `Tray.dc.html` (+ `TrayMenu`, `TrayToast`, `TrayMac`, `…Dark`) | 960×640 desktop corner. `view`: `panel` (left-click summary), `menu` (right-click native menu with speed-limit submenu), `toast` (first time the window is closed) |
-| 04 เมนูโปรแกรม | `AppMenu.dc.html` (+ `AppMenuFile`, `…Subs`, `…Video`, `…Tools`, `…Dark`, `…ViewDark`, `…HelpDark`) | VLC-style menu bar: 8 menus, an icon and shortcut on every item, submenus. Props `open`, `sub`, `screen` (player / main), `theme`. Drawn over the real screen |
-| 05 ภาษา | `MainEn`, `MainJa`, `MainKoDark`, `MainZh`, `MainViDark`, `MainId`, `MainLangPicker`, `AppMenuLang` | `lang` prop on `Main` and `WindowBar` (th / en / ja / ko / zh / vi / id). `langMenu` opens the 🌐 picker in the sidebar. Strings live in `STR` inside `Main.dc.html` |
+| 04 App menu | `AppMenu.dc.html` (+ `AppMenuFile`, `…Subs`, `…Video`, `…Tools`, `…Dark`, `…ViewDark`, `…HelpDark`) | VLC-style menu bar: 8 menus, an icon and shortcut on every item, submenus. Props `open`, `sub`, `screen` (player / main), `theme`. Drawn over the real screen |
+| 05 Languages | `MainTh`, `MainJa`, `MainKoDark`, `MainZh`, `MainViDark`, `MainId`, `MainLangPicker`, `AppMenuLang` | `lang` prop on `Main` and `WindowBar` (en / th / ja / ko / zh / vi / id, default `en`). `langMenu` opens the 🌐 picker in the sidebar. Strings live in `STR` inside `Main.dc.html` |
 | macOS | `PlayerMac`, `MainMacDark` | `os="mac"` title bar |
-| 06 ไอคอนแอปใหม่ | `Icons.dc.html` (+ `IconsDark`) | 6 icon concepts for TORRENT-MEDIA-STREAM-PLAY (A Aurora, B Orbit, C Mosaic, D Stream, E Hex Mesh, F Neon Peers). Click a card to see it in the title bar, sidebar and taskbar. SVG source and generator: `DESIGN/icons/` (`python sheet.py out.png` renders every size on light and dark with Qt) |
-| 06b ลูกผสม Orbit × Hex Mesh | `IconsMix.dc.html` (+ `IconsMixDark`) | 3 hybrids of B and E (G Hex Orbit, H Orbit Mesh, I Hex Pieces) next to the two originals; same click-to-preview. Source: `HYBRIDS` in `DESIGN/icons/icons.py`, render with `python sheet.py hybrids.png hybrids` |
+| 06 New app icon | `Icons.dc.html` (+ `IconsDark`) | 6 icon concepts for TORRENT-MEDIA-STREAM-PLAY (A Aurora, B Orbit, C Mosaic, D Stream, E Hex Mesh, F Neon Peers). Click a card to see it in the title bar, sidebar and taskbar. SVG source and generator: `DESIGN/icons/` (`python sheet.py out.png` renders every size on light and dark with Qt) |
+| 06b Hybrids · Orbit × Hex Mesh | `IconsMix.dc.html` (+ `IconsMixDark`) | 3 hybrids of B and E (G Hex Orbit, H Orbit Mesh, I Hex Pieces) next to the two originals; same click-to-preview. Source: `HYBRIDS` in `DESIGN/icons/icons.py`, render with `python sheet.py hybrids.png hybrids` |
 | 06c Hex Orbit · mesh | `IconsMesh.dc.html` (+ `IconsMeshDark`) | Hex Orbit with the ring swapped for a 6-peer mesh around the play button: J/K mesh parallel to the hex edge, L/M rotated 30° with spokes into the play; K/M show two peers still joining. Source: `MESH_RING` in `icons.py`, `python sheet.py meshring.png mesh_ring` |
-| 06d Orbit Mesh · play hub | `IconsPlay.dc.html` (+ `IconsPlayDark`) | H Orbit Mesh with the cyan centre dot turned into a play button: N play hub, O with peer-to-corner links, P bigger mesh + play. Source: `MESH_PLAY` / `mesh_play_center()` in `icons.py`, `python sheet.py meshplay.png mesh_play` |
+| 06d Orbit Mesh · play hub | `IconsPlay.dc.html` (+ `IconsPlayDark`) | H Orbit Mesh with the cyan centre dot turned into a play button: N play hub (N+ gel button), O with peer-to-corner links, P bigger mesh + play, and the glass variants Q (violet, ✓ in use in the app), Q− (smaller ▶) and R (cyan). Source: `MESH_PLAY` / `mesh_play_center()` in `icons.py`, `python sheet.py meshplay.png mesh_play` |
 | Component | `WindowBar.dc.html` | Title bar, props `theme`, `os`, `label`, `open`, `menus`, `lang` |
 
 Every screen takes `theme` (`light` / `dark`) and `os` (`windows` / `mac`). The other boards are small

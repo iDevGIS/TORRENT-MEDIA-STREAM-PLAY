@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>P2P Edu — เมนูโปรแกรม</title>
+<title>P2P Stream Play — app menu</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -32,7 +32,7 @@ button:focus-visible{outline:2px solid #8B93FF;outline-offset:-2px}
   </div>
   <div style="position: absolute; left: 42px; top: 6px; height: 28px; display: flex">
     <sc-for list="{{hits}}" as="h" hint-placeholder-count="8">
-      <button type="button" class="hit" onClick="{{h.pick}}" onMouseEnter="{{h.pick}}" aria-label="เมนู {{h.label}}" aria-expanded="{{h.on}}" style="width: {{h.w}}px; height: 28px"></button>
+      <button type="button" class="hit" onClick="{{h.pick}}" onMouseEnter="{{h.pick}}" aria-label="{{h.label}} menu" aria-expanded="{{h.on}}" style="width: {{h.w}}px; height: 28px"></button>
     </sc-for>
   </div>
 
@@ -43,7 +43,7 @@ button:focus-visible{outline:2px solid #8B93FF;outline-offset:-2px}
         <button type="button" class="mi" role="menuitem" onClick="{{it.pick}}" onMouseEnter="{{it.hover}}" aria-haspopup="{{it.sub}}" style="display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 10px; border-radius: 6px; background: {{it.bg}}; color: {{it.ink}}; font-size: 13px">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{it.iconInk}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{it.d}}"></path></svg>
           <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.label}}</span>
-          <sc-if value="{{it.check}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="เปิดอยู่"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+          <sc-if value="{{it.check}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="On"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
           <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">{{it.key}}</span>
           <sc-if value="{{it.sub}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></sc-if>
         </button>
@@ -132,7 +132,8 @@ const I = {
   lesson: 'M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM10.5 8.5v5l4-2.5zM8 21h8',
   dot: O(12, 12, 3)
 };
-const MENUBAR = [['file', 'ไฟล์', 46], ['play', 'เล่น', 40], ['audio', 'เสียง', 46], ['subs', 'คำบรรยาย', 70], ['video', 'ภาพ', 40], ['tools', 'เครื่องมือ', 68], ['view', 'มุมมอง', 56], ['help', 'ช่วยเหลือ', 62]];
+// Menu bar ids, English labels and fixed widths (px). Keep in step with WindowBar's W.en so each dropdown opens under its title.
+const MENUBAR = [['file', 'File', 40], ['play', 'Playback', 70], ['audio', 'Audio', 54], ['subs', 'Subtitles', 68], ['video', 'Video', 52], ['tools', 'Tools', 50], ['view', 'View', 46], ['help', 'Help', 46]];
 class Component extends DCLogic {
   renderVals() {
     const theme = this.props.theme === 'dark' ? 'dark' : 'light';
@@ -149,115 +150,115 @@ class Component extends DCLogic {
     // Every menu of the program, VLC-style. '-' = separator, sub = submenu id.
     const MENUS = {
       file: [
-        { d: I.plus, label: 'เปิดบทเรียนใหม่…', key: 'Ctrl+O' },
-        { d: I.file, label: 'เปิดไฟล์ .torrent…', key: 'Ctrl+Shift+O' },
-        { d: I.clipboard, label: 'เปิดลิงก์ magnet จากคลิปบอร์ด', key: 'Ctrl+V' },
-        { d: I.recent, label: 'บทเรียนล่าสุด', sub: 'recent' },
+        { d: I.plus, label: 'Open a video…', key: 'Ctrl+O' },
+        { d: I.file, label: 'Open .torrent file…', key: 'Ctrl+Shift+O' },
+        { d: I.clipboard, label: 'Open magnet link from clipboard', key: 'Ctrl+V' },
+        { d: I.recent, label: 'Recent videos', sub: 'recent' },
         '-',
-        { d: I.folder, label: 'เปิดโฟลเดอร์บทเรียน', key: 'Ctrl+Shift+F' },
-        { d: I.link, label: 'คัดลอกลิงก์ magnet ของบทนี้', key: 'Ctrl+Shift+C' },
+        { d: I.folder, label: 'Open downloads folder', key: 'Ctrl+Shift+F' },
+        { d: I.link, label: 'Copy magnet link', key: 'Ctrl+Shift+C' },
         '-',
-        { d: I.close, label: 'ปิดหน้าต่าง (ยังแชร์ต่อใน tray)', key: 'Ctrl+W' },
-        { d: I.quit, label: 'ออกจาก P2P Edu', key: 'Ctrl+Q', danger: true }
+        { d: I.close, label: 'Close to tray (keeps sharing)', key: 'Ctrl+W' },
+        { d: I.quit, label: 'Quit P2P Stream Play', key: 'Ctrl+Q', danger: true }
       ],
       play: [
-        { d: I.play, label: 'เล่น / หยุดชั่วคราว', key: 'Space' },
-        { d: I.stop, label: 'หยุดและกลับไปต้น', key: '.' },
-        { d: I.back, label: 'ย้อน 10 วินาที', key: '←' },
-        { d: I.fwd, label: 'ข้าม 10 วินาที', key: '→' },
-        { d: I.clock, label: 'ไปที่เวลา…', key: 'Ctrl+T' },
+        { d: I.play, label: 'Play / Pause', key: 'Space' },
+        { d: I.stop, label: 'Stop and rewind', key: '.' },
+        { d: I.back, label: 'Back 10 seconds', key: '←' },
+        { d: I.fwd, label: 'Forward 10 seconds', key: '→' },
+        { d: I.clock, label: 'Jump to time…', key: 'Ctrl+T' },
         '-',
-        { d: I.speed, label: 'ความเร็ว', sub: 'speed' },
-        { d: I.ab, label: 'วนซ้ำช่วง A–B', key: 'L' },
-        { d: I.loop, label: 'วนซ้ำทั้งบท', ...tog('loop', false) },
-        { d: I.next, label: 'เล่นบทถัดไปอัตโนมัติ', ...tog('autoNext', true) },
+        { d: I.speed, label: 'Playback speed', sub: 'speed' },
+        { d: I.ab, label: 'Loop A–B', key: 'L' },
+        { d: I.loop, label: 'Loop video', ...tog('loop', false) },
+        { d: I.next, label: 'Autoplay next video', ...tog('autoNext', true) },
         '-',
-        { d: I.prev, label: 'บทก่อนหน้า', key: 'Shift+N' },
-        { d: I.next, label: 'บทถัดไป', key: 'N' },
+        { d: I.prev, label: 'Previous video', key: 'Shift+N' },
+        { d: I.next, label: 'Next video', key: 'N' },
         '-',
-        { d: I.tv, label: 'ส่งไปทีวี', sub: 'tv', key: 'C' }
+        { d: I.tv, label: 'Cast to TV', sub: 'tv', key: 'C' }
       ],
       audio: [
-        { d: I.volUp, label: 'เพิ่มเสียง', key: '↑' },
-        { d: I.volDown, label: 'ลดเสียง', key: '↓' },
-        { d: I.mute, label: 'ปิดเสียง', key: 'M' },
+        { d: I.volUp, label: 'Volume up', key: '↑' },
+        { d: I.volDown, label: 'Volume down', key: '↓' },
+        { d: I.mute, label: 'Mute', key: 'M' },
         '-',
-        { d: I.headphones, label: 'แทร็กเสียง', sub: 'atrack', key: 'B' },
-        { d: I.output, label: 'อุปกรณ์เสียงออก', sub: 'device' },
+        { d: I.headphones, label: 'Audio track', sub: 'atrack', key: 'B' },
+        { d: I.output, label: 'Audio output', sub: 'device' },
         '-',
-        { d: I.boost, label: 'เพิ่มความดังเกิน 100%', ...tog('boost', false) },
-        { d: I.voice, label: 'ทำให้เสียงพูดชัดขึ้น', ...tog('voice', false) },
-        { d: I.sync, label: 'เลื่อนเวลาเสียง…', key: 'Ctrl+K' }
+        { d: I.boost, label: 'Boost above 100%', ...tog('boost', false) },
+        { d: I.voice, label: 'Clearer voices', ...tog('voice', false) },
+        { d: I.sync, label: 'Audio delay…', key: 'Ctrl+K' }
       ],
       subs: [
-        { d: I.subs, label: 'แทร็กคำบรรยาย', sub: 'strack', key: 'S' },
-        { d: I.subAdd, label: 'เพิ่มไฟล์คำบรรยาย (.srt .ass .vtt)…' },
+        { d: I.subs, label: 'Subtitle track', sub: 'strack', key: 'S' },
+        { d: I.subAdd, label: 'Add subtitle file (.srt .ass .vtt)…' },
         '-',
-        { d: I.textSize, label: 'ขนาดตัวอักษร', sub: 'ssize' },
-        { d: I.sync, label: 'เลื่อนเวลาคำบรรยาย…', key: 'Ctrl+J' },
-        { d: I.bg, label: 'พื้นหลังดำหลังตัวอักษร', ...tog('subBox', true) }
+        { d: I.textSize, label: 'Text size', sub: 'ssize' },
+        { d: I.sync, label: 'Subtitle delay…', key: 'Ctrl+J' },
+        { d: I.bg, label: 'Dark box behind text', ...tog('subBox', true) }
       ],
       video: [
-        { d: I.full, label: 'เต็มจอ', key: 'F' },
-        { d: I.pip, label: 'จอเล็กลอย', key: 'P' },
-        { d: I.pin, label: 'อยู่บนสุดเสมอ', ...tog('onTop', false) },
+        { d: I.full, label: 'Fullscreen', key: 'F' },
+        { d: I.pip, label: 'Picture-in-picture', key: 'P' },
+        { d: I.pin, label: 'Always on top', ...tog('onTop', false) },
         '-',
-        { d: I.aspect, label: 'อัตราส่วนภาพ', sub: 'aspect' },
-        { d: I.zoom, label: 'ซูมภาพ', sub: 'zoom', key: 'Z' },
-        { d: I.rotate, label: 'หมุนภาพ', sub: 'rotate' },
-        { d: I.color, label: 'ปรับสี / ความสว่าง…', key: 'Ctrl+E' },
+        { d: I.aspect, label: 'Aspect ratio', sub: 'aspect' },
+        { d: I.zoom, label: 'Zoom', sub: 'zoom', key: 'Z' },
+        { d: I.rotate, label: 'Rotate', sub: 'rotate' },
+        { d: I.color, label: 'Color and brightness…', key: 'Ctrl+E' },
         '-',
-        { d: I.camera, label: 'ถ่ายภาพหน้าจอ', key: 'Shift+S' }
+        { d: I.camera, label: 'Take a snapshot', key: 'Shift+S' }
       ],
       tools: [
-        { d: I.settings, label: 'ตั้งค่า…', key: 'Ctrl+,' },
-        { d: I.keyboard, label: 'ปุ่มลัดทั้งหมด', key: '?' },
-        { d: I.stats, label: 'สถิติการแชร์…' },
-        { d: I.info, label: 'ข้อมูลไฟล์และ codec…', key: 'Ctrl+I' },
+        { d: I.settings, label: 'Settings…', key: 'Ctrl+,' },
+        { d: I.keyboard, label: 'Keyboard shortcuts', key: '?' },
+        { d: I.stats, label: 'Sharing stats…' },
+        { d: I.info, label: 'File and codec info…', key: 'Ctrl+I' },
         '-',
-        { d: I.share, label: 'แชร์บทเรียนให้เพื่อน', ...tog('sharing', true) },
-        { d: I.pauseTimer, label: 'หยุดแชร์ชั่วคราว', sub: 'pause' },
-        { d: I.gauge, label: 'จำกัดความเร็ว', sub: 'limit' },
+        { d: I.share, label: 'Share videos with peers', ...tog('sharing', true) },
+        { d: I.pauseTimer, label: 'Pause sharing', sub: 'pause' },
+        { d: I.gauge, label: 'Speed limits', sub: 'limit' },
         '-',
-        { d: I.external, label: 'เปิดในโปรแกรมอื่น (VLC)' }
+        { d: I.external, label: 'Open in another player (VLC)' }
       ],
       view: [
-        { d: I.sidebar, label: 'แถบด้านข้าง', key: 'Ctrl+B', ...tog('sidebar', true) },
-        { d: I.panel, label: 'แผงการโหลด', key: 'Ctrl+D', ...tog('drawer', false) },
+        { d: I.sidebar, label: 'Sidebar', key: 'Ctrl+B', ...tog('sidebar', true) },
+        { d: I.panel, label: 'Downloads panel', key: 'Ctrl+D', ...tog('drawer', false) },
         '-',
-        { d: I.theme, label: 'ธีม', sub: 'theme' },
-        { d: I.globe, label: 'ภาษา', sub: 'lang' },
-        { d: I.zoomUi, label: 'ขนาดตัวอักษรแอป', sub: 'uisize' }
+        { d: I.theme, label: 'Theme', sub: 'theme' },
+        { d: I.globe, label: 'Language', sub: 'lang' },
+        { d: I.zoomUi, label: 'App text size', sub: 'uisize' }
       ],
       help: [
-        { d: I.help, label: 'วิธีใช้ P2P Edu', key: 'F1' },
-        { d: I.share, label: 'ทำไมต้องแชร์ต่อ?' },
-        { d: I.keyboard, label: 'ปุ่มลัดทั้งหมด', key: '?' },
+        { d: I.help, label: 'How to use P2P Stream Play', key: 'F1' },
+        { d: I.share, label: 'Why keep sharing?' },
+        { d: I.keyboard, label: 'Keyboard shortcuts', key: '?' },
         '-',
-        { d: I.network, label: 'ทดสอบการเชื่อมต่อ (พอร์ต / NAT)' },
-        { d: I.update, label: 'ตรวจหาอัปเดต' },
-        { d: I.bug, label: 'รายงานปัญหา…' },
+        { d: I.network, label: 'Test connection (port / NAT)' },
+        { d: I.update, label: 'Check for updates' },
+        { d: I.bug, label: 'Report a problem…' },
         '-',
-        { d: I.about, label: 'เกี่ยวกับ P2P Edu' }
+        { d: I.about, label: 'About P2P Stream Play' }
       ]
     };
     const r3 = (k, dflt, list, d) => list.map(([id, label]) => ({ d, label, ...radio(k, dflt, id) }));
     const SUBS = {
-      recent: [{ d: I.lesson, label: 'บทที่ 3 — [ชื่อบทเรียน]', key: '34%' }, { d: I.lesson, label: 'บทที่ 2 — [ชื่อบทเรียน]' }, { d: I.lesson, label: 'บทที่ 1 — [ชื่อบทเรียน]' }],
-      speed: r3('speed', '1', [['0.5', '0.5×'], ['0.75', '0.75×'], ['1', '1× ปกติ'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']], I.speed),
-      tv: [{ d: I.tv, label: 'ทีวีห้องนั่งเล่น', key: 'Cast' }, { d: I.tv, label: 'สมาร์ททีวี ห้องนอน', key: 'DLNA' }, { d: I.tv, label: 'Apple TV', key: 'AirPlay' }],
-      atrack: r3('atrack', 'th', [['th', 'ไทย · AAC สเตอริโอ'], ['en', 'English · AAC สเตอริโอ']], I.headphones),
-      device: r3('device', 'sys', [['sys', 'ตามระบบ'], ['spk', 'ลำโพง'], ['hp', 'หูฟัง']], I.output),
-      strack: r3('strack', 'th', [['off', 'ปิด'], ['th', 'ไทย'], ['en', 'English']], I.subs),
-      ssize: r3('ssize', 'M', [['S', 'เล็ก'], ['M', 'กลาง'], ['L', 'ใหญ่'], ['XL', 'ใหญ่มาก']], I.textSize),
-      aspect: r3('aspect', 'auto', [['auto', 'อัตโนมัติ'], ['169', '16:9'], ['43', '4:3'], ['fill', 'เต็มจอ (ครอป)']], I.aspect),
+      recent: [{ d: I.lesson, label: 'Video 3 — [Video title]', key: '34%' }, { d: I.lesson, label: 'Video 2 — [Video title]' }, { d: I.lesson, label: 'Video 1 — [Video title]' }],
+      speed: r3('speed', '1', [['0.5', '0.5×'], ['0.75', '0.75×'], ['1', '1× Normal'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']], I.speed),
+      tv: [{ d: I.tv, label: 'Living room TV', key: 'Cast' }, { d: I.tv, label: 'Bedroom smart TV', key: 'DLNA' }, { d: I.tv, label: 'Apple TV', key: 'AirPlay' }],
+      atrack: r3('atrack', 'en', [['th', 'Thai · AAC stereo'], ['en', 'English · AAC stereo']], I.headphones),
+      device: r3('device', 'sys', [['sys', 'System default'], ['spk', 'Speakers'], ['hp', 'Headphones']], I.output),
+      strack: r3('strack', 'en', [['off', 'Off'], ['th', 'Thai'], ['en', 'English']], I.subs),
+      ssize: r3('ssize', 'M', [['S', 'Small'], ['M', 'Medium'], ['L', 'Large'], ['XL', 'Extra large']], I.textSize),
+      aspect: r3('aspect', 'auto', [['auto', 'Auto'], ['169', '16:9'], ['43', '4:3'], ['fill', 'Fill (crop)']], I.aspect),
       zoom: r3('zoom', '1', [['1', '100%'], ['15', '150%'], ['2', '200%']], I.zoom),
-      rotate: r3('rotate', '0', [['0', 'ปกติ'], ['90', '90° ตามเข็ม'], ['270', '90° ทวนเข็ม'], ['180', '180°']], I.rotate),
-      pause: [{ d: I.pauseTimer, label: '30 นาที' }, { d: I.pauseTimer, label: '1 ชั่วโมง' }, { d: I.pauseTimer, label: '3 ชั่วโมง' }, { d: I.pauseTimer, label: 'จนกว่าจะกดแชร์ต่อ' }],
-      limit: r3('limit', 'none', [['none', 'ส่ง: ไม่จำกัด'], ['1m', 'ส่ง: 1 MB/s'], ['500k', 'ส่ง: 500 KB/s'], ['100k', 'ส่ง: 100 KB/s']], I.gauge),
-      theme: [{ d: I.sun, label: 'สว่าง', ...radio('thm', 'sys', 'light') }, { d: I.theme, label: 'มืด', ...radio('thm', 'sys', 'dark') }, { d: I.settings, label: 'ตามระบบ', ...radio('thm', 'sys', 'sys') }],
-      lang: r3('lang', 'th', [['th', 'ไทย'], ['en', 'English'], ['ja', '日本語'], ['ko', '한국어'], ['zh', '简体中文'], ['vi', 'Tiếng Việt'], ['id', 'Bahasa Indonesia']], I.globe),
-      uisize: r3('ui', '100', [['90', 'เล็ก'], ['100', 'ปกติ'], ['125', 'ใหญ่']], I.zoomUi)
+      rotate: r3('rotate', '0', [['0', 'Normal'], ['90', '90° clockwise'], ['270', '90° counter-clockwise'], ['180', '180°']], I.rotate),
+      pause: [{ d: I.pauseTimer, label: '30 minutes' }, { d: I.pauseTimer, label: '1 hour' }, { d: I.pauseTimer, label: '3 hours' }, { d: I.pauseTimer, label: 'Until I resume' }],
+      limit: r3('limit', 'none', [['none', 'Upload: no limit'], ['1m', 'Upload: 1 MB/s'], ['500k', 'Upload: 500 KB/s'], ['100k', 'Upload: 100 KB/s']], I.gauge),
+      theme: [{ d: I.sun, label: 'Light', ...radio('thm', 'sys', 'light') }, { d: I.theme, label: 'Dark', ...radio('thm', 'sys', 'dark') }, { d: I.settings, label: 'Match system', ...radio('thm', 'sys', 'sys') }],
+      lang: r3('lang', 'en', [['th', 'ไทย'], ['en', 'English'], ['ja', '日本語'], ['ko', '한국어'], ['zh', '简体中文'], ['vi', 'Tiếng Việt'], ['id', 'Bahasa Indonesia']], I.globe),
+      uisize: r3('ui', '100', [['90', 'Small'], ['100', 'Normal'], ['125', 'Large']], I.zoomUi)
     };
     const list = MENUS[open];
     const want = s.sub !== undefined ? s.sub : (this.props.sub || null);
@@ -285,7 +286,7 @@ class Component extends DCLogic {
       c, theme, open,
       onPlayer: (this.props.screen || 'player') === 'player',
       onMain: this.props.screen === 'main',
-      barLabel: this.props.screen === 'main' ? 'P2P Edu' : 'บทที่ 3 — [ชื่อบทเรียน] · P2P Edu',
+      barLabel: this.props.screen === 'main' ? 'P2P Stream Play' : 'Video 3 — [Video title] · P2P Stream Play',
       openLabel: MENUBAR.find((m) => m[0] === open)[1],
       hits: MENUBAR.map(([id, label, w]) => ({ label, w, on: id === open, pick: () => this.setState({ open: id, sub: null }) })),
       menuLeft: left,

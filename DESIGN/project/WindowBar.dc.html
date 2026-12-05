@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Component · แถบหน้าต่าง</title>
+<title>Component · Window bar</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -47,7 +47,7 @@ body{margin:0}
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"label":{"editor":null,"default":"P2P Edu"},"open":{"editor":"enum","options":["none","file","play","audio","subs","video","tools","view","help"],"default":"none"},"menus":{"editor":"boolean","default":true},"lang":{"editor":"enum","options":["th","en","ja","ko","zh","vi","id"],"default":"th"},"$preview":{"width":1280,"height":40}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"label":{"editor":null,"default":"P2P Stream Play"},"open":{"editor":"enum","options":["none","file","play","audio","subs","video","tools","view","help"],"default":"none"},"menus":{"editor":"boolean","default":true},"lang":{"editor":"enum","options":["th","en","ja","ko","zh","vi","id"],"default":"en"},"$preview":{"width":1280,"height":40}}'>
 class Component extends DCLogic {
   renderVals() {
     const T = {
@@ -57,9 +57,13 @@ class Component extends DCLogic {
     const c = T[this.props.theme === 'dark' ? 'dark' : 'light'];
     const mac = this.props.os === 'mac';
     const open = this.props.open || 'none';
-    const lang = this.props.lang || 'th';
-    // Thai widths are fixed so the AppMenu overlay lines up; other languages size to their text.
-    const W = { file: 46, play: 40, audio: 46, subs: 70, video: 40, tools: 68, view: 56, help: 62 };
+    const lang = this.props.lang || 'en';
+    // English (the default) and Thai use fixed widths so the AppMenu overlay lines up:
+    // AppMenu's MENUBAR repeats W.en, so change both together. Other languages size to their text.
+    const W = {
+      en: { file: 40, play: 70, audio: 54, subs: 68, video: 52, tools: 50, view: 46, help: 46 },
+      th: { file: 46, play: 40, audio: 46, subs: 70, video: 40, tools: 68, view: 56, help: 62 }
+    };
     const LBL = {
       th: ['ไฟล์', 'เล่น', 'เสียง', 'คำบรรยาย', 'ภาพ', 'เครื่องมือ', 'มุมมอง', 'ช่วยเหลือ'],
       en: ['File', 'Playback', 'Audio', 'Subtitles', 'Video', 'Tools', 'View', 'Help'],
@@ -79,15 +83,16 @@ class Component extends DCLogic {
       id: { menu: 'Menu aplikasi', min: 'Perkecil', max: 'Perbesar', close: 'Tutup' }
     };
     const ids = ['file', 'play', 'audio', 'subs', 'video', 'tools', 'view', 'help'];
-    const labels = LBL[lang] || LBL.th;
-    const fixed = !LBL[lang] || lang === 'th';
-    const MENUS = ids.map((id, i) => [id, labels[i], W[id]]);
+    const labels = LBL[lang] || LBL.en;
+    const widths = W[LBL[lang] ? lang : 'en'];
+    const fixed = !!widths;
+    const MENUS = ids.map((id, i) => [id, labels[i], widths ? widths[id] : 0]);
     const showMenus = !mac && this.props.menus !== false;
     return {
-      c, mac, win: !mac, showMenus, lang, a: A[lang] || A.th,
+      c, mac, win: !mac, showMenus, lang, a: A[lang] || A.en,
       align: mac || showMenus ? 'center' : 'left',
       titleInk: showMenus ? c.dim : c.text,
-      label: this.props.label ?? 'P2P Edu',
+      label: this.props.label ?? 'P2P Stream Play',
       menus: MENUS.map(([id, label, w]) => ({ label, w: fixed ? w + 'px' : 'auto', pad: fixed ? '0' : '0 9px', bg: id === open ? c.hi : 'transparent', ink: id === open ? c.strong : c.text }))
     };
   }

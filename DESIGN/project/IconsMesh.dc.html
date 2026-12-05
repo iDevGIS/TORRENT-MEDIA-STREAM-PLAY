@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Hex Orbit + mesh รอบปุ่ม play</title>
+<title>Hex Orbit + mesh around the play button</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -18,19 +18,19 @@ button{font:inherit}
 <div style="width: 1280px; height: 920px; box-sizing: border-box; padding: 40px 48px; display: flex; flex-direction: column; gap: 22px; background: {{bg}}; color: {{text}}; font-family: Inter, 'Noto Sans Thai', system-ui, sans-serif">
   <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
     <div style="display: flex; flex-direction: column; gap: 6px">
-      <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em">Hex Orbit · mesh รอบปุ่ม play</h1>
-      <p style="margin: 0; font-size: 15px; color: {{dim}}">เปลี่ยนวงแหวนชิ้นส่วนเป็นเครือข่าย peer 6 จุด · J K = mesh ขนานขอบ, L M = mesh หมุน 30° มีเส้นส่งเข้าปุ่ม play · K M = มี peer กำลังเข้ามา</p>
+      <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em">Hex Orbit · mesh around the play button</h1>
+      <p style="margin: 0; font-size: 15px; color: {{dim}}">The ring of pieces becomes a 6-peer network · J K = mesh parallel to the edges, L M = mesh rotated 30° with spokes into the play button · K M = peers still joining</p>
     </div>
     <div style="display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: {{soft}}; color: {{accent}}; font-size: 14px; font-weight: 600; white-space: nowrap">
       <img src="{{sel.url}}" alt="" style="width: 22px; height: 22px">
-      <span>เลือกอยู่: {{sel.letter}} · {{sel.name}}</span>
+      <span>Selected: {{sel.letter}} · {{sel.name}}</span>
     </div>
   </div>
 
   <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
     <sc-for list="{{icons}}" as="item" hint-placeholder-count="5">
       <button type="button" onClick="{{ item.pick }}" aria-pressed="{{ item.selected }}" style="all: unset; cursor: pointer; box-sizing: border-box; height: 236px; padding: 20px; border-radius: 18px; background: {{card}}; border: 2px solid {{ item.border }}; box-shadow: {{ item.shadow }}; display: flex; gap: 20px; align-items: flex-start">
-        <img src="{{ item.url }}" alt="ไอคอนแบบ {{ item.name }}" style="width: 128px; height: 128px; flex: none">
+        <img src="{{ item.url }}" alt="{{ item.name }} icon" style="width: 128px; height: 128px; flex: none">
         <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
           <div style="display: flex; align-items: center; gap: 8px">
             <span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 7px; background: {{soft}}; color: {{accent}}; font-size: 13px; font-weight: 700">{{ item.letter }}</span>
@@ -93,11 +93,11 @@ class Component extends DCLogic {
       ? { bg: '#0B0D12', card: '#151922', line: 'rgba(255,255,255,0.08)', text: '#F1F3F7', dim: '#A3ABBA', accent: '#8B93FF', soft: '#232853', taskbar: '#1B1F29', ghost: '#2A303C', hover: '#2E3442' }
       : { bg: '#F3F4F7', card: '#FFFFFF', line: '#E4E7ED', text: '#0E1116', dim: '#545C6B', accent: '#4F5BD5', soft: '#ECEEFC', taskbar: '#E9ECF2', ghost: '#CDD2DC', hover: '#DADFE8' };
     const list = [
-      { id: 'hexorbit', letter: 'G', name: 'Hex Orbit (เดิม)', url: '/_blob/578ae0b7c8a4a2b304fe7c4cb30b2340', desc: 'ตัวที่เลือก: วงแหวนชิ้นส่วนล้อม ▶' },
-      { id: 'hexmeshring', letter: 'J', name: 'Hex Orbit Mesh', url: '/_blob/4e8b208026868ea91ede774c4ab3cdea', desc: 'peer 6 จุดตรงมุมหกเหลี่ยม ต่อกันเป็นวง + เส้นดาวด้านหลัง · เส้นขนานกับขอบ ดูแน่นกว่า' },
-      { id: 'hexjoin', letter: 'K', name: 'Hex Orbit Mesh · joining', url: '/_blob/bbbf5e14707473cdb2802d7f34c978a5', desc: 'แบบ J แต่ peer 2 ตัวยังกำลังต่อเข้ามา (วงกลวง เส้นประ)' },
-      { id: 'hexpeers', letter: 'L', name: 'Hex Peers', url: '/_blob/8a2be932ec67f7479f85287f4158b0db', desc: 'วง peer หมุน 30° ไม่ทับแนวขอบ แต่ละจุดมีเส้นส่งเข้า ▶ = ทุกเครื่องช่วยกันส่งวิดีโอ · โปร่งสุด' },
-      { id: 'hexpeersjoin', letter: 'M', name: 'Hex Peers · joining', url: '/_blob/e2cddeb4385045f315cfbeb74d381fb7', desc: 'แบบ L แต่ peer 2 ตัวยังกำลังต่อเข้ามา · เล่าเรื่อง "ยังโหลดไม่ครบก็ดูได้"' },
+      { id: 'hexorbit', letter: 'G', name: 'Hex Orbit (original)', url: '/_blob/578ae0b7c8a4a2b304fe7c4cb30b2340', desc: 'The chosen one: a ring of pieces around ▶' },
+      { id: 'hexmeshring', letter: 'J', name: 'Hex Orbit Mesh', url: '/_blob/4e8b208026868ea91ede774c4ab3cdea', desc: '6 peers at the hexagon corners, linked in a ring + a star behind · lines parallel to the edges, looks denser' },
+      { id: 'hexjoin', letter: 'K', name: 'Hex Orbit Mesh · joining', url: '/_blob/bbbf5e14707473cdb2802d7f34c978a5', desc: 'Like J, but 2 peers are still joining (hollow dots, dashed lines)' },
+      { id: 'hexpeers', letter: 'L', name: 'Hex Peers', url: '/_blob/8a2be932ec67f7479f85287f4158b0db', desc: 'Peer ring rotated 30° so it clears the edges; each peer has a spoke into ▶ = every peer helps send the video · the most open' },
+      { id: 'hexpeersjoin', letter: 'M', name: 'Hex Peers · joining', url: '/_blob/e2cddeb4385045f315cfbeb74d381fb7', desc: 'Like L, but 2 peers are still joining · tells the story "watch before it finishes downloading"' },
     ];
     const picked = this.state.picked;
     const icons = list.map((x) => ({

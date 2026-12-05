@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>P2P Edu — บทเรียนของฉัน</title>
+<title>P2P Stream Play — My videos</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -26,7 +26,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
 </style>
 </helmet>
 <div style="width: 1280px; height: 800px; overflow: hidden; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: {{font}}" lang="{{lang}}">
-  <dc-import name="WindowBar" theme="{{theme}}" os="{{os}}" lang="{{lang}}" label="P2P Edu" hint-size="1280px,40px"></dc-import>
+  <dc-import name="WindowBar" theme="{{theme}}" os="{{os}}" lang="{{lang}}" label="P2P Stream Play" hint-size="1280px,40px"></dc-import>
 
   <div style="flex: 1; min-height: 0; display: flex">
 
@@ -36,7 +36,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.logo}}"></path></svg>
         </span>
         <span style="display: flex; flex-direction: column; gap: 1px">
-          <strong style="font-size: 16px; font-weight: 800; letter-spacing: -0.3px">P2P Edu</strong>
+          <strong style="font-size: 16px; font-weight: 800; letter-spacing: -0.3px">P2P Stream Play</strong>
           <span style="font-size: 11px; color: {{c.dim}}">{{t.tagline}}</span>
         </span>
       </div>
@@ -52,7 +52,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
         </a>
       </sc-for>
 
-      <span style="padding: 18px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{c.faint}}">{{t.secTeacher}}</span>
+      <span style="padding: 18px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{c.faint}}">{{t.secPublish}}</span>
       <a class="nav" href="#" style="display: flex; align-items: center; gap: 11px; height: 42px; padding: 0 8px; border-radius: 11px; color: {{c.dim}}; text-decoration: none; font-size: 14px">
         <span style="width: 28px; height: 28px; border-radius: 8px; background: {{c.tile}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.publish}}"></path></svg></span>
         <span style="flex: 1">{{t.publish}}</span>
@@ -128,7 +128,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
         <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding-right: 8px">
           <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; letter-spacing: .3px; color: {{c.link}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.recent}}"></path></svg>{{t.resume}}</span>
           <h1 style="margin: 0; font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -0.5px">{{heroTitle}}</h1>
-          <span style="font-size: 14px; color: {{c.dim}}">{{t.course}}</span>
+          <span style="font-size: 14px; color: {{c.dim}}">{{t.source}}</span>
           <div style="display: flex; align-items: center; gap: 12px">
             <span style="flex: 1; max-width: 280px; height: 6px; border-radius: 3px; background: {{c.track}}; overflow: hidden"><span style="display: block; height: 100%; width: 26%; border-radius: 3px; background: {{c.primary}}"></span></span>
             <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{c.dim}}">12:40 / 48:15</span>
@@ -167,7 +167,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
           </div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
-          <sc-for list="{{lessons}}" as="l" hint-placeholder-count="4">
+          <sc-for list="{{videos}}" as="l" hint-placeholder-count="4">
             <a class="lcard" href="{{playerHref}}" style="display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: {{c.card}}; border: 1px solid {{c.line}}; color: {{c.text}}; text-decoration: none; box-shadow: {{c.shadowSm}}">
               <div style="position: relative; aspect-ratio: 16 / 9; background: {{l.tone}}; overflow: hidden">
                 <svg width="100%" height="100%" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" fill="none" stroke="{{l.ink}}" stroke-width=".7" stroke-linecap="round" opacity=".28" aria-hidden="true" style="position: absolute; inset: 0"><path d="{{motif}}"></path></svg>
@@ -202,7 +202,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"dropping":{"editor":"boolean","default":false},"lang":{"editor":"enum","options":["th","en","ja","ko","zh","vi","id"],"default":"th"},"langMenu":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"dropping":{"editor":"boolean","default":false},"lang":{"editor":"enum","options":["th","en","ja","ko","zh","vi","id"],"default":"en"},"langMenu":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
 const O = (cx, cy, r) => 'M' + (cx + r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 1 ' + (-2 * r) + ' 0a' + r + ' ' + r + ' 0 1 1 ' + (2 * r) + ' 0';
 const I = {
   logo: O(5, 12, 2.5) + O(19, 5, 2.5) + O(19, 19, 2.5) + 'M7.3 10.9 16.7 6.1M7.3 13.1l9.4 4.8M19 7.5v9',
@@ -228,8 +228,8 @@ const MOTIF = 'M-5 70L30 48 62 62 96 30 128 44 170 14M30 48 40 12M62 62 70 100M9
   + O(30, 48, 3) + O(62, 62, 3) + O(96, 30, 3) + O(128, 44, 3) + O(40, 12, 2) + O(142, 80, 2);
 
 const LANGS = [
-  ['th', 'ไทย', 'TH', "'Inter', 'Noto Sans Thai', system-ui, sans-serif"],
   ['en', 'English', 'EN', "'Inter', system-ui, sans-serif"],
+  ['th', 'ไทย', 'TH', "'Inter', 'Noto Sans Thai', system-ui, sans-serif"],
   ['ja', '日本語', 'JA', "'Inter', 'Noto Sans JP', system-ui, sans-serif"],
   ['ko', '한국어', 'KO', "'Inter', 'Noto Sans KR', system-ui, sans-serif"],
   ['zh', '简体中文', 'ZH', "'Inter', 'Noto Sans SC', system-ui, sans-serif"],
@@ -238,13 +238,13 @@ const LANGS = [
 ];
 // UI strings for the main screen. The real app keeps these in Qt .ts files per language.
 const STR = {
-  th: { menu: 'เมนู', tagline: 'ห้องเรียนแบบแบ่งปัน', secLib: 'คลังของฉัน', navAll: 'บทเรียนทั้งหมด', navLoading: 'กำลังโหลด', navSharing: 'แชร์อยู่', navDone: 'ดูจบแล้ว', secTeacher: 'สำหรับครู', publish: 'แชร์บทเรียน', soon: 'เร็ว ๆ นี้', online: 'ออนไลน์', peers: '12 เพื่อน', settings: 'ตั้งค่า', lang: 'ภาษา', magnetLabel: 'ลิงก์ magnet', cmdPh: 'วางลิงก์ magnet ที่ครูส่งมา หรือลากไฟล์ .torrent มาวาง…', open: 'เปิด', openFile: 'เปิดไฟล์ .torrent', bad: 'ลิงก์นี้ยังไม่ใช่ magnet — ต้องขึ้นต้นด้วย magnet:?', resume: 'ดูต่อจากครั้งก่อน', lesson: 'บทที่ {n} — [ชื่อบทเรียน]', course: '[ชื่อคอร์ส] · [ชื่อครู]', heroChip: 'โหลดแล้ว 34% · ดูได้เลย ไม่ต้องรอ', watch: 'ดูต่อ', castTv: 'ส่งไปทีวี', more: 'ตัวเลือกเพิ่มเติม', local: 'บทเรียนในเครื่อง', filter: 'กรอง', fAll: 'ทั้งหมด', fLoading: 'กำลังโหลด', fSharing: 'แชร์อยู่', fPaused: 'หยุดไว้', sLoading: 'กำลังโหลด 34% · ดูได้แล้ว', sReady: 'พร้อมดู · แชร์ให้เพื่อนอยู่', sDone: 'ดูจบแล้ว · แชร์อยู่', sPaused: 'หยุดโหลดไว้', drop: 'ปล่อยไฟล์เพื่อเปิดบทเรียน', dropSub: 'รับไฟล์ .torrent · เริ่มเล่นได้ทันทีที่โหลดหัวไฟล์เสร็จ', cancel: 'ยกเลิก' },
-  en: { menu: 'Menu', tagline: 'Shared classroom', secLib: 'My library', navAll: 'All lessons', navLoading: 'Downloading', navSharing: 'Sharing', navDone: 'Watched', secTeacher: 'For teachers', publish: 'Share a lesson', soon: 'Soon', online: 'Online', peers: '12 peers', settings: 'Settings', lang: 'Language', magnetLabel: 'Magnet link', cmdPh: 'Paste the magnet link from your teacher, or drop a .torrent file…', open: 'Open', openFile: 'Open .torrent', bad: 'This isn’t a magnet link — it must start with magnet:?', resume: 'Continue watching', lesson: 'Lesson {n} — [Lesson title]', course: '[Course name] · [Teacher name]', heroChip: '34% downloaded · Watch now, no waiting', watch: 'Resume', castTv: 'Cast to TV', more: 'More options', local: 'Lessons on this computer', filter: 'Filter', fAll: 'All', fLoading: 'Downloading', fSharing: 'Sharing', fPaused: 'Paused', sLoading: 'Downloading 34% · Playable', sReady: 'Ready · Sharing with peers', sDone: 'Watched · Sharing', sPaused: 'Download paused', drop: 'Drop to open the lesson', dropSub: '.torrent files · Plays as soon as the start arrives', cancel: 'Cancel' },
-  ja: { menu: 'メニュー', tagline: '共有型クラスルーム', secLib: 'マイライブラリ', navAll: 'すべてのレッスン', navLoading: 'ダウンロード中', navSharing: '共有中', navDone: '視聴済み', secTeacher: '先生向け', publish: 'レッスンを共有', soon: '近日公開', online: 'オンライン', peers: '12人', settings: '設定', lang: '言語', magnetLabel: 'magnet リンク', cmdPh: '先生から届いた magnet リンクを貼り付け、または .torrent をドロップ…', open: '開く', openFile: '.torrent を開く', bad: 'magnet リンクではありません — magnet:? で始まる必要があります', resume: '続きから見る', lesson: 'レッスン {n} — [レッスン名]', course: '[コース名] · [先生の名前]', heroChip: '34% ダウンロード済み · 待たずに再生できます', watch: '続きを見る', castTv: 'テレビで再生', more: 'その他', local: 'このPCのレッスン', filter: '絞り込み', fAll: 'すべて', fLoading: 'ダウンロード中', fSharing: '共有中', fPaused: '一時停止', sLoading: 'ダウンロード中 34% · 再生可能', sReady: '視聴可能 · 共有中', sDone: '視聴済み · 共有中', sPaused: 'ダウンロード一時停止', drop: 'ドロップしてレッスンを開く', dropSub: '.torrent ファイルに対応 · 先頭が届けばすぐ再生', cancel: 'キャンセル' },
-  ko: { menu: '메뉴', tagline: '함께 나누는 교실', secLib: '내 보관함', navAll: '모든 강의', navLoading: '다운로드 중', navSharing: '공유 중', navDone: '시청 완료', secTeacher: '선생님용', publish: '강의 공유', soon: '곧 제공', online: '온라인', peers: '친구 12명', settings: '설정', lang: '언어', magnetLabel: 'magnet 링크', cmdPh: '선생님이 보낸 magnet 링크를 붙여넣거나 .torrent 파일을 끌어다 놓으세요…', open: '열기', openFile: '.torrent 열기', bad: 'magnet 링크가 아닙니다 — magnet:? 으로 시작해야 합니다', resume: '이어서 보기', lesson: '{n}강 — [강의 제목]', course: '[과정 이름] · [선생님 이름]', heroChip: '34% 다운로드됨 · 기다리지 않고 바로 재생', watch: '이어서 보기', castTv: 'TV로 보내기', more: '더 보기', local: '이 PC의 강의', filter: '필터', fAll: '전체', fLoading: '다운로드 중', fSharing: '공유 중', fPaused: '일시 정지', sLoading: '다운로드 중 34% · 재생 가능', sReady: '시청 가능 · 공유 중', sDone: '시청 완료 · 공유 중', sPaused: '다운로드 일시 정지', drop: '놓아서 강의 열기', dropSub: '.torrent 파일 지원 · 앞부분만 받으면 바로 재생', cancel: '취소' },
-  zh: { menu: '菜单', tagline: '共享课堂', secLib: '我的资料库', navAll: '全部课程', navLoading: '下载中', navSharing: '分享中', navDone: '已看完', secTeacher: '教师专区', publish: '分享课程', soon: '即将推出', online: '在线', peers: '12 位同学', settings: '设置', lang: '语言', magnetLabel: 'magnet 链接', cmdPh: '粘贴老师发来的 magnet 链接，或拖入 .torrent 文件…', open: '打开', openFile: '打开 .torrent', bad: '这不是 magnet 链接 — 需以 magnet:? 开头', resume: '继续观看', lesson: '第 {n} 课 — [课程标题]', course: '[课程名称] · [老师姓名]', heroChip: '已下载 34% · 无需等待即可观看', watch: '继续观看', castTv: '投屏到电视', more: '更多选项', local: '本机课程', filter: '筛选', fAll: '全部', fLoading: '下载中', fSharing: '分享中', fPaused: '已暂停', sLoading: '下载中 34% · 可观看', sReady: '可观看 · 正在分享', sDone: '已看完 · 分享中', sPaused: '已暂停下载', drop: '松开以打开课程', dropSub: '支持 .torrent 文件 · 开头下载完即可播放', cancel: '取消' },
-  vi: { menu: 'Menu', tagline: 'Lớp học chia sẻ', secLib: 'Thư viện của tôi', navAll: 'Tất cả bài học', navLoading: 'Đang tải', navSharing: 'Đang chia sẻ', navDone: 'Đã xem xong', secTeacher: 'Dành cho giáo viên', publish: 'Chia sẻ bài học', soon: 'Sắp có', online: 'Trực tuyến', peers: '12 bạn', settings: 'Cài đặt', lang: 'Ngôn ngữ', magnetLabel: 'Liên kết magnet', cmdPh: 'Dán liên kết magnet giáo viên gửi, hoặc kéo tệp .torrent vào đây…', open: 'Mở', openFile: 'Mở tệp .torrent', bad: 'Đây chưa phải liên kết magnet — phải bắt đầu bằng magnet:?', resume: 'Xem tiếp', lesson: 'Bài {n} — [Tên bài học]', course: '[Tên khóa học] · [Tên giáo viên]', heroChip: 'Đã tải 34% · Xem ngay, không cần chờ', watch: 'Xem tiếp', castTv: 'Truyền lên TV', more: 'Tùy chọn khác', local: 'Bài học trên máy', filter: 'Lọc', fAll: 'Tất cả', fLoading: 'Đang tải', fSharing: 'Đang chia sẻ', fPaused: 'Tạm dừng', sLoading: 'Đang tải 34% · Xem được', sReady: 'Sẵn sàng · Đang chia sẻ', sDone: 'Đã xem xong · Đang chia sẻ', sPaused: 'Đã tạm dừng tải', drop: 'Thả tệp để mở bài học', dropSub: 'Hỗ trợ tệp .torrent · Phát ngay khi tải xong phần đầu', cancel: 'Hủy' },
-  id: { menu: 'Menu', tagline: 'Kelas berbagi', secLib: 'Pustaka saya', navAll: 'Semua pelajaran', navLoading: 'Sedang diunduh', navSharing: 'Dibagikan', navDone: 'Selesai ditonton', secTeacher: 'Untuk guru', publish: 'Bagikan pelajaran', soon: 'Segera', online: 'Online', peers: '12 teman', settings: 'Pengaturan', lang: 'Bahasa', magnetLabel: 'Tautan magnet', cmdPh: 'Tempel tautan magnet dari guru, atau seret file .torrent ke sini…', open: 'Buka', openFile: 'Buka .torrent', bad: 'Ini bukan tautan magnet — harus diawali magnet:?', resume: 'Lanjutkan menonton', lesson: 'Pelajaran {n} — [Judul pelajaran]', course: '[Nama kursus] · [Nama guru]', heroChip: 'Terunduh 34% · Tonton sekarang tanpa menunggu', watch: 'Lanjutkan', castTv: 'Kirim ke TV', more: 'Opsi lainnya', local: 'Pelajaran di perangkat ini', filter: 'Saring', fAll: 'Semua', fLoading: 'Diunduh', fSharing: 'Dibagikan', fPaused: 'Dijeda', sLoading: 'Mengunduh 34% · Bisa ditonton', sReady: 'Siap ditonton · Dibagikan', sDone: 'Selesai · Dibagikan', sPaused: 'Unduhan dijeda', drop: 'Lepaskan untuk membuka pelajaran', dropSub: 'File .torrent · Langsung diputar setelah bagian awal terunduh', cancel: 'Batal' }
+  en: { menu: 'Menu', tagline: 'Watch while it downloads', secLib: 'My library', navAll: 'All videos', navLoading: 'Downloading', navSharing: 'Sharing', navDone: 'Watched', secPublish: 'Publish', publish: 'Share a video', soon: 'Soon', online: 'Online', peers: '12 peers', settings: 'Settings', lang: 'Language', magnetLabel: 'Magnet link', cmdPh: 'Paste a magnet link, or drop a .torrent file…', open: 'Open', openFile: 'Open .torrent', bad: 'This isn’t a magnet link — it must start with magnet:?', resume: 'Continue watching', video: 'Video {n} — [Video title]', source: '[Series name] · [Creator name]', heroChip: '34% downloaded · Watch now, no waiting', watch: 'Resume', castTv: 'Cast to TV', more: 'More options', local: 'Videos on this computer', filter: 'Filter', fAll: 'All', fLoading: 'Downloading', fSharing: 'Sharing', fPaused: 'Paused', sLoading: 'Downloading 34% · Playable', sReady: 'Ready · Sharing with peers', sDone: 'Watched · Sharing', sPaused: 'Download paused', drop: 'Drop to open the video', dropSub: '.torrent files · Plays as soon as the start arrives', cancel: 'Cancel' },
+  th: { menu: 'เมนู', tagline: 'ดูได้ระหว่างโหลด', secLib: 'คลังของฉัน', navAll: 'วิดีโอทั้งหมด', navLoading: 'กำลังโหลด', navSharing: 'แชร์อยู่', navDone: 'ดูจบแล้ว', secPublish: 'เผยแพร่', publish: 'แชร์วิดีโอ', soon: 'เร็ว ๆ นี้', online: 'ออนไลน์', peers: '12 เครื่อง', settings: 'ตั้งค่า', lang: 'ภาษา', magnetLabel: 'ลิงก์ magnet', cmdPh: 'วางลิงก์ magnet หรือลากไฟล์ .torrent มาวาง…', open: 'เปิด', openFile: 'เปิดไฟล์ .torrent', bad: 'ลิงก์นี้ยังไม่ใช่ magnet — ต้องขึ้นต้นด้วย magnet:?', resume: 'ดูต่อจากครั้งก่อน', video: 'วิดีโอ {n} — [ชื่อวิดีโอ]', source: '[ชื่อซีรีส์] · [ชื่อผู้สร้าง]', heroChip: 'โหลดแล้ว 34% · ดูได้เลย ไม่ต้องรอ', watch: 'ดูต่อ', castTv: 'ส่งไปทีวี', more: 'ตัวเลือกเพิ่มเติม', local: 'วิดีโอในเครื่องนี้', filter: 'กรอง', fAll: 'ทั้งหมด', fLoading: 'กำลังโหลด', fSharing: 'แชร์อยู่', fPaused: 'หยุดไว้', sLoading: 'กำลังโหลด 34% · ดูได้แล้ว', sReady: 'พร้อมดู · กำลังแชร์ต่อ', sDone: 'ดูจบแล้ว · แชร์อยู่', sPaused: 'หยุดโหลดไว้', drop: 'ปล่อยไฟล์เพื่อเปิดวิดีโอ', dropSub: 'รับไฟล์ .torrent · เริ่มเล่นได้ทันทีที่โหลดหัวไฟล์เสร็จ', cancel: 'ยกเลิก' },
+  ja: { menu: 'メニュー', tagline: 'ダウンロードしながら再生', secLib: 'マイライブラリ', navAll: 'すべての動画', navLoading: 'ダウンロード中', navSharing: '共有中', navDone: '視聴済み', secPublish: '公開', publish: '動画を共有', soon: '近日公開', online: 'オンライン', peers: '12 ピア', settings: '設定', lang: '言語', magnetLabel: 'magnet リンク', cmdPh: 'magnet リンクを貼り付けるか、.torrent ファイルをドロップ…', open: '開く', openFile: '.torrent を開く', bad: 'magnet リンクではありません — magnet:? で始まる必要があります', resume: '続きから見る', video: '動画 {n} — [動画タイトル]', source: '[シリーズ名] · [制作者名]', heroChip: '34% ダウンロード済み · 待たずに再生できます', watch: '続きを見る', castTv: 'テレビで再生', more: 'その他', local: 'このPCの動画', filter: '絞り込み', fAll: 'すべて', fLoading: 'ダウンロード中', fSharing: '共有中', fPaused: '一時停止', sLoading: 'ダウンロード中 34% · 再生可能', sReady: '視聴可能 · 共有中', sDone: '視聴済み · 共有中', sPaused: 'ダウンロード一時停止', drop: 'ドロップして動画を開く', dropSub: '.torrent ファイルに対応 · 先頭が届けばすぐ再生', cancel: 'キャンセル' },
+  ko: { menu: '메뉴', tagline: '받으면서 바로 재생', secLib: '내 보관함', navAll: '모든 동영상', navLoading: '다운로드 중', navSharing: '공유 중', navDone: '시청 완료', secPublish: '게시', publish: '동영상 공유', soon: '곧 제공', online: '온라인', peers: '피어 12개', settings: '설정', lang: '언어', magnetLabel: 'magnet 링크', cmdPh: 'magnet 링크를 붙여넣거나 .torrent 파일을 끌어다 놓으세요…', open: '열기', openFile: '.torrent 열기', bad: 'magnet 링크가 아닙니다 — magnet:? 으로 시작해야 합니다', resume: '이어서 보기', video: '동영상 {n} — [동영상 제목]', source: '[시리즈 이름] · [제작자 이름]', heroChip: '34% 다운로드됨 · 기다리지 않고 바로 재생', watch: '이어서 보기', castTv: 'TV로 보내기', more: '더 보기', local: '이 PC의 동영상', filter: '필터', fAll: '전체', fLoading: '다운로드 중', fSharing: '공유 중', fPaused: '일시 정지', sLoading: '다운로드 중 34% · 재생 가능', sReady: '시청 가능 · 공유 중', sDone: '시청 완료 · 공유 중', sPaused: '다운로드 일시 정지', drop: '놓아서 동영상 열기', dropSub: '.torrent 파일 지원 · 앞부분만 받으면 바로 재생', cancel: '취소' },
+  zh: { menu: '菜单', tagline: '边下边播', secLib: '我的资料库', navAll: '全部视频', navLoading: '下载中', navSharing: '分享中', navDone: '已看完', secPublish: '发布', publish: '分享视频', soon: '即将推出', online: '在线', peers: '12 个节点', settings: '设置', lang: '语言', magnetLabel: 'magnet 链接', cmdPh: '粘贴 magnet 链接，或拖入 .torrent 文件…', open: '打开', openFile: '打开 .torrent', bad: '这不是 magnet 链接 — 需以 magnet:? 开头', resume: '继续观看', video: '视频 {n} — [视频标题]', source: '[系列名称] · [创作者]', heroChip: '已下载 34% · 无需等待即可观看', watch: '继续观看', castTv: '投屏到电视', more: '更多选项', local: '本机视频', filter: '筛选', fAll: '全部', fLoading: '下载中', fSharing: '分享中', fPaused: '已暂停', sLoading: '下载中 34% · 可观看', sReady: '可观看 · 正在分享', sDone: '已看完 · 分享中', sPaused: '已暂停下载', drop: '松开以打开视频', dropSub: '支持 .torrent 文件 · 开头下载完即可播放', cancel: '取消' },
+  vi: { menu: 'Menu', tagline: 'Vừa tải vừa xem', secLib: 'Thư viện của tôi', navAll: 'Tất cả video', navLoading: 'Đang tải', navSharing: 'Đang chia sẻ', navDone: 'Đã xem xong', secPublish: 'Phát hành', publish: 'Chia sẻ video', soon: 'Sắp có', online: 'Trực tuyến', peers: '12 peer', settings: 'Cài đặt', lang: 'Ngôn ngữ', magnetLabel: 'Liên kết magnet', cmdPh: 'Dán liên kết magnet hoặc thả tệp .torrent…', open: 'Mở', openFile: 'Mở tệp .torrent', bad: 'Đây chưa phải liên kết magnet — phải bắt đầu bằng magnet:?', resume: 'Xem tiếp', video: 'Video {n} — [Tên video]', source: '[Tên loạt video] · [Tên người tạo]', heroChip: 'Đã tải 34% · Xem ngay, không cần chờ', watch: 'Xem tiếp', castTv: 'Truyền lên TV', more: 'Tùy chọn khác', local: 'Video trên máy này', filter: 'Lọc', fAll: 'Tất cả', fLoading: 'Đang tải', fSharing: 'Đang chia sẻ', fPaused: 'Tạm dừng', sLoading: 'Đang tải 34% · Xem được', sReady: 'Sẵn sàng · Đang chia sẻ', sDone: 'Đã xem xong · Đang chia sẻ', sPaused: 'Đã tạm dừng tải', drop: 'Thả tệp để mở video', dropSub: 'Hỗ trợ tệp .torrent · Phát ngay khi tải xong phần đầu', cancel: 'Hủy' },
+  id: { menu: 'Menu', tagline: 'Tonton sambil mengunduh', secLib: 'Pustaka saya', navAll: 'Semua video', navLoading: 'Sedang diunduh', navSharing: 'Dibagikan', navDone: 'Selesai ditonton', secPublish: 'Publikasikan', publish: 'Bagikan video', soon: 'Segera', online: 'Online', peers: '12 peer', settings: 'Pengaturan', lang: 'Bahasa', magnetLabel: 'Tautan magnet', cmdPh: 'Tempel tautan magnet, atau seret file .torrent…', open: 'Buka', openFile: 'Buka .torrent', bad: 'Ini bukan tautan magnet — harus diawali magnet:?', resume: 'Lanjutkan menonton', video: 'Video {n} — [Judul video]', source: '[Nama seri] · [Nama kreator]', heroChip: 'Terunduh 34% · Tonton sekarang tanpa menunggu', watch: 'Lanjutkan', castTv: 'Kirim ke TV', more: 'Opsi lainnya', local: 'Video di komputer ini', filter: 'Saring', fAll: 'Semua', fLoading: 'Diunduh', fSharing: 'Dibagikan', fPaused: 'Dijeda', sLoading: 'Mengunduh 34% · Bisa ditonton', sReady: 'Siap ditonton · Dibagikan', sDone: 'Selesai · Dibagikan', sPaused: 'Unduhan dijeda', drop: 'Lepaskan untuk membuka video', dropSub: 'File .torrent · Langsung diputar setelah bagian awal terunduh', cancel: 'Batal' }
 };
 class Component extends DCLogic {
   renderVals() {
@@ -285,11 +285,11 @@ class Component extends DCLogic {
     const bad = m.length > 0 && !m.startsWith('magnet:?');
     const dropping = s.dropping !== undefined ? s.dropping : !!this.props.dropping;
     const filter = s.filter || 'all';
-    const lang = s.lang || this.props.lang || 'th';
-    const L = STR[lang] || STR.th;
+    const lang = s.lang || this.props.lang || 'en';
+    const L = STR[lang] || STR.en;
     const LG = LANGS.find((x) => x[0] === lang) || LANGS[0];
     const langOpen = s.langOpen !== undefined ? s.langOpen : !!this.props.langMenu;
-    const title = (n) => L.lesson.replace('{n}', n);
+    const title = (n) => L.video.replace('{n}', n);
     const ST = {
       loading: { d: I.down, chipInk: c.amber, badgeInk: '#8F5400' },
       sharing: { d: I.share, chipInk: c.greenInk, badgeInk: '#146B3B' },
@@ -328,7 +328,7 @@ class Component extends DCLogic {
       badMagnet: bad,
       cmdLine: bad ? c.err : c.line,
       filters: FIL.map(([id, label, d]) => ({ label, d, on: id === filter, bg: id === filter ? c.card : 'transparent', ink: id === filter ? c.text : c.dim, shadow: id === filter ? c.shadowSm : 'none', pick: () => this.setState({ filter: id }) })),
-      lessons: filter === 'all' ? all : all.filter((l) => l.k === filter),
+      videos: filter === 'all' ? all : all.filter((l) => l.k === filter),
       dropping,
       onMagnet: (e) => this.setState({ magnet: e.target.value }),
       showDrop: () => this.setState({ dropping: true }),

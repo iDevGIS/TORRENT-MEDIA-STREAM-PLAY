@@ -25,3 +25,6 @@ venv/
 .env.*
 Thumbs.db
 desktop.ini
+
+# Browser test output (Playwright MCP screenshots and logs)
+.playwright-mcp/

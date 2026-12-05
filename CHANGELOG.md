@@ -22,6 +22,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 - `LICENSE`: GPL-3.0, which matches the GPL build of libmpv that the app ships.
+- **An offline design canvas viewer.** Open `DESIGN/index.html` to see all the design boards on one canvas:
+  drag to move, Ctrl + wheel to zoom, click a board to use it, and pick boards from the side list.
+  It works straight from disk. `DESIGN/viewer/dc-lite.js` is a small GPL renderer for the board format,
+  and `DESIGN/tools/build_viewer.py` bundles the boards into `DESIGN/project/support.js`.
+- The design boards and canvas notes are now in English, with the new name and the video/peer wording.
+  English is the default language of the mockups; Thai stays as one of the 7 language showcases.
 - **Automatic move from the old name** (`p2pstream/migrate.py`). On the first start, the app moves:
   - the data folder
   - the settings

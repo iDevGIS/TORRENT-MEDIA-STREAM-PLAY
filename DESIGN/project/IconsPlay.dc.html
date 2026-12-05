@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Orbit Mesh · ปุ่ม play ตรงกลาง</title>
+<title>Orbit Mesh · play button in the centre</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -18,19 +18,19 @@ button{font:inherit}
 <div style="width: 1280px; height: 920px; box-sizing: border-box; padding: 40px 48px; display: flex; flex-direction: column; gap: 22px; background: {{bg}}; color: {{text}}; font-family: Inter, 'Noto Sans Thai', system-ui, sans-serif">
   <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
     <div style="display: flex; flex-direction: column; gap: 6px">
-      <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em">Orbit Mesh · จุดกลางเป็นปุ่ม play</h1>
-      <p style="margin: 0; font-size: 15px; color: {{dim}}">ต่อจาก H: เปลี่ยนจุดฟ้าตรงกลางเป็นปุ่ม play · 3 แบบเทียบกับ H เดิม · คลิกการ์ดเพื่อดูบน taskbar และแถบชื่อหน้าต่าง</p>
+      <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em">Orbit Mesh · the centre dot becomes a play button</h1>
+      <p style="margin: 0; font-size: 15px; color: {{dim}}">Follows H: the cyan centre dot becomes a play button · variants next to the original H · click a card to preview it on the taskbar and title bar</p>
     </div>
     <div style="display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: {{soft}}; color: {{accent}}; font-size: 14px; font-weight: 600; white-space: nowrap">
       <img src="{{sel.url}}" alt="" style="width: 22px; height: 22px">
-      <span>เลือกอยู่: {{sel.letter}} · {{sel.name}}</span>
+      <span>Selected: {{sel.letter}} · {{sel.name}}</span>
     </div>
   </div>
 
   <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
     <sc-for list="{{icons}}" as="item" hint-placeholder-count="7">
       <button type="button" onClick="{{ item.pick }}" aria-pressed="{{ item.selected }}" style="all: unset; cursor: pointer; box-sizing: border-box; height: 236px; padding: 20px; border-radius: 18px; background: {{card}}; border: 2px solid {{ item.border }}; box-shadow: {{ item.shadow }}; display: flex; gap: 20px; align-items: flex-start">
-        <img src="{{ item.url }}" alt="ไอคอนแบบ {{ item.name }}" style="width: 128px; height: 128px; flex: none">
+        <img src="{{ item.url }}" alt="{{ item.name }} icon" style="width: 128px; height: 128px; flex: none">
         <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
           <div style="display: flex; align-items: center; gap: 8px">
             <span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 7px; background: {{soft}}; color: {{accent}}; font-size: 13px; font-weight: 700">{{ item.letter }}</span>
@@ -93,14 +93,14 @@ class Component extends DCLogic {
       ? { bg: '#0B0D12', card: '#151922', line: 'rgba(255,255,255,0.08)', text: '#F1F3F7', dim: '#A3ABBA', accent: '#8B93FF', soft: '#232853', taskbar: '#1B1F29', ghost: '#2A303C', hover: '#2E3442' }
       : { bg: '#F3F4F7', card: '#FFFFFF', line: '#E4E7ED', text: '#0E1116', dim: '#545C6B', accent: '#4F5BD5', soft: '#ECEEFC', taskbar: '#E9ECF2', ghost: '#CDD2DC', hover: '#DADFE8' };
     const list = [
-      { id: 'orbitmesh', letter: 'H', name: 'Orbit Mesh (เดิม)', url: '/_blob/9bbd8459750dfb8acb10d481a9a28aa0', desc: 'ตัวที่เลือก: ตรงกลางเป็นจุดฟ้า' },
-      { id: 'glassviolet', letter: 'Q', name: 'Glass play · ม่วง ✓ ใช้จริง', url: '/_blob/8d373d8611bc65100fcb57b7dcd7b1f2', desc: 'ตัวที่ใส่แอปแล้ว: ▶ กระจกสีม่วงเต็มตาข่าย มุมทั้งสามคือ peer · เลือกจาก 6 สี (DESIGN/icons/playcolors.png)' },
-      { id: 'orbitglassbig', letter: 'R', name: 'Glass play · ฟ้า', url: '/_blob/36c653d8adb228e40e2c0f86ae9e3300', desc: '▶ เต็มตาข่าย มุมทั้งสามคือ peer · กระจกฝ้านูน แสงฟ้าข้างใน ขอบสะท้อนแสง เงาตก' },
-      { id: 'orbitglass', letter: 'Q−', name: 'Glass play · เล็ก', url: '/_blob/daf06946f7bb7c38d23e054e986e2170', desc: 'แบบ Q แต่ ▶ เล็กลง เว้นที่ว่างรอบวงแหวนมากขึ้น' },
-      { id: 'orbitplay3d', letter: 'N+', name: 'Play hub · ปุ่มนูนเจล', url: '/_blob/7392b9a7a54ac1e7bed541669d0c6657', desc: '▶ นูนแบบเจล มีเงาตก ขอบบนสว่าง ขอบล่างเข้ม เงาสะท้อนครึ่งบน · mesh กับ ▶ ใหญ่ขึ้น' },
-      { id: 'orbitplay', letter: 'N', name: 'Play hub', url: '/_blob/79089d73989bdc8b01437b5a1d4534d0', desc: 'จุดกลางกลายเป็น ▶ สีฟ้าเรืองแสง peer 3 จุดอยู่ที่มุม ตัดเส้นด้านในออกให้ ▶ เด่น · อ่านออกที่ 24 px' },
-      { id: 'orbitplayspokes', letter: 'O', name: 'Play hub + เส้นเชื่อม', url: '/_blob/2463db7ffec9f87f12552072c527ae10', desc: 'แบบ N แต่มีเส้นจาก peer แต่ละจุดเข้ามุมของ ▶ · ต่างจาก N นิดเดียวที่ไซส์เล็ก' },
-      { id: 'orbitplaybig', letter: 'P', name: 'Big play', url: '/_blob/4f77f3066d2d824f7f94d42c75437325', desc: 'mesh กับ ▶ ใหญ่ขึ้น ▶ เกือบเต็มสามเหลี่ยม · ชัดสุดที่ 16 px แต่ peer ดูเป็นแค่จุดมุม' },
+      { id: 'orbitmesh', letter: 'H', name: 'Orbit Mesh (original)', url: '/_blob/9bbd8459750dfb8acb10d481a9a28aa0', desc: 'The chosen one: a cyan dot in the centre' },
+      { id: 'glassviolet', letter: 'Q', name: 'Glass play · violet ✓ in use', url: '/_blob/8d373d8611bc65100fcb57b7dcd7b1f2', desc: 'The one shipped in the app: a violet glass ▶ filling the mesh, its three corners are peers · picked from 6 colours (DESIGN/icons/playcolors.png)' },
+      { id: 'orbitglassbig', letter: 'R', name: 'Glass play · cyan', url: '/_blob/36c653d8adb228e40e2c0f86ae9e3300', desc: '▶ fills the mesh, its three corners are peers · raised frosted glass, cyan glow inside, reflective rim, drop shadow' },
+      { id: 'orbitglass', letter: 'Q−', name: 'Glass play · small', url: '/_blob/daf06946f7bb7c38d23e054e986e2170', desc: 'Like Q, but a smaller ▶ with more room around the ring' },
+      { id: 'orbitplay3d', letter: 'N+', name: 'Play hub · gel button', url: '/_blob/7392b9a7a54ac1e7bed541669d0c6657', desc: 'Raised gel ▶ with a drop shadow, light top edge, dark bottom edge and a gloss on the upper half · bigger mesh and ▶' },
+      { id: 'orbitplay', letter: 'N', name: 'Play hub', url: '/_blob/79089d73989bdc8b01437b5a1d4534d0', desc: 'The centre dot becomes a glowing cyan ▶ with 3 peers at its corners; inner lines removed so ▶ stands out · readable at 24 px' },
+      { id: 'orbitplayspokes', letter: 'O', name: 'Play hub + links', url: '/_blob/2463db7ffec9f87f12552072c527ae10', desc: 'Like N, plus a line from each peer to a corner of ▶ · barely differs from N at small sizes' },
+      { id: 'orbitplaybig', letter: 'P', name: 'Big play', url: '/_blob/4f77f3066d2d824f7f94d42c75437325', desc: 'Bigger mesh and ▶, the ▶ almost fills the triangle · clearest at 16 px, but the peers read as mere corner dots' },
     ];
     const picked = this.state.picked;
     const icons = list.map((x) => ({

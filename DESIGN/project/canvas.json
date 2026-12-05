@@ -4,7 +4,7 @@
   "v": 1,
   "at": "2026-12-05T10:00:00Z"
  },
- "title": "P2P Edu — App Interface (Phase 1)",
+ "title": "P2P Stream Play — App Interface (Phase 1)",
  "launch": {
   "view": "canvas"
  },
@@ -15,7 +15,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "01 บทเรียนของฉัน · เปิดบทเรียนใหม่",
+   "title": "01 My videos · open a new video",
    "is_interactive": true
   },
   "MainDrop.dc.html": {
@@ -23,7 +23,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "01b ลากไฟล์ .torrent มาวาง",
+   "title": "01b Drop a .torrent file",
    "is_interactive": true
   },
   "Player.dc.html": {
@@ -31,7 +31,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02 ตัวเล่น · ดูขณะโหลด",
+   "title": "02 Player · watch while it downloads",
    "is_interactive": true
   },
   "PlayerSubs.dc.html": {
@@ -39,7 +39,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02b เมนูคำบรรยาย",
+   "title": "02b Subtitles menu",
    "is_interactive": true
   },
   "PlayerAudio.dc.html": {
@@ -47,7 +47,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02c เมนูเสียง",
+   "title": "02c Audio menu",
    "is_interactive": true
   },
   "PlayerSettings.dc.html": {
@@ -55,7 +55,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02d ภาพและตัวเลือกอื่น",
+   "title": "02d Picture and more options",
    "is_interactive": true
   },
   "PlayerInfo.dc.html": {
@@ -63,7 +63,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02e แผงการโหลด",
+   "title": "02e Download panel",
    "is_interactive": true
   },
   "PlayerFull.dc.html": {
@@ -71,7 +71,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02f เต็มจอ",
+   "title": "02f Fullscreen",
    "is_interactive": true
   },
   "PlayerMac.dc.html": {
@@ -79,7 +79,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02 ตัวเล่น · macOS",
+   "title": "02 Player · macOS",
    "is_interactive": true
   },
   "MainDark.dc.html": {
@@ -87,7 +87,7 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "01 บทเรียนของฉัน · dark",
+   "title": "01 My videos · dark",
    "is_interactive": true
   },
   "MainDropDark.dc.html": {
@@ -95,7 +95,7 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "01b ลากไฟล์มาวาง · dark",
+   "title": "01b Drop a file · dark",
    "is_interactive": true
   },
   "PlayerDark.dc.html": {
@@ -103,7 +103,7 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "02 ตัวเล่น · dark",
+   "title": "02 Player · dark",
    "is_interactive": true
   },
   "PlayerSubsDark.dc.html": {
@@ -111,7 +111,7 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "02b เมนูคำบรรยาย · dark",
+   "title": "02b Subtitles menu · dark",
    "is_interactive": true
   },
   "PlayerAudioDark.dc.html": {
@@ -119,7 +119,7 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "02c เมนูเสียง · dark",
+   "title": "02c Audio menu · dark",
    "is_interactive": true
   },
   "PlayerSettingsDark.dc.html": {
@@ -127,7 +127,7 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "02d ภาพและตัวเลือกอื่น · dark",
+   "title": "02d Picture and more options · dark",
    "is_interactive": true
   },
   "PlayerInfoDark.dc.html": {
@@ -135,7 +135,7 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "02e แผงการโหลด · dark",
+   "title": "02e Download panel · dark",
    "is_interactive": true
   },
   "MainMacDark.dc.html": {
@@ -143,7 +143,7 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "01 บทเรียนของฉัน · macOS · dark",
+   "title": "01 My videos · macOS · dark",
    "is_interactive": true
   },
   "WindowBar.dc.html": {
@@ -151,14 +151,14 @@
    "y": 7200,
    "w": 1280,
    "h": 40,
-   "title": "Component · แถบหน้าต่าง (Windows / macOS)"
+   "title": "Component · window title bar (Windows / macOS)"
   },
   "PlayerCast.dc.html": {
    "x": 12240,
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02g ส่งไปทีวี · เลือกทีวี",
+   "title": "02g Cast to TV · pick a TV",
    "is_interactive": true
   },
   "PlayerCasting.dc.html": {
@@ -166,7 +166,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02h กำลังเล่นบนทีวี (เครื่องนี้เป็นรีโมต)",
+   "title": "02h Playing on the TV (this computer is the remote)",
    "is_interactive": true
   },
   "PlayerCastDark.dc.html": {
@@ -174,7 +174,7 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "02g ส่งไปทีวี · dark",
+   "title": "02g Cast to TV · dark",
    "is_interactive": true
   },
   "PlayerCastingDark.dc.html": {
@@ -182,7 +182,7 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "02h กำลังเล่นบนทีวี · dark",
+   "title": "02h Playing on the TV · dark",
    "is_interactive": true
   },
   "Tray.dc.html": {
@@ -190,7 +190,7 @@
    "y": 2400,
    "w": 960,
    "h": 800,
-   "title": "03 System tray · คลิกซ้าย = แผงสรุป",
+   "title": "03 System tray · left-click = summary panel",
    "is_interactive": true
   },
   "TrayMenu.dc.html": {
@@ -198,7 +198,7 @@
    "y": 2400,
    "w": 960,
    "h": 800,
-   "title": "03b คลิกขวา = เมนูของ OS",
+   "title": "03b Right-click = native OS menu",
    "is_interactive": true
   },
   "TrayToast.dc.html": {
@@ -206,7 +206,7 @@
    "y": 2400,
    "w": 960,
    "h": 800,
-   "title": "03c ปิดหน้าต่างครั้งแรก",
+   "title": "03c First time the window is closed",
    "is_interactive": true
   },
   "TrayMac.dc.html": {
@@ -214,7 +214,7 @@
    "y": 2400,
    "w": 960,
    "h": 800,
-   "title": "03 macOS · แถบเมนูด้านบน",
+   "title": "03 macOS · top menu bar",
    "is_interactive": true
   },
   "TrayDark.dc.html": {
@@ -230,7 +230,7 @@
    "y": 3600,
    "w": 960,
    "h": 800,
-   "title": "03b เมนูคลิกขวา · dark",
+   "title": "03b Right-click menu · dark",
    "is_interactive": true
   },
   "TrayToastDark.dc.html": {
@@ -238,7 +238,7 @@
    "y": 3600,
    "w": 960,
    "h": 800,
-   "title": "03c ปิดหน้าต่าง · dark",
+   "title": "03c Window closed · dark",
    "is_interactive": true
   },
   "TrayMacDark.dc.html": {
@@ -254,7 +254,7 @@
    "y": 4800,
    "w": 1280,
    "h": 800,
-   "title": "04 เมนูโปรแกรม · เล่น",
+   "title": "04 App menu · Playback",
    "is_interactive": true
   },
   "AppMenuFile.dc.html": {
@@ -262,7 +262,7 @@
    "y": 4800,
    "w": 1280,
    "h": 800,
-   "title": "04b เมนู ไฟล์ (บทเรียนล่าสุด)",
+   "title": "04b File menu (recent videos)",
    "is_interactive": true
   },
   "AppMenuSubs.dc.html": {
@@ -270,7 +270,7 @@
    "y": 4800,
    "w": 1280,
    "h": 800,
-   "title": "04c เมนู คำบรรยาย",
+   "title": "04c Subtitles menu",
    "is_interactive": true
   },
   "AppMenuVideo.dc.html": {
@@ -278,7 +278,7 @@
    "y": 4800,
    "w": 1280,
    "h": 800,
-   "title": "04d เมนู ภาพ",
+   "title": "04d Video menu",
    "is_interactive": true
   },
   "AppMenuTools.dc.html": {
@@ -286,7 +286,7 @@
    "y": 4800,
    "w": 1280,
    "h": 800,
-   "title": "04e เมนู เครื่องมือ",
+   "title": "04e Tools menu",
    "is_interactive": true
   },
   "AppMenuDark.dc.html": {
@@ -294,7 +294,7 @@
    "y": 6000,
    "w": 1280,
    "h": 800,
-   "title": "04f เมนู เสียง · dark",
+   "title": "04f Audio menu · dark",
    "is_interactive": true
   },
   "AppMenuViewDark.dc.html": {
@@ -302,7 +302,7 @@
    "y": 6000,
    "w": 1280,
    "h": 800,
-   "title": "04g เมนู มุมมอง · dark",
+   "title": "04g View menu · dark",
    "is_interactive": true
   },
   "AppMenuHelpDark.dc.html": {
@@ -310,15 +310,15 @@
    "y": 6000,
    "w": 1280,
    "h": 800,
-   "title": "04h เมนู ช่วยเหลือ · dark",
+   "title": "04h Help menu · dark",
    "is_interactive": true
   },
-  "MainEn.dc.html": {
+  "MainTh.dc.html": {
    "x": 0,
    "y": 7640,
    "w": 1280,
    "h": 800,
-   "title": "05a English",
+   "title": "05a Thai",
    "is_interactive": true
   },
   "MainJa.dc.html": {
@@ -366,7 +366,7 @@
    "y": 8680,
    "w": 1280,
    "h": 800,
-   "title": "05g ตัวเลือกภาษา (🌐 ที่แถบข้าง)",
+   "title": "05g Language picker (🌐 in the sidebar)",
    "is_interactive": true
   },
   "AppMenuLang.dc.html": {
@@ -374,7 +374,7 @@
    "y": 8680,
    "w": 1280,
    "h": 800,
-   "title": "05h เมนู มุมมอง › ภาษา",
+   "title": "05h View › Language menu",
    "is_interactive": true
   },
   "Icons.dc.html": {
@@ -382,7 +382,7 @@
    "y": 10100,
    "w": 1280,
    "h": 920,
-   "title": "06 ไอคอนแอปใหม่ · 6 แบบ (คลิกเลือก)",
+   "title": "06 New app icon · 6 concepts (click to pick)",
    "is_interactive": true
   },
   "IconsDark.dc.html": {
@@ -390,7 +390,7 @@
    "y": 10100,
    "w": 1280,
    "h": 920,
-   "title": "06 ไอคอนแอปใหม่ · dark",
+   "title": "06 New app icon · dark",
    "is_interactive": true
   },
   "IconsMix.dc.html": {
@@ -398,7 +398,7 @@
    "y": 11300,
    "w": 1280,
    "h": 920,
-   "title": "06b ลูกผสม Orbit × Hex Mesh (คลิกเลือก)",
+   "title": "06b Hybrids · Orbit × Hex Mesh (click to pick)",
    "is_interactive": true
   },
   "IconsMixDark.dc.html": {
@@ -406,7 +406,7 @@
    "y": 11300,
    "w": 1280,
    "h": 920,
-   "title": "06b ลูกผสม · dark",
+   "title": "06b Hybrids · dark",
    "is_interactive": true
   },
   "IconsMesh.dc.html": {
@@ -414,7 +414,7 @@
    "y": 12500,
    "w": 1280,
    "h": 920,
-   "title": "06c Hex Orbit · mesh รอบปุ่ม play (คลิกเลือก)",
+   "title": "06c Hex Orbit · mesh around the play button (click to pick)",
    "is_interactive": true
   },
   "IconsMeshDark.dc.html": {
@@ -430,7 +430,7 @@
    "y": 13700,
    "w": 1280,
    "h": 920,
-   "title": "06d Orbit Mesh · จุดกลางเป็นปุ่ม play (คลิกเลือก)",
+   "title": "06d Orbit Mesh · the centre dot becomes a play button (click to pick)",
    "is_interactive": true
   },
   "IconsPlayDark.dc.html": {
@@ -480,7 +480,7 @@
   "AppMenuDark.dc.html",
   "AppMenuViewDark.dc.html",
   "AppMenuHelpDark.dc.html",
-  "MainEn.dc.html",
+  "MainTh.dc.html",
   "MainJa.dc.html",
   "MainKoDark.dc.html",
   "MainZh.dc.html",
@@ -502,14 +502,14 @@
   "rowL": {
    "x": 0,
    "y": -260,
-   "text": "LIGHT — P2P Edu desktop · Phase 1 (Draft 2)",
+   "text": "LIGHT — P2P Stream Play desktop · Phase 1 (Draft 2)",
    "kind": "title1",
    "maxW": 14880
   },
   "rowD": {
    "x": 0,
    "y": 940,
-   "text": "DARK — P2P Edu desktop · Phase 1 (Draft 2)",
+   "text": "DARK — P2P Stream Play desktop · Phase 1 (Draft 2)",
    "kind": "title1",
    "maxW": 13520
   },
@@ -526,7 +526,7 @@
    "w": 460,
    "size": "m",
    "fill": "blue",
-   "text": "Draft 2 — สมมติฐาน\n\n• เป็นโปรแกรม desktop (Windows + macOS) หน้าต่าง 1280×800 · แถบหน้าต่างเปลี่ยนตาม OS (ดู 02 macOS)\n• หน้าแรก = คลังบทเรียนในเครื่อง การ์ดบอกสถานะชัด: กำลังโหลด / พร้อมดู / แชร์อยู่ / หยุดไว้\n• เปิดบทเรียนใหม่ = ช่องเดียว วาง magnet หรือลากไฟล์ .torrent ลงตรงไหนก็ได้ในหน้าต่าง\n• ตัวเล่นให้วิดีโอใหญ่สุด รายละเอียดการโหลดย้ายไปแผงข้าง (กดป้าย \"โหลดแล้ว xx%\")\n• ตัวควบคุมแบบ VLC: เสียง/ปิดเสียง (บูสต์ถึง 200%), ความเร็ว, คำบรรยาย (เลือกแทร็ก เพิ่ม .srt ขนาด เลื่อนเวลา), แทร็กเสียง, อัตราส่วนภาพ, ถ่ายภาพหน้าจอ, A–B loop, จอเล็กลอย, เต็มจอ\n• ส่งไปทีวี (Cast): ทีวีดึงวิดีโอจากแอปผ่าน Wi-Fi เอง — Chromecast / สมาร์ททีวี DLNA / AirPlay · เครื่องนี้กลายเป็นรีโมต · ไม่เจอทีวีค่อยใช้ screen mirroring ของ OS\n• ชื่อบทเรียน/ตัวเลขเป็นตัวอย่าง"
+   "text": "Draft 2 — assumptions\n\n• A desktop program (Windows + macOS) in a 1280×800 window · the title bar follows the OS (see 02 macOS)\n• Home = the library of videos on this computer. Cards show a clear status: downloading / ready / sharing / paused\n• Open a new video = one field: paste a magnet link, or drop a .torrent file anywhere in the window\n• The player gives the video as much room as possible; download details move to a side panel (click the \"xx% downloaded\" chip)\n• VLC-style controls: volume/mute (boost to 200%), speed, subtitles (pick a track, add .srt, size, delay), audio track, aspect ratio, snapshot, A–B loop, picture-in-picture, fullscreen\n• Cast to TV: the TV pulls the video from the app over Wi-Fi itself — Chromecast / DLNA smart TV / AirPlay · this computer becomes the remote · if no TV is found, fall back to the OS's screen mirroring\n• Video titles and numbers are placeholders"
   },
   "play": {
    "x": -560,
@@ -534,7 +534,7 @@
    "w": 460,
    "size": "m",
    "fill": "green",
-   "text": "Play — อะไรใช้งานได้\n\n• 01: พิมพ์ magnet ผิดรูปแบบ → ขึ้นเตือน · \"เลือกไฟล์…\" หรือลากไฟล์เข้ามา → จอวางไฟล์ · การ์ดบทเรียน / \"เปิดและดูเลย\" → ตัวเล่น\n• 02: เล่น/หยุด, ±10 วิ, ลากแถบเวลา, เสียง + ปิดเสียง, ความเร็ว, เมนูคำบรรยาย/เสียง/ภาพ (ปรับค่าได้จริง เห็นผลบนซับตัวอย่าง), แผงการโหลด, เต็มจอ, ส่งไปทีวี (เลือกทีวี → จอกลายเป็นรีโมต, หยุดส่งได้)\n• ลากแถบเวลาไปช่วงที่ยังไม่โหลด → \"กำลังโหลดช่วงนี้ก่อน…\" แล้วช่วงนั้นโหลดก่อน (= deadline ใน Streamer)\n• 03: คลิกไอคอน P2P ใน tray เปิด/ปิดแผง · คลิกขวาที่ไอคอน → เมนู · หยุดแชร์ชั่วคราว / จำกัดความเร็ว / เปิดเองตอนเปิดเครื่อง กดได้ · \"ดูต่อ\" ไปตัวเล่น\n\nยังเป็นภาพ: บทถัดไป, จอเล็กลอย, ถ่ายภาพหน้าจอ, A–B, ตั้งค่า, แชร์บทเรียน (ครู)"
+   "text": "Play — what works\n\n• 01: type a malformed magnet → a warning shows · \"Open .torrent\" or dragging a file in → drop screen · a video card / \"Resume\" → player\n• 02: play/pause, ±10 s, scrub the seek bar, volume + mute, speed, subtitles/audio/picture menus (settings really change and show on the sample subtitle), download panel, fullscreen, cast to TV (pick a TV → the screen becomes a remote, you can stop casting)\n• Scrub to a part that hasn't downloaded yet → \"Downloading this part first…\" and that part downloads first (= deadlines in the Streamer)\n• 03: click the P2P icon in the tray to open/close the panel · right-click the icon → menu · pause sharing / speed limits / start with the computer are clickable · \"Resume\" goes to the player\n\nStill static: next video, picture-in-picture, snapshot, A–B, settings, share a video (publish)"
   },
   "keys": {
    "x": -560,
@@ -542,12 +542,12 @@
    "w": 460,
    "size": "m",
    "fill": "purple",
-   "text": "ปุ่มลัด (ตาม VLC ให้คนคุ้นมือ)\n\nSpace เล่น/หยุด · ← → ±10 วิ · ↑ ↓ เสียง · M ปิดเสียง\nF เต็มจอ · Esc ออก · S คำบรรยาย · B แทร็กเสียง\n[ ] ช้าลง/เร็วขึ้น · Shift+S ถ่ายภาพหน้าจอ · L วนซ้ำ A–B · N บทถัดไป · P จอเล็กลอย · C ส่งไปทีวี"
+   "text": "Shortcuts (same as VLC, so they feel familiar)\n\nSpace play/pause · ← → ±10 s · ↑ ↓ volume · M mute\nF fullscreen · Esc exit · S subtitles · B audio track\n[ ] slower/faster · Shift+S snapshot · L A–B loop · N next video · P picture-in-picture · C cast to TV"
   },
   "rowTL": {
    "x": 0,
    "y": 2140,
-   "text": "LIGHT — System tray (ทำงานเบื้องหลัง แชร์ต่อ)",
+   "text": "LIGHT — System tray (runs in the background, keeps sharing)",
    "kind": "title1",
    "maxW": 4080
   },
@@ -564,19 +564,19 @@
    "w": 460,
    "size": "m",
    "fill": "blue",
-   "text": "System tray — ทำไมต้องมี\n\n• P2P ช่วยเพื่อนได้ก็ต่อเมื่อแอปยังเปิดอยู่ → กดปิดหน้าต่าง = ย่อไป tray แล้วแชร์ต่อ (เหมือน Dropbox / OneDrive) · ออกจริงต้องเลือก \"ออกจาก P2P Edu\"\n• คลิกซ้าย: แผงสรุป — สถานะ, ความเร็ว, บทที่กำลังโหลด (ดูต่อ), บทที่แชร์อยู่, หยุดแชร์ชั่วคราว\n• คลิกขวา: เมนูของ OS พร้อมไอคอน (Qt ใส่ไอคอนใน QMenu ได้) — เปิดแอป, ดูต่อ, บทเรียนล่าสุด ›, เปิดบทเรียนใหม่, magnet จากคลิปบอร์ด, แชร์ ✓, หยุดแชร์ชั่วคราว ›, จำกัดความเร็วส่ง/รับ ›, ส่งไปทีวี ›, โฟลเดอร์, สถิติ, ตั้งค่า, เปิดเองตอนเปิดเครื่อง ✓, แจ้งเตือน ✓, ช่วยเหลือ, อัปเดต, ออก\n• แผงคลิกซ้ายมีปุ่มลัด 4 ปุ่ม: เปิดบทเรียน · โฟลเดอร์ · ส่งไปทีวี · สถิติ\n• จุดบนไอคอน: เขียว = แชร์อยู่ · ส้ม = หยุดไว้\n• ปิดหน้าต่างครั้งแรกขึ้นแจ้งเตือนครั้งเดียว\n• macOS: ไอคอนอยู่แถบเมนูด้านบน แผงเปิดลงมา"
+   "text": "System tray — why we need it\n\n• P2P only helps other peers while the app is running → closing the window minimizes to the tray and keeps sharing (like Dropbox / OneDrive) · to really exit, choose \"Quit P2P Stream Play\"\n• Left-click: summary panel — status, speeds, the video downloading (Resume), videos being shared, pause sharing\n• Right-click: the native OS menu with icons (Qt can put icons in a QMenu) — open app, resume, recent videos ›, open a new video, magnet from clipboard, sharing ✓, pause sharing ›, upload/download speed limits ›, cast to TV ›, folder, statistics, settings, start with the computer ✓, notifications ✓, help, updates, quit\n• The left-click panel has 4 shortcut buttons: open video · folder · cast to TV · statistics\n• Dot on the icon: green = sharing · orange = paused\n• The first time the window is closed, a one-off notification shows\n• macOS: the icon lives in the top menu bar and the panel drops down"
   },
   "rowML": {
    "x": 0,
    "y": 4540,
-   "text": "LIGHT — เมนูโปรแกรม (แบบ VLC) · ทุกเมนูมีไอคอน + ปุ่มลัด",
+   "text": "LIGHT — App menu (VLC style) · every item has an icon + shortcut",
    "kind": "title1",
    "maxW": 6720
   },
   "rowMD": {
    "x": 0,
    "y": 5740,
-   "text": "DARK — เมนูโปรแกรม",
+   "text": "DARK — App menu",
    "kind": "title1",
    "maxW": 4000
   },
@@ -586,12 +586,12 @@
    "w": 460,
    "size": "m",
    "fill": "blue",
-   "text": "เมนูโปรแกรม — Draft 2.3\n\n• Windows: เมนูอยู่ในแถบชื่อหน้าต่าง (แบบ VS Code) ไม่เสียที่เพิ่ม · macOS: เมนูชุดเดียวกันไปอยู่แถบเมนูด้านบนของระบบ (Qt ย้ายให้เอง)\n• 8 เมนู: ไฟล์ · เล่น · เสียง · คำบรรยาย · ภาพ · เครื่องมือ · มุมมอง · ช่วยเหลือ — ทุกข้อมีไอคอนเส้นชุดเดียวกัน + ปุ่มลัด\n• ✓ = เปิด/ปิดได้ · › = มีเมนูย่อย (ความเร็ว, แทร็กเสียง/ซับ, อัตราส่วน, ซูม, หมุน, ธีม, ภาษา, จำกัดความเร็ว…)\n• Play: คลิก/ชี้ชื่อเมนูด้านบนเพื่อสลับเมนู · ชี้ข้อที่มี › เพื่อเปิดเมนูย่อย · ✓ กดสลับได้"
+   "text": "App menu — Draft 2.3\n\n• Windows: the menu sits in the title bar (like VS Code), so it takes no extra space · macOS: the same menus move to the system menu bar at the top (Qt does this)\n• 8 menus: File · Playback · Audio · Subtitles · Video · Tools · View · Help — every item has an icon from one line-icon set + a shortcut\n• ✓ = toggle · › = has a submenu (speed, audio/subtitle track, aspect ratio, zoom, rotate, theme, language, speed limits…)\n• Play: click/hover a menu name at the top to switch menus · hover an item with › to open its submenu · ✓ items toggle"
   },
   "rowLang": {
    "x": 0,
    "y": 7380,
-   "text": "ภาษา — ไทย · English · 日本語 · 한국어 · 简体中文 · Tiếng Việt · Bahasa Indonesia",
+   "text": "Languages — English · ไทย · 日本語 · 한국어 · 简体中文 · Tiếng Việt · Bahasa Indonesia",
    "kind": "title1",
    "maxW": 5360
   },
@@ -601,12 +601,12 @@
    "w": 460,
    "size": "m",
    "fill": "yellow",
-   "text": "หลายภาษา (Draft 2.5)\n\n• เปลี่ยนภาษาได้ 2 ทาง: ปุ่ม 🌐 ข้าง \"ตั้งค่า\" ที่แถบข้าง หรือเมนู มุมมอง › ภาษา\n• รายการภาษาเขียนด้วยอักษรของภาษานั้นเอง คนอ่านไทยไม่ออกก็หาภาษาตัวเองเจอ\n• ฟอนต์ตามภาษา: Noto Sans Thai / JP / KR / SC · ภาษาอื่นใช้ Inter\n• ไทยใช้ความกว้างเมนูคงที่ ภาษาอื่นกว้างตามข้อความ (อังกฤษ/เวียดนามยาวกว่า ต้องเช็คไม่ล้น)\n• แอปจริง: Qt Linguist (.ts → .qm) หนึ่งไฟล์ต่อภาษา · เริ่มต้นตามภาษาเครื่อง (QLocale) · จำค่าที่ผู้ใช้เลือก\n• ชื่อบทเรียนมาจากครู ไม่แปล · ในแบบนี้แปลเฉพาะหน้าหลัก + แถบเมนู · คำแปลเป็นฉบับร่าง ควรให้เจ้าของภาษาตรวจ"
+   "text": "Languages (Draft 2.5)\n\n• Two ways to switch language: the 🌐 button next to \"Settings\" in the sidebar, or View › Language\n• Each language is listed in its own script, so people find theirs even if they can't read the current one\n• Fonts per language: Noto Sans Thai / JP / KR / SC · other languages use Inter\n• Thai uses a fixed menu width; other languages size to their text (English/Vietnamese run longer, so check nothing overflows)\n• Real app: Qt Linguist (.ts → .qm), one file per language · defaults to the system language (QLocale) · remembers the user's choice\n• Video titles come from the publisher and are not translated · these boards translate only the main screen + menu bar · translations are drafts and need a native speaker's review"
   },
   "rowIcon": {
    "x": 0,
    "y": 9840,
-   "text": "06 ไอคอนแอปใหม่ — TORRENT-MEDIA-STREAM-PLAY",
+   "text": "06 New app icon — TORRENT-MEDIA-STREAM-PLAY",
    "kind": "title1",
    "maxW": 2640
   },
@@ -616,7 +616,7 @@
    "w": 460,
    "size": "m",
    "fill": "blue",
-   "text": "ไอคอนใหม่ — สมมติฐาน\n\n• แอปเปลี่ยนจาก P2P Edu เป็นตัวเล่น media ทั่วไป ชื่อ TORRENT-MEDIA-STREAM-PLAY · ไอคอนเลยไม่ต้องสื่อถึงห้องเรียนแล้ว เน้น \"ดูทันที + แชร์แบบ P2P\"\n• ทุกแบบวาดบนกริด 64 ใช้แค่ไล่สีกับความโปร่ง (ไม่มี filter) เพราะ Qt ต้อง render ได้เหมือนกันตอนทำไฟล์ .ico\n• ต้องอ่านออกที่ 16 px (แถบชื่อหน้าต่าง / tray) และ 24 px (taskbar)\n• E Hex Mesh เป็นหกเหลี่ยม ไม่ใช่สี่เหลี่ยมมุมมน · ไอคอนบน Windows เป็นรูปอะไรก็ได้ แต่บน macOS จะดูแปลกกว่าแอปอื่น"
+   "text": "New icon — assumptions\n\n• The app changed from P2P Edu into a general media player called TORRENT-MEDIA-STREAM-PLAY, so the icon no longer needs to suggest a classroom; it stresses \"watch now + share over P2P\"\n• Every concept is drawn on a 64 grid using only gradients and opacity (no filters), because Qt must render it the same way when making the .ico file\n• Must be readable at 16 px (title bar / tray) and 24 px (taskbar)\n• E Hex Mesh is a hexagon, not a rounded square · any shape works on Windows, but on macOS it will look odd next to other apps"
   },
   "iconPlay": {
    "x": -560,
@@ -624,7 +624,7 @@
    "w": 460,
    "size": "m",
    "fill": "green",
-   "text": "Play — อะไรใช้งานได้\n\n• คลิกการ์ดไหนก็ได้ → แถบชื่อหน้าต่าง, หัว sidebar ในแอป และ taskbar / tray ด้านล่างเปลี่ยนเป็นแบบนั้น\n• ป้าย \"เลือกอยู่\" มุมขวาบนบอกว่าเลือกแบบไหน"
+   "text": "Play — what works\n\n• Click any card → the title bar, the in-app sidebar header and the taskbar / tray below switch to that icon\n• The \"Selected\" chip at the top right shows which one is picked"
   },
   "iconMix": {
    "x": -560,
@@ -632,7 +632,7 @@
    "w": 460,
    "size": "m",
    "fill": "green",
-   "text": "06b ลูกผสม B × E\n\n• G Hex Orbit: ตัวหกเหลี่ยมของ E + วงแหวนชิ้นส่วนของ B · ชัดสุดที่ 16 px\n• H Orbit Mesh: กรอบมนของ B (เข้ากับ Windows/macOS) + ▶ แบบ peer ของ E\n• I Hex Pieces: ขอบหกเหลี่ยมเป็นแถบโหลด 9/12 ชิ้น · สวยสุดที่ไซส์ใหญ่ แต่แน่นที่ 16 px\n• คลิกการ์ดเพื่อดูบนแถบหน้าต่าง/taskbar · B และ E เดิมวางไว้เทียบ"
+   "text": "06b Hybrids B × E\n\n• G Hex Orbit: the hexagon of E + the ring of pieces of B · clearest at 16 px\n• H Orbit Mesh: the rounded tile of B (fits Windows/macOS) + the peer ▶ of E\n• I Hex Pieces: the hexagon rim is a download bar, 9/12 pieces · prettiest at large sizes but crowded at 16 px\n• Click a card to preview it on the title bar/taskbar · the original B and E sit alongside for comparison"
   },
   "iconMesh": {
    "x": -560,
@@ -640,7 +640,7 @@
    "w": 460,
    "size": "m",
    "fill": "green",
-   "text": "06c ต่อจาก G Hex Orbit: เปลี่ยนวงแหวนเป็น mesh รอบปุ่ม play\n\n• J/K: peer อยู่ตรงมุม เส้นขนานกับขอบหกเหลี่ยม → ซ้อนสองชั้น ดูแน่น\n• L/M: หมุนวง peer 30° + เส้นส่งเข้า ▶ → โปร่งกว่า เล่าเรื่อง P2P ชัด\n• ที่ 16 px ทุกแบบที่มี mesh รายละเอียดจะกลืนกัน → ไฟล์ .ico ใส่ภาพแยกต่อขนาดได้ ใช้แบบเต็มที่ 32 px ขึ้นไป และแบบเรียบ (หกเหลี่ยม + ▶) ที่ 16–24 px"
+   "text": "06c Follows G Hex Orbit: the ring becomes a mesh around the play button\n\n• J/K: peers at the corners, lines parallel to the hexagon edges → two layers, looks dense\n• L/M: peer ring rotated 30° + spokes into ▶ → more open, tells the P2P story clearly\n• At 16 px the mesh detail blurs together in every concept → an .ico can hold a separate image per size: use the full design from 32 px up and a simple one (hexagon + ▶) at 16–24 px"
   },
   "iconPlayHub": {
    "x": -560,
@@ -648,7 +648,7 @@
    "w": 460,
    "size": "m",
    "fill": "green",
-   "text": "06d ต่อจาก H Orbit Mesh: เปลี่ยนจุดฟ้าตรงกลางเป็นปุ่ม play\n\n• N Play hub: ▶ ฟ้าเรืองแสงแทนจุด ตัดเส้นด้านในออก\n• O: เพิ่มเส้นจาก peer เข้ามุม ▶\n• P Big play: ขยายทั้ง mesh และ ▶ → ชัดสุดที่ 16 px\n• ไม่มีแบบไหนต้องแยกภาพสำหรับ 16 px แล้ว เพราะ ▶ ฟ้าคือสิ่งที่เห็นชัดสุด"
+   "text": "06d Follows H Orbit Mesh: the cyan centre dot becomes a play button\n\n• N Play hub: a glowing cyan ▶ replaces the dot; inner lines removed\n• O: adds lines from the peers to the corners of ▶\n• P Big play: both the mesh and ▶ get bigger → clearest at 16 px\n• No concept needs a separate 16 px image any more, because the cyan ▶ is what reads best"
   }
  },
  "designSystems": []
