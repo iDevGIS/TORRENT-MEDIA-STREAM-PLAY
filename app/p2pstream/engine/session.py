@@ -13,7 +13,7 @@ def make_session(port: int = DEFAULT_PORT, **overrides) -> lt.session:
         "listen_interfaces": f"0.0.0.0:{port},[::]:{port}",
         "user_agent": f"P2P Stream Play/{__version__} libtorrent/{lt.__version__}",
         "enable_dht": True,
-        "enable_lsd": True,        # finds classmates on the same LAN
+        "enable_lsd": True,        # finds peers on the same LAN
         "enable_upnp": True,
         "enable_natpmp": True,
         "alert_mask": (lt.alert.category_t.error_notification

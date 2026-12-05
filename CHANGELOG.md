@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
+The first stable release, as **P2P Stream Play**, for Windows 10/11 (64-bit). macOS is coming soon.
+Download `TORRENT-MEDIA-STREAM-PLAY-1.0.0-windows-x64.zip` from the GitHub release, unzip it and run the exe.
+
 ### Changed
 - The project concept is now **P2P Stream Play**: watch any video you own or are licensed to share
   over BitTorrent while it downloads, then keep sharing it. Before, it was "P2P Edu" for teaching videos.
@@ -21,6 +26,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - The BitTorrent user agent is now `P2P Stream Play/<version>`.
 
 ### Added
+- Screenshots in the README (`docs/screenshots/`), made with Blender open movies.
+- `P2PSTREAM_DEV_OPEN=play` (with `P2PSTREAM_DEV_PLAY=<part of a name>`) opens the player for a screenshot.
+- `PRIVACY.md`: what the app stores, where, what it can access, and what other people on the network can see.
+  The app has no account, no server and no analytics.
+- `TERMS.md`: terms of use (your own or licensed content only, sharing is part of how it works, no warranty).
 - `LICENSE`: GPL-3.0, which matches the GPL build of libmpv that the app ships.
 - **An offline design canvas viewer.** Open `DESIGN/index.html` to see all the design boards on one canvas:
   drag to move, Ctrl + wheel to zoom, click a board to use it, and pick boards from the side list.
@@ -35,6 +45,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
   It never overwrites a library that already exists and keeps a downloads folder the user chose.
   If a folder is in use, it copies the data instead. Two new tests cover this, so the suite now has 8.
+
+### Fixed
+- `test_resume_data_survives_restart` failed at random: it compared `id()`s of the old and new session,
+  and Python can reuse the address once the old one is freed. It now keeps the old session and compares with `is`.
 
 ## [0.2.0] - 2026-12-06
 
@@ -134,6 +148,7 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/tag/v0.2.0
 [0.1.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/commits/main

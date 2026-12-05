@@ -162,12 +162,15 @@ def test_resume_data_survives_restart(tmp_path, teacher):
     lib.set_position(lesson.id, 30.0, 100.0)
     lib.shutdown()
     assert os.path.exists(lib._resume_path(lesson.id))
-    ses_id = id(lib.ses)
+    # Keep the old session object alive: comparing id()s fails at random once it is freed,
+    # because Python can give the new session the same address.
+    old_ses = lib.ses
     del lib
 
     # Fresh session: comes back with metadata (no peers needed) and seeds again.
     lib2 = student_library(tmp_path, port=46896, limit=0)
-    assert id(lib2.ses) != ses_id
+    assert lib2.ses is not old_ses
+    del old_ses
     lib2.load()
     assert list(lib2.lessons) == [lesson.id]
     h2 = lib2.handles[lesson.id]

@@ -185,6 +185,11 @@ def main(argv: list[str] | None = None) -> int:
                 QMetaObject.invokeMethod(obj, "show", Q_ARG("QVariant", next(iter(library.lessons))))
             elif what == "limits":
                 QMetaObject.invokeMethod(window.findChild(QObject, "onlineCard"), "openLimits")
+            elif what == "play" and library.lessons:   # P2PSTREAM_DEV_PLAY=<part of a name> picks the video
+                part = os.environ.get("P2PSTREAM_DEV_PLAY", "").lower()
+                lid = next((k for k, v in library.lessons.items() if part in v.name.lower()),
+                           next(iter(library.lessons)))
+                backend.play(lid)
         delay = int(os.environ.get("P2PSTREAM_SCREENSHOT_DELAY", "2500"))
         if os.environ.get("P2PSTREAM_DEV_OPEN"):
             QTimer.singleShot(max(500, delay - 1200), dev_open)

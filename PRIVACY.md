@@ -1,0 +1,80 @@
+# Privacy
+
+**P2P Stream Play** (the desktop app TORRENT-MEDIA-STREAM-PLAY) · Effective 2026-12-06 · applies to version 1.0.0 and later
+
+**The short version:** there is no account, no server of ours, no analytics, no ads and no crash reporting.
+Everything the app keeps stays on your computer. However, BitTorrent is a public network: while you download or share a video,
+other computers can see **your IP address** and **which video you are downloading or sharing**.
+
+## 1. What we collect
+
+Nothing. The developers of P2P Stream Play do not run any server, and the app never sends data to us.
+It does not check for updates, report crashes or count usage.
+
+## 2. What the app stores on your computer
+
+| What | Where (Windows) | Contents |
+|---|---|---|
+| Library | `%APPDATA%\P2P Stream Play\P2P Stream Play\library.json` | For each video: its name, the magnet link or the path of the `.torrent` file you opened, the save folder, when you added and last opened it, how far you watched, whether you finished it, and whether you paused it |
+| Resume data | `…\P2P Stream Play\resume\<id>.resume` | Download progress and the torrent's metadata, so a video restarts without the original `.torrent` file. It may also list the addresses of peers seen recently |
+| Log | `…\P2P Stream Play\p2pstream.log` | When the app starts, its version, and warnings and errors. These can include file paths and video names |
+| Settings | Registry: `HKEY_CURRENT_USER\Software\P2P Stream Play\P2P Stream Play` | Theme, language, picture modes, speed limits, the downloads folder and whether closing the window keeps the app in the tray |
+| Videos | `Videos\P2P Stream Play\` by default, or the folder you choose | The downloaded files, and any snapshots you take (`snapshot-<time>.png`) |
+
+macOS is coming soon. On macOS the same files will be in the standard Application Support folder and preferences.
+
+Nothing is encrypted by the app; anyone with access to your user account can read these files.
+**To delete everything:** remove each video in the app (choose to delete its files), then delete the folder
+`%APPDATA%\P2P Stream Play` and the registry key `HKEY_CURRENT_USER\Software\P2P Stream Play`.
+Uninstalling or deleting the app folder alone does not remove them.
+
+## 3. What the app can access, and when
+
+- **Files:** only what you open (a `.torrent` file, a subtitle file) and the downloads folder. When a video plays,
+  the player also looks for subtitle files with a matching name in that video's folder.
+- **Clipboard:** read only when you press **Open** with the link box empty, to paste a magnet link.
+  The app writes to the clipboard only when you choose **Copy magnet link**.
+- **Network:** see the next section.
+- The app does **not** use your camera, microphone, location or contacts, does not start with Windows,
+  and does not run in the background after you choose **Quit**.
+
+## 4. What the network can see
+
+P2P Stream Play uses BitTorrent through [libtorrent](https://libtorrent.org). When a video is downloading or
+being shared (until you pause or remove it, or quit the app):
+
+- **Peers** (other computers in the same swarm) connect to you directly. They see your IP address, the video
+  you are downloading or sharing, which parts of it you have, and the app's name and version
+  (`P2P Stream Play/1.0.0`).
+- **Trackers** named in the torrent, if any, receive your IP address, your port and the video's ID (the info-hash),
+  plus how much you have downloaded and uploaded.
+- **The DHT** (a shared, public directory of peers) records that your IP address has this video.
+- **Your local network:** Local Service Discovery announces the videos you share to other computers on the same
+  LAN or Wi-Fi, so they can share at LAN speed.
+- **Your router:** the app asks it to open port 6881 (UPnP and NAT-PMP), so peers can reach you.
+  Windows may ask you to allow the app through the firewall the first time.
+- **Web seeds:** if a torrent lists a web address for its file, the app downloads from that server as well.
+
+When a video is playing, the player reads it from a server on `127.0.0.1` (this computer only), behind a random,
+one-time address. It cannot be reached from other computers.
+
+If you do not want your IP address to be seen by others, use a VPN, or do not use BitTorrent.
+
+## 5. Third parties
+
+The trackers, peers, DHT nodes and web seeds above are run by other people, not by us. They have their own
+practices, and we cannot control what they log. The app's components (libtorrent, libmpv, Qt) run on your
+computer and do not send data anywhere other than what is described above.
+
+## 6. Children
+
+The app has no accounts and collects no data from anyone, including children.
+
+## 7. Changes
+
+If a future version changes what the app stores or sends, this page and the [CHANGELOG](CHANGELOG.md) will say so
+before that version is released.
+
+## 8. Contact
+
+Questions: open an issue on the project's GitHub repository.

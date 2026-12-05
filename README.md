@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v0.2.0, Windows; macOS planned).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.0.0 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -10,6 +10,12 @@ a source, so the more people watch a video, the faster it reaches the next perso
 > **Only for content you own or are licensed to share.** For example: your own recordings, courses
 > and events, a creator's own releases, or open-licensed films such as the Blender open movies.
 > This project does not support fetching or streaming pirated material.
+
+![The library: continue watching, and videos that are downloading, shared or watched](docs/screenshots/library.png)
+
+![The player: VLC-style controls on libmpv](docs/screenshots/player.jpg)
+
+<sub>Videos in the screenshots: *Tears of Steel* and the *Sintel* and *Big Buck Bunny* trailers, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shared to the app over a local test swarm.</sub>
 
 ## Who it is for
 
@@ -19,7 +25,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
   This makes it a good fit for offices, schools and events.
 
-## Features (0.2.0)
+## Features (1.0.0)
 
 - **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
 - **VLC-style player**, built on libmpv:
@@ -44,7 +50,15 @@ a source, so the more people watch a video, the faster it reaches the next perso
 3. Each piece is checked against its hash before it is played. When the download finishes, the
    video is shared with the swarm until you pause or remove it.
 
-## Get started
+## Download
+
+- **Windows 10/11 (64-bit):** get `TORRENT-MEDIA-STREAM-PLAY-1.0.0-windows-x64.zip` from the
+  [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page, unzip it anywhere and run
+  `TORRENT-MEDIA-STREAM-PLAY.exe`. Nothing is installed. The build is not code-signed yet, so Windows SmartScreen may
+  ask you to confirm (More info → Run anyway). Allow it through the firewall when asked, so peers can reach you.
+- **macOS:** coming soon.
+
+## Build from source
 
 ```
 git lfs install                     # libmpv (123 MB) is stored in Git LFS
@@ -73,6 +87,7 @@ To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/
 | [`DESIGN/`](DESIGN/) | UI and icon design sources for the live design canvas (see [DESIGN/README.md](DESIGN/README.md)) |
 | [`POC/`](POC/) | The first prototype (Tk GUI), kept for reference |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
+| [`PRIVACY.md`](PRIVACY.md) · [`TERMS.md`](TERMS.md) | What the app stores and sends · terms of use |
 
 ## Roadmap
 
@@ -80,8 +95,14 @@ To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/
 - Single instance, plus `magnet:` and `.torrent` file associations
 - Cast to a TV (Chromecast, DLNA, AirPlay)
 - A signed catalog: a JSON list of magnets that a publisher can update
-- An installer, code signing, and a macOS build
+- **macOS build (coming soon)**, an installer, and code signing
 - Web seeds and browser viewers (WebTorrent / WebRTC hybrid peers)
+
+## Privacy and terms
+
+No account, no server of ours, no analytics. Everything the app keeps stays on your computer, but BitTorrent is
+public: other people can see your IP address and which video you share. Read [PRIVACY.md](PRIVACY.md) for exactly
+what is stored where and what the network sees, and [TERMS.md](TERMS.md) for the terms of use.
 
 ## License
 
