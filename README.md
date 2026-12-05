@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.0.0 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.0.1 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -21,7 +21,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
   This makes it a good fit for offices, schools and events.
 
-## Features (1.0.0)
+## Features (1.0.1)
 
 - **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
 - **VLC-style player**, built on libmpv:
@@ -70,7 +70,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 
 ## Download
 
-- **Windows 10/11 (64-bit):** get `TORRENT-MEDIA-STREAM-PLAY-1.0.0-windows-x64.zip` from the
+- **Windows 10/11 (64-bit):** get `TORRENT-MEDIA-STREAM-PLAY-1.0.1-windows-x64.zip` from the
   [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page, unzip it anywhere and run
   `TORRENT-MEDIA-STREAM-PLAY.exe`. Nothing is installed. The build is not code-signed yet, so Windows SmartScreen may
   ask you to confirm (More info → Run anyway). Allow it through the firewall when asked, so peers can reach you.

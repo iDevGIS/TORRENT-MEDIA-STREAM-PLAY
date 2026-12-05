@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-06
+
 ### Fixed
 - **Playback could wait for the whole download.** The player starts once the first pieces and the last piece are in,
   but when a video was already downloading before you pressed play, the last pieces lost their priority. With a slow
@@ -158,7 +160,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/tag/v0.2.0
 [0.1.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/commits/main

@@ -146,7 +146,7 @@ def test_stream_by_magnet_while_downloading(tmp_path, teacher):
 
 
 def test_tail_is_rushed_from_a_slow_seeder(tmp_path):
-    """head_ready needs the last piece, and it must be rushed. Before 1.0.0's fix, when the torrent was
+    """head_ready needs the last piece, and it must be rushed. Before the 1.0.1 fix, when the torrent was
     already downloading before the player opened it, the tail's one-time deadlines were lost, so with a
     slow seeder playback waited for sequential download to reach the end of the file."""
     src_dir = tmp_path / "teacher"
