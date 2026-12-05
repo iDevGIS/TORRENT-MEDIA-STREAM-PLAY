@@ -19,7 +19,7 @@ button{font:inherit}
   <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
     <div style="display: flex; flex-direction: column; gap: 6px">
       <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em">Orbit Mesh · จุดกลางเป็นปุ่ม play</h1>
-      <p style="margin: 0; font-size: 15px; color: {{dim}}">เฮียเลือก H แล้วขอให้จุดฟ้าตรงกลางเป็นปุ่ม play · 3 แบบเทียบกับ H เดิม · คลิกการ์ดเพื่อดูบน taskbar และแถบชื่อหน้าต่าง</p>
+      <p style="margin: 0; font-size: 15px; color: {{dim}}">ต่อจาก H: เปลี่ยนจุดฟ้าตรงกลางเป็นปุ่ม play · 3 แบบเทียบกับ H เดิม · คลิกการ์ดเพื่อดูบน taskbar และแถบชื่อหน้าต่าง</p>
     </div>
     <div style="display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: {{soft}}; color: {{accent}}; font-size: 14px; font-weight: 600; white-space: nowrap">
       <img src="{{sel.url}}" alt="" style="width: 22px; height: 22px">
@@ -93,8 +93,8 @@ class Component extends DCLogic {
       ? { bg: '#0B0D12', card: '#151922', line: 'rgba(255,255,255,0.08)', text: '#F1F3F7', dim: '#A3ABBA', accent: '#8B93FF', soft: '#232853', taskbar: '#1B1F29', ghost: '#2A303C', hover: '#2E3442' }
       : { bg: '#F3F4F7', card: '#FFFFFF', line: '#E4E7ED', text: '#0E1116', dim: '#545C6B', accent: '#4F5BD5', soft: '#ECEEFC', taskbar: '#E9ECF2', ghost: '#CDD2DC', hover: '#DADFE8' };
     const list = [
-      { id: 'orbitmesh', letter: 'H', name: 'Orbit Mesh (เดิม)', url: '/_blob/9bbd8459750dfb8acb10d481a9a28aa0', desc: 'ตัวที่เฮียเลือก: ตรงกลางเป็นจุดฟ้า' },
-      { id: 'glassviolet', letter: 'Q', name: 'Glass play · ม่วง ✓ ใช้จริง', url: '/_blob/8d373d8611bc65100fcb57b7dcd7b1f2', desc: 'ตัวที่ใส่แอปแล้ว: ▶ กระจกสีม่วงเต็มตาข่าย มุมทั้งสามคือ peer · เฮียเลือกจาก 6 สี (DESIGN/icons/playcolors.png)' },
+      { id: 'orbitmesh', letter: 'H', name: 'Orbit Mesh (เดิม)', url: '/_blob/9bbd8459750dfb8acb10d481a9a28aa0', desc: 'ตัวที่เลือก: ตรงกลางเป็นจุดฟ้า' },
+      { id: 'glassviolet', letter: 'Q', name: 'Glass play · ม่วง ✓ ใช้จริง', url: '/_blob/8d373d8611bc65100fcb57b7dcd7b1f2', desc: 'ตัวที่ใส่แอปแล้ว: ▶ กระจกสีม่วงเต็มตาข่าย มุมทั้งสามคือ peer · เลือกจาก 6 สี (DESIGN/icons/playcolors.png)' },
       { id: 'orbitglassbig', letter: 'R', name: 'Glass play · ฟ้า', url: '/_blob/36c653d8adb228e40e2c0f86ae9e3300', desc: '▶ เต็มตาข่าย มุมทั้งสามคือ peer · กระจกฝ้านูน แสงฟ้าข้างใน ขอบสะท้อนแสง เงาตก' },
       { id: 'orbitglass', letter: 'Q−', name: 'Glass play · เล็ก', url: '/_blob/daf06946f7bb7c38d23e054e986e2170', desc: 'แบบ Q แต่ ▶ เล็กลง เว้นที่ว่างรอบวงแหวนมากขึ้น' },
       { id: 'orbitplay3d', letter: 'N+', name: 'Play hub · ปุ่มนูนเจล', url: '/_blob/7392b9a7a54ac1e7bed541669d0c6657', desc: '▶ นูนแบบเจล มีเงาตก ขอบบนสว่าง ขอบล่างเข้ม เงาสะท้อนครึ่งบน · mesh กับ ▶ ใหญ่ขึ้น' },
