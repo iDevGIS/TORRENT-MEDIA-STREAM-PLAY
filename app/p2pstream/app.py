@@ -1,6 +1,7 @@
-"""Entry point: python -m p2pedu  [magnet-or-.torrent]"""
+"""Entry point: python -m p2pstream  [magnet-or-.torrent]"""
 from __future__ import annotations
 
+import logging
 import os
 import sys
 
@@ -17,10 +18,11 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 from . import APP_NAME, DISPLAY_NAME, ORG_NAME, TAGLINE, __version__  # noqa: E402
 from .backend import Backend  # noqa: E402
 from .engine import Library, make_session  # noqa: E402
+from .migrate import OLD_NAME, migrate  # noqa: E402
 from .tray import Tray, logo_icon  # noqa: E402
 from . import mpvitem  # noqa: E402,F401  (registers the MpvVideo QML type)
 
-PKG = os.path.join(resource_dir(), "p2pedu") if hasattr(sys, "_MEIPASS") else os.path.dirname(__file__)
+PKG = os.path.join(resource_dir(), "p2pstream") if hasattr(sys, "_MEIPASS") else os.path.dirname(__file__)
 
 
 def _start_log(path: str) -> None:
@@ -37,7 +39,7 @@ def _start_log(path: str) -> None:
         pass
     logging.basicConfig(filename=path, level=logging.INFO, encoding="utf-8",
                         format="%(asctime)s %(levelname)s %(message)s")
-    log = logging.getLogger("p2pedu")
+    log = logging.getLogger("p2pstream")
     log.info("start %s %s (frozen=%s)", DISPLAY_NAME, __version__, getattr(sys, "frozen", False))
     levels = {QtMsgType.QtDebugMsg: logging.DEBUG, QtMsgType.QtInfoMsg: logging.INFO,
               QtMsgType.QtWarningMsg: logging.WARNING, QtMsgType.QtCriticalMsg: logging.ERROR,
@@ -58,6 +60,20 @@ def _start_log(path: str) -> None:
     sys.excepthook = excepthook
 
 
+def _migrate_old_name(data_dir: str, videos: str, settings: QSettings) -> list[str]:
+    """First start after the rename: move data, settings and downloads from "P2P Edu" (see migrate.py)."""
+    QCoreApplication.setOrganizationName(OLD_NAME)
+    QCoreApplication.setApplicationName(OLD_NAME)
+    old_data = QStandardPaths.writableLocation(QStandardPaths.AppDataLocation)
+    QCoreApplication.setOrganizationName(ORG_NAME)
+    QCoreApplication.setApplicationName(APP_NAME)
+    try:
+        return migrate(old_data, data_dir, os.path.join(videos, OLD_NAME), os.path.join(videos, APP_NAME),
+                       QSettings(OLD_NAME, OLD_NAME), settings)
+    except Exception as e:   # never block the start: the old data stays where it was
+        return [f"failed: {e!r}"]
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv if argv is None else argv
     # libmpv draws through OpenGL; Qt 6 on Windows defaults to Direct3D.
@@ -71,8 +87,9 @@ def main(argv: list[str] | None = None) -> int:
     app.setWindowIcon(logo_icon())
     app.setQuitOnLastWindowClosed(False)   # the tray keeps sharing
 
-    # P2PEDU_PROFILE=<dir> runs with a throwaway profile (tests, screenshots).
-    profile = os.environ.get("P2PEDU_PROFILE")
+    # P2PSTREAM_PROFILE=<dir> runs with a throwaway profile (tests, screenshots).
+    profile = os.environ.get("P2PSTREAM_PROFILE")
+    migrated: list[str] = []
     if profile:
         data_dir = os.path.join(profile, "data")
         settings = QSettings(os.path.join(profile, "settings.ini"), QSettings.IniFormat)
@@ -81,11 +98,14 @@ def main(argv: list[str] | None = None) -> int:
         data_dir = QStandardPaths.writableLocation(QStandardPaths.AppDataLocation)
         videos = QStandardPaths.writableLocation(QStandardPaths.MoviesLocation) or os.path.expanduser("~")
         settings = QSettings()
+        migrated = _migrate_old_name(data_dir, videos, settings)
         download_dir = str(settings.value("downloadDir", "")) or os.path.join(videos, APP_NAME)
     os.makedirs(data_dir, exist_ok=True)
-    _start_log(os.path.join(data_dir, "p2pedu.log"))
+    _start_log(os.path.join(data_dir, "p2pstream.log"))
+    if not profile and migrated:
+        logging.getLogger("p2pstream").info("migrated from %s: %s", OLD_NAME, "; ".join(migrated))
 
-    port = int(os.environ.get("P2PEDU_PORT", "6881"))
+    port = int(os.environ.get("P2PSTREAM_PORT", "6881"))
     library = Library(make_session(port), data_dir, download_dir)
     library.load()
 
@@ -95,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
     def set_language(code: str):
         app.removeTranslator(translator)
         # English is the source language; its .qm only adds plural forms.
-        if translator.load(os.path.join(PKG, "i18n", f"p2pedu_{code}.qm")):
+        if translator.load(os.path.join(PKG, "i18n", f"p2pstream_{code}.qm")):
             app.installTranslator(translator)
         engine.retranslate()
 
@@ -145,28 +165,28 @@ def main(argv: list[str] | None = None) -> int:
             backend.openSource(arg)
             break
 
-    shot = os.environ.get("P2PEDU_SCREENSHOT")
+    shot = os.environ.get("P2PSTREAM_SCREENSHOT")
     if shot:   # dev aid: save what is on screen after a delay, then quit
         from PySide6.QtCore import QTimer
 
         def grab():
-            if os.environ.get("P2PEDU_SCREENSHOT_WINDOW"):   # render the window itself (not with the player)
+            if os.environ.get("P2PSTREAM_SCREENSHOT_WINDOW"):   # render the window itself (not with the player)
                 window.grabWindow().save(shot)
             else:
                 g = window.geometry()
                 app.primaryScreen().grabWindow(0, g.x(), g.y(), g.width(), g.height()).save(shot)
             really_quit()
 
-        def dev_open():   # P2PEDU_DEV_OPEN=details|limits: open a dialog/menu for the screenshot
+        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits: open a dialog/menu for the screenshot
             from PySide6.QtCore import QMetaObject, QObject, Q_ARG
-            what = os.environ.get("P2PEDU_DEV_OPEN", "")
+            what = os.environ.get("P2PSTREAM_DEV_OPEN", "")
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
                 QMetaObject.invokeMethod(obj, "show", Q_ARG("QVariant", next(iter(library.lessons))))
             elif what == "limits":
                 QMetaObject.invokeMethod(window.findChild(QObject, "onlineCard"), "openLimits")
-        delay = int(os.environ.get("P2PEDU_SCREENSHOT_DELAY", "2500"))
-        if os.environ.get("P2PEDU_DEV_OPEN"):
+        delay = int(os.environ.get("P2PSTREAM_SCREENSHOT_DELAY", "2500"))
+        if os.environ.get("P2PSTREAM_DEV_OPEN"):
             QTimer.singleShot(max(500, delay - 1200), dev_open)
         QTimer.singleShot(delay, grab)
 

@@ -1,8 +1,11 @@
 # TORRENT-MEDIA-STREAM-PLAY app (v0.2.0)
 
-The desktop app for Windows and macOS: open a lesson by magnet link or `.torrent`,
-watch it while it downloads, and keep sharing it with classmates from the tray.
-Only for your own or licensed lessons.
+The **P2P Stream Play** desktop app for Windows and macOS. Open a video with a magnet link or a
+`.torrent` file, watch it while it downloads, and keep sharing it with other peers from the tray.
+Use it only for content you own or are licensed to share. The project overview is in [../README.md](../README.md).
+
+Until 2026-12-06 the project was called "P2P Edu". On the first start, `p2pstream/migrate.py` moves an old
+install's data, settings and default downloads folder to the new name, and rewrites the saved paths.
 
 Built separately from `../POC/` and never imports from it.
 
@@ -10,8 +13,8 @@ Built separately from `../POC/` and never imports from it.
 
 ```
 pip install -r requirements.txt
-python -m p2pedu                 # or double-click "P2P Edu.bat"
-python -m p2pedu "magnet:?xt=..." # open a lesson straight away
+python -m p2pstream                 # or double-click "P2P Stream Play.bat"
+python -m p2pstream "magnet:?xt=..." # open a video straight away
 python -m pytest -q              # engine + picture tests, offline (~30 s, needs a display)
 python tools/i18n.py --check     # rebuild translations after changing UI text
 ```
@@ -27,41 +30,42 @@ or run `git lfs pull` afterwards. Without it the file is a small text pointer an
 
 ```
 pip install pyinstaller pillow
-python tools/make_icon.py                      # after changing p2pedu/qml/logo.svg (the one logo file) -> assets/p2pedu.ico
-python -m PyInstaller p2pedu.spec --noconfirm   # -> dist/TORRENT-MEDIA-STREAM-PLAY/TORRENT-MEDIA-STREAM-PLAY.exe
+python tools/make_icon.py                      # after changing p2pstream/qml/logo.svg (the one logo file) -> assets/p2pstream.ico
+python -m PyInstaller p2pstream.spec --noconfirm   # -> dist/TORRENT-MEDIA-STREAM-PLAY/TORRENT-MEDIA-STREAM-PLAY.exe
 ```
 
 - One folder (~284 MB, mostly libmpv 118 MB + Qt). Copy or zip **the whole `dist/TORRENT-MEDIA-STREAM-PLAY/` folder**;
   the exe alone won't run.
 - The spec drops Qt modules the app doesn't use (WebEngine, 3D, Multimedia, PDF, unused Controls styles,
-  `opengl32sw`). Adding a new QML import or Qt module? Check `DROP` in `p2pedu.spec` first.
-- Dev screenshots: `P2PEDU_SCREENSHOT=out.png` (+ `P2PEDU_SCREENSHOT_WINDOW=1` to render the window itself,
-  so other windows on screen don't get in; not for the player) and `P2PEDU_DEV_OPEN=details|limits`.
-- Display name `TORRENT-MEDIA-STREAM-PLAY` lives in `p2pedu/__init__.py` (`DISPLAY_NAME`, `TAGLINE`).
-  `APP_NAME` / `ORG_NAME` stay "P2P Edu" because they name the data and settings folders.
-- No console in the windowed exe: Qt/QML warnings and Python tracebacks go to `p2pedu.log` in the data
-  folder (`%APPDATA%\P2P Edu\data`, or `$P2PEDU_PROFILE/data`), rotated at 2 MB.
+  `opengl32sw`). Adding a new QML import or Qt module? Check `DROP` in `p2pstream.spec` first.
+- Dev screenshots: `P2PSTREAM_SCREENSHOT=out.png` (+ `P2PSTREAM_SCREENSHOT_WINDOW=1` to render the window itself,
+  so other windows on screen don't get in; not for the player) and `P2PSTREAM_DEV_OPEN=details|limits`.
+- Display name `TORRENT-MEDIA-STREAM-PLAY` lives in `p2pstream/__init__.py` (`DISPLAY_NAME`, `TAGLINE`).
+  `APP_NAME` / `ORG_NAME` ("P2P Stream Play") name the data, settings and downloads folders; changing them
+  needs a migration (see `p2pstream/migrate.py`).
+- No console in the windowed exe: Qt/QML warnings and Python tracebacks go to `p2pstream.log` in the data
+  folder (`%APPDATA%\P2P Stream Play\P2P Stream Play`, or `$P2PSTREAM_PROFILE/data`), rotated at 2 MB.
 - Not code-signed yet, so Windows SmartScreen warns on first run ("More info" -> "Run anyway").
-- Version: `p2pedu/__init__.py` **and** `assets/version_info.txt`.
+- Version: `p2pstream/__init__.py` **and** `assets/version_info.txt`.
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `p2pedu/engine/` | No Qt. `session.py` (libtorrent settings), `library.py` (lessons, resume data, `library.json`), `streamer.py` (HTTP + Range while downloading) |
-| `p2pedu/mpvitem.py` | `MpvVideo` QML item: libmpv drawn through the OpenGL render API |
-| `p2pedu/backend.py` | The QObject the QML talks to (`backend` in QML) |
-| `p2pedu/tray.py` | System tray: open, downloads folder, pause all sharing, quit |
-| `p2pedu/app.py` | Entry point: forces Qt Quick onto OpenGL, loads translations, wires everything |
-| `p2pedu/qml/` | `Main`, `LibraryPage`, `LessonCard`, `Thumb`, `PlayerPage`, `SeekBar`, `Theme` (design colours), `Icons.js` |
-| `p2pedu/i18n/` | Generated `.ts`/`.qm` for en, th, ja, ko, zh, vi, id |
+| `p2pstream/engine/` | No Qt. `session.py` (libtorrent settings), `library.py` (videos, resume data, `library.json`), `streamer.py` (HTTP + Range while downloading) |
+| `p2pstream/mpvitem.py` | `MpvVideo` QML item: libmpv drawn through the OpenGL render API |
+| `p2pstream/backend.py` | The QObject the QML talks to (`backend` in QML) |
+| `p2pstream/tray.py` | System tray: open, downloads folder, pause all sharing, quit |
+| `p2pstream/app.py` | Entry point: forces Qt Quick onto OpenGL, loads translations, wires everything |
+| `p2pstream/qml/` | `Main`, `LibraryPage`, `LessonCard`, `Thumb`, `PlayerPage`, `SeekBar`, `Theme` (design colours), `Icons.js` |
+| `p2pstream/i18n/` | Generated `.ts`/`.qm` for en, th, ja, ko, zh, vi, id |
 | `tools/translations.py` | The translation table (edit this, then run `tools/i18n.py`) |
-| `tools/seed_lesson.py` | Dev: share a file as a "teacher" and print a magnet with `x.pe=127.0.0.1:port` |
+| `tools/seed_lesson.py` | Dev: share a test file as the first seeder and print a magnet with `x.pe=127.0.0.1:port` |
 | `tests/test_engine.py` | Offline E2E: magnet-only join, Range reads mid-download, resume after restart, mpv seeking ahead |
 
-Data: `%APPDATA%/P2P Edu/P2P Edu/` (`library.json`, `resume/*.resume`).
-Downloads: `Videos/P2P Edu`. `P2PEDU_PROFILE=<dir>` runs with a throwaway profile;
-`P2PEDU_SCREENSHOT=<png>` saves the window after `P2PEDU_SCREENSHOT_DELAY` ms and quits.
+Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.resume`).
+Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Stream Play`. `P2PSTREAM_PROFILE=<dir>` runs with a throwaway profile;
+`P2PSTREAM_SCREENSHOT=<png>` saves the window after `P2PSTREAM_SCREENSHOT_DELAY` ms and quits.
 
 ## What the app does (0.2.0)
 
@@ -106,5 +110,5 @@ Downloads: `Videos/P2P Edu`. `P2PEDU_PROFILE=<dir>` runs with a throwaway profil
 ## Not yet (next versions)
 
 App menu bar (VLC style), settings screen (download folder, start with OS, speed limits),
-single instance + `magnet:` / `.torrent` file association, cast to TV, teacher "Share a lesson",
+single instance + `magnet:` / `.torrent` file association, cast to TV, "Share a video" (publish your own),
 installer (Inno Setup) + code signing, macOS testing.

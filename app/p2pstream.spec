@@ -1,4 +1,4 @@
-# PyInstaller spec: python -m PyInstaller p2pedu.spec --noconfirm   (or tools/build_exe.py)
+# PyInstaller spec: python -m PyInstaller p2pstream.spec --noconfirm   (or tools/build_exe.py)
 # Output: dist/TORRENT-MEDIA-STREAM-PLAY/TORRENT-MEDIA-STREAM-PLAY.exe  (one folder; copy the whole folder)
 import os
 import sys
@@ -9,8 +9,8 @@ APP = os.path.abspath(SPECPATH)
 is_win = sys.platform == "win32"
 
 datas = [
-    (os.path.join(APP, "p2pedu", "qml"), os.path.join("p2pedu", "qml")),
-    (os.path.join(APP, "p2pedu", "i18n", "*.qm"), os.path.join("p2pedu", "i18n")),
+    (os.path.join(APP, "p2pstream", "qml"), os.path.join("p2pstream", "qml")),
+    (os.path.join(APP, "p2pstream", "i18n", "*.qm"), os.path.join("p2pstream", "i18n")),
     (os.path.join(APP, "vendor", "shaders"), os.path.join("vendor", "shaders")),
 ]
 binaries = collect_dynamic_libs("libtorrent")
@@ -22,7 +22,7 @@ a = Analysis(
     pathex=[APP],
     binaries=binaries,
     datas=datas,
-    hiddenimports=["p2pedu.mpvitem", "PySide6.QtSvg", "PySide6.QtQuickControls2", "PySide6.QtOpenGL"],
+    hiddenimports=["p2pstream.mpvitem", "PySide6.QtSvg", "PySide6.QtQuickControls2", "PySide6.QtOpenGL"],
     excludes=["tkinter", "PySide6.QtWebEngineCore", "PySide6.QtWebEngineQuick", "PySide6.Qt3DCore",
               "PySide6.QtCharts", "PySide6.QtDataVisualization", "PySide6.QtMultimedia", "PySide6.QtPdf",
               "PySide6.QtQuick3D", "pytest", "numpy", "PIL"],
@@ -65,7 +65,7 @@ exe = EXE(
     exclude_binaries=True,
     name="TORRENT-MEDIA-STREAM-PLAY",
     console=False,
-    icon=os.path.join(APP, "assets", "p2pedu.ico") if is_win else os.path.join(APP, "assets", "p2pedu.png"),
+    icon=os.path.join(APP, "assets", "p2pstream.ico") if is_win else os.path.join(APP, "assets", "p2pstream.png"),
     version=os.path.join(APP, "assets", "version_info.txt") if is_win else None,
 )
 coll = COLLECT(exe, a.binaries, a.datas, name="TORRENT-MEDIA-STREAM-PLAY")

@@ -6,7 +6,7 @@ and methods (seek, cycle tracks, add subtitle). The video sits under ordinary QM
 items, so controls can float over it in fullscreen.
 
 Needs: QQuickWindow.setGraphicsApi(OpenGL) before the first window is created,
-and libmpv on the loader path (see p2pedu.platform.load_libmpv).
+and libmpv on the loader path (see p2pstream.platform.load_libmpv).
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from PySide6.QtQuick import QQuickFramebufferObject, QQuickWindow
 
 import mpv
 
-QML_IMPORT_NAME = "P2PEdu.Video"
+QML_IMPORT_NAME = "P2PStream.Video"
 QML_IMPORT_MAJOR_VERSION = 1
 
 from .platform import shader_dir
@@ -178,8 +178,8 @@ class MpvVideo(QQuickFramebufferObject):
             input_vo_keyboard=False,
             osc=False,
             ytdl=False,
-            log_handler=_log if os.environ.get("P2PEDU_MPV_LOG") else None,
-            loglevel=os.environ.get("P2PEDU_MPV_LOG") or "warn",
+            log_handler=_log if os.environ.get("P2PSTREAM_MPV_LOG") else None,
+            loglevel=os.environ.get("P2PSTREAM_MPV_LOG") or "warn",
         )
         for k in SHARP:
             try:

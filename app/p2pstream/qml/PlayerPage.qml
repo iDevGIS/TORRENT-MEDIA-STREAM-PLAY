@@ -4,7 +4,7 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 import QtQuick.Effects
 import QtQuick.Window
-import P2PEdu.Video
+import P2PStream.Video
 
 Item {
     id: player

@@ -16,8 +16,8 @@ import urllib.request
 import libtorrent as lt
 import pytest
 
-from p2pedu.engine import Library, SourceError, make_session, parse_source
-from p2pedu.engine.session import set_local_download_limit
+from p2pstream.engine import Library, SourceError, make_session, parse_source
+from p2pstream.engine.session import set_local_download_limit
 
 OFF = dict(enable_dht=False, enable_lsd=False, enable_upnp=False, enable_natpmp=False)
 TEACHER_PORT = 46893
@@ -25,7 +25,7 @@ TEACHER_PORT = 46893
 
 def make_torrent(src: str) -> lt.torrent_info:
     t = lt.create_torrent(lt.list_files(src))
-    t.set_creator("P2P Edu tests")
+    t.set_creator("P2P Stream Play tests")
     lt.set_piece_hashes(t, os.path.dirname(src))
     return lt.torrent_info(t.generate())
 

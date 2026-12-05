@@ -1,7 +1,11 @@
-# CLAUDE.md — P2P Edu (TORRENT-MEDIA-STREAM-PLAY)
+# CLAUDE.md — P2P Stream Play (TORRENT-MEDIA-STREAM-PLAY)
 
-Prototype for **distributing teaching videos over BitTorrent with no central server**.
-Students watch while downloading, then keep sharing. Owner: เฮีย (จารย์ตั้ม). It is a base to build other work on.
+**P2P Stream Play**: watch videos over BitTorrent while they download, then keep sharing them. There is no central server.
+Viewers are also sources. The app is TORRENT-MEDIA-STREAM-PLAY. Owner: เฮีย (จารย์ตั้ม). It is a base to build other work on.
+The project was called "P2P Edu" (teaching videos) until 2026-12-06. Everything in `app/` was renamed:
+the `p2pstream` package, the `P2P Stream Play` data, settings and downloads folders, and the `P2PSTREAM_*` env vars.
+`p2pstream/migrate.py` moves an old install on first start. The old name only survives in `POC/` and in code names
+such as `Lesson`. In docs and UI text, say "videos" and "peers", not "lessons", "teachers" or "students".
 
 > Scope: only for the owner's own or licensed content. Do not use or extend it to fetch or stream
 > pirated material. This was raised at the start of the project and the answer stays no.
@@ -10,6 +14,7 @@ Students watch while downloading, then keep sharing. Owner: เฮีย (จา
 > or legal ones (Ubuntu ISO, Blender open movies such as Big Buck Bunny or Sintel).
 
 > **Work log:** every session, append what was done, decided and learned to `บันทึกการทำงาน.md`
+> (local only: it is in `.gitignore`, because the repo is going open source)
 > (one `## YYYY-MM-DD` section per day, newest at the bottom). Design source lives in `DESIGN/` (see its README).
 
 ## The app (`app/`, v0.2.0 — 2026-12-06; see `CHANGELOG.md`)
@@ -17,8 +22,8 @@ The real product: **Python 3.12 + PySide6 6.12 (QML) + libtorrent 2.1.3 + libmpv
 `app/vendor/mpv/libmpv-2.dll`, a GPL build). Read `app/README.md` first (layout, commands, gotchas).
 ```
 cd app
-python -m p2pedu                 # run (P2PEDU_PROFILE=<dir> for a throwaway profile)
-python -m pytest -q              # must print 6 passed
+python -m p2pstream                 # run (P2PSTREAM_PROFILE=<dir> for a throwaway profile)
+python -m pytest -q              # must print 8 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 ```
 UI text: English source strings in QML `qsTr()`; translations live in `app/tools/translations.py`.
@@ -37,7 +42,7 @@ The prototype lives in `POC/` (moved there on 2026-12-05). The real product will
 | `p2p_edu.py` | GUI: **▶ Watch** tab (stream) and **📤 Publish lesson** tab (create + seed, magnet, seeding table) |
 | `P2P Edu.bat` | Launcher (`pythonw p2p_edu.py`) |
 | `test_stream.py` | Offline E2E test: teacher seeds a random 40 MB "lesson.mp4"; the student joins **by magnet only**; byte-exact Range checks mid-download |
-| `README.md` | User-facing guide + teacher tips + roadmap |
+| `README.md` | Guide to the prototype (historical; the project overview is the root `README.md`) |
 
 ## Commands
 ```
@@ -73,6 +78,6 @@ pythonw p2p_edu.py             # run GUI
 - ⏳ Seeding jobs aren't persisted across restarts (no resume data yet)
 
 ## Roadmap ideas
-Course catalog (a signed JSON of magnets) · resume data / auto re-seed on start · PyInstaller `.exe` ·
-browser students via WebTorrent (WebRTC hybrid) · per-file encryption for paid courses ·
+Publish from the app · signed catalog (a JSON of magnets) · cast to TV · installer and signing · macOS build ·
+browser viewers via WebTorrent (WebRTC hybrid) · per-file encryption for paid content ·
 web seed on R2/S3 as an always-on fallback seeder.

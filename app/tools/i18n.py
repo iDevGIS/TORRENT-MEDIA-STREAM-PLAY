@@ -4,8 +4,8 @@ Build the UI translations.
     python tools/i18n.py          # lupdate -> fill from tools/translations.py -> lrelease
     python tools/i18n.py --check  # also fail if a source string has no translation
 
-Strings come from qsTr() in p2pedu/qml/*.qml and QCoreApplication.translate() in
-p2pedu/*.py. English is the source language; p2pedu_en.qm only adds plural forms.
+Strings come from qsTr() in p2pstream/qml/*.qml and QCoreApplication.translate() in
+p2pstream/*.py. English is the source language; p2pstream_en.qm only adds plural forms.
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
-OUT = os.path.join(APP, "p2pedu", "i18n")
+OUT = os.path.join(APP, "p2pstream", "i18n")
 sys.path.insert(0, HERE)
 from translations import EN_PLURALS, LANGS, T  # noqa: E402
 
@@ -62,12 +62,12 @@ def fill(ts_path: str, lang: str) -> list[str]:
 
 def main() -> int:
     os.makedirs(OUT, exist_ok=True)
-    sources = sorted(glob.glob(os.path.join(APP, "p2pedu", "qml", "*.qml"))) + [
-        os.path.join(APP, "p2pedu", "tray.py")]
+    sources = sorted(glob.glob(os.path.join(APP, "p2pstream", "qml", "*.qml"))) + [
+        os.path.join(APP, "p2pstream", "tray.py")]
     rel = [os.path.relpath(s, APP) for s in sources]
     problems = 0
     for lang in ["en"] + LANGS:
-        ts = os.path.join(OUT, f"p2pedu_{lang}.ts")
+        ts = os.path.join(OUT, f"p2pstream_{lang}.ts")
         run("pyside6-lupdate", *rel, "-no-obsolete", "-target-language", lang, "-ts", os.path.relpath(ts, APP))
         missing = fill(ts, lang)
         run("pyside6-lrelease", os.path.relpath(ts, APP), "-qm", os.path.relpath(ts[:-3] + ".qm", APP))
@@ -76,7 +76,7 @@ def main() -> int:
             print(f"{lang}: {len(missing)} missing:", *("  " + m for m in sorted(set(missing))), sep="\n")
         else:
             print(f"{lang}: ok")
-    unused = set(T) - {m.find("source").text for m in ET.parse(os.path.join(OUT, "p2pedu_th.ts")).getroot().iter("message")}
+    unused = set(T) - {m.find("source").text for m in ET.parse(os.path.join(OUT, "p2pstream_th.ts")).getroot().iter("message")}
     if unused:
         print("unused rows in translations.py:", *sorted(unused), sep="\n  ")
     return 1 if ("--check" in sys.argv and problems) else 0

@@ -1,11 +1,32 @@
 # Changelog
 
-All notable changes to TORRENT-MEDIA-STREAM-PLAY (formerly "P2P Edu") are listed here.
+All notable changes to TORRENT-MEDIA-STREAM-PLAY, the **P2P Stream Play** app (formerly "P2P Edu"), are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
-[Semantic Versioning](https://semver.org/). The day-by-day log, with the reasons behind each decision,
-is in `บันทึกการทำงาน.md`.
+[Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+### Changed
+- The project concept is now **P2P Stream Play**: watch any video you own or are licensed to share
+  over BitTorrent while it downloads, then keep sharing it. Before, it was "P2P Edu" for teaching videos.
+- New root `README.md` with the concept, features, how it works, getting started and the roadmap.
+  The old prototype guide moved to `POC/README.md` and is marked as historical.
+- `app/README.md`, `CLAUDE.md` and `DESIGN/README.md` now describe the new concept.
+- **Everything in the app now uses the new name.**
+  - The Python package `p2pedu` is now `p2pstream`.
+  - The data folder is now `%APPDATA%\P2P Stream Play`, the settings live under the `P2P Stream Play` registry key,
+    and the default downloads folder is `Videos\P2P Stream Play`.
+  - The env vars are now `P2PSTREAM_*`, the log is `p2pstream.log`, and the icon, spec and launcher files were renamed to match.
+  - The BitTorrent user agent is now `P2P Stream Play/<version>`.
+
+### Added
+- **Automatic move from the old name** (`p2pstream/migrate.py`). On the first start, the app moves:
+  - the data folder
+  - the settings
+  - the default downloads folder, rewriting the save path in `library.json` and in every resume file.
+
+  It never overwrites a library that already exists and keeps a downloads folder the user chose.
+  If a folder is in use, it copies the data instead. Two new tests cover this, so the suite now has 8.
 
 ## [0.2.0] - 2026-12-06
 

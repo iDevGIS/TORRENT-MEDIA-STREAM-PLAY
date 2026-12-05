@@ -1,4 +1,6 @@
-# DESIGN — P2P Edu app interface
+# DESIGN — P2P Stream Play app interface (TORRENT-MEDIA-STREAM-PLAY)
+
+The early boards (Draft 2–2.5) still use the first concept's words (lessons, teachers). The app now says "videos" and "peers".
 
 Live canvas (Claude Design artifact): https://claude.ai/artifact/Ny41w5qQCr1jtdRiySk4eS
 

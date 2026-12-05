@@ -1,47 +1,89 @@
-# P2P Edu — serverless teaching-video distribution (prototype)
+# P2P Stream Play
 
-Share lesson videos over BitTorrent with no central server. Students can **watch while downloading**,
-and once they finish they keep sharing with other students.
+**Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-## Files
-| File | What |
-|---|---|
-| `p2p_core.py` | engine: create torrent, seed, sequential download + local HTTP stream (Range) |
-| `p2p_edu.py` | GUI (tkinter): **▶ Watch** tab + **📤 Publish lesson** tab |
-| `P2P Edu.bat` | double-click launcher |
-| `test_stream.py` | offline end-to-end test (teacher seeds → student streams by magnet) |
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v0.2.0, Windows; macOS planned).
+Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
+the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
+a source, so the more people watch a video, the faster it reaches the next person.
 
-## Setup
+> **Only for content you own or are licensed to share.** For example: your own recordings, courses
+> and events, a creator's own releases, or open-licensed films such as the Blender open movies.
+> This project does not support fetching or streaming pirated material.
+
+## Who it is for
+
+- **Creators and organisations** who publish their own videos without paying for a streaming
+  server or CDN. A cheap always-on seeder (a PC, a NAS, or a web seed on static hosting) is enough.
+- **Viewers** who want to start watching immediately and seek anywhere while the video is still downloading.
+- **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
+  This makes it a good fit for offices, schools and events.
+
+## Features (0.2.0)
+
+- **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
+- **VLC-style player**, built on libmpv:
+  - subtitles (found in the torrent or added from `.srt`) and audio tracks, each with its own delay
+  - volume boost up to 200 %, playback speed, screenshots, fullscreen
+  - resume where you stopped
+  - picture modes: Sharp upscaling and Smooth motion
+- **Library.** Cards with live progress and a "Continue watching" hero.
+  - A details window shows size, speed, peers, amount shared and the files in the torrent.
+  - Skip the files you don't need, then pause, continue or remove a video (keeping or deleting its files).
+- **Speed limits** for download and upload, set separately. Computers on the same LAN are never limited.
+- **Keeps sharing from the tray** after you close the window, and picks everything up again after a restart.
+- **7 languages** (English, Thai, Japanese, Korean, Chinese, Vietnamese, Indonesian), with light, dark and system themes.
+
+## How it works
+
+1. The app joins the swarm with libtorrent and downloads the video's pieces **in order**.
+   The first and last pieces come first, because the MP4 index (`moov`) and the MKV cues live there.
+2. A local HTTP server (`127.0.0.1`) serves the video to the player with **Range** support.
+   Each read waits only for the pieces it needs and moves the next pieces to the front of the queue.
+   This is why seeking works mid-download.
+3. Each piece is checked against its hash before it is played. When the download finishes, the
+   video is shared with the swarm until you pause or remove it.
+
+## Get started
+
 ```
-pip install libtorrent
+git lfs install                     # libmpv (123 MB) is stored in Git LFS
+git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
+cd TORRENT-MEDIA-STREAM-PLAY/app
+pip install -r requirements.txt
+python -m p2pstream                    # run the app
+python -m pytest -q                 # offline tests: must print 8 passed
 ```
-VLC is optional. Without it, the stream opens in the browser (MP4/WebM only).
 
-## Flow
-1. **Teacher:** Publish tab → pick a video or a whole course folder → *Create torrent & share*
-   → send the magnet or `.torrent` to students. **Keep the app open**: you are the first seeder.
-2. **Student:** Watch tab → paste the magnet → *Watch now* → the player opens as soon as the
-   start and end of the file are buffered. You can seek anywhere; those pieces get priority.
-3. With *Keep sharing* on, every student who has finished becomes another seeder.
+To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).
 
-## How streaming works
-- The chosen video file's pieces download **sequentially**, and the head and tail pieces get
-  deadlines first (MP4 `moov` and MKV cues live there).
-- `Streamer` serves `http://127.0.0.1:<port>/video` with HTTP Range support. Each request waits for
-  the pieces it needs and sets deadlines on the next 16 pieces, so seeking works.
+## Tips for publishing your own videos
 
-## Tips for teachers
-- Encode MP4 with the index at the front for a faster start:
+- Encode MP4 with the index at the front so playback starts faster:
   `ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4`
-- **Always keep one seeder online** (a cheap always-on PC or NAS). Pure P2P dies when nobody shares.
-- *Web seed*: put the same file on any static host (S3, R2, GitHub Releases…) and enter its URL.
-  It acts as a fallback seeder that never goes offline.
-- LAN discovery (LSD) is on, so a classroom on one Wi-Fi shares between students at LAN speed.
-- The first run triggers a Windows Firewall prompt. Allow it, and forward port 6881 if possible.
+- Keep **one seeder always online**, such as a small PC or a NAS. Pure P2P stops working when nobody is sharing.
+- Add a **web seed**: the same file on any static host (S3, R2, GitHub Releases…) acts as a seeder that never goes offline.
+- H.264 + AAC in MP4 plays everywhere. That matters if you later cast to TVs.
 
-## Ideas to build on
-- Course catalog: a signed JSON list of magnets, so students see all lessons in one place
-- Remember seeding jobs across restarts (save resume data)
-- Browser students via WebTorrent (WebRTC); needs hybrid peers
-- Package as `.exe` with PyInstaller
-- Private/paid courses: encrypt files and hand out keys separately (torrent ≠ access control)
+## Repository layout
+
+| Folder | What |
+|---|---|
+| [`app/`](app/) | The real app: Python 3.12, PySide6 (QML), libtorrent 2.1.3, libmpv. Read [app/README.md](app/README.md) first |
+| [`DESIGN/`](DESIGN/) | UI and icon design sources for the live design canvas (see [DESIGN/README.md](DESIGN/README.md)) |
+| [`POC/`](POC/) | The first prototype (Tk GUI), kept for reference |
+| [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
+
+## Roadmap
+
+- Publish from the app: create a torrent from your own video and start sharing it
+- Single instance, plus `magnet:` and `.torrent` file associations
+- Cast to a TV (Chromecast, DLNA, AirPlay)
+- A signed catalog: a JSON list of magnets that a publisher can update
+- An installer, code signing, and a macOS build
+- Web seeds and browser viewers (WebTorrent / WebRTC hybrid peers)
+
+## License notes
+
+`app/vendor/mpv/libmpv-2.dll` is a **GPL** build of libmpv. It is fine while the source is open.
+A closed-source release would need an LGPL build of libmpv, or a switch to libVLC.

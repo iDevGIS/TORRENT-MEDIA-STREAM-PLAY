@@ -16,7 +16,7 @@ import time
 import libtorrent as lt
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from p2pedu.engine import make_session  # noqa: E402
+from p2pstream.engine import make_session  # noqa: E402
 
 OFF = dict(enable_dht=False, enable_lsd=False, enable_upnp=False, enable_natpmp=False)
 
@@ -30,7 +30,7 @@ def main():
 
     src = os.path.abspath(args.path).rstrip("\\/")
     t = lt.create_torrent(lt.list_files(src))
-    t.set_creator("P2P Edu seed_lesson")
+    t.set_creator("P2P Stream Play seed_lesson")
     lt.set_piece_hashes(t, os.path.dirname(src))
     ti = lt.torrent_info(t.generate())
     out = src + ".torrent"

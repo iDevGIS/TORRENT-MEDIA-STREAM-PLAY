@@ -2,6 +2,9 @@
 POC/test.torrent
 *.torrent
 
+# Private day-by-day work log (Thai); kept locally, not published
+บันทึกการทำงาน.md
+
 # Build output (PyInstaller)
 app/build/
 app/dist/

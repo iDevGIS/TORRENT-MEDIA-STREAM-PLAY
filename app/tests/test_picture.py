@@ -22,13 +22,13 @@ def test_upscale_and_smooth_motion(tmp_path):
 
     QQuickWindow.setGraphicsApi(QSGRendererInterface.GraphicsApi.OpenGL)
     app = QGuiApplication.instance() or QGuiApplication([])
-    from p2pedu import mpvitem  # noqa: F401  (registers MpvVideo)
+    from p2pstream import mpvitem  # noqa: F401  (registers MpvVideo)
 
     video = tmp_path / "v.mp4"
     subprocess.run([FFMPEG, "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=640x360:rate=30:duration=20",
                     "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(video)], check=True)
     qml = tmp_path / "t.qml"
-    qml.write_text("import QtQuick\nimport P2PEdu.Video\nMpvVideo { width: 960; height: 540 }\n")
+    qml.write_text("import QtQuick\nimport P2PStream.Video\nMpvVideo { width: 960; height: 540 }\n")
 
     view = QQuickView()
     view.setSource(QUrl.fromLocalFile(str(qml)))

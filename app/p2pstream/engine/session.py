@@ -11,7 +11,7 @@ DEFAULT_PORT = 6881
 def make_session(port: int = DEFAULT_PORT, **overrides) -> lt.session:
     settings = {
         "listen_interfaces": f"0.0.0.0:{port},[::]:{port}",
-        "user_agent": f"P2P Edu/{__version__} libtorrent/{lt.__version__}",
+        "user_agent": f"P2P Stream Play/{__version__} libtorrent/{lt.__version__}",
         "enable_dht": True,
         "enable_lsd": True,        # finds classmates on the same LAN
         "enable_upnp": True,
