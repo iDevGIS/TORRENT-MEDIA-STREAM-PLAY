@@ -177,22 +177,32 @@ def main(argv: list[str] | None = None) -> int:
                 app.primaryScreen().grabWindow(0, g.x(), g.y(), g.width(), g.height()).save(shot)
             really_quit()
 
-        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits: open a dialog/menu for the screenshot
-            from PySide6.QtCore import QMetaObject, QObject, Q_ARG
+        from PySide6.QtCore import QMetaObject, QObject, Q_ARG
+
+        def dev_video():   # P2PSTREAM_DEV_PLAY=<part of a name> picks the video, else the first one
+            part = os.environ.get("P2PSTREAM_DEV_PLAY", "").lower()
+            return next((k for k, v in library.lessons.items() if part in v.name.lower()),
+                        next(iter(library.lessons)))
+
+        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|play: open a dialog/menu for the screenshot
             what = os.environ.get("P2PSTREAM_DEV_OPEN", "")
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
-                QMetaObject.invokeMethod(obj, "show", Q_ARG("QVariant", next(iter(library.lessons))))
+                QMetaObject.invokeMethod(obj, "show", Q_ARG("QVariant", dev_video()))
             elif what == "limits":
                 QMetaObject.invokeMethod(window.findChild(QObject, "onlineCard"), "openLimits")
-            elif what == "play" and library.lessons:   # P2PSTREAM_DEV_PLAY=<part of a name> picks the video
-                part = os.environ.get("P2PSTREAM_DEV_PLAY", "").lower()
-                lid = next((k for k, v in library.lessons.items() if part in v.name.lower()),
-                           next(iter(library.lessons)))
-                backend.play(lid)
+            elif what == "play" and library.lessons:
+                backend.play(dev_video())
+
+        def dev_show():   # P2PSTREAM_DEV_SHOW=subs|audio|picture|speed|more|info: a player menu or the info panel
+            obj = window.findChild(QObject, "player")
+            if obj is not None:
+                QMetaObject.invokeMethod(obj, "devShow", Q_ARG("QVariant", os.environ["P2PSTREAM_DEV_SHOW"]))
         delay = int(os.environ.get("P2PSTREAM_SCREENSHOT_DELAY", "2500"))
         if os.environ.get("P2PSTREAM_DEV_OPEN"):
-            QTimer.singleShot(max(500, delay - 1200), dev_open)
+            QTimer.singleShot(max(500, delay - int(os.environ.get("P2PSTREAM_DEV_LEAD", "1200"))), dev_open)
+        if os.environ.get("P2PSTREAM_DEV_SHOW"):
+            QTimer.singleShot(max(500, delay - 700), dev_show)
         QTimer.singleShot(delay, grab)
 
     code = app.exec()

@@ -13,10 +13,6 @@ a source, so the more people watch a video, the faster it reaches the next perso
 
 ![The library: continue watching, and videos that are downloading, shared or watched](docs/screenshots/library.png)
 
-![The player: VLC-style controls on libmpv](docs/screenshots/player.jpg)
-
-<sub>Videos in the screenshots: *Tears of Steel* and the *Sintel* and *Big Buck Bunny* trailers, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shared to the app over a local test swarm.</sub>
-
 ## Who it is for
 
 - **Creators and organisations** who publish their own videos without paying for a streaming
@@ -39,6 +35,28 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Speed limits** for download and upload, set separately. Computers on the same LAN are never limited.
 - **Keeps sharing from the tray** after you close the window, and picks everything up again after a restart.
 - **7 languages** (English, Thai, Japanese, Korean, Chinese, Vietnamese, Indonesian), with light, dark and system themes.
+
+### Screenshots
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/stream.jpg" alt="Stream while downloading"><br><b>Stream while downloading.</b> Playing at 4 % downloaded. The info panel shows the speed, the peers and the file pieces; the piece the player needs next is rushed (orange).</td>
+<td width="50%" valign="top"><img src="docs/screenshots/subs.jpg" alt="Subtitles"><br><b>Subtitles.</b> Found in the torrent, or added from your own <code>.srt</code>. Change the size, and show them earlier or later.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/picture.jpg" alt="Picture modes"><br><b>Picture modes.</b> Sharp upscaling and Smooth motion, which matches the video to your screen's refresh rate.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/audio.jpg" alt="Audio"><br><b>Audio.</b> Pick the audio track, shift it earlier or later, and boost the volume up to 200 %.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/details.png" alt="Details and files"><br><b>Details and files.</b> Size, speed, peers, how much you shared, and the files in the torrent. Untick the ones you don't need.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/limits.png" alt="Speed limits"><br><b>Speed limits.</b> Separate download and upload limits. Computers on the same LAN are never limited.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/light-th.png" alt="7 languages, light and dark"><br><b>7 languages, light and dark.</b> Here in Thai with the light theme. It follows your system's language and theme until you pick one.</td>
+</tr>
+</table>
+
+<sub>Videos in the screenshots: *Tears of Steel* and the *Sintel* and *Big Buck Bunny* trailers, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shared to the app over a local test swarm. The subtitle text is ours.</sub>
 
 ## How it works
 
@@ -66,7 +84,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 8 passed
+python -m pytest -q                 # offline tests: must print 9 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).

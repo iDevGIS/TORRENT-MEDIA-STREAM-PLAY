@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- **Playback could wait for the whole download.** The player starts once the first pieces and the last piece are in,
+  but when a video was already downloading before you pressed play, the last pieces lost their priority. With a slow
+  seeder, playback then waited until the download reached the end of the file. The head and the last 2 MB are now
+  rushed again while the player waits. New test: `test_tail_is_rushed_from_a_slow_seeder`.
+
+### Added
+- More README screenshots: streaming while downloading, subtitles, picture modes, audio, details, speed limits,
+  and the light theme in Thai. `P2PSTREAM_DEV_SHOW=subs|audio|picture|speed|more|info` opens a player menu for a screenshot.
+
 ## [1.0.0] - 2026-12-06
 
 The first stable release, as **P2P Stream Play**, for Windows 10/11 (64-bit). macOS is coming soon.

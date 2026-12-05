@@ -26,6 +26,7 @@ mimetypes.add_type("video/mp2t", ".ts")
 
 CHUNK = 256 * 1024
 HEAD_PIECES = 6
+TAIL_BYTES = 2 * 1024 * 1024  # the end of the file gets rushed too: the MP4/MOV `moov` and the MKV cues live there
 CACHE_PIECES = 6
 V2_SETTLE = 1.0   # v2-only torrents have no SHA-1 per piece: wait this long after "have"
 
@@ -110,10 +111,26 @@ class Streamer:
         self.h.prioritize_files(prios)
         self.h.set_flags(lt.torrent_flags.sequential_download)
         self.h.resume()
-        self._window(self.first, HEAD_PIECES)
-        for p in range(max(self.last - 1, self.first), self.last + 1):
-            self.h.set_piece_deadline(p, 600)
+        tail = max(2, -(-TAIL_BYTES // self.plen))
+        self.tail_first = max(self.first, self.last - tail + 1)
+        self._rush_ends()
         self.ready = True
+
+    def _rush_ends(self) -> None:
+        """Deadlines for the missing head and tail pieces.
+
+        Called again while waiting (see head_ready). Deadlines set only once in setup() could be lost when
+        the torrent was already downloading (prioritize_files() is asynchronous and resets piece
+        priorities when it lands). Then sequential download reached the tail last, and playback waited
+        for the whole file (test_tail_is_rushed_from_a_slow_seeder).
+        """
+        self._window(self.first, HEAD_PIECES)
+        try:
+            for p in range(self.tail_first, self.last + 1):
+                if not self.h.have_piece(p):
+                    self.h.set_piece_deadline(p, 600)
+        except Exception:
+            pass
 
     def subtitle_paths(self) -> list[str]:
         """Subtitle files in the torrent that are fully on disk."""
@@ -134,7 +151,10 @@ class Streamer:
         if not self.ready:
             return False
         want = list(range(self.first, min(self.first + pieces, self.last + 1))) + [self.last]
-        return all(self._have(p) for p in want)
+        if all(self._have(p) for p in want):
+            return True
+        self._rush_ends()
+        return False
 
     # -- progress for the UI --------------------------------------------------
     def piece_bits(self) -> list[bool]:

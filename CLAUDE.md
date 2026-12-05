@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 8 passed
+python -m pytest -q              # must print 9 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -36,7 +36,9 @@ python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRE
 ## How streaming works
 1. Wait for the metadata, then pick the largest video file. Ignore the `.pad/` files that v2/hybrid torrents add.
    Every other file gets priority 0, and `sequential_download` is turned on.
-2. The head pieces and the tail pieces get deadlines first, because the MP4 `moov` and the MKV cues live there.
+2. The head pieces and the tail pieces (the last 2 MB) get deadlines first, because the MP4/MOV `moov` and the MKV
+   cues live there. The player gets the URL only once the head and the last piece are in, so `head_ready()` sets those
+   deadlines again on every check: deadlines set once were lost when the torrent was already downloading.
 3. A local HTTP server on `127.0.0.1:<random>` serves the file with Range support (`a-b`, `a-`, `-n`, and 416 for
    bad ranges). Each read maps the file offset to a piece, sets deadlines on the next pieces, waits for the piece,
    and checks its SHA-1 before serving it, because libtorrent 2.x can report a piece before its data is on disk.
@@ -48,6 +50,8 @@ python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRE
   `lt.session.local_peer_class_id` via `get_peer_class` / `set_peer_class`.
 - `prioritize_files()` is asynchronous: `get_file_priorities()` returns old values for a while. The engine caches
   pending priorities so the UI does not flick back.
+- **Test streaming with a slow seeder.** A fast LAN seeder finishes the whole file before anyone notices that the tail
+  was never rushed. `test_tail_is_rushed_from_a_slow_seeder` throttles the seeder's upload instead.
 - `create_torrent` makes **hybrid v1+v2** torrents by default in libtorrent 2.x, so pad files appear in the file list.
 - libmpv needs a render context before `loadfile`. Keep Python references to the objects that PySide returns from
   virtual methods, or they get garbage-collected. Free the render context before `terminate()`.

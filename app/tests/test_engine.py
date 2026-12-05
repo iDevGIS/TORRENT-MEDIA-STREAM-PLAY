@@ -113,8 +113,10 @@ def test_stream_by_magnet_while_downloading(tmp_path, teacher):
     url = st.serve()
     assert "/v/" in url and st.token in url
     wait(st.head_ready, 60, "head + tail")
-
     h = lib.handles[lesson.id]
+    # The tail must be rushed, not reached by sequential download at the very end.
+    assert h.status().progress < 0.5, f"head + tail only after {h.status().progress:.0%} downloaded"
+
     checks = [(0, 65535), (len(data) - 50000, len(data) - 1),
               (25_000_000, 25_300_000), (10_000_000, 10_000_999)]
     seen_partial = False
@@ -141,6 +143,41 @@ def test_stream_by_magnet_while_downloading(tmp_path, teacher):
     s = lib.status(lesson.id)
     assert s["state"] in ("downloading", "seeding") and s["video"] == "lesson.mp4"
     lib.stop_stream()
+
+
+def test_tail_is_rushed_from_a_slow_seeder(tmp_path):
+    """head_ready needs the last piece, and it must be rushed. Before 1.0.0's fix, when the torrent was
+    already downloading before the player opened it, the tail's one-time deadlines were lost, so with a
+    slow seeder playback waited for sequential download to reach the end of the file."""
+    src_dir = tmp_path / "teacher"
+    src_dir.mkdir()
+    src = src_dir / "big.mov"
+    src.write_bytes(os.urandom(48 * 1024 * 1024))
+    t = lt.create_torrent(lt.list_files(str(src)), 256 * 1024)
+    lt.set_piece_hashes(t, str(src_dir))
+    ti = lt.torrent_info(t.generate())
+    seeder = make_session(TEACHER_PORT, **OFF)
+    pc = seeder.get_peer_class(lt.session.local_peer_class_id)
+    pc["upload_limit"] = 600 * 1024          # ~80 s for the whole file
+    seeder.set_peer_class(lt.session.local_peer_class_id, pc)
+    p = lt.add_torrent_params()
+    p.ti = ti
+    p.save_path = str(src_dir)
+    sh = seeder.add_torrent(p)
+    wait(lambda: sh.status().is_seeding, 60, "seeder ready")
+
+    lib = student_library(tmp_path, limit=0)
+    lesson, _ = lib.add(lt.make_magnet_uri(ti))
+    h = lib.handles[lesson.id]
+    h.connect_peer(("127.0.0.1", TEACHER_PORT))
+    wait(lambda: h.status().has_metadata, 30, "metadata")
+    time.sleep(5)                              # downloading for a while before the player opens it
+    st = lib.start_stream(lesson.id)
+    st.setup()
+    wait(st.head_ready, 30, "head + tail from a slow seeder")
+    assert h.status().progress < 0.5, f"head + tail only after {h.status().progress:.0%} downloaded"
+    lib.stop_stream()
+    seeder.remove_torrent(sh)
 
 
 def test_resume_data_survives_restart(tmp_path, teacher):

@@ -8,7 +8,19 @@ import P2PStream.Video
 
 Item {
     id: player
+    objectName: "player"
     property var appWindow
+
+    // Dev aid for screenshots (P2PSTREAM_DEV_SHOW): open one menu or the info panel.
+    function devShow(what) {
+        controlsShown = true
+        if (what === "subs") subMenu.popup(subBtn, 0, -subMenu.implicitHeight - 8)
+        else if (what === "audio") audioMenu.popup(audioBtn, 0, -audioMenu.implicitHeight - 8)
+        else if (what === "speed") speedMenu.popup(speedBtn, 0, -speedMenu.implicitHeight - 8)
+        else if (what === "more") moreMenu.popup(moreBtn, 0, -moreMenu.implicitHeight - 8)
+        else if (what === "picture") openPicture()
+        else if (what === "info") drawer = true
+    }
     readonly property bool full: appWindow && appWindow.visibility === Window.FullScreen
     property bool drawer: false
     property bool controlsShown: true
