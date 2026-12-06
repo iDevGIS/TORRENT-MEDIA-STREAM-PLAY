@@ -20,7 +20,7 @@ Dialog {
           role: qsTr("Performance Tuning"),
           desc: qsTr("Chases every millisecond: streaming, buffering and playback, until a video starts the moment you press play."),
           tags: ["Performance Tuning", "Profiling", "Frame pacing", "GPU"] },
-        { no: "03", photo: "team/soda.jpg", name: "Soda", handle: "", github: "solillumina", lead: false,
+        { no: "03", photo: "team/soda.jpg", focus: 0.5, name: "Soda", handle: "", github: "solillumina", lead: false,
           code: "CODE SENSEI", c1: "#FF9BD0", c2: "#B26BFF",
           role: qsTr("Code Quality & Standards"),
           desc: qsTr("Keeps the source clean and consistent: the coding standards, reviews and rules every change has to pass."),
@@ -272,11 +272,14 @@ Dialog {
                     anchors.fill: parent
                     visible: false
                     layer.enabled: true
+                    // the card is wider than the 4:5 photo, so only part of its height shows: `focus` picks which part
+                    // (0 = the top, 1 = the bottom), so a face that sits low in its photo is not cut off at the chin
                     Image {
-                        anchors.fill: parent
+                        width: parent.width
+                        height: width * 1.25
+                        y: -(height - parent.height) * (card.member.focus || 0)
                         source: card.member.photo
                         fillMode: Image.PreserveAspectCrop
-                        verticalAlignment: Image.AlignTop
                         smooth: true; mipmap: true
                     }
                     // the member's colour over the photo, darker towards the bottom

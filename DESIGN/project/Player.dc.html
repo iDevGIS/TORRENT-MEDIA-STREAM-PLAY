@@ -29,6 +29,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
 .backpill:hover{border-color:rgba(139,147,255,.55) !important}
 .backpill:hover .badge{background:#8B93FF !important;color:#fff !important}
 .backpill:hover .badge svg{transform:translateX(-2px)}
+@keyframes vpulse{from{left:-34px}to{left:100%}}
+.vpulse{animation:vpulse 1.6s linear infinite}
+@keyframes vhalo{50%{transform:scale(1.35)}}
+.vhalo{animation:vhalo 1.8s ease-in-out infinite}
+@keyframes vblink{50%{opacity:.3}}
+.vblink{animation:vblink 1.4s ease-in-out infinite}
 </style>
 </helmet>
 <div style="width: 1280px; height: 800px; overflow: hidden; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: 'Inter', 'Noto Sans Thai', system-ui, sans-serif">
@@ -100,27 +106,68 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
           <span style="font-size: 14px; color: #4D5563; letter-spacing: 1px" aria-hidden="true">[ Video frame ]</span>
         </sc-if>
         <sc-if value="{{vInfo}}" hint-placeholder-val="{{ false }}">
-          <section aria-label="Video info" style="position: absolute; left: 16px; top: 16px; width: 360px; box-sizing: border-box; padding: 14px; border-radius: 16px; background: rgba(13,15,20,.93); border: 1px solid rgba(255,255,255,.12); color: #ECEEF2; display: flex; flex-direction: column; gap: 10px; z-index: 2">
-            <div style="display: flex; align-items: center; gap: 8px">
-              <span style="font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #8B93FF">VIDEO INFO</span>
-              <span style="flex: 1"></span>
-              <span style="font-size: 13px; font-weight: 900; letter-spacing: 1.4px">{{vid.labelUp}}</span>
-              <sc-if value="{{vid.hasHdr}}" hint-placeholder-val="{{ true }}"><span style="height: 18px; padding: 0 7px; border-radius: 9px; background: {{vid.chip}}; color: #0F1117; font-size: 10px; font-weight: 900; letter-spacing: 1px; display: inline-flex; align-items: center">{{vid.hdrUp}}</span></sc-if>
-              <button type="button" class="cbtn" onClick="{{toggleVInfo}}" aria-label="Close" style="width: 24px; height: 24px; border-radius: 12px; border: 0; background: transparent; color: #C9CED8; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          <section aria-label="Video info" style="position: absolute; left: 16px; top: 16px; width: 400px; box-sizing: border-box; padding: 1px; border-radius: 18px; background: linear-gradient(90deg, rgba(34,211,238,.55), rgba(139,147,255,.18), rgba(244,114,182,.45)); z-index: 2">
+            <div style="position: relative; border-radius: 17px; background: linear-gradient(180deg, rgba(34,211,238,.10), rgba(8,10,18,0) 90px), rgba(8,10,18,.94); padding: 17px; display: flex; flex-direction: column; gap: 14px; color: #ECEEF2">
+              <span aria-hidden="true" style="position: absolute; left: 7px; top: 7px; width: 10px; height: 10px; border-left: 1.5px solid #22D3EE; border-top: 1.5px solid #22D3EE; opacity: .8"></span>
+              <span aria-hidden="true" style="position: absolute; right: 7px; top: 7px; width: 10px; height: 10px; border-right: 1.5px solid #22D3EE; border-top: 1.5px solid #22D3EE; opacity: .8"></span>
+              <span aria-hidden="true" style="position: absolute; left: 7px; bottom: 7px; width: 10px; height: 10px; border-left: 1.5px solid #22D3EE; border-bottom: 1.5px solid #22D3EE; opacity: .8"></span>
+              <span aria-hidden="true" style="position: absolute; right: 7px; bottom: 7px; width: 10px; height: 10px; border-right: 1.5px solid #22D3EE; border-bottom: 1.5px solid #22D3EE; opacity: .8"></span>
+              <div style="display: flex; align-items: center; gap: 8px">
+                <span class="vblink" style="width: 7px; height: 7px; border-radius: 4px; background: #6EE7B7"></span>
+                <span style="font-size: 10px; font-weight: 700; letter-spacing: 2.4px; color: #22D3EE">VIDEO SIGNAL</span>
+                <span style="flex: 1"></span>
+                <span style="font-size: 18px; font-weight: 900; letter-spacing: 1.2px; color: #fff; text-shadow: 0 0 10px rgba(34,211,238,.9)">{{vid.labelUp}}</span>
+                <sc-if value="{{vid.hasHdr}}" hint-placeholder-val="{{ true }}"><span style="height: 18px; padding: 0 7px; border-radius: 9px; background: {{vid.chip}}; color: #0F1117; font-size: 10px; font-weight: 900; letter-spacing: 1px; display: inline-flex; align-items: center">{{vid.hdrUp}}</span></sc-if>
+                <button type="button" class="cbtn" onClick="{{toggleVInfo}}" aria-label="Close" style="width: 24px; height: 24px; border-radius: 12px; border: 0; background: transparent; color: #C9CED8; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+              </div>
+              <span style="margin-top: -8px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #7D8696">{{hud.format}}</span>
+              <div style="position: relative; height: 74px" aria-label="Signal path">
+                <div style="position: absolute; left: 12.5%; right: 12.5%; top: 5px; height: 2px; border-radius: 1px; background: {{hud.wire}}; opacity: .55; overflow: hidden">
+                  <span class="vpulse" style="position: absolute; top: 0; width: 34px; height: 2px; background: linear-gradient(90deg, transparent, #fff, transparent)"></span>
+                </div>
+                <div style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr)">
+                  <sc-for list="{{hud.nodes}}" as="n" hint-placeholder-count="4">
+                    <div style="position: relative; display: flex; flex-direction: column; align-items: center">
+                      <sc-if value="{{n.hot}}" hint-placeholder-val="{{ false }}"><span class="vhalo" style="position: absolute; top: -3px; width: 18px; height: 18px; border-radius: 9px; background: {{n.halo}}"></span></sc-if>
+                      <span style="position: relative; width: 12px; height: 12px; box-sizing: border-box; border-radius: 6px; background: #0B0E15; border: 2px solid {{n.glow}}; display: flex; align-items: center; justify-content: center"><span style="width: 4px; height: 4px; border-radius: 2px; background: {{n.glow}}"></span></span>
+                      <span style="margin-top: 8px; font-size: 8px; font-weight: 700; letter-spacing: 1.6px; color: {{n.glow}}">{{n.title}}</span>
+                      <span style="margin-top: 2px; font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 700; white-space: nowrap">{{n.main}}</span>
+                      <span style="margin-top: 2px; font-family: 'Geist Mono', monospace; font-size: 10px; color: #7D8696">{{n.sub}}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px">
+                <sc-for list="{{hud.tiles}}" as="t" hint-placeholder-count="4">
+                  <div style="position: relative; height: 58px; box-sizing: border-box; padding: 8px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); display: flex; flex-direction: column; gap: 3px">
+                    <span style="font-size: 8px; font-weight: 700; letter-spacing: 1.4px; color: #7D8696">{{t.title}}</span>
+                    <span style="white-space: nowrap"><span style="font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 700; color: {{t.tint}}">{{t.value}}</span> <span style="font-family: 'Geist Mono', monospace; font-size: 9px; color: #7D8696">{{t.unit}}</span></span>
+                    <span style="font-size: 8px; font-weight: 700; letter-spacing: 1.4px; color: {{t.tint}}">{{t.note}}</span>
+                    <span style="position: absolute; left: 6px; bottom: 6px; height: 2px; border-radius: 1px; width: {{t.fill}}; background: #22D3EE"></span>
+                  </div>
+                </sc-for>
+              </div>
+              <img src="{{vSpark}}" width="364" height="40" alt="" style="display: block; margin-top: -6px">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <div style="display: flex; align-items: center">
+                  <span style="font-size: 8px; font-weight: 700; letter-spacing: 1.4px; color: #7D8696">DYNAMIC RANGE</span>
+                  <span style="flex: 1"></span>
+                  <span style="font-family: 'Geist Mono', monospace; font-size: 10px">{{hud.range}}</span>
+                </div>
+                <div style="position: relative; height: 24px">
+                  <span style="position: absolute; left: 0; right: 0; top: 0; height: 6px; border-radius: 3px; background: rgba(255,255,255,.07)"></span>
+                  <span style="position: absolute; left: 0; top: 0; height: 6px; border-radius: 3px; width: {{hud.drFill}}; background: {{hud.drGrad}}"></span>
+                  <sc-if value="{{hud.boost}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 50%; width: 25%; top: 0; height: 6px; border-radius: 3px; background: linear-gradient(90deg, rgba(110,231,183,.25), #6EE7B7)"></span></sc-if>
+                  <span style="position: absolute; left: 50%; top: -2px; width: 1px; height: 10px; background: rgba(255,255,255,.35)"></span>
+                  <span style="position: absolute; left: 75%; top: -2px; width: 1px; height: 10px; background: rgba(255,255,255,.35)"></span>
+                  <span style="position: absolute; right: 0; top: -2px; width: 1px; height: 10px; background: rgba(255,255,255,.35)"></span>
+                  <span style="position: absolute; left: 50%; top: 11px; transform: translateX(-50%); font-family: 'Geist Mono', monospace; font-size: 8px; color: #7D8696; white-space: nowrap">SDR 100</span>
+                  <span style="position: absolute; left: 75%; top: 11px; transform: translateX(-50%); font-family: 'Geist Mono', monospace; font-size: 8px; color: #7D8696">1K</span>
+                  <span style="position: absolute; right: 0; top: 11px; font-family: 'Geist Mono', monospace; font-size: 8px; color: #7D8696">10K</span>
+                </div>
+                <span style="font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 700; color: {{hud.outInk}}">{{hud.out}}</span>
+              </div>
             </div>
-            <div style="display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 7px; font-size: 12px; line-height: 1.35">
-              <span style="color: #8A93A3">Format</span><span style="font-family: 'Geist Mono', monospace">{{vid.codec}} · {{vid.profile}} · {{vid.depth}}-bit</span>
-              <span style="color: #8A93A3">Size</span><span style="font-family: 'Geist Mono', monospace">{{vid.size}}  →  shown 1760×990</span>
-              <span style="color: #8A93A3">Frame rate</span><span style="font-family: 'Geist Mono', monospace">{{vid.fps}} fps  ·  screen 165 Hz  ·  Smooth motion</span>
-              <span style="color: #8A93A3">Dynamic range</span><span style="font-family: 'Geist Mono', monospace">{{vid.range}}</span>
-              <span style="color: #8A93A3">On screen</span><span style="font-family: 'Geist Mono', monospace; color: {{vid.onScreenInk}}">{{vid.onScreen}}</span>
-              <span style="color: #8A93A3">Decoder</span><span style="font-family: 'Geist Mono', monospace">NVIDIA NVDEC</span>
-              <span style="color: #8A93A3">Upscaling</span><span style="font-family: 'Geist Mono', monospace">Sharp (high-quality scaler)  ·  ewa_lanczossharp</span>
-              <span style="color: #8A93A3">Dropped frames</span><span style="font-family: 'Geist Mono', monospace">0</span>
-              <span style="color: #8A93A3">Buffered</span><span style="font-family: 'Geist Mono', monospace">24.3 s</span>
-              <span style="color: #8A93A3">Bitrate</span><span style="font-family: 'Geist Mono', monospace">{{vid.bitrate}}</span>
-            </div>
-            <img src="{{vSpark}}" width="332" height="34" alt="" style="display: block">
           </section>
         </sc-if>
         <sc-if value="{{casting}}" hint-placeholder-val="{{ false }}">
@@ -733,6 +780,8 @@ class Component extends DCLogic {
     const snd = SOUND[this.get('sound', 'sound', 'ddp-atmos')] || SOUND['ddp-atmos'];
     const vid = VIDEO[this.get('video', 'video', snd.extra === 'DTS:X' ? 'dv' : 'hdr10')] || VIDEO.hdr10;
     const vInfo = !!this.get('vinfo', 'videoinfo', false);
+    // HDR / RTX mode (the Picture menu, H): what reaches the screen. HDR video is tone-mapped unless HDR output is on.
+    const output = this.get('output', 'output', vid.family === 'sdr' ? 'sdr' : 'tonemapped');
     // the bar narrows with the sidebar and the drawer open: the panel drops the wave, then the text, then the
     // picture (like the app: AudioMeter.qml); the picture takes ~170 px when it shows
     const barW = 1280 - (side ? 248 : 0) - (drawer && !full ? 340 : 0) - 790;
@@ -792,15 +841,53 @@ class Component extends DCLogic {
       showVid, vid: { ...vid, labelUp: vid.label.toUpperCase(), hdrUp: vid.hdr.toUpperCase(), hasHdr: vid.family !== 'sdr',
                       chip: HDR_CHIP[vid.family] || 'none', depthFps: vid.depth + '-bit  ·  ' + vid.fps + ' fps',
                       tagInk: theme === 'dark' || full ? '#C4B5FD' : '#4F5BD5',
-                      range: [vid.hdr + (vid.dvProfile ? ' ' + vid.dvProfile : ''), vid.colors, vid.peak].filter(Boolean).join(' · '),
-                      onScreen: vid.family === 'sdr' ? 'SDR' : 'Tone-mapped to SDR', onScreenInk: vid.family === 'sdr' ? '#ECEEF2' : '#FCD34D' },
+                      },
+      hud: (() => {                // the Video info HUD (VideoInfoPanel.qml)
+        const hdrOut = output === 'hdr' || output === 'rtx';
+        const srcH = +vid.size.split('×')[1] || 1080;
+        const x = (f) => '×' + (+f.toFixed(2)).toString();
+        const peakNits = parseInt(vid.peak) || (vid.family === 'sdr' ? 100 : 1000);
+        const nodes = [
+          { title: 'SOURCE', main: vid.size, sub: vid.fps + ' fps', glow: '#22D3EE' },
+          { title: 'DECODE', main: output === 'sdr' || output === 'tonemapped' ? 'NVDEC' : 'Direct3D 11', sub: 'GPU', glow: '#60A5FA' },
+          output === 'rtx' ? { title: 'SCALE', main: 'RTX VSR', sub: '×2', glow: '#6EE7B7', hot: true }
+                           : { title: 'SCALE', main: 'Sharp', sub: x(990 / srcH), glow: '#8B93FF' },
+          { title: 'SCREEN', main: output === 'rtx' ? 'RTX HDR' : hdrOut ? 'HDR10' : 'SDR', sub: '165 Hz',
+            glow: hdrOut ? '#FCD34D' : output === 'sdr' ? '#F472B6' : '#F97316', hot: hdrOut }
+        ].map((n) => ({ ...n, hot: !!n.hot, halo: n.glow + '4D' }));
+        return {
+          format: [vid.codec, vid.profile, vid.depth + '-bit', vid.dvProfile].filter(Boolean).join('  ·  '),
+          wire: 'linear-gradient(90deg, #22D3EE, #8B93FF 60%, ' + (hdrOut ? '#FCD34D' : '#F472B6') + ')',
+          nodes,
+          tiles: [
+            { title: 'FRAME RATE', value: vid.fps, unit: 'fps', note: 'SMOOTH', tint: '#6EE7B7', fill: '0' },
+            { title: 'DROPPED', value: '0', unit: '', note: '', tint: '#ECEEF2', fill: '0' },
+            { title: 'BUFFER', value: '24.3', unit: 's', note: '', tint: '#ECEEF2', fill: 'calc((100% - 12px) * .81)' },
+            { title: 'BITRATE', value: vid.bitrate.split(' ')[0], unit: 'Mb/s', note: '', tint: '#ECEEF2', fill: '0' }
+          ],
+          range: [vid.colors, vid.peak].filter(Boolean).join('  ·  '),
+          drFill: (Math.log10(peakNits) / 4 * 100).toFixed(1) + '%',
+          drGrad: 'linear-gradient(90deg, #8B93FF, #22D3EE 60%, ' + (vid.family === 'dv' ? '#C4B5FD' : vid.family === 'sdr' ? '#22D3EE' : '#F97316') + ')',
+          boost: output === 'rtx',
+          out: output === 'rtx' ? 'RTX Video HDR · HDR10 to the screen' : output === 'hdr' ? 'HDR10 to the screen'
+             : output === 'tonemapped' ? 'Tone-mapped to SDR · H for HDR output' : 'SDR',
+          outInk: hdrOut ? '#6EE7B7' : output === 'sdr' ? '#ECEEF2' : '#FCD34D'
+        };
+      })(),
       vInfo: vInfo && !casting,
       toggleVInfo: () => this.setState({ vinfo: !vInfo, menu: 'none' }),
-      vSpark: (() => {             // the bitrate's last 30 seconds (a still sample)
+      vSpark: (() => {             // the bitrate's last 30 seconds (a still sample), with a glow
+        const W = 364, H = 40;
         const pts = Array.from({ length: 60 }, (_, i) => 0.35 + 0.45 * Math.abs(Math.sin(i * 0.31) * Math.cos(i * 0.09 + 0.7)) + (i % 17 === 0 ? 0.2 : 0));
-        const d = pts.map((v, i) => (i ? 'L' : 'M') + (i * 332 / 59).toFixed(1) + ' ' + (32 - v * 28).toFixed(1)).join('');
-        return svgSrc(332, 34, '<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8B93FF" stop-opacity=".35"/><stop offset="1" stop-color="#8B93FF" stop-opacity="0"/></linearGradient></defs>'
-          + '<path d="M0 33.5H332" stroke="rgba(255,255,255,.06)"/><path d="' + d + 'L332 34L0 34Z" fill="url(#g)"/><path d="' + d + '" fill="none" stroke="#8B93FF" stroke-width="1.5"/>');
+        const d = pts.map((v, i) => (i ? 'L' : 'M') + (i * (W - 2) / 59).toFixed(1) + ' ' + (H - 2 - v * (H - 8)).toFixed(1)).join('');
+        const last = (H - 2 - pts[59] * (H - 8)).toFixed(1);
+        const grid = [1, 2, 3].map((i) => '<path d="M0 ' + (H * i / 4) + 'H' + W + '" stroke="rgba(255,255,255,.05)"/>').join('');
+        return svgSrc(W, H, '<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".28"/><stop offset="1" stop-color="#8B93FF" stop-opacity="0"/></linearGradient>'
+          + '<linearGradient id="l" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8B93FF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>'
+          + grid + '<path d="' + d + 'L' + (W - 2) + ' ' + H + 'L0 ' + H + 'Z" fill="url(#g)"/>'
+          + '<path d="' + d + '" fill="none" stroke="url(#l)" stroke-width="5" stroke-opacity=".18"/>'
+          + '<path d="' + d + '" fill="none" stroke="url(#l)" stroke-width="1.6"/>'
+          + '<circle cx="' + (W - 2) + '" cy="' + last + '" r="2.5" fill="#fff"/>');
       })(),
       sndDetail: [snd.rate].concat(snd.bitrate ? [snd.bitrate] : []).join('  ·  '),
       wavePlay: s.playing && !s.muted ? 'running' : 'paused',

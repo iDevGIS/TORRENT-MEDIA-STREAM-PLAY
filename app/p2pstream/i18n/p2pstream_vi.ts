@@ -116,7 +116,7 @@
         <translation>Mã nguồn trên GitHub</translation>
     </message>
     <message>
-        <location filename="../qml/AboutDialog.qml" line="316" />
+        <location filename="../qml/AboutDialog.qml" line="319" />
         <source>LEAD</source>
         <translation>TRƯỞNG NHÓM</translation>
     </message>
@@ -660,647 +660,683 @@
 <context>
     <name>PlayerPage</name>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="145" />
+        <location filename="../qml/PlayerPage.qml" line="150" />
         <source>Track %1</source>
         <translation>Rãnh %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="264" />
-        <location filename="../qml/PlayerPage.qml" line="1172" />
+        <location filename="../qml/PlayerPage.qml" line="269" />
+        <location filename="../qml/PlayerPage.qml" line="1242" />
         <source>Download details</source>
         <translation>Chi tiết tải xuống</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="289" />
+        <location filename="../qml/PlayerPage.qml" line="294" />
         <source>Downloaded · Sharing</source>
         <translation>Đã tải xong · Đang chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="289" />
+        <location filename="../qml/PlayerPage.qml" line="294" />
         <source>Downloaded %1%</source>
         <translation>Đã tải %1%</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="326" />
-        <location filename="../qml/PlayerPage.qml" line="400" />
+        <location filename="../qml/PlayerPage.qml" line="331" />
+        <location filename="../qml/PlayerPage.qml" line="418" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="382" />
+        <location filename="../qml/PlayerPage.qml" line="400" />
         <source>Getting the start of the video…</source>
         <translation>Đang tải phần đầu video…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="394" />
+        <location filename="../qml/PlayerPage.qml" line="412" />
         <source>Playback starts in a moment. The rest keeps downloading while you watch.</source>
         <translation>Sắp phát rồi. Phần còn lại sẽ tiếp tục tải khi bạn xem.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="426" />
+        <location filename="../qml/PlayerPage.qml" line="444" />
         <source>Loading this part first…</source>
         <translation>Đang ưu tiên tải đoạn này…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="698" />
-        <location filename="../qml/PlayerPage.qml" line="711" />
+        <location filename="../qml/PlayerPage.qml" line="730" />
+        <location filename="../qml/PlayerPage.qml" line="743" />
         <source>Play</source>
         <translation>Phát</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="698" />
-        <location filename="../qml/PlayerPage.qml" line="711" />
+        <location filename="../qml/PlayerPage.qml" line="730" />
+        <location filename="../qml/PlayerPage.qml" line="743" />
         <source>Pause</source>
         <translation>Tạm dừng</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="713" />
+        <location filename="../qml/PlayerPage.qml" line="745" />
         <source>Back 10 seconds</source>
         <translation>Lùi 10 giây</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="714" />
+        <location filename="../qml/PlayerPage.qml" line="746" />
         <source>Forward 10 seconds</source>
         <translation>Tới 10 giây</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="726" />
+        <location filename="../qml/PlayerPage.qml" line="758" />
         <source>Unmute</source>
         <translation>Bật tiếng</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="726" />
+        <location filename="../qml/PlayerPage.qml" line="758" />
         <source>Mute</source>
         <translation>Tắt tiếng</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="741" />
+        <location filename="../qml/PlayerPage.qml" line="773" />
         <source>Volume</source>
         <translation>Âm lượng</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="756" />
+        <location filename="../qml/PlayerPage.qml" line="788" />
         <source>(boost)</source>
         <translation>(tăng cường)</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="793" />
+        <location filename="../qml/PlayerPage.qml" line="825" />
         <source>Playback speed</source>
         <translation>Tốc độ phát</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="802" />
+        <location filename="../qml/PlayerPage.qml" line="834" />
         <source>Picture quality</source>
         <translation>Chất lượng hình</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="811" />
+        <location filename="../qml/PlayerPage.qml" line="843" />
         <source>Subtitles</source>
         <translation>Phụ đề</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="819" />
+        <location filename="../qml/PlayerPage.qml" line="851" />
         <source>Audio</source>
         <translation>Âm thanh</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="825" />
+        <location filename="../qml/PlayerPage.qml" line="857" />
         <source>More</source>
         <translation>Thêm</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="838" />
+        <location filename="../qml/PlayerPage.qml" line="870" />
         <source>Exit fullscreen</source>
         <translation>Thoát toàn màn hình</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="838" />
+        <location filename="../qml/PlayerPage.qml" line="870" />
         <source>Fullscreen</source>
         <translation>Toàn màn hình</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="866" />
+        <location filename="../qml/PlayerPage.qml" line="898" />
         <source>Close</source>
         <translation>Đóng</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="882" />
+        <location filename="../qml/PlayerPage.qml" line="914" />
         <source>↓ Download speed</source>
         <translation>↓ Tốc độ tải</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="885" />
+        <location filename="../qml/PlayerPage.qml" line="917" />
         <source>Shared in total</source>
         <translation>Tổng đã chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="887" />
+        <location filename="../qml/PlayerPage.qml" line="919" />
         <source>File pieces</source>
         <translation>Các mảnh tệp</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="904" />
-        <location filename="../qml/PlayerPage.qml" line="1378" />
+        <location filename="../qml/PlayerPage.qml" line="936" />
+        <location filename="../qml/PlayerPage.qml" line="1450" />
         <source>Downloaded</source>
         <translation>Đã tải</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="905" />
+        <location filename="../qml/PlayerPage.qml" line="937" />
         <source>Rushing</source>
         <translation>Đang ưu tiên</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="906" />
+        <location filename="../qml/PlayerPage.qml" line="938" />
         <source>Not yet</source>
         <translation>Chưa có</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="185" />
+        <location filename="../qml/PlayerPage.qml" line="190" />
         <source>My videos</source>
         <translation>Video của tôi</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="57" />
+        <location filename="../qml/PlayerPage.qml" line="62" />
         <source>Episode %1 of %2</source>
         <translation>Tập %1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="99" />
+        <location filename="../qml/PlayerPage.qml" line="104" />
         <source>Smart TV (DLNA)</source>
         <translation>Smart TV (DLNA)</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="102" />
+        <location filename="../qml/PlayerPage.qml" line="107" />
         <source>Chromecast · Sends subtitles too</source>
         <translation>Chromecast · Gửi kèm phụ đề</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="103" />
+        <location filename="../qml/PlayerPage.qml" line="108" />
         <source>AirPlay · Asks for a code the first time · No subtitles</source>
         <translation>AirPlay · Lần đầu cần nhập mã · Không phụ đề</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="104" />
+        <location filename="../qml/PlayerPage.qml" line="109" />
         <source>AirPlay · No subtitles</source>
         <translation>AirPlay · Không phụ đề</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="105" />
+        <location filename="../qml/PlayerPage.qml" line="110" />
         <source>Smart TV (DLNA) · Subtitles depend on the TV</source>
         <translation>Smart TV (DLNA) · Phụ đề tùy TV</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="108" />
+        <location filename="../qml/PlayerPage.qml" line="113" />
         <source>The TV couldn’t reach this computer. Allow %1 in Windows Firewall for private networks, and check the TV is on the same Wi-Fi.</source>
         <translation>TV không kết nối được tới máy này. Hãy cho phép %1 trong Windows Firewall cho mạng riêng và kiểm tra TV dùng chung Wi-Fi.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="109" />
+        <location filename="../qml/PlayerPage.qml" line="114" />
         <source>Casting stopped: %1</source>
         <translation>Đã dừng truyền: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="116" />
+        <location filename="../qml/PlayerPage.qml" line="121" />
         <source>Finished playing on %1.</source>
         <translation>Đã phát xong trên %1.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="173" />
-        <location filename="../qml/PlayerPage.qml" line="175" />
+        <location filename="../qml/PlayerPage.qml" line="178" />
+        <location filename="../qml/PlayerPage.qml" line="180" />
         <source>Hide sidebar</source>
         <translation>Ẩn thanh bên</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="173" />
-        <location filename="../qml/PlayerPage.qml" line="175" />
+        <location filename="../qml/PlayerPage.qml" line="178" />
+        <location filename="../qml/PlayerPage.qml" line="180" />
         <source>Show sidebar</source>
         <translation>Hiện thanh bên</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="288" />
-        <location filename="../qml/PlayerPage.qml" line="469" />
+        <location filename="../qml/PlayerPage.qml" line="293" />
+        <location filename="../qml/PlayerPage.qml" line="487" />
         <source>Playing on %1</source>
         <translation>Đang phát trên %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="289" />
+        <location filename="../qml/PlayerPage.qml" line="294" />
         <source>Downloaded · Not sharing</source>
         <translation>Đã tải xong · Không chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="379" />
-        <location filename="../qml/PlayerPage.qml" line="426" />
+        <location filename="../qml/PlayerPage.qml" line="397" />
+        <location filename="../qml/PlayerPage.qml" line="444" />
         <source>Storage limit reached</source>
         <translation>Đã chạm giới hạn dung lượng</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="380" />
+        <location filename="../qml/PlayerPage.qml" line="398" />
         <source>Looking for peers who have this video…</source>
         <translation>Đang tìm peer có video này…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="381" />
+        <location filename="../qml/PlayerPage.qml" line="399" />
         <source>This video can’t be played.</source>
         <translation>Không phát được video này.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="391" />
+        <location filename="../qml/PlayerPage.qml" line="409" />
         <source>Downloads are paused. Remove videos you’ve finished, or raise the limit.</source>
         <translation>Đã tạm dừng tải. Hãy xóa video đã xem xong hoặc nâng giới hạn.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="393" />
+        <location filename="../qml/PlayerPage.qml" line="411" />
         <source>Make sure at least one computer that has it is online.</source>
         <translation>Cần ít nhất một máy có tệp này đang trực tuyến.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="407" />
+        <location filename="../qml/PlayerPage.qml" line="425" />
         <source>Storage settings</source>
         <translation>Cài đặt lưu trữ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="467" />
+        <location filename="../qml/PlayerPage.qml" line="485" />
         <source>Connecting to %1…</source>
         <translation>Đang kết nối %1…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="468" />
+        <location filename="../qml/PlayerPage.qml" line="486" />
         <source>Pair with %1</source>
         <translation>Ghép nối với %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="479" />
+        <location filename="../qml/PlayerPage.qml" line="497" />
         <source>That code didn’t match. Type the new code on the TV.</source>
         <translation>Mã không khớp. Nhập mã mới trên TV.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="480" />
+        <location filename="../qml/PlayerPage.qml" line="498" />
         <source>Type the code shown on the TV.</source>
         <translation>Nhập mã hiện trên TV.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="501" />
+        <location filename="../qml/PlayerPage.qml" line="519" />
         <source>Pair</source>
         <translation>Ghép nối</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="513" />
+        <location filename="../qml/PlayerPage.qml" line="531" />
         <source>The TV is loading the video. Parts that aren’t downloaded yet load first.</source>
         <translation>TV đang tải video. Phần chưa tải sẽ được ưu tiên tải trước.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="514" />
+        <location filename="../qml/PlayerPage.qml" line="532" />
         <source>The TV pulls the video straight from this computer over Wi-Fi. Use the controls below as a remote. Keep the app open until you finish.</source>
         <translation>TV lấy video trực tiếp từ máy này qua Wi-Fi. Dùng các nút bên dưới như điều khiển. Giữ ứng dụng mở cho đến khi xem xong.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="526" />
+        <location filename="../qml/PlayerPage.qml" line="544" />
         <source>Subtitles: sent along</source>
         <translation>Phụ đề: đã gửi kèm</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="527" />
+        <location filename="../qml/PlayerPage.qml" line="545" />
         <source>Subtitles: not supported</source>
         <translation>Phụ đề: không hỗ trợ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="527" />
+        <location filename="../qml/PlayerPage.qml" line="545" />
         <source>Subtitles: off</source>
         <translation>Phụ đề: tắt</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="548" />
-        <location filename="../qml/PlayerPage.qml" line="619" />
+        <location filename="../qml/PlayerPage.qml" line="566" />
+        <location filename="../qml/PlayerPage.qml" line="637" />
         <source>Cancel</source>
         <translation>Hủy</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="548" />
+        <location filename="../qml/PlayerPage.qml" line="566" />
         <source>Stop casting and play here</source>
         <translation>Dừng truyền và phát tại đây</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="590" />
+        <location filename="../qml/PlayerPage.qml" line="608" />
         <source>Up next in %n second(s)</source>
         <translation><numerusform>Tập tiếp theo sau %n giây</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="596" />
+        <location filename="../qml/PlayerPage.qml" line="614" />
         <source>Episode %1</source>
         <translation>Tập %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="618" />
+        <location filename="../qml/PlayerPage.qml" line="636" />
         <source>Play now</source>
         <translation>Phát ngay</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="720" />
+        <location filename="../qml/PlayerPage.qml" line="752" />
         <source>Next episode</source>
         <translation>Tập tiếp theo</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="784" />
-        <location filename="../qml/PlayerPage.qml" line="1311" />
+        <location filename="../qml/PlayerPage.qml" line="816" />
+        <location filename="../qml/PlayerPage.qml" line="1383" />
         <source>Episodes</source>
         <translation>Danh sách tập</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="833" />
-        <location filename="../qml/PlayerPage.qml" line="1193" />
+        <location filename="../qml/PlayerPage.qml" line="865" />
+        <location filename="../qml/PlayerPage.qml" line="1264" />
         <source>Cast to TV</source>
         <translation>Truyền lên TV</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="865" />
+        <location filename="../qml/PlayerPage.qml" line="897" />
         <source>Download &amp; sharing</source>
         <translation>Tải xuống &amp; chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="883" />
+        <location filename="../qml/PlayerPage.qml" line="915" />
         <source>↑ Sending to others</source>
         <translation>↑ Đang gửi cho người khác</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="884" />
+        <location filename="../qml/PlayerPage.qml" line="916" />
         <source>Peers connected</source>
         <translation>Peer đã kết nối</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="909" />
+        <location filename="../qml/PlayerPage.qml" line="941" />
         <source>This video</source>
         <translation>Video này</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="915" />
+        <location filename="../qml/PlayerPage.qml" line="947" />
         <source>Share this video</source>
         <translation>Chia sẻ video này</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="915" />
+        <location filename="../qml/PlayerPage.qml" line="947" />
         <source>Download this video</source>
         <translation>Tải video này</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="916" />
+        <location filename="../qml/PlayerPage.qml" line="948" />
         <source>Not sharing. It still plays from your computer.</source>
         <translation>Không chia sẻ. Vẫn phát từ máy của bạn.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="917" />
+        <location filename="../qml/PlayerPage.qml" line="949" />
         <source>Others can get it from you while %1 is open.</source>
         <translation>Người khác có thể nhận từ bạn khi %1 đang mở.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="918" />
+        <location filename="../qml/PlayerPage.qml" line="950" />
         <source>Paused. Playback stops at the first part that isn’t here yet.</source>
         <translation>Đã tạm dừng. Phát sẽ dừng ở phần chưa tải về.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="919" />
+        <location filename="../qml/PlayerPage.qml" line="951" />
         <source>Downloads while you watch, the part you’re at first.</source>
         <translation>Tải trong khi xem, phần bạn đang xem trước.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="923" />
+        <location filename="../qml/PlayerPage.qml" line="955" />
         <source>All videos</source>
         <translation>Tất cả video</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="927" />
+        <location filename="../qml/PlayerPage.qml" line="959" />
         <source>Share with peers</source>
         <translation>Chia sẻ với mọi người</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="928" />
+        <location filename="../qml/PlayerPage.qml" line="960" />
         <source>Paused for every video. Downloads wait too.</source>
         <translation>Đã tạm dừng cho mọi video. Tải xuống cũng chờ.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="929" />
+        <location filename="../qml/PlayerPage.qml" line="961" />
         <source>Every finished video is shared while %1 is open.</source>
         <translation>Mọi video đã tải xong được chia sẻ khi %1 đang mở.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="954" />
+        <location filename="../qml/PlayerPage.qml" line="986" />
         <source>Speed limits</source>
         <translation>Giới hạn tốc độ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="966" />
-        <location filename="../qml/PlayerPage.qml" line="1173" />
+        <location filename="../qml/PlayerPage.qml" line="998" />
+        <location filename="../qml/PlayerPage.qml" line="1243" />
         <source>Open folder</source>
         <translation>Mở thư mục</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1028" />
+        <location filename="../qml/PlayerPage.qml" line="1061" />
         <source>Normal</source>
         <translation>Bình thường</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1044" />
+        <location filename="../qml/PlayerPage.qml" line="1077" />
         <source>Standard</source>
         <translation>Tiêu chuẩn</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1045" />
+        <location filename="../qml/PlayerPage.qml" line="1078" />
         <source>Sharp (high-quality scaler)</source>
         <translation>Sắc nét (bộ phóng chất lượng cao)</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1046" />
+        <location filename="../qml/PlayerPage.qml" line="1079" />
         <source>AMD FSR — crisp, light on the GPU</source>
         <translation>AMD FSR — sắc nét, nhẹ GPU</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1047" />
+        <location filename="../qml/PlayerPage.qml" line="1080" />
         <source>NVIDIA Image Scaling</source>
         <translation>NVIDIA Image Scaling</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1048" />
+        <location filename="../qml/PlayerPage.qml" line="1081" />
         <source>AI super resolution — best for slides and text</source>
         <translation>AI siêu phân giải — hợp với slide và chữ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1055" />
+        <location filename="../qml/PlayerPage.qml" line="1089" />
         <source>Upscaling</source>
         <translation>Nâng độ phân giải</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1064" />
+        <location filename="../qml/PlayerPage.qml" line="1098" />
         <source>not installed</source>
         <translation>chưa cài</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1070" />
+        <location filename="../qml/PlayerPage.qml" line="1104" />
         <source>Video info</source>
         <translation>Thông tin video</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1077" />
+        <location filename="../qml/PlayerPage.qml" line="1111" />
+        <source>HDR and RTX</source>
+        <translation>HDR và RTX</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="1113" />
+        <source>HDR output</source>
+        <translation>Xuất HDR</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="1120" />
+        <source>RTX Video Super Resolution</source>
+        <translation>RTX Video Super Resolution</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="1121" />
+        <location filename="../qml/PlayerPage.qml" line="1129" />
+        <source>needs an RTX card</source>
+        <translation>cần card RTX</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="1128" />
+        <source>RTX Video HDR</source>
+        <translation>RTX Video HDR</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="1129" />
+        <source>SDR to HDR</source>
+        <translation>SDR sang HDR</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="1141" />
+        <source>HDR output sends HDR videos to the screen in HDR. Turn on HDR in Windows display settings first. The RTX options need HDR output and an NVIDIA RTX graphics card.</source>
+        <translation>Xuất HDR gửi video HDR ra màn hình ở dạng HDR. Hãy bật HDR trong cài đặt màn hình của Windows trước. Các tùy chọn RTX cần bật Xuất HDR và card đồ họa NVIDIA RTX.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="1144" />
         <source>Motion</source>
         <translation>Chuyển động</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1079" />
+        <location filename="../qml/PlayerPage.qml" line="1146" />
         <source>Smooth motion</source>
         <translation>Chuyển động mượt</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1091" />
+        <location filename="../qml/PlayerPage.qml" line="1158" />
         <source>Video %1p shown at %2p.</source>
         <translation>Video %1p hiển thị ở %2p.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1092" />
+        <location filename="../qml/PlayerPage.qml" line="1159" />
         <source>Smooth motion matches the video to your screen’s refresh rate and blends frames, so pans and scrolling look even. It does not invent new frames.</source>
         <translation>Chuyển động mượt khớp video với tần số quét màn hình và hòa trộn khung hình để lia và cuộn mượt hơn. Không tạo ra khung hình mới.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1100" />
-        <location filename="../qml/PlayerPage.qml" line="1151" />
+        <location filename="../qml/PlayerPage.qml" line="1168" />
+        <location filename="../qml/PlayerPage.qml" line="1220" />
         <source>Off</source>
         <translation>Tắt</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1120" />
+        <location filename="../qml/PlayerPage.qml" line="1188" />
         <source>Add subtitle file…</source>
         <translation>Thêm tệp phụ đề…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1121" />
+        <location filename="../qml/PlayerPage.qml" line="1189" />
         <source>Bigger text</source>
         <translation>Chữ to hơn</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1122" />
+        <location filename="../qml/PlayerPage.qml" line="1190" />
         <source>Smaller text</source>
         <translation>Chữ nhỏ hơn</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1123" />
+        <location filename="../qml/PlayerPage.qml" line="1191" />
         <source>Show earlier</source>
         <translation>Hiện sớm hơn</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1124" />
+        <location filename="../qml/PlayerPage.qml" line="1192" />
         <source>Show later</source>
         <translation>Hiện muộn hơn</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1144" />
+        <location filename="../qml/PlayerPage.qml" line="1213" />
         <source>Audio earlier</source>
         <translation>Âm thanh sớm hơn</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1145" />
+        <location filename="../qml/PlayerPage.qml" line="1214" />
         <source>Audio later</source>
         <translation>Âm thanh muộn hơn</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1146" />
+        <location filename="../qml/PlayerPage.qml" line="1215" />
         <source>Reset volume to 100%</source>
         <translation>Đặt lại âm lượng 100%</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1149" />
+        <location filename="../qml/PlayerPage.qml" line="1218" />
         <source>Auto volume</source>
         <translation>Âm lượng tự động</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1152" />
+        <location filename="../qml/PlayerPage.qml" line="1221" />
         <source>Same level for every video</source>
         <translation>Mọi video cùng một mức</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1153" />
+        <location filename="../qml/PlayerPage.qml" line="1222" />
         <source>Night mode: clear speech</source>
         <translation>Chế độ ban đêm: lời thoại rõ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1153" />
+        <location filename="../qml/PlayerPage.qml" line="1222" />
         <source>Booms down</source>
         <translation>Giảm tiếng nổ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1169" />
+        <location filename="../qml/PlayerPage.qml" line="1239" />
         <source>Take a snapshot</source>
         <translation>Chụp ảnh màn hình</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1174" />
+        <location filename="../qml/PlayerPage.qml" line="1244" />
         <source>Copy magnet link</source>
         <translation>Sao chép liên kết magnet</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1205" />
+        <location filename="../qml/PlayerPage.qml" line="1276" />
         <source>Searching this Wi-Fi…</source>
         <translation>Đang tìm trong Wi-Fi này…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1214" />
+        <location filename="../qml/PlayerPage.qml" line="1285" />
         <source>Search again</source>
         <translation>Tìm lại</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1222" />
+        <location filename="../qml/PlayerPage.qml" line="1293" />
         <source>No TV found on this network.</source>
         <translation>Không tìm thấy TV trong mạng này.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1251" />
-        <location filename="../qml/PlayerPage.qml" line="1376" />
+        <location filename="../qml/PlayerPage.qml" line="1322" />
+        <location filename="../qml/PlayerPage.qml" line="1448" />
         <source>Playing</source>
         <translation>Đang phát</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1265" />
+        <location filename="../qml/PlayerPage.qml" line="1336" />
         <source>Stop casting · Play here</source>
         <translation>Dừng truyền · Phát tại đây</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1275" />
+        <location filename="../qml/PlayerPage.qml" line="1346" />
         <source>The TV must be on the same Wi-Fi as this computer. Skip anywhere on the TV and that part still loads first.</source>
         <translation>TV phải dùng chung Wi-Fi với máy này. Tua đến đâu trên TV thì phần đó vẫn được tải trước.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1283" />
+        <location filename="../qml/PlayerPage.qml" line="1354" />
         <source>No TV found? Mirror your whole screen instead with &lt;b&gt;%1&lt;/b&gt;.</source>
         <translation>Không thấy TV? Hãy phản chiếu toàn màn hình bằng &lt;b&gt;%1&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1283" />
+        <location filename="../qml/PlayerPage.qml" line="1354" />
         <source>Screen Mirroring</source>
         <translation>Phản chiếu màn hình</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1317" />
+        <location filename="../qml/PlayerPage.qml" line="1389" />
         <source>%1 of %2 watched</source>
         <translation>Đã xem %1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1377" />
+        <location filename="../qml/PlayerPage.qml" line="1449" />
         <source>Watched</source>
         <translation>Đã xem xong</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1391" />
+        <location filename="../qml/PlayerPage.qml" line="1463" />
         <source>Only the episode you watch and the next one download. Tick others in Details and files to get them too.</source>
         <translation>Chỉ tải tập đang xem và tập tiếp theo. Muốn tải tập khác, hãy đánh dấu trong Chi tiết và tệp.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1400" />
+        <location filename="../qml/PlayerPage.qml" line="1472" />
         <source>Snapshot saved to the downloads folder.</source>
         <translation>Đã lưu ảnh vào thư mục tải xuống.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1407" />
+        <location filename="../qml/PlayerPage.qml" line="1479" />
         <source>Add subtitle file</source>
         <translation>Thêm tệp phụ đề</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1408" />
+        <location filename="../qml/PlayerPage.qml" line="1480" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>Phụ đề (*.srt *.vtt *.ass *.ssa)</translation>
     </message>
@@ -2018,114 +2054,144 @@
 <context>
     <name>VideoInfoPanel</name>
     <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="50" />
-        <source>VIDEO INFO</source>
-        <translation>THÔNG TIN VIDEO</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="79" />
+        <location filename="../qml/VideoInfoPanel.qml" line="147" />
         <source>Close</source>
         <translation>Đóng</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="104" />
-        <source>Format</source>
-        <translation>Định dạng</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="106" />
+        <location filename="../qml/VideoInfoPanel.qml" line="155" />
         <source>%1-bit</source>
         <translation>%1-bit</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="109" />
-        <source>Size</source>
-        <translation>Dung lượng</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="112" />
-        <source>shown %1</source>
-        <translation>hiển thị %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="114" />
-        <source>Frame rate</source>
-        <translation>Tốc độ khung hình</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="116" />
+        <location filename="../qml/VideoInfoPanel.qml" line="196" />
         <source>%1 fps</source>
         <translation>%1 fps</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="117" />
-        <source>screen %1 Hz</source>
-        <translation>màn hình %1 Hz</translation>
+        <location filename="../qml/VideoInfoPanel.qml" line="52" />
+        <source>Standard</source>
+        <translation>Tiêu chuẩn</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="118" />
-        <source>Smooth motion</source>
-        <translation>Chuyển động mượt</translation>
+        <location filename="../qml/VideoInfoPanel.qml" line="52" />
+        <source>Sharp</source>
+        <translation>Sắc nét</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="120" />
-        <source>Dynamic range</source>
-        <translation>Dải động</translation>
+        <location filename="../qml/VideoInfoPanel.qml" line="113" />
+        <source>VIDEO SIGNAL</source>
+        <translation>TÍN HIỆU VIDEO</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="122" />
+        <location filename="../qml/VideoInfoPanel.qml" line="156" />
         <source>profile %1</source>
         <translation>cấu hình %1</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="123" />
+        <location filename="../qml/VideoInfoPanel.qml" line="195" />
+        <source>SOURCE</source>
+        <translation>NGUỒN</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="197" />
+        <source>DECODE</source>
+        <translation>GIẢI MÃ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="198" />
+        <source>software</source>
+        <translation>phần mềm</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="198" />
+        <source>GPU</source>
+        <translation>GPU</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="199" />
+        <source>SCALE</source>
+        <translation>TỶ LỆ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="202" />
+        <source>SCREEN</source>
+        <translation>MÀN HÌNH</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="204" />
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="313" />
+        <source>FRAME RATE</source>
+        <translation>TỐC ĐỘ KHUNG</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="315" />
+        <source>fps</source>
+        <translation>fps</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="316" />
+        <source>SMOOTH</source>
+        <translation>MƯỢT</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="320" />
+        <source>DROPPED</source>
+        <translation>RỚT KHUNG</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="325" />
+        <source>BUFFER</source>
+        <translation>BỘ ĐỆM</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="331" />
+        <source>BITRATE</source>
+        <translation>BITRATE</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="389" />
+        <source>DYNAMIC RANGE</source>
+        <translation>DẢI ĐỘNG</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="395" />
         <source>%1 nits</source>
         <translation>%1 nit</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="126" />
-        <source>On screen</source>
-        <translation>Trên màn hình</translation>
+        <location filename="../qml/VideoInfoPanel.qml" line="447" />
+        <source>HDR10 to the screen</source>
+        <translation>Xuất HDR10 ra màn hình</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="128" />
-        <source>Tone-mapped to SDR</source>
-        <translation>Ánh xạ tông màu sang SDR</translation>
+        <location filename="../qml/VideoInfoPanel.qml" line="448" />
+        <source>RTX Video HDR · HDR10 to the screen</source>
+        <translation>RTX Video HDR · Xuất HDR10 ra màn hình</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="128" />
+        <location filename="../qml/VideoInfoPanel.qml" line="449" />
+        <source>Tone-mapped: Windows HDR is off</source>
+        <translation>Đã ánh xạ tông màu: HDR của Windows đang tắt</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="450" />
+        <source>Tone-mapped to SDR · H for HDR output</source>
+        <translation>Ánh xạ sang SDR · nhấn H để xuất HDR</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="459" />
+        <source>RTX Video is not available: %1</source>
+        <translation>Không dùng được RTX Video: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInfoPanel.qml" line="451" />
         <source>SDR</source>
         <translation>SDR</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="131" />
-        <source>Decoder</source>
-        <translation>Bộ giải mã</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="133" />
-        <source>Upscaling</source>
-        <translation>Nâng độ phân giải</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="135" />
-        <source>Dropped frames</source>
-        <translation>Khung hình bị rớt</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="140" />
-        <source>Buffered</source>
-        <translation>Đã đệm</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="141" />
-        <source>%1 s</source>
-        <translation>%1 giây</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoInfoPanel.qml" line="142" />
-        <source>Bitrate</source>
-        <translation>Tốc độ bit</translation>
     </message>
 </context>
 </TS>

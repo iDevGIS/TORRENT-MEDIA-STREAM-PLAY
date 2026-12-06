@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-06
+
+### Added
+- **HDR output** (<kbd>H</kbd>, or the Picture menu): HDR10 and Dolby Vision videos now reach an HDR screen in real HDR
+  instead of being tone-mapped to SDR. Turn on HDR in Windows display settings first. The player switches to it while
+  the video plays, and back.
+- **RTX Video Super Resolution** and **RTX Video HDR** (Picture menu, NVIDIA RTX cards, with HDR output on): AI
+  upscaling of lower-resolution video to your screen, and SDR video turned into HDR.
+- In HDR output the space around the picture is true black, for OLED screens.
+
+### Changed
+- **Video info** is now a HUD: the signal path from the file to your screen (source, decoder, scaling, screen), live
+  tiles for frame rate, dropped frames, buffer and bitrate, a glowing bitrate graph, and the picture's brightness on a
+  scale of nits next to what reaches your screen.
+
+### Fixed
+- The quick actions in the tray panel had their icons and labels stuck to the top of each tile.
+- About: Soda's photo was cut off at the chin.
+
 ## [1.5.2] - 2026-12-06
 
 ### Added
@@ -336,7 +355,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.2...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.3...v1.5.0

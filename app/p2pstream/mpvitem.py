@@ -5,6 +5,12 @@ QML gets one item with properties (source, paused, position, duration, volume, .
 and methods (seek, cycle tracks, add subtitle). The video sits under ordinary QML
 items, so controls can float over it in fullscreen.
 
+HDR / RTX mode (nativeOutput): the render API can only draw into Qt's 8-bit OpenGL surface, so HDR never reaches
+the screen that way. With nativeOutput on, mpv switches to vo=gpu-next on Direct3D 11 in a native child window that
+covers this item, and asks Windows for HDR (target-colorspace-hint). Nothing Qt draws can cover a native child
+window, so whatever floats over the video moves to `overlay`: a transparent window of its own that this item keeps
+over itself (PlayerPage reparents its stage layer into it). The RTX Video filters (d3d11vpp) need that path too.
+
 Needs: QQuickWindow.setGraphicsApi(OpenGL) before the first window is created,
 and libmpv on the loader path (see p2pstream.platform.load_libmpv).
 """
@@ -18,8 +24,8 @@ import threading
 import time
 from collections import deque
 
-from PySide6.QtCore import Property, QCoreApplication, QRunnable, Qt, QTimer, QUrl, Signal, Slot
-from PySide6.QtGui import QColor, QImage, QOpenGLContext
+from PySide6.QtCore import Property, QCoreApplication, QObject, QPointF, QRect, QRunnable, Qt, QTimer, QUrl, Signal, Slot
+from PySide6.QtGui import QColor, QImage, QOpenGLContext, QWindow
 from PySide6.QtOpenGL import QOpenGLFramebufferObject
 from PySide6.QtQml import QmlElement
 from PySide6.QtQuick import QQuickFramebufferObject, QQuickWindow
@@ -30,7 +36,7 @@ QML_IMPORT_NAME = "P2PStream.Video"
 QML_IMPORT_MAJOR_VERSION = 1
 
 from . import audio, video
-from .platform import shader_dir
+from .platform import rtx_gpu, shader_dir
 
 log = logging.getLogger(__name__)
 
@@ -140,6 +146,7 @@ class MpvVideo(QQuickFramebufferObject):
     audioDelayChanged = Signal()
     audioInfoChanged = Signal()
     videoInfoChanged = Signal()
+    outputChanged = Signal()
     levelsChanged = Signal()
     levelingChanged = Signal()
     endReached = Signal()
@@ -181,8 +188,20 @@ class MpvVideo(QQuickFramebufferObject):
         self._meter = QTimer(self)
         self._meter.setInterval(33)
         self._meter.timeout.connect(self._read_meter)
+        # HDR / RTX mode (see the module docstring)
+        self._native_want = False
+        self._native_on = False
+        self._host: QWindow | None = None        # the native child window mpv draws in
+        self._overlay: QWindow | None = None     # PlayerPage's transparent window over the video
+        self._rtx_up = False
+        self._rtx_hdr = False
+        self._rtx_gpu = rtx_gpu()
+        self._vf = ""
+        self._vf_error = ""
+        self._placed = (QRect(), QRect())
         self.setMirrorVertically(False)
         self.windowChanged.connect(self._track_screen)
+        self.windowChanged.connect(self._track_window)
 
         # mpv needs the C numeric locale, or it refuses to start.
         locale.setlocale(locale.LC_NUMERIC, "C")
@@ -281,6 +300,7 @@ class MpvVideo(QQuickFramebufferObject):
             self._update_audio_info()
         elif name in ("video-params", "current-tracks/video"):
             self._update_video_info()
+            self._apply_vf()
         elif name == "eof-reached":
             if value:
                 self.endReached.emit()
@@ -345,9 +365,160 @@ class MpvVideo(QQuickFramebufferObject):
         out["bitrate"] = float(self._prop("video-bitrate") or 0.0)
         out["buffer"] = float(self._prop("demuxer-cache-duration") or 0.0)
         out["scaler"] = str(self._prop("scale") or "")
-        # This renderer draws into Qt's 8-bit SDR surface: HDR video is tone-mapped by mpv for an SDR screen.
-        out["output"] = "SDR" if self._video_info.get("family", "sdr") == "sdr" else "tonemapped"
+        # The render API draws into Qt's 8-bit SDR surface (HDR is tone-mapped); HDR mode can send HDR10 out.
+        target = self._prop("video-target-params") if self._native_on else None
+        gamma = target.get("gamma", "") if isinstance(target, dict) else ""
+        out["output"] = video.output_kind(self._native_on, self._video_info.get("family", "sdr"), gamma,
+                                          "nvidia-true-hdr" in self._vf)
+        out["native"] = self._native_on
+        out["rtxScale"] = self._rtx_scale() if "scaling-mode=nvidia" in self._vf else 0.0
+        out["rtxError"] = self._vf_error
         return out
+
+    # -- HDR / RTX mode -----------------------------------------------------------
+    def _get_native_want(self):
+        return self._native_want
+
+    def _set_native_want(self, on):
+        on = bool(on)
+        if on != self._native_want:
+            self._native_want = on
+            self._update_output()
+
+    # HDR mode wanted (backend.hdrOutput, and not while casting). nativeActive says whether it is on.
+    nativeOutput = Property(bool, _get_native_want, _set_native_want, notify=outputChanged)
+
+    def _get_native_on(self):
+        return self._native_on
+
+    nativeActive = Property(bool, _get_native_on, notify=outputChanged)
+
+    def _get_overlay(self):
+        return self._overlay
+
+    def _set_overlay(self, w):
+        self._overlay = w if isinstance(w, QWindow) else None
+        self._place()
+
+    overlay = Property(QObject, _get_overlay, _set_overlay, notify=outputChanged)
+
+    def _get_rtx(self):
+        return self._rtx_gpu
+
+    # the RTX GPU's name, or "": the RTX Video options need an NVIDIA RTX card
+    rtxGpu = Property(str, _get_rtx, constant=True)
+
+    def _get_rtx_up(self):
+        return self._rtx_up
+
+    def _set_rtx_up(self, on):
+        self._rtx_up = bool(on)
+        self._apply_vf()
+        self.outputChanged.emit()
+
+    rtxUpscale = Property(bool, _get_rtx_up, _set_rtx_up, notify=outputChanged)
+
+    def _get_rtx_hdr(self):
+        return self._rtx_hdr
+
+    def _set_rtx_hdr(self, on):
+        self._rtx_hdr = bool(on)
+        self._apply_vf()
+        self.outputChanged.emit()
+
+    rtxHdr = Property(bool, _get_rtx_hdr, _set_rtx_hdr, notify=outputChanged)
+
+    def _update_output(self):
+        """Switch mpv between the render API (vo=libmpv, drawn by Qt) and its own HDR window (vo=gpu-next)."""
+        p, win = self._player, self.window()
+        want = self._native_want and p is not None and not self._dead and win is not None
+        if want == self._native_on:
+            return
+        try:
+            if want:
+                if self._host is None:
+                    self._host = QWindow(win)          # a native child of the app window
+                    self._host.setFlags(Qt.FramelessWindowHint | Qt.WindowTransparentForInput)
+                self._placed = (QRect(), QRect())
+                self._place()
+                self._host.show()
+                p["wid"] = int(self._host.winId())
+                p["gpu-context"] = "d3d11"
+                p["target-colorspace-hint"] = "yes"
+                p["background-color"] = "#000000"       # true black bars (OLED)
+                if self._rtx_gpu:
+                    p["d3d11-adapter"] = self._rtx_gpu.split(" Laptop")[0]
+                p["hwdec"] = "d3d11va,auto-safe"        # the RTX filters need Direct3D 11 frames
+                p["vo"] = "gpu-next"
+            else:
+                p["vf"] = self._vf = ""
+                p["vo"] = "libmpv"
+                p["hwdec"] = "auto-safe"
+                if self._host is not None:
+                    self._host.hide()
+        except Exception as e:
+            log.warning("switching the video output failed: %s", e)
+            return
+        self._native_on = want
+        if self._overlay is not None:
+            self._overlay.setVisible(want)
+        self._place()
+        self._apply_vf()
+        self.outputChanged.emit()
+        self.update()
+
+    def _rtx_scale(self) -> float:
+        win = self.window()
+        if win is None or win.screen() is None:
+            return 0.0
+        scr = win.screen().size() * win.screen().devicePixelRatio()
+        return video.rtx_scale(self._video_info.get("w", 0), self._video_info.get("h", 0), scr.width(), scr.height())
+
+    def _apply_vf(self):
+        """The RTX Video filter (d3d11vpp), only in HDR mode on an RTX card."""
+        p = self._player
+        if p is None or self._dead:
+            return
+        vf = ""
+        if self._native_on and self._rtx_gpu and self._video_info:
+            vf = video.rtx_filter(self._rtx_up, self._rtx_hdr, self._rtx_scale(), self._video_info.get("family", "sdr"))
+        if vf == self._vf:
+            return
+        try:
+            p["vf"] = vf
+            self._vf, self._vf_error = vf, ""
+        except Exception as e:            # an older driver: play on without it
+            log.warning("RTX Video filter %s failed: %s", vf, e)
+            p["vf"] = self._vf = ""
+            self._vf_error = str(e) or "failed"
+        self.outputChanged.emit()
+
+    @Slot()
+    def _track_window(self, *_):
+        win = self.window()
+        if win is None:
+            return
+        for sig in (win.xChanged, win.yChanged, win.afterAnimating, win.visibilityChanged):
+            sig.connect(self._place)
+        self._update_output()
+
+    @Slot()
+    def _place(self, *_):
+        """Keep the native window and the overlay exactly over this item (they are not Qt Quick items)."""
+        win = self.window()
+        if win is None or not self._native_on:
+            return
+        tl = self.mapToScene(QPointF(0, 0))
+        local = QRect(round(tl.x()), round(tl.y()), round(self.width()), round(self.height()))
+        glob = QRect(win.mapToGlobal(local.topLeft()), local.size())
+        if (local, glob) == self._placed:
+            return
+        self._placed = (local, glob)
+        if self._host is not None:
+            self._host.setGeometry(local)
+        if self._overlay is not None:
+            self._overlay.setGeometry(glob)
+            self._overlay.setVisible(self.isVisible() and win.visibility() != QWindow.Visibility.Minimized)
 
     def _apply_af(self):
         """mpv's audio filters: the meter first (it reads the film's own levels), then Auto volume."""
@@ -479,6 +650,11 @@ class MpvVideo(QQuickFramebufferObject):
             return
         self._dead = True
         self._meter.stop()
+        if self._native_on:
+            self._native_on = False
+            if self._overlay is not None:
+                self._overlay.setVisible(False)
+            self.outputChanged.emit()
         ctx = self._render_ctx
         freed = ctx is None
         if ctx is not None:
@@ -508,6 +684,9 @@ class MpvVideo(QQuickFramebufferObject):
                 p.terminate()
             except Exception:
                 pass
+        if self._host is not None:      # after mpv let go of it
+            self._host.destroy()
+            self._host = None
         # else: leave the core alone; destroying it with a live render context
         # can hang, and the process is exiting anyway.
 

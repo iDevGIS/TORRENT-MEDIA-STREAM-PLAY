@@ -1,4 +1,4 @@
-# TORRENT-MEDIA-STREAM-PLAY app (v1.5.2)
+# TORRENT-MEDIA-STREAM-PLAY app (v1.6.0)
 
 The **P2P Stream Play** desktop app for Windows (macOS coming soon). Open a video with a magnet link or a
 `.torrent` file, watch it while it downloads, and keep sharing it with other peers from the tray.
@@ -56,8 +56,8 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | Path | What |
 |---|---|
 | `p2pstream/engine/` | No Qt. `session.py` (libtorrent settings), `library.py` (videos, resume data, `library.json`), `streamer.py` (HTTP + Range while downloading) |
-| `p2pstream/mpvitem.py` | `MpvVideo` QML item: libmpv drawn through the OpenGL render API, plus the sound panel's data (`audioInfo`, `levels`) |
-| `p2pstream/video.py` | No Qt. Names the picture from mpv's track and `video-params`: resolution class, HDR format (Dolby Vision, HDR10, HLG, SDR), codec, bit depth, frame rate, mastering peak, decoder |
+| `p2pstream/mpvitem.py` | `MpvVideo` QML item: libmpv drawn through the OpenGL render API, plus the sound panel's data (`audioInfo`, `levels`). HDR / RTX mode (`nativeOutput`): mpv switches to `gpu-next` on Direct3D 11 in a native child window, with a transparent overlay window over it for the controls |
+| `p2pstream/video.py` | No Qt. Names the picture from mpv's track and `video-params`: resolution class, HDR format (Dolby Vision, HDR10, HLG, SDR), codec, bit depth, frame rate, mastering peak, decoder; for HDR / RTX mode the RTX Video filter and what reaches the screen |
 | `p2pstream/audio.py` | No Qt. Names the audio system and channel layout of a track, and reads per-channel levels from mpv's `astats` filter (`AF_METER`) |
 | `p2pstream/backend.py` | The QObject the QML talks to (`backend` in QML) |
 | `p2pstream/cast/` | No Qt. Cast to TV: `CastManager`, `dlna.py` (SSDP + SOAP), `chromecast.py` (pychromecast), `airplay.py` (pyatv, pairing) |
@@ -75,7 +75,7 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | `tests/test_single.py` | A second start hands over its magnet to the running app |
 | `tests/test_episodes.py` | A torrent with several videos: episode order, only the watched and next episodes download, positions per episode |
 | `tests/test_updater.py` | Updates against a fake GitHub: version order, release notes, the CHANGELOG sections for "What's new", a download that doesn't match its SHA-256 is thrown away, and the Updater's states |
-| `tests/test_video.py` | The picture's names: 4K HDR10 HEVC, Dolby Vision, HLG and SDR files, wide films, bit depths and decoders |
+| `tests/test_video.py` | The picture's names: 4K HDR10 HEVC, Dolby Vision, HLG and SDR files, wide films, bit depths and decoders; the RTX Video filter and the HDR output states |
 | `tests/test_audio.py` | The sound panel: audio system and layout names (Atmos, DTS:X, 5.1.2), level parsing, and mpv's meter hearing a loud left and quiet right channel, Auto volume's filters and mpv evening out a quiet and a loud file |
 | `tests/test_storage.py` | The space limit pauses a download and lets it go on when lifted; moving videos to a new folder |
 
@@ -83,7 +83,7 @@ Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.re
 Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Stream Play`. `P2PSTREAM_PROFILE=<dir>` runs with a throwaway profile;
 `P2PSTREAM_SCREENSHOT=<png>` saves the window after `P2PSTREAM_SCREENSHOT_DELAY` ms and quits.
 
-## What the app does (1.5.2)
+## What the app does (1.6.0)
 
 - Library: paste a magnet (Enter, or "Open" pastes from the clipboard), open or drop a `.torrent`,
   cards with live status, filters, "Continue watching", right-click menu

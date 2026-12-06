@@ -294,10 +294,14 @@ Window {
         implicitHeight: 62
         hoverEnabled: true
         background: Rectangle { radius: 12; color: q.down ? Qt.darker(Theme.tile, 1.05) : q.hovered ? Qt.tint(Theme.tile, Theme.hover) : Theme.tile }
-        contentItem: Column {
-            spacing: 5
-            Icon { anchors.horizontalCenter: parent.horizontalCenter; name: q.iconName; size: 20; color: Theme.text }
-            Text { anchors.horizontalCenter: parent.horizontalCenter; text: q.text; font.family: Theme.font; font.pixelSize: 11; color: Theme.text }
+        // the Button stretches contentItem over the whole tile: centre the column in it (a bare Column sat at the top)
+        contentItem: Item {
+            Column {
+                anchors.centerIn: parent
+                spacing: 5
+                Icon { anchors.horizontalCenter: parent.horizontalCenter; name: q.iconName; size: 20; color: Theme.text }
+                Text { anchors.horizontalCenter: parent.horizontalCenter; text: q.text; font.family: Theme.font; font.pixelSize: 11; color: Theme.text }
+            }
         }
     }
     component IconTile: AbstractButton {

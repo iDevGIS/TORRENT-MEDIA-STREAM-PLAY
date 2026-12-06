@@ -112,3 +112,40 @@ def decoder_name(hwdec: str) -> str:
              "d3d12va": "Direct3D 12", "vulkan": "Vulkan", "videotoolbox": "VideoToolbox", "vaapi": "VA-API",
              "qsv": "Intel Quick Sync", "amf": "AMD AMF"}
     return names.get(base, base.upper())
+
+
+# ---- HDR / RTX mode: mpv draws in a window of its own (gpu-next on Direct3D 11) ------------------------------------
+# The render API draws into Qt's 8-bit OpenGL surface, so HDR can only reach the screen from mpv's own window, and the
+# RTX Video filters (d3d11vpp) need Direct3D 11 frames. See mpvitem.MpvVideo.nativeOutput.
+
+def rtx_scale(src_w: int, src_h: int, screen_w: int, screen_h: int) -> float:
+    """How much RTX Video Super Resolution should enlarge the picture: to fill the screen, at most 4x.
+    0 when the video is already about as big as the screen (nothing to gain)."""
+    if not (src_w and src_h and screen_w and screen_h):
+        return 0.0
+    s = min(screen_w / src_w, screen_h / src_h, 4.0)
+    return round(s, 3) if s >= 1.2 else 0.0
+
+
+def rtx_filter(upscale: bool, to_hdr: bool, scale: float, family: str) -> str:
+    """mpv's video filter for the RTX Video options, or "" for none.
+    RTX Video HDR turns SDR into HDR10, so it is skipped for a video that is already HDR. It wants 10-bit
+    frames (x2bgr10); with nv12 the driver refuses."""
+    opts = []
+    if upscale and scale:
+        opts += [f"scale={scale:g}", "scaling-mode=nvidia"]
+    if to_hdr and family == "sdr":
+        opts += ["nvidia-true-hdr", "format=x2bgr10"]
+    return "d3d11vpp=" + ":".join(opts) if opts else ""
+
+
+def output_kind(native: bool, family: str, target_gamma: str, rtx_hdr: bool) -> str:
+    """What reaches the screen, for the Video info panel's "On screen" row:
+    sdr, tonemapped (HDR video on an SDR surface), hdr (HDR10 out), rtxhdr (SDR made HDR by RTX Video HDR),
+    or hdroff (HDR mode is on but Windows HDR is off, so mpv tone-maps)."""
+    hdr_out = native and (target_gamma or "").lower() == "pq"
+    if hdr_out:
+        return "rtxhdr" if rtx_hdr and family == "sdr" else "hdr"
+    if family == "sdr":
+        return "sdr"
+    return "hdroff" if native else "tonemapped"

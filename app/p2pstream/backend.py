@@ -253,6 +253,22 @@ class Backend(QObject):
     # Auto volume in the player's Audio menu: off | even | night (audio.leveling_filter)
     autoVolume = Property(str, _get_auto_volume, _set_auto_volume, notify=settingsChanged)
 
+    # HDR / RTX mode (the Picture menu): mpv draws in a window of its own, so HDR10 reaches an HDR screen,
+    # and the RTX Video options (NVIDIA RTX only) work. See mpvitem.MpvVideo.nativeOutput.
+    def _flag(name):
+        def get(self):
+            return self.settings.value(name, False, type=bool)
+
+        def put(self, v):
+            self.settings.setValue(name, bool(v))
+            self.settingsChanged.emit()
+        return get, put
+
+    hdrOutput = Property(bool, *_flag("hdrOutput"), notify=settingsChanged)
+    rtxUpscale = Property(bool, *_flag("rtxUpscale"), notify=settingsChanged)
+    rtxHdr = Property(bool, *_flag("rtxHdr"), notify=settingsChanged)
+    del _flag
+
     # the library's sidebar next to the player (the button left of "My videos")
     playerSidebar = Property(bool, _get_player_sidebar, _set_player_sidebar, notify=settingsChanged)
 

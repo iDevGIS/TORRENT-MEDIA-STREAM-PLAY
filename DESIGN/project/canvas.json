@@ -574,7 +574,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02m Player with Video info (V) · 4K HDR10, the picture next to the sound",
+   "title": "02m Player with Video info (V) · 4K HDR10 · HDR output on (HUD)",
    "is_interactive": true
   },
   "PlayerVideoInfoDark.dc.html": {
@@ -582,7 +582,15 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "02m Video info · Dolby Vision · dark",
+   "title": "02m Video info · Dolby Vision · tone-mapped (HDR output off) · dark",
+   "is_interactive": true
+  },
+  "PlayerVideoInfoRtx.dc.html": {
+   "x": 25840,
+   "y": 2400,
+   "w": 1280,
+   "h": 800,
+   "title": "02n Video info · RTX Video Super Resolution + RTX Video HDR (1080p SDR) · dark",
    "is_interactive": true
   }
  },
@@ -652,7 +660,8 @@
   "MainAbout.dc.html",
   "MainAboutDark.dc.html",
   "PlayerVideoInfo.dc.html",
-  "PlayerVideoInfoDark.dc.html"
+  "PlayerVideoInfoDark.dc.html",
+  "PlayerVideoInfoRtx.dc.html"
  ],
  "notes": {
   "rowL": {

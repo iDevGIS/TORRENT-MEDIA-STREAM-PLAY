@@ -14,6 +14,9 @@ Item {
     // Dev aid for screenshots (P2PSTREAM_DEV_SHOW): open one menu or the info panel.
     function devShow(what) {
         controlsShown = true
+        if (what.indexOf(",") > 0) { for (const w of what.split(",")) devShow(w); return }
+        if (what === "hdr") { backend.hdrOutput = !backend.hdrOutput; return }     // switch HDR mode while playing
+        if (what === "full") { toggleFull(); return }
         if (what === "cast") { openCast(); return }
         if (what === "episodes") { openEpisodes(); return }
         if (what === "upnext") { upNext.start(); return }
@@ -32,6 +35,8 @@ Item {
     property bool controlsShown: true
     readonly property var cur: backend.current
     readonly property bool ready: backend.phase === "ready"
+    // menus over the video: in HDR mode they need windows of their own to show above the native video
+    readonly property int popupKind: video.nativeActive ? Popup.Window : Popup.Item
 
     function saveAndStop() {
         if (casting) { const p = caster.stop(); if (p > 1) video.seekTo(p) }
@@ -346,6 +351,11 @@ Item {
             upscale: backend.upscale
             smoothMotion: backend.smoothMotion
             leveling: backend.autoVolume
+            // HDR / RTX mode: mpv in a native HDR window (not while casting: the TV plays then)
+            nativeOutput: backend.hdrOutput && !player.casting
+            overlay: stageOverlay
+            rtxUpscale: backend.rtxUpscale
+            rtxHdr: backend.rtxHdr
             onFileLoaded: {
                 for (const s of backend.subtitleFiles()) video.addSubtitle(s)
                 if (backend.resumeAt > 5) video.seekTo(backend.resumeAt)
@@ -355,303 +365,325 @@ Item {
             onEndReached: if (!player.casting && (player.cur.nextEpisode ?? -1) >= 0) upNext.start()
         }
 
-        MouseArea {
+        // Everything over the video. In HDR mode the video is a native window that nothing in this window can
+        // cover, so this layer moves into stageOverlay, a transparent window MpvVideo keeps over the stage.
+        Item {
+            id: stageUi
+            parent: video.nativeActive ? stageOverlay.contentItem : stage
             anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: player.full && !player.controlsShown ? Qt.BlankCursor : Qt.ArrowCursor
-            onPositionChanged: player.poke()
-            onClicked: { player.poke(); if (player.ready && !player.casting) video.togglePause() }
-            onDoubleClicked: player.toggleFull()
-        }
 
-        // Waiting for metadata / the first pieces
-        Column {
-            anchors.centerIn: parent
-            spacing: 16
-            visible: !player.ready
-            BusyIndicator {
-                anchors.horizontalCenter: parent.horizontalCenter
-                running: parent.visible && backend.phase !== "error" && player.cur.state !== "full"
-                palette.dark: "#8B93FF"
+            MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: player.full && !player.controlsShown ? Qt.BlankCursor : Qt.ArrowCursor
+                onPositionChanged: player.poke()
+                onPressed: if (video.nativeActive) player.appWindow.requestActivate()   // the overlay never takes focus
+                onClicked: { player.poke(); if (player.ready && !player.casting) video.togglePause() }
+                onDoubleClicked: player.toggleFull()
             }
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: player.cur.state === "full" ? qsTr("Storage limit reached")
-                    : backend.phase === "metadata" ? qsTr("Looking for peers who have this video…")
-                    : backend.phase === "error" ? qsTr("This video can’t be played.")
-                    : qsTr("Getting the start of the video…")
-                font.family: Theme.font; font.pixelSize: 17; font.weight: Font.DemiBold; color: "#ECEEF2"
-            }
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: Math.min(460, stage.width - 48)
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.Wrap
-                text: player.cur.state === "full"
-                      ? qsTr("Downloads are paused. Remove videos you’ve finished, or raise the limit.")
-                      : backend.phase === "metadata"
-                      ? qsTr("Make sure at least one computer that has it is online.")
-                      : qsTr("Playback starts in a moment. The rest keeps downloading while you watch.")
-                font.family: Theme.font; font.pixelSize: 13; color: "#9AA3B2"
-            }
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                visible: player.cur.state !== "full"
-                text: qsTr("%n peer(s)", "", player.cur.peers || 0) + " · ↓ " + Theme.rate(player.cur.down || 0)
-                font.family: Theme.mono; font.pixelSize: 12; color: "#8A93A3"
-            }
-            AppButton {
-                anchors.horizontalCenter: parent.horizontalCenter
-                visible: player.cur.state === "full"
-                kind: "primary"; compact: true; iconName: "folder"
-                text: qsTr("Storage settings")
-                onClicked: { player.leave(); player.appWindow.openStorage() }
-            }
-        }
 
-        // Seeking into a part that isn't downloaded yet
-        Rectangle {
-            anchors.centerIn: parent
-            visible: player.ready && video.buffering && !player.casting
-            implicitWidth: bufRow.implicitWidth + 32
-            height: 44; radius: 22
-            color: Qt.rgba(0.07, 0.08, 0.1, 0.85)
-            Row {
-                id: bufRow
-                anchors.centerIn: parent
-                spacing: 10
-                BusyIndicator { width: 22; height: 22; running: parent.parent.visible; anchors.verticalCenter: parent.verticalCenter }
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: player.cur.state === "full" ? qsTr("Storage limit reached") : qsTr("Loading this part first…")
-                    font.family: Theme.font; font.pixelSize: 14; color: "white"
-                }
-            }
-        }
-
-        // Big play button while paused
-        Rectangle {
-            anchors.centerIn: parent
-            visible: player.ready && video.paused && !video.buffering && !player.casting
-            width: 84; height: 84; radius: 42
-            color: Theme.primary
-            Icon { anchors.centerIn: parent; anchors.horizontalCenterOffset: 3; name: "play"; filled: true; size: 34; color: "white" }
-        }
-
-        // Casting: what the TV is doing (design board "Playing on TV")
-        Rectangle {
-            anchors.fill: parent
-            visible: player.casting
-            color: "#050608"
-            MouseArea { anchors.fill: parent }      // the video underneath is paused; clicks stay here
+            // Waiting for metadata / the first pieces
             Column {
                 anchors.centerIn: parent
-                width: Math.min(480, parent.width - 48)
-                spacing: 14
-                Rectangle {
+                spacing: 16
+                visible: !player.ready
+                BusyIndicator {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    width: 96; height: 96; radius: 28
-                    color: "#1A1E27"; border.color: "#2A2F3A"
-                    Icon { anchors.centerIn: parent; name: "tv"; size: 48; stroke: 1.6; color: "#8B93FF" }
-                    BusyIndicator {
-                        anchors.centerIn: parent; width: 120; height: 120
-                        running: visible
-                        visible: ["connecting", "buffering"].indexOf(caster.state) >= 0
-                        palette.dark: "#8B93FF"
-                    }
+                    running: parent.visible && backend.phase !== "error" && player.cur.state !== "full"
+                    palette.dark: "#8B93FF"
                 }
                 Text {
-                    width: parent.width
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: player.cur.state === "full" ? qsTr("Storage limit reached")
+                        : backend.phase === "metadata" ? qsTr("Looking for peers who have this video…")
+                        : backend.phase === "error" ? qsTr("This video can’t be played.")
+                        : qsTr("Getting the start of the video…")
+                    font.family: Theme.font; font.pixelSize: 17; font.weight: Font.DemiBold; color: "#ECEEF2"
+                }
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: Math.min(460, stage.width - 48)
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
-                    text: caster.state === "connecting" ? qsTr("Connecting to %1…").arg(caster.deviceName)
-                        : caster.state === "pin" ? qsTr("Pair with %1").arg(caster.deviceName)
-                        : qsTr("Playing on %1").arg(caster.deviceName)
-                    font.family: Theme.font; font.pixelSize: 22; font.weight: Font.DemiBold; color: "#ECEEF2"
+                    text: player.cur.state === "full"
+                          ? qsTr("Downloads are paused. Remove videos you’ve finished, or raise the limit.")
+                          : backend.phase === "metadata"
+                          ? qsTr("Make sure at least one computer that has it is online.")
+                          : qsTr("Playback starts in a moment. The rest keeps downloading while you watch.")
+                    font.family: Theme.font; font.pixelSize: 13; color: "#9AA3B2"
                 }
-                // One-time AirPlay pairing: the TV shows a code
-                Column {
+                Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    visible: caster.state === "pin"
+                    visible: player.cur.state !== "full"
+                    text: qsTr("%n peer(s)", "", player.cur.peers || 0) + " · ↓ " + Theme.rate(player.cur.down || 0)
+                    font.family: Theme.mono; font.pixelSize: 12; color: "#8A93A3"
+                }
+                AppButton {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    visible: player.cur.state === "full"
+                    kind: "primary"; compact: true; iconName: "folder"
+                    text: qsTr("Storage settings")
+                    onClicked: { player.leave(); player.appWindow.openStorage() }
+                }
+            }
+
+            // Seeking into a part that isn't downloaded yet
+            Rectangle {
+                anchors.centerIn: parent
+                visible: player.ready && video.buffering && !player.casting
+                implicitWidth: bufRow.implicitWidth + 32
+                height: 44; radius: 22
+                color: Qt.rgba(0.07, 0.08, 0.1, 0.85)
+                Row {
+                    id: bufRow
+                    anchors.centerIn: parent
                     spacing: 10
+                    BusyIndicator { width: 22; height: 22; running: parent.parent.visible; anchors.verticalCenter: parent.verticalCenter }
                     Text {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: caster.error === "wrong_pin" ? qsTr("That code didn’t match. Type the new code on the TV.")
-                                                           : qsTr("Type the code shown on the TV.")
-                        font.family: Theme.font; font.pixelSize: 13; color: caster.error === "wrong_pin" ? "#FFB4A8" : "#A9B1BE"
-                    }
-                    Row {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        spacing: 8
-                        TextField {
-                            id: pinField
-                            width: 140; height: 40
-                            horizontalAlignment: TextInput.AlignHCenter
-                            font.family: Theme.mono; font.pixelSize: 18; font.letterSpacing: 4
-                            color: "#ECEEF2"
-                            placeholderText: "0000"
-                            placeholderTextColor: "#4D5563"
-                            inputMethodHints: Qt.ImhDigitsOnly
-                            validator: RegularExpressionValidator { regularExpression: /[0-9]{0,8}/ }
-                            background: Rectangle { radius: 10; color: "#1A1E27"; border.color: pinField.activeFocus ? "#8B93FF" : "#2A2F3A" }
-                            onAccepted: if (text.length >= 4) { caster.sendPin(text); text = "" }
-                            onVisibleChanged: if (visible) forceActiveFocus()
-                        }
-                        AppButton {
-                            text: qsTr("Pair")
-                            enabled: pinField.text.length >= 4
-                            onClicked: { caster.sendPin(pinField.text); pinField.text = "" }
-                        }
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: player.cur.state === "full" ? qsTr("Storage limit reached") : qsTr("Loading this part first…")
+                        font.family: Theme.font; font.pixelSize: 14; color: "white"
                     }
                 }
-                Text {
-                    width: parent.width
-                    visible: caster.state !== "pin"
-                    horizontalAlignment: Text.AlignHCenter
-                    wrapMode: Text.Wrap
-                    lineHeight: 1.3
-                    text: caster.state === "buffering" ? qsTr("The TV is loading the video. Parts that aren’t downloaded yet load first.")
-                        : qsTr("The TV pulls the video straight from this computer over Wi-Fi. Use the controls below as a remote. Keep the app open until you finish.")
-                    font.family: Theme.font; font.pixelSize: 13; color: "#A9B1BE"
-                }
-                Rectangle {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    visible: caster.state !== "pin" && caster.state !== "connecting"
-                    implicitWidth: chipText.implicitWidth + 24; height: 26; radius: 13
-                    color: "#1A1E27"; border.color: "#2A2F3A"
+            }
+
+            // Big play button while paused
+            Rectangle {
+                anchors.centerIn: parent
+                visible: player.ready && video.paused && !video.buffering && !player.casting
+                width: 84; height: 84; radius: 42
+                color: Theme.primary
+                Icon { anchors.centerIn: parent; anchors.horizontalCenterOffset: 3; name: "play"; filled: true; size: 34; color: "white" }
+            }
+
+            // Casting: what the TV is doing (design board "Playing on TV")
+            Rectangle {
+                anchors.fill: parent
+                visible: player.casting
+                color: "#050608"
+                MouseArea { anchors.fill: parent }      // the video underneath is paused; clicks stay here
+                Column {
+                    anchors.centerIn: parent
+                    width: Math.min(480, parent.width - 48)
+                    spacing: 14
+                    Rectangle {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: 96; height: 96; radius: 28
+                        color: "#1A1E27"; border.color: "#2A2F3A"
+                        Icon { anchors.centerIn: parent; name: "tv"; size: 48; stroke: 1.6; color: "#8B93FF" }
+                        BusyIndicator {
+                            anchors.centerIn: parent; width: 120; height: 120
+                            running: visible
+                            visible: ["connecting", "buffering"].indexOf(caster.state) >= 0
+                            palette.dark: "#8B93FF"
+                        }
+                    }
                     Text {
-                        id: chipText
-                        anchors.centerIn: parent
-                        text: player.castKindName(caster.kind) + " · "
-                              + (caster.subtitles ? qsTr("Subtitles: sent along")
-                                 : caster.kind === "airplay" ? qsTr("Subtitles: not supported") : qsTr("Subtitles: off"))
-                        font.family: Theme.font; font.pixelSize: 12; color: "#C9CED8"
+                        width: parent.width
+                        horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.Wrap
+                        text: caster.state === "connecting" ? qsTr("Connecting to %1…").arg(caster.deviceName)
+                            : caster.state === "pin" ? qsTr("Pair with %1").arg(caster.deviceName)
+                            : qsTr("Playing on %1").arg(caster.deviceName)
+                        font.family: Theme.font; font.pixelSize: 22; font.weight: Font.DemiBold; color: "#ECEEF2"
                     }
-                }
-                AbstractButton {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    implicitHeight: 40
-                    leftPadding: 16; rightPadding: 16
-                    hoverEnabled: true
-                    onClicked: player.stopCast()
-                    background: Rectangle { radius: 10; color: parent.hovered ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.06); border.color: Qt.rgba(1, 1, 1, 0.2) }
-                    contentItem: Item {
-                        implicitWidth: stopRow.implicitWidth
-                        implicitHeight: stopRow.implicitHeight
+                    // One-time AirPlay pairing: the TV shows a code
+                    Column {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        visible: caster.state === "pin"
+                        spacing: 10
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: caster.error === "wrong_pin" ? qsTr("That code didn’t match. Type the new code on the TV.")
+                                                               : qsTr("Type the code shown on the TV.")
+                            font.family: Theme.font; font.pixelSize: 13; color: caster.error === "wrong_pin" ? "#FFB4A8" : "#A9B1BE"
+                        }
                         Row {
-                            id: stopRow
-                            anchors.centerIn: parent
+                            anchors.horizontalCenter: parent.horizontalCenter
                             spacing: 8
-                            Rectangle { width: 11; height: 11; radius: 2; color: "#ECEEF2"; anchors.verticalCenter: parent.verticalCenter }
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: caster.state === "pin" ? qsTr("Cancel") : qsTr("Stop casting and play here")
-                                font.family: Theme.font; font.pixelSize: 13; color: "#ECEEF2"
+                            TextField {
+                                id: pinField
+                                width: 140; height: 40
+                                horizontalAlignment: TextInput.AlignHCenter
+                                font.family: Theme.mono; font.pixelSize: 18; font.letterSpacing: 4
+                                color: "#ECEEF2"
+                                placeholderText: "0000"
+                                placeholderTextColor: "#4D5563"
+                                inputMethodHints: Qt.ImhDigitsOnly
+                                validator: RegularExpressionValidator { regularExpression: /[0-9]{0,8}/ }
+                                background: Rectangle { radius: 10; color: "#1A1E27"; border.color: pinField.activeFocus ? "#8B93FF" : "#2A2F3A" }
+                                onAccepted: if (text.length >= 4) { caster.sendPin(text); text = "" }
+                                onVisibleChanged: if (visible) forceActiveFocus()
+                            }
+                            AppButton {
+                                text: qsTr("Pair")
+                                enabled: pinField.text.length >= 4
+                                onClicked: { caster.sendPin(pinField.text); pinField.text = "" }
+                            }
+                        }
+                    }
+                    Text {
+                        width: parent.width
+                        visible: caster.state !== "pin"
+                        horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.Wrap
+                        lineHeight: 1.3
+                        text: caster.state === "buffering" ? qsTr("The TV is loading the video. Parts that aren’t downloaded yet load first.")
+                            : qsTr("The TV pulls the video straight from this computer over Wi-Fi. Use the controls below as a remote. Keep the app open until you finish.")
+                        font.family: Theme.font; font.pixelSize: 13; color: "#A9B1BE"
+                    }
+                    Rectangle {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        visible: caster.state !== "pin" && caster.state !== "connecting"
+                        implicitWidth: chipText.implicitWidth + 24; height: 26; radius: 13
+                        color: "#1A1E27"; border.color: "#2A2F3A"
+                        Text {
+                            id: chipText
+                            anchors.centerIn: parent
+                            text: player.castKindName(caster.kind) + " · "
+                                  + (caster.subtitles ? qsTr("Subtitles: sent along")
+                                     : caster.kind === "airplay" ? qsTr("Subtitles: not supported") : qsTr("Subtitles: off"))
+                            font.family: Theme.font; font.pixelSize: 12; color: "#C9CED8"
+                        }
+                    }
+                    AbstractButton {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        implicitHeight: 40
+                        leftPadding: 16; rightPadding: 16
+                        hoverEnabled: true
+                        onClicked: player.stopCast()
+                        background: Rectangle { radius: 10; color: parent.hovered ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.06); border.color: Qt.rgba(1, 1, 1, 0.2) }
+                        contentItem: Item {
+                            implicitWidth: stopRow.implicitWidth
+                            implicitHeight: stopRow.implicitHeight
+                            Row {
+                                id: stopRow
+                                anchors.centerIn: parent
+                                spacing: 8
+                                Rectangle { width: 11; height: 11; radius: 2; color: "#ECEEF2"; anchors.verticalCenter: parent.verticalCenter }
+                                Text {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: caster.state === "pin" ? qsTr("Cancel") : qsTr("Stop casting and play here")
+                                    font.family: Theme.font; font.pixelSize: 13; color: "#ECEEF2"
+                                }
                             }
                         }
                     }
                 }
             }
-        }
 
-        // Video info (V): the picture's format and how it is shown, live
-        VideoInfoPanel {
-            visible: player.videoPanel && player.ready && !player.casting
-            anchors { left: parent.left; top: parent.top; margins: 16 }
-            mpv: video
-            upscaleLabel: player.upscaleName(backend.upscale)
-            onClosed: player.videoPanel = false
-        }
-
-        // Up next: an episode ended and the series has another one (design board "Up next")
-        Rectangle {
-            id: upNext
-            property int remaining: 0
-            readonly property int seconds: 8
-            function start() { remaining = seconds; visible = true; upNextTimer.restart() }
-            function cancel() { visible = false; upNextTimer.stop() }
-            visible: false
-            anchors { right: parent.right; bottom: parent.bottom; margins: 24 }
-            width: 340
-            height: upCol.implicitHeight + 32
-            radius: 16
-            color: Qt.rgba(0.07, 0.08, 0.1, 0.92)
-            border.color: Qt.rgba(1, 1, 1, 0.12)
-            Timer {
-                id: upNextTimer
-                interval: 1000; repeat: true
-                onTriggered: if (--upNext.remaining <= 0) { stop(); player.playEpisode(player.cur.nextEpisode) }
+            // Video info (V): the picture's format and how it is shown, live
+            VideoInfoPanel {
+                visible: player.videoPanel && player.ready && !player.casting
+                anchors { left: parent.left; top: parent.top; margins: 16 }
+                mpv: video
+                upscaleLabel: player.upscaleName(backend.upscale)
+                onClosed: player.videoPanel = false
             }
-            ColumnLayout {
-                id: upCol
-                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 16 }
-                spacing: 6
-                Text {
-                    text: qsTr("Up next in %n second(s)", "", upNext.remaining)
-                    font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: "#8B93FF"
-                    font.features: { "tnum": 1 }
+
+            // Up next: an episode ended and the series has another one (design board "Up next")
+            Rectangle {
+                id: upNext
+                property int remaining: 0
+                readonly property int seconds: 8
+                function start() { remaining = seconds; visible = true; upNextTimer.restart() }
+                function cancel() { visible = false; upNextTimer.stop() }
+                visible: false
+                anchors { right: parent.right; bottom: parent.bottom; margins: 24 }
+                width: 340
+                height: upCol.implicitHeight + 32
+                radius: 16
+                color: Qt.rgba(0.07, 0.08, 0.1, 0.92)
+                border.color: Qt.rgba(1, 1, 1, 0.12)
+                Timer {
+                    id: upNextTimer
+                    interval: 1000; repeat: true
+                    onTriggered: if (--upNext.remaining <= 0) { stop(); player.playEpisode(player.cur.nextEpisode) }
                 }
-                Text {
-                    Layout.fillWidth: true
-                    text: qsTr("Episode %1").arg((player.cur.episodeNo || 0) + 1)
-                    font.family: Theme.font; font.pixelSize: 16; font.weight: Font.DemiBold; color: "#ECEEF2"
-                    elide: Text.ElideRight
-                }
-                Text {
-                    Layout.fillWidth: true
-                    text: player.cur.nextName || ""
-                    font.family: Theme.font; font.pixelSize: 12; color: "#A9B1BE"
-                    elide: Text.ElideMiddle
-                }
-                Rectangle {
-                    Layout.fillWidth: true; Layout.topMargin: 2
-                    height: 3; radius: 2; color: Qt.rgba(1, 1, 1, 0.15)
+                ColumnLayout {
+                    id: upCol
+                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 16 }
+                    spacing: 6
+                    Text {
+                        text: qsTr("Up next in %n second(s)", "", upNext.remaining)
+                        font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: "#8B93FF"
+                        font.features: { "tnum": 1 }
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: qsTr("Episode %1").arg((player.cur.episodeNo || 0) + 1)
+                        font.family: Theme.font; font.pixelSize: 16; font.weight: Font.DemiBold; color: "#ECEEF2"
+                        elide: Text.ElideRight
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: player.cur.nextName || ""
+                        font.family: Theme.font; font.pixelSize: 12; color: "#A9B1BE"
+                        elide: Text.ElideMiddle
+                    }
                     Rectangle {
-                        height: parent.height; radius: 2; color: "#8B93FF"
-                        width: parent.width * (1 - upNext.remaining / upNext.seconds)
-                        Behavior on width { NumberAnimation { duration: 1000 } }
+                        Layout.fillWidth: true; Layout.topMargin: 2
+                        height: 3; radius: 2; color: Qt.rgba(1, 1, 1, 0.15)
+                        Rectangle {
+                            height: parent.height; radius: 2; color: "#8B93FF"
+                            width: parent.width * (1 - upNext.remaining / upNext.seconds)
+                            Behavior on width { NumberAnimation { duration: 1000 } }
+                        }
+                    }
+                    RowLayout {
+                        Layout.topMargin: 8
+                        spacing: 8
+                        AppButton { compact: true; iconName: "skipNext"; text: qsTr("Play now"); onClicked: player.playEpisode(player.cur.nextEpisode) }
+                        AppButton { kind: "ghost"; compact: true; text: qsTr("Cancel"); ink: "#ECEEF2"; onClicked: upNext.cancel() }
                     }
                 }
-                RowLayout {
-                    Layout.topMargin: 8
-                    spacing: 8
-                    AppButton { compact: true; iconName: "skipNext"; text: qsTr("Play now"); onClicked: player.playEpisode(player.cur.nextEpisode) }
-                    AppButton { kind: "ghost"; compact: true; text: qsTr("Cancel"); ink: "#ECEEF2"; onClicked: upNext.cancel() }
+            }
+
+            Text {
+                id: errorText
+                visible: text !== ""
+                anchors { bottom: parent.bottom; horizontalCenter: parent.horizontalCenter; bottomMargin: 20 }
+                color: "#FFB4A8"
+                font.family: Theme.font; font.pixelSize: 13
+            }
+
+            // Title over the video in fullscreen
+            Rectangle {
+                visible: player.full && player.controlsShown
+                anchors { left: parent.left; right: parent.right; top: parent.top }
+                height: 72
+                gradient: Gradient {
+                    GradientStop { position: 0; color: Qt.rgba(0, 0, 0, 0.6) }
+                    GradientStop { position: 1; color: "transparent" }
+                }
+                Text {
+                    anchors { left: parent.left; top: parent.top; margins: 22 }
+                    text: (player.cur.name || "") + (player.series ? "  ·  " + player.episodeLabel() : "")
+                    font.family: Theme.font; font.pixelSize: 16; font.weight: Font.DemiBold; color: "white"
                 }
             }
         }
+    }
 
-        Text {
-            id: errorText
-            visible: text !== ""
-            anchors { bottom: parent.bottom; horizontalCenter: parent.horizontalCenter; bottomMargin: 20 }
-            color: "#FFB4A8"
-            font.family: Theme.font; font.pixelSize: 13
-        }
-
-        // Title over the video in fullscreen
-        Rectangle {
-            visible: player.full && player.controlsShown
-            anchors { left: parent.left; right: parent.right; top: parent.top }
-            height: 72
-            gradient: Gradient {
-                GradientStop { position: 0; color: Qt.rgba(0, 0, 0, 0.6) }
-                GradientStop { position: 1; color: "transparent" }
-            }
-            Text {
-                anchors { left: parent.left; top: parent.top; margins: 22 }
-                text: (player.cur.name || "") + (player.series ? "  ·  " + player.episodeLabel() : "")
-                font.family: Theme.font; font.pixelSize: 16; font.weight: Font.DemiBold; color: "white"
-            }
-        }
+    // HDR mode: the transparent window over the native video. MpvVideo places and shows it; it never takes the
+    // keyboard focus, so the shortcuts stay with the app window.
+    Window {
+        id: stageOverlay
+        transientParent: player.appWindow
+        flags: Qt.Tool | Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus | Qt.NoDropShadowWindowHint
+        color: "transparent"
+        visible: false
     }
 
     // ------------------------------------------------------------------ controls
     Rectangle {
         id: controls
+        // fullscreen floats the controls over the video: in HDR mode that is the overlay window
+        parent: video.nativeActive && player.full ? stageOverlay.contentItem : player
+        z: 1
         anchors {
             left: parent.left
-            right: drawerPane.visible ? drawerPane.left : parent.right
+            right: parent === player && drawerPane.visible ? drawerPane.left : parent.right
             bottom: parent.bottom
             margins: player.full ? 24 : 0
         }
@@ -1022,6 +1054,7 @@ Item {
     }
     StyledMenu {
         id: speedMenu
+        popupType: player.popupKind
         Repeater {
             model: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
             StyledMenuItem {
@@ -1051,6 +1084,7 @@ Item {
     }
     StyledMenu {
         id: picMenu
+        popupType: player.popupKind
         width: 360
         MenuHeader { text: qsTr("Upscaling") }
         Repeater {
@@ -1074,6 +1108,39 @@ Item {
             onTriggered: player.videoPanel = !player.videoPanel
         }
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
+        MenuHeader { text: qsTr("HDR and RTX") }
+        StyledMenuItem {
+            text: qsTr("HDR output")
+            hint: "H"
+            checkable: true
+            checked: backend.hdrOutput
+            onTriggered: backend.hdrOutput = !backend.hdrOutput
+        }
+        StyledMenuItem {
+            text: qsTr("RTX Video Super Resolution")
+            hint: video.rtxGpu ? "" : qsTr("needs an RTX card")
+            checkable: true
+            checked: backend.rtxUpscale
+            enabled: !!video.rtxGpu && backend.hdrOutput
+            onTriggered: backend.rtxUpscale = !backend.rtxUpscale
+        }
+        StyledMenuItem {
+            text: qsTr("RTX Video HDR")
+            hint: video.rtxGpu ? qsTr("SDR to HDR") : qsTr("needs an RTX card")
+            checkable: true
+            checked: backend.rtxHdr
+            enabled: !!video.rtxGpu && backend.hdrOutput
+            onTriggered: backend.rtxHdr = !backend.rtxHdr
+        }
+        Text {
+            width: 340
+            leftPadding: 10; rightPadding: 10; topPadding: 4; bottomPadding: 6
+            wrapMode: Text.Wrap
+            font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
+            lineHeight: 1.25
+            text: qsTr("HDR output sends HDR videos to the screen in HDR. Turn on HDR in Windows display settings first. The RTX options need HDR output and an NVIDIA RTX graphics card.")
+        }
+        MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         MenuHeader { text: qsTr("Motion") }
         StyledMenuItem {
             text: qsTr("Smooth motion")
@@ -1095,6 +1162,7 @@ Item {
 
     StyledMenu {
         id: subMenu
+        popupType: player.popupKind
         width: 280
         StyledMenuItem {
             text: qsTr("Off")
@@ -1127,6 +1195,7 @@ Item {
 
     StyledMenu {
         id: audioMenu
+        popupType: player.popupKind
         width: 330
         Instantiator {
             model: player.tracks("audio")
@@ -1164,6 +1233,7 @@ Item {
 
     StyledMenu {
         id: moreMenu
+        popupType: player.popupKind
         width: 280
         StyledMenuItem {
             iconName: "camera"; text: qsTr("Take a snapshot"); hint: "Shift+S"
@@ -1177,6 +1247,7 @@ Item {
     // Cast to TV (design board "Cast to TV menu")
     Popup {
         id: castPopup
+        popupType: player.popupKind
         parent: player
         width: 348
         y: controls.y - height - 8
@@ -1289,6 +1360,7 @@ Item {
     // Episodes (design board "Episodes")
     Popup {
         id: episodesPopup
+        popupType: player.popupKind
         parent: player
         width: 400
         height: Math.min(epList.contentHeight + 112, player.height - 140)
@@ -1434,6 +1506,7 @@ Item {
     Shortcut { sequence: "E"; enabled: player.series && !pinField.activeFocus; onActivated: player.openEpisodes() }
     Shortcut { sequence: "U"; onActivated: player.openPicture() }
     Shortcut { sequence: "V"; enabled: !pinField.activeFocus; onActivated: player.videoPanel = !player.videoPanel }
+    Shortcut { sequence: "H"; enabled: !pinField.activeFocus; onActivated: backend.hdrOutput = !backend.hdrOutput }
     Shortcut { sequences: [StandardKey.Back]; onActivated: player.leave() }
     Shortcut { sequence: "B"; enabled: !pinField.activeFocus; onActivated: backend.playerSidebar = !backend.playerSidebar }
 

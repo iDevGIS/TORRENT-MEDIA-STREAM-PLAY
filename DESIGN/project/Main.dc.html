@@ -318,7 +318,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
           <sc-for list="{{team}}" as="m" hint-placeholder-count="3">
             <div style="position: relative; border-radius: 16px; overflow: hidden; background: #12151C; border: 1px solid {{m.line}}; display: flex; flex-direction: column; box-shadow: 0 0 0 1px rgba(0,0,0,.2), 0 18px 40px -18px {{m.c2}}">
               <div style="position: relative; height: 170px; background: #1A1E27; overflow: hidden">
-                <img src="{{m.photo}}" alt="{{m.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block">
+                <img src="{{m.photo}}" alt="{{m.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center {{m.pos}}; display: block">
                 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(11,13,18,.95)), linear-gradient(135deg, {{m.tint}}, transparent 60%)"></div>
                 <div style="position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px)"></div>
                 <span style="position: absolute; left: 12px; top: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 700; color: #FFFFFF">{{m.no}}</span>
@@ -553,9 +553,9 @@ class Component extends DCLogic {
     const nextUpd = { none: 'none', latest: 'none', available: 'downloading', downloading: 'available', ready: 'none' }[st];
     // About (app: AboutDialog.qml): always dark, the team from the iDevGIS site
     const TEAM = [
-      { no: '01', photo: '/_blob/b81554568b0f16026a7cd9acf24dcb32', name: 'BudToZai', handle: '', github: 'iDevGIS', lead: true, code: 'SHOGUN', c1: '#FFC861', c2: '#FF7A3D', role: 'Founder & Project Lead', desc: 'Runs the whole show: product, code, releases and the community. Builds the AI agents that work alongside the team.', tags: ['AI Agent Engineering', 'Architecture', 'Product'] },
-      { no: '02', photo: '/_blob/0a30830bd16ef3581f1dd53e8dc0ae42', name: 'Top', handle: 'KrisanathepB', github: 'theidentify', lead: false, code: 'NETCODE RONIN', c1: '#5AD1FF', c2: '#00A7FF', role: 'Performance Tuning', desc: 'Chases every millisecond: streaming, buffering and playback, until a video starts the moment you press play.', tags: ['Performance Tuning', 'Profiling', 'Frame pacing', 'GPU'] },
-      { no: '03', photo: '/_blob/96224fe3b0dd3ecc563a5c018fd3c303', name: 'Soda', handle: '', github: 'solillumina', lead: false, code: 'CODE SENSEI', c1: '#FF9BD0', c2: '#B26BFF', role: 'Code Quality & Standards', desc: 'Keeps the source clean and consistent: the coding standards, reviews and rules every change has to pass.', tags: ['Code Standards', 'Code Review', 'Refactoring'] }
+      { no: '01', photo: '/_blob/b81554568b0f16026a7cd9acf24dcb32', pos: '22%', name: 'BudToZai', handle: '', github: 'iDevGIS', lead: true, code: 'SHOGUN', c1: '#FFC861', c2: '#FF7A3D', role: 'Founder & Project Lead', desc: 'Runs the whole show: product, code, releases and the community. Builds the AI agents that work alongside the team.', tags: ['AI Agent Engineering', 'Architecture', 'Product'] },
+      { no: '02', photo: '/_blob/0a30830bd16ef3581f1dd53e8dc0ae42', pos: '22%', name: 'Top', handle: 'KrisanathepB', github: 'theidentify', lead: false, code: 'NETCODE RONIN', c1: '#5AD1FF', c2: '#00A7FF', role: 'Performance Tuning', desc: 'Chases every millisecond: streaming, buffering and playback, until a video starts the moment you press play.', tags: ['Performance Tuning', 'Profiling', 'Frame pacing', 'GPU'] },
+      { no: '03', photo: '/_blob/96224fe3b0dd3ecc563a5c018fd3c303', pos: '50%', name: 'Soda', handle: '', github: 'solillumina', lead: false, code: 'CODE SENSEI', c1: '#FF9BD0', c2: '#B26BFF', role: 'Code Quality & Standards', desc: 'Keeps the source clean and consistent: the coding standards, reviews and rules every change has to pass.', tags: ['Code Standards', 'Code Review', 'Refactoring'] }
     ];
     const isWhatsNew = dlg === 'whatsnew';
     const on = (yes) => ({ border: yes ? '2px solid ' + c.accent : '1px solid ' + c.line, bg: yes ? c.accentSoft : c.card, ink: yes ? c.link : c.text });

@@ -33,3 +33,18 @@ def test_resolution_classes_and_names():
     assert video.bit_depth("yuv420p10le") == 10 and video.bit_depth("yuv420p12le") == 12 and video.bit_depth("nv12") == 8
     assert video.decoder_name("nvdec") == "NVIDIA NVDEC" and video.decoder_name("d3d11va-copy") == "Direct3D 11"
     assert video.decoder_name("no") == "CPU"
+
+
+def test_rtx_filter_and_output():
+    # 1080p on a 4K screen doubles; 4K on 4K gains nothing; 480p on 4K stops at 4x
+    assert video.rtx_scale(1920, 1080, 3840, 2160) == 2.0
+    assert video.rtx_scale(3840, 2160, 3840, 2160) == 0.0 and video.rtx_scale(640, 480, 3840, 2160) == 4.0
+    assert video.rtx_filter(True, False, 2.0, "sdr") == "d3d11vpp=scale=2:scaling-mode=nvidia"
+    assert video.rtx_filter(True, True, 2.0, "sdr") == "d3d11vpp=scale=2:scaling-mode=nvidia:nvidia-true-hdr:format=x2bgr10"
+    assert video.rtx_filter(False, True, 2.0, "hdr") == ""        # already HDR
+    assert video.rtx_filter(True, False, 0.0, "sdr") == ""        # nothing to enlarge
+    assert video.output_kind(False, "hdr", "", False) == "tonemapped"
+    assert video.output_kind(True, "hdr", "pq", False) == "hdr"
+    assert video.output_kind(True, "sdr", "pq", True) == "rtxhdr"
+    assert video.output_kind(True, "hdr", "bt.1886", False) == "hdroff"
+    assert video.output_kind(True, "sdr", "bt.1886", False) == "sdr"
