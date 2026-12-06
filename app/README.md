@@ -1,4 +1,4 @@
-# TORRENT-MEDIA-STREAM-PLAY app (v1.7.1)
+# TORRENT-MEDIA-STREAM-PLAY app (v1.8.0)
 
 The **P2P Stream Play** desktop app for Windows (macOS coming soon). Open a video with a magnet link or a
 `.torrent` file, watch it while it downloads, and keep sharing it with other peers from the tray.
@@ -73,7 +73,7 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | `tests/test_engine.py` | Offline E2E: magnet-only join, Range reads mid-download, resume after restart, mpv seeking ahead |
 | `tests/test_cast.py` | Casting against a fake DLNA TV, subtitle conversion, the no-pull (firewall) error |
 | `tests/test_single.py` | A second start hands over its magnet to the running app |
-| `tests/test_episodes.py` | A torrent with several videos: episode order, only the watched and next episodes download, positions per episode |
+| `tests/test_episodes.py` | A torrent with several videos: episode order, only the watched and next episodes download, positions per episode; an album's tracks |
 | `tests/test_updater.py` | Updates against a fake GitHub: version order, release notes, the CHANGELOG sections for "What's new", a download that doesn't match its SHA-256 is thrown away, and the Updater's states |
 | `tests/test_video.py` | The picture's names: 4K HDR10 HEVC, Dolby Vision, HLG and SDR files, wide films, bit depths and decoders; the RTX Video filter and the HDR output states |
 | `tests/test_audio.py` | The sound panel: audio system and layout names (Atmos, DTS:X, 5.1.2), level parsing, and mpv's meter hearing a loud left and quiet right channel, Auto volume's filters and mpv evening out a quiet and a loud file, the Sound output list and mpv switching devices |
@@ -83,7 +83,7 @@ Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.re
 Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Stream Play`. `P2PSTREAM_PROFILE=<dir>` runs with a throwaway profile;
 `P2PSTREAM_SCREENSHOT=<png>` saves the window after `P2PSTREAM_SCREENSHOT_DELAY` ms and quits.
 
-## What the app does (1.7.1)
+## What the app does (1.8.0)
 
 - Library: paste a magnet (Enter, or "Open" pastes from the clipboard), open or drop a `.torrent`,
   cards with live status, filters, "Continue watching", right-click menu
@@ -96,6 +96,9 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
 - Episodes: a torrent with several videos (a series, a course) plays them in name order. Next episode (`N`/`P`),
   Episodes menu (`E`), "Up next" with an 8-second countdown, per-episode positions. Only the current and next
   episodes download; tick others in the details dialog.
+- Music: a torrent with no video plays its music files as tracks (track 1 first, straight on to the next, Tracks
+  list). A file with no picture shows the music visualizer (`MusicVisualizer.qml`): Spectrum, Waveform, Sine wave,
+  Ring or Terrain, from 16 bands measured by `audio.bands_filter`.
 - Picture quality (✨ button, `U`): upscaling Standard / Sharp (mpv `ewa_lanczossharp`) /
   AMD FSR / NVIDIA Image Scaling / AI super resolution (FSRCNNX); the last three are GLSL shaders
   shipped in `vendor/shaders/` (sources, licenses and how they were checked in its README). Smooth motion = mpv interpolation with

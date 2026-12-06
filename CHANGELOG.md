@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-07
+
 ### Added
 - **Music visualizer.** A file with no picture (music, or music with only a cover image) shows its sound live
   instead of a black screen, five ways: Spectrum, Waveform, Sine wave, Ring and Terrain. Pick one at the top of

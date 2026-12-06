@@ -7,7 +7,7 @@
 ; Keep this file UTF-8 with a BOM: Inno Setup needs it for the Thai, Japanese and Korean text.
 
 #ifndef AppVersion
-  #error Pass the version: ISCC /DAppVersion=1.7.1 installer.iss (tools/package.py does)
+  #error Pass the version: ISCC /DAppVersion=1.8.0 installer.iss (tools/package.py does)
 #endif
 #define AppName "TORRENT-MEDIA-STREAM-PLAY"
 #define AppExe "TORRENT-MEDIA-STREAM-PLAY.exe"
