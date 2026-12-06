@@ -48,6 +48,8 @@ class Tray(QObject):
         self.icon = QSystemTrayIcon(logo_icon(), self)
         self.menu = QMenu()
         self._hint_shown = False
+        self._message = ""            # what the last balloon was about: a click on "update" opens its dialog
+        self.icon.messageClicked.connect(self._message_clicked)
         if window is None:            # no QML window: the plain native menu
             self.icon.setContextMenu(self.menu)
         self.icon.activated.connect(self._activated)
@@ -172,15 +174,27 @@ class Tray(QObject):
                                  Q_ARG("QVariant", self._area(p)))
 
     def _finished(self, name: str):
+        self._message = ""
         self.icon.showMessage(QCoreApplication.translate("Tray","Video downloaded"),
                               QCoreApplication.translate("Tray","%1 is ready. Sharing it with others.").replace("%1", name),
                               QSystemTrayIcon.Information, 5000)
+
+    def update_found(self, version: str):
+        self._message = "update"
+        self.icon.showMessage(QCoreApplication.translate("Tray", "Update available"),
+                              QCoreApplication.translate("Tray", "Version %1 is ready. Click to see what’s new.")
+                              .replace("%1", version), QSystemTrayIcon.Information, 8000)
+
+    def _message_clicked(self):
+        if self._message == "update" and self.window is not None:
+            self._in_window("openUpdates")
 
     def window_hidden(self):
         """First time the window closes into the tray, say so."""
         if self._hint_shown:
             return
         self._hint_shown = True
+        self._message = ""
         self.icon.showMessage(DISPLAY_NAME, QCoreApplication.translate("Tray","Still sharing videos in the background. "
                                             "Right-click this icon to quit."),
                               QSystemTrayIcon.Information, 6000)

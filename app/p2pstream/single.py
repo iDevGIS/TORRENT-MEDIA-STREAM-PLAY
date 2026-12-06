@@ -46,6 +46,15 @@ def hold_mutex() -> None:
         _mutex = ctypes.windll.kernel32.CreateMutexW(None, False, MUTEX_NAME)
 
 
+def release_mutex() -> None:
+    """Let go of the mutex before this process ends (an update's Setup checks it)."""
+    global _mutex
+    if sys.platform == "win32" and _mutex is not None:
+        import ctypes
+        ctypes.windll.kernel32.CloseHandle(_mutex)
+        _mutex = None
+
+
 class Listener(QObject):
     """Receives what later starts hand over: a list of arguments (empty = just show the window)."""
     received = Signal(list)

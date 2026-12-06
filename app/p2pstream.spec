@@ -12,6 +12,8 @@ datas = [
     (os.path.join(APP, "p2pstream", "qml"), os.path.join("p2pstream", "qml")),
     (os.path.join(APP, "p2pstream", "i18n", "*.qm"), os.path.join("p2pstream", "i18n")),
     (os.path.join(APP, "vendor", "shaders"), os.path.join("vendor", "shaders")),
+    # "What's new" after an update reads the changelog (updater.notes_since)
+    (os.path.join(os.path.dirname(APP), "CHANGELOG.md"), "p2pstream"),
 ]
 binaries = collect_dynamic_libs("libtorrent")
 mpv_lib = "libmpv-2.dll" if is_win else "libmpv.2.dylib"

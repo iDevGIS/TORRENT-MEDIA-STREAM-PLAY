@@ -504,6 +504,38 @@
    "h": 800,
    "title": "01c Storage · dark",
    "is_interactive": true
+  },
+  "MainUpdate.dc.html": {
+   "x": 20400,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "01d Updates · a new version is available",
+   "is_interactive": true
+  },
+  "MainUpdateDark.dc.html": {
+   "x": 20400,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "01d Updates · ready to install (dark)",
+   "is_interactive": true
+  },
+  "MainWhatsNew.dc.html": {
+   "x": 21760,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "01e What’s new after an update",
+   "is_interactive": true
+  },
+  "MainWhatsNewDark.dc.html": {
+   "x": 21760,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "01e What’s new after an update (dark)",
+   "is_interactive": true
   }
  },
  "order": [

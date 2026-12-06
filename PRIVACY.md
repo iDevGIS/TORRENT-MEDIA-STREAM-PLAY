@@ -9,7 +9,8 @@ other computers can see **your IP address** and **which video you are downloadin
 ## 1. What we collect
 
 Nothing. The developers of P2P Stream Play do not run any server, and the app never sends data to us.
-It does not check for updates, report crashes or count usage.
+It does not report crashes or count usage. From version 1.4.0 it checks GitHub for updates once a day
+(see section 4, **Updates**); you can turn that off.
 
 ## 2. What the app stores on your computer
 
@@ -19,7 +20,8 @@ It does not check for updates, report crashes or count usage.
 | Thumbnails | `…\P2P Stream Play\thumbs\<id>.jpg` | One frame from each video you have played, shown on its library card. Deleted when you remove the video |
 | Resume data | `…\P2P Stream Play\resume\<id>.resume` | Download progress and the torrent's metadata, so a video restarts without the original `.torrent` file. It may also list the addresses of peers seen recently |
 | Log | `…\P2P Stream Play\p2pstream.log` | When the app starts, its version, and warnings and errors. These can include file paths and video names |
-| Settings | Registry: `HKEY_CURRENT_USER\Software\P2P Stream Play\P2P Stream Play` | Theme, language, picture modes, speed limits, the downloads folder and its space limit, whether closing the window keeps the app in the tray, and the pairing keys of AirPlay TVs you paired with (so they don't ask for a code again) |
+| Settings | Registry: `HKEY_CURRENT_USER\Software\P2P Stream Play\P2P Stream Play` | Theme, language, picture modes, speed limits, the downloads folder and its space limit, whether closing the window keeps the app in the tray, whether to check for updates (with when it last checked, the last version it told you about and the version that ran last, for "What's new"), and the pairing keys of AirPlay TVs you paired with (so they don't ask for a code again) |
+| Updates | `…\P2P Stream Play\updates\` | The Setup file of a new version while it downloads and until it is installed. Deleted at the next start |
 | Videos | `Videos\P2P Stream Play\` by default, or the folder you choose | The downloaded files, and any snapshots you take (`snapshot-<time>.png`) |
 | Installed app (Setup only) | `%LOCALAPPDATA%\Programs\TORRENT-MEDIA-STREAM-PLAY\` (or `Program Files` when installed for all users), a Start menu shortcut, and, if you keep that option, registry keys under `HKEY_CURRENT_USER\Software\Classes` that open `.torrent` files and magnet links with the app | The app itself. Uninstalling removes these, and only these |
 
@@ -49,7 +51,7 @@ being shared (until you pause or remove it, or quit the app):
 
 - **Peers** (other computers in the same swarm) connect to you directly. They see your IP address, the video
   you are downloading or sharing, which parts of it you have, and the app's name and version
-  (for example `P2P Stream Play/1.3.3`).
+  (for example `P2P Stream Play/1.4.0`).
 - **Trackers** named in the torrent, if any, receive your IP address, your port and the video's ID (the info-hash),
   plus how much you have downloaded and uploaded.
 - **The DHT** (a shared, public directory of peers) records that your IP address has this video.
@@ -75,11 +77,21 @@ one-time address. It cannot be reached from other computers.
   returns is stored in the settings (see section 2).
 - Nothing is sent to Google, Apple or any other service by the app; the TV talks to its maker as it always does.
 
+**Updates** (on by default; turn off **Check for updates automatically** under **Version · Updates** in the sidebar):
+
+- About 20 seconds after the app starts, and then once a day, it asks GitHub for the latest release
+  (`https://api.github.com/repos/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/latest`). GitHub sees your IP address
+  and the app's name and version (`TORRENT-MEDIA-STREAM-PLAY/1.4.0`). Nothing about your videos or library is sent.
+- Only when you choose **Update now** does it download the new Setup file from GitHub. It is checked against the size and
+  SHA-256 that GitHub lists for it, then run when you choose **Restart to update**.
+  [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to these requests.
+- **Check now** in the same place does one check by hand, even with the daily check turned off.
+
 If you do not want your IP address to be seen by others, use a VPN, or do not use BitTorrent.
 
 ## 5. Third parties
 
-The trackers, peers, DHT nodes and web seeds above are run by other people, not by us. They have their own
+The trackers, peers, DHT nodes and web seeds above are run by other people, not by us. GitHub (updates) is run by GitHub, Inc. They have their own
 practices, and we cannot control what they log. The app's components (libtorrent, libmpv, Qt, pychromecast, pyatv) run on your
 computer and do not send data anywhere other than what is described above.
 

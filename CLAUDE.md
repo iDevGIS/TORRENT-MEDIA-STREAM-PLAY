@@ -12,14 +12,14 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.3.3)
+## The app (`app/`, v1.4.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 19 passed
+python -m pytest -q              # must print 24 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -69,6 +69,20 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   keep seeding. A new folder (`set_download_dir`, setting `downloadDir`) uses `move_storage` and updates
   `save_path` on `storage_moved_alert`.
 - Run one libtorrent session per app, on port **6881**. The first run triggers a Windows Firewall prompt.
+
+## Updates (`app/p2pstream/updater.py`)
+The app checks `api.github.com/repos/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/latest` 20 s after start and then
+once a day (setting `checkUpdates`, on by default). PRIVACY.md describes exactly this request: change both together.
+- A release needs its `-windows-x64-setup.exe` asset: the app downloads it, checks the SHA-256 GitHub lists for it
+  (`digest`) and its size, and on **Restart to update** quits, lets go of the mutex, then runs it with
+  `/SILENT … /relaunch=1`. `installer.iss` starts the app again only when it sees `/relaunch=1`.
+- Only an installed copy (`unins000.exe` next to the exe) updates itself. Portable and dev runs open the release page.
+- The release body is shown as the notes, cut at `## Download`. **What's new** after an update reads the bundled
+  `CHANGELOG.md` (added to the exe in `p2pstream.spec`), so every release needs its CHANGELOG section.
+- Dev: `P2PSTREAM_UPDATE_URL=<url>` points the check at a fake release; `P2PSTREAM_DEV_OPEN=updates` or
+  `whatsnew:<old version>` opens the dialog for a screenshot.
+- Tests that run the Qt event loop must delete the Qt objects they made (`shiboken6.delete`): a leftover
+  listener or mpv view crashed later tests.
 
 ## Casting (`app/p2pstream/cast/`)
 `CastManager` (plain Python, threads) finds TVs and runs one session per cast on a worker thread; `caster.py`

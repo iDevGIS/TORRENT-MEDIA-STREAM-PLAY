@@ -7,6 +7,7 @@ Item {
     id: page
     signal openTorrentFile()
     signal openStorage()
+    signal openUpdates()
     property string filter: "all"
 
     function errorText(code) {
@@ -125,6 +126,48 @@ Item {
             NavItem { iconName: "publish"; text: qsTr("Share a video"); badge: qsTr("Soon"); enabled: false }
 
             Item { Layout.fillHeight: true }
+
+            // Update card: only while a new version is found, downloading or ready (click: the Updates dialog)
+            Rectangle {
+                id: updateCard
+                objectName: "updateCard"
+                readonly property string st: updater.state
+                visible: st === "available" || st === "downloading" || st === "ready"
+                Layout.fillWidth: true
+                Layout.bottomMargin: 6
+                implicitHeight: updRow.implicitHeight + 22
+                radius: 14
+                color: updHover.hovered ? Qt.lighter(Theme.accentSoft, Theme.dark ? 1.15 : 0.98) : Theme.accentSoft
+                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, updHover.hovered ? 0.7 : 0.35)
+                HoverHandler { id: updHover; cursorShape: Qt.PointingHandCursor }
+                TapHandler { onTapped: page.openUpdates() }
+                RowLayout {
+                    id: updRow
+                    anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 14; rightMargin: 12 }
+                    spacing: 10
+                    Icon { name: updateCard.st === "ready" ? "sparkle" : "update"; size: 16; color: Theme.accent }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 1
+                        Text {
+                            Layout.fillWidth: true
+                            text: updateCard.st === "ready" ? qsTr("Restart to update") : qsTr("Update available")
+                            elide: Text.ElideRight
+                            font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            text: updateCard.st === "downloading"
+                                  ? qsTr("Downloading %1%").arg(Math.floor(100 * updater.done / Math.max(1, updater.total)))
+                                  : qsTr("Version %1").arg(updater.version)
+                            elide: Text.ElideRight
+                            font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
+                            font.features: { "tnum": 1 }
+                        }
+                    }
+                    Icon { name: "chevron"; size: 14; color: Theme.accent }
+                }
+            }
 
             // Storage card (click: drive, folder and space limit)
             Rectangle {
@@ -283,6 +326,28 @@ Item {
                         }
                     }
                 }
+            }
+
+            // This version (click: Updates and what's new)
+            AbstractButton {
+                id: versionBtn
+                objectName: "versionButton"
+                Layout.fillWidth: true
+                Layout.topMargin: 2
+                implicitHeight: 26
+                hoverEnabled: true
+                onClicked: page.openUpdates()
+                Accessible.name: qsTr("Updates")
+                background: Item {}
+                contentItem: Text {
+                    text: qsTr("Version %1").arg(backend.version) + "  ·  " + qsTr("Updates")
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    font.family: Theme.font; font.pixelSize: 11
+                    font.underline: versionBtn.hovered
+                    color: versionBtn.hovered ? Theme.accent : Theme.faint
+                }
+                HoverHandler { cursorShape: Qt.PointingHandCursor }
             }
         }
     }
@@ -494,9 +559,10 @@ Item {
             Flow {
                 id: grid
                 Layout.fillWidth: true
-                spacing: 18
-                readonly property int cols: Math.max(1, Math.floor((width + spacing) / (230 + spacing)))
-                readonly property real cardW: (width - spacing * (cols - 1)) / cols
+                spacing: 16
+                // cards between 200 and 260 px wide; a wide window gets more columns, not bigger cards
+                readonly property int cols: Math.max(1, Math.floor((width + spacing) / (200 + spacing)))
+                readonly property real cardW: Math.min(260, (width - spacing * (cols - 1)) / cols)
                 Repeater {
                     model: cardIds
                     LessonCard {

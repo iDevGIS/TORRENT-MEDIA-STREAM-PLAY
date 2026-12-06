@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>P2P Stream Play — app menu</title>
+<title>TORRENT-MEDIA-STREAM-PLAY — app menu</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -159,7 +159,7 @@ class Component extends DCLogic {
         { d: I.link, label: 'Copy magnet link', key: 'Ctrl+Shift+C' },
         '-',
         { d: I.close, label: 'Close to tray (keeps sharing)', key: 'Ctrl+W' },
-        { d: I.quit, label: 'Quit P2P Stream Play', key: 'Ctrl+Q', danger: true }
+        { d: I.quit, label: 'Quit TORRENT-MEDIA-STREAM-PLAY', key: 'Ctrl+Q', danger: true }
       ],
       play: [
         { d: I.play, label: 'Play / Pause', key: 'Space' },
@@ -231,7 +231,7 @@ class Component extends DCLogic {
         { d: I.zoomUi, label: 'App text size', sub: 'uisize' }
       ],
       help: [
-        { d: I.help, label: 'How to use P2P Stream Play', key: 'F1' },
+        { d: I.help, label: 'How to use TORRENT-MEDIA-STREAM-PLAY', key: 'F1' },
         { d: I.share, label: 'Why keep sharing?' },
         { d: I.keyboard, label: 'Keyboard shortcuts', key: '?' },
         '-',
@@ -239,7 +239,7 @@ class Component extends DCLogic {
         { d: I.update, label: 'Check for updates' },
         { d: I.bug, label: 'Report a problem…' },
         '-',
-        { d: I.about, label: 'About P2P Stream Play' }
+        { d: I.about, label: 'About TORRENT-MEDIA-STREAM-PLAY' }
       ]
     };
     const r3 = (k, dflt, list, d) => list.map(([id, label]) => ({ d, label, ...radio(k, dflt, id) }));
@@ -286,7 +286,7 @@ class Component extends DCLogic {
       c, theme, open,
       onPlayer: (this.props.screen || 'player') === 'player',
       onMain: this.props.screen === 'main',
-      barLabel: this.props.screen === 'main' ? 'P2P Stream Play' : 'Video 3 — [Video title] · P2P Stream Play',
+      barLabel: this.props.screen === 'main' ? 'TORRENT-MEDIA-STREAM-PLAY' : 'Video 3 — [Video title] · TORRENT-MEDIA-STREAM-PLAY',
       openLabel: MENUBAR.find((m) => m[0] === open)[1],
       hits: MENUBAR.map(([id, label, w]) => ({ label, w, on: id === open, pick: () => this.setState({ open: id, sub: null }) })),
       menuLeft: left,

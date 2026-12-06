@@ -26,17 +26,15 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
 </style>
 </helmet>
 <div style="position: relative; width: 1280px; height: 800px; overflow: hidden; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: {{font}}" lang="{{lang}}">
-  <dc-import name="WindowBar" theme="{{theme}}" os="{{os}}" lang="{{lang}}" label="P2P Stream Play" hint-size="1280px,40px"></dc-import>
+  <dc-import name="WindowBar" theme="{{theme}}" os="{{os}}" lang="{{lang}}" label="TORRENT-MEDIA-STREAM-PLAY" hint-size="1280px,40px"></dc-import>
 
   <div style="flex: 1; min-height: 0; display: flex">
 
     <aside style="width: 248px; flex-shrink: 0; box-sizing: border-box; padding: 18px 14px 14px; background: {{c.side}}; border-right: 1px solid {{c.line}}; display: flex; flex-direction: column; gap: 2px" aria-label="{{t.menu}}">
       <div style="display: flex; align-items: center; gap: 12px; padding: 2px 8px 20px">
-        <span style="width: 38px; height: 38px; border-radius: 11px; background: {{c.primary}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: {{c.glowSm}}">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.logo}}"></path></svg>
-        </span>
+        <img src="{{logoSrc}}" width="42" height="42" alt="" aria-hidden="true" style="display: block; flex-shrink: 0; border-radius: 10px">
         <span style="display: flex; flex-direction: column; gap: 1px">
-          <strong style="font-size: 16px; font-weight: 800; letter-spacing: -0.3px">P2P Stream Play</strong>
+          <strong style="font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.15">TORRENT-MEDIA-<br>STREAM-PLAY</strong>
           <span style="font-size: 11px; color: {{c.dim}}">{{t.tagline}}</span>
         </span>
       </div>
@@ -60,6 +58,17 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
       </a>
 
       <span style="flex: 1"></span>
+
+      <sc-if value="{{updCard}}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="btn" onClick="{{openUpdates}}" style="margin-bottom: 8px; padding: 11px 12px 11px 14px; border-radius: 14px; background: {{c.accentSoft}}; border: 1px solid {{c.accentLine}}; display: flex; align-items: center; gap: 10px; color: {{c.text}}; font: inherit; text-align: left; cursor: pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{updCardIcon}}"></path></svg>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+            <strong style="font-size: 13px; font-weight: 600">{{updCardTitle}}</strong>
+            <span style="font-size: 11px; color: {{c.dim}}">{{updCardSub}}</span>
+          </span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+      </sc-if>
 
       <button type="button" class="btn" onClick="{{openStorage}}" title="{{storageDir}}" style="margin-bottom: 8px; padding: 12px 14px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadowSm}}; display: flex; flex-direction: column; gap: 8px; color: {{c.text}}; font: inherit; text-align: left; cursor: pointer">
         <span style="width: 100%; display: flex; align-items: center; gap: 8px">
@@ -106,6 +115,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
           </div>
         </sc-if>
       </div>
+      <button type="button" class="btn" onClick="{{openUpdates}}" style="margin-top: 2px; height: 26px; border: 0; background: transparent; color: {{c.faint}}; font: inherit; font-size: 11px; cursor: pointer">{{versionLine}}</button>
     </aside>
 
     <main style="flex: 1; min-width: 0; position: relative; box-sizing: border-box; padding: 24px 36px 28px; display: flex; flex-direction: column; gap: 24px" onDragOver="{{onDragOver}}" onDragLeave="{{onDragLeave}}" onDrop="{{onDrop}}">
@@ -178,9 +188,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
             </sc-for>
           </div>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 260px)); gap: 16px">
           <sc-for list="{{videos}}" as="l" hint-placeholder-count="4">
-            <a class="lcard" href="{{playerHref}}" style="display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: {{c.card}}; border: 1px solid {{c.line}}; color: {{c.text}}; text-decoration: none; box-shadow: {{c.shadowSm}}">
+            <a class="lcard" href="{{playerHref}}" style="display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: {{c.card}}; border: 1px solid {{c.line}}; color: {{c.text}}; text-decoration: none; box-shadow: {{c.shadowSm}}">
               <div style="position: relative; aspect-ratio: 16 / 9; background: {{l.tone}}; overflow: hidden">
                 <svg width="100%" height="100%" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" fill="none" stroke="{{l.ink}}" stroke-width=".7" stroke-linecap="round" opacity=".28" aria-hidden="true" style="position: absolute; inset: 0"><path d="{{motif}}"></path></svg>
                 <span style="position: absolute; left: 12px; bottom: 10px; font-size: 38px; font-weight: 800; line-height: .85; letter-spacing: -1.5px; color: {{l.ink}}">{{l.num}}</span>
@@ -188,8 +198,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
                 <span style="position: absolute; right: 10px; bottom: 10px; padding: 2px 7px; border-radius: 6px; background: rgba(10,12,16,.72); color: #FFFFFF; font-family: 'Geist Mono', monospace; font-size: 11px">{{l.dur}}</span>
                 <span style="position: absolute; left: 0; bottom: 0; height: 3px; width: {{l.watched}}%; background: {{c.accentBright}}"></span>
               </div>
-              <div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px">
-                <strong style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.title}}</strong>
+              <div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px">
+                <strong style="font-size: 13px; font-weight: 600; line-height: 1.35; height: 2.7em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical">{{l.title}}</strong>
                 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: {{l.chipInk}}">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{l.d}}"></path></svg>
                   {{l.status}}
@@ -212,6 +222,62 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
       </sc-if>
     </main>
   </div>
+
+  <sc-if value="{{updOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 10">
+      <div role="dialog" aria-modal="true" aria-label="{{t.updates}}" style="width: 580px; box-sizing: border-box; padding: 24px; border-radius: 20px; background: {{c.card2}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadow}}; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <img src="{{logoSrc}}" width="48" height="48" alt="" aria-hidden="true" style="display: block; flex-shrink: 0; border-radius: 10px">
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <strong style="font-size: {{updTitleSize}}; font-weight: 700">{{updTitle}}</strong>
+            <span style="font-size: 13px; color: {{c.dim}}">{{updSub}}</span>
+          </span>
+          <button type="button" class="btn" onClick="{{closeUpdates}}" aria-label="{{t.close}}" style="align-self: flex-start; width: 34px; height: 34px; border: 0; border-radius: 10px; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <sc-if value="{{updIsUpdates}}" hint-placeholder-val="{{ true }}">
+          <div style="padding: 14px 16px; border-radius: 14px; background: {{updBoxBg}}; border: 1px solid {{updBoxLine}}; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="width: 36px; height: 36px; border-radius: 10px; background: {{updIconBg}}; color: {{updIconInk}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{updIcon}}"></path></svg></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <strong style="font-size: 14px; font-weight: 600">{{updHead}}</strong>
+                <span style="font-size: 12px; color: {{c.dim}}; font-variant-numeric: tabular-nums">{{updNote}}</span>
+              </span>
+              <button type="button" class="btn" onClick="{{updAct}}" style="height: 36px; padding: 0 14px; border-radius: 10px; border: {{updBtnBorder}}; background: {{updBtnBg}}; color: {{updBtnInk}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{updBtnIcon}}"></path></svg>{{updBtn}}</button>
+            </div>
+            <sc-if value="{{updDownloading}}" hint-placeholder-val="{{ false }}">
+              <span style="height: 6px; border-radius: 3px; background: {{c.track}}; display: block"><span style="display: block; height: 100%; width: 42%; border-radius: 3px; background: {{c.accent}}"></span></span>
+            </sc-if>
+          </div>
+          <strong style="font-size: 13px; font-weight: 600; margin-bottom: -6px">{{updNotesTitle}}</strong>
+        </sc-if>
+        <div style="max-height: {{updNotesMax}}; overflow: auto; padding: 13px 14px; border-radius: 12px; background: {{c.card}}; border: 1px solid {{c.line}}; font-size: 13px; line-height: 1.55; color: {{c.dim}}">
+          <sc-for list="{{updNotes}}" as="nb" hint-placeholder-count="2">
+            <div style="margin-bottom: 10px">
+              <sc-if value="{{nb.ver}}" hint-placeholder-val="{{ false }}"><div style="font-weight: 700; color: {{c.text}}; margin-bottom: 4px">{{nb.ver}}</div></sc-if>
+              <div style="font-weight: 600; color: {{c.text}}">{{nb.head}}</div>
+              <sc-for list="{{nb.items}}" as="it" hint-placeholder-count="2">
+                <div style="display: flex; gap: 8px; padding-left: 10px"><span aria-hidden="true">•</span><span>{{it}}</span></div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{updIsUpdates}}" hint-placeholder-val="{{ true }}">
+          <button type="button" class="btn" role="switch" aria-checked="{{updAuto}}" onClick="{{toggleAuto}}" style="display: flex; gap: 12px; padding: 6px 0; border: 0; background: transparent; color: {{c.text}}; font: inherit; text-align: left; cursor: pointer">
+            <span style="position: relative; width: 36px; height: 20px; flex-shrink: 0; margin-top: 1px; border-radius: 10px; background: {{autoTrack}}"><span style="position: absolute; top: 2px; left: {{autoKnob}}; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+            <span style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 13px">{{t.autoCheck}}</span>
+              <span style="font-size: 12px; color: {{c.dim}}">{{t.autoNote}}</span>
+            </span>
+          </button>
+        </sc-if>
+        <div style="display: flex; align-items: center; gap: 8px">
+          <button type="button" class="btn" style="height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: {{c.text}}; font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.external}}"></path></svg>{{t.allReleases}}</button>
+          <span style="flex: 1"></span>
+          <button type="button" class="btn" onClick="{{closeUpdates}}" style="height: 36px; padding: 0 16px; border-radius: 10px; border: {{closeBorder}}; background: {{closeBg}}; color: {{closeInk}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{closeLabel}}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
 
   <sc-if value="{{storageOpen}}" hint-placeholder-val="{{ false }}">
     <div style="position: absolute; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 10">
@@ -266,7 +332,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"dropping":{"editor":"boolean","default":false},"lang":{"editor":"enum","options":["th","en","ja","ko","zh","vi","id"],"default":"en"},"langMenu":{"editor":"boolean","default":false},"dialog":{"editor":"enum","options":["none","storage"],"default":"none"},"$preview":{"width":1280,"height":800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"dropping":{"editor":"boolean","default":false},"lang":{"editor":"enum","options":["th","en","ja","ko","zh","vi","id"],"default":"en"},"langMenu":{"editor":"boolean","default":false},"dialog":{"editor":"enum","options":["none","storage","updates","whatsnew"],"default":"none"},"update":{"editor":"enum","options":["none","available","downloading","ready"],"default":"none"},"$preview":{"width":1280,"height":800}}'>
+// The app icon (app/p2pstream/qml/logo.svg), the same file as the window, tray and .exe icon.
+const LOGO_SRC = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MUEzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwRiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjJEM0VFIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNDcyQjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDNEI1RkQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QjVDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJodWIiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQTc4QkZBIiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBNzhCRkEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0E1RjNGQyIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzIyRDNFRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4OTFCMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMjUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMC40OCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjEiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2wiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2IiIHgxPSIwIiB5MT0iMCIgeDI9IjAuMyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0Y1RjNGRiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDNEI1RkQiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JpbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC4yIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC40NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnc2giIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2NvcmUiIGN4PSIwLjQiIGN5PSIwLjUiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNndykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDgiIHN0cm9rZS13aWR0aD0iNC41Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3JpbmcpIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAwIDIwMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDMyIDMyKSIvPjxjaXJjbGUgY3g9IjMyLjUzIiBjeT0iMzIiIHI9IjE3LjY1IiBmaWxsPSJ1cmwoI2h1YikiLz48cGF0aCBkPSJNMjcuNDAgMjQuMjBMNDMuNDAgMzMuODBMMjcuNDAgNDMuNDBaIiBmaWxsPSIjMDIwNjE3IiBmaWxsLW9wYWNpdHk9Ii41IiBzdHJva2U9IiMwMjA2MTciIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnY29yZSkiIHN0cm9rZT0idXJsKCNnY29yZSkiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnYikiIHN0cm9rZT0idXJsKCNnYikiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIzLjU1TDI4LjE2IDIyLjk4TDM4LjcyIDI5LjMxTDI3LjIwIDMyLjAwWiIgZmlsbD0idXJsKCNnc2gpIiBzdHJva2U9InVybCgjZ3NoKSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjcuMjAgMjIuNDBMNDMuMjAgMzIuMDBMMjcuMjAgNDEuNjBaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ3JpbSkiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSIyMi40MCIgcj0iNC4zMCIgZmlsbD0iI0E3OEJGQSIgZmlsbC1vcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSIyNy4yMCIgY3k9IjIyLjQwIiByPSIzLjQwIiBmaWxsPSJ1cmwoI25kKSIvPjxjaXJjbGUgY3g9IjI2LjE4IiBjeT0iMjEuMjEiIHI9IjEuMDkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0My4yMCIgY3k9IjMyLjAwIiByPSI0LjMwIiBmaWxsPSIjQTc4QkZBIiBmaWxsLW9wYWNpdHk9Ii4yNSIvPjxjaXJjbGUgY3g9IjQzLjIwIiBjeT0iMzIuMDAiIHI9IjMuNDAiIGZpbGw9InVybCgjbmQpIi8+PGNpcmNsZSBjeD0iNDIuMTgiIGN5PSIzMC44MSIgcj0iMS4wOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI3LjIwIiBjeT0iNDEuNjAiIHI9IjQuMzAiIGZpbGw9IiNBNzhCRkEiIGZpbGwtb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSI0MS42MCIgcj0iMy40MCIgZmlsbD0idXJsKCNuZCkiLz48Y2lyY2xlIGN4PSIyNi4xOCIgY3k9IjQwLjQxIiByPSIxLjA5IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZ2wpIi8+PHJlY3QgeD0iLjc1IiB5PSIuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+';
 const O = (cx, cy, r) => 'M' + (cx + r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 1 ' + (-2 * r) + ' 0a' + r + ' ' + r + ' 0 1 1 ' + (2 * r) + ' 0';
 const I = {
   logo: O(5, 12, 2.5) + O(19, 5, 2.5) + O(19, 19, 2.5) + 'M7.3 10.9 16.7 6.1M7.3 13.1l9.4 4.8M19 7.5v9',
@@ -286,7 +354,12 @@ const I = {
   recent: 'M3.5 12a8.5 8.5 0 1 0 2.8-6.3L3.5 8.3M3.5 4v4.3h4.3M12 7.5V12l3 2',
   alert: O(12, 12, 9) + 'M12 7.5v5.5M12 16.5h.01',
   folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
-  globe: O(12, 12, 9) + 'M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'
+  globe: O(12, 12, 9) + 'M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
+  update: 'M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2',
+  sparkle: 'M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9-4.9-1.9 4.9-1.9zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z',
+  check: 'M5 12.5l4.5 4.5L19 7',
+  external: 'M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4',
+  close: 'M6 6l12 12M18 6L6 18'
 };
 // Decorative network motif for thumbnails (nodes + links), in a 160x90 box.
 const MOTIF = 'M-5 70L30 48 62 62 96 30 128 44 170 14M30 48 40 12M62 62 70 100M96 30 112 -6M128 44 142 96M62 62 96 30'
@@ -303,13 +376,19 @@ const LANGS = [
 ];
 // UI strings for the main screen. The real app keeps these in Qt .ts files per language.
 const STR = {
-  en: { menu: 'Menu', tagline: 'Watch while it downloads', secLib: 'My library', navAll: 'All videos', navLoading: 'Downloading', navSharing: 'Sharing', navDone: 'Watched', secPublish: 'Publish', publish: 'Share a video', soon: 'Soon', online: 'Online', peers: '12 peers', settings: 'Settings', lang: 'Language', magnetLabel: 'Magnet link', cmdPh: 'Paste a magnet link, or drop a .torrent file…', open: 'Open', openFile: 'Open .torrent', bad: 'This isn’t a magnet link — it must start with magnet:?', resume: 'Continue watching', video: 'Video {n} — [Video title]', source: '[Series name] · [Creator name]', heroChip: '34% downloaded · Watch now, no waiting', watch: 'Resume', castTv: 'Cast to TV', more: 'More options', local: 'Videos on this computer', filter: 'Filter', fAll: 'All', fLoading: 'Downloading', fSharing: 'Sharing', fPaused: 'Paused', sLoading: 'Downloading 34% · Playable', sReady: 'Ready · Sharing with peers', sDone: 'Watched · Sharing', sPaused: 'Download paused', drop: 'Drop to open the video', dropSub: '.torrent files · Plays as soon as the start arrives', cancel: 'Cancel', storage: 'Storage', stNoLimit: 'No limit · {f} free on D:', stOf: '{u} of {l}', close: 'Close', saveTo: 'Save videos to', folder: 'Folder', browse: 'Browse…', freeOf: '{f} free of {t}', freeOn: '{f} free on {d}', moveHave: 'Move the videos I already have (18.4 GB)', moveNote: 'Otherwise they stay where they are, and only new videos go to the new folder. Moving between drives takes a while.', limit: 'Space limit', limitGb: 'Space limit in GB', usingNow: 'Using 18.4 GB now', noLimit: 'No limit', upTo: 'Up to', limitNote: 'When your videos reach the limit, downloads pause until you remove some or raise the limit. Videos you have keep playing and sharing.', save: 'Save' },
-  th: { menu: 'เมนู', tagline: 'ดูได้ระหว่างโหลด', secLib: 'คลังของฉัน', navAll: 'วิดีโอทั้งหมด', navLoading: 'กำลังโหลด', navSharing: 'แชร์อยู่', navDone: 'ดูจบแล้ว', secPublish: 'เผยแพร่', publish: 'แชร์วิดีโอ', soon: 'เร็ว ๆ นี้', online: 'ออนไลน์', peers: '12 เครื่อง', settings: 'ตั้งค่า', lang: 'ภาษา', magnetLabel: 'ลิงก์ magnet', cmdPh: 'วางลิงก์ magnet หรือลากไฟล์ .torrent มาวาง…', open: 'เปิด', openFile: 'เปิดไฟล์ .torrent', bad: 'ลิงก์นี้ยังไม่ใช่ magnet — ต้องขึ้นต้นด้วย magnet:?', resume: 'ดูต่อจากครั้งก่อน', video: 'วิดีโอ {n} — [ชื่อวิดีโอ]', source: '[ชื่อซีรีส์] · [ชื่อผู้สร้าง]', heroChip: 'โหลดแล้ว 34% · ดูได้เลย ไม่ต้องรอ', watch: 'ดูต่อ', castTv: 'ส่งไปทีวี', more: 'ตัวเลือกเพิ่มเติม', local: 'วิดีโอในเครื่องนี้', filter: 'กรอง', fAll: 'ทั้งหมด', fLoading: 'กำลังโหลด', fSharing: 'แชร์อยู่', fPaused: 'หยุดไว้', sLoading: 'กำลังโหลด 34% · ดูได้แล้ว', sReady: 'พร้อมดู · กำลังแชร์ต่อ', sDone: 'ดูจบแล้ว · แชร์อยู่', sPaused: 'หยุดโหลดไว้', drop: 'ปล่อยไฟล์เพื่อเปิดวิดีโอ', dropSub: 'รับไฟล์ .torrent · เริ่มเล่นได้ทันทีที่โหลดหัวไฟล์เสร็จ', cancel: 'ยกเลิก', storage: 'พื้นที่จัดเก็บ', stNoLimit: 'ไม่จำกัด · ว่าง {f} ในไดรฟ์ D:', stOf: '{u} จาก {l}', close: 'ปิด', saveTo: 'บันทึกวิดีโอไว้ที่', folder: 'โฟลเดอร์', browse: 'เลือกโฟลเดอร์…', freeOf: 'ว่าง {f} จาก {t}', freeOn: 'ว่าง {f} ในไดรฟ์ {d}', moveHave: 'ย้ายวิดีโอที่มีอยู่แล้วไปด้วย (18.4 GB)', moveNote: 'ถ้าไม่ย้าย วิดีโอเดิมจะอยู่ที่เดิม และเฉพาะวิดีโอใหม่จะไปที่โฟลเดอร์ใหม่ การย้ายข้ามไดรฟ์ใช้เวลาสักพัก', limit: 'จำกัดพื้นที่', limitGb: 'จำกัดพื้นที่ (GB)', usingNow: 'ตอนนี้ใช้ไป 18.4 GB', noLimit: 'ไม่จำกัด', upTo: 'ไม่เกิน', limitNote: 'เมื่อวิดีโอใช้พื้นที่ถึงขีดจำกัด การดาวน์โหลดจะหยุดชั่วคราวจนกว่าจะลบบางเรื่องออกหรือเพิ่มขีดจำกัด วิดีโอที่มีอยู่ยังเล่นและแชร์ได้ตามปกติ', save: 'บันทึก' },
-  ja: { menu: 'メニュー', tagline: 'ダウンロードしながら再生', secLib: 'マイライブラリ', navAll: 'すべての動画', navLoading: 'ダウンロード中', navSharing: '共有中', navDone: '視聴済み', secPublish: '公開', publish: '動画を共有', soon: '近日公開', online: 'オンライン', peers: '12 ピア', settings: '設定', lang: '言語', magnetLabel: 'magnet リンク', cmdPh: 'magnet リンクを貼り付けるか、.torrent ファイルをドロップ…', open: '開く', openFile: '.torrent を開く', bad: 'magnet リンクではありません — magnet:? で始まる必要があります', resume: '続きから見る', video: '動画 {n} — [動画タイトル]', source: '[シリーズ名] · [制作者名]', heroChip: '34% ダウンロード済み · 待たずに再生できます', watch: '続きを見る', castTv: 'テレビで再生', more: 'その他', local: 'このPCの動画', filter: '絞り込み', fAll: 'すべて', fLoading: 'ダウンロード中', fSharing: '共有中', fPaused: '一時停止', sLoading: 'ダウンロード中 34% · 再生可能', sReady: '視聴可能 · 共有中', sDone: '視聴済み · 共有中', sPaused: 'ダウンロード一時停止', drop: 'ドロップして動画を開く', dropSub: '.torrent ファイルに対応 · 先頭が届けばすぐ再生', cancel: 'キャンセル', storage: '保存先', stNoLimit: '上限なし · D: の空き {f}', stOf: '{l} 中 {u}' },
-  ko: { menu: '메뉴', tagline: '받으면서 바로 재생', secLib: '내 보관함', navAll: '모든 동영상', navLoading: '다운로드 중', navSharing: '공유 중', navDone: '시청 완료', secPublish: '게시', publish: '동영상 공유', soon: '곧 제공', online: '온라인', peers: '피어 12개', settings: '설정', lang: '언어', magnetLabel: 'magnet 링크', cmdPh: 'magnet 링크를 붙여넣거나 .torrent 파일을 끌어다 놓으세요…', open: '열기', openFile: '.torrent 열기', bad: 'magnet 링크가 아닙니다 — magnet:? 으로 시작해야 합니다', resume: '이어서 보기', video: '동영상 {n} — [동영상 제목]', source: '[시리즈 이름] · [제작자 이름]', heroChip: '34% 다운로드됨 · 기다리지 않고 바로 재생', watch: '이어서 보기', castTv: 'TV로 보내기', more: '더 보기', local: '이 PC의 동영상', filter: '필터', fAll: '전체', fLoading: '다운로드 중', fSharing: '공유 중', fPaused: '일시 정지', sLoading: '다운로드 중 34% · 재생 가능', sReady: '시청 가능 · 공유 중', sDone: '시청 완료 · 공유 중', sPaused: '다운로드 일시 정지', drop: '놓아서 동영상 열기', dropSub: '.torrent 파일 지원 · 앞부분만 받으면 바로 재생', cancel: '취소', storage: '저장 공간', stNoLimit: '제한 없음 · D:에 {f} 남음', stOf: '{l} 중 {u}' },
-  zh: { menu: '菜单', tagline: '边下边播', secLib: '我的资料库', navAll: '全部视频', navLoading: '下载中', navSharing: '分享中', navDone: '已看完', secPublish: '发布', publish: '分享视频', soon: '即将推出', online: '在线', peers: '12 个节点', settings: '设置', lang: '语言', magnetLabel: 'magnet 链接', cmdPh: '粘贴 magnet 链接，或拖入 .torrent 文件…', open: '打开', openFile: '打开 .torrent', bad: '这不是 magnet 链接 — 需以 magnet:? 开头', resume: '继续观看', video: '视频 {n} — [视频标题]', source: '[系列名称] · [创作者]', heroChip: '已下载 34% · 无需等待即可观看', watch: '继续观看', castTv: '投屏到电视', more: '更多选项', local: '本机视频', filter: '筛选', fAll: '全部', fLoading: '下载中', fSharing: '分享中', fPaused: '已暂停', sLoading: '下载中 34% · 可观看', sReady: '可观看 · 正在分享', sDone: '已看完 · 分享中', sPaused: '已暂停下载', drop: '松开以打开视频', dropSub: '支持 .torrent 文件 · 开头下载完即可播放', cancel: '取消', storage: '存储', stNoLimit: '不限制 · D: 可用 {f}', stOf: '{u} / {l}' },
-  vi: { menu: 'Menu', tagline: 'Vừa tải vừa xem', secLib: 'Thư viện của tôi', navAll: 'Tất cả video', navLoading: 'Đang tải', navSharing: 'Đang chia sẻ', navDone: 'Đã xem xong', secPublish: 'Phát hành', publish: 'Chia sẻ video', soon: 'Sắp có', online: 'Trực tuyến', peers: '12 peer', settings: 'Cài đặt', lang: 'Ngôn ngữ', magnetLabel: 'Liên kết magnet', cmdPh: 'Dán liên kết magnet hoặc thả tệp .torrent…', open: 'Mở', openFile: 'Mở tệp .torrent', bad: 'Đây chưa phải liên kết magnet — phải bắt đầu bằng magnet:?', resume: 'Xem tiếp', video: 'Video {n} — [Tên video]', source: '[Tên loạt video] · [Tên người tạo]', heroChip: 'Đã tải 34% · Xem ngay, không cần chờ', watch: 'Xem tiếp', castTv: 'Truyền lên TV', more: 'Tùy chọn khác', local: 'Video trên máy này', filter: 'Lọc', fAll: 'Tất cả', fLoading: 'Đang tải', fSharing: 'Đang chia sẻ', fPaused: 'Tạm dừng', sLoading: 'Đang tải 34% · Xem được', sReady: 'Sẵn sàng · Đang chia sẻ', sDone: 'Đã xem xong · Đang chia sẻ', sPaused: 'Đã tạm dừng tải', drop: 'Thả tệp để mở video', dropSub: 'Hỗ trợ tệp .torrent · Phát ngay khi tải xong phần đầu', cancel: 'Hủy', storage: 'Lưu trữ', stNoLimit: 'Không giới hạn · Còn trống {f} trên D:', stOf: '{u} / {l}' },
-  id: { menu: 'Menu', tagline: 'Tonton sambil mengunduh', secLib: 'Pustaka saya', navAll: 'Semua video', navLoading: 'Sedang diunduh', navSharing: 'Dibagikan', navDone: 'Selesai ditonton', secPublish: 'Publikasikan', publish: 'Bagikan video', soon: 'Segera', online: 'Online', peers: '12 peer', settings: 'Pengaturan', lang: 'Bahasa', magnetLabel: 'Tautan magnet', cmdPh: 'Tempel tautan magnet, atau seret file .torrent…', open: 'Buka', openFile: 'Buka .torrent', bad: 'Ini bukan tautan magnet — harus diawali magnet:?', resume: 'Lanjutkan menonton', video: 'Video {n} — [Judul video]', source: '[Nama seri] · [Nama kreator]', heroChip: 'Terunduh 34% · Tonton sekarang tanpa menunggu', watch: 'Lanjutkan', castTv: 'Kirim ke TV', more: 'Opsi lainnya', local: 'Video di komputer ini', filter: 'Saring', fAll: 'Semua', fLoading: 'Diunduh', fSharing: 'Dibagikan', fPaused: 'Dijeda', sLoading: 'Mengunduh 34% · Bisa ditonton', sReady: 'Siap ditonton · Dibagikan', sDone: 'Selesai · Dibagikan', sPaused: 'Unduhan dijeda', drop: 'Lepaskan untuk membuka video', dropSub: 'File .torrent · Langsung diputar setelah bagian awal terunduh', cancel: 'Batal', storage: 'Penyimpanan', stNoLimit: 'Tanpa batas · {f} kosong di D:', stOf: '{u} dari {l}' }
+  en: { menu: 'Menu', tagline: 'P2P Media Stream', secLib: 'My library', navAll: 'All videos', navLoading: 'Downloading', navSharing: 'Sharing', navDone: 'Watched', secPublish: 'Publish', publish: 'Share a video', soon: 'Soon', online: 'Online', peers: '12 peers', settings: 'Settings', lang: 'Language', magnetLabel: 'Magnet link', cmdPh: 'Paste a magnet link, or drop a .torrent file…', open: 'Open', openFile: 'Open .torrent', bad: 'This isn’t a magnet link — it must start with magnet:?', resume: 'Continue watching', video: 'Video {n} — [Video title]', source: '[Series name] · [Creator name]', heroChip: '34% downloaded · Watch now, no waiting', watch: 'Resume', castTv: 'Cast to TV', more: 'More options', local: 'Videos on this computer', filter: 'Filter', fAll: 'All', fLoading: 'Downloading', fSharing: 'Sharing', fPaused: 'Paused', sLoading: 'Downloading 34% · Playable', sReady: 'Ready · Sharing with peers', sDone: 'Watched · Sharing', sPaused: 'Download paused', drop: 'Drop to open the video', dropSub: '.torrent files · Plays as soon as the start arrives', cancel: 'Cancel', storage: 'Storage', stNoLimit: 'No limit · {f} free on D:', stOf: '{u} of {l}', close: 'Close', saveTo: 'Save videos to', folder: 'Folder', browse: 'Browse…', freeOf: '{f} free of {t}', freeOn: '{f} free on {d}', moveHave: 'Move the videos I already have (18.4 GB)', moveNote: 'Otherwise they stay where they are, and only new videos go to the new folder. Moving between drives takes a while.', limit: 'Space limit', limitGb: 'Space limit in GB', usingNow: 'Using 18.4 GB now', noLimit: 'No limit', upTo: 'Up to', limitNote: 'When your videos reach the limit, downloads pause until you remove some or raise the limit. Videos you have keep playing and sharing.', save: 'Save',
+    updates: 'Updates', version: 'Version {v}', updAvail: 'Update available', restart: 'Restart to update', dlPct: 'Downloading {p}%',
+    hAvail: 'Version {v} is available', hDl: 'Downloading version {v}…', hReady: 'Version {v} is ready to install', hLatest: 'You have the latest version',
+    nAvail: '{s} download. The app updates itself and opens again.', nDl: '{d} of {t}', nReady: 'The app closes, installs it and opens again. Your videos and where you stopped stay as they are.', nLatest: 'Checked today at 9:41',
+    updateNow: 'Update now', cancelDl: 'Cancel', checkNow: 'Check now', newIn: 'What’s new in {v}', newHere: 'What’s new in this version',
+    updatedTo: 'Updated to {v}', changed: 'Here’s what changed.', gotIt: 'Got it', allReleases: 'All releases',
+    autoCheck: 'Check for updates automatically', autoNote: 'Once a day the app asks GitHub for the latest version. GitHub sees your IP address, nothing else.' },
+  th: { menu: 'เมนู', tagline: 'P2P Media Stream', secLib: 'คลังของฉัน', navAll: 'วิดีโอทั้งหมด', navLoading: 'กำลังโหลด', navSharing: 'แชร์อยู่', navDone: 'ดูจบแล้ว', secPublish: 'เผยแพร่', publish: 'แชร์วิดีโอ', soon: 'เร็ว ๆ นี้', online: 'ออนไลน์', peers: '12 เครื่อง', settings: 'ตั้งค่า', lang: 'ภาษา', magnetLabel: 'ลิงก์ magnet', cmdPh: 'วางลิงก์ magnet หรือลากไฟล์ .torrent มาวาง…', open: 'เปิด', openFile: 'เปิดไฟล์ .torrent', bad: 'ลิงก์นี้ยังไม่ใช่ magnet — ต้องขึ้นต้นด้วย magnet:?', resume: 'ดูต่อจากครั้งก่อน', video: 'วิดีโอ {n} — [ชื่อวิดีโอ]', source: '[ชื่อซีรีส์] · [ชื่อผู้สร้าง]', heroChip: 'โหลดแล้ว 34% · ดูได้เลย ไม่ต้องรอ', watch: 'ดูต่อ', castTv: 'ส่งไปทีวี', more: 'ตัวเลือกเพิ่มเติม', local: 'วิดีโอในเครื่องนี้', filter: 'กรอง', fAll: 'ทั้งหมด', fLoading: 'กำลังโหลด', fSharing: 'แชร์อยู่', fPaused: 'หยุดไว้', sLoading: 'กำลังโหลด 34% · ดูได้แล้ว', sReady: 'พร้อมดู · กำลังแชร์ต่อ', sDone: 'ดูจบแล้ว · แชร์อยู่', sPaused: 'หยุดโหลดไว้', drop: 'ปล่อยไฟล์เพื่อเปิดวิดีโอ', dropSub: 'รับไฟล์ .torrent · เริ่มเล่นได้ทันทีที่โหลดหัวไฟล์เสร็จ', cancel: 'ยกเลิก', storage: 'พื้นที่จัดเก็บ', stNoLimit: 'ไม่จำกัด · ว่าง {f} ในไดรฟ์ D:', stOf: '{u} จาก {l}', close: 'ปิด', saveTo: 'บันทึกวิดีโอไว้ที่', folder: 'โฟลเดอร์', browse: 'เลือกโฟลเดอร์…', freeOf: 'ว่าง {f} จาก {t}', freeOn: 'ว่าง {f} ในไดรฟ์ {d}', moveHave: 'ย้ายวิดีโอที่มีอยู่แล้วไปด้วย (18.4 GB)', moveNote: 'ถ้าไม่ย้าย วิดีโอเดิมจะอยู่ที่เดิม และเฉพาะวิดีโอใหม่จะไปที่โฟลเดอร์ใหม่ การย้ายข้ามไดรฟ์ใช้เวลาสักพัก', limit: 'จำกัดพื้นที่', limitGb: 'จำกัดพื้นที่ (GB)', usingNow: 'ตอนนี้ใช้ไป 18.4 GB', noLimit: 'ไม่จำกัด', upTo: 'ไม่เกิน', limitNote: 'เมื่อวิดีโอใช้พื้นที่ถึงขีดจำกัด การดาวน์โหลดจะหยุดชั่วคราวจนกว่าจะลบบางเรื่องออกหรือเพิ่มขีดจำกัด วิดีโอที่มีอยู่ยังเล่นและแชร์ได้ตามปกติ', save: 'บันทึก' },
+  ja: { menu: 'メニュー', tagline: 'P2P Media Stream', secLib: 'マイライブラリ', navAll: 'すべての動画', navLoading: 'ダウンロード中', navSharing: '共有中', navDone: '視聴済み', secPublish: '公開', publish: '動画を共有', soon: '近日公開', online: 'オンライン', peers: '12 ピア', settings: '設定', lang: '言語', magnetLabel: 'magnet リンク', cmdPh: 'magnet リンクを貼り付けるか、.torrent ファイルをドロップ…', open: '開く', openFile: '.torrent を開く', bad: 'magnet リンクではありません — magnet:? で始まる必要があります', resume: '続きから見る', video: '動画 {n} — [動画タイトル]', source: '[シリーズ名] · [制作者名]', heroChip: '34% ダウンロード済み · 待たずに再生できます', watch: '続きを見る', castTv: 'テレビで再生', more: 'その他', local: 'このPCの動画', filter: '絞り込み', fAll: 'すべて', fLoading: 'ダウンロード中', fSharing: '共有中', fPaused: '一時停止', sLoading: 'ダウンロード中 34% · 再生可能', sReady: '視聴可能 · 共有中', sDone: '視聴済み · 共有中', sPaused: 'ダウンロード一時停止', drop: 'ドロップして動画を開く', dropSub: '.torrent ファイルに対応 · 先頭が届けばすぐ再生', cancel: 'キャンセル', storage: '保存先', stNoLimit: '上限なし · D: の空き {f}', stOf: '{l} 中 {u}' },
+  ko: { menu: '메뉴', tagline: 'P2P Media Stream', secLib: '내 보관함', navAll: '모든 동영상', navLoading: '다운로드 중', navSharing: '공유 중', navDone: '시청 완료', secPublish: '게시', publish: '동영상 공유', soon: '곧 제공', online: '온라인', peers: '피어 12개', settings: '설정', lang: '언어', magnetLabel: 'magnet 링크', cmdPh: 'magnet 링크를 붙여넣거나 .torrent 파일을 끌어다 놓으세요…', open: '열기', openFile: '.torrent 열기', bad: 'magnet 링크가 아닙니다 — magnet:? 으로 시작해야 합니다', resume: '이어서 보기', video: '동영상 {n} — [동영상 제목]', source: '[시리즈 이름] · [제작자 이름]', heroChip: '34% 다운로드됨 · 기다리지 않고 바로 재생', watch: '이어서 보기', castTv: 'TV로 보내기', more: '더 보기', local: '이 PC의 동영상', filter: '필터', fAll: '전체', fLoading: '다운로드 중', fSharing: '공유 중', fPaused: '일시 정지', sLoading: '다운로드 중 34% · 재생 가능', sReady: '시청 가능 · 공유 중', sDone: '시청 완료 · 공유 중', sPaused: '다운로드 일시 정지', drop: '놓아서 동영상 열기', dropSub: '.torrent 파일 지원 · 앞부분만 받으면 바로 재생', cancel: '취소', storage: '저장 공간', stNoLimit: '제한 없음 · D:에 {f} 남음', stOf: '{l} 중 {u}' },
+  zh: { menu: '菜单', tagline: 'P2P Media Stream', secLib: '我的资料库', navAll: '全部视频', navLoading: '下载中', navSharing: '分享中', navDone: '已看完', secPublish: '发布', publish: '分享视频', soon: '即将推出', online: '在线', peers: '12 个节点', settings: '设置', lang: '语言', magnetLabel: 'magnet 链接', cmdPh: '粘贴 magnet 链接，或拖入 .torrent 文件…', open: '打开', openFile: '打开 .torrent', bad: '这不是 magnet 链接 — 需以 magnet:? 开头', resume: '继续观看', video: '视频 {n} — [视频标题]', source: '[系列名称] · [创作者]', heroChip: '已下载 34% · 无需等待即可观看', watch: '继续观看', castTv: '投屏到电视', more: '更多选项', local: '本机视频', filter: '筛选', fAll: '全部', fLoading: '下载中', fSharing: '分享中', fPaused: '已暂停', sLoading: '下载中 34% · 可观看', sReady: '可观看 · 正在分享', sDone: '已看完 · 分享中', sPaused: '已暂停下载', drop: '松开以打开视频', dropSub: '支持 .torrent 文件 · 开头下载完即可播放', cancel: '取消', storage: '存储', stNoLimit: '不限制 · D: 可用 {f}', stOf: '{u} / {l}' },
+  vi: { menu: 'Menu', tagline: 'P2P Media Stream', secLib: 'Thư viện của tôi', navAll: 'Tất cả video', navLoading: 'Đang tải', navSharing: 'Đang chia sẻ', navDone: 'Đã xem xong', secPublish: 'Phát hành', publish: 'Chia sẻ video', soon: 'Sắp có', online: 'Trực tuyến', peers: '12 peer', settings: 'Cài đặt', lang: 'Ngôn ngữ', magnetLabel: 'Liên kết magnet', cmdPh: 'Dán liên kết magnet hoặc thả tệp .torrent…', open: 'Mở', openFile: 'Mở tệp .torrent', bad: 'Đây chưa phải liên kết magnet — phải bắt đầu bằng magnet:?', resume: 'Xem tiếp', video: 'Video {n} — [Tên video]', source: '[Tên loạt video] · [Tên người tạo]', heroChip: 'Đã tải 34% · Xem ngay, không cần chờ', watch: 'Xem tiếp', castTv: 'Truyền lên TV', more: 'Tùy chọn khác', local: 'Video trên máy này', filter: 'Lọc', fAll: 'Tất cả', fLoading: 'Đang tải', fSharing: 'Đang chia sẻ', fPaused: 'Tạm dừng', sLoading: 'Đang tải 34% · Xem được', sReady: 'Sẵn sàng · Đang chia sẻ', sDone: 'Đã xem xong · Đang chia sẻ', sPaused: 'Đã tạm dừng tải', drop: 'Thả tệp để mở video', dropSub: 'Hỗ trợ tệp .torrent · Phát ngay khi tải xong phần đầu', cancel: 'Hủy', storage: 'Lưu trữ', stNoLimit: 'Không giới hạn · Còn trống {f} trên D:', stOf: '{u} / {l}' },
+  id: { menu: 'Menu', tagline: 'P2P Media Stream', secLib: 'Pustaka saya', navAll: 'Semua video', navLoading: 'Sedang diunduh', navSharing: 'Dibagikan', navDone: 'Selesai ditonton', secPublish: 'Publikasikan', publish: 'Bagikan video', soon: 'Segera', online: 'Online', peers: '12 peer', settings: 'Pengaturan', lang: 'Bahasa', magnetLabel: 'Tautan magnet', cmdPh: 'Tempel tautan magnet, atau seret file .torrent…', open: 'Buka', openFile: 'Buka .torrent', bad: 'Ini bukan tautan magnet — harus diawali magnet:?', resume: 'Lanjutkan menonton', video: 'Video {n} — [Judul video]', source: '[Nama seri] · [Nama kreator]', heroChip: 'Terunduh 34% · Tonton sekarang tanpa menunggu', watch: 'Lanjutkan', castTv: 'Kirim ke TV', more: 'Opsi lainnya', local: 'Video di komputer ini', filter: 'Saring', fAll: 'Semua', fLoading: 'Diunduh', fSharing: 'Dibagikan', fPaused: 'Dijeda', sLoading: 'Mengunduh 34% · Bisa ditonton', sReady: 'Siap ditonton · Dibagikan', sDone: 'Selesai · Dibagikan', sPaused: 'Unduhan dijeda', drop: 'Lepaskan untuk membuka video', dropSub: 'File .torrent · Langsung diputar setelah bagian awal terunduh', cancel: 'Batal', storage: 'Penyimpanan', stNoLimit: 'Tanpa batas · {f} kosong di D:', stOf: '{u} dari {l}' }
 };
 class Component extends DCLogic {
   renderVals() {
@@ -318,7 +397,7 @@ class Component extends DCLogic {
       light: {
         bg: '#F3F4F7', side: '#FAFAFC', card: '#FFFFFF', card2: '#FFFFFF', tile: '#EDEFF4', line: '#E4E7ED',
         text: '#0E1116', dim: '#5B6372', faint: '#6B7383', accent: '#4F5BD5', accentBright: '#6C77F0', accentSoft: '#ECEEFC', link: '#3B47C2',
-        primary: '#4F5BD5',
+        primary: '#4F5BD5', accentLine: 'rgba(79,91,213,.35)',
         glow: 'none',
         glowSm: 'none',
         shadow: '0 1px 2px rgba(14,17,22,.04), 0 12px 32px rgba(14,17,22,.07)',
@@ -332,7 +411,7 @@ class Component extends DCLogic {
       dark: {
         bg: '#0B0D12', side: '#0F1218', card: '#151922', card2: '#1B2029', tile: '#1E232D', line: 'rgba(255,255,255,.07)',
         text: '#F1F3F7', dim: '#9CA4B3', faint: '#8A93A3', accent: '#8B93FF', accentBright: '#9EA5FF', accentSoft: '#232853', link: '#B4B9FF',
-        primary: '#5A63E6',
+        primary: '#5A63E6', accentLine: 'rgba(139,147,255,.35)',
         glow: 'none',
         glowSm: 'none',
         shadow: '0 1px 0 rgba(255,255,255,.04) inset, 0 16px 40px rgba(0,0,0,.35)',
@@ -379,10 +458,58 @@ class Component extends DCLogic {
     const drive = s.drive || 'D:';
     const move = s.move !== undefined ? s.move : true;
     const DRV = [['C:', 'OS', '212 GB', '1 TB', '79%'], ['D:', 'DATA', '1.5 TB', '1.8 TB', '17%']];
+    // Updates: the sidebar card, the version line and the dialog (app: UpdateDialog.qml, updater.py)
+    const upd = s.upd !== undefined ? s.upd : (this.props.update || 'none');          // none | available | downloading | ready
+    const dlg = s.dlg !== undefined ? s.dlg : (['updates', 'whatsnew'].includes(this.props.dialog) ? this.props.dialog : 'none');
+    const auto = s.auto !== undefined ? s.auto : true;
+    const CUR = '1.4.0', NEW = '1.5.0';
+    const NOTES_NEW = [
+      { head: 'Added', items: ['Playlists: put videos from different torrents in one list and play them in order.', 'Resume a download on another drive without starting over.'] },
+      { head: 'Fixed', items: ['Subtitles from a .srt next to the video load on the first play.'] }
+    ];
+    const NOTES_HERE = [
+      { head: 'Added', items: ['Updates. The app checks GitHub once a day and installs a new version for you.', 'What’s new. The first time a new version opens, it shows what changed.'] },
+      { head: 'Changed', items: ['Library cards are smaller and all the same height.'] }
+    ];
+    const NOTES_SINCE = [
+      { ver: 'Version 1.4.0', ...NOTES_HERE[0] }, { ...NOTES_HERE[1] },
+      { ver: 'Version 1.3.3', head: 'Changed', items: ['The right-click tray menu looks like the design: a header with live speeds, an icon on every row, and Quit in red.'] }
+    ];
+    const st = upd === 'none' ? 'latest' : upd;
+    const hot = st === 'available' || st === 'ready';
+    const UPD = {
+      latest: [I.check, L.hLatest, L.nLatest, L.checkNow, I.update],
+      available: [I.update, L.hAvail, L.nAvail.replace('{s}', '86 MB'), L.updateNow, I.down],
+      downloading: [I.down, L.hDl, L.nDl.replace('{d}', '36 MB').replace('{t}', '86 MB'), L.cancelDl, I.close],
+      ready: [I.sparkle, L.hReady, L.nReady, L.restart, I.update]
+    }[st];
+    const nextUpd = { none: 'none', latest: 'none', available: 'downloading', downloading: 'available', ready: 'none' }[st];
+    const isWhatsNew = dlg === 'whatsnew';
     const on = (yes) => ({ border: yes ? '2px solid ' + c.accent : '1px solid ' + c.line, bg: yes ? c.accentSoft : c.card, ink: yes ? c.link : c.text });
     return {
-      c, I, theme, motif: MOTIF,
+      c, I, theme, motif: MOTIF, logoSrc: LOGO_SRC,
       storageOpen, limited, move,
+      updCard: upd !== 'none', updCardIcon: upd === 'ready' ? I.sparkle : I.update,
+      updCardTitle: upd === 'ready' ? L.restart : L.updAvail,
+      updCardSub: upd === 'downloading' ? L.dlPct.replace('{p}', '42') : L.version.replace('{v}', NEW),
+      versionLine: L.version.replace('{v}', CUR) + '  ·  ' + L.updates,
+      openUpdates: () => this.setState({ dlg: 'updates' }), closeUpdates: () => this.setState({ dlg: 'none' }),
+      updOpen: dlg !== 'none', updIsUpdates: !isWhatsNew,
+      updTitle: isWhatsNew ? L.updatedTo.replace('{v}', CUR) : 'TORRENT-MEDIA-STREAM-PLAY', updTitleSize: isWhatsNew ? '20px' : '16px',
+      updSub: isWhatsNew ? L.changed : L.version.replace('{v}', CUR),
+      updBoxBg: hot ? c.accentSoft : c.card, updBoxLine: hot ? c.accentLine : c.line,
+      updIcon: UPD[0], updIconBg: st === 'latest' ? c.greenSoft : c.tile, updIconInk: st === 'latest' ? c.green : c.accent,
+      updHead: UPD[1].replace('{v}', NEW), updNote: UPD[2], updBtn: UPD[3], updBtnIcon: UPD[4],
+      updBtnBg: hot ? c.primary : c.card, updBtnInk: hot ? '#FFFFFF' : c.text, updBtnBorder: hot ? '0' : '1px solid ' + c.line,
+      updAct: () => this.setState({ upd: nextUpd }),
+      updDownloading: st === 'downloading',
+      updNotesTitle: st === 'latest' ? L.newHere : L.newIn.replace('{v}', NEW),
+      updNotes: (isWhatsNew ? NOTES_SINCE : st === 'latest' ? NOTES_HERE : NOTES_NEW).map((n) => ({ ver: n.ver || '', head: n.head, items: n.items })),
+      updNotesMax: isWhatsNew ? '420px' : '240px',
+      updAuto: auto, autoTrack: auto ? c.primary : c.track, autoKnob: auto ? '18px' : '2px',
+      toggleAuto: () => this.setState({ auto: !auto }),
+      closeLabel: isWhatsNew ? L.gotIt : L.close,
+      closeBg: isWhatsNew ? c.primary : c.card, closeInk: isWhatsNew ? '#FFFFFF' : c.text, closeBorder: isWhatsNew ? '0' : '1px solid ' + c.line,
       storageUsed: limited ? L.stOf.replace('{u}', '92 GB').replace('{l}', '200 GB') : '18.4 GB',
       storageLine: L.stNoLimit.replace('{f}', '1.5 TB'),
       storageDir: drive + '\\P2P Stream Play',

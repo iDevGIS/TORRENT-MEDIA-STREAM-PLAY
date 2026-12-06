@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-06
+
+### Added
+- **Updates.** The app asks GitHub once a day whether there is a new version. When there is, an
+  **Update available** card shows in the sidebar (and in the tray menu, with a notification). **Update now**
+  downloads it, checks it against the file on GitHub (its size and SHA-256), and **Restart to update** installs it
+  and opens the app again. Your library, settings and watch positions stay as they are.
+  - The copy you unzipped (portable) isn't updated in place: it links to the release on GitHub instead.
+  - Turn the daily check off under **Version · Updates** at the bottom of the sidebar. You can also check by hand there.
+- **What's new.** The first time a new version opens, it shows what changed since the one you had.
+
+### Changed
+- **Library cards are smaller and all the same height**, however long a video's name is or whether it has finished.
+
 ## [1.3.3] - 2026-12-06
 
 ### Changed
@@ -253,7 +267,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.3.3...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.3.3...v1.4.0
 [1.3.3]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.3.0...v1.3.1

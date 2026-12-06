@@ -45,6 +45,7 @@ ApplicationWindow {
         visible: backend.page === "library"
         onOpenTorrentFile: fileDialog.open()
         onOpenStorage: storageDialog.show()
+        onOpenUpdates: updateDialog.showUpdates()
     }
 
     // Storage: drive, folder and space limit (sidebar card, or the player when the limit is reached)
@@ -62,6 +63,14 @@ ApplicationWindow {
     function showTrayMenu(pos, area) { trayMenu.showAt(pos, area) }
     TrayMenu { id: trayMenu; objectName: "trayMenu"; appWindow: win }
     StorageDialog { id: storageDialog; objectName: "storage" }
+
+    // Updates: the sidebar's version line, its update card, the tray menu and the tray balloon open it
+    function openUpdates() { updateDialog.showUpdates() }
+    UpdateDialog { id: updateDialog; objectName: "updates" }
+    Component.onCompleted: {
+        const before = updater.takeUpdatedFrom()      // the first start after an update: what changed
+        if (before) Qt.callLater(() => updateDialog.showWhatsNew(before))
+    }
 
     Loader {
         id: playerLoader

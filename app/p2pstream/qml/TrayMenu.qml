@@ -84,6 +84,12 @@ Window {
             Item_ { iconName: "settings"; text: qsTr("Storage…"); onClicked: menu.inWindow(() => menu.appWindow.openStorage()) }
             Item_ { iconName: "folder"; text: qsTr("Open downloads folder"); onClicked: menu.pick(() => backend.openDownloads()) }
             Sep {}
+            Item_ {
+                visible: updater.state === "available" || updater.state === "downloading" || updater.state === "ready"
+                iconName: "update"; accent: true
+                text: updater.state === "ready" ? qsTr("Restart to update") : qsTr("Update to %1").arg(updater.version)
+                onClicked: menu.inWindow(() => menu.appWindow.openUpdates())
+            }
             Item_ { iconName: "power"; text: qsTr("Quit %1").arg(appName); danger: true; onClicked: menu.pick(() => backend.requestQuit()) }
         }
     }
@@ -95,19 +101,20 @@ Window {
         property bool bold: false
         property bool danger: false
         property bool ticked: false
+        property bool accent: false
         Layout.fillWidth: true
         implicitHeight: 30
         hoverEnabled: true
         background: Rectangle { radius: 6; color: mi.hovered ? Theme.accentSoft : "transparent" }
         contentItem: RowLayout {
             spacing: 10
-            Icon { Layout.leftMargin: 10; name: mi.iconName; size: 15; color: mi.danger ? Theme.err : mi.hovered ? Theme.accent : Theme.dim }
+            Icon { Layout.leftMargin: 10; name: mi.iconName; size: 15; color: mi.danger ? Theme.err : mi.hovered || mi.accent ? Theme.accent : Theme.dim }
             Text {
                 Layout.fillWidth: true
                 text: mi.text
                 elide: Text.ElideRight
                 font.family: Theme.font; font.pixelSize: 13; font.weight: mi.bold ? Font.Bold : Font.Normal
-                color: mi.danger ? Theme.err : Theme.text
+                color: mi.danger ? Theme.err : mi.accent ? Theme.accent : Theme.text
             }
             Icon { Layout.rightMargin: 10; visible: mi.ticked; name: "check"; size: 14; stroke: 2.4; color: Theme.accent }
         }

@@ -21,6 +21,7 @@ from .caster import Caster  # noqa: E402
 from .engine import Library, make_session  # noqa: E402
 from .migrate import OLD_NAME, migrate  # noqa: E402
 from .tray import Tray, logo_icon  # noqa: E402
+from .updater import Updater, run_setup, installed_dir  # noqa: E402
 from . import single  # noqa: E402
 from . import mpvitem  # noqa: E402,F401  (registers the MpvVideo QML type)
 
@@ -130,6 +131,8 @@ def main(argv: list[str] | None = None) -> int:
     set_language(backend.lang)
 
     caster = Caster(library, settings)
+    updater = Updater(settings, data_dir)
+    engine.rootContext().setContextProperty("updater", updater)
     engine.rootContext().setContextProperty("backend", backend)
     engine.rootContext().setContextProperty("caster", caster)
     engine.rootContext().setContextProperty("appName", DISPLAY_NAME)
@@ -150,6 +153,16 @@ def main(argv: list[str] | None = None) -> int:
     if tray is not None:
         window.hiddenToTray.connect(tray.window_hidden)
     backend.showWindowRequested.connect(show_window)
+    if tray is not None:
+        updater.found.connect(tray.update_found)
+    # "Restart to update": quit like Quit does, then start Setup once this process lets go of its files
+    pending_setup = {"path": ""}
+
+    def install_update(path: str):
+        pending_setup["path"] = path
+        backend.requestQuit()
+
+    updater.installRequested.connect(install_update)
 
     def from_another_start(args: list):
         for arg in args:
@@ -179,6 +192,19 @@ def main(argv: list[str] | None = None) -> int:
 
     backend.quitRequested.connect(really_quit)
     app.aboutToQuit.connect(really_quit)
+
+    if not os.environ.get("P2PSTREAM_SCREENSHOT"):
+        updater.start()     # checks GitHub soon after start and once a day, unless turned off
+    if os.environ.get("P2PSTREAM_DEV_UPDATE") and os.environ.get("P2PSTREAM_UPDATE_URL"):
+        # dev aid (end-to-end update test against a fake release): check now, then press Update and Restart
+        def dev_update():
+            if updater.state == "available":
+                updater.download()
+            elif updater.state == "ready":
+                os.environ.pop("P2PSTREAM_DEV_UPDATE", None)   # Setup's relaunch inherits this: update once
+                updater.install()
+        updater.changed.connect(dev_update)
+        updater.check()
 
     # A magnet or .torrent given on the command line (or by "Open with").
     for arg in argv[1:]:
@@ -213,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
             return next((k for k, v in library.lessons.items() if part in v.name.lower()),
                         next(iter(library.lessons)))
 
-        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|play: open a dialog/menu for the screenshot
+        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|updates|whatsnew:<v>|play: open a dialog/menu for the screenshot
             what = os.environ.get("P2PSTREAM_DEV_OPEN", "")
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
@@ -224,6 +250,11 @@ def main(argv: list[str] | None = None) -> int:
                 from PySide6.QtCore import QPoint
                 g = app.primaryScreen().availableGeometry()
                 tray.show_menu(QPoint(g.right() - 200, g.bottom() - 4))
+            elif what == "updates":
+                QMetaObject.invokeMethod(window.findChild(QObject, "updates"), "showUpdates")
+            elif what.startswith("whatsnew"):    # whatsnew:<version it was updated from>
+                QMetaObject.invokeMethod(window.findChild(QObject, "updates"), "showWhatsNew",
+                                         Q_ARG("QVariant", what.partition(":")[2] or "1.3.0"))
             elif what == "storage":
                 QMetaObject.invokeMethod(window.findChild(QObject, "storage"), "show")
             elif what == "limits":
@@ -258,6 +289,13 @@ def main(argv: list[str] | None = None) -> int:
     # Closures still hold `window`, so delete the C++ engine (and its QML tree) right now.
     import shiboken6
     shiboken6.delete(engine)
+    if pending_setup["path"]:
+        listener.server.close()
+        single.release_mutex()
+        try:
+            run_setup(pending_setup["path"], installed_dir())
+        except OSError as e:
+            logging.getLogger("p2pstream").error("update: could not start Setup: %r", e)
     return code
 
 

@@ -61,3 +61,8 @@ def test_upscale_and_smooth_motion(tmp_path):
     finally:
         item.shutdown()
         view.close()
+        # Delete the view now: a closed view left alive gets screen/frame events from later tests that run
+        # the event loop (test_updater), and its dead mpv item crashes the whole run.
+        import shiboken6
+        shiboken6.delete(view)
+        app.processEvents()

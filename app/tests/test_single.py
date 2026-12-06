@@ -44,3 +44,7 @@ def test_second_start_hands_over_its_arguments(tmp_path):
     assert _wait(app, _start(name), got, 2) == 0          # a plain start: just show the window
     assert got == [[magnet], []]
     listener.server.close()
+    # Delete it now: left to the garbage collector, its sockets got events in later Qt tests and crashed them.
+    import shiboken6
+    shiboken6.delete(listener)
+    app.processEvents()

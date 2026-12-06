@@ -7,7 +7,7 @@
 ; Keep this file UTF-8 with a BOM: Inno Setup needs it for the Thai, Japanese and Korean text.
 
 #ifndef AppVersion
-  #error Pass the version: ISCC /DAppVersion=1.3.3 installer.iss (tools/package.py does)
+  #error Pass the version: ISCC /DAppVersion=1.4.0 installer.iss (tools/package.py does)
 #endif
 #define AppName "TORRENT-MEDIA-STREAM-PLAY"
 #define AppExe "TORRENT-MEDIA-STREAM-PLAY.exe"
@@ -95,8 +95,16 @@ Root: HKA; Subkey: "Software\Classes\magnet\shell\open\command"; ValueType: stri
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+; An update started from the app (updater.py passes /relaunch=1) starts the app again when it is done.
+Filename: "{app}\{#AppExe}"; Flags: nowait runasoriginaluser; Check: Relaunch
 
 [Code]
+// The app asked Setup to start it again (an update from inside the app).
+function Relaunch(): Boolean;
+begin
+  Result := ExpandConstant('{param:relaunch|0}') = '1';
+end;
+
 // True when no app handles this key yet, or when it is ours (an update or a reinstall).
 function Unclaimed(Key: String): Boolean;
 var
