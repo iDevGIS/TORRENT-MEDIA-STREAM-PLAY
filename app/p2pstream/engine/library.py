@@ -104,6 +104,11 @@ class Library:
         self._last_save = time.monotonic()
         self.all_paused = False
         self._prio_pending: dict[str, list[int]] = {}
+        # Storage: a space limit for everything the app downloads (0 = no limit). When it is reached,
+        # downloads pause (full_paused) and resume once there is room again; finished videos keep sharing.
+        self.storage_limit = 0
+        self.full_paused: set[str] = set()
+        self.moving: set[str] = set()       # videos being moved to a new folder (move_storage)
 
     # -- persistence ----------------------------------------------------------
     def load(self) -> None:
@@ -235,6 +240,8 @@ class Library:
                 pass
         self.errors.pop(lid, None)
         self._prio_pending.pop(lid, None)
+        self.full_paused.discard(lid)
+        self.moving.discard(lid)
         self.save_index()
 
     # -- pause / resume -----------------------------------------------------
@@ -243,6 +250,7 @@ class Library:
         if h is None or lesson is None:
             return
         lesson.paused = paused
+        self.full_paused.discard(lid)
         if paused:
             h.unset_flags(lt.torrent_flags.auto_managed)
             h.pause()
@@ -437,11 +445,25 @@ class Library:
                 if lid:
                     self.request_resume(lid)
                     events.append(("finished", lid, ""))
+            elif isinstance(a, lt.storage_moved_alert):
+                lid = self._id_of(a.handle)
+                if lid:
+                    self.moving.discard(lid)
+                    self.lessons[lid].save_path = a.storage_path()
+                    self.request_resume(lid)
+                    self.save_index()
+                    events.append(("moved", lid, a.storage_path()))
+            elif isinstance(a, lt.storage_moved_failed_alert):
+                lid = self._id_of(a.handle)
+                if lid:
+                    self.moving.discard(lid)
+                    events.append(("error", lid, a.message()))
             elif isinstance(a, (lt.torrent_error_alert, lt.file_error_alert)):
                 lid = self._id_of(a.handle)
                 if lid:
                     self.errors[lid] = a.message()
                     events.append(("error", lid, a.message()))
+        self._enforce_storage()
         if time.monotonic() - self._last_save > SAVE_EVERY:
             self._last_save = time.monotonic()
             for lid, h in self.handles.items():
@@ -470,6 +492,10 @@ class Library:
         paused = bool(s.flags & lt.torrent_flags.paused) or self.all_paused
         if d["error"]:
             state = "error"
+        elif lid in self.moving:
+            state = "moving"
+        elif lid in self.full_paused:
+            state = "full"
         elif not s.has_metadata:
             state = "paused" if paused else "metadata"
         elif s.state in (lt.torrent_status.checking_files, lt.torrent_status.checking_resume_data):
@@ -516,7 +542,69 @@ class Library:
         peers = sum(h.status().num_peers for h in self.handles.values() if h.is_valid())
         down_limit, up_limit = self.rate_limits()
         return {"down": int(s.payload_download_rate), "up": int(s.payload_upload_rate), "peers": peers,
-                "paused": self.all_paused, "downLimit": down_limit, "upLimit": up_limit}
+                "paused": self.all_paused, "downLimit": down_limit, "upLimit": up_limit,
+                "used": self.used_bytes(), "storageLimit": self.storage_limit, "full": bool(self.full_paused),
+                "downloadDir": os.path.normpath(self.download_dir), "free": free_space(self.download_dir)}
+
+    # -- storage: where videos go, and how much space they may use -----------------------
+    def used_bytes(self) -> int:
+        """Bytes of all videos on this computer (the pieces we have)."""
+        total = 0
+        for h in self.handles.values():
+            try:
+                if h.is_valid():
+                    total += int(h.status().total_done)
+            except Exception:
+                pass
+        return total
+
+    def set_storage_limit(self, limit: int) -> None:
+        self.storage_limit = max(0, int(limit))
+        self._enforce_storage()
+
+    def _enforce_storage(self) -> None:
+        limit = self.storage_limit
+        if limit and self.used_bytes() >= limit:
+            for lid, h in self.handles.items():
+                lesson = self.lessons.get(lid)
+                if lid in self.full_paused or lesson is None or lesson.paused or not h.is_valid():
+                    continue
+                s = h.status()
+                # Metadata is tiny and finished videos only share: those go on.
+                if s.has_metadata and not (s.is_seeding or s.is_finished) and not s.flags & lt.torrent_flags.paused:
+                    h.unset_flags(lt.torrent_flags.auto_managed)
+                    h.pause()
+                    self.full_paused.add(lid)
+        elif self.full_paused and not self.all_paused:     # (the tray's "pause all" keeps them waiting)
+            for lid in list(self.full_paused):
+                h, lesson = self.handles.get(lid), self.lessons.get(lid)
+                self.full_paused.discard(lid)
+                if h is not None and h.is_valid() and lesson is not None and not lesson.paused:
+                    h.set_flags(lt.torrent_flags.auto_managed)
+                    h.resume()
+
+    def set_download_dir(self, path: str, move: bool = False) -> int:
+        """New videos go to `path`. With move, videos in the old folder move there too (in the background).
+        Returns how many videos are being moved. Raises OSError if the folder can't be written to."""
+        path = os.path.abspath(os.path.expanduser(path))
+        os.makedirs(path, exist_ok=True)
+        probe = os.path.join(path, ".p2pstream-write-test")
+        with open(probe, "w") as f:
+            f.write("ok")
+        os.remove(probe)
+        old = os.path.normcase(os.path.abspath(self.download_dir))
+        self.download_dir = path
+        moved = 0
+        if move and os.path.normcase(path) != old:
+            for lid, lesson in self.lessons.items():
+                h = self.handles.get(lid)
+                if lid == self.streaming_id or h is None or not h.is_valid():
+                    continue
+                if os.path.normcase(os.path.abspath(lesson.save_path)) == old:
+                    h.move_storage(path)
+                    self.moving.add(lid)
+                    moved += 1
+        return moved
 
     # -- files of one lesson ----------------------------------------------------
     def files(self, lid: str) -> list[dict]:

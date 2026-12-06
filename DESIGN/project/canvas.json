@@ -488,6 +488,22 @@
    "h": 800,
    "title": "02k Up next · dark",
    "is_interactive": true
+  },
+  "MainStorage.dc.html": {
+   "x": 19040,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "01c Storage · drive, folder and space limit",
+   "is_interactive": true
+  },
+  "MainStorageDark.dc.html": {
+   "x": 19040,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "01c Storage · dark",
+   "is_interactive": true
   }
  },
  "order": [

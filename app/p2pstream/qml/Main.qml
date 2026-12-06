@@ -44,7 +44,12 @@ ApplicationWindow {
         anchors.fill: parent
         visible: backend.page === "library"
         onOpenTorrentFile: fileDialog.open()
+        onOpenStorage: storageDialog.show()
     }
+
+    // Storage: drive, folder and space limit (sidebar card, or the player when the limit is reached)
+    function openStorage() { storageDialog.show() }
+    StorageDialog { id: storageDialog; objectName: "storage" }
 
     Loader {
         id: playerLoader
@@ -121,7 +126,8 @@ ApplicationWindow {
     Connections {
         target: backend
         function onToast(kind, text) {
-            toast.show(kind, text === "copied" ? qsTr("Link copied. Anyone with it can watch.") : text)
+            toast.show(kind, text === "copied" ? qsTr("Link copied. Anyone with it can watch.")
+                           : text === "moved" ? qsTr("Your videos are in the new folder.") : text)
         }
     }
 }

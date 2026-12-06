@@ -34,6 +34,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Library.** Cards with real video thumbnails, live progress and a "Continue watching" hero.
   - A details window shows size, speed, peers, amount shared and the files in the torrent.
   - Skip the files you don't need, then pause, continue or remove a video (keeping or deleting its files).
+- **Storage**: choose the drive and folder for your videos, move the ones you have, and set a space limit (default: no limit).
 - **Speed limits** for download and upload, set separately. Computers on the same LAN are never limited. **Don’t upload (0 B/s)** turns sharing off for everyone, LAN included.
 - **Cast to TV**: DLNA smart TVs, Chromecast and AirPlay on the same Wi-Fi. The TV pulls the video from your computer
   while it downloads, and the player becomes the remote. Picked subtitles go along to DLNA TVs and Chromecast.
@@ -94,7 +95,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 16 passed
+python -m pytest -q                 # offline tests: must print 18 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).

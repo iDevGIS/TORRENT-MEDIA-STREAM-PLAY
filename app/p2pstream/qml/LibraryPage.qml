@@ -6,6 +6,7 @@ import QtQuick.Effects
 Item {
     id: page
     signal openTorrentFile()
+    signal openStorage()
     property string filter: "all"
 
     function errorText(code) {
@@ -29,15 +30,18 @@ Item {
             return l.watched ? qsTr("Watched · Sharing") : qsTr("Ready · Sharing with peers")
         case "paused": return l.progress >= 1 ? qsTr("Sharing paused") : qsTr("Download paused")
         case "error": return qsTr("Problem: %1").arg(l.error)
+        case "full": return qsTr("Paused · Storage limit reached")
+        case "moving": return qsTr("Moving to the new folder…")
         }
         return ""
     }
     function stateIcon(l) {
         return l.state === "seeding" ? (l.watched || page.uploadOff ? "done" : "up")
-             : l.state === "paused" ? "pause" : l.state === "error" ? "alert" : "down"
+             : l.state === "paused" ? "pause" : l.state === "error" || l.state === "full" ? "alert"
+             : l.state === "moving" ? "folder" : "down"
     }
     function inFilter(l, f) {
-        if (f === "downloading") return ["metadata", "checking", "downloading"].indexOf(l.state) >= 0
+        if (f === "downloading") return ["metadata", "checking", "downloading", "full", "moving"].indexOf(l.state) >= 0
         if (f === "sharing") return l.state === "seeding"
         if (f === "watched") return l.watched
         return true
@@ -117,6 +121,65 @@ Item {
             NavItem { iconName: "publish"; text: qsTr("Share a video"); badge: qsTr("Soon"); enabled: false }
 
             Item { Layout.fillHeight: true }
+
+            // Storage card (click: drive, folder and space limit)
+            Rectangle {
+                id: storageCard
+                objectName: "storageCard"
+                readonly property real used: backend.totals.used || 0
+                readonly property real limit: backend.totals.storageLimit || 0
+                readonly property bool full: !!backend.totals.full
+                Layout.fillWidth: true
+                Layout.bottomMargin: 6
+                implicitHeight: storageCol.implicitHeight + 24
+                radius: 14
+                color: storageHover.hovered ? Theme.card2 : Theme.card
+                border.color: storageCard.full ? Theme.amberDot : storageHover.hovered ? Theme.accent : Theme.line
+                HoverHandler { id: storageHover; cursorShape: Qt.PointingHandCursor }
+                TapHandler { onTapped: page.openStorage() }
+                ToolTip.visible: storageHover.hovered
+                ToolTip.delay: 600
+                ToolTip.text: backend.totals.downloadDir || ""
+                Column {
+                    id: storageCol
+                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12; leftMargin: 14; rightMargin: 14 }
+                    spacing: 7
+                    RowLayout {
+                        width: parent.width
+                        spacing: 8
+                        Icon { name: "folder"; size: 15; color: storageCard.full ? Theme.amberDot : Theme.dim }
+                        Text {
+                            Layout.fillWidth: true
+                            text: qsTr("Storage")
+                            font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                        }
+                        Text {
+                            text: storageCard.limit > 0 ? qsTr("%1 of %2").arg(Theme.bytes(storageCard.used)).arg(Theme.bytes(storageCard.limit))
+                                                        : Theme.bytes(storageCard.used)
+                            font.family: Theme.font; font.pixelSize: 11; color: Theme.dim; font.features: { "tnum": 1 }
+                        }
+                    }
+                    Rectangle {
+                        visible: storageCard.limit > 0
+                        width: parent.width; height: 4; radius: 2; color: Theme.track
+                        Rectangle {
+                            height: parent.height; radius: 2
+                            width: parent.width * Math.min(1, storageCard.used / Math.max(1, storageCard.limit))
+                            color: storageCard.full || storageCard.used > storageCard.limit * 0.9 ? Theme.amberDot : Theme.accent
+                        }
+                    }
+                    Text {
+                        width: parent.width
+                        text: storageCard.full ? qsTr("Limit reached · downloads paused")
+                            : (storageCard.limit > 0 ? "" : qsTr("No limit") + " · ")
+                              + qsTr("%1 free on %2").arg(Theme.bytes(Math.max(0, backend.totals.free || 0)))
+                                    .arg(((backend.totals.downloadDir || "").match(/^[A-Za-z]:/) || ["/"])[0].toUpperCase())
+                        font.family: Theme.font; font.pixelSize: 11
+                        color: storageCard.full ? Theme.amber : Theme.faint
+                        elide: Text.ElideRight
+                    }
+                }
+            }
 
             // Online card (click: speed limits)
             Rectangle {

@@ -72,6 +72,7 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | `tests/test_cast.py` | Casting against a fake DLNA TV, subtitle conversion, the no-pull (firewall) error |
 | `tests/test_single.py` | A second start hands over its magnet to the running app |
 | `tests/test_episodes.py` | A torrent with several videos: episode order, only the watched and next episodes download, positions per episode |
+| `tests/test_storage.py` | The space limit pauses a download and lets it go on when lifted; moving videos to a new folder |
 
 Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.resume`).
 Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Stream Play`. `P2PSTREAM_PROFILE=<dir>` runs with a throwaway profile;

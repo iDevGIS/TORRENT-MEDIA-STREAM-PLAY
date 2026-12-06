@@ -65,7 +65,7 @@ Rectangle {
             Icon {
                 name: card.statusIcon; size: 14
                 color: card.lesson.state === "seeding" ? Theme.green : card.lesson.state === "error" ? Theme.err
-                     : card.lesson.state === "paused" ? Theme.amber : Theme.accent
+                     : card.lesson.state === "paused" || card.lesson.state === "full" ? Theme.amber : Theme.accent
             }
             Text {
                 Layout.fillWidth: true
@@ -104,7 +104,7 @@ Rectangle {
             Rectangle {
                 height: parent.height; radius: 2
                 width: parent.width * card.lesson.progress
-                color: card.lesson.state === "paused" ? Theme.amberDot : Theme.accent
+                color: card.lesson.state === "paused" || card.lesson.state === "full" ? Theme.amberDot : Theme.accent
             }
         }
     }

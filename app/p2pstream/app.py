@@ -100,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     if profile:
         data_dir = os.path.join(profile, "data")
         settings = QSettings(os.path.join(profile, "settings.ini"), QSettings.IniFormat)
-        download_dir = os.path.join(profile, "Videos")
+        download_dir = str(settings.value("downloadDir", "")) or os.path.join(profile, "Videos")
     else:
         data_dir = QStandardPaths.writableLocation(QStandardPaths.AppDataLocation)
         videos = QStandardPaths.writableLocation(QStandardPaths.MoviesLocation) or os.path.expanduser("~")
@@ -205,11 +205,13 @@ def main(argv: list[str] | None = None) -> int:
             return next((k for k, v in library.lessons.items() if part in v.name.lower()),
                         next(iter(library.lessons)))
 
-        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|play: open a dialog/menu for the screenshot
+        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|play: open a dialog/menu for the screenshot
             what = os.environ.get("P2PSTREAM_DEV_OPEN", "")
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
                 QMetaObject.invokeMethod(obj, "show", Q_ARG("QVariant", dev_video()))
+            elif what == "storage":
+                QMetaObject.invokeMethod(window.findChild(QObject, "storage"), "show")
             elif what == "limits":
                 QMetaObject.invokeMethod(window.findChild(QObject, "onlineCard"), "openLimits")
             elif what == "play" and library.lessons:

@@ -291,12 +291,13 @@ Item {
             visible: !player.ready
             BusyIndicator {
                 anchors.horizontalCenter: parent.horizontalCenter
-                running: parent.visible && backend.phase !== "error"
+                running: parent.visible && backend.phase !== "error" && player.cur.state !== "full"
                 palette.dark: "#8B93FF"
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: backend.phase === "metadata" ? qsTr("Looking for peers who have this video…")
+                text: player.cur.state === "full" ? qsTr("Storage limit reached")
+                    : backend.phase === "metadata" ? qsTr("Looking for peers who have this video…")
                     : backend.phase === "error" ? qsTr("This video can’t be played.")
                     : qsTr("Getting the start of the video…")
                 font.family: Theme.font; font.pixelSize: 17; font.weight: Font.DemiBold; color: "#ECEEF2"
@@ -306,15 +307,25 @@ Item {
                 width: Math.min(460, stage.width - 48)
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
-                text: backend.phase === "metadata"
+                text: player.cur.state === "full"
+                      ? qsTr("Downloads are paused. Remove videos you’ve finished, or raise the limit.")
+                      : backend.phase === "metadata"
                       ? qsTr("Make sure at least one computer that has it is online.")
                       : qsTr("Playback starts in a moment. The rest keeps downloading while you watch.")
                 font.family: Theme.font; font.pixelSize: 13; color: "#9AA3B2"
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
+                visible: player.cur.state !== "full"
                 text: qsTr("%n peer(s)", "", player.cur.peers || 0) + " · ↓ " + Theme.rate(player.cur.down || 0)
                 font.family: Theme.mono; font.pixelSize: 12; color: "#8A93A3"
+            }
+            AppButton {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: player.cur.state === "full"
+                kind: "primary"; compact: true; iconName: "folder"
+                text: qsTr("Storage settings")
+                onClicked: { player.leave(); player.appWindow.openStorage() }
             }
         }
 
@@ -332,7 +343,7 @@ Item {
                 BusyIndicator { width: 22; height: 22; running: parent.parent.visible; anchors.verticalCenter: parent.verticalCenter }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Loading this part first…")
+                    text: player.cur.state === "full" ? qsTr("Storage limit reached") : qsTr("Loading this part first…")
                     font.family: Theme.font; font.pixelSize: 14; color: "white"
                 }
             }

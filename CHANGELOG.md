@@ -17,6 +17,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - Each episode remembers its own watch position. Cards and the top bar say "Episode 3 of 12".
   - Samples and trailers are left out of the list. A film with a short extra still plays the film.
   - New test: `tests/test_episodes.py` (a 4-episode torrent made by the test).
+- **Storage.** A new **Storage** card in the sidebar opens a dialog to choose where videos go and how much space
+  they may use.
+  - Pick a drive (each shows its free space) or any folder with **Browse…**. Moving the videos you already have
+    is optional and runs in the background ("Moving to the new folder…"); a folder that can't be written to is refused.
+  - **Space limit**, default **No limit**. When your videos reach the limit, downloads pause ("Paused · Storage
+    limit reached") and pick up again when you remove videos or raise the limit. Finished videos keep sharing,
+    and the player explains why a video can't load, with a button to the Storage settings.
+  - New test: `tests/test_storage.py` (the limit pauses and resumes a download; moving to a new folder).
 
 ## [1.2.1] - 2026-12-06
 

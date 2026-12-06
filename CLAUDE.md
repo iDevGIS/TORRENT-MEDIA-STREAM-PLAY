@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 16 passed
+python -m pytest -q              # must print 18 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -64,6 +64,10 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   unchoke slots. "Don't upload" sets `unchoke_slots_limit` and `allowed_fast_set_size` to 0 and turns off the local
   peer class's `ignore_unchoke_slots` (`session.set_upload_off`). Peers choked that way are never unchoked again,
   so switching it off pauses and resumes each torrent to reconnect them.
+- **Storage limit** (`Library.storage_limit`, setting `storageLimit`, 0 = no limit) counts `total_done` of every
+  torrent. At the limit, downloading torrents are paused and kept in `full_paused` (state "full"); finished ones
+  keep seeding. A new folder (`set_download_dir`, setting `downloadDir`) uses `move_storage` and updates
+  `save_path` on `storage_moved_alert`.
 - Run one libtorrent session per app, on port **6881**. The first run triggers a Windows Firewall prompt.
 
 ## Casting (`app/p2pstream/cast/`)

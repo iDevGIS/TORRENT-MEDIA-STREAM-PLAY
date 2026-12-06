@@ -61,6 +61,7 @@ class Backend(QObject):
         if self._lang not in LANG_CODES:
             self._lang = "en"
         self.lib.set_rate_limits(int(settings.value("downLimit", 0)), int(settings.value("upLimit", 0)))
+        self.lib.set_storage_limit(int(settings.value("storageLimit", 0) or 0))
         hints = QGuiApplication.styleHints()
         hints.colorSchemeChanged.connect(lambda *_: self.themeChanged.emit())
 
@@ -82,6 +83,8 @@ class Backend(QObject):
                 self.lessonFinished.emit(self.lib.lessons[lid].name)
             elif kind == "error":
                 self.toast.emit("error", detail)
+            elif kind == "moved" and not self.lib.moving:
+                self.toast.emit("info", "moved")
         self._lessons = self.lib.snapshot()
         self.lessonsChanged.emit()
         self._totals = self.lib.totals()
@@ -232,9 +235,72 @@ class Backend(QObject):
 
     smoothMotion = Property(bool, _get_smooth, _set_smooth, notify=settingsChanged)
 
-    @Property(str, constant=True)
+    @Property(str, notify=settingsChanged)
     def downloadDir(self):
-        return self.lib.download_dir
+        return os.path.normpath(self.lib.download_dir)
+
+    # -- storage: drive, folder and space limit ---------------------------------------
+    @Slot(result="QVariantList")
+    def drives(self):
+        """Drives a video folder can go on: name, root, free and total bytes."""
+        from PySide6.QtCore import QStorageInfo
+        out = []
+        for v in QStorageInfo.mountedVolumes():
+            if not (v.isValid() and v.isReady()) or v.isReadOnly() or v.bytesTotal() <= 0:
+                continue
+            root = os.path.normpath(v.rootPath())
+            out.append({"root": root, "name": v.displayName() if v.displayName() != v.rootPath() else "",
+                        "free": int(v.bytesAvailable()), "total": int(v.bytesTotal())})
+        return sorted(out, key=lambda d: d["root"].lower())
+
+    @Slot(str, result=str)
+    def folderOnDrive(self, root: str) -> str:
+        """Suggested video folder on a drive: the current one if it is there, the default on the system
+        drive, else <drive>/P2P Stream Play."""
+        from . import APP_NAME
+        from PySide6.QtCore import QStandardPaths
+        def drive(p):
+            return os.path.splitdrive(os.path.abspath(p))[0].lower() or "/"
+        if drive(self.lib.download_dir) == drive(root):
+            return os.path.normpath(self.lib.download_dir)
+        videos = QStandardPaths.writableLocation(QStandardPaths.MoviesLocation)
+        if videos and drive(videos) == drive(root):
+            return os.path.normpath(os.path.join(videos, APP_NAME))
+        return os.path.normpath(os.path.join(root, APP_NAME))
+
+    @Slot(str, result="QVariantMap")
+    def folderInfo(self, path: str):
+        """Free space on the drive of `path` (which may not exist yet) and how much the library keeps in
+        the current folder (what a move would carry)."""
+        from .engine.library import free_space
+        probe = os.path.abspath(path or ".")
+        while probe and not os.path.exists(probe) and os.path.dirname(probe) != probe:
+            probe = os.path.dirname(probe)
+        here = os.path.normcase(os.path.abspath(self.lib.download_dir))
+        to_move = sum(int(h.status().total_done) for lid, h in self.lib.handles.items()
+                      if h.is_valid() and os.path.normcase(os.path.abspath(self.lib.lessons[lid].save_path)) == here)
+        return {"free": free_space(probe) if probe else -1, "toMove": to_move,
+                "same": os.path.normcase(os.path.abspath(path or "")) == here}
+
+    @Slot(str, bool, float, result=str)
+    def setStorage(self, path: str, move: bool, limit: float) -> str:
+        """Save the video folder and the space limit (bytes, 0 = no limit). Returns an error code or ''."""
+        path = (path or "").strip().strip('"')
+        if path.startswith("file:"):
+            path = QUrl(path).toLocalFile()
+        if not path or not os.path.isabs(path):
+            return "bad_path"
+        if os.path.normcase(os.path.abspath(path)) != os.path.normcase(os.path.abspath(self.lib.download_dir)):
+            try:
+                self.lib.set_download_dir(path, move)
+            except OSError:
+                return "not_writable"
+            self.settings.setValue("downloadDir", os.path.normpath(path))
+        self.settings.setValue("storageLimit", int(limit))
+        self.lib.set_storage_limit(int(limit))
+        self.settingsChanged.emit()
+        self._tick()
+        return ""
 
     # -- opening lessons -----------------------------------------------------------
     @Slot(str, result=str)

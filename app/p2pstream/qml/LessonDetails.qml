@@ -68,7 +68,7 @@ Dialog {
                     Icon {
                         name: dlg.lesson ? dlg.stateIcon(dlg.lesson) : ""; size: 14
                         color: !dlg.lesson ? Theme.dim : dlg.lesson.state === "seeding" ? Theme.green
-                             : dlg.lesson.state === "error" ? Theme.err : dlg.lesson.state === "paused" ? Theme.amber : Theme.accent
+                             : dlg.lesson.state === "error" ? Theme.err : dlg.lesson.state === "paused" || dlg.lesson.state === "full" ? Theme.amber : Theme.accent
                     }
                     Text {
                         text: dlg.lesson ? dlg.stateText(dlg.lesson) : ""
@@ -120,7 +120,7 @@ Dialog {
                     height: parent.height; radius: 3
                     width: parent.width * (dlg.lesson ? dlg.lesson.progress : 0)
                     color: !dlg.lesson ? Theme.accent : dlg.lesson.progress >= 1 ? Theme.green
-                         : dlg.lesson.state === "paused" ? Theme.amberDot : Theme.accent
+                         : dlg.lesson.state === "paused" || dlg.lesson.state === "full" ? Theme.amberDot : Theme.accent
                     Behavior on width { NumberAnimation { duration: 300 } }
                 }
             }
