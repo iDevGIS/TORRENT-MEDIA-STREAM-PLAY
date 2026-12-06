@@ -145,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
         window.raise_()
         window.requestActivate()
 
-    tray = Tray(backend, show_window) if Tray.available() else None
+    tray = Tray(backend, show_window, window) if Tray.available() else None
     window.setProperty("trayAvailable", tray is not None)
     if tray is not None:
         window.hiddenToTray.connect(tray.window_hidden)
@@ -196,7 +196,9 @@ def main(argv: list[str] | None = None) -> int:
             show_window()
 
         def grab():
-            if os.environ.get("P2PSTREAM_SCREENSHOT_WINDOW"):   # render the window itself (not with the player)
+            if os.environ.get("P2PSTREAM_DEV_OPEN") == "traypanel":   # the tray panel is a window of its own
+                window.findChild(QObject, "trayPanel").grabWindow().save(shot)
+            elif os.environ.get("P2PSTREAM_SCREENSHOT_WINDOW"):   # render the window itself (not with the player)
                 window.grabWindow().save(shot)
             else:
                 g = window.geometry()
@@ -215,6 +217,8 @@ def main(argv: list[str] | None = None) -> int:
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
                 QMetaObject.invokeMethod(obj, "show", Q_ARG("QVariant", dev_video()))
+            elif what == "traypanel" and tray is not None:
+                tray.show_panel()
             elif what == "storage":
                 QMetaObject.invokeMethod(window.findChild(QObject, "storage"), "show")
             elif what == "limits":

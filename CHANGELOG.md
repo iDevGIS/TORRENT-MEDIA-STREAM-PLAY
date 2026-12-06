@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Tray panel.** A left-click on the tray icon opens a panel (design board 03): status, download/upload speed
+  and peers; Open video, Paste link, Folder and Storage; what is downloading (with **Watch**) and what you share;
+  **Pause sharing**, Help, and **Close to tray**. A double-click opens the window.
+- The right-click menu follows design board 03b: Continue (the last video), Open a video…, Open magnet link from
+  clipboard, Share videos with peers (a tick), Storage…, Open downloads folder and Quit.
+- Test: the episode you watch is downloaded before the next one and before ticked ones (`test_episodes.py`).
+
+### Changed
+- **Flat primary buttons.** Open, Resume, Watch and the play buttons are one solid colour, without the gradient
+  and glow.
+
 ## [1.3.1] - 2026-12-06
 
 ### Fixed

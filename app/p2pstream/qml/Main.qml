@@ -49,6 +49,16 @@ ApplicationWindow {
 
     // Storage: drive, folder and space limit (sidebar card, or the player when the limit is reached)
     function openStorage() { storageDialog.show() }
+
+    // The tray icon's left-click panel (tray.py calls showTrayPanel with the icon's place on the screen)
+    function showTrayPanel(icon, area) { trayPanel.showAt(icon, area) }
+    function openTorrentFile() { fileDialog.open() }
+    function openFromClipboard() {
+        const err = backend.openSource(backend.clipboardText())
+        if (err) toast.show("error", library.errorText(err))
+    }
+    function closeToTray() { if (win.visible) win.close() }
+    TrayPanel { id: trayPanel; objectName: "trayPanel"; appWindow: win }
     StorageDialog { id: storageDialog; objectName: "storage" }
 
     Loader {

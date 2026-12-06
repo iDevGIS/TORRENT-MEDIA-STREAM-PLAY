@@ -7,7 +7,8 @@ import os
 import libtorrent as lt
 
 from p2pstream.engine.streamer import pick_video, plan_priorities, video_files
-from test_engine import TEACHER_PORT, make_torrent, student_library, teacher, wait  # noqa: F401 (teacher: fixture)
+from p2pstream.engine import make_session
+from test_engine import OFF, TEACHER_PORT, make_torrent, student_library, teacher, wait  # noqa: F401 (teacher: fixture)
 
 MB = 1024 * 1024
 
@@ -93,3 +94,41 @@ def test_series_downloads_only_what_you_watch(tmp_path, teacher):
     assert lib.lessons[lesson.id].wanted == [e4]
     lib.save_index()
     lib.shutdown()
+
+
+def test_the_episode_you_watch_comes_first(tmp_path):
+    """With a slow seeder, the episode being watched gets the bandwidth before the next one and before
+    episodes ticked in the details dialog. Sequential download alone goes by piece order, so a ticked
+    episode 1 used to be fetched before the episode 3 you were watching."""
+    show = _series(tmp_path / "teacher", {f"Ep {n}.mp4": 6 * MB + n for n in range(1, 5)})
+    t = lt.create_torrent(lt.list_files(str(show)), 256 * 1024)
+    lt.set_piece_hashes(t, str(show.parent))
+    ti = lt.torrent_info(t.generate())
+    seeder = make_session(TEACHER_PORT, **OFF)
+    pc = seeder.get_peer_class(lt.session.local_peer_class_id)
+    pc["upload_limit"] = 1024 * 1024          # ~24 s for all four
+    seeder.set_peer_class(lt.session.local_peer_class_id, pc)
+    p = lt.add_torrent_params()
+    p.ti = ti
+    p.save_path = str(show.parent)
+    sh = seeder.add_torrent(p)
+    wait(lambda: sh.status().is_seeding, 60, "seeder ready")
+
+    lib = student_library(tmp_path, limit=0)
+    lesson, _ = lib.add(lt.make_magnet_uri(ti))
+    h = lib.handles[lesson.id]
+    h.connect_peer(("127.0.0.1", TEACHER_PORT))
+    wait(lambda: (lib.poll(), h.status().has_metadata)[1], 30, "metadata")
+    fs = h.torrent_file().layout()
+    e1, e2, e3, e4 = video_files(fs)
+    lib.set_file_wanted(lesson.id, e1, True)
+    lib.set_episode(lesson.id, e3)
+    st = lib.start_stream(lesson.id)
+    st.setup()
+    wait(lambda: (lib.poll(), h.file_progress()[e3] == fs.file_size(e3))[1], 60, "episode 3")
+    got = h.file_progress()
+    assert got[e1] < fs.file_size(e1) / 2, f"ticked episode 1 had {got[e1] / fs.file_size(e1):.0%} already"
+    assert got[e2] <= 512 * 1024           # (a piece or two from before episode 3 was picked)
+    lib.stop_stream()
+    lib.shutdown()
+    seeder.remove_torrent(sh)

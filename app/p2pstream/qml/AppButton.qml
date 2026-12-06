@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Effects
 
-// Button with an icon and text. kind: "primary" (gradient + glow), "soft" (card + border), "ghost".
+// Button with an icon and text. kind: "primary" (flat accent fill), "soft" (card + border), "ghost".
 Button {
     id: b
     property string kind: "soft"
@@ -59,24 +59,8 @@ Button {
             radius: b.compact ? 10 : 12
             visible: b.kind === "primary"
             opacity: b.enabled ? 1 : 0.5
-            gradient: Gradient {
-                GradientStop { position: 0; color: b.hovered ? Qt.lighter(Theme.primaryTop, 1.06) : Theme.primaryTop }
-                GradientStop { position: 1; color: Theme.primaryBottom }
-            }
-            Rectangle {   // top highlight
-                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 1 }
-                height: 1
-                radius: 1
-                color: Qt.rgba(1, 1, 1, 0.28)
-            }
-            layer.enabled: b.kind === "primary" && b.enabled
-            layer.effect: MultiEffect {
-                shadowEnabled: true
-                shadowColor: Theme.glow
-                shadowBlur: 0.8
-                shadowVerticalOffset: 5
-                autoPaddingEnabled: true
-            }
+            color: b.down ? Qt.darker(Theme.primary, 1.08) : b.hovered ? Theme.primaryHover : Theme.primary
+            Behavior on color { ColorAnimation { duration: 100 } }
         }
         Rectangle {   // keyboard focus ring
             anchors.fill: parent

@@ -474,8 +474,8 @@ class Component extends DCLogic {
   renderVals() {
     const theme = this.props.theme === 'dark' ? 'dark' : 'light';
     const T = {
-      light: { primary: 'linear-gradient(180deg, #6470EA 0%, #4A55CF 100%)', glow: '0 6px 16px rgba(79,91,213,.38), inset 0 1px 0 rgba(255,255,255,.28)', bg: '#F3F4F7', side: '#FAFAFC', line: '#E3E6EC', text: '#12151C', dim: '#5A6272', accent: '#4F5BD5', accentSoft: '#ECEEFC', link: '#3B47C2', amberDot: '#E39A1B', amberSoft: '#FFF1D9', track: '#E3E6EC', have: '#A9B2C4', rush: '#E39A1B', bar: '#FFFFFF', barLine: '#E3E6EC', pop: '#FFFFFF', hi: '#EEF0F4', ring: 'rgba(79,91,213,.25)' },
-      dark: { primary: 'linear-gradient(180deg, #8F97FF 0%, #6E77EE 100%)', glow: '0 6px 20px rgba(124,132,245,.42), inset 0 1px 0 rgba(255,255,255,.25)', bg: '#0B0D12', side: '#0F1218', line: '#262B36', text: '#ECEEF2', dim: '#9AA3B2', accent: '#8B93FF', accentSoft: '#22264A', link: '#B4B9FF', amberDot: '#F5B64A', amberSoft: '#3A2C12', track: '#2A2F3A', have: '#5A6477', rush: '#F5B64A', bar: '#13161D', barLine: '#262B36', pop: '#1A1E27', hi: '#232835', ring: 'rgba(139,147,255,.35)' }
+      light: { primary: '#4F5BD5', glow: 'none', bg: '#F3F4F7', side: '#FAFAFC', line: '#E3E6EC', text: '#12151C', dim: '#5A6272', accent: '#4F5BD5', accentSoft: '#ECEEFC', link: '#3B47C2', amberDot: '#E39A1B', amberSoft: '#FFF1D9', track: '#E3E6EC', have: '#A9B2C4', rush: '#E39A1B', bar: '#FFFFFF', barLine: '#E3E6EC', pop: '#FFFFFF', hi: '#EEF0F4', ring: 'rgba(79,91,213,.25)' },
+      dark: { primary: '#5A63E6', glow: 'none', bg: '#0B0D12', side: '#0F1218', line: '#262B36', text: '#ECEEF2', dim: '#9AA3B2', accent: '#8B93FF', accentSoft: '#22264A', link: '#B4B9FF', amberDot: '#F5B64A', amberSoft: '#3A2C12', track: '#2A2F3A', have: '#5A6477', rush: '#F5B64A', bar: '#13161D', barLine: '#262B36', pop: '#1A1E27', hi: '#232835', ring: 'rgba(139,147,255,.35)' }
     };
     const c = T[theme];
     const s = this.state;

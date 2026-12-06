@@ -43,6 +43,12 @@ var paths = {
     exitFull: "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",
     check: "M5 12.5l4.5 4.5L19 7",
     plus: "M12 5v14M5 12h14",
+    // tray panel (design board 03)
+    addVideo: O(12, 12, 9) + "M12 8v8M8 12h8",
+    clipboard: "M9 3.5h6v3H9zM9 5H6.5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H15M9 12h6M9 16h4",
+    external: "M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4",
+    help: O(12, 12, 9) + "M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.3M12 17h.01",
+    exit: "M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10",
     close: "M6 6l12 12M18 6 6 18",
     chevron: "M9 6l6 6-6 6",
     camera: "M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" + O(12, 12.5, 3.5),

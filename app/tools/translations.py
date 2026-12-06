@@ -11,6 +11,10 @@ EN_PLURALS = {
     "%n peer(s)": ["%n peer", "%n peers"],
     "%n file(s)": ["%n file", "%n files"],
     "Up next in %n second(s)": ["Up next in %n second", "Up next in %n seconds"],
+    "Sharing %n video(s)": ["Sharing %n video", "Sharing %n videos"],
+    "%n peer(s) online": ["%n peer online", "%n peers online"],
+    "%n video(s)": ["%n video", "%n videos"],
+    "Downloading %n video(s)": ["Downloading %n video", "Downloading %n videos"],
 }
 
 T = {
@@ -172,7 +176,6 @@ T = {
     # --- tray ------------------------------------------------------------------
     "Open %1": ("เปิด %1", "%1 を開く", "%1 열기", "打开 %1", "Mở %1", "Buka %1"),
     "Open downloads folder": ("เปิดโฟลเดอร์ดาวน์โหลด", "ダウンロードフォルダーを開く", "다운로드 폴더 열기", "打开下载文件夹", "Mở thư mục tải xuống", "Buka folder unduhan"),
-    "Pause all sharing": ("หยุดแชร์ทั้งหมดชั่วคราว", "すべての共有を一時停止", "모든 공유 일시 정지", "暂停全部分享", "Tạm dừng mọi chia sẻ", "Jeda semua berbagi"),
     "Quit %1": ("ออกจาก %1", "%1 を終了", "%1 종료", "退出 %1", "Thoát %1", "Keluar dari %1"),
     "↓ %1/s · ↑ %2/s · %3 peers": ("↓ %1/s · ↑ %2/s · %3 เครื่อง", "↓ %1/s · ↑ %2/s · %3 ピア", "↓ %1/s · ↑ %2/s · 피어 %3개", "↓ %1/s · ↑ %2/s · %3 个节点", "↓ %1/s · ↑ %2/s · %3 peer", "↓ %1/s · ↑ %2/s · %3 peer"),
     "Video downloaded": ("โหลดวิดีโอเสร็จแล้ว", "動画のダウンロード完了", "동영상 다운로드 완료", "视频下载完成", "Đã tải xong video", "Video selesai diunduh"),
@@ -303,4 +306,24 @@ T = {
     "Limit reached · downloads paused": ("ถึงขีดจำกัด · หยุดดาวน์โหลดชั่วคราว", "上限に達しました · ダウンロード一時停止", "제한 도달 · 다운로드 일시 중지", "已达上限 · 下载已暂停", "Đã chạm giới hạn · tạm dừng tải", "Batas tercapai · unduhan dijeda"),
     "Storage limit reached": ("พื้นที่เต็มขีดจำกัดแล้ว", "容量の上限に達しました", "용량 제한에 도달했습니다", "已达空间上限", "Đã chạm giới hạn dung lượng", "Batas ruang tercapai"),
     "Downloads are paused. Remove videos you’ve finished, or raise the limit.": ("หยุดดาวน์โหลดชั่วคราว ลบวิดีโอที่ดูจบแล้ว หรือเพิ่มขีดจำกัด", "ダウンロードは一時停止中です。見終わった動画を削除するか、上限を上げてください。", "다운로드가 일시 중지되었습니다. 다 본 동영상을 삭제하거나 제한을 올리세요.", "下载已暂停。删除看完的视频，或提高上限。", "Đã tạm dừng tải. Hãy xóa video đã xem xong hoặc nâng giới hạn.", "Unduhan dijeda. Hapus video yang sudah selesai, atau naikkan batas."),
+    # --- tray panel and menu (design boards 03, 03b) ---------------------------------
+    "Sharing %n video(s)": ("แชร์อยู่ %n เรื่อง", "%n 本を共有中", "동영상 %n개 공유 중", "正在分享 %n 个视频", "Đang chia sẻ %n video", "Membagikan %n video"),
+    "%n peer(s) online": ("ออนไลน์ %n เครื่อง", "%n 台がオンライン", "%n대 온라인", "%n 个节点在线", "%n máy trực tuyến", "%n peer online"),
+    "Downloading %n video(s)": ("กำลังโหลด %n เรื่อง", "%n 本をダウンロード中", "동영상 %n개 다운로드 중", "正在下载 %n 个视频", "Đang tải %n video", "Mengunduh %n video"),
+    "%n video(s)": ("%n เรื่อง", "%n 本", "%n개", "%n 个视频", "%n video", "%n video"),
+    "Down": ("ดาวน์โหลด", "ダウン", "다운", "下载", "Tải xuống", "Unduh"),
+    "Up": ("อัปโหลด", "アップ", "업", "上传", "Tải lên", "Unggah"),
+    "Open video": ("เปิดวิดีโอ", "動画を開く", "동영상 열기", "打开视频", "Mở video", "Buka video"),
+    "Paste link": ("วางลิงก์", "リンクを貼り付け", "링크 붙여넣기", "粘贴链接", "Dán liên kết", "Tempel tautan"),
+    "Sharing with peers": ("แชร์ให้เครื่องอื่น", "ほかの人と共有中", "다른 사람과 공유 중", "正在分享给其他人", "Đang chia sẻ cho máy khác", "Dibagikan ke peer"),
+    "Shared %1": ("แชร์ไปแล้ว %1", "%1 共有済み", "%1 공유함", "已分享 %1", "Đã chia sẻ %1", "Dibagikan %1"),
+    "No videos yet. Open a magnet link or a .torrent file to start.": ("ยังไม่มีวิดีโอ เปิดลิงก์ magnet หรือไฟล์ .torrent เพื่อเริ่ม", "まだ動画がありません。magnet リンクか .torrent ファイルを開いてください。", "아직 동영상이 없습니다. magnet 링크나 .torrent 파일을 여세요.", "还没有视频。打开 magnet 链接或 .torrent 文件开始。", "Chưa có video. Hãy mở liên kết magnet hoặc tệp .torrent để bắt đầu.", "Belum ada video. Buka tautan magnet atau file .torrent untuk mulai."),
+    "Resume sharing": ("แชร์ต่อ", "共有を再開", "공유 재개", "继续分享", "Tiếp tục chia sẻ", "Lanjutkan berbagi"),
+    "Help": ("วิธีใช้", "ヘルプ", "도움말", "帮助", "Trợ giúp", "Bantuan"),
+    "Close to tray": ("ซ่อนไว้ที่ถาดระบบ", "トレイに閉じる", "트레이로 닫기", "关闭到托盘", "Thu nhỏ xuống khay", "Tutup ke baki"),
+    "Continue: %1 · %2%": ("ดูต่อ: %1 · %2%", "続きを見る: %1 · %2%", "이어서 보기: %1 · %2%", "继续观看：%1 · %2%", "Xem tiếp: %1 · %2%", "Lanjutkan: %1 · %2%"),
+    "Open a video…": ("เปิดวิดีโอ…", "動画を開く…", "동영상 열기…", "打开视频…", "Mở video…", "Buka video…"),
+    "Open magnet link from clipboard": ("เปิดลิงก์ magnet จากคลิปบอร์ด", "クリップボードの magnet リンクを開く", "클립보드의 magnet 링크 열기", "打开剪贴板中的 magnet 链接", "Mở liên kết magnet từ bộ nhớ tạm", "Buka tautan magnet dari papan klip"),
+    "Share videos with peers": ("แชร์วิดีโอให้เครื่องอื่น", "動画をほかの人と共有", "다른 사람과 동영상 공유", "与其他人分享视频", "Chia sẻ video cho máy khác", "Bagikan video ke peer"),
+    "Storage…": ("พื้นที่จัดเก็บ…", "保存先…", "저장 공간…", "存储…", "Lưu trữ…", "Penyimpanan…"),
 }

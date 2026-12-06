@@ -1,6 +1,44 @@
 <?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="th_TH">
 <context>
+    <name />
+    <message>
+        <location filename="../tray.py" line="69" />
+        <source>Open %1</source>
+        <translation>เปิด %1</translation>
+    </message>
+    <message>
+        <location filename="../tray.py" line="76" />
+        <source>Open a video…</source>
+        <translation>เปิดวิดีโอ…</translation>
+    </message>
+    <message>
+        <location filename="../tray.py" line="78" />
+        <source>Open magnet link from clipboard</source>
+        <translation>เปิดลิงก์ magnet จากคลิปบอร์ด</translation>
+    </message>
+    <message>
+        <location filename="../tray.py" line="80" />
+        <source>Share videos with peers</source>
+        <translation>แชร์วิดีโอให้เครื่องอื่น</translation>
+    </message>
+    <message>
+        <location filename="../tray.py" line="84" />
+        <source>Storage…</source>
+        <translation>พื้นที่จัดเก็บ…</translation>
+    </message>
+    <message>
+        <location filename="../tray.py" line="86" />
+        <source>Open downloads folder</source>
+        <translation>เปิดโฟลเดอร์ดาวน์โหลด</translation>
+    </message>
+    <message>
+        <location filename="../tray.py" line="88" />
+        <source>Quit %1</source>
+        <translation>ออกจาก %1</translation>
+    </message>
+</context>
+<context>
     <name>LessonCard</name>
     <message>
         <location filename="../qml/LessonCard.qml" line="58" />
@@ -584,32 +622,32 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="65" />
+        <location filename="../qml/Main.qml" line="75" />
         <source>Open a .torrent file</source>
         <translation>เปิดไฟล์ .torrent</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="66" />
+        <location filename="../qml/Main.qml" line="76" />
         <source>Torrent files (*.torrent)</source>
         <translation>ไฟล์ทอร์เรนต์ (*.torrent)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="110" />
+        <location filename="../qml/Main.qml" line="120" />
         <source>Drop to open</source>
         <translation>ปล่อยเพื่อเปิด</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="129" />
+        <location filename="../qml/Main.qml" line="139" />
         <source>Link copied. Anyone with it can watch.</source>
         <translation>คัดลอกลิงก์แล้ว ใครมีลิงก์นี้ก็ดูได้</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="130" />
+        <location filename="../qml/Main.qml" line="140" />
         <source>Your videos are in the new folder.</source>
         <translation>ย้ายวิดีโอไปโฟลเดอร์ใหม่แล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="116" />
+        <location filename="../qml/Main.qml" line="126" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>รับไฟล์ .torrent · เริ่มเล่นได้ทันทีที่โหลดหัวไฟล์เสร็จ</translation>
     </message>
@@ -623,7 +661,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="214" />
-        <location filename="../qml/PlayerPage.qml" line="980" />
+        <location filename="../qml/PlayerPage.qml" line="970" />
         <source>Download details</source>
         <translation>รายละเอียดการโหลด</translation>
     </message>
@@ -659,125 +697,125 @@
         <translation>กำลังโหลดช่วงนี้ก่อน…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="638" />
-        <location filename="../qml/PlayerPage.qml" line="656" />
+        <location filename="../qml/PlayerPage.qml" line="633" />
+        <location filename="../qml/PlayerPage.qml" line="646" />
         <source>Play</source>
         <translation>เล่น</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="638" />
-        <location filename="../qml/PlayerPage.qml" line="656" />
+        <location filename="../qml/PlayerPage.qml" line="633" />
+        <location filename="../qml/PlayerPage.qml" line="646" />
         <source>Pause</source>
         <translation>หยุด</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="658" />
+        <location filename="../qml/PlayerPage.qml" line="648" />
         <source>Back 10 seconds</source>
         <translation>ย้อน 10 วินาที</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="659" />
+        <location filename="../qml/PlayerPage.qml" line="649" />
         <source>Forward 10 seconds</source>
         <translation>ข้าม 10 วินาที</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="671" />
+        <location filename="../qml/PlayerPage.qml" line="661" />
         <source>Unmute</source>
         <translation>เปิดเสียง</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="671" />
+        <location filename="../qml/PlayerPage.qml" line="661" />
         <source>Mute</source>
         <translation>ปิดเสียง</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="685" />
+        <location filename="../qml/PlayerPage.qml" line="675" />
         <source>Volume</source>
         <translation>ระดับเสียง</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="700" />
+        <location filename="../qml/PlayerPage.qml" line="690" />
         <source>(boost)</source>
         <translation>(บูสต์)</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="724" />
+        <location filename="../qml/PlayerPage.qml" line="714" />
         <source>Playback speed</source>
         <translation>ความเร็วการเล่น</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="733" />
+        <location filename="../qml/PlayerPage.qml" line="723" />
         <source>Picture quality</source>
         <translation>คุณภาพภาพ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="742" />
+        <location filename="../qml/PlayerPage.qml" line="732" />
         <source>Subtitles</source>
         <translation>คำบรรยาย</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="750" />
+        <location filename="../qml/PlayerPage.qml" line="740" />
         <source>Audio</source>
         <translation>เสียง</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="756" />
+        <location filename="../qml/PlayerPage.qml" line="746" />
         <source>More</source>
         <translation>เพิ่มเติม</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="769" />
+        <location filename="../qml/PlayerPage.qml" line="759" />
         <source>Exit fullscreen</source>
         <translation>ออกจากเต็มจอ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="769" />
+        <location filename="../qml/PlayerPage.qml" line="759" />
         <source>Fullscreen</source>
         <translation>เต็มจอ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="796" />
+        <location filename="../qml/PlayerPage.qml" line="786" />
         <source>Download</source>
         <translation>การโหลด</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="797" />
+        <location filename="../qml/PlayerPage.qml" line="787" />
         <source>Close</source>
         <translation>ปิด</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="813" />
+        <location filename="../qml/PlayerPage.qml" line="803" />
         <source>↓ Download speed</source>
         <translation>↓ ความเร็วโหลด</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="816" />
+        <location filename="../qml/PlayerPage.qml" line="806" />
         <source>Shared in total</source>
         <translation>แชร์ไปแล้วทั้งหมด</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="818" />
+        <location filename="../qml/PlayerPage.qml" line="808" />
         <source>File pieces</source>
         <translation>ชิ้นส่วนไฟล์</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="835" />
-        <location filename="../qml/PlayerPage.qml" line="1186" />
+        <location filename="../qml/PlayerPage.qml" line="825" />
+        <location filename="../qml/PlayerPage.qml" line="1176" />
         <source>Downloaded</source>
         <translation>โหลดแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="836" />
+        <location filename="../qml/PlayerPage.qml" line="826" />
         <source>Rushing</source>
         <translation>กำลังเร่งโหลด</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="837" />
+        <location filename="../qml/PlayerPage.qml" line="827" />
         <source>Not yet</source>
         <translation>ยังไม่มี</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="848" />
+        <location filename="../qml/PlayerPage.qml" line="838" />
         <source>Keeps sharing after you finish</source>
         <translation>แชร์ต่อหลังดูจบ</translation>
     </message>
@@ -833,7 +871,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="238" />
-        <location filename="../qml/PlayerPage.qml" line="422" />
+        <location filename="../qml/PlayerPage.qml" line="417" />
         <source>Playing on %1</source>
         <translation>กำลังเล่นบน %1</translation>
     </message>
@@ -874,302 +912,302 @@
         <translation>ตั้งค่าพื้นที่จัดเก็บ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="420" />
+        <location filename="../qml/PlayerPage.qml" line="415" />
         <source>Connecting to %1…</source>
         <translation>กำลังเชื่อมต่อ %1…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="421" />
+        <location filename="../qml/PlayerPage.qml" line="416" />
         <source>Pair with %1</source>
         <translation>จับคู่กับ %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="432" />
+        <location filename="../qml/PlayerPage.qml" line="427" />
         <source>That code didn’t match. Type the new code on the TV.</source>
         <translation>รหัสไม่ตรง พิมพ์รหัสใหม่ที่ขึ้นบนทีวี</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="433" />
+        <location filename="../qml/PlayerPage.qml" line="428" />
         <source>Type the code shown on the TV.</source>
         <translation>พิมพ์รหัสที่ขึ้นบนทีวี</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="454" />
+        <location filename="../qml/PlayerPage.qml" line="449" />
         <source>Pair</source>
         <translation>จับคู่</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="466" />
+        <location filename="../qml/PlayerPage.qml" line="461" />
         <source>The TV is loading the video. Parts that aren’t downloaded yet load first.</source>
         <translation>ทีวีกำลังโหลดวิดีโอ ส่วนที่ยังโหลดไม่ถึงจะถูกดึงมาก่อน</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="467" />
+        <location filename="../qml/PlayerPage.qml" line="462" />
         <source>The TV pulls the video straight from this computer over Wi-Fi. Use the controls below as a remote. Keep the app open until you finish.</source>
         <translation>ทีวีดึงวิดีโอจากเครื่องนี้โดยตรงผ่าน Wi-Fi ใช้ปุ่มด้านล่างเป็นรีโมตได้เลย เปิดแอปไว้จนดูจบ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="479" />
+        <location filename="../qml/PlayerPage.qml" line="474" />
         <source>Subtitles: sent along</source>
         <translation>ซับ: ส่งไปด้วย</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="480" />
+        <location filename="../qml/PlayerPage.qml" line="475" />
         <source>Subtitles: not supported</source>
         <translation>ซับ: ไม่รองรับ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="480" />
+        <location filename="../qml/PlayerPage.qml" line="475" />
         <source>Subtitles: off</source>
         <translation>ซับ: ปิด</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="501" />
-        <location filename="../qml/PlayerPage.qml" line="563" />
+        <location filename="../qml/PlayerPage.qml" line="496" />
+        <location filename="../qml/PlayerPage.qml" line="558" />
         <source>Cancel</source>
         <translation>ยกเลิก</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="501" />
+        <location filename="../qml/PlayerPage.qml" line="496" />
         <source>Stop casting and play here</source>
         <translation>หยุดส่งขึ้นทีวีแล้วเล่นที่เครื่องนี้</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="534" />
+        <location filename="../qml/PlayerPage.qml" line="529" />
         <source>Up next in %n second(s)</source>
         <translation><numerusform>ตอนถัดไปใน %n วินาที</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="540" />
+        <location filename="../qml/PlayerPage.qml" line="535" />
         <source>Episode %1</source>
         <translation>ตอนที่ %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="562" />
+        <location filename="../qml/PlayerPage.qml" line="557" />
         <source>Play now</source>
         <translation>เล่นเลย</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="665" />
+        <location filename="../qml/PlayerPage.qml" line="655" />
         <source>Next episode</source>
         <translation>ตอนถัดไป</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="715" />
-        <location filename="../qml/PlayerPage.qml" line="1119" />
+        <location filename="../qml/PlayerPage.qml" line="705" />
+        <location filename="../qml/PlayerPage.qml" line="1109" />
         <source>Episodes</source>
         <translation>ตอนทั้งหมด</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="764" />
-        <location filename="../qml/PlayerPage.qml" line="1001" />
+        <location filename="../qml/PlayerPage.qml" line="754" />
+        <location filename="../qml/PlayerPage.qml" line="991" />
         <source>Cast to TV</source>
         <translation>ส่งขึ้นทีวี</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="814" />
+        <location filename="../qml/PlayerPage.qml" line="804" />
         <source>↑ Sending to others</source>
         <translation>↑ กำลังส่งให้คนอื่น</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="815" />
+        <location filename="../qml/PlayerPage.qml" line="805" />
         <source>Peers connected</source>
         <translation>เครื่องที่เชื่อมต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="852" />
+        <location filename="../qml/PlayerPage.qml" line="842" />
         <source>While %1 is open (or in the tray), others can get this video from you. You can pause sharing from the video’s menu.</source>
         <translation>ตราบใดที่เปิด %1 อยู่ (หรือย่ออยู่ที่ tray) คนอื่นจะโหลดวิดีโอนี้จากเราได้ หยุดแชร์ได้จากเมนูของวิดีโอ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="857" />
-        <location filename="../qml/PlayerPage.qml" line="981" />
+        <location filename="../qml/PlayerPage.qml" line="847" />
+        <location filename="../qml/PlayerPage.qml" line="971" />
         <source>Open folder</source>
         <translation>เปิดโฟลเดอร์</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="868" />
+        <location filename="../qml/PlayerPage.qml" line="858" />
         <source>Normal</source>
         <translation>ปกติ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="884" />
+        <location filename="../qml/PlayerPage.qml" line="874" />
         <source>Standard</source>
         <translation>มาตรฐาน</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="885" />
+        <location filename="../qml/PlayerPage.qml" line="875" />
         <source>Sharp (high-quality scaler)</source>
         <translation>คมชัด (ตัวขยายคุณภาพสูง)</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="886" />
+        <location filename="../qml/PlayerPage.qml" line="876" />
         <source>AMD FSR — crisp, light on the GPU</source>
         <translation>AMD FSR — คม กินการ์ดจอน้อย</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="887" />
+        <location filename="../qml/PlayerPage.qml" line="877" />
         <source>NVIDIA Image Scaling</source>
         <translation>NVIDIA Image Scaling</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="888" />
+        <location filename="../qml/PlayerPage.qml" line="878" />
         <source>AI super resolution — best for slides and text</source>
         <translation>AI ขยายภาพ — เหมาะกับสไลด์และตัวหนังสือ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="895" />
+        <location filename="../qml/PlayerPage.qml" line="885" />
         <source>Upscaling</source>
         <translation>ขยายภาพ (Upscale)</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="904" />
+        <location filename="../qml/PlayerPage.qml" line="894" />
         <source>not installed</source>
         <translation>ยังไม่ได้ติดตั้ง</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="909" />
+        <location filename="../qml/PlayerPage.qml" line="899" />
         <source>Motion</source>
         <translation>การเคลื่อนไหว</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="911" />
+        <location filename="../qml/PlayerPage.qml" line="901" />
         <source>Smooth motion</source>
         <translation>ภาพลื่น (Smooth motion)</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="923" />
+        <location filename="../qml/PlayerPage.qml" line="913" />
         <source>Video %1p shown at %2p.</source>
         <translation>วิดีโอ %1p แสดงที่ %2p</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="924" />
+        <location filename="../qml/PlayerPage.qml" line="914" />
         <source>Smooth motion matches the video to your screen’s refresh rate and blends frames, so pans and scrolling look even. It does not invent new frames.</source>
         <translation>ภาพลื่นจะปรับวิดีโอให้ตรงกับรีเฟรชเรตของจอและผสมเฟรม ภาพแพนหรือเลื่อนจะไม่กระตุก แต่ไม่ได้สร้างเฟรมใหม่ขึ้นมาเอง</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="932" />
+        <location filename="../qml/PlayerPage.qml" line="922" />
         <source>Off</source>
         <translation>ปิด</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="947" />
+        <location filename="../qml/PlayerPage.qml" line="937" />
         <source>Add subtitle file…</source>
         <translation>เพิ่มไฟล์คำบรรยาย…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="948" />
+        <location filename="../qml/PlayerPage.qml" line="938" />
         <source>Bigger text</source>
         <translation>ตัวอักษรใหญ่ขึ้น</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="949" />
+        <location filename="../qml/PlayerPage.qml" line="939" />
         <source>Smaller text</source>
         <translation>ตัวอักษรเล็กลง</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="950" />
+        <location filename="../qml/PlayerPage.qml" line="940" />
         <source>Show earlier</source>
         <translation>ให้ขึ้นเร็วขึ้น</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="951" />
+        <location filename="../qml/PlayerPage.qml" line="941" />
         <source>Show later</source>
         <translation>ให้ขึ้นช้าลง</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="968" />
+        <location filename="../qml/PlayerPage.qml" line="958" />
         <source>Audio earlier</source>
         <translation>เสียงเร็วขึ้น</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="969" />
+        <location filename="../qml/PlayerPage.qml" line="959" />
         <source>Audio later</source>
         <translation>เสียงช้าลง</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="970" />
+        <location filename="../qml/PlayerPage.qml" line="960" />
         <source>Reset volume to 100%</source>
         <translation>รีเซ็ตเสียงเป็น 100%</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="977" />
+        <location filename="../qml/PlayerPage.qml" line="967" />
         <source>Take a snapshot</source>
         <translation>ถ่ายภาพหน้าจอ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="982" />
+        <location filename="../qml/PlayerPage.qml" line="972" />
         <source>Copy magnet link</source>
         <translation>คัดลอกลิงก์ magnet</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1013" />
+        <location filename="../qml/PlayerPage.qml" line="1003" />
         <source>Searching this Wi-Fi…</source>
         <translation>กำลังหาใน Wi-Fi นี้…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1022" />
+        <location filename="../qml/PlayerPage.qml" line="1012" />
         <source>Search again</source>
         <translation>ค้นหาอีกครั้ง</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1030" />
+        <location filename="../qml/PlayerPage.qml" line="1020" />
         <source>No TV found on this network.</source>
         <translation>ไม่พบทีวีในเครือข่ายนี้</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1059" />
-        <location filename="../qml/PlayerPage.qml" line="1184" />
+        <location filename="../qml/PlayerPage.qml" line="1049" />
+        <location filename="../qml/PlayerPage.qml" line="1174" />
         <source>Playing</source>
         <translation>กำลังเล่น</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1073" />
+        <location filename="../qml/PlayerPage.qml" line="1063" />
         <source>Stop casting · Play here</source>
         <translation>หยุดส่ง · เล่นที่เครื่องนี้</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1083" />
+        <location filename="../qml/PlayerPage.qml" line="1073" />
         <source>The TV must be on the same Wi-Fi as this computer. Skip anywhere on the TV and that part still loads first.</source>
         <translation>ทีวีต้องอยู่ใน Wi-Fi เดียวกับเครื่องนี้ ข้ามไปตรงไหนบนทีวี ส่วนนั้นก็ยังโหลดก่อน</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1091" />
+        <location filename="../qml/PlayerPage.qml" line="1081" />
         <source>No TV found? Mirror your whole screen instead with &lt;b&gt;%1&lt;/b&gt;.</source>
         <translation>ไม่เจอทีวี? สะท้อนทั้งหน้าจอแทนด้วย &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1091" />
+        <location filename="../qml/PlayerPage.qml" line="1081" />
         <source>Screen Mirroring</source>
         <translation>การสะท้อนหน้าจอ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1125" />
+        <location filename="../qml/PlayerPage.qml" line="1115" />
         <source>%1 of %2 watched</source>
         <translation>ดูแล้ว %1 จาก %2</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1185" />
+        <location filename="../qml/PlayerPage.qml" line="1175" />
         <source>Watched</source>
         <translation>ดูจบแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1199" />
+        <location filename="../qml/PlayerPage.qml" line="1189" />
         <source>Only the episode you watch and the next one download. Tick others in Details and files to get them too.</source>
         <translation>จะโหลดแค่ตอนที่ดูอยู่กับตอนถัดไป อยากได้ตอนอื่นด้วยให้ติ๊กเลือกใน รายละเอียดและไฟล์</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1208" />
+        <location filename="../qml/PlayerPage.qml" line="1198" />
         <source>Snapshot saved to the downloads folder.</source>
         <translation>บันทึกภาพไว้ในโฟลเดอร์ดาวน์โหลดแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1215" />
+        <location filename="../qml/PlayerPage.qml" line="1205" />
         <source>Add subtitle file</source>
         <translation>เพิ่มไฟล์คำบรรยาย</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1216" />
+        <location filename="../qml/PlayerPage.qml" line="1206" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>คำบรรยาย (*.srt *.vtt *.ass *.ssa)</translation>
     </message>
@@ -1285,49 +1323,162 @@
 <context>
     <name>Tray</name>
     <message>
-        <location filename="../tray.py" line="63" />
-        <source>Open downloads folder</source>
-        <translation>เปิดโฟลเดอร์ดาวน์โหลด</translation>
-    </message>
-    <message>
-        <location filename="../tray.py" line="65" />
-        <source>Pause all sharing</source>
-        <translation>หยุดแชร์ทั้งหมดชั่วคราว</translation>
-    </message>
-    <message>
-        <location filename="../tray.py" line="61" />
-        <source>Open %1</source>
-        <translation>เปิด %1</translation>
-    </message>
-    <message>
-        <location filename="../tray.py" line="69" />
-        <source>Quit %1</source>
-        <translation>ออกจาก %1</translation>
-    </message>
-    <message>
-        <location filename="../tray.py" line="84" />
+        <location filename="../tray.py" line="132" />
         <source>Sharing paused</source>
         <translation>หยุดแชร์ไว้</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="86" />
+        <location filename="../tray.py" line="134" />
         <source>↓ %1/s · ↑ %2/s · %3 peers</source>
         <translation>↓ %1/s · ↑ %2/s · %3 เครื่อง</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="100" />
+        <location filename="../tray.py" line="147" />
+        <source>Continue: %1 · %2%</source>
+        <translation>ดูต่อ: %1 · %2%</translation>
+    </message>
+    <message>
+        <location filename="../tray.py" line="158" />
         <source>Video downloaded</source>
         <translation>โหลดวิดีโอเสร็จแล้ว</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="101" />
+        <location filename="../tray.py" line="159" />
         <source>%1 is ready. Sharing it with others.</source>
         <translation>%1 พร้อมแล้ว กำลังแชร์ให้คนอื่น</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="109" />
+        <location filename="../tray.py" line="167" />
         <source>Still sharing videos in the background. Right-click this icon to quit.</source>
         <translation>ยังแชร์วิดีโออยู่เบื้องหลัง คลิกขวาที่ไอคอนนี้เพื่อออก</translation>
+    </message>
+</context>
+<context>
+    <name>TrayPanel</name>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="81" />
+        <source>Sharing paused</source>
+        <translation>หยุดแชร์ไว้</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/TrayPanel.qml" line="83" />
+        <source>Downloading %n video(s)</source>
+        <translation><numerusform>กำลังโหลด %n เรื่อง</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/TrayPanel.qml" line="84" />
+        <source>Sharing %n video(s)</source>
+        <translation><numerusform>แชร์อยู่ %n เรื่อง</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/TrayPanel.qml" line="85" />
+        <source>%n peer(s) online</source>
+        <translation><numerusform>ออนไลน์ %n เครื่อง</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="90" />
+        <source>Open %1</source>
+        <translation>เปิด %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="98" />
+        <source>Down</source>
+        <translation>ดาวน์โหลด</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="99" />
+        <source>Up</source>
+        <translation>อัปโหลด</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="100" />
+        <source>Peers</source>
+        <translation>เครื่องที่เชื่อมต่อ</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="108" />
+        <source>Open video</source>
+        <translation>เปิดวิดีโอ</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="110" />
+        <source>Paste link</source>
+        <translation>วางลิงก์</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="113" />
+        <source>Folder</source>
+        <translation>โฟลเดอร์</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="114" />
+        <source>Storage</source>
+        <translation>พื้นที่จัดเก็บ</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="118" />
+        <source>Downloading</source>
+        <translation>กำลังโหลด</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="141" />
+        <source>Storage limit reached</source>
+        <translation>พื้นที่เต็มขีดจำกัดแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="142" />
+        <source>Episode %1 of %2</source>
+        <translation>ตอนที่ %1 จาก %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="150" />
+        <source>Watch</source>
+        <translation>ดู</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="157" />
+        <source>Sharing with peers</source>
+        <translation>แชร์ให้เครื่องอื่น</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/TrayPanel.qml" line="157" />
+        <source>%n video(s)</source>
+        <translation><numerusform>%n เรื่อง</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="172" />
+        <source>Shared %1</source>
+        <translation>แชร์ไปแล้ว %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/TrayPanel.qml" line="172" />
+        <source>%n peer(s)</source>
+        <translation><numerusform>%n เครื่อง</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="184" />
+        <source>No videos yet. Open a magnet link or a .torrent file to start.</source>
+        <translation>ยังไม่มีวิดีโอ เปิดลิงก์ magnet หรือไฟล์ .torrent เพื่อเริ่ม</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="206" />
+        <source>Resume sharing</source>
+        <translation>แชร์ต่อ</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="206" />
+        <source>Pause sharing</source>
+        <translation>หยุดแชร์ชั่วคราว</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="210" />
+        <source>Help</source>
+        <translation>วิธีใช้</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="215" />
+        <source>Close to tray</source>
+        <translation>ซ่อนไว้ที่ถาดระบบ</translation>
     </message>
 </context>
 </TS>

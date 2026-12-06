@@ -382,12 +382,7 @@ Item {
             anchors.centerIn: parent
             visible: player.ready && video.paused && !video.buffering && !player.casting
             width: 84; height: 84; radius: 42
-            gradient: Gradient {
-                GradientStop { position: 0; color: Theme.primaryTop }
-                GradientStop { position: 1; color: Theme.primaryBottom }
-            }
-            layer.enabled: true
-            layer.effect: MultiEffect { shadowEnabled: true; shadowColor: Theme.glow; shadowBlur: 1; autoPaddingEnabled: true }
+            color: Theme.primary
             Icon { anchors.centerIn: parent; anchors.horizontalCenterOffset: 3; name: "play"; filled: true; size: 34; color: "white" }
         }
 
@@ -639,12 +634,7 @@ Item {
                     onClicked: player.togglePlay()
                     background: Rectangle {
                         radius: 24
-                        gradient: Gradient {
-                            GradientStop { position: 0; color: Theme.primaryTop }
-                            GradientStop { position: 1; color: Theme.primaryBottom }
-                        }
-                        layer.enabled: true
-                        layer.effect: MultiEffect { shadowEnabled: true; shadowColor: Theme.glow; shadowBlur: 0.7; shadowVerticalOffset: 3; autoPaddingEnabled: true }
+                        color: parent.down ? Qt.darker(Theme.primary, 1.08) : parent.hovered ? Theme.primaryHover : Theme.primary
                     }
                     contentItem: Item {
                         Icon {

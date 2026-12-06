@@ -38,7 +38,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Speed limits** for download and upload, set separately. Computers on the same LAN are never limited. **Don’t upload (0 B/s)** turns sharing off for everyone, LAN included.
 - **Cast to TV**: DLNA smart TVs, Chromecast and AirPlay on the same Wi-Fi. The TV pulls the video from your computer
   while it downloads, and the player becomes the remote. Picked subtitles go along to DLNA TVs and Chromecast.
-- **Keeps sharing from the tray** after you close the window, and picks everything up again after a restart.
+- **Keeps sharing from the tray** after you close the window, and picks everything up again after a restart. A click on the tray icon opens a panel with speeds, what is downloading and sharing, and quick actions.
 - **7 languages** (English, Thai, Japanese, Korean, Chinese, Vietnamese, Indonesian), with light, dark and system themes.
 
 ### Screenshots
@@ -95,7 +95,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 18 passed
+python -m pytest -q                 # offline tests: must print 19 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).

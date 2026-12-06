@@ -18,6 +18,9 @@ QtObject {
     readonly property color accent: dark ? "#8B93FF" : "#4F5BD5"
     readonly property color accentSoft: dark ? "#232853" : "#ECEEFC"
     readonly property color link: dark ? "#B4B9FF" : "#3B47C2"
+    // Primary buttons are flat: one solid colour, no gradient or glow (white text stays readable on both)
+    readonly property color primary: dark ? "#5A63E6" : "#4F5BD5"
+    readonly property color primaryHover: dark ? "#6871EE" : "#5D68DE"
     readonly property color primaryTop: dark ? "#8F97FF" : "#6470EA"
     readonly property color primaryBottom: dark ? "#6E77EE" : "#4A55CF"
     readonly property color glow: dark ? Qt.rgba(124/255, 132/255, 245/255, 0.40) : Qt.rgba(79/255, 91/255, 213/255, 0.38)
