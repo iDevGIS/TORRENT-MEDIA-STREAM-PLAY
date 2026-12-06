@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Music visualizer.** A file with no picture (music, or music with only a cover image) shows its sound live
+  instead of a black screen, five ways: Spectrum, Waveform, Sine wave, Ring and Terrain. Pick one at the top of
+  the stage; the player remembers it. The levels are 16 bands (40 Hz to 16 kHz) measured inside the player, in step
+  with what you hear; the sound itself is not changed.
+- **Albums play as tracks.** A torrent with no video but music files plays its tracks in name order from track 1,
+  goes straight on to the next one when a track ends, and lists them under Tracks (E). Only the track you play and
+  the next one download.
+
 ## [1.7.1] - 2026-12-07
 
 ### Fixed

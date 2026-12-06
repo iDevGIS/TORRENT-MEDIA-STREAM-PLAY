@@ -50,6 +50,16 @@ def test_episode_order_and_default_pick(tmp_path):
     ffs = make_torrent(str(film)).layout()
     assert os.path.basename(ffs.file_path(pick_video(ffs))) == "Film.mp4"
 
+    # an album (music, no video): the tracks are the episodes, in name order, from track 1 whatever its size
+    album = tmp_path / "album"
+    album.mkdir()
+    for name, size in {"10. Ten.flac": 3 * MB, "2. Two.flac": 1 * MB, "1. One.flac": 400_000,
+                       "cover.jpg": 50_000}.items():
+        (album / name).write_bytes(os.urandom(size))
+    afs = make_torrent(str(album)).layout()
+    assert [os.path.basename(afs.file_path(i)) for i in video_files(afs)] == ["1. One.flac", "2. Two.flac", "10. Ten.flac"]
+    assert os.path.basename(afs.file_path(pick_video(afs))) == "1. One.flac"
+
 
 def test_series_downloads_only_what_you_watch(tmp_path, teacher):
     show = _series(tmp_path / "teacher", {"Ep 1.mp4": 4 * MB + 111, "Ep 2.mp4": 4 * MB + 222,

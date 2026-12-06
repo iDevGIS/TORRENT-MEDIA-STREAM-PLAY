@@ -185,3 +185,48 @@ def test_mpv_switches_sound_output():
             assert p._get_property("audio-device") == d["id"]
     finally:
         p.terminate()
+
+
+def test_spectrum_bands_find_the_tones(tmp_path):
+    """The music visualizer's filter (audio.bands_filter): a 100 Hz tone left and a 3 kHz tone right light up
+    their own bands, and what comes out is still the file's own stereo."""
+    from p2pstream.platform import prepare_libmpv
+    prepare_libmpv()
+    import mpv
+
+    path = tmp_path / "two.wav"
+    rate = 48000
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(rate)
+        frames = bytearray()
+        for i in range(rate * 4):
+            frames += struct.pack("<hh", int(12000 * math.sin(2 * math.pi * 100 * i / rate)),
+                                  int(12000 * math.sin(2 * math.pi * 3000 * i / rate)))
+        w.writeframes(bytes(frames))
+
+    locale.setlocale(locale.LC_NUMERIC, "C")
+    p = mpv.MPV(vo="null", ao="null", loglevel="warn")
+    try:
+        p["af"] = audio.AF_METER + "," + audio.bands_filter("stereo", 2)
+        p.loadfile(str(path))
+        meta, end = None, time.time() + 10
+        while time.time() < end:
+            try:
+                meta = p._get_property("af-metadata/bands")
+            except Exception:
+                meta = None
+            if meta and time.time() > end - 8.5:      # let a few frames through
+                break
+            time.sleep(0.05)
+        assert meta, "the bands filter published nothing"
+        b = audio.band_levels(meta, 2)
+        near = lambda f: min(range(len(audio.BANDS)), key=lambda i: abs(math.log(audio.BANDS[i] / f)))
+        lo, hi = near(100), near(3000)
+        assert b[lo] > 0.5 and b[hi] > 0.5
+        quiet = [v for i, v in enumerate(b) if abs(i - lo) > 2 and abs(i - hi) > 2]
+        assert max(quiet) < min(b[lo], b[hi]) - 0.3          # the bands in between stay low
+        assert p._get_property("audio-out-params")["channels"] == "stereo"
+        assert p._get_property("af-metadata/meter")          # the meter still works beside it
+    finally:
+        p.terminate()
+    assert audio.bands_filter("", 0) == ""

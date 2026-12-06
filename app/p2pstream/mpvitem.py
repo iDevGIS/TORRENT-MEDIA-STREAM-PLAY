@@ -156,6 +156,7 @@ class MpvVideo(QQuickFramebufferObject):
     videoInfoChanged = Signal()
     outputChanged = Signal()
     levelsChanged = Signal()
+    bandsChanged = Signal()
     levelingChanged = Signal()
     audioDevicesChanged = Signal()
     endReached = Signal()
@@ -192,12 +193,16 @@ class MpvVideo(QQuickFramebufferObject):
         self._level = 0.0
         self._meter_on = False
         self._meter_ok = False
+        self._spectrum_on = False     # the music visualizer is shown: run audio.bands_filter too
+        self._bands: list[float] = []
+        self._ch_layout = ("", 0)       # ffmpeg's name of the decoded channel layout, for bands_filter
+        self._music = False           # no picture, or only a cover image: an audio file
         self._leveling = "off"      # Auto volume: off | even | night (audio.py)
         self._audio_device = "auto"     # sound output picked in the Audio menu (mpv audio-device)
         self._audio_devices = [{"id": "auto", "name": ""}]
         self._audio_used = "auto"       # what mpv plays through: the pick, or "auto" while it is unplugged
         self._af = ""
-        self._pending = deque()          # (time, levels, overall): the filter runs ahead of the speakers
+        self._pending = deque()          # (time, levels, overall, bands): the filters run ahead of the speakers
         self._meter_ticks = 0
         self._meter = QTimer(self)
         self._meter.setInterval(33)
@@ -372,6 +377,7 @@ class MpvVideo(QQuickFramebufferObject):
         track = self._prop("current-tracks/audio")
         if not isinstance(params, dict) or not isinstance(track, dict):
             info = {}
+            self._ch_layout = ("", 0)
         else:
             info = audio.describe(track.get("codec") or self._prop("audio-codec-name") or "",
                                   track.get("codec-profile") or "",
@@ -379,10 +385,12 @@ class MpvVideo(QQuickFramebufferObject):
                                   int(params.get("channel-count") or 0),
                                   int(track.get("demux-samplerate") or params.get("samplerate") or 0),
                                   float(self._prop("audio-bitrate") or 0))
+            self._ch_layout = (str(params.get("channels") or ""), int(params.get("channel-count") or 0))
         if info != self._audio_info:
             self._audio_info = info
             self.audioInfoChanged.emit()
             self._apply_af()        # night mode's stereo fold depends on the track's speakers
+            self._update_video_info()       # sound with no picture: music (musicOnly)
 
     # -- picture: what the video is (video.py) and how it is being shown -----------
     def _update_video_info(self):
@@ -392,14 +400,27 @@ class MpvVideo(QQuickFramebufferObject):
         track = self._prop("current-tracks/video")
         params = self._prop("video-params")
         info = video.describe(track if isinstance(track, dict) else {}, params if isinstance(params, dict) else {})
-        if info != self._video_info:
+        cover = isinstance(track, dict) and bool(track.get("albumart") or track.get("image"))
+        music = (not info or cover) and self._has_sound()
+        if info != self._video_info or music != self._music:
             self._video_info = info
+            self._music = music
             self.videoInfoChanged.emit()
 
     def _get_video_info(self):
         return self._video_info
 
     videoInfo = Property("QVariantMap", _get_video_info, notify=videoInfoChanged)
+
+    def _has_sound(self):
+        """A file is open and has sound (before that there is no picture yet either: not music)."""
+        return bool(self._audio_info) or bool(self._prop("current-tracks/audio"))
+
+    def _get_music(self):
+        return self._music
+
+    # Only sound, or sound with a cover image (an album's FLAC): the player shows the music visualizer.
+    musicOnly = Property(bool, _get_music, notify=videoInfoChanged)
 
     @Slot(result="QVariantMap")
     def videoStats(self):
@@ -582,6 +603,7 @@ class MpvVideo(QQuickFramebufferObject):
         if self._player is None or self._dead:
             return
         chain = [audio.AF_METER if self._meter_ok else "",
+                 audio.bands_filter(*self._ch_layout) if self._spectrum_on else "",
                  audio.leveling_filter(self._leveling, self._audio_info.get("speakers") or [])]
         af = ",".join(c for c in chain if c)
         if af == self._af:
@@ -662,12 +684,40 @@ class MpvVideo(QQuickFramebufferObject):
         if on:
             self._meter.start()
         else:
-            self._meter.stop()
+            if not self._spectrum_on:
+                self._meter.stop()
             self._levels, self._level = [], 0.0
             self.levelsChanged.emit()
         self.levelsChanged.emit()
 
     meterOn = Property(bool, _get_meter_on, _set_meter_on, notify=levelsChanged)
+
+    def _get_spectrum_on(self):
+        return self._spectrum_on
+
+    def _set_spectrum_on(self, on):
+        """QML turns the spectrum on while the music visualizer is shown (it costs 32 filters on the sound)."""
+        on = bool(on) and self._meter_ok
+        if on == self._spectrum_on:
+            return
+        self._spectrum_on = on
+        self._pending.clear()
+        self._apply_af()
+        if on:
+            self._meter.start()
+        else:
+            if not self._meter_on:
+                self._meter.stop()
+            self._bands = []
+        self.bandsChanged.emit()
+
+    spectrumOn = Property(bool, _get_spectrum_on, _set_spectrum_on, notify=bandsChanged)
+
+    def _get_bands(self):
+        return self._bands
+
+    # 16 levels (0..1), 40 Hz to 16 kHz (audio.BANDS), in step with what is heard
+    bands = Property("QVariantList", _get_bands, notify=bandsChanged)
 
     @Slot()
     def _read_meter(self):
@@ -678,21 +728,33 @@ class MpvVideo(QQuickFramebufferObject):
         count = len(self._audio_info.get("speakers") or [])
         live = not self._paused and not self._buffering and count > 0
         if live:
-            meta = self._prop("af-metadata/meter")
-            if isinstance(meta, dict) and meta:
-                per, overall = audio.levels(meta, count)
-                self._pending.append((now, per, overall))
+            meta = self._prop("af-metadata/meter") if self._meter_on else None
+            per, overall = audio.levels(meta, count) if isinstance(meta, dict) and meta else ([], 0.0)
+            bands = None
+            if self._spectrum_on:
+                bmeta = self._prop("af-metadata/bands")
+                if isinstance(bmeta, dict) and bmeta:
+                    bands = audio.band_levels(bmeta, self._ch_layout[1])
+            if per or bands is not None:
+                self._pending.append((now, per, overall, bands))
         # show what the speakers play now: the filter sees each frame ~audio-buffer before it is heard
         shown = None
         while self._pending and self._pending[0][0] <= now - self._lead:
             shown = self._pending.popleft()
         if shown is not None:
-            self._levels, self._level = shown[1], shown[2]
+            if self._meter_on:
+                self._levels, self._level = shown[1], shown[2]
+            if shown[3] is not None:
+                self._bands = shown[3]
         elif not live:      # paused, buffering: fall back to silence
             self._pending.clear()
             self._levels = [v * 0.8 for v in self._levels] if count else []
             self._level *= 0.8
-        self.levelsChanged.emit()
+            self._bands = [v * 0.8 for v in self._bands]
+        if self._meter_on:
+            self.levelsChanged.emit()
+        if self._spectrum_on:
+            self.bandsChanged.emit()
         self._meter_ticks += 1
         if self._meter_ticks % 30 == 0 and live:      # the bitrate changes as it plays (VBR)
             self._update_audio_info()

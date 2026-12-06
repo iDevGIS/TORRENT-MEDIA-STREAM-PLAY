@@ -246,6 +246,19 @@ class Backend(QObject):
     # picture size: fit | fill | stretch | original | crop (black bars), MpvVideo.fitMode
     pictureSize = Property(str, _get_fit_mode, _set_fit_mode, notify=settingsChanged)
 
+    VISUALIZERS = ("spectrum", "waveform", "sine", "ring", "terrain")
+
+    def _get_visualizer(self):
+        v = str(self.settings.value("visualizer", "spectrum"))
+        return v if v in self.VISUALIZERS else "spectrum"
+
+    def _set_visualizer(self, v):
+        self.settings.setValue("visualizer", str(v))
+        self.settingsChanged.emit()
+
+    # the look of the music visualizer (a file with no picture): spectrum | waveform | sine | ring | terrain
+    visualizer = Property(str, _get_visualizer, _set_visualizer, notify=settingsChanged)
+
     def _get_player_sidebar(self):
         return self.settings.value("playerSidebar", False, type=bool)
 

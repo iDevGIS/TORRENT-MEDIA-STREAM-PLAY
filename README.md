@@ -121,7 +121,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 37 passed
+python -m pytest -q                 # offline tests: must print 38 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).

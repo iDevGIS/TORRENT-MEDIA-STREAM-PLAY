@@ -631,6 +631,28 @@ T = {
         'cần HDR',
         'perlu HDR',
     ),
+    # --- Music visualizer (a file with no picture) ---------------------------------
+    'Played': ('ฟังแล้ว', '再生済み', '재생함', '已播放', 'Đã nghe', 'Sudah diputar'),
+    'Only the track you play and the next one download. Tick others in Details and files to get them too.': (
+        'โหลดแค่เพลงที่กำลังเล่นกับเพลงถัดไป อยากได้เพลงอื่นด้วยให้ติ๊กใน รายละเอียดและไฟล์',
+        '再生中のトラックと次のトラックだけをダウンロードします。ほかも欲しい場合は「詳細とファイル」でチェックしてください。',
+        '재생 중인 트랙과 다음 트랙만 다운로드합니다. 다른 트랙도 받으려면 상세 정보 및 파일에서 선택하세요.',
+        '只下载正在播放的曲目和下一首。想要其他曲目，请在“详情与文件”中勾选。',
+        'Chỉ tải bài đang phát và bài tiếp theo. Muốn tải bài khác, hãy đánh dấu trong Chi tiết và tệp.',
+        'Hanya lagu yang diputar dan lagu berikutnya yang diunduh. Centang lagu lain di Detail dan file untuk mengunduhnya juga.',
+    ),
+    'Bass': ('เสียงทุ้ม', '低音', '저음', '低音', 'Âm trầm', 'Bass'),
+    'Mid': ('เสียงกลาง', '中音', '중음', '中音', 'Âm trung', 'Tengah'),
+    'Treble': ('เสียงแหลม', '高音', '고음', '高音', 'Âm cao', 'Treble'),
+    'Track %1 of %2': ('เพลงที่ %1 จาก %2', 'トラック %1 / %2', '트랙 %1 / %2', '第 %1 首，共 %2 首', 'Bài %1 / %2', 'Lagu %1 dari %2'),
+    'Next track': ('เพลงถัดไป', '次のトラック', '다음 트랙', '下一首', 'Bài tiếp theo', 'Lagu berikutnya'),
+    'Tracks': ('รายการเพลง', 'トラック', '트랙', '曲目', 'Danh sách bài', 'Daftar lagu'),
+    '%1 of %2 played': ('ฟังแล้ว %1 จาก %2', '%2 曲中 %1 曲再生済み', '%2곡 중 %1곡 재생함', '已播放 %1 / %2', 'Đã nghe %1 / %2', '%1 dari %2 diputar'),
+    'Spectrum': ('สเปกตรัม', 'スペクトラム', '스펙트럼', '频谱', 'Phổ tần', 'Spektrum'),
+    'Waveform': ('รูปคลื่น', '波形', '파형', '波形', 'Dạng sóng', 'Bentuk gelombang'),
+    'Sine wave': ('คลื่นไซน์', 'サイン波', '사인파', '正弦波', 'Sóng sin', 'Gelombang sinus'),
+    'Ring': ('วงแหวน', 'リング', '링', '光环', 'Vòng', 'Cincin'),
+    'Terrain': ('ภูมิประเทศ', '地形', '지형', '地形', 'Địa hình', 'Lanskap'),
     # --- Sound output (audio menu) -----------------------------------------------
     'Sound output': (
         'ส่งเสียงออกทาง',

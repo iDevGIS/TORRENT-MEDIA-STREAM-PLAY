@@ -124,6 +124,42 @@ def levels(meta: dict, count: int) -> tuple[list[float], float]:
     return per, overall
 
 
+
+# ---- Spectrum (the music visualizer) ---------------------------------------------------------------------
+# 16 bands from 40 Hz to 16 kHz, a third of the way between octaves apart. mpv runs this beside the meter while a
+# music file plays: the sound is folded to mono, split into the bands (two bandpass passes each, so a 100 Hz tone
+# stays in its band), and the bands are merged onto the original channels so one astats reads them all as extra
+# channels. pan then drops them again: what reaches the speakers is the sound as it was.
+BANDS = [round(40 * (16000 / 40) ** (i / 15)) for i in range(16)]
+
+
+def bands_filter(layout: str, count: int) -> str:
+    """The mpv audio filter for the spectrum, or "" for a layout ffmpeg can't name back."""
+    if not layout or count < 1 or count > 16:
+        return ""
+    n = len(BANDS)
+    split = "".join(f"[s{i}]" for i in range(n))
+    bands = ";".join(f"[s{i}]bandpass=f={f}:width_type=o:w=0.5,bandpass=f={f}:width_type=o:w=0.5[o{i}]"
+                     for i, f in enumerate(BANDS))
+    outs = "".join(f"[o{i}]" for i in range(n))
+    keep = "|".join(f"c{i}=c{i}" for i in range(count))
+    return (f"@bands:lavfi=[asplit[m][t];[t]aformat=channel_layouts=mono,asplit={n}{split};{bands};"
+            f"[m]{outs}amerge=inputs={n + 1},"
+            f"astats=metadata=1:reset=1:measure_perchannel=RMS_level:measure_overall=none,"
+            f"pan={layout}|{keep}]")
+
+
+def band_levels(meta: dict, count: int) -> list[float]:
+    """Each band's level (0..1) from af-metadata/bands; the bands come after the file's own channels."""
+    out = []
+    for i in range(len(BANDS)):
+        try:
+            db = float(meta.get(f"lavfi.astats.{count + 1 + i}.RMS_level", "-inf"))
+        except (TypeError, ValueError):
+            db = -200.0
+        out.append(_db_to_level(db + 6.0 if db == db else -200.0))    # a band holds part of the sound: lift it
+    return out
+
 # ---- Auto volume ("Volume" in the Audio menu) -----------------------------------------------------------
 # even:  EBU R128 loudness normalization: every video plays at the same loudness (-16 LUFS, like streaming
 #        services), with the film's own ups and downs kept (LRA 11). loudnorm works at 192 kHz: resample back.

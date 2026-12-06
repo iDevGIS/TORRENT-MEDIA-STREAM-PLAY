@@ -58,8 +58,11 @@ Item {
 
     // ---- episodes: a torrent with several videos (a series, a course)
     readonly property bool series: (cur.episodes || 0) > 1
+    // an album: the "episodes" are its tracks (streamer.video_files), and the next one starts right away
+    readonly property bool album: video.musicOnly
     function episodeLabel() {
-        return series ? qsTr("Episode %1 of %2").arg(cur.episodeNo).arg(cur.episodes) : ""
+        return !series ? "" : album ? qsTr("Track %1 of %2").arg(cur.episodeNo).arg(cur.episodes)
+                                    : qsTr("Episode %1 of %2").arg(cur.episodeNo).arg(cur.episodes)
     }
     function playEpisode(index) {
         if (index < 0) return
@@ -369,8 +372,12 @@ Item {
                 if (backend.resumeAt > 5) video.seekTo(backend.resumeAt)
             }
             meterOn: audioMeter.visible && audioMeter.hasSound && !player.casting
+            spectrumOn: musicViz.visible
             onErrorOccurred: (msg) => errorText.text = msg
-            onEndReached: if (!player.casting && (player.cur.nextEpisode ?? -1) >= 0) upNext.start()
+            onEndReached: if (!player.casting && (player.cur.nextEpisode ?? -1) >= 0) {
+                if (player.album) player.playEpisode(player.cur.nextEpisode)       // music plays on, no countdown
+                else upNext.start()
+            }
         }
 
         // Everything over the video. In HDR mode the video is a native window that nothing in this window can
@@ -388,6 +395,17 @@ Item {
                 onPressed: if (video.nativeActive) player.appWindow.requestActivate()   // the overlay never takes focus
                 onClicked: { player.poke(); if (player.ready && !player.casting) video.togglePause() }
                 onDoubleClicked: player.toggleFull()
+            }
+
+            // a file with no picture (music, or music with a cover image): draw the sound instead
+            MusicVisualizer {
+                id: musicViz
+                anchors.fill: parent
+                visible: video.musicOnly && !player.casting
+                mpv: video
+                mode: backend.visualizer
+                chrome: !player.full || player.controlsShown
+                onPicked: (m) => backend.visualizer = m
             }
 
             // Z cycles the picture size: say which one, briefly, over the picture
@@ -784,7 +802,7 @@ Item {
                     enabled: (player.cur.nextEpisode ?? -1) >= 0
                     opacity: enabled ? 1 : 0.4
                     iconName: "skipNext"
-                    tip: qsTr("Next episode") + "  (N)"
+                    tip: (player.album ? qsTr("Next track") : qsTr("Next episode")) + "  (N)"
                     onClicked: player.playEpisode(player.cur.nextEpisode)
                 }
 
@@ -848,7 +866,7 @@ Item {
                     visible: player.series && controls.fitButtons
                     iconName: "episodes"
                     on: episodesPopup.opened
-                    tip: qsTr("Episodes") + "  (E)"
+                    tip: (player.album ? qsTr("Tracks") : qsTr("Episodes")) + "  (E)"
                     onClicked: player.openEpisodes()
                 }
                 CtrlButton {
@@ -1585,13 +1603,13 @@ Item {
                 Layout.fillWidth: true; Layout.preferredHeight: 34
                 Text {
                     Layout.leftMargin: 10
-                    text: qsTr("Episodes")
+                    text: player.album ? qsTr("Tracks") : qsTr("Episodes")
                     font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     Layout.rightMargin: 10
-                    text: qsTr("%1 of %2 watched").arg(player.cur.episodesWatched || 0).arg(player.cur.episodes || 0)
+                    text: (player.album ? qsTr("%1 of %2 played") : qsTr("%1 of %2 watched")).arg(player.cur.episodesWatched || 0).arg(player.cur.episodes || 0)
                     font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
                 }
             }
@@ -1651,7 +1669,7 @@ Item {
                         Text {
                             Layout.rightMargin: 8
                             text: epRow.modelData.current ? qsTr("Playing")
-                                : epRow.modelData.watched ? qsTr("Watched")
+                                : epRow.modelData.watched ? (player.album ? qsTr("Played") : qsTr("Watched"))
                                 : epRow.modelData.progress >= 1 ? qsTr("Downloaded")
                                 : epRow.modelData.progress > 0 ? Math.floor(epRow.modelData.progress * 100) + "%"
                                 : Theme.bytes(epRow.modelData.size)
@@ -1665,7 +1683,8 @@ Item {
                 Layout.fillWidth: true
                 leftPadding: 10; rightPadding: 10; topPadding: 4; bottomPadding: 4
                 wrapMode: Text.Wrap
-                text: qsTr("Only the episode you watch and the next one download. Tick others in Details and files to get them too.")
+                text: player.album ? qsTr("Only the track you play and the next one download. Tick others in Details and files to get them too.")
+                             : qsTr("Only the episode you watch and the next one download. Tick others in Details and files to get them too.")
                 font.family: Theme.font; font.pixelSize: 11; color: Theme.dim; lineHeight: 1.2
             }
         }

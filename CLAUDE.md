@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 37 passed
+python -m pytest -q              # must print 38 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -112,6 +112,15 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   thread while the core waits; the GUI thread blocked on a property read (the meter) stops the render thread's sync:
   grabs took 0.2–4 s and frames dropped. Crop mode sets `screenshot-sw` + `sws-fast` (no zimg: 4K HDR ~50 ms instead
   of ~380 ms) and `MpvVideo._grabbing` keeps the GUI thread off mpv (`_prop` returns None) until the grab is done.
+- **Music visualizer** (`MusicVisualizer.qml`, setting `visualizer`, `MpvVideo.musicOnly` / `spectrumOn` / `bands`):
+  shown when there is no picture or only a cover (`albumart`/`image` track). `audio.bands_filter` is a second `af`
+  (`@bands`, only while shown): fold to mono, 16 double-bandpass bands, `amerge` them after the file's channels so one
+  `astats` reads them as channels N+1…, then `pan` back to the file's own layout (sound unchanged). Read with the meter
+  timer and the same `audio-buffer` delay. Easing runs per display frame (`FrameAnimation`; up k=28, down k=9, caps
+  rest 0.35 s then fall), with auto gain; repaint ≤ 62/s and stop after 1 s of silence. Desktop Deck's sound panel
+  (`DESKTOP-DECK/apps/mobile/lib/ui/shell/deck_sound.dart`) is the reference for looks and tuning.
+  **Albums:** `streamer.video_files` falls back to `AUDIO_EXT` when a torrent has no video; tracks are episodes, the
+  first track plays first, and the next one starts with no countdown (`PlayerPage.album`).
 - **Ticks in menus: `tickable` / `ticked`, never `checkable` / `checked`** on `StyledMenuItem`. A checkable MenuItem
   toggles `checked` itself on click, so clicking the row that was already on removed its tick while the setting stayed
   ("I can't switch modes"). `ticked:` only shows the state; `onTriggered` sets it.

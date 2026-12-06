@@ -20,6 +20,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import libtorrent as lt
 
 VIDEO_EXT = (".mp4", ".m4v", ".mkv", ".webm", ".mov", ".avi", ".ts", ".m2ts", ".flv", ".wmv")
+# music: an album plays its tracks like a series' episodes (only when the torrent has no video)
+AUDIO_EXT = (".flac", ".mp3", ".m4a", ".aac", ".ogg", ".oga", ".opus", ".wav", ".wma", ".ape", ".wv", ".alac",
+             ".aiff", ".aif", ".dsf", ".dff", ".mka")
 SUB_EXT = (".srt", ".vtt", ".ass", ".ssa")
 mimetypes.add_type("video/x-matroska", ".mkv")
 mimetypes.add_type("video/webm", ".webm")
@@ -51,9 +54,13 @@ def _natural(path: str) -> list:
 
 def video_files(fs) -> list[int]:
     """The video files of a torrent in name order (episodes of a series, parts of a course).
-    Samples and trailers are left out, unless they are the only videos."""
+    Samples and trailers are left out, unless they are the only videos.
+    A torrent with no video but music files (an album) gives its tracks instead, in name order."""
     real = [i for i in range(fs.num_files()) if not is_pad(fs.file_path(i)) and fs.file_size(i) > 0]
     videos = [i for i in real if fs.file_path(i).lower().endswith(VIDEO_EXT)]
+    if not videos:
+        return sorted((i for i in real if fs.file_path(i).lower().endswith(AUDIO_EXT)),
+                      key=lambda i: _natural(fs.file_path(i)))
     main = [i for i in videos if not _SAMPLE.search(os.path.basename(fs.file_path(i)))]
     return sorted(main or videos, key=lambda i: _natural(fs.file_path(i)))
 
@@ -69,6 +76,8 @@ def pick_video(fs, preferred: int = -1) -> int:
         if not real:
             raise ValueError("torrent has no files")
         return max(real, key=fs.file_size)
+    if not fs.file_path(videos[0]).lower().endswith(VIDEO_EXT):
+        return videos[0]            # an album starts at its first track, whatever their sizes
     largest = max(fs.file_size(i) for i in videos)
     similar = [i for i in videos if fs.file_size(i) >= largest / 2]
     return similar[0] if len(similar) >= 2 else max(videos, key=fs.file_size)
