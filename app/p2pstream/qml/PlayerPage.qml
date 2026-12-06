@@ -61,6 +61,8 @@ Item {
         backend.playEpisode(backend.lessonId, index, player.pos, player.dur)
     }
     property var episodeList: []
+    onEpisodeListChanged: episodeRows.sync(episodeList, "index")
+    KeptModel { id: episodeRows }
     function openEpisodes() {
         episodeList = backend.episodes(backend.lessonId)
         episodesPopup.open()
@@ -148,32 +150,58 @@ Item {
     Rectangle {
         id: topBar
         anchors { left: parent.left; right: parent.right; top: parent.top }
-        height: player.full ? 0 : 56
+        height: player.full ? 0 : 60
         visible: !player.full
         color: Theme.side
         Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: Theme.line }
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 10
+            anchors.leftMargin: 14
             anchors.rightMargin: 16
             spacing: 14
-            AppButton { kind: "ghost"; compact: true; iconName: "back"; text: qsTr("My videos"); onClicked: player.leave() }
+            // back to the library: a bordered pill, like the status pill on the right
+            AppButton {
+                kind: "soft"; compact: true
+                implicitHeight: 36
+                iconName: "back"; text: qsTr("My videos")
+                onClicked: player.leave()
+            }
+            Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 26; color: Theme.line }
             ColumnLayout {
                 Layout.fillWidth: true
-                spacing: 0
+                Layout.alignment: Qt.AlignVCenter
+                spacing: 3
                 Text {
                     Layout.fillWidth: true
                     text: player.cur.name || ""
                     font.family: Theme.font; font.pixelSize: 15; font.weight: Font.DemiBold; color: Theme.text
                     elide: Text.ElideRight
                 }
-                Text {
+                RowLayout {
                     Layout.fillWidth: true
-                    visible: text !== ""
-                    text: player.series ? player.episodeLabel() + "  ·  " + (player.cur.video || "")
-                        : player.cur.video && player.cur.video !== player.cur.name ? player.cur.video : ""
-                    font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
-                    elide: Text.ElideMiddle
+                    spacing: 8
+                    visible: player.series || fileName.text !== ""
+                    // "Episode 2 of 4" as a small accent chip
+                    Rectangle {
+                        visible: player.series
+                        implicitWidth: epChip.implicitWidth + 14
+                        implicitHeight: 20
+                        radius: 6
+                        color: Theme.accentSoft
+                        Text {
+                            id: epChip
+                            anchors.centerIn: parent
+                            text: player.episodeLabel()
+                            font.family: Theme.font; font.pixelSize: 11; font.weight: Font.DemiBold; color: Theme.accent
+                        }
+                    }
+                    Text {
+                        id: fileName
+                        Layout.fillWidth: true
+                        text: player.cur.video && (player.series || player.cur.video !== player.cur.name) ? player.cur.video : ""
+                        font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
+                        elide: Text.ElideMiddle
+                    }
                 }
             }
             // status pill -> opens the download drawer
@@ -1103,12 +1131,13 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
-                model: player.episodeList
+                model: episodeRows
                 boundsBehavior: Flickable.StopAtBounds
                 ScrollBar.vertical: ScrollBar { policy: epList.contentHeight > epList.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
                 delegate: AbstractButton {
                     id: epRow
-                    required property var modelData
+                    required property int index
+                    readonly property var modelData: player.episodeList[index] || ({})
                     width: epList.width - 10
                     implicitHeight: 54
                     hoverEnabled: true

@@ -188,7 +188,12 @@ def main(argv: list[str] | None = None) -> int:
 
     shot = os.environ.get("P2PSTREAM_SCREENSHOT")
     if shot:   # dev aid: save what is on screen after a delay, then quit
-        from PySide6.QtCore import QTimer
+        from PySide6.QtCore import Qt, QTimer
+        if not os.environ.get("P2PSTREAM_SCREENSHOT_WINDOW"):
+            # The screen grab (needed for the player: grabWindow can't read the mpv picture) must show only
+            # this window, never other windows of the person running it: keep it on top.
+            window.setFlag(Qt.WindowStaysOnTopHint, True)
+            show_window()
 
         def grab():
             if os.environ.get("P2PSTREAM_SCREENSHOT_WINDOW"):   # render the window itself (not with the player)

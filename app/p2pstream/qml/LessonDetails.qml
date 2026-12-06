@@ -19,7 +19,8 @@ Dialog {
     property var files: []
 
     function show(id) { lessonId = id; refreshFiles(); open() }
-    function refreshFiles() { files = lessonId ? backend.lessonFiles(lessonId) : [] }
+    function refreshFiles() { files = lessonId ? backend.lessonFiles(lessonId) : []; fileRows.sync(files, "index") }
+    KeptModel { id: fileRows }
     function fileIcon(f) {
         const p = f.path.toLowerCase()
         if (f.video || f.episode) return "play"
@@ -206,13 +207,13 @@ Dialog {
                     id: fileList
                     anchors.fill: parent
                     anchors.margins: 1
-                    model: dlg.files
+                    model: fileRows
                     boundsBehavior: Flickable.StopAtBounds
                     ScrollBar.vertical: ScrollBar { policy: fileList.contentHeight > fileList.height ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff }
                     delegate: Rectangle {
                         id: row
-                        required property var modelData
                         required property int index
+                        readonly property var modelData: dlg.files[index] || ({})
                         width: fileList.width
                         height: 46
                         color: rowHover.hovered ? Theme.hover : "transparent"

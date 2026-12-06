@@ -52,6 +52,10 @@ Item {
         return n
     }
     readonly property var shown: backend.lessons.filter(l => inFilter(l, filter))
+    // One card per video, kept across the backend's updates (see KeptModel.qml)
+    KeptModel { id: cardIds }
+    onShownChanged: cardIds.sync(shown, "id")
+    Component.onCompleted: cardIds.sync(shown, "id")
     readonly property var hero: {
         for (const l of backend.lessons) if (l.last_opened > 0) return l
         return null
@@ -494,14 +498,17 @@ Item {
                 readonly property int cols: Math.max(1, Math.floor((width + spacing) / (230 + spacing)))
                 readonly property real cardW: (width - spacing * (cols - 1)) / cols
                 Repeater {
-                    model: page.shown
+                    model: cardIds
                     LessonCard {
+                        required property int index
+                        readonly property var info: page.shown[index] || null
+                        visible: info !== null
                         width: grid.cardW
-                        onDetailsRequested: details.show(modelData.id)
-                        lesson: modelData
+                        onDetailsRequested: details.show(info.id)
+                        lesson: info || ({})
                         tone: index % 4
-                        statusText: page.stateText(modelData)
-                        statusIcon: page.stateIcon(modelData)
+                        statusText: info ? page.stateText(info) : ""
+                        statusIcon: info ? page.stateIcon(info) : ""
                     }
                 }
             }

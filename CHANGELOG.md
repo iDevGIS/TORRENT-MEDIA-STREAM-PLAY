@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- **Library cards blinked** every second while a video downloaded, and their **…** menu closed before you could
+  pick anything. The cards, the file list in **Details and files** and the **Episodes** menu were rebuilt on every
+  update (thumbnails reloaded, long lists jumped back to the top). They now stay put and only their numbers change
+  (`KeptModel.qml`).
+
+### Changed
+- The player's top bar: **My videos** is a bordered button like the status pill, and a series shows
+  "Episode 2 of 4" as a small chip next to the file name.
+
 ## [1.3.0] - 2026-12-06
 
 ### Added

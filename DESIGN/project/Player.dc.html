@@ -26,16 +26,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
 
   <sc-if value="{{notFull}}" hint-placeholder-val="{{ true }}">
     <dc-import name="WindowBar" theme="{{theme}}" os="{{os}}" label="[Video title] · P2P Stream Play" hint-size="1280px,40px"></dc-import>
-    <div style="height: 56px; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 16px 0 10px; background: {{c.side}}; border-bottom: 1px solid {{c.line}}">
-      <a href="{{mainHref}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 10px; color: {{c.text}}; text-decoration: none; font-size: 13px; font-weight: 500">
+    <div style="height: 60px; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 16px 0 14px; background: {{c.side}}; border-bottom: 1px solid {{c.line}}">
+      <a href="{{mainHref}}" style="display: inline-flex; align-items: center; gap: 7px; height: 36px; box-sizing: border-box; padding: 0 14px 0 11px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.bg}}; color: {{c.text}}; text-decoration: none; font-size: 13px; font-weight: 500">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
         My videos
       </a>
-      <span style="width: 1px; height: 24px; background: {{c.line}}"></span>
-      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+      <span style="width: 1px; height: 26px; background: {{c.line}}"></span>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
         <strong style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">[Video title]</strong>
         <sc-if value="{{notSeries}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: {{c.dim}}">[Channel] · [Creator]</span></sc-if>
-        <sc-if value="{{series}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: {{c.dim}}">Episode {{epNo}} of {{epCount}}  ·  [Episode file name].mkv</span></sc-if>
+        <sc-if value="{{series}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: {{c.dim}}"><span style="height: 20px; padding: 0 7px; border-radius: 6px; background: {{c.accentSoft}}; color: {{c.accent}}; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center">Episode {{epNo}} of {{epCount}}</span>[Episode file name].mkv</span></sc-if>
       </div>
       <button type="button" class="cbtn" onClick="{{toggleDrawer}}" aria-expanded="{{drawer}}" aria-label="Download details" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid {{pillLine}}; background: {{pillBg}}; color: {{c.text}}; font-size: 13px">
         <span style="width: 8px; height: 8px; border-radius: 50%; background: {{pillDot}}" aria-hidden="true"></span>
