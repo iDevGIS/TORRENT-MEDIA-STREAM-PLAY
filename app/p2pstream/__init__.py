@@ -1,5 +1,5 @@
 """P2P Stream Play: watch videos while they download over BitTorrent, then keep sharing them."""
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 # APP_NAME / ORG_NAME also name the data, settings and downloads folders. Changing them needs a
 # migration like migrate.py (which moved everything over from the first name, "P2P Edu").
 APP_NAME = "P2P Stream Play"
