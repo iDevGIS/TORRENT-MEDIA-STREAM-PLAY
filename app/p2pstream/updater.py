@@ -225,6 +225,7 @@ class Updater(QObject):
         self._total = 0.0
         self._file = ""
         self._cancel = False
+        self._closed = False      # set at quit: a thread still running must not signal a deleted object
         self._busy = False
         self._finished.connect(self._on_finished)
         self._progress.connect(self._on_progress)
@@ -305,6 +306,18 @@ class Updater(QObject):
         self._state, self._error = state, error
         self.changed.emit()
 
+    def _emit(self, signal, *args):
+        if self._closed:
+            return
+        try:
+            signal.emit(*args)
+        except RuntimeError:       # the Updater went away between the check and the emit (quit)
+            pass
+
+    def close(self):
+        """At quit: stop a download that is still running and keep its thread quiet."""
+        self._closed = self._cancel = True
+
     def _run(self, kind, fn):
         self._busy = True
 
@@ -316,7 +329,7 @@ class Updater(QObject):
             except Exception as e:   # noqa: BLE001 - never let a thread die silently
                 log.exception("update %s", kind)
                 result = UpdateError("offline", repr(e))
-            self._finished.emit(kind, result)
+            self._emit(self._finished, kind, result)
         threading.Thread(target=work, name=f"update-{kind}", daemon=True).start()
 
     @Slot()
@@ -337,7 +350,7 @@ class Updater(QObject):
         self._cancel = False
         self._done, self._total = 0.0, float((asset or {}).get("size") or 0)
         self._set("downloading")
-        self._run("download", lambda: download(asset, self.folder, lambda d, t: self._progress.emit(d, t),
+        self._run("download", lambda: download(asset, self.folder, lambda d, t: self._emit(self._progress, d, t),
                                                lambda: self._cancel))
 
     @Slot()

@@ -362,7 +362,7 @@
     </message>
     <message>
         <location filename="../qml/LibraryPage.qml" line="32" />
-        <location filename="../qml/LibraryPage.qml" line="263" />
+        <location filename="../qml/LibraryPage.qml" line="275" />
         <source>Sharing paused</source>
         <translation>Sharing paused</translation>
     </message>
@@ -458,186 +458,186 @@
     </message>
     <message>
         <location filename="../qml/LibraryPage.qml" line="162" />
-        <location filename="../qml/LibraryPage.qml" line="343" />
+        <location filename="../qml/LibraryPage.qml" line="355" />
         <source>Version %1</source>
         <translation>Version %1</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="200" />
+        <location filename="../qml/LibraryPage.qml" line="212" />
         <source>Storage</source>
         <translation>Storage</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="220" />
+        <location filename="../qml/LibraryPage.qml" line="232" />
         <source>Limit reached · downloads paused</source>
         <translation>Limit reached · downloads paused</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="222" />
+        <location filename="../qml/LibraryPage.qml" line="234" />
         <source>%1 free on %2</source>
         <translation>%1 free on %2</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="245" />
+        <location filename="../qml/LibraryPage.qml" line="257" />
         <source>Speed limits</source>
         <translation>Speed limits</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="263" />
+        <location filename="../qml/LibraryPage.qml" line="275" />
         <source>Online</source>
         <translation>Online</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LibraryPage.qml" line="267" />
-        <location filename="../qml/LibraryPage.qml" line="479" />
+        <location filename="../qml/LibraryPage.qml" line="279" />
+        <location filename="../qml/LibraryPage.qml" line="491" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform><numerusform>%n peers</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="286" />
+        <location filename="../qml/LibraryPage.qml" line="298" />
         <source>Limit</source>
         <translation>Limit</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="302" />
+        <location filename="../qml/LibraryPage.qml" line="314" />
         <source>Dark</source>
         <translation>Dark</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="302" />
+        <location filename="../qml/LibraryPage.qml" line="314" />
         <source>Light</source>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="302" />
+        <location filename="../qml/LibraryPage.qml" line="314" />
         <source>Match system</source>
         <translation>Match system</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="304" />
+        <location filename="../qml/LibraryPage.qml" line="316" />
         <source>Theme</source>
         <translation>Theme</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="312" />
+        <location filename="../qml/LibraryPage.qml" line="324" />
         <source>Language</source>
         <translation>Language</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="340" />
-        <location filename="../qml/LibraryPage.qml" line="343" />
+        <location filename="../qml/LibraryPage.qml" line="352" />
+        <location filename="../qml/LibraryPage.qml" line="355" />
         <source>Updates</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="395" />
+        <location filename="../qml/LibraryPage.qml" line="407" />
         <source>Paste a magnet link, or drop a .torrent file…</source>
         <translation>Paste a magnet link, or drop a .torrent file…</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="477" />
+        <location filename="../qml/LibraryPage.qml" line="489" />
         <source>Episode %1 of %2</source>
         <translation>Episode %1 of %2</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="522" />
+        <location filename="../qml/LibraryPage.qml" line="534" />
         <source>Open your first video</source>
         <translation>Open your first video</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="530" />
+        <location filename="../qml/LibraryPage.qml" line="542" />
         <source>Paste a magnet link or drop a .torrent file here. The video starts playing while it downloads, and you share it with others at the same time.</source>
         <translation>Paste a magnet link or drop a .torrent file here. The video starts playing while it downloads, and you share it with others at the same time.</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="542" />
+        <location filename="../qml/LibraryPage.qml" line="554" />
         <source>Videos on this computer</source>
         <translation>Videos on this computer</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="402" />
+        <location filename="../qml/LibraryPage.qml" line="414" />
         <source>Magnet link</source>
         <translation>Magnet link</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="415" />
+        <location filename="../qml/LibraryPage.qml" line="427" />
         <source>Open</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="427" />
+        <location filename="../qml/LibraryPage.qml" line="439" />
         <source>Open .torrent</source>
         <translation>Open .torrent</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="464" />
+        <location filename="../qml/LibraryPage.qml" line="476" />
         <source>Continue watching</source>
         <translation>Continue watching</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="204" />
-        <location filename="../qml/LibraryPage.qml" line="476" />
+        <location filename="../qml/LibraryPage.qml" line="216" />
+        <location filename="../qml/LibraryPage.qml" line="488" />
         <source>%1 of %2</source>
         <translation>%1 of %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LibraryPage.qml" line="478" />
+        <location filename="../qml/LibraryPage.qml" line="490" />
         <source>%n file(s)</source>
         <translation><numerusform>%n file</numerusform><numerusform>%n files</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="480" />
+        <location filename="../qml/LibraryPage.qml" line="492" />
         <source>shared %1</source>
         <translation>shared %1</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="489" />
+        <location filename="../qml/LibraryPage.qml" line="501" />
         <source>Resume</source>
         <translation>Resume</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="491" />
+        <location filename="../qml/LibraryPage.qml" line="503" />
         <source>Details and files</source>
         <translation>Details and files</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="495" />
+        <location filename="../qml/LibraryPage.qml" line="507" />
         <source>Open folder</source>
         <translation>Open folder</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="555" />
+        <location filename="../qml/LibraryPage.qml" line="567" />
         <source>Nothing here yet.</source>
         <translation>Nothing here yet.</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="221" />
-        <location filename="../qml/LibraryPage.qml" line="594" />
+        <location filename="../qml/LibraryPage.qml" line="233" />
+        <location filename="../qml/LibraryPage.qml" line="606" />
         <source>No limit</source>
         <translation>No limit</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="594" />
+        <location filename="../qml/LibraryPage.qml" line="606" />
         <source>Don’t upload (0 B/s)</source>
         <translation>Don’t upload (0 B/s)</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="598" />
+        <location filename="../qml/LibraryPage.qml" line="610" />
         <source>Download limit</source>
         <translation>Download limit</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="609" />
+        <location filename="../qml/LibraryPage.qml" line="621" />
         <source>Upload limit</source>
         <translation>Upload limit</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="623" />
+        <location filename="../qml/LibraryPage.qml" line="635" />
         <source>Speed limits don’t apply to computers on the same local network. “Don’t upload” stops sharing with everyone.</source>
         <translation>Speed limits don’t apply to computers on the same local network. “Don’t upload” stops sharing with everyone.</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="712" />
+        <location filename="../qml/LibraryPage.qml" line="724" />
         <source>Watch now, no waiting</source>
         <translation>Watch now, no waiting</translation>
     </message>
@@ -1477,127 +1477,127 @@
         <translation>Open %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="113" />
+        <location filename="../qml/TrayPanel.qml" line="124" />
         <source>Restart to update</source>
         <translation>Restart to update</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="114" />
+        <location filename="../qml/TrayPanel.qml" line="125" />
         <source>Downloading %1%</source>
         <translation>Downloading %1%</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="115" />
+        <location filename="../qml/TrayPanel.qml" line="126" />
         <source>Version %1 is available</source>
         <translation>Version %1 is available</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="121" />
+        <location filename="../qml/TrayPanel.qml" line="132" />
         <source>Update now</source>
         <translation>Update now</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="121" />
+        <location filename="../qml/TrayPanel.qml" line="132" />
         <source>Open</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="132" />
+        <location filename="../qml/TrayPanel.qml" line="143" />
         <source>Down</source>
         <translation>Down</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="133" />
+        <location filename="../qml/TrayPanel.qml" line="144" />
         <source>Up</source>
         <translation>Up</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="134" />
+        <location filename="../qml/TrayPanel.qml" line="145" />
         <source>Peers</source>
         <translation>Peers</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="142" />
+        <location filename="../qml/TrayPanel.qml" line="153" />
         <source>Open video</source>
         <translation>Open video</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="144" />
+        <location filename="../qml/TrayPanel.qml" line="155" />
         <source>Paste link</source>
         <translation>Paste link</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="147" />
+        <location filename="../qml/TrayPanel.qml" line="158" />
         <source>Folder</source>
         <translation>Folder</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="148" />
+        <location filename="../qml/TrayPanel.qml" line="159" />
         <source>Storage</source>
         <translation>Storage</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="152" />
+        <location filename="../qml/TrayPanel.qml" line="163" />
         <source>Downloading</source>
         <translation>Downloading</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="175" />
+        <location filename="../qml/TrayPanel.qml" line="186" />
         <source>Storage limit reached</source>
         <translation>Storage limit reached</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="176" />
+        <location filename="../qml/TrayPanel.qml" line="187" />
         <source>Episode %1 of %2</source>
         <translation>Episode %1 of %2</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="184" />
+        <location filename="../qml/TrayPanel.qml" line="195" />
         <source>Watch</source>
         <translation>Watch</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="191" />
+        <location filename="../qml/TrayPanel.qml" line="202" />
         <source>Sharing with peers</source>
         <translation>Sharing with peers</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayPanel.qml" line="191" />
+        <location filename="../qml/TrayPanel.qml" line="202" />
         <source>%n video(s)</source>
         <translation><numerusform>%n video</numerusform><numerusform>%n videos</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="206" />
+        <location filename="../qml/TrayPanel.qml" line="217" />
         <source>Shared %1</source>
         <translation>Shared %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayPanel.qml" line="206" />
+        <location filename="../qml/TrayPanel.qml" line="217" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform><numerusform>%n peers</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="218" />
+        <location filename="../qml/TrayPanel.qml" line="229" />
         <source>No videos yet. Open a magnet link or a .torrent file to start.</source>
         <translation>No videos yet. Open a magnet link or a .torrent file to start.</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="240" />
+        <location filename="../qml/TrayPanel.qml" line="251" />
         <source>Resume sharing</source>
         <translation>Resume sharing</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="240" />
+        <location filename="../qml/TrayPanel.qml" line="251" />
         <source>Pause sharing</source>
         <translation>Pause sharing</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="244" />
+        <location filename="../qml/TrayPanel.qml" line="255" />
         <source>Help</source>
         <translation>Help</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="249" />
+        <location filename="../qml/TrayPanel.qml" line="260" />
         <source>Close to tray</source>
         <translation>Close to tray</translation>
     </message>

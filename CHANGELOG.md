@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-06
+
+### Added
+- **A progress bar while an update downloads**, on the sidebar's update card and on the tray panel's banner, so you
+  can follow it without opening the Updates dialog.
+
+### Fixed
+- Quitting while an update was still downloading printed an error. The download now stops quietly, and the
+  half-done file is cleaned up the next time the app starts.
+
 ## [1.4.1] - 2026-12-06
 
 ### Added
@@ -273,7 +283,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.2...HEAD
+[1.4.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.3.3...v1.4.0
 [1.3.3]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.3.2...v1.3.3

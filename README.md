@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.4.1 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.4.2 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -21,7 +21,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
   This makes it a good fit for offices, schools and events.
 
-## Features (1.4.1)
+## Features (1.4.2)
 
 - **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
 - **VLC-style player**, built on libmpv:
@@ -79,10 +79,10 @@ a source, so the more people watch a video, the faster it reaches the next perso
 ## Download
 
 - **Windows 10/11 (64-bit):** from the [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page get
-  - `TORRENT-MEDIA-STREAM-PLAY-1.4.1-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
+  - `TORRENT-MEDIA-STREAM-PLAY-1.4.2-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
     prompt), adds a Start menu shortcut and can open `.torrent` files and magnet links. Updating keeps your library,
     and uninstalling (Settings → Apps) keeps your library and downloaded videos.
-  - or `TORRENT-MEDIA-STREAM-PLAY-1.4.1-windows-x64.zip`, the portable version: unzip it anywhere and run
+  - or `TORRENT-MEDIA-STREAM-PLAY-1.4.2-windows-x64.zip`, the portable version: unzip it anywhere and run
     `TORRENT-MEDIA-STREAM-PLAY.exe`, keeping it next to its `_internal` folder.
 
   The build is not code-signed yet, so Windows SmartScreen may ask you to confirm (More info → Run anyway). Allow it

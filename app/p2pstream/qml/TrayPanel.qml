@@ -104,6 +104,17 @@ Window {
                     radius: 12
                     color: upd.hovered ? Qt.lighter(Theme.accentSoft, Theme.dark ? 1.15 : 0.98) : Theme.accentSoft
                     border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, upd.hovered ? 0.7 : 0.35)
+                    // how far the download is (only while downloading)
+                    Rectangle {
+                        visible: upd.st === "downloading"
+                        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 1; leftMargin: 12; rightMargin: 12; bottomMargin: 6 }
+                        height: 3; radius: 1.5; color: Theme.track
+                        Rectangle {
+                            height: parent.height; radius: 1.5; color: Theme.accent
+                            width: parent.width * Math.min(1, updater.done / Math.max(1, updater.total))
+                            Behavior on width { NumberAnimation { duration: 200 } }
+                        }
+                    }
                 }
                 contentItem: RowLayout {
                     spacing: 10

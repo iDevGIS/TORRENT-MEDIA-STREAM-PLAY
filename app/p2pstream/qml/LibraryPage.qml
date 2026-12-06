@@ -164,6 +164,18 @@ Item {
                             font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
                             font.features: { "tnum": 1 }
                         }
+                        Rectangle {
+                            // how far the download is (only while downloading)
+                            visible: updateCard.st === "downloading"
+                            Layout.fillWidth: true
+                            Layout.topMargin: 5
+                            height: 4; radius: 2; color: Theme.track
+                            Rectangle {
+                                height: parent.height; radius: 2; color: Theme.accent
+                                width: parent.width * Math.min(1, updater.done / Math.max(1, updater.total))
+                                Behavior on width { NumberAnimation { duration: 200 } }
+                            }
+                        }
                     }
                     Icon { name: "chevron"; size: 14; color: Theme.accent }
                 }

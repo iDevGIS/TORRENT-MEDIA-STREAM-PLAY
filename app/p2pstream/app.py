@@ -287,6 +287,7 @@ def main(argv: list[str] | None = None) -> int:
         QTimer.singleShot(delay, grab)
 
     code = app.exec()
+    updater.close()     # a download still running stops quietly (its thread can't signal a deleted object)
     # Tear the QML down while `backend` still exists, or every binding logs "backend is null".
     # Closures still hold `window`, so delete the C++ engine (and its QML tree) right now.
     import shiboken6
