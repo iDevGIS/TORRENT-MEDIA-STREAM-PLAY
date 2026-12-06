@@ -7,10 +7,13 @@
 ; Keep this file UTF-8 with a BOM: Inno Setup needs it for the Thai, Japanese and Korean text.
 
 #ifndef AppVersion
-  #error Pass the version: ISCC /DAppVersion=1.4.2 installer.iss (tools/package.py does)
+  #error Pass the version: ISCC /DAppVersion=1.4.3 installer.iss (tools/package.py does)
 #endif
 #define AppName "TORRENT-MEDIA-STREAM-PLAY"
 #define AppExe "TORRENT-MEDIA-STREAM-PLAY.exe"
+; Start menu / desktop shortcut name: Windows search matches the shortcut's name, so it carries both names
+; ("torrent", "stream" and "P2P" all find it).
+#define ShortcutName "TORRENT-MEDIA-STREAM-PLAY (P2P Stream Play)"
 #define ProgId "P2PStreamPlay.torrent"
 #ifndef DistDir
   #define DistDir "dist"
@@ -71,13 +74,16 @@ Name: "associate"; Description: "{cm:Associate}"
 [InstallDelete]
 ; An update replaces the bundled libraries instead of mixing old and new ones.
 Type: filesandordirs; Name: "{app}\_internal"
+; Shortcuts from 1.4.2 and older were named just {#AppName}: an update renames them instead of adding a second one.
+Type: files; Name: "{autoprograms}\{#AppName}.lnk"
+Type: files; Name: "{autodesktop}\{#AppName}.lnk"
 
 [Files]
 Source: "{#DistDir}\TORRENT-MEDIA-STREAM-PLAY\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+Name: "{autoprograms}\{#ShortcutName}"; Filename: "{app}\{#AppExe}"; Comment: "P2P Stream Play: watch videos over BitTorrent while they download"
+Name: "{autodesktop}\{#ShortcutName}"; Filename: "{app}\{#AppExe}"; Comment: "P2P Stream Play: watch videos over BitTorrent while they download"; Tasks: desktopicon
 
 [Registry]
 ; .torrent: always listed under "Open with"; the default only if no app has claimed .torrent yet.
