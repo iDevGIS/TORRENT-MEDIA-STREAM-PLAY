@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-07
+
 ### Changed
 - **Tracks panel for albums.** The track list is now a panel on the right of the player (E, or the list button),
   open by default when an album starts in a wide window. Each track shows its cover picture (from the file's own
@@ -427,7 +429,9 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.7.1...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.1...HEAD
+[1.8.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.0...v1.8.1
+[1.8.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.2...v1.7.0
 [1.6.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.1...v1.6.2
