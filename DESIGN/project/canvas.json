@@ -568,6 +568,22 @@
    "h": 800,
    "title": "01f About · dark",
    "is_interactive": true
+  },
+  "PlayerVideoInfo.dc.html": {
+   "x": 25840,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "02m Player with Video info (V) · 4K HDR10, the picture next to the sound",
+   "is_interactive": true
+  },
+  "PlayerVideoInfoDark.dc.html": {
+   "x": 25840,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "02m Video info · Dolby Vision · dark",
+   "is_interactive": true
   }
  },
  "order": [
@@ -634,7 +650,9 @@
   "PlayerSidebar.dc.html",
   "PlayerSidebarDark.dc.html",
   "MainAbout.dc.html",
-  "MainAboutDark.dc.html"
+  "MainAboutDark.dc.html",
+  "PlayerVideoInfo.dc.html",
+  "PlayerVideoInfoDark.dc.html"
  ],
  "notes": {
   "rowL": {

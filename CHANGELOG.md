@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-06
+
+### Added
+- **The picture at a glance.** Next to the sound panel the player now shows the video's resolution (4K, 1440p,
+  1080p…) with an **HDR10**, **Dolby Vision** or **HLG** chip, its codec, bit depth and frame rate.
+- **Video info** (<kbd>V</kbd>, the picture badge or the Picture menu): a live panel over the video with the format,
+  the size it is shown at, the frame rate and your screen's refresh rate, the HDR format and mastering peak, what
+  reaches your screen, the decoder, the upscaler, dropped frames, the buffer and a bitrate graph.
+
 ## [1.5.1] - 2026-12-06
 
 ### Changed
@@ -327,7 +336,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.2...HEAD
+[1.5.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.3...v1.5.0
 [1.4.3]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.2...v1.4.3

@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.5.1 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.5.2 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -21,7 +21,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
   This makes it a good fit for offices, schools and events.
 
-## Features (1.5.1)
+## Features (1.5.2)
 
 - **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
 - **VLC-style player**, built on libmpv:
@@ -31,6 +31,9 @@ a source, so the more people watch a video, the faster it reaches the next perso
   - **series and courses**: a torrent with several videos becomes a list of episodes in order, with a next-episode
     button, an Episodes menu and "Up next". Only the episode you watch and the next one download.
   - picture modes: Sharp upscaling and Smooth motion
+  - **the picture at a glance**: resolution (4K, 1080p…) with an **HDR10**, **Dolby Vision** or **HLG** chip, codec,
+    bit depth and frame rate next to the sound panel, and a live **Video info** panel (<kbd>V</kbd>): size shown,
+    screen refresh, mastering peak, decoder, upscaler, dropped frames, buffer and a bitrate graph
   - **sound panel**: the track's audio system (Dolby Digital Plus, TrueHD, Atmos, DTS-HD MA, DTS:X, AAC, FLAC…),
     its channels (2.0, 5.1, 7.1, 5.1.2…) and rate, a round speaker scope where each channel's beam grows with its level (the sub pulses in the middle), and a live ribbon of the sound with the left side above the line and the right below
   - **Auto volume**: every video at the same loudness (EBU R128, −16 LUFS), or **Night mode** for speech you can
@@ -68,11 +71,12 @@ a source, so the more people watch a video, the faster it reaches the next perso
 <td width="50%" valign="top"><img src="docs/screenshots/sidebar.jpg" alt="Sidebar in the player"><br><b>Sidebar in the player.</b> Press <kbd>B</kbd> or the sidebar button to keep your library in view while you watch. Pick another list and the video stops.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/screenshots/cast.jpg" alt="Cast to TV"><br><b>Cast to TV.</b> Finds DLNA TVs, Chromecast and AirPlay on your Wi-Fi. The TV pulls the video from your computer, and the player becomes its remote.</td>
-<td width="50%" valign="top"><img src="docs/screenshots/light-th.png" alt="7 languages, light and dark"><br><b>7 languages, light and dark.</b> Here in Thai with the light theme. It follows your system's language and theme until you pick one.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/video.jpg" alt="Video info"><br><b>Video info.</b> Press <kbd>V</kbd> or click the picture badge: the format, the size it is shown at, the screen's refresh rate, HDR and its mastering peak, the decoder, dropped frames and the bitrate, live.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/about.jpg" alt="About"><br><b>About.</b> The team behind the app, from the bottom of the sidebar or the tray menu.</td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><img src="docs/screenshots/about.jpg" alt="About"><br><b>About.</b> The team behind the app, from the sidebar or the tray menu.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/cast.jpg" alt="Cast to TV"><br><b>Cast to TV.</b> Finds DLNA TVs, Chromecast and AirPlay on your Wi-Fi. The TV pulls the video from your computer, and the player becomes its remote.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/light-th.png" alt="7 languages, light and dark"><br><b>7 languages, light and dark.</b> Here in Thai with the light theme. It follows your system's language and theme until you pick one.</td>
 </tr>
 </table>
 
@@ -91,10 +95,10 @@ a source, so the more people watch a video, the faster it reaches the next perso
 ## Download
 
 - **Windows 10/11 (64-bit):** from the [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page get
-  - `TORRENT-MEDIA-STREAM-PLAY-1.5.1-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
+  - `TORRENT-MEDIA-STREAM-PLAY-1.5.2-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
     prompt), adds a Start menu shortcut and can open `.torrent` files and magnet links. Updating keeps your library,
     and uninstalling (Settings → Apps) keeps your library and downloaded videos.
-  - or `TORRENT-MEDIA-STREAM-PLAY-1.5.1-windows-x64.zip`, the portable version: unzip it anywhere and run
+  - or `TORRENT-MEDIA-STREAM-PLAY-1.5.2-windows-x64.zip`, the portable version: unzip it anywhere and run
     `TORRENT-MEDIA-STREAM-PLAY.exe`, keeping it next to its `_internal` folder.
 
   The build is not code-signed yet, so Windows SmartScreen may ask you to confirm (More info → Run anyway). Allow it
@@ -109,7 +113,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 29 passed
+python -m pytest -q                 # offline tests: must print 32 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).

@@ -29,7 +29,7 @@ import mpv
 QML_IMPORT_NAME = "P2PStream.Video"
 QML_IMPORT_MAJOR_VERSION = 1
 
-from . import audio
+from . import audio, video
 from .platform import shader_dir
 
 log = logging.getLogger(__name__)
@@ -139,6 +139,7 @@ class MpvVideo(QQuickFramebufferObject):
     subDelayChanged = Signal()
     audioDelayChanged = Signal()
     audioInfoChanged = Signal()
+    videoInfoChanged = Signal()
     levelsChanged = Signal()
     levelingChanged = Signal()
     endReached = Signal()
@@ -168,6 +169,7 @@ class MpvVideo(QQuickFramebufferObject):
         self._smooth = False
         self._scaler_defaults: dict = {}
         self._audio_info: dict = {}
+        self._video_info: dict = {}
         self._levels: list[float] = []
         self._level = 0.0
         self._meter_on = False
@@ -217,7 +219,8 @@ class MpvVideo(QQuickFramebufferObject):
         self._propChanged.connect(self._apply_prop)
         for name in ("pause", "time-pos", "duration", "volume", "mute", "speed",
                      "paused-for-cache", "track-list", "sub-delay", "audio-delay",
-                     "eof-reached", "audio-params", "current-tracks/audio"):
+                     "eof-reached", "audio-params", "current-tracks/audio",
+                     "video-params", "current-tracks/video"):
             self._player.observe_property(name, self._make_observer(name))
 
         @self._player.event_callback("file-loaded")
@@ -276,6 +279,8 @@ class MpvVideo(QQuickFramebufferObject):
             self.tracksChanged.emit()
         elif name in ("audio-params", "current-tracks/audio"):
             self._update_audio_info()
+        elif name in ("video-params", "current-tracks/video"):
+            self._update_video_info()
         elif name == "eof-reached":
             if value:
                 self.endReached.emit()
@@ -307,6 +312,42 @@ class MpvVideo(QQuickFramebufferObject):
             self._audio_info = info
             self.audioInfoChanged.emit()
             self._apply_af()        # night mode's stereo fold depends on the track's speakers
+
+    # -- picture: what the video is (video.py) and how it is being shown -----------
+    def _update_video_info(self):
+        track = self._prop("current-tracks/video")
+        params = self._prop("video-params")
+        info = video.describe(track if isinstance(track, dict) else {}, params if isinstance(params, dict) else {})
+        if info != self._video_info:
+            self._video_info = info
+            self.videoInfoChanged.emit()
+
+    def _get_video_info(self):
+        return self._video_info
+
+    videoInfo = Property("QVariantMap", _get_video_info, notify=videoInfoChanged)
+
+    @Slot(result="QVariantMap")
+    def videoStats(self):
+        """Live numbers for the Video info panel (read twice a second while it is open)."""
+        out = {"decoder": "", "shownW": 0, "shownH": 0, "hz": 0.0, "smooth": False, "drops": 0,
+               "bitrate": 0.0, "buffer": 0.0, "upscale": self._upscale, "scaler": "", "output": "SDR"}
+        if self._player is None or self._dead:
+            return out
+        out["decoder"] = video.decoder_name(self._prop("hwdec-current") or "")
+        osd = self._prop("osd-dimensions") or {}
+        if isinstance(osd, dict) and osd.get("w"):
+            out["shownW"] = int(osd["w"] - (osd.get("ml") or 0) - (osd.get("mr") or 0))
+            out["shownH"] = int(osd["h"] - (osd.get("mt") or 0) - (osd.get("mb") or 0))
+        out["hz"] = float(self._prop("display-fps") or 0.0)
+        out["smooth"] = bool(self._prop("display-sync-active"))
+        out["drops"] = int(self._prop("frame-drop-count") or 0) + int(self._prop("decoder-frame-drop-count") or 0)
+        out["bitrate"] = float(self._prop("video-bitrate") or 0.0)
+        out["buffer"] = float(self._prop("demuxer-cache-duration") or 0.0)
+        out["scaler"] = str(self._prop("scale") or "")
+        # This renderer draws into Qt's 8-bit SDR surface: HDR video is tone-mapped by mpv for an SDR screen.
+        out["output"] = "SDR" if self._video_info.get("family", "sdr") == "sdr" else "tonemapped"
+        return out
 
     def _apply_af(self):
         """mpv's audio filters: the meter first (it reads the film's own levels), then Auto volume."""

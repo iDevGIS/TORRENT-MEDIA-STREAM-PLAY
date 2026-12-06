@@ -15,9 +15,17 @@ Item {
 
     readonly property var info: mpv ? mpv.audioInfo : ({})
     readonly property bool hasSound: !!(info && info.system)
-    readonly property bool showWave: width >= 300
-    readonly property bool showText: width >= 170
-    readonly property bool showMap: width >= 88
+    // the picture comes first (VideoBadge): it stays while the sound panel has room for its scope and text,
+    // then the sound keeps the space (narrow bars drop the wave, then the text, then the picture)
+    signal videoClicked()
+    readonly property var vinfo: mpv ? mpv.videoInfo : ({})
+    readonly property bool hasVideo: !!(vinfo && vinfo.label)
+    readonly property bool showVideo: hasVideo && width >= (hasSound ? 360 : 0)
+    readonly property real videoSpace: showVideo ? vbadge.implicitWidth + 25 : 0
+    readonly property real soundWidth: width - videoSpace
+    readonly property bool showWave: soundWidth >= 300
+    readonly property bool showText: soundWidth >= 170
+    readonly property bool showMap: soundWidth >= 88
     clip: true
     implicitHeight: 48
 
@@ -99,11 +107,30 @@ Item {
         anchors.leftMargin: 12
         anchors.rightMargin: 10
         spacing: 12
-        visible: meter.hasSound && meter.showMap
+        visible: (meter.hasSound && meter.showMap) || meter.showVideo
+
+        VideoBadge {
+            id: vbadge
+            visible: meter.showVideo
+            Layout.alignment: Qt.AlignVCenter
+            info: meter.vinfo
+            ink: meter.ink
+            dimInk: meter.dimInk
+            onVideo: meter.onVideo
+            onClicked: meter.videoClicked()
+        }
+        Rectangle {      // between the picture and the sound
+            visible: meter.showVideo && meter.hasSound
+            Layout.preferredWidth: 1
+            Layout.preferredHeight: 30
+            Layout.alignment: Qt.AlignVCenter
+            color: Qt.alpha(meter.dimInk, 0.25)
+        }
 
         // ---- the speaker scope: the room seen from above, the screen at the top, you in the middle
         Canvas {
             id: scope
+            visible: meter.hasSound && meter.showMap
             Layout.preferredWidth: 44
             Layout.preferredHeight: 44
             Layout.alignment: Qt.AlignVCenter
@@ -223,7 +250,7 @@ Item {
 
         // ---- the audio system, then the layout as a tag and the rate · bitrate
         ColumnLayout {
-            visible: meter.showText
+            visible: meter.hasSound && meter.showText
             Layout.alignment: Qt.AlignVCenter
             Layout.fillWidth: !meter.showWave
             Layout.minimumWidth: 0
@@ -290,7 +317,7 @@ Item {
         // ---- the ribbon: left above the line, right below, the newest at the scan head on the right
         Canvas {
             id: wave
-            visible: meter.showWave
+            visible: meter.hasSound && meter.showWave
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.topMargin: 3

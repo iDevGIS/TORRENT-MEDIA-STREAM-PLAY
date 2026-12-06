@@ -24,9 +24,11 @@ Item {
         else if (what === "more") moreMenu.popup(moreBtn, 0, -moreMenu.implicitHeight - 8)
         else if (what === "picture") openPicture()
         else if (what === "info") drawer = true
+        else if (what === "video") videoPanel = true
     }
     readonly property bool full: appWindow && appWindow.visibility === Window.FullScreen
     property bool drawer: false
+    property bool videoPanel: false     // the Video info panel (V)
     property bool controlsShown: true
     readonly property var cur: backend.current
     readonly property bool ready: backend.phase === "ready"
@@ -552,6 +554,15 @@ Item {
             }
         }
 
+        // Video info (V): the picture's format and how it is shown, live
+        VideoInfoPanel {
+            visible: player.videoPanel && player.ready && !player.casting
+            anchors { left: parent.left; top: parent.top; margins: 16 }
+            mpv: video
+            upscaleLabel: player.upscaleName(backend.upscale)
+            onClosed: player.videoPanel = false
+        }
+
         // Up next: an episode ended and the series has another one (design board "Up next")
         Rectangle {
             id: upNext
@@ -762,6 +773,7 @@ Item {
                     ink: controls.ink
                     dimInk: controls.dimInk
                     onVideo: player.full
+                    onVideoClicked: player.videoPanel = !player.videoPanel
                 }
 
                 CtrlButton {
@@ -1052,6 +1064,14 @@ Item {
                 hint: installed ? "" : qsTr("not installed")
                 onTriggered: backend.upscale = modelData
             }
+        }
+        MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
+        StyledMenuItem {
+            text: qsTr("Video info")
+            hint: "V"
+            checkable: true
+            checked: player.videoPanel
+            onTriggered: player.videoPanel = !player.videoPanel
         }
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         MenuHeader { text: qsTr("Motion") }
@@ -1413,6 +1433,7 @@ Item {
     Shortcut { sequence: "P"; enabled: player.series && !pinField.activeFocus; onActivated: player.playEpisode(player.cur.prevEpisode) }
     Shortcut { sequence: "E"; enabled: player.series && !pinField.activeFocus; onActivated: player.openEpisodes() }
     Shortcut { sequence: "U"; onActivated: player.openPicture() }
+    Shortcut { sequence: "V"; enabled: !pinField.activeFocus; onActivated: player.videoPanel = !player.videoPanel }
     Shortcut { sequences: [StandardKey.Back]; onActivated: player.leave() }
     Shortcut { sequence: "B"; enabled: !pinField.activeFocus; onActivated: backend.playerSidebar = !backend.playerSidebar }
 

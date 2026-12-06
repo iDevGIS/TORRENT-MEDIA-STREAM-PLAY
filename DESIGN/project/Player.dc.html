@@ -22,6 +22,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
 .vol{accent-color:#8B93FF}
 .nav:hover{background:rgba(127,127,127,.10)}
 @keyframes p2phead{0%{transform:scale(.8)}100%{transform:scale(1.25)}}
+.vbadge:hover > span:first-child > span:first-child{color:#8B93FF}
 .backpill{transition:border-color .14s}
 .backpill .badge{transition:background-color .14s,color .14s}
 .backpill .badge svg{transition:transform .16s cubic-bezier(.33,1,.68,1)}
@@ -97,6 +98,30 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
       <div style="position: absolute; left: 0; right: 0; top: 0; bottom: {{stageBottom}}px; overflow: hidden; background: #050608; display: flex; align-items: center; justify-content: center">
         <sc-if value="{{notCasting}}" hint-placeholder-val="{{ true }}">
           <span style="font-size: 14px; color: #4D5563; letter-spacing: 1px" aria-hidden="true">[ Video frame ]</span>
+        </sc-if>
+        <sc-if value="{{vInfo}}" hint-placeholder-val="{{ false }}">
+          <section aria-label="Video info" style="position: absolute; left: 16px; top: 16px; width: 360px; box-sizing: border-box; padding: 14px; border-radius: 16px; background: rgba(13,15,20,.93); border: 1px solid rgba(255,255,255,.12); color: #ECEEF2; display: flex; flex-direction: column; gap: 10px; z-index: 2">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span style="font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #8B93FF">VIDEO INFO</span>
+              <span style="flex: 1"></span>
+              <span style="font-size: 13px; font-weight: 900; letter-spacing: 1.4px">{{vid.labelUp}}</span>
+              <sc-if value="{{vid.hasHdr}}" hint-placeholder-val="{{ true }}"><span style="height: 18px; padding: 0 7px; border-radius: 9px; background: {{vid.chip}}; color: #0F1117; font-size: 10px; font-weight: 900; letter-spacing: 1px; display: inline-flex; align-items: center">{{vid.hdrUp}}</span></sc-if>
+              <button type="button" class="cbtn" onClick="{{toggleVInfo}}" aria-label="Close" style="width: 24px; height: 24px; border-radius: 12px; border: 0; background: transparent; color: #C9CED8; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+            </div>
+            <div style="display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 7px; font-size: 12px; line-height: 1.35">
+              <span style="color: #8A93A3">Format</span><span style="font-family: 'Geist Mono', monospace">{{vid.codec}} · {{vid.profile}} · {{vid.depth}}-bit</span>
+              <span style="color: #8A93A3">Size</span><span style="font-family: 'Geist Mono', monospace">{{vid.size}}  →  shown 1760×990</span>
+              <span style="color: #8A93A3">Frame rate</span><span style="font-family: 'Geist Mono', monospace">{{vid.fps}} fps  ·  screen 165 Hz  ·  Smooth motion</span>
+              <span style="color: #8A93A3">Dynamic range</span><span style="font-family: 'Geist Mono', monospace">{{vid.range}}</span>
+              <span style="color: #8A93A3">On screen</span><span style="font-family: 'Geist Mono', monospace; color: {{vid.onScreenInk}}">{{vid.onScreen}}</span>
+              <span style="color: #8A93A3">Decoder</span><span style="font-family: 'Geist Mono', monospace">NVIDIA NVDEC</span>
+              <span style="color: #8A93A3">Upscaling</span><span style="font-family: 'Geist Mono', monospace">Sharp (high-quality scaler)  ·  ewa_lanczossharp</span>
+              <span style="color: #8A93A3">Dropped frames</span><span style="font-family: 'Geist Mono', monospace">0</span>
+              <span style="color: #8A93A3">Buffered</span><span style="font-family: 'Geist Mono', monospace">24.3 s</span>
+              <span style="color: #8A93A3">Bitrate</span><span style="font-family: 'Geist Mono', monospace">{{vid.bitrate}}</span>
+            </div>
+            <img src="{{vSpark}}" width="332" height="34" alt="" style="display: block">
+          </section>
         </sc-if>
         <sc-if value="{{casting}}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; color: #ECEEF2; text-align: center; padding: 0 24px" role="status">
@@ -221,6 +246,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
           <span style="font-family: 'Geist Mono', monospace; font-size: 12px; min-width: 44px; padding-left: 6px; color: {{k.dim}}">{{volShown}}%</span>
 
           <div role="group" aria-label="Sound: {{snd.system}} {{snd.extra}} {{snd.layout}}" style="flex: 1; min-width: 0; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 14px; overflow: hidden">
+            <sc-if value="{{showVid}}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="cbtn vbadge" onClick="{{toggleVInfo}}" aria-pressed="{{vInfo}}" title="Video info (V)" aria-label="Video: {{vid.label}} {{vid.hdr}} {{vid.codec}}" style="display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: {{k.text}}; text-align: left">
+              <span style="display: flex; align-items: center; gap: 6px; white-space: nowrap">
+                <span style="font-size: 11px; font-weight: 900; letter-spacing: 1.6px">{{vid.labelUp}}</span>
+                <sc-if value="{{vid.hasHdr}}" hint-placeholder-val="{{ true }}"><span style="height: 16px; padding: 0 6px; border-radius: 8px; background: {{vid.chip}}; color: #0F1117; font-size: 9px; font-weight: 900; letter-spacing: 1px; display: inline-flex; align-items: center">{{vid.hdrUp}}</span></sc-if>
+              </span>
+              <span style="display: flex; align-items: center; gap: 8px; white-space: nowrap">
+                <span style="height: 16px; box-sizing: border-box; padding: 0 5px; border-radius: 4px; border: 1px solid rgba(139,147,255,.45); background: rgba(139,147,255,.1); color: {{vid.tagInk}}; font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: .8px; display: inline-flex; align-items: center">{{vid.codec}}</span>
+                <span style="font-family: 'Geist Mono', monospace; font-size: 10px; color: {{k.dim}}">{{vid.depthFps}}</span>
+              </span>
+            </button>
+            <span aria-hidden="true" style="width: 1px; height: 30px; flex-shrink: 0; background: {{sndLR}}; opacity: .45"></span>
+            </sc-if>
             <sc-if value="{{sndMap}}" hint-placeholder-val="{{ true }}">
             <img src="{{scopeSrc}}" width="44" height="44" alt="" title="{{snd.labels}}" style="display: block; flex-shrink: 0">
             </sc-if>
@@ -511,6 +549,13 @@ const SOUND = {
 };
 // [angle, 0 = ahead, clockwise; distance] at the ITU-R BS.775 angles, like AudioMeter.qml. The sub stands beside the screen.
 // ITU-R BS.775 angles (0 = the screen, clockwise), as in AudioMeter.qml
+// The picture (app: video.py + VideoBadge.qml / VideoInfoPanel.qml): resolution, HDR format, codec, frame rate.
+const VIDEO = {
+  'hdr10': { label: '4K', hdr: 'HDR10', family: 'hdr', codec: 'HEVC', profile: 'Main 10', depth: 10, fps: '23.976', size: '3840×2160', colors: 'BT.2020 · PQ', peak: '1000 nits', bitrate: '18.4 Mb/s' },
+  'dv': { label: '4K', hdr: 'Dolby Vision', family: 'dv', codec: 'HEVC', profile: 'Main 10', depth: 10, fps: '24', size: '3840×1608', colors: 'BT.2020 · PQ', peak: '4000 nits', bitrate: '24.1 Mb/s', dvProfile: 'profile 8' },
+  'sdr': { label: '1080p', hdr: 'SDR', family: 'sdr', codec: 'H.264', profile: 'High', depth: 8, fps: '25', size: '1920×1080', colors: 'BT.709 · BT.1886', peak: '', bitrate: '7.2 Mb/s' }
+};
+const HDR_CHIP = { dv: 'linear-gradient(90deg, #FFFFFF, #C4B5FD)', hdr: 'linear-gradient(90deg, #FCD34D, #F97316)', hlg: 'linear-gradient(90deg, #6EE7B7, #22D3EE)' };
 const PLACE = { fc: 0, fl: -30, fr: 30, sl: -105, sr: 105, bl: -145, br: 145 };
 const NEON = ['#38BDF8', '#8B93FF', '#E879F9'];
 function tone(t) { return t < 0.5 ? mix(NEON[0], NEON[1], t * 2) : mix(NEON[1], NEON[2], (t - 0.5) * 2); }
@@ -686,8 +731,13 @@ class Component extends DCLogic {
     ];
     const side = !!this.get('side', 'sidebar', false) && !full;
     const snd = SOUND[this.get('sound', 'sound', 'ddp-atmos')] || SOUND['ddp-atmos'];
-    // the bar narrows with the sidebar and the drawer open: the panel drops the wave, then the text (like the app)
-    const panelW = 1280 - (side ? 248 : 0) - (drawer && !full ? 340 : 0) - 790;
+    const vid = VIDEO[this.get('video', 'video', snd.extra === 'DTS:X' ? 'dv' : 'hdr10')] || VIDEO.hdr10;
+    const vInfo = !!this.get('vinfo', 'videoinfo', false);
+    // the bar narrows with the sidebar and the drawer open: the panel drops the wave, then the text, then the
+    // picture (like the app: AudioMeter.qml); the picture takes ~170 px when it shows
+    const barW = 1280 - (side ? 248 : 0) - (drawer && !full ? 340 : 0) - 790;
+    const showVid = barW >= 360;
+    const panelW = barW - (showVid ? 170 : 0);
     const dlOn = s.dlOn !== false, shareAll = s.shareAll !== false;
     const tv = TVS.find((t) => t.id === (castPin ? 'atv' : castId));
     // A torrent with several videos (a series, a course): episode list, next episode, up next.
@@ -739,6 +789,19 @@ class Component extends DCLogic {
       sndPillInk: theme === 'dark' || full ? '#38BDF8' : '#1F7FAE',
       sndLR: theme === 'dark' || full ? 'rgba(154,163,178,.55)' : 'rgba(90,98,114,.55)',
       sndMap: panelW >= 88, sndText: panelW >= 170, sndWave: panelW >= 300,
+      showVid, vid: { ...vid, labelUp: vid.label.toUpperCase(), hdrUp: vid.hdr.toUpperCase(), hasHdr: vid.family !== 'sdr',
+                      chip: HDR_CHIP[vid.family] || 'none', depthFps: vid.depth + '-bit  ·  ' + vid.fps + ' fps',
+                      tagInk: theme === 'dark' || full ? '#C4B5FD' : '#4F5BD5',
+                      range: [vid.hdr + (vid.dvProfile ? ' ' + vid.dvProfile : ''), vid.colors, vid.peak].filter(Boolean).join(' · '),
+                      onScreen: vid.family === 'sdr' ? 'SDR' : 'Tone-mapped to SDR', onScreenInk: vid.family === 'sdr' ? '#ECEEF2' : '#FCD34D' },
+      vInfo: vInfo && !casting,
+      toggleVInfo: () => this.setState({ vinfo: !vInfo, menu: 'none' }),
+      vSpark: (() => {             // the bitrate's last 30 seconds (a still sample)
+        const pts = Array.from({ length: 60 }, (_, i) => 0.35 + 0.45 * Math.abs(Math.sin(i * 0.31) * Math.cos(i * 0.09 + 0.7)) + (i % 17 === 0 ? 0.2 : 0));
+        const d = pts.map((v, i) => (i ? 'L' : 'M') + (i * 332 / 59).toFixed(1) + ' ' + (32 - v * 28).toFixed(1)).join('');
+        return svgSrc(332, 34, '<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8B93FF" stop-opacity=".35"/><stop offset="1" stop-color="#8B93FF" stop-opacity="0"/></linearGradient></defs>'
+          + '<path d="M0 33.5H332" stroke="rgba(255,255,255,.06)"/><path d="' + d + 'L332 34L0 34Z" fill="url(#g)"/><path d="' + d + '" fill="none" stroke="#8B93FF" stroke-width="1.5"/>');
+      })(),
       sndDetail: [snd.rate].concat(snd.bitrate ? [snd.bitrate] : []).join('  ·  '),
       wavePlay: s.playing && !s.muted ? 'running' : 'paused',
       ctlRows: [
@@ -852,7 +915,7 @@ class Component extends DCLogic {
         { d: 'M4 4v5h5M4.6 13a8 8 0 1 0 1.9-7.6L4 9', label: 'Rotate 90°', key: 'Ctrl+R' },
         { d: 'M10.5 17a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13zM20 20l-4.8-4.8M10.5 8v5M8 10.5h5', label: 'Zoom', key: 'Z' },
         { d: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 3v18M12 8l5-3.5M12 13l7.5-4M12 18l6-3', label: 'Color and brightness…', key: 'Ctrl+E' },
-        { d: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 11v5.5M12 7.5h.01', label: 'File and codec info…', key: 'Ctrl+I' },
+        { d: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 11v5.5M12 7.5h.01', label: 'Video info', key: 'V', check: vInfo, pick: () => this.setState({ vinfo: !vInfo, menu: 'none' }) },
         { d: 'M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4', label: 'Open in another player (VLC)', key: '' },
         { d: 'M3 7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM7 10h.01M11 10h.01M15 10h.01M7 14h10', label: 'Keyboard shortcuts', key: '?' }
       ].map((o) => ({ check: false, pick: () => {}, ...o })),
