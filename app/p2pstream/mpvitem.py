@@ -11,12 +11,14 @@ and libmpv on the loader path (see p2pstream.platform.load_libmpv).
 from __future__ import annotations
 
 import locale
+import logging
 import os
 import sys
 import threading
 import time
+from collections import deque
 
-from PySide6.QtCore import Property, QCoreApplication, QRunnable, Qt, QUrl, Signal, Slot
+from PySide6.QtCore import Property, QCoreApplication, QRunnable, Qt, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QColor, QImage, QOpenGLContext
 from PySide6.QtOpenGL import QOpenGLFramebufferObject
 from PySide6.QtQml import QmlElement
@@ -27,7 +29,10 @@ import mpv
 QML_IMPORT_NAME = "P2PStream.Video"
 QML_IMPORT_MAJOR_VERSION = 1
 
+from . import audio
 from .platform import shader_dir
+
+log = logging.getLogger(__name__)
 
 # Upscaler modes. "standard" and "sharp" use mpv's own scalers; the others are GLSL
 # user shaders that must be present in vendor/shaders (see vendor/shaders/README.md).
@@ -133,6 +138,9 @@ class MpvVideo(QQuickFramebufferObject):
     pictureChanged = Signal()
     subDelayChanged = Signal()
     audioDelayChanged = Signal()
+    audioInfoChanged = Signal()
+    levelsChanged = Signal()
+    levelingChanged = Signal()
     endReached = Signal()
     fileLoaded = Signal()
     errorOccurred = Signal(str)
@@ -159,6 +167,18 @@ class MpvVideo(QQuickFramebufferObject):
         self._upscale = "standard"
         self._smooth = False
         self._scaler_defaults: dict = {}
+        self._audio_info: dict = {}
+        self._levels: list[float] = []
+        self._level = 0.0
+        self._meter_on = False
+        self._meter_ok = False
+        self._leveling = "off"      # Auto volume: off | even | night (audio.py)
+        self._af = ""
+        self._pending = deque()          # (time, levels, overall): the filter runs ahead of the speakers
+        self._meter_ticks = 0
+        self._meter = QTimer(self)
+        self._meter.setInterval(33)
+        self._meter.timeout.connect(self._read_meter)
         self.setMirrorVertically(False)
         self.windowChanged.connect(self._track_screen)
 
@@ -186,12 +206,18 @@ class MpvVideo(QQuickFramebufferObject):
                 self._scaler_defaults[k] = self._player[k]
             except Exception:
                 pass
+        try:      # live levels of each channel for the player's meter (see audio.py)
+            self._player["af"] = self._af = audio.AF_METER
+            self._meter_ok = True
+            self._lead = float(self._player["audio-buffer"] or 0.2) + 0.03
+        except Exception:
+            self._lead = 0.23
         self._frameReady.connect(self.update)
         self._ctxReady.connect(self._load_source)
         self._propChanged.connect(self._apply_prop)
         for name in ("pause", "time-pos", "duration", "volume", "mute", "speed",
                      "paused-for-cache", "track-list", "sub-delay", "audio-delay",
-                     "eof-reached"):
+                     "eof-reached", "audio-params", "current-tracks/audio"):
             self._player.observe_property(name, self._make_observer(name))
 
         @self._player.event_callback("file-loaded")
@@ -248,6 +274,8 @@ class MpvVideo(QQuickFramebufferObject):
                 for t in (value or [])
             ]
             self.tracksChanged.emit()
+        elif name in ("audio-params", "current-tracks/audio"):
+            self._update_audio_info()
         elif name == "eof-reached":
             if value:
                 self.endReached.emit()
@@ -255,6 +283,121 @@ class MpvVideo(QQuickFramebufferObject):
             self.fileLoaded.emit()
         elif name == "__error":
             self.errorOccurred.emit(value)
+
+    # -- sound: the track's audio system and live channel levels ------------------
+    def _prop(self, name):
+        try:
+            return self._player._get_property(name) if self._player is not None else None
+        except Exception:
+            return None
+
+    def _update_audio_info(self):
+        params = self._prop("audio-params")
+        track = self._prop("current-tracks/audio")
+        if not isinstance(params, dict) or not isinstance(track, dict):
+            info = {}
+        else:
+            info = audio.describe(track.get("codec") or self._prop("audio-codec-name") or "",
+                                  track.get("codec-profile") or "",
+                                  params.get("channels") or track.get("demux-channels") or "",
+                                  int(params.get("channel-count") or 0),
+                                  int(track.get("demux-samplerate") or params.get("samplerate") or 0),
+                                  float(self._prop("audio-bitrate") or 0))
+        if info != self._audio_info:
+            self._audio_info = info
+            self.audioInfoChanged.emit()
+            self._apply_af()        # night mode's stereo fold depends on the track's speakers
+
+    def _apply_af(self):
+        """mpv's audio filters: the meter first (it reads the film's own levels), then Auto volume."""
+        if self._player is None or self._dead:
+            return
+        chain = [audio.AF_METER if self._meter_ok else "",
+                 audio.leveling_filter(self._leveling, self._audio_info.get("speakers") or [])]
+        af = ",".join(c for c in chain if c)
+        if af == self._af:
+            return
+        try:
+            self._player["af"] = af
+            self._af = af
+        except Exception as e:       # a filter this ffmpeg lacks: keep playing without it
+            log.warning("audio filter %s failed: %s", af, e)
+
+    def _get_leveling(self):
+        return self._leveling
+
+    def _set_leveling(self, mode):
+        mode = mode if mode in audio.LEVELING else "off"
+        if mode != self._leveling:
+            self._leveling = mode
+            self._apply_af()
+            self.levelingChanged.emit()
+
+    # Auto volume: "off", "even" (every video at the same loudness) or "night" (speech up, booms down)
+    leveling = Property(str, _get_leveling, _set_leveling, notify=levelingChanged)
+
+    def _get_audio_info(self):
+        return self._audio_info
+
+    audioInfo = Property("QVariantMap", _get_audio_info, notify=audioInfoChanged)
+
+    def _get_levels(self):
+        return self._levels
+
+    levels = Property("QVariantList", _get_levels, notify=levelsChanged)
+
+    def _get_level(self):
+        return self._level
+
+    level = Property(float, _get_level, notify=levelsChanged)
+
+    def _get_meter_on(self):
+        return self._meter_on
+
+    def _set_meter_on(self, on):
+        """QML turns the meter on while it is shown: it reads the levels 30 times a second."""
+        on = bool(on) and self._meter_ok
+        if on == self._meter_on:
+            return
+        self._meter_on = on
+        self._pending.clear()
+        if on:
+            self._meter.start()
+        else:
+            self._meter.stop()
+            self._levels, self._level = [], 0.0
+            self.levelsChanged.emit()
+        self.levelsChanged.emit()
+
+    meterOn = Property(bool, _get_meter_on, _set_meter_on, notify=levelsChanged)
+
+    @Slot()
+    def _read_meter(self):
+        if self._player is None or self._dead:
+            self._meter.stop()
+            return
+        now = time.monotonic()
+        count = len(self._audio_info.get("speakers") or [])
+        live = not self._paused and not self._buffering and count > 0
+        if live:
+            meta = self._prop("af-metadata/meter")
+            if isinstance(meta, dict) and meta:
+                per, overall = audio.levels(meta, count)
+                self._pending.append((now, per, overall))
+        # show what the speakers play now: the filter sees each frame ~audio-buffer before it is heard
+        shown = None
+        while self._pending and self._pending[0][0] <= now - self._lead:
+            shown = self._pending.popleft()
+        if shown is not None:
+            self._levels, self._level = shown[1], shown[2]
+        elif not live:      # paused, buffering: fall back to silence
+            self._pending.clear()
+            self._levels = [v * 0.8 for v in self._levels] if count else []
+            self._level *= 0.8
+        self.levelsChanged.emit()
+        self._meter_ticks += 1
+        if self._meter_ticks % 30 == 0 and live:      # the bitrate changes as it plays (VBR)
+            self._update_audio_info()
 
     # -- display refresh -----------------------------------------------------
     @Slot()
@@ -294,6 +437,7 @@ class MpvVideo(QQuickFramebufferObject):
         if self._player is None:
             return
         self._dead = True
+        self._meter.stop()
         ctx = self._render_ctx
         freed = ctx is None
         if ctx is not None:
@@ -429,6 +573,16 @@ class MpvVideo(QQuickFramebufferObject):
     tracks = Property("QVariantList", _get_tracks, notify=tracksChanged)
 
     # -- commands --------------------------------------------------------------
+    @Slot()
+    def stop(self):
+        """Stop playing (the sound too). The player page calls this as it goes away."""
+        if self._player is not None and not self._dead:
+            self._meter.stop()
+            try:
+                self._player.command("stop")
+            except Exception:
+                pass
+
     @Slot(float)
     def seekTo(self, seconds):
         # No duration check: right after file-loaded mpv may not have reported it yet.

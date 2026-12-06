@@ -241,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
             return next((k for k, v in library.lessons.items() if part in v.name.lower()),
                         next(iter(library.lessons)))
 
-        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|updates|whatsnew:<v>|play: open a dialog/menu for the screenshot
+        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|about|updates|whatsnew:<v>|play: open a dialog/menu for the screenshot
             what = os.environ.get("P2PSTREAM_DEV_OPEN", "")
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
@@ -252,6 +252,12 @@ def main(argv: list[str] | None = None) -> int:
                 from PySide6.QtCore import QPoint
                 g = app.primaryScreen().availableGeometry()
                 tray.show_menu(QPoint(g.right() - 200, g.bottom() - 4))
+            elif what.startswith("about"):     # about, or about:bottom (scrolled to the end)
+                QMetaObject.invokeMethod(window.findChild(QObject, "about"), "show")
+                if what.endswith(":bottom"):
+                    flick = window.findChild(QObject, "aboutFlick")
+                    QTimer.singleShot(300, lambda: flick.setProperty(
+                        "contentY", max(0, flick.property("contentHeight") - flick.property("height"))))
             elif what == "updates":
                 QMetaObject.invokeMethod(window.findChild(QObject, "updates"), "showUpdates")
             elif what.startswith("whatsnew"):    # whatsnew:<version it was updated from>

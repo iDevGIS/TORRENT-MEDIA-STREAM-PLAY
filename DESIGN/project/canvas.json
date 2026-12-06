@@ -31,7 +31,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02 Player · watch while it downloads",
+   "title": "02 Player · watch while it downloads · sound panel (system, speakers, wave)",
    "is_interactive": true
   },
   "PlayerSubs.dc.html": {
@@ -63,7 +63,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02e Download panel",
+   "title": "02e Download & sharing panel",
    "is_interactive": true
   },
   "PlayerFull.dc.html": {
@@ -135,7 +135,7 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "02e Download panel · dark",
+   "title": "02e Download & sharing panel · dark",
    "is_interactive": true
   },
   "MainMacDark.dc.html": {
@@ -536,6 +536,38 @@
    "h": 800,
    "title": "01e What’s new after an update (dark)",
    "is_interactive": true
+  },
+  "PlayerSidebar.dc.html": {
+   "x": 23120,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "02l Player with the library sidebar (B) · DTS:X sound",
+   "is_interactive": true
+  },
+  "PlayerSidebarDark.dc.html": {
+   "x": 23120,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "02l Player with the sidebar · dark",
+   "is_interactive": true
+  },
+  "MainAbout.dc.html": {
+   "x": 24480,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "01f About · the team (sidebar footer or tray menu)",
+   "is_interactive": true
+  },
+  "MainAboutDark.dc.html": {
+   "x": 24480,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "01f About · dark",
+   "is_interactive": true
   }
  },
  "order": [
@@ -598,7 +630,11 @@
   "IconsMesh.dc.html",
   "IconsMeshDark.dc.html",
   "IconsPlay.dc.html",
-  "IconsPlayDark.dc.html"
+  "IconsPlayDark.dc.html",
+  "PlayerSidebar.dc.html",
+  "PlayerSidebarDark.dc.html",
+  "MainAbout.dc.html",
+  "MainAboutDark.dc.html"
  ],
  "notes": {
   "rowL": {
@@ -606,14 +642,14 @@
    "y": -260,
    "text": "LIGHT — P2P Stream Play desktop · Phase 1 (Draft 2)",
    "kind": "title1",
-   "maxW": 14880
+   "maxW": 25760
   },
   "rowD": {
    "x": 0,
    "y": 940,
    "text": "DARK — P2P Stream Play desktop · Phase 1 (Draft 2)",
    "kind": "title1",
-   "maxW": 13520
+   "maxW": 25760
   },
   "rowC": {
    "x": 0,
@@ -644,7 +680,7 @@
    "w": 460,
    "size": "m",
    "fill": "purple",
-   "text": "Shortcuts (same as VLC, so they feel familiar)\n\nSpace play/pause · ← → ±10 s · ↑ ↓ volume · M mute\nF fullscreen · Esc exit · S subtitles · B audio track\n[ ] slower/faster · Shift+S snapshot · L A–B loop · N next video · P picture-in-picture · C cast to TV"
+   "text": "Shortcuts (same as VLC, so they feel familiar)\n\nSpace play/pause · ← → ±10 s · ↑ ↓ volume · M mute\nF fullscreen · Esc exit · S subtitles · B show/hide the sidebar\n[ ] slower/faster · Shift+S snapshot · L A–B loop · N next video · P picture-in-picture · C cast to TV"
   },
   "rowTL": {
    "x": 0,

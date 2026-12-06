@@ -39,13 +39,32 @@ ApplicationWindow {
         }
     }
 
-    LibraryPage {
-        id: library
-        anchors.fill: parent
-        visible: backend.page === "library"
-        onOpenTorrentFile: fileDialog.open()
+    readonly property bool inPlayer: backend.page === "player"
+    readonly property bool isFull: win.visibility === Window.FullScreen
+
+    // The sidebar: always next to the library; next to the player when you turn it on (not in fullscreen).
+    Sidebar {
+        id: sidebar
+        objectName: "sidebar"
+        anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
+        width: implicitWidth
+        visible: !win.inPlayer || (backend.playerSidebar && !win.isFull)
+        current: !win.inPlayer
+        filter: library.filter
+        onNavigate: (f) => {
+            library.filter = f
+            if (win.inPlayer && playerLoader.item) playerLoader.item.leave()
+        }
         onOpenStorage: storageDialog.show()
         onOpenUpdates: updateDialog.showUpdates()
+        onOpenAbout: aboutDialog.show()
+    }
+
+    LibraryPage {
+        id: library
+        anchors { top: parent.top; bottom: parent.bottom; left: sidebar.right; right: parent.right }
+        visible: backend.page === "library"
+        onOpenTorrentFile: fileDialog.open()
     }
 
     // Storage: drive, folder and space limit (sidebar card, or the player when the limit is reached)
@@ -67,6 +86,9 @@ ApplicationWindow {
     // Updates: the sidebar's version line, its update card, the tray menu and the tray balloon open it
     function openUpdates() { updateDialog.showUpdates() }
     UpdateDialog { id: updateDialog; objectName: "updates" }
+    // About: the app and the people who make it (the sidebar's "About" link, the tray menu)
+    function openAbout() { aboutDialog.show() }
+    AboutDialog { id: aboutDialog; objectName: "about" }
     Component.onCompleted: {
         const before = updater.takeUpdatedFrom()      // the first start after an update: what changed
         if (before) Qt.callLater(() => updateDialog.showWhatsNew(before))
@@ -74,7 +96,7 @@ ApplicationWindow {
 
     Loader {
         id: playerLoader
-        anchors.fill: parent
+        anchors { top: parent.top; bottom: parent.bottom; right: parent.right; left: sidebar.visible ? sidebar.right : parent.left }
         active: backend.page === "player"
         sourceComponent: PlayerPage {
             appWindow: win

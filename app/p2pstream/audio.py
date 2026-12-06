@@ -1,0 +1,171 @@
+"""
+What the player shows about the sound: the audio system of the playing track (codec, channel layout) and the
+live level of each speaker channel.
+
+The levels come from ffmpeg's astats filter, which mpv runs on the decoded audio (AF_METER below) and
+publishes as the af-metadata/meter property. They are the content's levels, before the volume slider.
+Only names are shown for the audio systems (Dolby, DTS...): their logos are trademarks we have no licence for.
+"""
+from __future__ import annotations
+
+# mpv audio filter: per-channel RMS and peak of every decoded frame. Passes the audio through unchanged.
+AF_METER = ("@meter:lavfi=[astats=metadata=1:reset=1"
+            ":measure_perchannel=RMS_level+Peak_level:measure_overall=RMS_level+Peak_level]")
+
+# The speakers of mpv's named layouts, in channel order (the same order ffmpeg uses).
+LAYOUTS = {
+    "mono": "fc", "1.0": "fc", "stereo": "fl-fr", "2.0": "fl-fr", "2.1": "fl-fr-lfe",
+    "3.0": "fl-fr-fc", "3.0(back)": "fl-fr-bc", "4.0": "fl-fr-fc-bc", "quad": "fl-fr-bl-br",
+    "quad(side)": "fl-fr-sl-sr", "3.1": "fl-fr-fc-lfe", "3.1(back)": "fl-fr-lfe-bc",
+    "5.0": "fl-fr-fc-bl-br", "5.0(alsa)": "fl-fr-bl-br-fc", "5.0(side)": "fl-fr-fc-sl-sr",
+    "4.1": "fl-fr-fc-lfe-bc", "4.1(alsa)": "fl-fr-bl-br-lfe", "5.1": "fl-fr-fc-lfe-bl-br",
+    "5.1(alsa)": "fl-fr-bl-br-fc-lfe", "5.1(side)": "fl-fr-fc-lfe-sl-sr", "6.0": "fl-fr-fc-bc-sl-sr",
+    "6.0(front)": "fl-fr-flc-frc-sl-sr", "hexagonal": "fl-fr-fc-bl-br-bc", "6.1": "fl-fr-fc-lfe-bc-sl-sr",
+    "6.1(back)": "fl-fr-fc-lfe-bl-br-bc", "6.1(top)": "fl-fr-fc-lfe-bl-br-tc",
+    "6.1(front)": "fl-fr-lfe-flc-frc-sl-sr", "7.0": "fl-fr-fc-bl-br-sl-sr", "7.0(front)": "fl-fr-fc-flc-frc-sl-sr",
+    "7.0(rear)": "fl-fr-fc-bl-br-sdl-sdr", "7.1": "fl-fr-fc-lfe-bl-br-sl-sr", "7.1(alsa)": "fl-fr-bl-br-fc-lfe-sl-sr",
+    "7.1(wide)": "fl-fr-fc-lfe-bl-br-flc-frc", "7.1(wide-side)": "fl-fr-fc-lfe-flc-frc-sl-sr",
+    "7.1(top)": "fl-fr-fc-lfe-bl-br-tfl-tfr", "7.1(rear)": "fl-fr-fc-lfe-bl-br-sdl-sdr",
+    "octagonal": "fl-fr-fc-bl-br-bc-sl-sr", "cube": "fl-fr-bl-br-tfl-tfr-tbl-tbr", "downmix": "dl-dr",
+}
+# Short labels, as on an AV receiver's display.
+LABELS = {
+    "fl": "L", "fr": "R", "fc": "C", "lfe": "LFE", "lfe2": "LFE2", "sl": "Ls", "sr": "Rs", "bl": "Lb", "br": "Rb",
+    "bc": "Cb", "flc": "Lc", "frc": "Rc", "sdl": "Lsd", "sdr": "Rsd", "tc": "Ct", "tfl": "Ltf", "tfr": "Rtf",
+    "tfc": "Ctf", "tbl": "Ltb", "tbr": "Rtb", "tbc": "Ctb", "dl": "L", "dr": "R", "wl": "Lw", "wr": "Rw",
+}
+
+
+def speakers(layout: str, count: int) -> list[str]:
+    """The speaker ids of each channel ("fl", "fr", "lfe"...), or "" where the layout doesn't say."""
+    spec = LAYOUTS.get(layout or "", layout or "")
+    ids = [s for s in spec.split("-") if s in LABELS] if spec else []
+    if len(ids) != count:
+        ids = ["fc"] if count == 1 else ["fl", "fr"] if count == 2 else [""] * count
+    return ids
+
+
+def layout_name(speaker_ids: list[str]) -> str:
+    """"5.1", "7.1", "2.0": full-range speakers . LFE (+ height speakers, as in 5.1.2)."""
+    if not speaker_ids:
+        return ""
+    lfe = sum(1 for s in speaker_ids if s.startswith("lfe"))
+    top = sum(1 for s in speaker_ids if s.startswith("t"))
+    main = len(speaker_ids) - lfe - top
+    return f"{main}.{lfe}" + (f".{top}" if top else "")
+
+
+def _system(codec: str, profile: str) -> tuple[str, str, bool]:
+    """(audio system name, family, object audio) for mpv's codec name and ffmpeg's profile name."""
+    c, p = (codec or "").lower(), profile or ""
+    atmos = "atmos" in p.lower()
+    if c == "eac3":
+        return "Dolby Digital Plus", "dolby", atmos
+    if c == "ac3":
+        return "Dolby Digital", "dolby", False
+    if c in ("truehd", "mlp"):
+        return "Dolby TrueHD", "dolby", atmos
+    if c == "ac4":
+        return "Dolby AC-4", "dolby", atmos
+    if c == "dts":
+        name = p.split(" + ")[0].strip() if p else "DTS"
+        if not name.upper().startswith("DTS"):
+            name = "DTS"
+        return name, "dts", "DTS:X" in p
+    if c == "aac":
+        return ("HE-AAC v2" if "v2" in p else "HE-AAC" if "HE" in p else "AAC"), "aac", False
+    if c.startswith("pcm_") or c == "pcm":
+        return "PCM", "lossless", False
+    names = {"flac": "FLAC", "alac": "ALAC", "wavpack": "WavPack", "opus": "Opus", "vorbis": "Vorbis",
+             "mp3": "MP3", "mp3float": "MP3", "mp2": "MP2", "wmav2": "WMA", "wmapro": "WMA Pro",
+             "ac4": "AC-4", "mpegh_3d_audio": "MPEG-H 3D Audio"}
+    family = "lossless" if c in ("flac", "alac", "wavpack", "tta", "ape") else "other"
+    return names.get(c, c.upper() if c else ""), family, False
+
+
+def describe(codec: str, profile: str, layout: str, channels: int, samplerate: int, bitrate: float) -> dict:
+    """Everything the player shows about the track's sound, for QML."""
+    system, family, atmos = _system(codec, profile)
+    ids = speakers(layout, int(channels or 0))
+    extra = ""
+    if atmos:
+        extra = "DTS:X" if family == "dts" else "Atmos"
+    return {
+        "system": system,              # "Dolby Digital Plus"
+        "extra": extra,                # "Atmos" / "DTS:X": object-based audio on top of the channels
+        "family": family,              # dolby | dts | aac | lossless | other: picks the badge's colour
+        "layout": layout_name(ids) if channels else "",
+        "speakers": ids,
+        "labels": [LABELS.get(s, f"Ch{i + 1}") for i, s in enumerate(ids)],
+        "rate": int(samplerate or 0),
+        "bitrate": int(bitrate or 0),
+    }
+
+
+def _db_to_level(db: float) -> float:
+    """dBFS -> 0..1 for the meter: -54 dB and below is silence, 0 dB full."""
+    return max(0.0, min(1.0, (db + 54.0) / 54.0))
+
+
+def levels(meta: dict, count: int) -> tuple[list[float], float]:
+    """Per-channel and overall levels (0..1) from af-metadata/meter."""
+    def num(key):
+        try:
+            v = float(meta.get(key, "-inf"))
+        except (TypeError, ValueError):
+            return -200.0
+        return v if v == v else -200.0       # NaN -> silence
+
+    per = []
+    for i in range(1, count + 1):
+        rms, peak = num(f"lavfi.astats.{i}.RMS_level"), num(f"lavfi.astats.{i}.Peak_level")
+        per.append(_db_to_level(0.6 * rms + 0.4 * peak))       # RMS for body, some peak for punch
+    overall = _db_to_level(0.6 * num("lavfi.astats.Overall.RMS_level") + 0.4 * num("lavfi.astats.Overall.Peak_level"))
+    return per, overall
+
+
+# ---- Auto volume ("Volume" in the Audio menu) -----------------------------------------------------------
+# even:  EBU R128 loudness normalization: every video plays at the same loudness (-16 LUFS, like streaming
+#        services), with the film's own ups and downs kept (LRA 11). loudnorm works at 192 kHz: resample back.
+# night: also a compressor before it, so speech comes up and explosions come down (a 20 dB speech/boom gap
+#        becomes ~5 dB), and surround is folded to stereo with the centre (where the dialogue lives) at full
+#        level instead of the usual -3 dB. For laptop speakers, headphones and TVs.
+LEVELING = ("off", "even", "night")
+_LOUDNORM = "loudnorm=I=-16:LRA=11:TP=-1.5,aresample=48000"
+_COMPRESS = "acompressor=threshold=-30dB:ratio=6:attack=8:release=350:knee=6:makeup=2"
+# how much of each speaker goes to the left (or right) of the stereo fold; centre speakers go to both
+_FOLD = {"fc": 1.0, "lfe": 0.3, "lfe2": 0.3, "bc": 0.35, "tc": 0.3, "tfc": 0.4, "tbc": 0.35,
+         "fl": 0.7, "flc": 0.8, "wl": 0.6, "sl": 0.5, "sdl": 0.5, "bl": 0.45, "tfl": 0.4, "tbl": 0.4}
+_MIRROR = {"fr": "fl", "frc": "flc", "wr": "wl", "sr": "sl", "sdr": "sdl", "br": "bl", "tfr": "tfl", "tbr": "tbl"}
+
+
+def night_fold(speaker_ids: list[str]) -> str:
+    """ffmpeg pan filter folding surround to stereo with the dialogue up front, or "" for mono/stereo/unknown."""
+    if len(speaker_ids) <= 2 or "" in speaker_ids or any(s not in _FOLD and s not in _MIRROR for s in speaker_ids):
+        return ""
+    left, right = [], []
+    for s in speaker_ids:
+        name = s.upper()
+        if s in _MIRROR:
+            right.append(f"{_FOLD[_MIRROR[s]]}*{name}")
+        elif s.endswith("l"):                   # left speakers (fl, sl, bl, tfl...)
+            left.append(f"{_FOLD[s]}*{name}")
+        else:                                   # centre and LFE speakers: both sides
+            left.append(f"{_FOLD[s]}*{name}")
+            right.append(f"{_FOLD[s]}*{name}")
+    # "<" scales each side so it can't clip; loudnorm after it brings the level back up
+    return "pan=stereo|FL<" + "+".join(left) + "|FR<" + "+".join(right)
+
+
+def leveling_filter(mode: str, speaker_ids: list[str]) -> str:
+    """The mpv af entry for Auto volume, or "" when it is off."""
+    if mode not in ("even", "night"):
+        return ""
+    parts = []
+    if mode == "night":
+        fold = night_fold(speaker_ids)
+        if fold:
+            parts.append(fold)
+        parts.append(_COMPRESS)
+    parts.append(_LOUDNORM)
+    return "@level:lavfi=[" + ",".join(parts) + "]"

@@ -12,14 +12,14 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.4.3)
+## The app (`app/`, v1.5.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 24 passed
+python -m pytest -q              # must print 29 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -69,6 +69,20 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   keep seeding. A new folder (`set_download_dir`, setting `downloadDir`) uses `move_storage` and updates
   `save_path` on `storage_moved_alert`.
 - Run one libtorrent session per app, on port **6881**. The first run triggers a Windows Firewall prompt.
+- **Destroying the player page does not stop mpv**: Python still holds the `MpvVideo` (render callbacks), so the
+  sound played on. `PlayerPage.leave()` calls `video.shutdown()` before the Loader drops the page.
+- **Sound panel** (`audio.py`, `AudioMeter.qml`): levels come from an `astats` filter on mpv's `af`
+  (`af-metadata/meter`), queued and shown `audio-buffer` seconds late so they match what you hear. Name the system
+  from `current-tracks/audio` codec + `codec-profile` (ffmpeg spots Atmos/DTS:X there), never the track title.
+  python-mpv's `p["a-b"]` reads `options/a-b`: use `p._get_property("a-b")` for dashed properties.
+  Names only, no Dolby/DTS logos (trademarks).
+- **Auto volume** (`audio.leveling_filter`, setting `autoVolume` = off | even | night, applied by `MpvVideo.leveling`):
+  `loudnorm` (EBU R128, -16 LUFS) after the meter; night adds `acompressor` and, for surround, a `pan` fold to stereo
+  with the centre at full level, built from the track's speakers (rebuilt when the track changes). Measured: a 27 dB
+  quiet/loud file gap becomes 0.2 dB, a 20 dB speech/boom gap ~5 dB, and A/V sync holds. To test filters fast, use
+  `ao-null-untimed` and `ametadata=mode=print:file=<relative name>`: polling properties misses frames.
+- **Menus fed by a model that fills in late** (audio/subtitle tracks): use `Instantiator` + `insertItem`, not a
+  `Repeater`, or the late items land in the wrong place.
 
 ## Updates (`app/p2pstream/updater.py`)
 The app checks `api.github.com/repos/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/latest` 20 s after start and then

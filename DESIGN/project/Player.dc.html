@@ -20,14 +20,54 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
 .cbtn{cursor:pointer}
 .cbtn:hover{filter:brightness(1.15)}
 .vol{accent-color:#8B93FF}
+.nav:hover{background:rgba(127,127,127,.10)}
+@keyframes p2pwave{0%{transform:scaleY(.28)}100%{transform:scaleY(1)}}
+@keyframes p2pdot{0%{opacity:.55;box-shadow:0 0 0 0 rgba(139,147,255,0)}100%{opacity:1;box-shadow:0 0 0 3px rgba(139,147,255,.3)}}
 </style>
 </helmet>
 <div style="width: 1280px; height: 800px; overflow: hidden; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: 'Inter', 'Noto Sans Thai', system-ui, sans-serif">
 
   <sc-if value="{{notFull}}" hint-placeholder-val="{{ true }}">
     <dc-import name="WindowBar" theme="{{theme}}" os="{{os}}" label="[Video title] · TORRENT-MEDIA-STREAM-PLAY" hint-size="1280px,40px"></dc-import>
+  </sc-if>
+  <div style="flex: 1; min-height: 0; display: flex">
+  <sc-if value="{{showSide}}" hint-placeholder-val="{{ false }}">
+    <aside style="width: 248px; flex-shrink: 0; box-sizing: border-box; padding: 18px 14px 14px; background: {{c.side}}; border-right: 1px solid {{c.line}}; display: flex; flex-direction: column; gap: 2px" aria-label="Menu">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 2px 8px 20px">
+        <img src="{{logoSrc}}" width="42" height="42" alt="" aria-hidden="true" style="display: block; flex-shrink: 0; border-radius: 10px">
+        <span style="display: flex; flex-direction: column; gap: 1px">
+          <strong style="font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.15">TORRENT-MEDIA-<br>STREAM-PLAY</strong>
+          <span style="font-size: 11px; color: {{c.dim}}">P2P Media Stream</span>
+        </span>
+      </div>
+      <span style="padding: 4px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{c.dim}}">My library</span>
+      <sc-for list="{{sideNav}}" as="n" hint-placeholder-count="4">
+        <a class="nav" href="{{mainHref}}" title="Stops the video and opens this list" style="display: flex; align-items: center; gap: 11px; height: 42px; padding: 0 8px; border-radius: 11px; color: {{c.text}}; text-decoration: none; font-size: 14px; font-weight: 500">
+          <span style="width: 28px; height: 28px; border-radius: 8px; background: {{c.hi}}; color: {{c.dim}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+          </span>
+          <span style="flex: 1">{{n.label}}</span>
+          <span style="font-size: 12px; color: {{c.dim}}; font-family: 'Geist Mono', monospace">{{n.count}}</span>
+        </a>
+      </sc-for>
+      <p style="margin: 10px 8px 0; padding: 10px 12px; border-radius: 12px; background: {{c.bg}}; font-size: 11.5px; line-height: 1.5; color: {{c.dim}}">The player is open. Pick a list to stop the video and go back to your library. <strong style="color: {{c.text}}; font-weight: 600">B</strong> hides the sidebar.</p>
+      <span style="flex: 1"></span>
+      <div style="padding: 12px; border-radius: 14px; background: {{c.bg}}; border: 1px solid {{c.line}}; display: flex; flex-direction: column; gap: 8px">
+        <span style="display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2FB36D"></span>Online <span style="font-weight: 400; color: {{c.dim}}">12 peers</span></span>
+        <span style="display: flex; gap: 14px; font-family: 'Geist Mono', monospace; font-size: 12px"><span>↓ 3.4 MB/s</span><span>↑ 220 KB/s</span></span>
+      </div>
+      <div style="margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: {{c.dim}}">
+        <span style="padding: 0 4px">Version 1.5.0  ·  Updates</span><span aria-hidden="true">·</span><a href="{{aboutHref}}" style="padding: 0 4px; color: {{c.dim}}; text-decoration: none">About</a>
+      </div>
+    </aside>
+  </sc-if>
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+  <sc-if value="{{notFull}}" hint-placeholder-val="{{ true }}">
     <div style="height: 60px; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 16px 0 14px; background: {{c.side}}; border-bottom: 1px solid {{c.line}}">
-      <a href="{{mainHref}}" style="display: inline-flex; align-items: center; gap: 7px; height: 36px; box-sizing: border-box; padding: 0 14px 0 11px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.bg}}; color: {{c.text}}; text-decoration: none; font-size: 13px; font-weight: 500">
+      <button type="button" class="cbtn" onClick="{{toggleSide}}" aria-pressed="{{showSide}}" aria-label="{{sideLabel}}" title="{{sideLabel}} (B)" style="width: 36px; height: 36px; flex-shrink: 0; box-sizing: border-box; border-radius: 10px; border: 1px solid {{sideBtnLine}}; background: {{sideBtnBg}}; color: {{sideBtnInk}}; display: flex; align-items: center; justify-content: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect><path d="M9 4.5v15M5.5 8.5h1.5M5.5 11.5h1.5"></path></svg>
+      </button>
+      <a href="{{mainHref}}" title="Stops the video and goes back to your library" style="display: inline-flex; align-items: center; gap: 7px; height: 36px; box-sizing: border-box; padding: 0 14px 0 11px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.bg}}; color: {{c.text}}; text-decoration: none; font-size: 13px; font-weight: 500">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
         My videos
       </a>
@@ -175,7 +215,33 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
           <input id="vol" class="vol" type="range" min="0" max="{{volMax}}" value="{{volShown}}" onChange="{{onVol}}" style="width: 104px; accent-color: {{k.accent}}">
           <span style="font-family: 'Geist Mono', monospace; font-size: 12px; min-width: 44px; padding-left: 6px; color: {{k.dim}}">{{volShown}}%</span>
 
-          <span style="flex: 1"></span>
+          <div role="group" aria-label="Sound: {{snd.system}} {{snd.extra}} {{snd.layout}}" style="flex: 1; min-width: 0; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 14px; overflow: hidden">
+            <sc-if value="{{sndMap}}" hint-placeholder-val="{{ true }}">
+            <span title="{{snd.labels}}" style="position: relative; width: 60px; height: 42px; flex-shrink: 0; box-sizing: border-box; border-radius: 10px; background: {{sndRoom}}; border: 1px solid {{sndBox}}">
+              <span style="position: absolute; left: 19.5px; top: 2.5px; width: 21px; height: 1.5px; border-radius: 1px; background: {{sndScreen}}"></span>
+              <span style="position: absolute; left: 27px; top: 24px; width: 6px; height: 6px; box-sizing: border-box; border-radius: 50%; border: 1.2px solid {{sndYou}}"></span>
+              <sc-for list="{{snd.dots}}" as="d" hint-placeholder-count="6">
+                <span style="position: absolute; left: {{d.x}}px; top: {{d.y}}px; width: 5px; height: 5px; box-sizing: border-box; border-radius: {{d.r}}; background: {{d.bg}}; border: {{d.border}}; animation: {{d.anim}}; animation-play-state: {{wavePlay}}"></span>
+              </sc-for>
+            </span>
+            </sc-if>
+            <sc-if value="{{sndText}}" hint-placeholder-val="{{ true }}">
+            <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex-shrink: 1">
+              <span style="display: flex; align-items: center; gap: 6px; white-space: nowrap">
+                <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: {{snd.ink}}">{{snd.systemUp}}</span>
+                <sc-if value="{{snd.hasExtra}}" hint-placeholder-val="{{ true }}"><span style="height: 16px; padding: 0 6px; border-radius: 8px; background: linear-gradient(90deg, #38BDF8, #8B93FF 55%, #E879F9); color: #0F1117; font-size: 9px; font-weight: 900; letter-spacing: 1px; display: inline-flex; align-items: center">{{snd.extraUp}}</span></sc-if>
+              </span>
+              <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{k.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sndDetail}}</span>
+            </span>
+            </sc-if>
+            <sc-if value="{{sndWave}}" hint-placeholder-val="{{ true }}">
+            <span aria-hidden="true" style="flex: 1; min-width: 0; height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 2px; overflow: hidden">
+              <sc-for list="{{bars}}" as="b" hint-placeholder-count="60">
+                <span style="flex: 0 0 3px; height: {{b.h}}%; border-radius: 2px; background: {{b.bg}}; transform-origin: center; animation: p2pwave {{b.dur}}s ease-in-out {{b.delay}}s infinite alternate; animation-play-state: {{wavePlay}}"></span>
+              </sc-for>
+            </span>
+            </sc-if>
+          </div>
 
           <sc-if value="{{series}}" hint-placeholder-val="{{ false }}">
           <button type="button" class="cbtn" onClick="{{openEpisodes}}" aria-label="Episodes" aria-expanded="{{menuEpisodes}}" title="Episodes (E)" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: {{bEpisodes}}; color: {{k.text}}; display: flex; align-items: center; justify-content: center">
@@ -186,7 +252,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
           <button type="button" class="cbtn" onClick="{{openSubs}}" aria-label="Subtitles" aria-expanded="{{menuSubs}}" title="Subtitles (S)" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: {{bSubs}}; color: {{subIconInk}}; display: flex; align-items: center; justify-content: center">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><text x="12" y="15" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="700" fill="currentColor" stroke="none">CC</text></svg>
           </button>
-          <button type="button" class="cbtn" onClick="{{openAudio}}" aria-label="Audio and audio tracks" aria-expanded="{{menuAudio}}" title="Audio (B)" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: {{bAudio}}; color: {{k.text}}; display: flex; align-items: center; justify-content: center">
+          <button type="button" class="cbtn" onClick="{{openAudio}}" aria-label="Audio and audio tracks" aria-expanded="{{menuAudio}}" title="Audio" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: {{bAudio}}; color: {{k.text}}; display: flex; align-items: center; justify-content: center">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"></path><rect x="3.5" y="14" width="4" height="6" rx="1.5"></rect><rect x="16.5" y="14" width="4" height="6" rx="1.5"></rect></svg>
           </button>
           <button type="button" class="cbtn" onClick="{{openSettings}}" aria-label="More options" aria-expanded="{{menuSettings}}" title="More options" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: {{bSettings}}; color: {{k.text}}; display: flex; align-items: center; justify-content: center">
@@ -247,8 +313,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
       </sc-if>
 
       <sc-if value="{{menuAudio}}" hint-placeholder-val="{{ false }}">
-        <div role="dialog" aria-label="Audio" style="position: absolute; right: 188px; bottom: 112px; width: 312px; box-sizing: border-box; padding: 8px; border-radius: 16px; background: {{k.pop}}; border: 1px solid {{k.barLine}}; color: {{k.text}}; box-shadow: 0 16px 40px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 2px">
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 8px"><strong style="font-size: 13px">Audio</strong><span style="font-size: 11px; color: {{k.dim}}; font-family: 'Geist Mono', monospace">B</span></div>
+        <div role="dialog" aria-label="Audio" style="position: absolute; right: 188px; bottom: 112px; width: 360px; box-sizing: border-box; padding: 8px; border-radius: 16px; background: {{k.pop}}; border: 1px solid {{k.barLine}}; color: {{k.text}}; box-shadow: 0 16px 40px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 8px"><strong style="font-size: 13px">Audio</strong><span style="font-size: 11px; color: {{k.dim}}">{{snd.system}} · {{snd.layout}}</span></div>
           <sc-for list="{{audioOpts}}" as="o" hint-placeholder-count="2">
             <button type="button" class="cbtn" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 10px; border: 0; background: {{o.bg}}; color: {{k.text}}; font-size: 14px; text-align: left">
               <span style="width: 16px; color: {{k.accent}}">{{o.mark}}</span>
@@ -261,10 +327,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
             <span style="display: flex; flex-direction: column; gap: 2px">Boost volume above 100%<span style="font-size: 12px; color: {{k.dim}}">Up to 200% for quiet clips</span></span>
             <input type="checkbox" checked="{{boost}}" onChange="{{toggleBoost}}" style="width: 18px; height: 18px; accent-color: {{k.accent}}">
           </label>
-          <label style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; font-size: 13px; cursor: pointer">
-            <span style="display: flex; flex-direction: column; gap: 2px">Clearer speech<span style="font-size: 12px; color: {{k.dim}}">Evens out loud and quiet parts</span></span>
-            <input type="checkbox" checked="{{voice}}" onChange="{{toggleVoice}}" style="width: 18px; height: 18px; accent-color: {{k.accent}}">
-          </label>
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px">
             <span style="font-size: 13px">Audio timing</span>
             <div style="display: flex; align-items: center; gap: 4px">
@@ -273,6 +335,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
               <button type="button" class="cbtn" onClick="{{audLater}}" aria-label="Audio 50 ms later" style="width: 32px; height: 32px; border-radius: 8px; border: 0; background: {{k.hi}}; color: {{k.text}}; font-size: 16px">+</button>
             </div>
           </div>
+          <div style="height: 1px; background: {{k.barLine}}; margin: 6px 4px"></div>
+          <span style="padding: 4px 10px 2px; font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{k.dim}}">Auto volume</span>
+          <sc-for list="{{levelOpts}}" as="o" hint-placeholder-count="3">
+            <button type="button" class="cbtn" role="menuitemradio" onClick="{{o.pick}}" aria-checked="{{o.sel}}" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 10px; border-radius: 10px; border: 0; background: {{o.bg}}; color: {{k.text}}; text-align: left">
+              <span style="width: 16px; color: {{k.accent}}">{{o.mark}}</span>
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px">{{o.label}}</span><span style="font-size: 11.5px; color: {{k.dim}}">{{o.desc}}</span></span>
+              <span style="font-size: 12px; color: {{k.dim}}">{{o.note}}</span>
+            </button>
+          </sc-for>
         </div>
       </sc-if>
 
@@ -363,10 +434,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
     </div>
 
     <sc-if value="{{showDrawer}}" hint-placeholder-val="{{ false }}">
-      <aside style="width: 340px; flex-shrink: 0; box-sizing: border-box; background: {{c.side}}; border-left: 1px solid {{c.line}}; display: flex; flex-direction: column" aria-label="Download details">
+      <aside style="width: 340px; flex-shrink: 0; box-sizing: border-box; background: {{c.side}}; border-left: 1px solid {{c.line}}; display: flex; flex-direction: column" aria-label="Download and sharing">
         <div style="height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 18px; border-bottom: 1px solid {{c.line}}">
-          <strong style="font-size: 14px; font-weight: 600">Download details</strong>
-          <button type="button" class="cbtn" onClick="{{toggleDrawer}}" aria-label="Close download details" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          <strong style="font-size: 14px; font-weight: 600">Download &amp; sharing</strong>
+          <button type="button" class="cbtn" onClick="{{toggleDrawer}}" aria-label="Close download and sharing" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
         </div>
         <div style="flex: 1; min-height: 0; overflow: auto; padding: 18px; display: flex; flex-direction: column; gap: 16px">
           <div style="display: flex; flex-direction: column; gap: 8px">
@@ -397,10 +468,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
               <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{c.track}}; border: 1px solid {{c.line}}"></span>Not yet</span>
             </div>
           </div>
-          <label style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-radius: 12px; background: {{c.bg}}; cursor: pointer">
-            <input type="checkbox" checked="{{share}}" onChange="{{toggleShare}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: {{c.accent}}">
-            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600">Keep sharing after you finish</span><span style="font-size: 12px; color: {{c.dim}}; line-height: 1.5">Keep the app open so peers get this video faster.</span></span>
-          </label>
+          <sc-for list="{{ctlRows}}" as="r" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600">{{r.section}}</span>
+              <button type="button" class="cbtn" role="switch" aria-checked="{{r.on}}" onClick="{{r.toggle}}" style="display: flex; align-items: flex-start; gap: 11px; padding: 12px; border-radius: 12px; border: 1px solid {{c.line}}; background: {{c.bg}}; color: {{c.text}}; text-align: left">
+                <span style="width: 18px; color: {{r.iconInk}}; padding-top: 1px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 13px; font-weight: 600">{{r.title}}</span><span style="font-size: 12px; color: {{c.dim}}; line-height: 1.5">{{r.note}}</span></span>
+                <span style="position: relative; width: 36px; height: 20px; flex-shrink: 0; margin-top: 6px; border-radius: 10px; background: {{r.track}}"><span style="position: absolute; top: 2px; left: {{r.knob}}; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.25)"></span></span>
+              </button>
+            </div>
+          </sc-for>
+          <button type="button" class="cbtn" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 12px; border: 1px solid {{c.line}}; background: {{c.bg}}; color: {{c.text}}; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 17a8 8 0 1 1 15 0M12 13l3.5-4"></path></svg>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600">Speed limits</span><span style="font-size: 11px; color: {{c.dim}}; font-family: 'Geist Mono', monospace">↓ No limit  ↑ No limit</span></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+          </button>
           <div style="display: flex; flex-direction: column; gap: 6px">
             <span style="font-size: 12px; font-weight: 600">Files in this torrent</span>
             <div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; background: {{c.accentSoft}}; font-size: 13px"><span style="flex: 1">my-video.mp4</span><span style="font-size: 11px; color: {{c.link}}; font-weight: 600">Playing</span></div>
@@ -411,9 +493,35 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
       </aside>
     </sc-if>
   </div>
+  </div>
+  </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"menu":{"editor":"enum","options":["none","subs","audio","speed","settings","cast"],"default":"none"},"casting":{"editor":"enum","options":["none","living","bed","atv","atvpin"],"default":"none"},"drawer":{"editor":"boolean","default":false},"full":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"menu":{"editor":"enum","options":["none","subs","audio","speed","settings","cast"],"default":"none"},"casting":{"editor":"enum","options":["none","living","bed","atv","atvpin"],"default":"none"},"drawer":{"editor":"boolean","default":false},"sidebar":{"editor":"boolean","default":false},"sound":{"editor":"enum","options":["ddp-atmos","dtsx","aac"],"default":"ddp-atmos"},"full":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
+const LOGO_SRC = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MUEzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwRiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjJEM0VFIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNDcyQjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDNEI1RkQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QjVDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJodWIiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQTc4QkZBIiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBNzhCRkEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0E1RjNGQyIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzIyRDNFRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4OTFCMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMjUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMC40OCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjEiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2wiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2IiIHgxPSIwIiB5MT0iMCIgeDI9IjAuMyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0Y1RjNGRiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDNEI1RkQiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JpbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC4yIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC40NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnc2giIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2NvcmUiIGN4PSIwLjQiIGN5PSIwLjUiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNndykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDgiIHN0cm9rZS13aWR0aD0iNC41Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3JpbmcpIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAwIDIwMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDMyIDMyKSIvPjxjaXJjbGUgY3g9IjMyLjUzIiBjeT0iMzIiIHI9IjE3LjY1IiBmaWxsPSJ1cmwoI2h1YikiLz48cGF0aCBkPSJNMjcuNDAgMjQuMjBMNDMuNDAgMzMuODBMMjcuNDAgNDMuNDBaIiBmaWxsPSIjMDIwNjE3IiBmaWxsLW9wYWNpdHk9Ii41IiBzdHJva2U9IiMwMjA2MTciIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnY29yZSkiIHN0cm9rZT0idXJsKCNnY29yZSkiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnYikiIHN0cm9rZT0idXJsKCNnYikiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIzLjU1TDI4LjE2IDIyLjk4TDM4LjcyIDI5LjMxTDI3LjIwIDMyLjAwWiIgZmlsbD0idXJsKCNnc2gpIiBzdHJva2U9InVybCgjZ3NoKSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjcuMjAgMjIuNDBMNDMuMjAgMzIuMDBMMjcuMjAgNDEuNjBaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ3JpbSkiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSIyMi40MCIgcj0iNC4zMCIgZmlsbD0iI0E3OEJGQSIgZmlsbC1vcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSIyNy4yMCIgY3k9IjIyLjQwIiByPSIzLjQwIiBmaWxsPSJ1cmwoI25kKSIvPjxjaXJjbGUgY3g9IjI2LjE4IiBjeT0iMjEuMjEiIHI9IjEuMDkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0My4yMCIgY3k9IjMyLjAwIiByPSI0LjMwIiBmaWxsPSIjQTc4QkZBIiBmaWxsLW9wYWNpdHk9Ii4yNSIvPjxjaXJjbGUgY3g9IjQzLjIwIiBjeT0iMzIuMDAiIHI9IjMuNDAiIGZpbGw9InVybCgjbmQpIi8+PGNpcmNsZSBjeD0iNDIuMTgiIGN5PSIzMC44MSIgcj0iMS4wOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI3LjIwIiBjeT0iNDEuNjAiIHI9IjQuMzAiIGZpbGw9IiNBNzhCRkEiIGZpbGwtb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSI0MS42MCIgcj0iMy40MCIgZmlsbD0idXJsKCNuZCkiLz48Y2lyY2xlIGN4PSIyNi4xOCIgY3k9IjQwLjQxIiByPSIxLjA5IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZ2wpIi8+PHJlY3QgeD0iLjc1IiB5PSIuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+';
+// The sound panel (app: AudioMeter.qml + audio.py): system name from codec + profile, speakers on a map, a live wave.
+const SOUND = {
+  'ddp-atmos': { system: 'Dolby Digital Plus', extra: 'Atmos', family: 'dolby', layout: '5.1', rate: '48 kHz', bitrate: '768 kb/s', spk: ['fl', 'fr', 'fc', 'lfe', 'sl', 'sr'], labels: 'L R C LFE Ls Rs' },
+  'dtsx': { system: 'DTS-HD MA', extra: 'DTS:X', family: 'dts', layout: '7.1', rate: '48 kHz', bitrate: '', spk: ['fl', 'fr', 'fc', 'lfe', 'bl', 'br', 'sl', 'sr'], labels: 'L R C LFE Lb Rb Ls Rs' },
+  'aac': { system: 'AAC', extra: '', family: 'aac', layout: 'Stereo', rate: '44.1 kHz', bitrate: '160 kb/s', spk: ['fl', 'fr'], labels: 'L R' }
+};
+// [angle, 0 = ahead, clockwise; distance] at the ITU-R BS.775 angles, like AudioMeter.qml. The sub stands beside the screen.
+const PLACE = { fc: [0, 1], fl: [-30, 1], fr: [30, 1], sl: [-105, 1], sr: [105, 1], bl: [-145, 1], br: [145, 1], lfe: [54, 1] };
+function spot(id) {            // centre of a 5 px dot in the 60 x 42 room: listener at (30, 24), ring 23 x 14
+  const a = PLACE[id][0] * Math.PI / 180, r = PLACE[id][1];
+  return [30 + 23 * r * Math.sin(a), 24 - 14 * r * Math.cos(a)];
+}
+const SIDE_NAV = [
+  { label: 'All videos', d: 'M4 4h6v7H4zM14 4h6v4h-6zM14 12h6v8h-6zM4 15h6v5H4z', count: '4' },
+  { label: 'Downloading', d: 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14', count: '1' },
+  { label: 'Sharing', d: 'M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4', count: '2' },
+  { label: 'Watched', d: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.5l2.7 2.7L16 9.8', count: '1' }
+];
+function mix(a, b, t) {
+  const p = (h) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16));
+  const x = p(a), y = p(b);
+  return 'rgb(' + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(',') + ')';
+}
 const TOTAL = 2895;
 const MB = 1240;
 function mergeRanges(rs) {
@@ -434,7 +542,7 @@ function fmt(sec) {
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { pos: 26.2, playing: false, ranges: [[0, 34], [97, 100]], vol: 80, muted: false, speed: 1, sub: 'en', subSize: 'M', subDelay: 0, subBox: true, audio: 'en', boost: false, voice: false, audDelay: 0, aspect: 'auto', share: true };
+    this.state = { pos: 26.2, playing: false, ranges: [[0, 34], [97, 100]], vol: 80, muted: false, speed: 1, sub: 'en', subSize: 'M', subDelay: 0, subBox: true, audio: 'en', boost: false, audDelay: 0, aspect: 'auto', share: true };
   }
   componentDidMount() { this.timer = setInterval(() => this.tick(), 400); }
   componentWillUnmount() { clearInterval(this.timer); }
@@ -449,7 +557,8 @@ class Component extends DCLogic {
     let ranges = s.ranges.map((r) => [r[0], r[1]]);
     let active = null;
     for (const r of ranges) if (r[0] <= s.pos + 0.01) active = r;
-    if (active && active[1] < 100) active[1] = Math.min(100, active[1] + 0.45);
+    if (s.dlOn === false) { /* this video's download is paused */ }
+    else if (active && active[1] < 100) active[1] = Math.min(100, active[1] + 0.45);
     else {
       const gap = ranges.find((r, i) => r[1] < 100 && (!ranges[i + 1] || ranges[i + 1][0] > r[1]));
       if (gap) gap[1] = Math.min(100, gap[1] + 0.25);
@@ -490,6 +599,11 @@ class Component extends DCLogic {
       { id: 'bed', name: 'Bedroom smart TV', type: 'Smart TV (DLNA)', note: 'Smart TV (DLNA) · Subtitles depend on the TV', subs: 'sent along' },
       { id: 'atv', name: 'Apple TV', type: 'AirPlay', note: 'AirPlay · Asks for a code the first time · No subtitles', subs: 'not supported' }
     ];
+    const side = !!this.get('side', 'sidebar', false) && !full;
+    const snd = SOUND[this.get('sound', 'sound', 'ddp-atmos')] || SOUND['ddp-atmos'];
+    // the bar narrows with the sidebar and the drawer open: the panel drops the wave, then the text (like the app)
+    const panelW = 1280 - (side ? 248 : 0) - (drawer && !full ? 340 : 0) - 790;
+    const dlOn = s.dlOn !== false, shareAll = s.shareAll !== false;
     const tv = TVS.find((t) => t.id === (castPin ? 'atv' : castId));
     // A torrent with several videos (a series, a course): episode list, next episode, up next.
     const series = !!this.props.series;
@@ -524,7 +638,46 @@ class Component extends DCLogic {
     const sign = (v, unit, dp) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(dp) + ' ' + unit;
 
     return {
-      c, k, theme,
+      c, k, theme, logoSrc: LOGO_SRC,
+      showSide: side, sideNav: SIDE_NAV,
+      aboutHref: theme === 'dark' ? 'MainAboutDark.dc.html' : 'MainAbout.dc.html',
+      toggleSide: () => this.setState({ side: !side }),
+      sideLabel: side ? 'Hide sidebar' : 'Show sidebar',
+      sideBtnBg: side ? c.accentSoft : c.bg, sideBtnLine: side ? c.accent : c.line, sideBtnInk: side ? c.accent : c.text,
+      snd: {
+        ...snd, systemUp: snd.system.toUpperCase(), extraUp: snd.extra.toUpperCase(), hasExtra: !!snd.extra,
+        ink: snd.family === 'dts' ? '#F5A524' : snd.family === 'dolby' ? k.text : k.accent,
+        // the track's channels lit; the rest of a 5.1 skeleton as faint outlines (stereo = only L and R lit)
+        dots: ['fl', 'fr', 'fc', 'lfe'].concat(snd.spk.includes('bl') ? [] : ['sl']).concat(snd.spk.includes('br') ? [] : ['sr'])
+          .filter((g) => !snd.spk.includes(g)).map((id) => ({ id, live: false }))
+          .concat(snd.spk.map((id, i) => ({ id, live: true, i })))
+          .map((d) => {
+            const [x, y] = spot(d.id), sub = d.id === 'lfe';
+            return { x: (x - 2.5).toFixed(1), y: (y - 2.5).toFixed(1), r: sub ? '1.5px' : '50%',
+                     bg: d.live ? k.accent : 'transparent', border: d.live ? '0' : '1px solid ' + (theme === 'dark' || full ? 'rgba(154,163,178,.35)' : 'rgba(90,98,114,.35)'),
+                     anim: d.live ? 'p2pdot ' + (0.45 + (d.i * 0.17) % 0.5).toFixed(2) + 's ease-in-out ' + (-(d.i * 0.23)).toFixed(2) + 's infinite alternate' : 'none' };
+          })
+      },
+      sndRoom: theme === 'dark' || full ? 'rgba(154,163,178,.07)' : 'rgba(90,98,114,.06)',
+      sndScreen: theme === 'dark' || full ? 'rgba(154,163,178,.45)' : 'rgba(90,98,114,.45)',
+      sndMap: panelW >= 88, sndText: panelW >= 170, sndWave: panelW >= 300,
+      sndDetail: [snd.layout].concat(panelW >= 300 ? [snd.rate].concat(snd.bitrate ? [snd.bitrate] : []) : []).join('  ·  '),
+      sndBox: theme === 'dark' || full ? 'rgba(154,163,178,.2)' : 'rgba(90,98,114,.2)',
+      sndYou: theme === 'dark' || full ? 'rgba(154,163,178,.7)' : 'rgba(90,98,114,.7)',
+      wavePlay: s.playing && !s.muted ? 'running' : 'paused',
+      bars: Array.from({ length: 60 }, (_, i) => {
+        const t = i / 59, env = 0.35 + 0.65 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.11 + 1));
+        return { h: Math.round(18 + env * 82), bg: t < 0.65 ? mix('#38BDF8', '#8B93FF', t / 0.65) : mix('#8B93FF', '#E879F9', (t - 0.65) / 0.35),
+                 dur: (0.35 + ((i * 7) % 9) / 18).toFixed(2), delay: (-((i * 13) % 17) / 20).toFixed(2) };
+      }),
+      ctlRows: [
+        { section: 'This video', d: 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14', title: 'Download this video', on: dlOn,
+          note: dlOn ? 'Downloads while you watch, the part you’re at first.' : 'Paused. Playback stops at the first part that isn’t here yet.',
+          toggle: () => this.setState({ dlOn: !dlOn }) },
+        { section: 'All videos', d: 'M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4', title: 'Share with peers', on: shareAll,
+          note: shareAll ? 'Every finished video is shared while TORRENT-MEDIA-STREAM-PLAY is open.' : 'Paused for every video. Downloads wait too.',
+          toggle: () => this.setState({ shareAll: !shareAll }) }
+      ].map((r) => ({ ...r, iconInk: r.on ? c.accent : c.dim, track: r.on ? c.primary : c.track, knob: r.on ? '18px' : '2px' })),
       os: this.props.os === 'mac' ? 'mac' : 'windows',
       mainHref: theme === 'dark' ? 'MainDark.dc.html' : 'Main.dc.html',
       full, notFull: !full,
@@ -579,9 +732,9 @@ class Component extends DCLogic {
       mirrorHint: this.props.os === 'mac' ? 'Screen Mirroring in Control Center' : 'Win + K',
       openCast: setMenu('cast'),
       stopCast: () => this.setState({ casting: 'none', menu: 'none' }),
-      pillDot: casting ? k.accent : c.amberDot,
+      pillDot: casting ? k.accent : (!dlOn || !shareAll) ? c.dim : c.amberDot,
       pillMain: casting ? 'Playing on ' + tv.name : 'Downloaded ' + pct.toFixed(0) + '%',
-      pillSub: casting ? '· Downloaded ' + pct.toFixed(0) + '% · 12 peers' : '· Watch now, no waiting · 12 peers',
+      pillSub: casting ? '· Downloaded ' + pct.toFixed(0) + '% · 12 peers' : (!dlOn || !shareAll) ? '· Not sharing' : '· Watch now, no waiting · 12 peers',
       soundOn: !s.muted && s.vol > 0, soundOff: s.muted || s.vol === 0,
       muteLabel: s.muted ? 'Unmute' : 'Mute',
       volMax, volShown,
@@ -599,7 +752,7 @@ class Component extends DCLogic {
       subBox: s.subBox,
       subDelayLabel: sign(s.subDelay, 's', 1),
       audDelayLabel: sign(s.audDelay, 'ms', 0),
-      boost: s.boost, voice: s.voice, share: s.share,
+      boost: s.boost, share: s.share,
       subOpts: [
         { id: 'off', label: 'Off', note: '' },
         { id: 'th', label: 'Thai', note: 'my-video.th.srt' },
@@ -610,6 +763,12 @@ class Component extends DCLogic {
         { id: 'th', label: 'Thai', note: 'AAC stereo' },
         { id: 'en', label: 'English', note: 'AAC stereo' }
       ].map((o) => ({ ...o, ...opt(s.audio, o.id, () => this.setState({ audio: o.id })) })),
+      // Auto volume (app: audio.leveling_filter): EBU R128 loudness for every video, or night mode for speech
+      levelOpts: [
+        { id: 'off', label: 'Off', desc: 'The film’s own sound', note: '' },
+        { id: 'even', label: 'Same level for every video', desc: 'Every video at the same loudness', note: '−16 LUFS' },
+        { id: 'night', label: 'Night mode: clear speech', desc: 'Speech up, explosions down', note: '' }
+      ].map((o) => ({ ...o, ...opt(s.level || 'off', o.id, () => this.setState({ level: o.id })) })),
       speedOpts: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((v) => ({ label: v + '×', note: v === 1 ? 'Normal' : '', ...opt(s.speed, v, () => this.setState({ speed: v, menu: 'none' })) })),
       aspectOpts: [['auto', 'Auto'], ['16:9', '16:9'], ['4:3', '4:3'], ['fill', 'Fill']].map(([id, label]) => ({ label, ...seg(s.aspect, id, () => this.setState({ aspect: id })) })),
       moreOpts: [
@@ -641,7 +800,6 @@ class Component extends DCLogic {
       audLater: () => this.setState({ audDelay: s.audDelay + 50 }),
       toggleSubBox: () => this.setState({ subBox: !s.subBox }),
       toggleBoost: () => this.setState({ boost: !s.boost }),
-      toggleVoice: () => this.setState({ voice: !s.voice }),
       toggleShare: () => this.setState({ share: !s.share })
     };
   }

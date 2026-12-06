@@ -6,6 +6,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-06
+
+### Added
+- **A sound panel in the player bar.** It names the audio system of the playing track (Dolby Digital, Dolby Digital
+  Plus, Dolby TrueHD, DTS, DTS-HD MA, AAC, FLAC, PCM…) with an **Atmos** or **DTS:X** chip for object audio, its
+  channels (2.0, 5.1, 7.1, 5.1.2…) and rate, and draws a speaker map whose dots light up with each channel's level,
+  next to a live sound wave. The levels are the film's own, so they don't move with the volume slider. When the bar
+  is narrow it keeps the map and the channels.
+- **Control downloading and sharing from the player.** The panel (now "Download & sharing") has a switch to pause or
+  resume this video's download or sharing, a switch to share all your videos or none, and the speed limits.
+- **The library sidebar in the player.** The new sidebar button (or <kbd>B</kbd>) keeps the sidebar open while you
+  watch. Pick another list and the video stops and the library opens.
+- **Auto volume** in the Audio menu, so you stop reaching for the volume:
+  - **Same level for every video**: loudness normalization (EBU R128, −16 LUFS, like streaming services). A quiet
+    video and a loud one now play at the same level, and the film keeps its own ups and downs.
+  - **Night mode: clear speech**: speech comes up and explosions come down, and 5.1/7.1 is folded to stereo with the
+    centre channel (the dialogue) at full level. For laptop speakers, headphones and TVs.
+  - The choice is remembered for every video.
+- **About.** Meet the team behind the app: from **About** at the bottom of the sidebar, or the tray menu.
+
+### Fixed
+- The audio and subtitle menus listed the tracks in the wrong place (between "Audio earlier" and "Audio later").
+- **My videos** now stops the video. Before, the sound went on playing after the player closed and only quitting the
+  app stopped it.
+
 ## [1.4.3] - 2026-12-06
 
 ### Changed
@@ -290,7 +315,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.3...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.3...v1.5.0
 [1.4.3]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.0...v1.4.1

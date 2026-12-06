@@ -235,6 +235,27 @@ class Backend(QObject):
 
     smoothMotion = Property(bool, _get_smooth, _set_smooth, notify=settingsChanged)
 
+    def _get_player_sidebar(self):
+        return self.settings.value("playerSidebar", False, type=bool)
+
+    def _set_player_sidebar(self, v):
+        self.settings.setValue("playerSidebar", bool(v))
+        self.settingsChanged.emit()
+
+    def _get_auto_volume(self):
+        v = str(self.settings.value("autoVolume", "off"))
+        return v if v in ("off", "even", "night") else "off"
+
+    def _set_auto_volume(self, v):
+        self.settings.setValue("autoVolume", str(v))
+        self.settingsChanged.emit()
+
+    # Auto volume in the player's Audio menu: off | even | night (audio.leveling_filter)
+    autoVolume = Property(str, _get_auto_volume, _set_auto_volume, notify=settingsChanged)
+
+    # the library's sidebar next to the player (the button left of "My videos")
+    playerSidebar = Property(bool, _get_player_sidebar, _set_player_sidebar, notify=settingsChanged)
+
     @Property(str, notify=settingsChanged)
     def downloadDir(self):
         return os.path.normpath(self.lib.download_dir)

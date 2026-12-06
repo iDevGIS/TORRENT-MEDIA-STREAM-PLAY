@@ -1,0 +1,146 @@
+"""The player's sound panel (audio.py): naming the audio system and reading live channel levels through mpv."""
+import locale
+import math
+import struct
+import time
+import wave
+
+from p2pstream import audio
+
+
+def test_audio_systems_are_named_from_codec_and_profile():
+    # ffmpeg's profile tells Atmos apart; the track title is not trusted (real files say "Aotmos")
+    d = audio.describe("eac3", "Dolby Digital Plus + Dolby Atmos", "5.1(side)", 6, 48000, 768000)
+    assert (d["system"], d["extra"], d["family"], d["layout"]) == ("Dolby Digital Plus", "Atmos", "dolby", "5.1")
+    assert d["labels"] == ["L", "R", "C", "LFE", "Ls", "Rs"]
+
+    d = audio.describe("truehd", "Dolby TrueHD + Dolby Atmos", "7.1", 8, 48000, 0)
+    assert (d["system"], d["extra"], d["layout"]) == ("Dolby TrueHD", "Atmos", "7.1")
+
+    d = audio.describe("dts", "DTS-HD MA + DTS:X", "7.1", 8, 48000, 0)
+    assert (d["system"], d["extra"], d["family"]) == ("DTS-HD MA", "DTS:X", "dts")
+    assert audio.describe("dts", "DTS", "5.1", 6, 48000, 0)["extra"] == ""
+
+    d = audio.describe("aac", "LC", "stereo", 2, 44100, 128000)
+    assert (d["system"], d["layout"], d["labels"]) == ("AAC", "2.0", ["L", "R"])
+    assert audio.describe("aac", "HE-AACv2", "stereo", 2, 48000, 0)["system"] == "HE-AAC v2"
+    assert audio.describe("ac3", "", "5.1", 6, 48000, 0)["system"] == "Dolby Digital"
+    assert audio.describe("flac", "", "5.1(side)", 6, 48000, 0)["family"] == "lossless"
+    assert audio.describe("pcm_s24le", "", "mono", 1, 48000, 0)["layout"] == "1.0"
+
+    # height speakers count as the third number; unknown layouts still get one label per channel
+    assert audio.layout_name(audio.speakers("7.1(top)", 8)) == "5.1.2"      # FL FR FC LFE BL BR + 2 top
+    assert audio.describe("opus", "", "weird", 3, 48000, 0)["labels"] == ["Ch1", "Ch2", "Ch3"]
+
+
+def test_levels_from_astats_metadata():
+    meta = {"lavfi.astats.1.RMS_level": "-6", "lavfi.astats.1.Peak_level": "-3",
+            "lavfi.astats.2.RMS_level": "-inf", "lavfi.astats.2.Peak_level": "-inf",
+            "lavfi.astats.Overall.RMS_level": "-9", "lavfi.astats.Overall.Peak_level": "-3"}
+    per, overall = audio.levels(meta, 2)
+    assert per[0] > 0.8 and per[1] == 0.0 and 0 < overall <= 1
+    assert audio.levels({}, 1) == ([0.0], 0.0)
+
+
+def test_mpv_meter_hears_each_channel(tmp_path):
+    """The real thing: mpv decodes a stereo WAV (loud left, quiet right) through AF_METER."""
+    from p2pstream.platform import prepare_libmpv
+    prepare_libmpv()
+    import mpv
+
+    path = tmp_path / "tone.wav"
+    rate = 48000
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(rate)
+        frames = bytearray()
+        for i in range(rate * 3):
+            s = math.sin(2 * math.pi * 440 * i / rate)
+            frames += struct.pack("<hh", int(s * 30000), int(s * 300))
+        w.writeframes(bytes(frames))
+
+    locale.setlocale(locale.LC_NUMERIC, "C")
+    p = mpv.MPV(vo="null", ao="null", loglevel="warn")
+    try:
+        p["af"] = audio.AF_METER
+        p.loadfile(str(path))
+        meta, end = None, time.time() + 10
+        while time.time() < end:
+            try:
+                meta = p._get_property("af-metadata/meter")
+            except Exception:
+                meta = None
+            if meta:
+                break
+            time.sleep(0.05)
+        assert meta, "the meter filter published nothing"
+        per, overall = audio.levels(meta, 2)
+        assert per[0] > 0.7 and per[1] < per[0] - 0.5 and overall > 0
+        track = p._get_property("current-tracks/audio")
+        params = p._get_property("audio-params")
+        d = audio.describe(track["codec"], track.get("codec-profile") or "", params["channels"],
+                           params["channel-count"], params["samplerate"], 0)
+        assert (d["system"], d["family"], d["layout"]) == ("PCM", "lossless", "2.0")
+    finally:
+        p.terminate()
+
+
+def test_auto_volume_filters():
+    assert audio.leveling_filter("off", ["fl", "fr"]) == ""
+    even = audio.leveling_filter("even", ["fl", "fr"])
+    assert "loudnorm=I=-16" in even and "acompressor" not in even and "pan=" not in even
+    # night: compressor first, and surround folds to stereo with the centre (dialogue) at full level on both sides
+    night = audio.leveling_filter("night", audio.speakers("5.1(side)", 6))
+    assert night.index("pan=") < night.index("acompressor") < night.index("loudnorm")
+    fold = audio.night_fold(audio.speakers("5.1(side)", 6))
+    left, right = fold.split("|")[1:]
+    assert "1.0*FC" in left and "1.0*FC" in right and "SL" in left and "SR" in right and "SR" not in left
+    assert audio.night_fold(["fl", "fr"]) == "" and audio.night_fold(["", "", ""]) == ""
+
+
+def test_auto_volume_evens_a_quiet_and_a_loud_video(tmp_path, monkeypatch):
+    """mpv plays a quiet file (-39 dB) and a loud one (-12 dB): with "even" both come out at the same level."""
+    from p2pstream.platform import prepare_libmpv
+    prepare_libmpv()
+    import mpv
+
+    rate = 48000
+    monkeypatch.chdir(tmp_path)         # ametadata writes its log here (a relative name: no "C:" to escape)
+
+    def tone(name, amp):
+        with wave.open(f"{name}.wav", "wb") as w:
+            w.setnchannels(2); w.setsampwidth(2); w.setframerate(rate)
+            frames = bytearray()
+            for i in range(rate * 12):
+                t = i / rate
+                v = int(math.sin(2 * math.pi * 300 * t) * (0.55 + 0.45 * math.sin(2 * math.pi * 3 * t)) * amp * 32767)
+                frames += struct.pack("<hh", v, v)
+            w.writeframes(bytes(frames))
+        return f"{name}.wav"
+
+    def loudness(path, mode):
+        """Mean level of the output after 7 s (the leveler has settled), from every frame's astats."""
+        log = f"{path}.{mode}.txt"
+        post = ("@post:lavfi=[astats=metadata=1:reset=1:measure_perchannel=none:measure_overall=RMS_level,"
+                f"ametadata=mode=print:key=lavfi.astats.Overall.RMS_level:file={log}]")
+        locale.setlocale(locale.LC_NUMERIC, "C")
+        p = mpv.MPV(vo="null", ao="null", loglevel="error", ao_null_untimed=True, load_scripts=False)   # as fast as it decodes
+        try:
+            p["af"] = ",".join(f for f in (audio.leveling_filter(mode, ["fl", "fr"]), post) if f)
+            p.play(path)
+            p.wait_for_playback(timeout=30)
+        finally:
+            p.terminate()
+        got, at = [], 0.0
+        for line in open(log, encoding="utf-8"):
+            if "pts_time:" in line:
+                at = float(line.rsplit("pts_time:", 1)[1])
+            elif "RMS_level=" in line and at > 7:
+                v = float(line.split("=", 1)[1])
+                if v > -200:
+                    got.append(v)
+        assert got, "nothing measured"
+        return sum(got) / len(got)
+
+    quiet, loud = tone("quiet", 0.03), tone("loud", 0.7)
+    assert loudness(loud, "off") - loudness(quiet, "off") > 20
+    assert abs(loudness(loud, "even") - loudness(quiet, "even")) < 2

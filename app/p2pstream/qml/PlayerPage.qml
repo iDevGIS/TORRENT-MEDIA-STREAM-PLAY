@@ -43,8 +43,11 @@ Item {
         if (casting) caster.stop()
         // the card shows where you stopped (a dark frame is skipped and the old one kept)
         if (video.position > 3) backend.captureThumb(video, true)
+        // Stop mpv for good before the page goes: otherwise it kept playing (sound and all) with no controls left.
+        video.shutdown()
         backend.leavePlayer(p, d)
     }
+    Component.onDestruction: video.stop()     // any other way out: at least the sound stops
 
     // ---- episodes: a torrent with several videos (a series, a course)
     readonly property bool series: (cur.episodes || 0) > 1
@@ -159,6 +162,17 @@ Item {
             anchors.leftMargin: 14
             anchors.rightMargin: 16
             spacing: 14
+            // the library's sidebar next to the player (remembered)
+            AppButton {
+                kind: "soft"; compact: true
+                implicitHeight: 36; implicitWidth: 36
+                iconName: "sidebar"
+                ink: backend.playerSidebar ? Theme.accent : Theme.text
+                Accessible.name: backend.playerSidebar ? qsTr("Hide sidebar") : qsTr("Show sidebar")
+                ToolTip.visible: hovered; ToolTip.delay: 400
+                ToolTip.text: (backend.playerSidebar ? qsTr("Hide sidebar") : qsTr("Show sidebar")) + "  (B)"
+                onClicked: backend.playerSidebar = !backend.playerSidebar
+            }
             // back to the library: a bordered pill, like the status pill on the right
             AppButton {
                 kind: "soft"; compact: true
@@ -236,7 +250,7 @@ Item {
                         Layout.leftMargin: 8
                         Layout.alignment: Qt.AlignVCenter
                         text: player.casting ? qsTr("Playing on %1").arg(caster.deviceName)
-                            : pill.done ? ((backend.totals.upLimit || 0) < 0 ? qsTr("Downloaded · Not sharing") : qsTr("Downloaded · Sharing")) : qsTr("Downloaded %1%").arg(Math.floor((player.cur.progress || 0) * 100))
+                            : pill.done ? ((backend.totals.upLimit || 0) < 0 || player.cur.state === "paused" || backend.allPaused ? qsTr("Downloaded · Not sharing") : qsTr("Downloaded · Sharing")) : qsTr("Downloaded %1%").arg(Math.floor((player.cur.progress || 0) * 100))
                         font.family: Theme.font; font.pixelSize: 13; font.weight: Font.Medium; color: Theme.text
                         font.features: { "tnum": 1 }
                     }
@@ -295,10 +309,12 @@ Item {
             source: backend.streamUrl
             upscale: backend.upscale
             smoothMotion: backend.smoothMotion
+            leveling: backend.autoVolume
             onFileLoaded: {
                 for (const s of backend.subtitleFiles()) video.addSubtitle(s)
                 if (backend.resumeAt > 5) video.seekTo(backend.resumeAt)
             }
+            meterOn: audioMeter.visible && audioMeter.hasSound && !player.casting
             onErrorOccurred: (msg) => errorText.text = msg
             onEndReached: if (!player.casting && (player.cur.nextEpisode ?? -1) >= 0) upNext.start()
         }
@@ -598,6 +614,10 @@ Item {
         radius: player.full ? 18 : 0
         color: player.full ? Qt.rgba(0.07, 0.08, 0.1, 0.82) : Theme.bar
         visible: !player.full || player.controlsShown
+        // narrow (the sidebar and the drawer open): drop the volume slider, then ±10 s, then the time
+        readonly property bool fitSlider: width >= 860
+        readonly property bool fitSkips: width >= 760
+        readonly property bool fitTime: width >= 660
         readonly property color ink: player.full ? "white" : Theme.text
         readonly property color dimInk: player.full ? "#C9CED8" : Theme.dim
         Rectangle { visible: !player.full; anchors { left: parent.left; right: parent.right; top: parent.top } height: 1; color: Theme.line }
@@ -645,8 +665,8 @@ Item {
                     }
                     ToolTip.visible: hovered; ToolTip.text: (player.isPaused ? qsTr("Play") : qsTr("Pause")) + "  (Space)"
                 }
-                CtrlButton { iconName: "replay"; label: "10"; tip: qsTr("Back 10 seconds") + "  (←)"; onClicked: player.seekBy(-10) }
-                CtrlButton { iconName: "forward"; label: "10"; tip: qsTr("Forward 10 seconds") + "  (→)"; onClicked: player.seekBy(10) }
+                CtrlButton { visible: controls.fitSkips; iconName: "replay"; label: "10"; tip: qsTr("Back 10 seconds") + "  (←)"; onClicked: player.seekBy(-10) }
+                CtrlButton { visible: controls.fitSkips; iconName: "forward"; label: "10"; tip: qsTr("Forward 10 seconds") + "  (→)"; onClicked: player.seekBy(10) }
                 CtrlButton {
                     visible: player.series
                     enabled: (player.cur.nextEpisode ?? -1) >= 0
@@ -666,6 +686,7 @@ Item {
                 }
                 Slider {
                     id: vol
+                    visible: controls.fitSlider
                     Layout.preferredWidth: 110
                     from: 0; to: 200; stepSize: 5
                     enabled: !player.casting
@@ -691,11 +712,23 @@ Item {
                 }
 
                 Text {
+                    visible: controls.fitTime
                     Layout.leftMargin: 12
                     text: Theme.time(player.pos) + " / " + Theme.time(player.dur)
                     font.family: Theme.mono; font.pixelSize: 13; color: controls.dimInk
                 }
-                Item { Layout.fillWidth: true }
+                // the sound: audio system, speaker map and live wave (fills the space between the buttons)
+                AudioMeter {
+                    id: audioMeter
+                    objectName: "audioMeter"
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 48
+                    mpv: video
+                    visible: !player.casting && player.ready
+                    ink: controls.ink
+                    dimInk: controls.dimInk
+                    onVideo: player.full
+                }
 
                 CtrlButton {
                     id: episodesBtn
@@ -783,7 +816,7 @@ Item {
                 spacing: 16
                 RowLayout {
                     Layout.fillWidth: true
-                    Text { text: qsTr("Download"); font.family: Theme.font; font.pixelSize: 16; font.weight: Font.Bold; color: Theme.text; Layout.fillWidth: true }
+                    Text { text: qsTr("Download & sharing"); font.family: Theme.font; font.pixelSize: 16; font.weight: Font.Bold; color: Theme.text; Layout.fillWidth: true }
                     AppButton { kind: "ghost"; compact: true; iconName: "close"; implicitWidth: 32; Accessible.name: qsTr("Close"); onClicked: player.drawer = false }
                 }
                 Text {
@@ -826,22 +859,62 @@ Item {
                     Legend { swatch: Theme.amberDot; text: qsTr("Rushing") }
                     Legend { swatch: Theme.track; text: qsTr("Not yet") }
                 }
-                Rectangle {
+                // ---- control the transfers while you watch
+                Text { text: qsTr("This video"); font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.text; Layout.topMargin: 4 }
+                ControlRow {
+                    objectName: "videoTransfer"
+                    readonly property bool done: (player.cur.progress || 0) >= 1
+                    readonly property bool paused: player.cur.state === "paused"
+                    iconName: done ? "share" : "down"
+                    title: done ? qsTr("Share this video") : qsTr("Download this video")
+                    note: done ? (paused ? qsTr("Not sharing. It still plays from your computer.")
+                                         : qsTr("Others can get it from you while %1 is open.").arg(appName))
+                               : (paused ? qsTr("Paused. Playback stops at the first part that isn’t here yet.")
+                                         : qsTr("Downloads while you watch, the part you’re at first."))
+                    on: !paused
+                    onClicked: backend.setPaused(backend.lessonId, on)
+                }
+                Text { text: qsTr("All videos"); font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.text; Layout.topMargin: 4 }
+                ControlRow {
+                    objectName: "allTransfer"
+                    iconName: "up"
+                    title: qsTr("Share with peers")
+                    note: backend.allPaused ? qsTr("Paused for every video. Downloads wait too.")
+                                            : qsTr("Every finished video is shared while %1 is open.").arg(appName)
+                    on: !backend.allPaused
+                    onClicked: backend.setAllPaused(on)
+                }
+                // speed limits for everything (same menu as the sidebar's Online card)
+                AbstractButton {
+                    id: limitsBtn
+                    objectName: "limitsButton"
                     Layout.fillWidth: true
-                    implicitHeight: keepCol.implicitHeight + 24
-                    radius: 12
-                    color: Theme.bg
-                    ColumnLayout {
-                        id: keepCol
-                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
-                        spacing: 4
-                        Text { text: qsTr("Keeps sharing after you finish"); font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text }
-                        Text {
+                    implicitHeight: limitsRow.implicitHeight + 22
+                    hoverEnabled: true
+                    onClicked: playerLimits.popup(limitsBtn, 0, limitsBtn.height + 6)
+                    background: Rectangle {
+                        radius: 12
+                        color: limitsBtn.hovered ? Theme.card2 : Theme.bg
+                        border.width: 1; border.color: limitsBtn.hovered ? Theme.accent : Theme.line
+                    }
+                    contentItem: RowLayout {
+                        id: limitsRow
+                        spacing: 10
+                        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 12; rightMargin: 12 }
+                        Icon { name: "speed"; size: 16; color: (backend.totals.downLimit || backend.totals.upLimit) ? Theme.accent : Theme.dim }
+                        ColumnLayout {
                             Layout.fillWidth: true
-                            wrapMode: Text.Wrap
-                            text: qsTr("While %1 is open (or in the tray), others can get this video from you. You can pause sharing from the video’s menu.").arg(appName)
-                            font.family: Theme.font; font.pixelSize: 12; color: Theme.dim; lineHeight: 1.3
+                            spacing: 2
+                            Text { text: qsTr("Speed limits"); font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text }
+                            Text {
+                                Layout.fillWidth: true
+                                text: "↓ " + playerLimits.limitName(backend.totals.downLimit || 0)
+                                      + "    ↑ " + playerLimits.limitName(backend.totals.upLimit || 0)
+                                elide: Text.ElideRight
+                                font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
+                            }
                         }
+                        Icon { name: "chevron"; size: 14; color: Theme.dim }
                     }
                 }
                 AppButton { kind: "soft"; compact: true; iconName: "folder"; text: qsTr("Open folder"); onClicked: backend.openFolder(backend.lessonId) }
@@ -850,6 +923,57 @@ Item {
     }
 
     // ------------------------------------------------------------------ menus
+    LimitMenu { id: playerLimits }
+
+    // A switch with a title and a line of explanation (the drawer's transfer controls)
+    component ControlRow: AbstractButton {
+        id: row
+        property string iconName: ""
+        property string title: ""
+        property string note: ""
+        property bool on: false            // the backend's state; a click asks the backend to change it
+        Layout.fillWidth: true
+        implicitHeight: rowCol.implicitHeight + 22
+        hoverEnabled: true
+        Accessible.name: title
+        Accessible.role: Accessible.CheckBox
+        Accessible.checked: on
+        background: Rectangle {
+            radius: 12
+            color: row.hovered ? Theme.card2 : Theme.bg
+            border.width: 1; border.color: Theme.line
+        }
+        contentItem: RowLayout {
+            spacing: 10
+            anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 12; rightMargin: 12 }
+            Icon { Layout.alignment: Qt.AlignTop; Layout.topMargin: 1; name: row.iconName; size: 16; color: row.on ? Theme.accent : Theme.dim }
+            ColumnLayout {
+                id: rowCol
+                Layout.fillWidth: true
+                spacing: 2
+                Text { text: row.title; font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text }
+                Text {
+                    Layout.fillWidth: true
+                    text: row.note
+                    wrapMode: Text.Wrap
+                    font.family: Theme.font; font.pixelSize: 12; color: Theme.dim; lineHeight: 1.2
+                }
+            }
+            // the switch
+            Rectangle {
+                Layout.alignment: Qt.AlignVCenter
+                width: 36; height: 20; radius: 10
+                color: row.on ? Theme.primary : Theme.track
+                Behavior on color { ColorAnimation { duration: 120 } }
+                Rectangle {
+                    width: 16; height: 16; radius: 8; y: 2
+                    x: row.on ? parent.width - width - 2 : 2
+                    color: "white"
+                    Behavior on x { NumberAnimation { duration: 120 } }
+                }
+            }
+        }
+    }
     StyledMenu {
         id: speedMenu
         Repeater {
@@ -924,14 +1048,19 @@ Item {
             checked: player.selectedTrack("sub") === null
             onTriggered: video.setTrack("sub", false)
         }
-        Repeater {
+        // Instantiator, not Repeater: tracks arrive after the menu is built, and a Repeater's late items
+        // land in the wrong place (they showed up between "Audio earlier" and "Audio later")
+        Instantiator {
             model: player.tracks("sub")
-            StyledMenuItem {
+            delegate: StyledMenuItem {
+                required property var modelData
                 text: player.trackName(modelData)
                 checkable: true
                 checked: modelData.selected
                 onTriggered: video.setTrack("sub", modelData.id)
             }
+            onObjectAdded: (index, object) => subMenu.insertItem(index + 1, object)     // after "Off"
+            onObjectRemoved: (index, object) => subMenu.removeItem(object)
         }
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         StyledMenuItem { iconName: "plus"; text: qsTr("Add subtitle file…"); onTriggered: subDialog.open() }
@@ -944,20 +1073,39 @@ Item {
 
     StyledMenu {
         id: audioMenu
-        width: 280
-        Repeater {
+        width: 330
+        Instantiator {
             model: player.tracks("audio")
-            StyledMenuItem {
+            delegate: StyledMenuItem {
+                required property var modelData
                 text: player.trackName(modelData)
                 checkable: true
                 checked: modelData.selected
                 onTriggered: video.setTrack("audio", modelData.id)
             }
+            onObjectAdded: (index, object) => audioMenu.insertItem(index, object)
+            onObjectRemoved: (index, object) => audioMenu.removeItem(object)
         }
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         StyledMenuItem { iconName: "replay"; text: qsTr("Audio earlier"); hint: (video.audioDelay >= 0 ? "+" : "") + video.audioDelay.toFixed(1) + " s"; onTriggered: video.audioDelay = video.audioDelay - 0.1 }
         StyledMenuItem { iconName: "forward"; text: qsTr("Audio later"); onTriggered: video.audioDelay = video.audioDelay + 0.1 }
         StyledMenuItem { iconName: "volume"; text: qsTr("Reset volume to 100%"); onTriggered: video.volume = 100 }
+        // Auto volume (audio.py): the same loudness for every video, or night mode for speech you can follow
+        MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
+        MenuHeader { text: qsTr("Auto volume") }
+        Repeater {
+            model: [["off", qsTr("Off"), ""],
+                    ["even", qsTr("Same level for every video"), "−16 LUFS"],
+                    ["night", qsTr("Night mode: clear speech"), qsTr("Booms down")]]
+            StyledMenuItem {
+                required property var modelData
+                text: modelData[1]
+                hint: modelData[2]
+                checkable: true
+                checked: backend.autoVolume === modelData[0]
+                onTriggered: backend.autoVolume = modelData[0]
+            }
+        }
     }
 
     StyledMenu {
@@ -1232,6 +1380,7 @@ Item {
     Shortcut { sequence: "E"; enabled: player.series && !pinField.activeFocus; onActivated: player.openEpisodes() }
     Shortcut { sequence: "U"; onActivated: player.openPicture() }
     Shortcut { sequences: [StandardKey.Back]; onActivated: player.leave() }
+    Shortcut { sequence: "B"; enabled: !pinField.activeFocus; onActivated: backend.playerSidebar = !backend.playerSidebar }
 
     // ------------------------------------------------------------------ parts
     component CtrlButton: AbstractButton {

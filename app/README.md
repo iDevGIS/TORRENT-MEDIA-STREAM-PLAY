@@ -1,4 +1,4 @@
-# TORRENT-MEDIA-STREAM-PLAY app (v1.4.3)
+# TORRENT-MEDIA-STREAM-PLAY app (v1.5.0)
 
 The **P2P Stream Play** desktop app for Windows (macOS coming soon). Open a video with a magnet link or a
 `.torrent` file, watch it while it downloads, and keep sharing it with other peers from the tray.
@@ -40,7 +40,7 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 - The spec drops Qt modules the app doesn't use (WebEngine, 3D, Multimedia, PDF, unused Controls styles,
   `opengl32sw`). Adding a new QML import or Qt module? Check `DROP` in `p2pstream.spec` first.
 - Dev screenshots: `P2PSTREAM_SCREENSHOT=out.png` (+ `P2PSTREAM_SCREENSHOT_WINDOW=1` to render the window itself,
-  so other windows on screen don't get in; not for the player) and `P2PSTREAM_DEV_OPEN=details|limits|play`.
+  so other windows on screen don't get in; not for the player) and `P2PSTREAM_DEV_OPEN=details|limits|play|about|about:bottom`.
   Casting: `P2PSTREAM_DEV_SHOW=cast` opens the Cast menu, `P2PSTREAM_DEV_CAST=<part of a TV name or dlna>` casts
   to it (`P2PSTREAM_DEV_CAST_LEAD` ms before the shot).
 - Display name `TORRENT-MEDIA-STREAM-PLAY` lives in `p2pstream/__init__.py` (`DISPLAY_NAME`, `TAGLINE`).
@@ -56,14 +56,15 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | Path | What |
 |---|---|
 | `p2pstream/engine/` | No Qt. `session.py` (libtorrent settings), `library.py` (videos, resume data, `library.json`), `streamer.py` (HTTP + Range while downloading) |
-| `p2pstream/mpvitem.py` | `MpvVideo` QML item: libmpv drawn through the OpenGL render API |
+| `p2pstream/mpvitem.py` | `MpvVideo` QML item: libmpv drawn through the OpenGL render API, plus the sound panel's data (`audioInfo`, `levels`) |
+| `p2pstream/audio.py` | No Qt. Names the audio system and channel layout of a track, and reads per-channel levels from mpv's `astats` filter (`AF_METER`) |
 | `p2pstream/backend.py` | The QObject the QML talks to (`backend` in QML) |
 | `p2pstream/cast/` | No Qt. Cast to TV: `CastManager`, `dlna.py` (SSDP + SOAP), `chromecast.py` (pychromecast), `airplay.py` (pyatv, pairing) |
 | `p2pstream/caster.py` | The QObject for casting (`caster` in QML), polls `CastManager` |
 | `p2pstream/tray.py` | System tray: open, downloads folder, pause all sharing, quit |
 | `p2pstream/single.py` | One app per profile: a second start hands its magnet/`.torrent` to the running app (local socket) |
 | `p2pstream/app.py` | Entry point: forces Qt Quick onto OpenGL, loads translations, wires everything |
-| `p2pstream/qml/` | `Main`, `LibraryPage`, `LessonCard`, `Thumb`, `PlayerPage`, `SeekBar`, `Theme` (design colours), `Icons.js` |
+| `p2pstream/qml/` | `Main`, `Sidebar`, `LibraryPage`, `LessonCard`, `Thumb`, `PlayerPage`, `SeekBar`, `AudioMeter` (the sound panel), `LimitMenu`, `AboutDialog` (+ `team/` photos), `Theme` (design colours), `Icons.js` |
 | `p2pstream/i18n/` | Generated `.ts`/`.qm` for en, th, ja, ko, zh, vi, id |
 | `tools/translations.py` | The translation table (edit this, then run `tools/i18n.py`) |
 | `tools/package.py` | Release files from `dist/`: the Setup (`installer.iss`, Inno Setup 6) and the portable zip |
@@ -73,13 +74,14 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | `tests/test_single.py` | A second start hands over its magnet to the running app |
 | `tests/test_episodes.py` | A torrent with several videos: episode order, only the watched and next episodes download, positions per episode |
 | `tests/test_updater.py` | Updates against a fake GitHub: version order, release notes, the CHANGELOG sections for "What's new", a download that doesn't match its SHA-256 is thrown away, and the Updater's states |
+| `tests/test_audio.py` | The sound panel: audio system and layout names (Atmos, DTS:X, 5.1.2), level parsing, and mpv's meter hearing a loud left and quiet right channel, Auto volume's filters and mpv evening out a quiet and a loud file |
 | `tests/test_storage.py` | The space limit pauses a download and lets it go on when lifted; moving videos to a new folder |
 
 Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.resume`).
 Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Stream Play`. `P2PSTREAM_PROFILE=<dir>` runs with a throwaway profile;
 `P2PSTREAM_SCREENSHOT=<png>` saves the window after `P2PSTREAM_SCREENSHOT_DELAY` ms and quits.
 
-## What the app does (1.4.3)
+## What the app does (1.5.0)
 
 - Library: paste a magnet (Enter, or "Open" pastes from the clipboard), open or drop a `.torrent`,
   cards with live status, filters, "Continue watching", right-click menu

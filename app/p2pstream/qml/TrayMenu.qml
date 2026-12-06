@@ -90,6 +90,7 @@ Window {
                 text: updater.state === "ready" ? qsTr("Restart to update") : qsTr("Update to %1").arg(updater.version)
                 onClicked: menu.inWindow(() => menu.appWindow.openUpdates())
             }
+            Item_ { iconName: "heart"; text: qsTr("About %1").arg(appName); onClicked: menu.inWindow(() => menu.appWindow.openAbout()) }
             Item_ { iconName: "power"; text: qsTr("Quit %1").arg(appName); danger: true; onClicked: menu.pick(() => backend.requestQuit()) }
         }
     }
