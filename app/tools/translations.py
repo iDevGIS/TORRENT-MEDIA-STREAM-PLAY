@@ -805,11 +805,11 @@ T = {
     '%1 nits': ('%1 nits', '%1 nit', '%1니트', '%1 尼特', '%1 nit', '%1 nit'),
     'SDR': ('SDR', 'SDR', 'SDR', 'SDR', 'SDR', 'SDR'),
     # --- Effects panel (equalizer, picture adjustments) ---------------------------
-    'Effects': ('เอฟเฟกต์', 'エフェクト', '효과', '效果', 'Hiệu ứng', 'Efek'),
     'Sound': ('เสียง', 'サウンド', '사운드', '声音', 'Âm thanh', 'Suara'),
-    'Picture': ('ภาพ', '映像', '화면', '画面', 'Hình ảnh', 'Gambar'),
     'Equalizer': ('อีควอไลเซอร์', 'イコライザー', '이퀄라이저', '均衡器', 'Bộ cân bằng', 'Equalizer'),
     'Equalizer…': ('อีควอไลเซอร์…', 'イコライザー…', '이퀄라이저…', '均衡器…', 'Bộ cân bằng…', 'Equalizer…'),
+    'Adjust picture': ('ปรับภาพ', '映像の調整', '화면 조정', '调整画面', 'Chỉnh hình ảnh', 'Atur gambar'),
+    'Sound effects': ('เอฟเฟกต์เสียง', 'サウンドエフェクト', '사운드 효과', '音效', 'Hiệu ứng âm thanh', 'Efek suara'),
     'Adjust picture…': ('ปรับภาพ…', '映像の調整…', '화면 조정…', '调整画面…', 'Chỉnh hình ảnh…', 'Atur gambar…'),
     'Changed': ('ปรับแล้ว', '変更あり', '변경됨', '已调整', 'Đã chỉnh', 'Diubah'),
     'Presets': ('พรีเซ็ต', 'プリセット', '프리셋', '预设', 'Cài sẵn', 'Preset'),
@@ -839,4 +839,12 @@ T = {
     'Reset %1': ('รีเซ็ต%1', '%1 をリセット', '%1 초기화', '重置%1', 'Đặt lại %1', 'Atur ulang %1'),
     'Reset all': ('รีเซ็ตทั้งหมด', 'すべてリセット', '모두 초기화', '全部重置', 'Đặt lại tất cả', 'Atur ulang semua'),
     'Double-click a slider to set it back to 0. Kept for every video, so the picture looks the same next time.': ('ดับเบิลคลิกแถบเลื่อนเพื่อกลับเป็น 0 ค่าที่ตั้งใช้กับทุกวิดีโอ ครั้งหน้าภาพจะออกมาเหมือนเดิม', 'スライダーをダブルクリックで 0 に戻します。すべての動画に適用されるので、次回も同じ映像になります。', '슬라이더를 두 번 클릭하면 0으로 돌아갑니다. 모든 동영상에 적용되므로 다음에도 같은 화면으로 보입니다.', '双击滑块可恢复为 0。对所有视频生效，下次画面也保持一致。', 'Nhấp đúp thanh trượt để đưa về 0. Áp dụng cho mọi video, nên lần sau hình ảnh vẫn như vậy.', 'Klik dua kali penggeser untuk kembali ke 0. Berlaku untuk semua video, jadi gambar tetap sama lain kali.'),
+    # --- Audio menu, picture in picture --------------------------------------------
+    'Audio track': ('แทร็กเสียง', '音声トラック', '오디오 트랙', '音轨', 'Bản âm thanh', 'Trek audio'),
+    'Audio sync': ('เสียงตรงกับภาพ', '音ずれ補正', '오디오 싱크', '音画同步', 'Đồng bộ âm thanh', 'Sinkron audio'),
+    'Reset': ('รีเซ็ต', 'リセット', '초기화', '重置', 'Đặt lại', 'Atur ulang'),
+    'Back 10 s': ('ย้อน 10 วิ', '10 秒戻る', '10초 뒤로', '后退 10 秒', 'Lùi 10 giây', 'Mundur 10 dtk'),
+    'Forward 10 s': ('ไปหน้า 10 วิ', '10 秒進む', '10초 앞으로', '前进 10 秒', 'Tới 10 giây', 'Maju 10 dtk'),
+    'Back to the app': ('กลับไปที่แอป', 'アプリに戻る', '앱으로 돌아가기', '返回应用', 'Quay lại ứng dụng', 'Kembali ke aplikasi'),
+    'Picture in picture': ('ภาพซ้อนภาพ', 'ピクチャー・イン・ピクチャー', 'PIP 모드', '画中画', 'Hình trong hình', 'Gambar dalam gambar'),
 }

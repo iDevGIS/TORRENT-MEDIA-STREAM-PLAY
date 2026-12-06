@@ -20,7 +20,8 @@ LANGUAGES = [
     {"code": "en", "name": "English", "short": "EN"},
     {"code": "ja", "name": "日本語", "short": "JA"},
     {"code": "ko", "name": "한국어", "short": "KO"},
-    {"code": "zh", "name": "简体中文", "short": "ZH"},
+    {"code": "zh", "name": "简体中文", "short": "简"},
+    {"code": "zh_TW", "name": "繁體中文", "short": "繁"},
     {"code": "vi", "name": "Tiếng Việt", "short": "VI"},
     {"code": "id", "name": "Bahasa Indonesia", "short": "ID"},
 ]
@@ -74,7 +75,10 @@ class Backend(QObject):
     @staticmethod
     def _system_lang() -> str:
         from PySide6.QtCore import QLocale
-        return QLocale.system().name().split("_")[0].lower()
+        name = QLocale.system().name()                  # zh_TW, zh_HK, zh_MO: Traditional; zh_CN, zh_SG: Simplified
+        if name.startswith("zh") and (name[3:] in ("TW", "HK", "MO") or "Hant" in QLocale.system().bcp47Name()):
+            return "zh_TW"
+        return name.split("_")[0].lower()
 
     # -- polling ----------------------------------------------------------------
     def _tick(self):

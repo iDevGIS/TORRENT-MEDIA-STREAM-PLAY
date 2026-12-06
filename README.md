@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.8.4 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.8.5 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -21,7 +21,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
   This makes it a good fit for offices, schools and events.
 
-## Features (1.8.4)
+## Features (1.8.5)
 
 - **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
 - **VLC-style player**, built on libmpv:
@@ -36,8 +36,9 @@ a source, so the more people watch a video, the faster it reaches the next perso
     (FLAC 24/96, MP3 320k), length and size
   - Windows media controls: what's playing shows in the media flyout and on the lock screen, and the media keys
     play, pause and skip
-  - Effects (<kbd>Ctrl</kbd>+<kbd>E</kbd>): a ten-band equalizer with presets, and brightness, contrast, saturation,
-    gamma and hue for the picture
+  - a ten-band equalizer with presets (<kbd>Ctrl</kbd>+<kbd>E</kbd>, in the Audio menu), and brightness, contrast,
+    saturation, gamma and hue for the picture (in the Picture quality menu)
+  - **picture in picture** (<kbd>Ctrl</kbd>+<kbd>P</kbd>): a small always-on-top window in the corner
   - picture modes: Sharp upscaling and Smooth motion
   - **picture size** (<kbd>Z</kbd>): fit, fill, stretch, 1:1, or **crop black bars**: it finds the bars burned into the
     video and zooms them away, and when an IMAX scene opens up to the full frame it shows all of it at once
@@ -65,7 +66,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Keeps sharing from the tray** after you close the window, and picks everything up again after a restart. A click on the tray icon opens a panel with speeds, what is downloading and sharing, and quick actions.
 - **Updates itself**: checks GitHub once a day (you can turn it off), downloads and checks the new installer, and
   restarts into the new version. After an update, **What's new** shows what changed.
-- **7 languages** (English, Thai, Japanese, Korean, Chinese, Vietnamese, Indonesian), with light, dark and system themes.
+- **8 languages** (English, Thai, Japanese, Korean, Simplified and Traditional Chinese, Vietnamese, Indonesian), with light, dark and system themes.
 
 ### Screenshots
 
@@ -92,7 +93,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/cast.jpg" alt="Cast to TV"><br><b>Cast to TV.</b> Finds DLNA TVs, Chromecast and AirPlay on your Wi-Fi. The TV pulls the video from your computer, and the player becomes its remote.</td>
-<td width="50%" valign="top"><img src="docs/screenshots/light-th.png" alt="7 languages, light and dark"><br><b>7 languages, light and dark.</b> Here in Thai with the light theme. It follows your system's language and theme until you pick one.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/light-th.png" alt="8 languages, light and dark"><br><b>8 languages, light and dark.</b> Here in Thai with the light theme. It follows your system's language and theme until you pick one.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/music.jpg" alt="Music visualizer"><br><b>Music visualizer.</b> Music doesn't play over a black screen: the sound is drawn live as Spectrum, Waveform, Sine wave, Ring or Terrain, in step with what you hear. Pick one at the top; the player remembers it.</td>
@@ -115,10 +116,10 @@ a source, so the more people watch a video, the faster it reaches the next perso
 ## Download
 
 - **Windows 10/11 (64-bit):** from the [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page get
-  - `TORRENT-MEDIA-STREAM-PLAY-1.8.4-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
+  - `TORRENT-MEDIA-STREAM-PLAY-1.8.5-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
     prompt), adds a Start menu shortcut and can open `.torrent` files and magnet links. Updating keeps your library,
     and uninstalling (Settings → Apps) keeps your library and downloaded videos.
-  - or `TORRENT-MEDIA-STREAM-PLAY-1.8.4-windows-x64.zip`, the portable version: unzip it anywhere and run
+  - or `TORRENT-MEDIA-STREAM-PLAY-1.8.5-windows-x64.zip`, the portable version: unzip it anywhere and run
     `TORRENT-MEDIA-STREAM-PLAY.exe`, keeping it next to its `_internal` folder.
 
   The build is not code-signed yet, so Windows SmartScreen may ask you to confirm (More info → Run anyway). Allow it

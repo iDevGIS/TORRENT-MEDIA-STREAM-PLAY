@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.8.4)
+## The app (`app/`, v1.8.5)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -26,7 +26,9 @@ python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRE
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
 ```
 - **UI text:** English source strings go in QML `qsTr()`. Translations for th, ja, ko, zh, vi and id live in
-  `app/tools/translations.py`. Say "videos" and "peers", not "lessons", "teachers" or "students".
+  `app/tools/translations.py`; Traditional Chinese (`zh_TW`, Taiwan wording) in `app/tools/translations_zh_tw.py`.
+  `python tools/zh_tw_draft.py` drafts its rows for new strings from the zh column (Windows `LCMapStringEx` +
+  a Taiwan word list); check them before pasting. Say "videos" and "peers", not "lessons", "teachers" or "students".
 - **Tests** use ports 46893–46898. Keep dev seeders such as `tools/seed_lesson.py` on port 6893, away from them.
 - **Names:** `APP_NAME` / `ORG_NAME` ("P2P Stream Play") name the data, settings and downloads folders.
   Changing them needs a migration like `p2pstream/migrate.py`, which moved installs from the first name, "P2P Edu".
@@ -148,7 +150,8 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
     colours), the render API with a software grab (swscale for SDR; zimg for HDR, since swscale keeps PQ/BT.2020
     and the card came out grey). The streamer's `serve_forever` polls every 0.05 s: `shutdown()` waited up to 0.5 s.
   - HDR mode's menus (`Popup.Window`) take ~80 ms the first time only (the window is made), then ~6 ms.
-- **Effects panel** (`EffectsPanel.qml`, Ctrl+E, settings `eqOn` / `eqGains` / `pictureAdjust`): the equalizer is
+- **Effects panel** (`EffectsPanel.qml`, one page, no tabs: `tab` sound = Equalizer… in the Audio menu / Ctrl+E, picture =
+  Adjust picture… in the Picture quality menu; settings `eqOn` / `eqGains` / `pictureAdjust`): the equalizer is
   `audio.eq_filter`, the **first** `af` (the meter and visualizer hear what you hear): a `volume` preamp (−the biggest
   boost, so nothing clips) and ten `equalizer` bands, always all ten. A slider step must not rebuild `af` (the sound
   gaps): `MpvVideo.equalizer` sends `audio.eq_commands` (`af-command eq g <dB> Parsed_equalizer_N`, `volume` to
@@ -158,7 +161,12 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   toggles `checked` itself on click, so clicking the row that was already on removed its tick while the setting stayed
   ("I can't switch modes"). `ticked:` only shows the state; `onTriggered` sets it.
 - **Menus fed by a model that fills in late** (audio/subtitle tracks): use `Instantiator` + `insertItem`, not a
-  `Repeater`, or the late items land in the wrong place.
+  `Repeater`, or the late items land in the wrong place. Insert at `rowOf(header) + 1 + index` and only after the
+  menu's own rows exist (`active: built`, set in `Component.onCompleted`), or the rows end up under another heading.
+- **Picture in picture** (`Main.enterPip` / `leavePip`, `PlayerPage.pip`): the same window turns frameless and on
+  top (a second window would need a second GL context for mpv). **Hide the window while its flags change**, or
+  Windows draws its title bar over the page when it comes back; set the geometry back **before** the 960×620
+  minimum, or Qt warns and clamps it. HDR mode is off while in PiP.
 
 ## Updates (`app/p2pstream/updater.py`)
 The app checks `api.github.com/repos/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/latest` 20 s after start and then

@@ -17,6 +17,7 @@ Item {
         if (what.indexOf(",") > 0) { for (const w of what.split(",")) devShow(w); return }
         if (what === "hdr") { backend.hdrOutput = !backend.hdrOutput; return }     // switch HDR mode while playing
         if (what === "full") { toggleFull(); return }
+        if (what === "pip") { togglePip(); return }
         if (what === "cast") { openCast(); return }
         if (what === "episodes") { openEpisodes(); return }
         if (what === "upnext") { upNext.start(); return }
@@ -37,6 +38,13 @@ Item {
         else if (what === "video") videoPanel = true
     }
     readonly property bool full: appWindow && appWindow.visibility === Window.FullScreen
+    readonly property bool pip: !!(appWindow && appWindow.pipMode)     // picture in picture (Main.enterPip)
+    function togglePip() {
+        if (!appWindow) return
+        if (pip) { appWindow.leavePip(); return }
+        const i = video.pictureInfo()
+        appWindow.enterPip(i.videoW && i.videoH ? i.videoW / i.videoH : 16 / 9)
+    }
     property bool drawer: false
     property bool videoPanel: false     // the Video info panel (V)
     property bool controlsShown: true
@@ -248,8 +256,8 @@ Item {
     Rectangle {
         id: topBar
         anchors { left: parent.left; right: parent.right; top: parent.top }
-        height: player.full ? 0 : 60
-        visible: !player.full
+        height: player.full || player.pip ? 0 : 60
+        visible: !player.full && !player.pip
         color: Theme.side
         Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: Theme.line }
         RowLayout {
@@ -428,7 +436,7 @@ Item {
             left: parent.left; top: topBar.bottom
             right: drawerPane.visible ? drawerPane.left : parent.right
             // the controls move into the HDR overlay window in fullscreen: anchor to them only while they are ours
-            bottom: player.full || controls.parent !== player ? parent.bottom : controls.top
+            bottom: player.full || player.pip || controls.parent !== player ? parent.bottom : controls.top
         }
         color: "#050608"
         clip: true
@@ -446,7 +454,7 @@ Item {
             audioDevice: backend.audioDevice
             // HDR / RTX mode: mpv in a native HDR window (not while casting: the TV plays then)
             // (not under a dialog of the main window: Qt can't draw it over the native video, see Main.dialogOpen)
-            nativeOutput: backend.hdrOutput && !player.casting && !(player.appWindow && player.appWindow.dialogOpen)
+            nativeOutput: backend.hdrOutput && !player.casting && !player.pip && !(player.appWindow && player.appWindow.dialogOpen)
             overlay: stageOverlay
             rtxUpscale: backend.rtxUpscale
             rtxHdr: backend.rtxHdr
@@ -477,7 +485,75 @@ Item {
                 onPositionChanged: player.poke()
                 onPressed: if (video.nativeActive) player.appWindow.requestActivate()   // the overlay never takes focus
                 onClicked: { player.poke(); if (player.ready && !player.casting) video.togglePause() }
-                onDoubleClicked: player.toggleFull()
+                onDoubleClicked: if (player.pip) player.togglePip(); else player.toggleFull()
+            }
+
+            // Picture in picture: drag the video to move the window, the corners resize it; on hover, play/pause,
+            // ±10 s, back to the app and close, and a thin progress line
+            Item {
+                id: pipUi
+                anchors.fill: parent
+                visible: player.pip
+                readonly property bool shown: pipHover.hovered || pipMove.active
+                HoverHandler { id: pipHover }
+                DragHandler {
+                    id: pipMove
+                    target: null
+                    onActiveChanged: if (active) player.appWindow.startSystemMove()
+                }
+                Rectangle {
+                    anchors.fill: parent
+                    opacity: pipUi.shown ? 1 : 0
+                    Behavior on opacity { NumberAnimation { duration: 140 } }
+                    gradient: Gradient {
+                        GradientStop { position: 0; color: Qt.rgba(0, 0, 0, 0.55) }
+                        GradientStop { position: 0.35; color: Qt.rgba(0, 0, 0, 0.1) }
+                        GradientStop { position: 0.7; color: Qt.rgba(0, 0, 0, 0.1) }
+                        GradientStop { position: 1; color: Qt.rgba(0, 0, 0, 0.6) }
+                    }
+                    Row {
+                        anchors { top: parent.top; right: parent.right; margins: 6 }
+                        spacing: 2
+                        PipButton { iconName: "pipExit"; tip: qsTr("Back to the app"); onClicked: player.togglePip() }
+                        PipButton { iconName: "close"; tip: qsTr("Close"); onClicked: { player.togglePip(); player.leave() } }
+                    }
+                    Row {
+                        anchors.centerIn: parent
+                        spacing: 14
+                        PipButton { iconName: "replay"; tip: qsTr("Back 10 s"); enabled: !player.casting; onClicked: player.seekBy(-10) }
+                        PipButton {
+                            big: true
+                            iconName: video.paused ? "play" : "pauseFill"
+                            tip: video.paused ? qsTr("Play") : qsTr("Pause")
+                            onClicked: player.togglePlay()
+                        }
+                        PipButton { iconName: "forward"; tip: qsTr("Forward 10 s"); enabled: !player.casting; onClicked: player.seekBy(10) }
+                    }
+                    Text {
+                        anchors { left: parent.left; bottom: parent.bottom; leftMargin: 10; bottomMargin: 10 }
+                        text: Theme.time(player.pos) + " / " + Theme.time(player.dur)
+                        font.family: Theme.mono; font.pixelSize: 11; color: "white"
+                    }
+                }
+                Rectangle {          // progress, always there
+                    anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+                    height: pipUi.shown ? 4 : 2
+                    color: Qt.rgba(1, 1, 1, 0.2)
+                    Rectangle { width: player.dur > 0 ? parent.width * player.pos / player.dur : 0; height: parent.height; color: Theme.accent }
+                }
+                // resize from the corners (the window has no frame)
+                Repeater {
+                    model: [[Qt.TopEdge | Qt.LeftEdge, 0, 0, Qt.SizeFDiagCursor], [Qt.TopEdge | Qt.RightEdge, 1, 0, Qt.SizeBDiagCursor],
+                            [Qt.BottomEdge | Qt.LeftEdge, 0, 1, Qt.SizeBDiagCursor], [Qt.BottomEdge | Qt.RightEdge, 1, 1, Qt.SizeFDiagCursor]]
+                    MouseArea {
+                        required property var modelData
+                        width: 14; height: 14
+                        x: modelData[1] ? pipUi.width - width : 0
+                        y: modelData[2] ? pipUi.height - height : 0
+                        cursorShape: modelData[3]
+                        onPressed: player.appWindow.startSystemResize(modelData[0])
+                    }
+                }
             }
 
             // a file with no picture (music, or music with a cover image): draw the sound instead
@@ -488,7 +564,7 @@ Item {
                 mpv: video
                 mode: backend.visualizer
                 cover: player.nowCover
-                chrome: !player.full || player.controlsShown
+                chrome: (!player.full || player.controlsShown) && !player.pip
                 onPicked: (m) => backend.visualizer = m
             }
 
@@ -824,7 +900,7 @@ Item {
         height: 104
         radius: player.full ? 18 : 0
         color: player.full ? Qt.rgba(0.07, 0.08, 0.1, 0.82) : Theme.bar
-        visible: !player.full || player.controlsShown
+        visible: (!player.full || player.controlsShown) && !player.pip
         // narrow (the sidebar and the drawer open): drop the volume slider, then ±10 s, then the time
         // narrow: fold speed, picture, subtitles, audio, episodes and cast into ⋯ first (the time and the picture
         // and sound panel matter more), then drop the volume slider, ±10 s and the time
@@ -1009,6 +1085,14 @@ Item {
                     onClicked: player.openCast()
                 }
                 CtrlButton {
+                    iconName: "pip"
+                    visible: controls.fitButtons
+                    enabled: player.ready && !player.casting
+                    opacity: enabled ? 1 : 0.4
+                    tip: qsTr("Picture in picture") + "  (Ctrl+P)"
+                    onClicked: player.togglePip()
+                }
+                CtrlButton {
                     iconName: player.full ? "exitFull" : "full"
                     tip: (player.full ? qsTr("Exit fullscreen") : qsTr("Fullscreen")) + "  (F)"
                     onClicked: player.toggleFull()
@@ -1020,7 +1104,7 @@ Item {
     // ------------------------------------------------------------------ drawer
     Rectangle {
         id: drawerPane
-        visible: (player.drawer || player.tracksOpen || player.effectsOpen) && !player.full
+        visible: (player.drawer || player.tracksOpen || player.effectsOpen) && !player.full && !player.pip
         width: player.tracksOpen || player.effectsOpen ? 400 : 340
         anchors { top: topBar.bottom; bottom: parent.bottom; right: parent.right }
         color: Theme.side
@@ -1473,11 +1557,23 @@ Item {
     }
     property real subScale: 1.0
 
+    // The Audio menu, in a fixed order: Audio track · Sound (equalizer, volume, sync) · Auto volume · Sound output.
+    // The tracks and the devices change while it plays, so Instantiators insert them right under their own header,
+    // and only once the menu's own rows are in (a Repeater or addItem put rows in the wrong section).
     StyledMenu {
         id: audioMenu
         popupType: player.popupKind
         width: 360   // device names are long: "LG ULTRAGEAR+ (NVIDIA High Definition Audio)"
+        property bool built: false
+        Component.onCompleted: built = true
+        function rowOf(item) {
+            for (let i = 0; i < count; i++) if (itemAt(i) === item) return i
+            return count - 1
+        }
+
+        MenuHeader { id: trackHead; text: qsTr("Audio track") }
         Instantiator {
+            active: audioMenu.built
             model: player.tracks("audio")
             delegate: StyledMenuItem {
                 required property var modelData
@@ -1486,39 +1582,86 @@ Item {
                 ticked: modelData.selected
                 onTriggered: video.setTrack("audio", modelData.id)
             }
-            onObjectAdded: (index, object) => audioMenu.insertItem(index, object)
+            onObjectAdded: (index, object) => audioMenu.insertItem(audioMenu.rowOf(trackHead) + 1 + index, object)
             onObjectRemoved: (index, object) => audioMenu.removeItem(object)
         }
+
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
-        StyledMenuItem { iconName: "replay"; text: qsTr("Audio earlier"); hint: (video.audioDelay >= 0 ? "+" : "") + video.audioDelay.toFixed(1) + " s"; onTriggered: video.audioDelay = video.audioDelay - 0.1 }
-        StyledMenuItem { iconName: "forward"; text: qsTr("Audio later"); onTriggered: video.audioDelay = video.audioDelay + 0.1 }
-        StyledMenuItem { iconName: "volume"; text: qsTr("Reset volume to 100%"); onTriggered: video.volume = 100 }
-        // Auto volume (audio.py): the same loudness for every video, or night mode for speech you can follow
+        MenuHeader { text: qsTr("Sound") }
         StyledMenuItem {
             iconName: "audio"; text: qsTr("Equalizer…")
             hint: backend.eqOn ? effectsPanel.presetName(backend.eqPreset) : qsTr("Off")
             onTriggered: player.openEffects("sound")
         }
-        MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
-        MenuHeader { text: qsTr("Auto volume") }
-        Repeater {
-            model: [["off", qsTr("Off"), ""],
-                    ["even", qsTr("Same level for every video"), "−16 LUFS"],
-                    ["night", qsTr("Night mode: clear speech"), qsTr("Booms down")]]
-            StyledMenuItem {
-                required property var modelData
-                text: modelData[1]
-                hint: modelData[2]
-                tickable: true
-                ticked: backend.autoVolume === modelData[0]
-                onTriggered: backend.autoVolume = modelData[0]
+        StyledMenuItem {
+            iconName: "volume"; text: qsTr("Reset volume to 100%")
+            hint: Math.round(video.volume) + "%"
+            enabled: Math.round(video.volume) !== 100
+            onTriggered: video.volume = 100
+        }
+        // audio sync: one row, − earlier / + later, instead of two menu rows that looked like actions
+        Item {
+            width: 348; height: 44
+            RowLayout {
+                anchors { fill: parent; leftMargin: 8; rightMargin: 6 }
+                spacing: 6
+                Icon { name: "replay"; size: 18; color: video.audioDelay !== 0 ? Theme.accent : Theme.dim; Layout.rightMargin: 4 }
+                Text {
+                    Layout.fillWidth: true
+                    text: qsTr("Audio sync")
+                    font.family: Theme.font; font.pixelSize: 13; color: Theme.text
+                }
+                AppButton {
+                    kind: "soft"; compact: true; text: "−"; implicitWidth: 32; implicitHeight: 30
+                    Accessible.name: qsTr("Audio earlier")
+                    ToolTip.visible: hovered; ToolTip.text: qsTr("Audio earlier")
+                    onClicked: video.audioDelay = Math.round((video.audioDelay - 0.1) * 10) / 10
+                }
+                Text {
+                    Layout.preferredWidth: 58
+                    horizontalAlignment: Text.AlignHCenter
+                    text: (video.audioDelay > 0 ? "+" : video.audioDelay < 0 ? "−" : "") + Math.abs(video.audioDelay).toFixed(1) + " s"
+                    font.family: Theme.mono; font.pixelSize: 12; color: video.audioDelay !== 0 ? Theme.accent : Theme.dim
+                }
+                AppButton {
+                    kind: "soft"; compact: true; text: "+"; implicitWidth: 32; implicitHeight: 30
+                    Accessible.name: qsTr("Audio later")
+                    ToolTip.visible: hovered; ToolTip.text: qsTr("Audio later")
+                    onClicked: video.audioDelay = Math.round((video.audioDelay + 0.1) * 10) / 10
+                }
+                AppButton {
+                    kind: "ghost"; compact: true; iconName: "close"; implicitWidth: 30; implicitHeight: 30
+                    opacity: video.audioDelay !== 0 ? 1 : 0; enabled: video.audioDelay !== 0
+                    Accessible.name: qsTr("Reset")
+                    onClicked: video.audioDelay = 0
+                }
             }
         }
-        // Sound output: which device plays the sound (speakers, headphones, the TV over HDMI, a USB DAC…).
-        // The list changes when a device is plugged in or out, so it is an Instantiator (see the track list above).
+
+        // Auto volume (audio.py): the same loudness for every video, or night mode for speech you can follow
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
-        MenuHeader { text: qsTr("Sound output") }
+        MenuHeader { text: qsTr("Auto volume") }
+        StyledMenuItem {
+            text: qsTr("Off")
+            tickable: true; ticked: backend.autoVolume === "off"
+            onTriggered: backend.autoVolume = "off"
+        }
+        StyledMenuItem {
+            text: qsTr("Same level for every video"); hint: "−16 LUFS"
+            tickable: true; ticked: backend.autoVolume === "even"
+            onTriggered: backend.autoVolume = "even"
+        }
+        StyledMenuItem {
+            text: qsTr("Night mode: clear speech"); hint: qsTr("Booms down")
+            tickable: true; ticked: backend.autoVolume === "night"
+            onTriggered: backend.autoVolume = "night"
+        }
+
+        // Sound output: which device plays the sound (speakers, headphones, the TV over HDMI, a USB DAC…).
+        MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
+        MenuHeader { id: outHead; text: qsTr("Sound output") }
         Instantiator {
+            active: audioMenu.built
             model: video.audioDevices
             delegate: StyledMenuItem {
                 required property var modelData
@@ -1530,7 +1673,7 @@ Item {
                 ticked: video.audioDeviceUsed === modelData.id
                 onTriggered: backend.audioDevice = modelData.id
             }
-            onObjectAdded: (index, object) => audioMenu.addItem(object)
+            onObjectAdded: (index, object) => audioMenu.insertItem(audioMenu.rowOf(outHead) + 1 + index, object)
             onObjectRemoved: (index, object) => audioMenu.removeItem(object)
         }
     }
@@ -1839,8 +1982,9 @@ Item {
     Shortcut { sequence: "Up"; onActivated: video.volume = Math.min(200, video.volume + 5) }
     Shortcut { sequence: "Down"; onActivated: video.volume = Math.max(0, video.volume - 5) }
     Shortcut { sequence: "M"; onActivated: video.muted = !video.muted }
-    Shortcut { sequence: "F"; onActivated: player.toggleFull() }
-    Shortcut { sequence: "Esc"; onActivated: if (player.full) player.appWindow.showNormal(); else if (player.drawer) player.drawer = false; else if (player.effectsOpen) player.effectsOpen = false; else if (player.tracksOpen) player.tracksOpen = false }
+    Shortcut { sequence: "F"; onActivated: if (!player.pip) player.toggleFull() }
+    Shortcut { sequence: "Ctrl+P"; enabled: player.ready && !player.casting; onActivated: player.togglePip() }
+    Shortcut { sequence: "Esc"; onActivated: if (player.pip) player.togglePip(); else if (player.full) player.appWindow.showNormal(); else if (player.drawer) player.drawer = false; else if (player.effectsOpen) player.effectsOpen = false; else if (player.tracksOpen) player.tracksOpen = false }
     Shortcut { sequence: "["; onActivated: video.speed = Math.max(0.25, video.speed - 0.25) }
     Shortcut { sequence: "]"; onActivated: video.speed = Math.min(4, video.speed + 0.25) }
     Shortcut { sequence: "S"; onActivated: player.openMenu(subMenu, subBtn) }
@@ -1855,7 +1999,7 @@ Item {
     Shortcut { sequence: "H"; enabled: !pinField.activeFocus; onActivated: backend.hdrOutput = !backend.hdrOutput }
     Shortcut { sequences: [StandardKey.Back]; onActivated: player.leave() }
     Shortcut { sequence: "B"; enabled: !pinField.activeFocus; onActivated: backend.playerSidebar = !backend.playerSidebar }
-    Shortcut { sequence: "Ctrl+E"; onActivated: player.openEffects(player.effectsOpen ? effectsPanel.tab : "sound") }
+    Shortcut { sequence: "Ctrl+E"; onActivated: player.openEffects("sound") }
 
     // ------------------------------------------------------------------ parts
     component CtrlButton: AbstractButton {
@@ -1897,6 +2041,21 @@ Item {
         ToolTip.visible: hovered && tip !== ""
         ToolTip.text: tip
         ToolTip.delay: 400
+    }
+
+    // a round button over the video in picture in picture
+    component PipButton: AbstractButton {
+        id: pb
+        property string iconName: ""
+        property string tip: ""
+        property bool big: false
+        implicitWidth: big ? 46 : 32; implicitHeight: implicitWidth
+        hoverEnabled: true
+        opacity: enabled ? 1 : 0.4
+        Accessible.name: tip
+        ToolTip.visible: hovered && tip !== ""; ToolTip.text: tip; ToolTip.delay: 500
+        background: Rectangle { radius: width / 2; color: pb.big ? Qt.rgba(1, 1, 1, pb.hovered ? 0.3 : 0.2) : (pb.hovered ? Qt.rgba(1, 1, 1, 0.18) : "transparent") }
+        contentItem: Item { Icon { anchors.centerIn: parent; name: pb.iconName; size: pb.big ? 22 : 17; color: "white"; filled: pb.iconName === "play" || pb.iconName === "pauseFill" } }
     }
 
     component MenuHeader: Text {

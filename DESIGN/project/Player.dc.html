@@ -420,7 +420,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
 
       <sc-if value="{{menuAudio}}" hint-placeholder-val="{{ false }}">
         <div role="dialog" aria-label="Audio" style="position: absolute; right: 188px; bottom: 112px; width: 360px; box-sizing: border-box; padding: 8px; border-radius: 16px; background: {{k.pop}}; border: 1px solid {{k.barLine}}; color: {{k.text}}; box-shadow: 0 16px 40px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 2px">
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 8px"><strong style="font-size: 13px">Audio</strong><span style="font-size: 11px; color: {{k.dim}}">{{snd.system}} · {{snd.layout}}</span></div>
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 10px 2px"><span style="font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{k.dim}}">Audio track</span><span style="font-size: 11px; color: {{k.dim}}">{{snd.system}} · {{snd.layout}}</span></div>
           <sc-for list="{{audioOpts}}" as="o" hint-placeholder-count="2">
             <button type="button" class="cbtn" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 10px; border: 0; background: {{o.bg}}; color: {{k.text}}; font-size: 14px; text-align: left">
               <span style="width: 16px; color: {{k.accent}}">{{o.mark}}</span>
@@ -429,17 +429,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
             </button>
           </sc-for>
           <div style="height: 1px; background: {{k.barLine}}; margin: 6px 4px"></div>
-          <label style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; font-size: 13px; cursor: pointer">
-            <span style="display: flex; flex-direction: column; gap: 2px">Boost volume above 100%<span style="font-size: 12px; color: {{k.dim}}">Up to 200% for quiet clips</span></span>
-            <input type="checkbox" checked="{{boost}}" onChange="{{toggleBoost}}" style="width: 18px; height: 18px; accent-color: {{k.accent}}">
-          </label>
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px">
-            <span style="font-size: 13px">Audio timing</span>
-            <div style="display: flex; align-items: center; gap: 4px">
-              <button type="button" class="cbtn" onClick="{{audEarlier}}" aria-label="Audio 50 ms earlier" style="width: 32px; height: 32px; border-radius: 8px; border: 0; background: {{k.hi}}; color: {{k.text}}; font-size: 16px">−</button>
-              <span style="min-width: 64px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 12px">{{audDelayLabel}}</span>
-              <button type="button" class="cbtn" onClick="{{audLater}}" aria-label="Audio 50 ms later" style="width: 32px; height: 32px; border-radius: 8px; border: 0; background: {{k.hi}}; color: {{k.text}}; font-size: 16px">+</button>
-            </div>
+          <span style="padding: 4px 10px 2px; font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{k.dim}}">Sound</span>
+          <button type="button" class="cbtn" onClick="{{openEq}}" style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 10px; border: 0; background: transparent; color: {{k.text}}; font-size: 14px; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{k.dim}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M19 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0"></path></svg>
+            <span style="flex: 1">Equalizer…</span><span style="font-size: 12px; color: {{k.dim}}">Rock</span>
+          </button>
+          <button type="button" class="cbtn" onClick="{{resetVol}}" style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 10px; border: 0; background: transparent; color: {{k.text}}; font-size: 14px; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{k.dim}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+            <span style="flex: 1">Reset volume to 100%</span><span style="font-size: 12px; color: {{k.dim}}">{{volLabel}}</span>
+          </button>
+          <div style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 6px 0 10px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{k.dim}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg>
+            <span style="flex: 1; font-size: 14px">Audio sync</span>
+            <button type="button" class="cbtn" onClick="{{audEarlier}}" aria-label="Audio earlier" style="width: 32px; height: 32px; border-radius: 8px; border: 0; background: {{k.hi}}; color: {{k.text}}; font-size: 16px">−</button>
+            <span style="min-width: 58px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 12px">{{audDelayLabel}}</span>
+            <button type="button" class="cbtn" onClick="{{audLater}}" aria-label="Audio later" style="width: 32px; height: 32px; border-radius: 8px; border: 0; background: {{k.hi}}; color: {{k.text}}; font-size: 16px">+</button>
           </div>
           <div style="height: 1px; background: {{k.barLine}}; margin: 6px 4px"></div>
           <span style="padding: 4px 10px 2px; font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{k.dim}}">Auto volume</span>
@@ -557,6 +561,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
           </sc-for>
           <p style="margin: 0; padding: 4px 10px 6px; font-size: 11px; line-height: 1.45; color: {{k.dim}}">HDR output sends HDR videos to the screen in HDR. Turn on HDR in Windows display settings first. The RTX options need HDR output and an NVIDIA RTX graphics card.</p>
           <div style="height: 1px; background: {{k.barLine}}; margin: 4px"></div>
+          <button type="button" class="cbtn" onClick="{{openAdjust}}" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 8px; border: 0; background: transparent; color: {{k.text}}; font-size: 13px; text-align: left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{k.dim}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>
+            <span style="flex: 1">Adjust picture…</span><span style="font-size: 11px; color: {{k.dim}}">Changed</span>
+          </button>
+          <div style="height: 1px; background: {{k.barLine}}; margin: 4px"></div>
           <span style="font-size: 11px; font-weight: 600; color: {{k.dim}}; padding: 8px 10px 4px">Motion</span>
           <button type="button" class="cbtn" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 8px; border: 0; background: transparent; color: {{k.text}}; font-size: 13px; text-align: left">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{k.dim}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 8h9M4 12h13M4 16h9M15 6l4 6-4 6"></path></svg>
@@ -657,17 +666,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
       </aside>
     </sc-if>
     <sc-if value="{{showFx}}" hint-placeholder-val="{{ false }}">
-      <aside style="width: 400px; flex-shrink: 0; box-sizing: border-box; background: {{c.side}}; border-left: 1px solid {{c.line}}; display: flex; flex-direction: column; padding-top: 16px" aria-label="Effects">
-        <div style="display: flex; align-items: center; padding: 0 12px 0 20px">
-          <strong style="flex: 1; font-size: 16px; font-weight: 700">Effects</strong>
+      <aside style="width: 400px; flex-shrink: 0; box-sizing: border-box; background: {{c.side}}; border-left: 1px solid {{c.line}}; display: flex; flex-direction: column; padding-top: 16px" aria-label="{{fxTitle}}">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 0 12px 0 20px">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{fxIcon}}"></path></svg>
+          <strong style="flex: 1; font-size: 16px; font-weight: 700">{{fxTitle}}</strong>
           <span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: {{c.text}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span>
-        </div>
-        <div style="margin: 12px 18px 0; height: 38px; box-sizing: border-box; padding: 3px; border-radius: 11px; background: {{fxTile}}; display: flex">
-          <sc-for list="{{fxTabs}}" as="t" hint-placeholder-count="2">
-            <span style="flex: 1; border-radius: 8px; background: {{t.bg}}; border: {{t.border}}; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: {{t.weight}}; color: {{t.ink}}">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{t.icon}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}
-            </span>
-          </sc-for>
         </div>
         <sc-if value="{{fxSound}}" hint-placeholder-val="{{ true }}">
           <div style="margin: 14px 18px 0; height: 58px; box-sizing: border-box; padding: 0 12px 0 14px; border-radius: 12px; border: 1px solid {{c.line}}; background: {{c.bg}}; display: flex; align-items: center; gap: 10px">
@@ -1223,13 +1226,12 @@ class Component extends DCLogic {
       titleText: musicOn ? '[Album title]' : '[Video title]',
       menuEpisodesPop: menu === 'episodes' && (music === 'none' || full),
       showTracks: menu === 'episodes' && music !== 'none' && !full,
-      // Effects panel (EffectsPanel.qml): Sound = equalizer, Picture = brightness, contrast, saturation, gamma, hue
+      // Effects panel (EffectsPanel.qml): sound = equalizer, picture = brightness, contrast, saturation, gamma, hue
       showFx: fx !== 'none' && !full, fxSound: fx === 'sound', fxPicture: fx === 'picture',
       fxTile: theme === 'dark' ? '#1E232D' : '#EDEFF4',
-      fxTabs: [['sound', 'Sound', 'M9 18V6l10-2v12M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M19 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0'],
-               ['picture', 'Picture', 'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4']]
-        .map(([id, label, d]) => ({ label, d, bg: fx === id ? c.pop : 'transparent', border: fx === id ? '1px solid ' + c.line : '0',
-          weight: fx === id ? 600 : 400, ink: fx === id ? c.text : c.dim, icon: fx === id ? c.accent : c.dim })),
+      // one page at a time: Equalizer… in the Audio menu (Ctrl+E), Adjust picture… in the Picture quality menu
+      fxTitle: fx === 'picture' ? 'Adjust picture' : 'Sound effects',
+      fxIcon: fx === 'picture' ? 'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4' : 'M9 18V6l10-2v12M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M19 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
       eqSrc: eqSvg([5, 4, 2, 0, -1, 0, 1, 3, 4, 5], c, theme),
       eqChips: ['Flat', 'Bass boost', 'Treble boost', 'Vocal', 'Speech', 'Rock', 'Pop', 'Jazz', 'Classical', 'Electronic', 'Hip-hop', 'Acoustic']
         .map((name) => ({ name, bg: 'transparent', border: c.line, ink: c.text, weight: 400 })),
@@ -1323,7 +1325,8 @@ class Component extends DCLogic {
       subPx, subBg: s.subBox ? 'rgba(0,0,0,.62)' : 'transparent',
       subBox: s.subBox,
       subDelayLabel: sign(s.subDelay, 's', 1),
-      audDelayLabel: sign(s.audDelay, 'ms', 0),
+      audDelayLabel: sign(s.audDelay, 's', 1),
+      volLabel: s.vol + '%',
       boost: s.boost, share: s.share,
       subOpts: [
         { id: 'off', label: 'Off', note: '' },
@@ -1391,8 +1394,11 @@ class Component extends DCLogic {
       openPicture: setMenu('picture'), openSubs: setMenu('subs'), openAudio: setMenu('audio'), openSpeed: setMenu('speed'), openSettings: setMenu('settings'),
       subEarlier: () => this.setState({ subDelay: Math.round((s.subDelay - 0.1) * 10) / 10 }),
       subLater: () => this.setState({ subDelay: Math.round((s.subDelay + 0.1) * 10) / 10 }),
-      audEarlier: () => this.setState({ audDelay: s.audDelay - 50 }),
-      audLater: () => this.setState({ audDelay: s.audDelay + 50 }),
+      audEarlier: () => this.setState({ audDelay: Math.round((s.audDelay - 0.1) * 10) / 10 }),
+      audLater: () => this.setState({ audDelay: Math.round((s.audDelay + 0.1) * 10) / 10 }),
+      resetVol: () => this.setState({ vol: 100, muted: false }),
+      openEq: () => this.setState({ effects: 'sound', menu: 'none' }),
+      openAdjust: () => this.setState({ effects: 'picture', menu: 'none' }),
       toggleSubBox: () => this.setState({ subBox: !s.subBox }),
       toggleBoost: () => this.setState({ boost: !s.boost }),
       toggleShare: () => this.setState({ share: !s.share })

@@ -7,7 +7,7 @@ ApplicationWindow {
     id: win
     width: 1280
     height: 800
-    minimumWidth: 960
+    minimumWidth: 960       // PiP lowers these while it is on (enterPip)
     minimumHeight: 620
     visible: true
     title: backend.page === "player" && backend.current.name ? backend.current.name + " — " + appName : appName
@@ -49,6 +49,45 @@ ApplicationWindow {
         const sc = win.screen       // QQuickScreenInfo: virtualX/virtualY are the screen's place on the desktop
         win.setGeometry(sc.virtualX, sc.virtualY, sc.width, sc.height + 1)
     }
+    // Picture in picture (PlayerPage, the bar's PiP button or Ctrl+P): this same window becomes a small one that stays
+    // on top, without a frame, in the screen's corner. Not a second window: the video keeps its OpenGL context (mpv's
+    // render context belongs to it), so nothing has to be torn down and built again.
+    property bool pipMode: false
+    property var pipSaved: null
+    function enterPip(aspect) {
+        if (pipMode) return
+        if (isFull) win.showNormal()
+        const maxed = win.visibility === Window.Maximized
+        if (maxed) win.showNormal()
+        pipSaved = { x: win.x, y: win.y, w: win.width, h: win.height, max: maxed }
+        pipMode = true
+        win.minimumWidth = 240
+        win.minimumHeight = 135
+        // hidden while the frame changes: switching the frame on a shown window left Windows' title bar drawn over
+        // the page (Qt kept the old frame margins)
+        win.hide()
+        win.flags = Qt.Window | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
+        const sc = win.screen
+        const w = Math.round(Math.max(320, Math.min(480, sc.width * 0.28)))
+        const h = Math.round(w / (aspect > 0.4 && aspect < 4 ? aspect : 16 / 9))
+        win.setGeometry(sc.virtualX + sc.width - w - 24, sc.virtualY + sc.height - h - 72, w, h)
+        win.show()
+    }
+    function leavePip() {
+        if (!pipMode) return
+        pipMode = false
+        const g = pipSaved
+        win.hide()                                      // see enterPip
+        win.flags = Qt.Window
+        if (g) win.setGeometry(g.x, g.y, g.w, g.h)      // the old size first, then the minimum it must not break
+        win.minimumWidth = 960
+        win.minimumHeight = 620
+        if (g && g.max) win.showMaximized(); else win.show()
+        win.raise()
+        win.requestActivate()
+    }
+    onInPlayerChanged: if (!inPlayer) leavePip()
+
     // HDR mode: mpv draws in a native window over the video, and nothing Qt draws in this window can cover it.
     // Menus become windows of their own while it is on (else they open hidden under the video); a dialog as a window
     // gets a system title bar, so while one is open the player leaves HDR mode instead (PlayerPage, nativeOutput)
@@ -61,7 +100,7 @@ ApplicationWindow {
         objectName: "sidebar"
         anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
         width: implicitWidth
-        visible: !win.inPlayer || (backend.playerSidebar && !win.isFull)
+        visible: !win.inPlayer || (backend.playerSidebar && !win.isFull && !win.pipMode)
         popupKind: win.popupKind
         current: !win.inPlayer
         filter: library.filter

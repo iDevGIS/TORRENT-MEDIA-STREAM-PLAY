@@ -1,4 +1,4 @@
-# TORRENT-MEDIA-STREAM-PLAY app (v1.8.4)
+# TORRENT-MEDIA-STREAM-PLAY app (v1.8.5)
 
 The **P2P Stream Play** desktop app for Windows (macOS coming soon). Open a video with a magnet link or a
 `.torrent` file, watch it while it downloads, and keep sharing it with other peers from the tray.
@@ -66,7 +66,7 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | `p2pstream/single.py` | One app per profile: a second start hands its magnet/`.torrent` to the running app (local socket) |
 | `p2pstream/app.py` | Entry point: forces Qt Quick onto OpenGL, loads translations, wires everything |
 | `p2pstream/qml/` | `Main`, `Sidebar`, `LibraryPage`, `LessonCard`, `Thumb`, `PlayerPage`, `SeekBar`, `AudioMeter` (the sound panel, with `VideoBadge` for the picture), `VideoInfoPanel` (V), `LimitMenu`, `AboutDialog` (+ `team/` photos), `Theme` (design colours), `Icons.js` |
-| `p2pstream/i18n/` | Generated `.ts`/`.qm` for en, th, ja, ko, zh, vi, id |
+| `p2pstream/i18n/` | Generated `.ts`/`.qm` for en, th, ja, ko, zh, zh_TW, vi, id |
 | `tools/translations.py` | The translation table (edit this, then run `tools/i18n.py`) |
 | `tools/package.py` | Release files from `dist/`: the Setup (`installer.iss`, Inno Setup 6) and the portable zip |
 | `tools/seed_lesson.py` | Dev: share a test file as the first seeder and print a magnet with `x.pe=127.0.0.1:port` |
@@ -83,7 +83,7 @@ Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.re
 Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Stream Play`. `P2PSTREAM_PROFILE=<dir>` runs with a throwaway profile;
 `P2PSTREAM_SCREENSHOT=<png>` saves the window after `P2PSTREAM_SCREENSHOT_DELAY` ms and quits.
 
-## What the app does (1.8.4)
+## What the app does (1.8.5)
 
 - Library: paste a magnet (Enter, or "Open" pastes from the clipboard), open or drop a `.torrent`,
   cards with live status, filters, "Continue watching", right-click menu
@@ -100,8 +100,10 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   list). A file with no picture shows the music visualizer (`MusicVisualizer.qml`): Spectrum, Waveform, Sine wave,
   Ring or Terrain, from 16 bands measured by `audio.bands_filter`. The Tracks panel shows each track's download
   state and sound (`tags.py`: FLAC/MP3/WAV details), with a details card.
-- Effects panel (`EffectsPanel.qml`, Ctrl+E): a ten-band equalizer with presets (`audio.eq_filter`, moved live
-  with `af-command`) and brightness/contrast/saturation/gamma/hue (`MpvVideo.imageAdjust`).
+- Effects panel (`EffectsPanel.qml`), one page at a time: Equalizer… (Audio menu, Ctrl+E) = ten bands with presets
+  (`audio.eq_filter`, moved live with `af-command`); Adjust picture… (Picture quality menu) =
+  brightness/contrast/saturation/gamma/hue (`MpvVideo.imageAdjust`).
+- Picture in picture (Ctrl+P, `Main.enterPip` / `leavePip`): the main window itself turns frameless and on top.
 - Windows media controls (`smtc.py`): the media flyout, lock screen and media keys (WinRT, `winrt-*` packages).
 - Picture quality (✨ button, `U`): upscaling Standard / Sharp (mpv `ewa_lanczossharp`) /
   AMD FSR / NVIDIA Image Scaling / AI super resolution (FSRCNNX); the last three are GLSL shaders
@@ -119,7 +121,7 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   and play here" carries on locally from the TV's position. Subtitles: a picked external SRT/VTT goes along to
   Chromecast (as WebVTT) and DLNA (SRT, `sec:CaptionInfoEx` for Samsung); none over AirPlay.
 - Keeps sharing after the window closes (tray), restarts seeding from resume data on launch.
-- 7 languages, light / dark / match system.
+- 8 languages (Traditional Chinese from `tools/translations_zh_tw.py`), light / dark / match system.
 
 ## Gotchas
 

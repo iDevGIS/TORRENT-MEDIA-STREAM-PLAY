@@ -46,9 +46,9 @@ QtObject {
     readonly property string font: {
         if (Qt.platform.os === "osx")
             return lang === "ja" ? "Hiragino Sans" : lang === "ko" ? "Apple SD Gothic Neo"
-                 : lang === "zh" ? "PingFang SC" : lang === "th" ? "Thonburi" : "SF Pro Text"
+                 : lang === "zh" ? "PingFang SC" : lang === "zh_TW" ? "PingFang TC" : lang === "th" ? "Thonburi" : "SF Pro Text"
         return lang === "ja" ? "Yu Gothic UI" : lang === "ko" ? "Malgun Gothic"
-             : lang === "zh" ? "Microsoft YaHei UI" : lang === "th" ? "Leelawadee UI" : "Segoe UI"
+             : lang === "zh" ? "Microsoft YaHei UI" : lang === "zh_TW" ? "Microsoft JhengHei UI" : lang === "th" ? "Leelawadee UI" : "Segoe UI"
     }
     readonly property string mono: Qt.platform.os === "osx" ? "Menlo" : "Cascadia Mono"
 

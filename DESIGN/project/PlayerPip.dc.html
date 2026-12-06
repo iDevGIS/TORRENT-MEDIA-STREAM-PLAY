@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picture in picture</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+.pbtn{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; position: relative; overflow: hidden; font-family: Inter, 'Noto Sans Thai', sans-serif; background: radial-gradient(ellipse at 20% 15%, #2B3F7A, rgba(43,63,122,0) 55%), radial-gradient(ellipse at 85% 80%, #5B2F6E, rgba(91,47,110,0) 50%), linear-gradient(160deg, #141A2C, #0C0F18)">
+
+  <!-- someone else's window: what PiP floats over -->
+  <div aria-hidden="true" style="position: absolute; left: 70px; top: 60px; width: 760px; height: 520px; border-radius: 10px; background: #F4F5F8; box-shadow: 0 20px 50px rgba(0,0,0,.55); overflow: hidden">
+    <div style="height: 36px; background: #E6E8EE; display: flex; align-items: center; padding: 0 14px; font-size: 12px; color: #6B7280">Another app</div>
+    <div style="padding: 26px 30px; display: flex; flex-direction: column; gap: 14px">
+      <span style="width: 60%; height: 14px; border-radius: 7px; background: #D9DCE4"></span>
+      <span style="width: 85%; height: 10px; border-radius: 5px; background: #E3E5EB"></span>
+      <span style="width: 78%; height: 10px; border-radius: 5px; background: #E3E5EB"></span>
+      <span style="width: 82%; height: 10px; border-radius: 5px; background: #E3E5EB"></span>
+      <span style="width: 40%; height: 10px; border-radius: 5px; background: #E3E5EB"></span>
+    </div>
+  </div>
+
+  <!-- taskbar -->
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 48px; background: rgba(20,22,30,.88); border-top: 1px solid rgba(255,255,255,.06)"></div>
+
+  <!-- the PiP window: the app's own window, frameless and on top, sized to the video (Main.enterPip) -->
+  <div role="region" aria-label="Picture in picture" style="position: absolute; right: 24px; bottom: 72px; width: 480px; height: 270px; border-radius: 8px; overflow: hidden; background: #050608; box-shadow: 0 18px 48px rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.08)">
+    <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 35%, #E9A15A, rgba(233,161,90,0) 45%), linear-gradient(180deg, #3B5B8C 0%, #7B6A8E 48%, #2A2420 52%, #14110F 100%)" aria-hidden="true"></div>
+    <span style="position: absolute; left: 12px; top: 12px; font-size: 11px; color: rgba(255,255,255,.55)" aria-hidden="true">[ Video frame ]</span>
+
+    <sc-if value="{{hover}}" hint-placeholder-val="{{ true }}">
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.05) 35%, rgba(0,0,0,.05) 60%, rgba(0,0,0,.7))">
+        <div style="position: absolute; top: 8px; right: 8px; display: flex; gap: 6px">
+          <button type="button" class="pbtn" title="Back to the app" aria-label="Back to the app" style="width: 32px; height: 32px; border-radius: 16px; border: 0; background: rgba(0,0,0,.55); color: #fff; display: flex; align-items: center; justify-content: center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h7M14 10l7-7M15 3h6v6"></path></svg>
+          </button>
+          <button type="button" class="pbtn" title="Close" aria-label="Close" style="width: 32px; height: 32px; border-radius: 16px; border: 0; background: rgba(0,0,0,.55); color: #fff; display: flex; align-items: center; justify-content: center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          </button>
+        </div>
+        <div style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; gap: 22px">
+          <button type="button" class="pbtn" title="Back 10 s" aria-label="Back 10 s" style="width: 40px; height: 40px; border-radius: 20px; border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 600">−10</button>
+          <button type="button" class="pbtn" onClick="{{toggle}}" title="{{playLabel}}" aria-label="{{playLabel}}" style="width: 56px; height: 56px; border-radius: 28px; border: 0; background: rgba(0,0,0,.55); color: #fff; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{playIcon}}"></path></svg>
+          </button>
+          <button type="button" class="pbtn" title="Forward 10 s" aria-label="Forward 10 s" style="width: 40px; height: 40px; border-radius: 20px; border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 600">+10</button>
+        </div>
+        <span style="position: absolute; left: 12px; bottom: 14px; font-family: 'Geist Mono', monospace; font-size: 11px; color: rgba(255,255,255,.85)">3:42 / 14:48</span>
+      </div>
+    </sc-if>
+
+    <!-- progress: 2 px, 4 px while hovered -->
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{barH}}px; background: rgba(255,255,255,.18)">
+      <div style="width: 25%; height: 100%; background: #8F97FF"></div>
+    </div>
+  </div>
+
+  <!-- notes -->
+  <div style="position: absolute; left: 70px; top: 610px; width: 700px; color: #C9CDD6; font-size: 12.5px; line-height: 1.6">
+    <strong style="color: #fff; font-size: 14px">Picture in picture</strong> · Ctrl+P, or the button next to fullscreen<br>
+    The player window itself turns frameless and stays on top, 28% of the screen wide (320–480 px), sized to the video.
+    Hover for the controls; drag anywhere to move it, pull a corner to resize. Double-click or Esc brings the window back as it was.
+    The video keeps playing the whole time (same window, same mpv). HDR mode is off while in PiP.
+  </div>
+  <button type="button" class="pbtn" onClick="{{toggleHover}}" style="position: absolute; left: 70px; top: 720px; height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: #fff; font-size: 12px">{{hoverLabel}}</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { hover: true, playing: true };
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      hover: s.hover,
+      barH: s.hover ? 4 : 2,
+      playLabel: s.playing ? 'Pause' : 'Play',
+      playIcon: s.playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 5v14l12-7z',
+      toggle: () => this.setState({ playing: !s.playing }),
+      toggleHover: () => this.setState({ hover: !s.hover }),
+      hoverLabel: s.hover ? 'Show without the pointer' : 'Show with the pointer over it'
+    };
+  }
+}
+</script>
+</body>
+</html>

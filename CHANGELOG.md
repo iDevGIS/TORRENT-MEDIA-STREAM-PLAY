@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.8.5] - 2026-12-07
+
+### Added
+- **Picture in picture** (Ctrl+P, or the button next to fullscreen): the player becomes a small window that stays
+  on top in the corner of the screen, sized to the video. Hover it for play/pause, back and forward 10 s, the
+  progress and a button back to the app; drag it anywhere and resize it from its corners. Double-click or Esc
+  brings the full window back as it was.
+- **Traditional Chinese (繁體中文)**, with Taiwan wording (影片, 設定, 螢幕, 資料夾). The app picks it when Windows is
+  set to Chinese (Taiwan, Hong Kong or Macau).
+
+### Changed
+- **The Audio menu has a fixed order:** Audio track, then Sound (Equalizer…, reset volume, and an Audio sync row
+  with − and + that moves the sound 0.1 s at a time), then Auto volume, then Sound output.
+- **Adjust picture… opens a panel of its own** from the Picture quality menu, and Equalizer… (Ctrl+E) from the
+  Audio menu: the Effects panel no longer has Sound and Picture tabs.
+
+### Fixed
+- Audio tracks and sound outputs no longer land under the wrong heading in the Audio menu.
+
 ## [1.8.4] - 2026-12-07
 
 ### Added
@@ -466,7 +485,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.4...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.5...HEAD
+[1.8.5]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.4...v1.8.5
 [1.8.4]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.3...v1.8.4
 [1.8.3]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.2...v1.8.3
 [1.8.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.1...v1.8.2

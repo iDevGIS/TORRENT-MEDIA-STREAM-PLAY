@@ -6,6 +6,7 @@ Build the UI translations.
 
 Strings come from qsTr() in p2pstream/qml/*.qml and QCoreApplication.translate() in
 p2pstream/*.py. English is the source language; p2pstream_en.qm only adds plural forms.
+Traditional Chinese (zh_TW) comes from tools/translations_zh_tw.py (draft new rows with tools/zh_tw_draft.py).
 """
 from __future__ import annotations
 
@@ -20,6 +21,9 @@ APP = os.path.dirname(HERE)
 OUT = os.path.join(APP, "p2pstream", "i18n")
 sys.path.insert(0, HERE)
 from translations import EN_PLURALS, LANGS, T  # noqa: E402
+from translations_zh_tw import ZH_TW  # noqa: E402
+
+ALL = ["en"] + LANGS + ["zh_TW"]
 
 
 def run(tool: str, *args: str) -> None:
@@ -31,6 +35,7 @@ def fill(ts_path: str, lang: str) -> list[str]:
     root = tree.getroot()
     missing = []
     col = LANGS.index(lang) if lang in LANGS else -1
+    table = ZH_TW if lang == "zh_TW" else {k: v[col] for k, v in T.items()} if col >= 0 else {}
     for msg in root.iter("message"):
         src = msg.find("source").text or ""
         tr = msg.find("translation")
@@ -38,7 +43,7 @@ def fill(ts_path: str, lang: str) -> list[str]:
             tr.remove(child)
         tr.text = None
         if msg.get("numerus") == "yes":
-            forms = EN_PLURALS.get(src) if lang == "en" else ([T[src][col]] if src in T else None)
+            forms = EN_PLURALS.get(src) if lang == "en" else ([table[src]] if src in table else None)
             if not forms:
                 if lang != "en":
                     missing.append(src)
@@ -49,8 +54,8 @@ def fill(ts_path: str, lang: str) -> list[str]:
         else:
             if lang == "en":
                 tr.text = src
-            elif src in T:
-                tr.text = T[src][col]
+            elif src in table:
+                tr.text = table[src]
             else:
                 missing.append(src)
                 tr.set("type", "unfinished")
@@ -66,7 +71,7 @@ def main() -> int:
         os.path.join(APP, "p2pstream", "tray.py")]
     rel = [os.path.relpath(s, APP) for s in sources]
     problems = 0
-    for lang in ["en"] + LANGS:
+    for lang in ALL:
         ts = os.path.join(OUT, f"p2pstream_{lang}.ts")
         run("pyside6-lupdate", *rel, "-no-obsolete", "-target-language", lang, "-ts", os.path.relpath(ts, APP))
         missing = fill(ts, lang)

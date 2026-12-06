@@ -47,7 +47,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02c Audio menu",
+   "title": "02c Audio menu · Audio track, Sound (equalizer, volume, sync), Auto volume, Sound output",
    "is_interactive": true
   },
   "PlayerSettings.dc.html": {
@@ -622,7 +622,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "02q Effects · Picture: brightness, contrast, saturation, gamma, hue (Ctrl+E)",
+   "title": "02q Adjust picture · from the Picture quality menu: brightness, contrast, saturation, gamma, hue",
    "is_interactive": true
   },
   "PlayerEffectsDark.dc.html": {
@@ -630,7 +630,15 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "02q Effects · Sound: 10-band equalizer and presets · dark",
+   "title": "02q Sound effects · Equalizer… in the Audio menu (Ctrl+E): 10 bands and presets · dark",
+   "is_interactive": true
+  },
+  "PlayerPip.dc.html": {
+   "x": 31320,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "02r Picture in picture (Ctrl+P)",
    "is_interactive": true
   }
  },
@@ -706,7 +714,8 @@
   "PlayerMusic.dc.html",
   "PlayerMusicDark.dc.html",
   "PlayerEffects.dc.html",
-  "PlayerEffectsDark.dc.html"
+  "PlayerEffectsDark.dc.html",
+  "PlayerPip.dc.html"
  ],
  "notes": {
   "rowL": {
@@ -714,14 +723,14 @@
    "y": -260,
    "text": "LIGHT — P2P Stream Play desktop · Phase 1 (Draft 2)",
    "kind": "title1",
-   "maxW": 31240
+   "maxW": 32600
   },
   "rowD": {
    "x": 0,
    "y": 940,
    "text": "DARK — P2P Stream Play desktop · Phase 1 (Draft 2)",
    "kind": "title1",
-   "maxW": 31240
+   "maxW": 32600
   },
   "rowC": {
    "x": 0,

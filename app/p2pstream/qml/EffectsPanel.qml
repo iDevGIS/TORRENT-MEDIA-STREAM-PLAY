@@ -2,8 +2,9 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Effects (the player's right panel, Ctrl+E): Sound = a ten-band equalizer with presets, Picture = brightness,
-// contrast, saturation, gamma and hue. Both are kept for every video until reset (backend eqOn / eqGains /
+// Effects (the player's right panel), one page at a time and no tabs, so each opens from its own menu:
+// tab "sound" (Audio menu, Ctrl+E) = a ten-band equalizer with presets; tab "picture" (Picture quality menu)
+// = brightness, contrast, saturation, gamma and hue. Both are kept for every video until reset (backend eqOn / eqGains /
 // pictureAdjust); MpvVideo applies them (equalizer: audio.eq_filter, moved live with af-command; imageAdjust:
 // mpv's video equalizer properties).
 Item {
@@ -60,54 +61,15 @@ Item {
         RowLayout {
             Layout.fillWidth: true
             Layout.leftMargin: 20; Layout.rightMargin: 12
+            Icon { name: fx.tab === "picture" ? "sun" : "audio"; size: 17; color: Theme.accent }
             Text {
                 Layout.fillWidth: true
-                text: qsTr("Effects")
+                Layout.leftMargin: 4
+                text: fx.tab === "picture" ? qsTr("Adjust picture") : qsTr("Sound effects")
                 font.family: Theme.font; font.pixelSize: 16; font.weight: Font.Bold; color: Theme.text
             }
             AppButton { kind: "ghost"; compact: true; iconName: "close"; implicitWidth: 32; Accessible.name: qsTr("Close"); onClicked: fx.close() }
         }
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.leftMargin: 18; Layout.rightMargin: 18; Layout.topMargin: 12
-            implicitHeight: 38; radius: 11
-            color: Theme.tile
-            Row {
-                anchors.fill: parent; anchors.margins: 3
-                Repeater {
-                    model: [["sound", "audio", qsTr("Sound")], ["picture", "sun", qsTr("Picture")]]
-                    AbstractButton {
-                        id: tabBtn
-                        required property var modelData
-                        readonly property bool on: fx.tab === modelData[0]
-                        width: parent.width / 2; height: parent.height
-                        hoverEnabled: true
-                        Accessible.role: Accessible.PageTab
-                        Accessible.name: modelData[2]
-                        onClicked: fx.tab = modelData[0]
-                        background: Rectangle {
-                            radius: 8
-                            color: tabBtn.on ? Theme.card : "transparent"
-                            border.width: tabBtn.on ? 1 : 0; border.color: Theme.line
-                        }
-                        contentItem: Item {
-                            Row {
-                                anchors.centerIn: parent
-                                spacing: 7
-                                Icon { anchors.verticalCenter: parent.verticalCenter; name: tabBtn.modelData[1]; size: 15; color: tabBtn.on ? Theme.accent : Theme.dim }
-                                Text {
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: tabBtn.modelData[2]
-                                    font.family: Theme.font; font.pixelSize: 13; font.weight: tabBtn.on ? Font.DemiBold : Font.Normal
-                                    color: tabBtn.on ? Theme.text : Theme.dim
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
         // ---- Sound: the equalizer
         Flickable {
             visible: fx.tab === "sound"
