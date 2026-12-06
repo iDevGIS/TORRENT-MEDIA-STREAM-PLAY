@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **The right-click tray menu looks like the design** (board 03b): a header with the logo and live speeds,
+  an icon on every row, a tick for sharing, and Quit in red. It was the plain Windows menu before
+  (`TrayMenu.qml`).
+
 ## [1.3.2] - 2026-12-06
 
 ### Added

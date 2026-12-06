@@ -6,7 +6,7 @@ import os
 from . import DISPLAY_NAME
 
 from PySide6.QtCore import QByteArray, QCoreApplication, QMetaObject, QObject, Qt, QTimer, Q_ARG
-from PySide6.QtGui import QAction, QGuiApplication, QIcon, QPainter, QPixmap
+from PySide6.QtGui import QAction, QCursor, QGuiApplication, QIcon, QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QMenu, QSystemTrayIcon
 
@@ -48,7 +48,8 @@ class Tray(QObject):
         self.icon = QSystemTrayIcon(logo_icon(), self)
         self.menu = QMenu()
         self._hint_shown = False
-        self.icon.setContextMenu(self.menu)
+        if window is None:            # no QML window: the plain native menu
+            self.icon.setContextMenu(self.menu)
         self.icon.activated.connect(self._activated)
         self.build()
         backend.langChanged.connect(self.build)
@@ -153,6 +154,22 @@ class Tray(QObject):
         elif reason == QSystemTrayIcon.DoubleClick:
             self._click.stop()
             self.show_window()
+        elif reason == QSystemTrayIcon.Context:
+            self._click.stop()
+            self.show_menu()
+
+    def _area(self, point):
+        screen = QGuiApplication.screenAt(point) or QGuiApplication.primaryScreen()
+        a = screen.availableGeometry()
+        return {"x": a.x(), "y": a.y(), "width": a.width(), "height": a.height()}
+
+    def show_menu(self, pos=None):
+        """The right-click menu, drawn like design board 03b (TrayMenu.qml), at the mouse."""
+        if self.window is None:
+            return
+        p = pos or QCursor.pos()
+        QMetaObject.invokeMethod(self.window, "showTrayMenu", Q_ARG("QVariant", {"x": p.x(), "y": p.y()}),
+                                 Q_ARG("QVariant", self._area(p)))
 
     def _finished(self, name: str):
         self.icon.showMessage(QCoreApplication.translate("Tray","Video downloaded"),

@@ -196,8 +196,9 @@ def main(argv: list[str] | None = None) -> int:
             show_window()
 
         def grab():
-            if os.environ.get("P2PSTREAM_DEV_OPEN") == "traypanel":   # the tray panel is a window of its own
-                window.findChild(QObject, "trayPanel").grabWindow().save(shot)
+            if os.environ.get("P2PSTREAM_DEV_OPEN") in ("traypanel", "traymenu"):   # windows of their own
+                name = "trayPanel" if os.environ["P2PSTREAM_DEV_OPEN"] == "traypanel" else "trayMenu"
+                window.findChild(QObject, name).grabWindow().save(shot)
             elif os.environ.get("P2PSTREAM_SCREENSHOT_WINDOW"):   # render the window itself (not with the player)
                 window.grabWindow().save(shot)
             else:
@@ -219,6 +220,10 @@ def main(argv: list[str] | None = None) -> int:
                 QMetaObject.invokeMethod(obj, "show", Q_ARG("QVariant", dev_video()))
             elif what == "traypanel" and tray is not None:
                 tray.show_panel()
+            elif what == "traymenu" and tray is not None:
+                from PySide6.QtCore import QPoint
+                g = app.primaryScreen().availableGeometry()
+                tray.show_menu(QPoint(g.right() - 200, g.bottom() - 4))
             elif what == "storage":
                 QMetaObject.invokeMethod(window.findChild(QObject, "storage"), "show")
             elif what == "limits":

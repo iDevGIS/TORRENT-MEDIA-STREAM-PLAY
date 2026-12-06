@@ -59,6 +59,8 @@ ApplicationWindow {
     }
     function closeToTray() { if (win.visible) win.close() }
     TrayPanel { id: trayPanel; objectName: "trayPanel"; appWindow: win }
+    function showTrayMenu(pos, area) { trayMenu.showAt(pos, area) }
+    TrayMenu { id: trayMenu; objectName: "trayMenu"; appWindow: win }
     StorageDialog { id: storageDialog; objectName: "storage" }
 
     Loader {

@@ -3,37 +3,37 @@
 <context>
     <name />
     <message>
-        <location filename="../tray.py" line="69" />
+        <location filename="../tray.py" line="70" />
         <source>Open %1</source>
         <translation>%1 열기</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="76" />
+        <location filename="../tray.py" line="77" />
         <source>Open a video…</source>
         <translation>동영상 열기…</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="78" />
+        <location filename="../tray.py" line="79" />
         <source>Open magnet link from clipboard</source>
         <translation>클립보드의 magnet 링크 열기</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="80" />
+        <location filename="../tray.py" line="81" />
         <source>Share videos with peers</source>
         <translation>다른 사람과 동영상 공유</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="84" />
+        <location filename="../tray.py" line="85" />
         <source>Storage…</source>
         <translation>저장 공간…</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="86" />
+        <location filename="../tray.py" line="87" />
         <source>Open downloads folder</source>
         <translation>다운로드 폴더 열기</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="88" />
+        <location filename="../tray.py" line="89" />
         <source>Quit %1</source>
         <translation>%1 종료</translation>
     </message>
@@ -622,32 +622,32 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="75" />
+        <location filename="../qml/Main.qml" line="77" />
         <source>Open a .torrent file</source>
         <translation>.torrent 파일 열기</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="76" />
+        <location filename="../qml/Main.qml" line="78" />
         <source>Torrent files (*.torrent)</source>
         <translation>토렌트 파일 (*.torrent)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="120" />
+        <location filename="../qml/Main.qml" line="122" />
         <source>Drop to open</source>
         <translation>놓아서 열기</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="139" />
+        <location filename="../qml/Main.qml" line="141" />
         <source>Link copied. Anyone with it can watch.</source>
         <translation>링크를 복사했습니다. 링크가 있으면 누구나 볼 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="140" />
+        <location filename="../qml/Main.qml" line="142" />
         <source>Your videos are in the new folder.</source>
         <translation>동영상을 새 폴더로 옮겼습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="126" />
+        <location filename="../qml/Main.qml" line="128" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>.torrent 파일 지원 · 앞부분만 받으면 바로 재생</translation>
     </message>
@@ -1323,34 +1323,87 @@
 <context>
     <name>Tray</name>
     <message>
-        <location filename="../tray.py" line="132" />
+        <location filename="../tray.py" line="133" />
         <source>Sharing paused</source>
         <translation>공유 일시 정지됨</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="134" />
+        <location filename="../tray.py" line="135" />
         <source>↓ %1/s · ↑ %2/s · %3 peers</source>
         <translation>↓ %1/s · ↑ %2/s · 피어 %3개</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="147" />
+        <location filename="../tray.py" line="148" />
         <source>Continue: %1 · %2%</source>
         <translation>이어서 보기: %1 · %2%</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="158" />
+        <location filename="../tray.py" line="175" />
         <source>Video downloaded</source>
         <translation>동영상 다운로드 완료</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="159" />
+        <location filename="../tray.py" line="176" />
         <source>%1 is ready. Sharing it with others.</source>
         <translation>%1 준비 완료. 다른 사람과 공유 중입니다.</translation>
     </message>
     <message>
-        <location filename="../tray.py" line="167" />
+        <location filename="../tray.py" line="184" />
         <source>Still sharing videos in the background. Right-click this icon to quit.</source>
         <translation>백그라운드에서 동영상을 계속 공유 중입니다. 종료하려면 이 아이콘을 오른쪽 클릭하세요.</translation>
+    </message>
+</context>
+<context>
+    <name>TrayMenu</name>
+    <message>
+        <location filename="../qml/TrayMenu.qml" line="63" />
+        <source>Sharing paused</source>
+        <translation>공유 일시 정지됨</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/TrayMenu.qml" line="65" />
+        <source>%n peer(s)</source>
+        <translation><numerusform>피어 %n개</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayMenu.qml" line="70" />
+        <source>Open %1</source>
+        <translation>%1 열기</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayMenu.qml" line="74" />
+        <source>Continue: %1 · %2%</source>
+        <translation>이어서 보기: %1 · %2%</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayMenu.qml" line="77" />
+        <source>Open a video…</source>
+        <translation>동영상 열기…</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayMenu.qml" line="78" />
+        <source>Open magnet link from clipboard</source>
+        <translation>클립보드의 magnet 링크 열기</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayMenu.qml" line="81" />
+        <source>Share videos with peers</source>
+        <translation>다른 사람과 동영상 공유</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayMenu.qml" line="84" />
+        <source>Storage…</source>
+        <translation>저장 공간…</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayMenu.qml" line="85" />
+        <source>Open downloads folder</source>
+        <translation>다운로드 폴더 열기</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayMenu.qml" line="87" />
+        <source>Quit %1</source>
+        <translation>%1 종료</translation>
     </message>
 </context>
 <context>
