@@ -6,11 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-07
+
 ### Fixed
 - **Updates offer the latest version, not the next one.** If the app had already found or downloaded an update, it
   kept offering that one for up to a day even after a newer release came out, so you had to update twice (1.6.2,
   then 1.7.0). Now opening **Version · Updates** always asks GitHub again, and **Restart to update** looks once more
   first: if something newer came out, that is the one downloaded and installed.
+- **Menu ticks always match the setting.** Clicking the row that was already on (Standard upscaling, a speed, a
+  language…) took its tick away while nothing changed, so the menus looked as if a mode could not be picked.
+- The Picture menu says why a choice seems to do nothing: the upscalers only work while a video is enlarged (a 4K
+  video in a smaller window is shrunk, so a note says so), and the RTX rows say **needs HDR** while HDR output is off.
 
 ## [1.7.0] - 2026-12-07
 
@@ -401,7 +407,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.7.1...HEAD
+[1.7.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.2...v1.7.0
 [1.6.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.0...v1.6.1

@@ -14,8 +14,8 @@ StyledMenu {
         model: menu.limitSteps
         StyledMenuItem {
             implicitHeight: 32
-            text: menu.limitName(modelData); checkable: true
-            checked: (backend.totals.downLimit || 0) === modelData
+            text: menu.limitName(modelData); tickable: true
+            ticked: (backend.totals.downLimit || 0) === modelData
             onTriggered: backend.setRateLimits(modelData, backend.totals.upLimit || 0)
         }
     }
@@ -25,8 +25,8 @@ StyledMenu {
         model: menu.limitSteps.concat([-1])
         StyledMenuItem {
             implicitHeight: 32
-            text: menu.limitName(modelData); checkable: true
-            checked: (backend.totals.upLimit || 0) === modelData
+            text: menu.limitName(modelData); tickable: true
+            ticked: (backend.totals.upLimit || 0) === modelData
             onTriggered: backend.setRateLimits(backend.totals.downLimit || 0, modelData)
         }
     }

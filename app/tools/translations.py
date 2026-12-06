@@ -614,6 +614,23 @@ T = {
         'Mã nguồn trên GitHub',
         'Kode sumber di GitHub',
     ),
+    # --- Picture menu: when a mode has nothing to do ------------------------------
+    'This video is shown smaller than it is, so upscaling has nothing to do here. It sharpens videos that are enlarged to fill the screen, like 720p or 1080p on a bigger screen.': (
+        'วิดีโอนี้แสดงเล็กกว่าขนาดจริง การขยายภาพจึงไม่มีอะไรให้ทำ มันจะช่วยให้คมขึ้นเมื่อวิดีโอถูกขยายให้เต็มจอ เช่น 720p หรือ 1080p บนจอที่ใหญ่กว่า',
+        'この動画は元より小さく表示されているため、アップスケーリングは働きません。720p や 1080p を大きな画面いっぱいに拡大するときに鮮明にします。',
+        '이 동영상은 원래보다 작게 표시되고 있어 업스케일링이 할 일이 없습니다. 720p나 1080p를 더 큰 화면에 맞게 키울 때 선명하게 해 줍니다.',
+        '此视频显示得比原尺寸小，所以画面放大在这里不起作用。它会在视频被放大铺满屏幕时（例如在更大的屏幕上播放 720p 或 1080p）让画面更清晰。',
+        'Video này đang hiển thị nhỏ hơn kích thước gốc nên nâng độ phân giải không có tác dụng. Nó làm nét video khi được phóng to cho đầy màn hình, như 720p hay 1080p trên màn hình lớn hơn.',
+        'Video ini ditampilkan lebih kecil dari ukuran aslinya, jadi upscaling tidak berpengaruh di sini. Upscaling menajamkan video yang diperbesar memenuhi layar, seperti 720p atau 1080p di layar yang lebih besar.',
+    ),
+    'needs HDR': (
+        'ต้องเปิด HDR',
+        'HDR が必要',
+        'HDR 필요',
+        '需开启 HDR',
+        'cần HDR',
+        'perlu HDR',
+    ),
     # --- Sound output (audio menu) -----------------------------------------------
     'Sound output': (
         'ส่งเสียงออกทาง',

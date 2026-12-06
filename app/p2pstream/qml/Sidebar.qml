@@ -283,8 +283,8 @@ Item {
                             model: backend.languages
                             StyledMenuItem {
                                 text: modelData.name
-                                checkable: true
-                                checked: modelData.code === backend.lang
+                                tickable: true
+                                ticked: modelData.code === backend.lang
                                 font.family: Theme.font
                                 onTriggered: backend.lang = modelData.code
                             }

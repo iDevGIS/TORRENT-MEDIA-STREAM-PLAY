@@ -1104,8 +1104,8 @@ Item {
             model: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
             StyledMenuItem {
                 text: modelData === 1 ? qsTr("Normal") : modelData + "×"
-                checkable: true
-                checked: Math.abs(video.speed - modelData) < 0.01
+                tickable: true
+                ticked: Math.abs(video.speed - modelData) < 0.01
                 onTriggered: video.speed = modelData
             }
         }
@@ -1113,6 +1113,10 @@ Item {
 
     // Picture quality: upscaler + smooth motion
     property var picInfo: ({})
+    // the upscalers only work while the picture is enlarged: a 2160p video in a 954p window is shrunk, and then
+    // FSR, NIS and AI change nothing you can see (say so in the menu, or the rows look broken)
+    readonly property real picScale: picInfo.videoH && picInfo.videoW
+        ? Math.min(stage.width / picInfo.videoW, stage.height / picInfo.videoH) * Screen.devicePixelRatio : 0
     function openPicture() {
         picInfo = video.pictureInfo()
         player.openMenu(picMenu, picBtn)
@@ -1215,11 +1219,25 @@ Item {
                 readonly property bool installed: backend.upscalers.indexOf(modelData) >= 0
                 iconName: ({ standard: "screen", sharp: "upscale", fsr: "speed", nis: "settings", ai: "sparkle" })[modelData]
                 text: player.upscaleName(modelData)
-                checkable: true
-                checked: backend.upscale === modelData
+                tickable: true
+                ticked: backend.upscale === modelData
                 enabled: installed
                 hint: installed ? "" : qsTr("not installed")
                 onTriggered: backend.upscale = modelData
+            }
+        }
+        Item {      // (a wrapper: a wrapped Text sizing itself by its own visibility loops on height)
+            visible: player.picScale > 0 && player.picScale <= 1.0
+            width: 340
+            height: visible ? shrunkNote.implicitHeight : 0
+            Text {
+                id: shrunkNote
+                width: parent.width
+                leftPadding: 10; rightPadding: 10; topPadding: 2; bottomPadding: 6
+                wrapMode: Text.Wrap
+                font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
+                lineHeight: 1.25
+                text: qsTr("This video is shown smaller than it is, so upscaling has nothing to do here. It sharpens videos that are enlarged to fill the screen, like 720p or 1080p on a bigger screen.")
             }
         }
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
@@ -1227,8 +1245,8 @@ Item {
             iconName: "info"
             text: qsTr("Video info")
             hint: "V"
-            checkable: true
-            checked: player.videoPanel
+            tickable: true
+            ticked: player.videoPanel
             onTriggered: player.videoPanel = !player.videoPanel
         }
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
@@ -1237,25 +1255,25 @@ Item {
             iconName: "hdr"
             text: qsTr("HDR output")
             hint: "H"
-            checkable: true
-            checked: backend.hdrOutput
+            tickable: true
+            ticked: backend.hdrOutput
             onTriggered: backend.hdrOutput = !backend.hdrOutput
         }
         StyledMenuItem {
             iconName: "chip"
             text: qsTr("RTX Video Super Resolution")
-            hint: video.rtxGpu ? "" : qsTr("needs an RTX card")
-            checkable: true
-            checked: backend.rtxUpscale
+            hint: !video.rtxGpu ? qsTr("needs an RTX card") : !backend.hdrOutput ? qsTr("needs HDR") : ""
+            tickable: true
+            ticked: backend.rtxUpscale
             enabled: !!video.rtxGpu && backend.hdrOutput
             onTriggered: backend.rtxUpscale = !backend.rtxUpscale
         }
         StyledMenuItem {
             iconName: "hdrBoost"
             text: qsTr("RTX Video HDR")
-            hint: video.rtxGpu ? qsTr("SDR to HDR") : qsTr("needs an RTX card")
-            checkable: true
-            checked: backend.rtxHdr
+            hint: !video.rtxGpu ? qsTr("needs an RTX card") : !backend.hdrOutput ? qsTr("needs HDR") : qsTr("SDR to HDR")
+            tickable: true
+            ticked: backend.rtxHdr
             enabled: !!video.rtxGpu && backend.hdrOutput
             onTriggered: backend.rtxHdr = !backend.rtxHdr
         }
@@ -1273,8 +1291,8 @@ Item {
             iconName: "motion"
             text: qsTr("Smooth motion")
             hint: player.picInfo.hz ? Math.round(player.picInfo.hz) + " Hz" : ""
-            checkable: true
-            checked: backend.smoothMotion
+            tickable: true
+            ticked: backend.smoothMotion
             onTriggered: backend.smoothMotion = !backend.smoothMotion
         }
         Text {
@@ -1294,8 +1312,8 @@ Item {
         width: 280
         StyledMenuItem {
             text: qsTr("Off")
-            checkable: true
-            checked: player.selectedTrack("sub") === null
+            tickable: true
+            ticked: player.selectedTrack("sub") === null
             onTriggered: video.setTrack("sub", false)
         }
         // Instantiator, not Repeater: tracks arrive after the menu is built, and a Repeater's late items
@@ -1305,8 +1323,8 @@ Item {
             delegate: StyledMenuItem {
                 required property var modelData
                 text: player.trackName(modelData)
-                checkable: true
-                checked: modelData.selected
+                tickable: true
+                ticked: modelData.selected
                 onTriggered: video.setTrack("sub", modelData.id)
             }
             onObjectAdded: (index, object) => subMenu.insertItem(index + 1, object)     // after "Off"
@@ -1330,8 +1348,8 @@ Item {
             delegate: StyledMenuItem {
                 required property var modelData
                 text: player.trackName(modelData)
-                checkable: true
-                checked: modelData.selected
+                tickable: true
+                ticked: modelData.selected
                 onTriggered: video.setTrack("audio", modelData.id)
             }
             onObjectAdded: (index, object) => audioMenu.insertItem(index, object)
@@ -1352,8 +1370,8 @@ Item {
                 required property var modelData
                 text: modelData[1]
                 hint: modelData[2]
-                checkable: true
-                checked: backend.autoVolume === modelData[0]
+                tickable: true
+                ticked: backend.autoVolume === modelData[0]
                 onTriggered: backend.autoVolume = modelData[0]
             }
         }
@@ -1369,8 +1387,8 @@ Item {
                                                   && video.audioDeviceUsed === "auto"
                 text: modelData.id === "auto" ? qsTr("System default") : modelData.name
                 hint: unplugged ? qsTr("your pick is unplugged") : ""
-                checkable: true
-                checked: video.audioDeviceUsed === modelData.id
+                tickable: true
+                ticked: video.audioDeviceUsed === modelData.id
                 onTriggered: backend.audioDevice = modelData.id
             }
             onObjectAdded: (index, object) => audioMenu.addItem(object)
