@@ -49,7 +49,7 @@ being shared (until you pause or remove it, or quit the app):
 
 - **Peers** (other computers in the same swarm) connect to you directly. They see your IP address, the video
   you are downloading or sharing, which parts of it you have, and the app's name and version
-  (for example `P2P Stream Play/1.2.1`).
+  (for example `P2P Stream Play/1.3.0`).
 - **Trackers** named in the torrent, if any, receive your IP address, your port and the video's ID (the info-hash),
   plus how much you have downloaded and uploaded.
 - **The DHT** (a shared, public directory of peers) records that your IP address has this video.
