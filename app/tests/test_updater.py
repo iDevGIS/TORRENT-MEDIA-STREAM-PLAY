@@ -137,13 +137,14 @@ def test_updater_finds_downloads_and_hands_over_setup(github, tmp_path, monkeypa
     _wait(app, lambda: up.state != "checking")
     assert up.state == "available" and up.version == "9.0.0" and found == ["9.0.0"]
     up.check()
-    _wait(app, lambda: up.state != "checking")
-    assert found == ["9.0.0"]                    # one balloon per version
+    _wait(app, lambda: not up.busy)              # from "available" the check is quiet: the offer stays up
+    assert up.state == "available" and found == ["9.0.0"]     # one balloon per version
 
     up.download()
     _wait(app, lambda: up.state != "downloading")
     assert up.state == "ready" and up.done == len(BLOB)
-    up.install()
+    up.install()                                 # one last look at GitHub, then the Setup
+    _wait(app, lambda: setup)
     assert len(setup) == 1 and open(setup[0], "rb").read() == BLOB
 
     # the next start cleans up the downloaded Setup
@@ -153,7 +154,7 @@ def test_updater_finds_downloads_and_hands_over_setup(github, tmp_path, monkeypa
     # nothing newer
     github["release"]["tag_name"] = "v" + __version__
     up.check()
-    _wait(app, lambda: up.state != "checking")
+    _wait(app, lambda: not up.busy)
     assert up.state == "latest" and up.lastCheck > 0
 
     # "What's new" shows once, after an update, never on the first start
@@ -162,3 +163,56 @@ def test_updater_finds_downloads_and_hands_over_setup(github, tmp_path, monkeypa
     settings.setValue("lastVersion", "0.9.0")
     assert up.takeUpdatedFrom() == "0.9.0"
     assert up.takeUpdatedFrom() == ""
+
+
+def _release(github, version):
+    """Make the fake GitHub's latest release `version`, with a Setup named after it."""
+    name = f"TORRENT-MEDIA-STREAM-PLAY-{version}-windows-x64-setup.exe"
+    github["release"]["tag_name"] = "v" + version
+    github["release"]["assets"][1]["name"] = name
+    return name
+
+
+def test_updater_offers_the_latest_not_the_next(github, tmp_path, monkeypatch):
+    """1.6.2 found (or downloaded), then 1.7.0 comes out: the app must offer 1.7.0, not install 1.6.2 first and
+    1.7.0 after it (an older offer used to stay up until a day had passed)."""
+    app = QCoreApplication.instance() or QCoreApplication([])
+    monkeypatch.setenv("P2PSTREAM_UPDATE_URL", github["url"])
+    monkeypatch.setattr(updater, "installed_dir", lambda: str(tmp_path / "app"))
+    settings = QSettings(str(tmp_path / "settings.ini"), QSettings.IniFormat)
+    up = updater.Updater(settings, str(tmp_path / "data"))
+    setup = []
+    up.installRequested.connect(setup.append)
+
+    _release(github, "9.0.0")
+    up.check()
+    _wait(app, lambda: not up.busy)
+    assert up.state == "available" and up.version == "9.0.0"
+
+    # a newer release while the older one is offered: checking again (opening Updates, the daily check) moves on
+    _release(github, "9.1.0")
+    up.check()
+    _wait(app, lambda: not up.busy)
+    assert up.state == "available" and up.version == "9.1.0"
+
+    up.download()
+    _wait(app, lambda: not up.busy)
+    assert up.state == "ready"
+    old = os.path.join(tmp_path, "data", "updates", "TORRENT-MEDIA-STREAM-PLAY-9.1.0-windows-x64-setup.exe")
+    assert os.path.isfile(old)
+
+    # downloaded, and a newer one comes out before "Restart to update": the newer one is fetched, not installed blind
+    new = _release(github, "9.2.0")
+    up.install()
+    _wait(app, lambda: up.state == "ready" and up.version == "9.2.0" and not up.busy)
+    assert setup == [] and not os.path.exists(old)
+    up.install()
+    _wait(app, lambda: setup)
+    assert os.path.basename(setup[0]) == new
+
+    # offline at "Restart to update": install what was downloaded
+    setup.clear()
+    up.url = up.url.replace("/latest", "/gone")
+    up.install()
+    _wait(app, lambda: setup)
+    assert os.path.basename(setup[0]) == new and up.state == "ready"

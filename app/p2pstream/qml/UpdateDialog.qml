@@ -12,7 +12,8 @@ Dialog {
 
     function showUpdates() {
         mode = "updates"
-        if (st === "idle" || st === "latest" || st === "error") updater.check()
+        // always ask GitHub again: an offer found earlier may be older than the latest release by now
+        if (st !== "checking" && st !== "downloading") updater.check()
         open()
     }
     function showWhatsNew(since) {
@@ -131,6 +132,7 @@ Dialog {
                     AppButton {
                         visible: dlg.st !== "checking"
                         kind: dlg.st === "available" || dlg.st === "ready" ? "primary" : "soft"
+                        enabled: !updater.busy || dlg.st === "downloading"     // a quiet check runs
                         compact: true
                         iconName: dlg.st === "available" ? (updater.canInstall ? "down" : "external") : dlg.st === "ready" ? "update" : dlg.st === "downloading" ? "close" : "update"
                         text: dlg.st === "available" ? (updater.canInstall ? qsTr("Update now") : qsTr("Get it on GitHub"))

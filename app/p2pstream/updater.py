@@ -224,6 +224,8 @@ class Updater(QObject):
         self._done = 0.0
         self._total = 0.0
         self._file = ""
+        self._file_version = ""   # the version of the downloaded Setup in _file
+        self._install_after = False   # "Restart to update" pressed: install once the last look at GitHub is done
         self._cancel = False
         self._closed = False      # set at quit: a thread still running must not signal a deleted object
         self._busy = False
@@ -292,13 +294,18 @@ class Updater(QObject):
 
     autoCheck = Property(bool, _get_auto, _set_auto, notify=changed)
 
+    @Property(bool, notify=changed)
+    def busy(self):
+        """A check or download is running (a check from "available" / "ready" keeps that state while it runs)."""
+        return self._busy
+
     @Property(float, notify=changed)
     def lastCheck(self):
         return float(self.settings.value("lastUpdateCheck", 0) or 0)
 
     # -- actions
     def _maybe_check(self):
-        if self.autoCheck and not self._busy and self._state not in ("downloading", "ready") \
+        if self.autoCheck and not self._busy and self._state != "downloading" \
                 and time.time() - self.lastCheck >= CHECK_EVERY - 600:
             self.check()
 
@@ -334,9 +341,15 @@ class Updater(QObject):
 
     @Slot()
     def check(self):
+        """Ask GitHub for the latest release. From "available" or "ready" the check is quiet: the offer stays up
+        while it runs, and moves on to a newer release if one came out since (never offer the next one but one)."""
         if self._busy:
             return
-        self._set("checking")
+        if self._state in ("available", "ready"):
+            self._busy = True
+            self.changed.emit()
+        else:
+            self._set("checking")
         self._run("check", lambda: latest(self.url))
 
     @Slot()
@@ -370,9 +383,16 @@ class Updater(QObject):
 
     @Slot()
     def install(self):
-        if self._state == "ready" and self._file:
-            log.info("update: installing %s", self._file)
-            self.installRequested.emit(self._file)
+        """Restart to update: one last look at GitHub first, so a release that came out after the download is the
+        one installed (it is downloaded, then "Restart to update" again). Offline: install what was downloaded."""
+        if self._state != "ready" or not self._file:
+            return
+        self._install_after = True
+        self.check()
+
+    def _hand_over(self):
+        log.info("update: installing %s", self._file)
+        self.installRequested.emit(self._file)
 
     @Slot()
     def openPage(self):
@@ -402,15 +422,30 @@ class Updater(QObject):
     def _on_finished(self, kind, result):
         self._busy = False
         if kind == "check":
+            install, self._install_after = self._install_after, False
             if isinstance(result, UpdateError):
                 log.info("update check failed: %s", result)
+                if self._state in ("available", "ready"):    # a quiet check: keep the offer
+                    self.changed.emit()
+                    if install and self._state == "ready":
+                        self._hand_over()
+                    return
                 self._set("error", result.code)
                 return
             self.settings.setValue("lastUpdateCheck", time.time())
             self._release = result
             if not is_newer(result["version"], __version__):
+                self._drop_file()
                 self._set("latest")
                 return
+            if self._state == "ready" and self._file and self._file_version == result["version"]:
+                self.changed.emit()                          # what was downloaded is still the latest
+                if install:
+                    self._hand_over()
+                return
+            self._drop_file()                                # a newer release than the one downloaded
+            if install:
+                log.info("update: %s came out since the download, getting it instead", result["version"])
             if self.canInstall and not result.get("asset"):
                 self._set("error", "no_asset")
                 return
@@ -419,6 +454,8 @@ class Updater(QObject):
             if str(self.settings.value("notifiedVersion", "")) != result["version"]:
                 self.settings.setValue("notifiedVersion", result["version"])
                 self.found.emit(result["version"])
+            if install:
+                self.download()
         elif kind == "download":
             if isinstance(result, UpdateError):
                 log.info("update download failed: %s", result)
@@ -428,4 +465,11 @@ class Updater(QObject):
                     self._set("error", result.code)
                 return
             self._file = result
+            self._file_version = self._release.get("version", "")
             self._set("ready")
+
+    def _drop_file(self):
+        """Forget (and delete) a downloaded Setup that is no longer the one to install."""
+        if self._file:
+            _remove(self._file)
+        self._file, self._file_version = "", ""

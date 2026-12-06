@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- **Updates offer the latest version, not the next one.** If the app had already found or downloaded an update, it
+  kept offering that one for up to a day even after a newer release came out, so you had to update twice (1.6.2,
+  then 1.7.0). Now opening **Version · Updates** always asks GitHub again, and **Restart to update** looks once more
+  first: if something newer came out, that is the one downloaded and installed.
+
 ## [1.7.0] - 2026-12-07
 
 ### Added

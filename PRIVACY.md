@@ -85,7 +85,9 @@ one-time address. It cannot be reached from other computers.
 - Only when you choose **Update now** does it download the new Setup file from GitHub. It is checked against the size and
   SHA-256 that GitHub lists for it, then run when you choose **Restart to update**.
   [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to these requests.
-- **Check now** in the same place does one check by hand, even with the daily check turned off.
+- **Check now** in the same place does one check by hand, even with the daily check turned off. Opening
+  **Version · Updates** and choosing **Restart to update** also ask GitHub once more (the same request), so that a
+  release that came out in the meantime is the one you get.
 
 If you do not want your IP address to be seen by others, use a VPN, or do not use BitTorrent.
 

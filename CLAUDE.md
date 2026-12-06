@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 36 passed
+python -m pytest -q              # must print 37 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -121,6 +121,11 @@ once a day (setting `checkUpdates`, on by default). PRIVACY.md describes exactly
 - A release needs its `-windows-x64-setup.exe` asset: the app downloads it, checks the SHA-256 GitHub lists for it
   (`digest`) and its size, and on **Restart to update** quits, lets go of the mutex, then runs it with
   `/SILENT … /relaunch=1`. `installer.iss` starts the app again only when it sees `/relaunch=1`.
+- **Always offer the latest, never the next one.** A check from "available" or "ready" is quiet (`Updater.busy`,
+  the offer stays up) and moves on to a newer release, deleting a Setup downloaded for an older one. Opening the
+  Updates dialog checks again in every state but checking/downloading, the daily check runs in "ready" too, and
+  **Restart to update** looks once more first (offline: installs what it has). An offer that never re-checked made
+  people install 1.6.2 and then 1.7.0. `test_updater_offers_the_latest_not_the_next`.
 - Only an installed copy (`unins000.exe` next to the exe) updates itself. Portable and dev runs open the release page.
 - The release body is shown as the notes, cut at `## Download`. **What's new** after an update reads the bundled
   `CHANGELOG.md` (added to the exe in `p2pstream.spec`), so every release needs its CHANGELOG section.
