@@ -90,6 +90,40 @@ Window {
                 IconTile { iconName: "external"; tip: qsTr("Open %1").arg(appName); onClicked: panel.openApp() }
             }
 
+            // -- a new version (only while one is found, downloading or ready): opens the Updates dialog
+            AbstractButton {
+                id: upd
+                readonly property string st: updater.state
+                visible: st === "available" || st === "downloading" || st === "ready"
+                Layout.fillWidth: true
+                Layout.leftMargin: 16; Layout.rightMargin: 16; Layout.bottomMargin: 12
+                implicitHeight: 46
+                hoverEnabled: true
+                onClicked: { panel.hide(); backend.requestShow(); panel.appWindow.openUpdates() }
+                background: Rectangle {
+                    radius: 12
+                    color: upd.hovered ? Qt.lighter(Theme.accentSoft, Theme.dark ? 1.15 : 0.98) : Theme.accentSoft
+                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, upd.hovered ? 0.7 : 0.35)
+                }
+                contentItem: RowLayout {
+                    spacing: 10
+                    Icon { Layout.leftMargin: 12; name: upd.st === "ready" ? "sparkle" : "update"; size: 16; color: Theme.accent }
+                    Text {
+                        Layout.fillWidth: true
+                        text: upd.st === "ready" ? qsTr("Restart to update")
+                            : upd.st === "downloading" ? qsTr("Downloading %1%").arg(Math.floor(100 * updater.done / Math.max(1, updater.total)))
+                            : qsTr("Version %1 is available").arg(updater.version)
+                        elide: Text.ElideRight
+                        font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                    }
+                    Text {
+                        Layout.rightMargin: 12
+                        text: upd.st === "available" ? qsTr("Update now") : qsTr("Open")
+                        font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.accent
+                    }
+                }
+            }
+
             // -- speeds ----------------------------------------------------------------------
             RowLayout {
                 Layout.fillWidth: true

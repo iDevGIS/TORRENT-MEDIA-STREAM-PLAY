@@ -1477,102 +1477,127 @@
         <translation>Mở %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="98" />
+        <location filename="../qml/TrayPanel.qml" line="113" />
+        <source>Restart to update</source>
+        <translation>Khởi động lại để cập nhật</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="114" />
+        <source>Downloading %1%</source>
+        <translation>Đang tải %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="115" />
+        <source>Version %1 is available</source>
+        <translation>Đã có phiên bản %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="121" />
+        <source>Update now</source>
+        <translation>Cập nhật ngay</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="121" />
+        <source>Open</source>
+        <translation>Mở</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="132" />
         <source>Down</source>
         <translation>Tải xuống</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="99" />
+        <location filename="../qml/TrayPanel.qml" line="133" />
         <source>Up</source>
         <translation>Tải lên</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="100" />
+        <location filename="../qml/TrayPanel.qml" line="134" />
         <source>Peers</source>
         <translation>Peer kết nối</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="108" />
+        <location filename="../qml/TrayPanel.qml" line="142" />
         <source>Open video</source>
         <translation>Mở video</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="110" />
+        <location filename="../qml/TrayPanel.qml" line="144" />
         <source>Paste link</source>
         <translation>Dán liên kết</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="113" />
+        <location filename="../qml/TrayPanel.qml" line="147" />
         <source>Folder</source>
         <translation>Thư mục</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="114" />
+        <location filename="../qml/TrayPanel.qml" line="148" />
         <source>Storage</source>
         <translation>Lưu trữ</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="118" />
+        <location filename="../qml/TrayPanel.qml" line="152" />
         <source>Downloading</source>
         <translation>Đang tải</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="141" />
+        <location filename="../qml/TrayPanel.qml" line="175" />
         <source>Storage limit reached</source>
         <translation>Đã chạm giới hạn dung lượng</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="142" />
+        <location filename="../qml/TrayPanel.qml" line="176" />
         <source>Episode %1 of %2</source>
         <translation>Tập %1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="150" />
+        <location filename="../qml/TrayPanel.qml" line="184" />
         <source>Watch</source>
         <translation>Xem</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="157" />
+        <location filename="../qml/TrayPanel.qml" line="191" />
         <source>Sharing with peers</source>
         <translation>Đang chia sẻ cho máy khác</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayPanel.qml" line="157" />
+        <location filename="../qml/TrayPanel.qml" line="191" />
         <source>%n video(s)</source>
         <translation><numerusform>%n video</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="172" />
+        <location filename="../qml/TrayPanel.qml" line="206" />
         <source>Shared %1</source>
         <translation>Đã chia sẻ %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayPanel.qml" line="172" />
+        <location filename="../qml/TrayPanel.qml" line="206" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="184" />
+        <location filename="../qml/TrayPanel.qml" line="218" />
         <source>No videos yet. Open a magnet link or a .torrent file to start.</source>
         <translation>Chưa có video. Hãy mở liên kết magnet hoặc tệp .torrent để bắt đầu.</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="206" />
+        <location filename="../qml/TrayPanel.qml" line="240" />
         <source>Resume sharing</source>
         <translation>Tiếp tục chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="206" />
+        <location filename="../qml/TrayPanel.qml" line="240" />
         <source>Pause sharing</source>
         <translation>Tạm dừng chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="210" />
+        <location filename="../qml/TrayPanel.qml" line="244" />
         <source>Help</source>
         <translation>Trợ giúp</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="215" />
+        <location filename="../qml/TrayPanel.qml" line="249" />
         <source>Close to tray</source>
         <translation>Thu nhỏ xuống khay</translation>
     </message>

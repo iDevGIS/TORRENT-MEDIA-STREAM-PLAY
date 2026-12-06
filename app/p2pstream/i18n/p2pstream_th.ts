@@ -1477,102 +1477,127 @@
         <translation>เปิด %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="98" />
+        <location filename="../qml/TrayPanel.qml" line="113" />
+        <source>Restart to update</source>
+        <translation>รีสตาร์ตเพื่ออัปเดต</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="114" />
+        <source>Downloading %1%</source>
+        <translation>กำลังโหลด %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="115" />
+        <source>Version %1 is available</source>
+        <translation>เวอร์ชัน %1 มาแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="121" />
+        <source>Update now</source>
+        <translation>อัปเดตเลย</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="121" />
+        <source>Open</source>
+        <translation>เปิด</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="132" />
         <source>Down</source>
         <translation>ดาวน์โหลด</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="99" />
+        <location filename="../qml/TrayPanel.qml" line="133" />
         <source>Up</source>
         <translation>อัปโหลด</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="100" />
+        <location filename="../qml/TrayPanel.qml" line="134" />
         <source>Peers</source>
         <translation>เครื่องที่เชื่อมต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="108" />
+        <location filename="../qml/TrayPanel.qml" line="142" />
         <source>Open video</source>
         <translation>เปิดวิดีโอ</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="110" />
+        <location filename="../qml/TrayPanel.qml" line="144" />
         <source>Paste link</source>
         <translation>วางลิงก์</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="113" />
+        <location filename="../qml/TrayPanel.qml" line="147" />
         <source>Folder</source>
         <translation>โฟลเดอร์</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="114" />
+        <location filename="../qml/TrayPanel.qml" line="148" />
         <source>Storage</source>
         <translation>พื้นที่จัดเก็บ</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="118" />
+        <location filename="../qml/TrayPanel.qml" line="152" />
         <source>Downloading</source>
         <translation>กำลังโหลด</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="141" />
+        <location filename="../qml/TrayPanel.qml" line="175" />
         <source>Storage limit reached</source>
         <translation>พื้นที่เต็มขีดจำกัดแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="142" />
+        <location filename="../qml/TrayPanel.qml" line="176" />
         <source>Episode %1 of %2</source>
         <translation>ตอนที่ %1 จาก %2</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="150" />
+        <location filename="../qml/TrayPanel.qml" line="184" />
         <source>Watch</source>
         <translation>ดู</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="157" />
+        <location filename="../qml/TrayPanel.qml" line="191" />
         <source>Sharing with peers</source>
         <translation>แชร์ให้เครื่องอื่น</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayPanel.qml" line="157" />
+        <location filename="../qml/TrayPanel.qml" line="191" />
         <source>%n video(s)</source>
         <translation><numerusform>%n เรื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="172" />
+        <location filename="../qml/TrayPanel.qml" line="206" />
         <source>Shared %1</source>
         <translation>แชร์ไปแล้ว %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayPanel.qml" line="172" />
+        <location filename="../qml/TrayPanel.qml" line="206" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n เครื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="184" />
+        <location filename="../qml/TrayPanel.qml" line="218" />
         <source>No videos yet. Open a magnet link or a .torrent file to start.</source>
         <translation>ยังไม่มีวิดีโอ เปิดลิงก์ magnet หรือไฟล์ .torrent เพื่อเริ่ม</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="206" />
+        <location filename="../qml/TrayPanel.qml" line="240" />
         <source>Resume sharing</source>
         <translation>แชร์ต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="206" />
+        <location filename="../qml/TrayPanel.qml" line="240" />
         <source>Pause sharing</source>
         <translation>หยุดแชร์ชั่วคราว</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="210" />
+        <location filename="../qml/TrayPanel.qml" line="244" />
         <source>Help</source>
         <translation>วิธีใช้</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="215" />
+        <location filename="../qml/TrayPanel.qml" line="249" />
         <source>Close to tray</source>
         <translation>ซ่อนไว้ที่ถาดระบบ</translation>
     </message>

@@ -195,6 +195,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if not os.environ.get("P2PSTREAM_SCREENSHOT"):
         updater.start()     # checks GitHub soon after start and once a day, unless turned off
+    elif os.environ.get("P2PSTREAM_UPDATE_URL"):
+        updater.check()     # dev aid: a screenshot with "a new version is available" (fake release)
     if os.environ.get("P2PSTREAM_DEV_UPDATE") and os.environ.get("P2PSTREAM_UPDATE_URL"):
         # dev aid (end-to-end update test against a fake release): check now, then press Update and Restart
         def dev_update():

@@ -1477,102 +1477,127 @@
         <translation>Open %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="98" />
+        <location filename="../qml/TrayPanel.qml" line="113" />
+        <source>Restart to update</source>
+        <translation>Restart to update</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="114" />
+        <source>Downloading %1%</source>
+        <translation>Downloading %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="115" />
+        <source>Version %1 is available</source>
+        <translation>Version %1 is available</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="121" />
+        <source>Update now</source>
+        <translation>Update now</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="121" />
+        <source>Open</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="132" />
         <source>Down</source>
         <translation>Down</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="99" />
+        <location filename="../qml/TrayPanel.qml" line="133" />
         <source>Up</source>
         <translation>Up</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="100" />
+        <location filename="../qml/TrayPanel.qml" line="134" />
         <source>Peers</source>
         <translation>Peers</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="108" />
+        <location filename="../qml/TrayPanel.qml" line="142" />
         <source>Open video</source>
         <translation>Open video</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="110" />
+        <location filename="../qml/TrayPanel.qml" line="144" />
         <source>Paste link</source>
         <translation>Paste link</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="113" />
+        <location filename="../qml/TrayPanel.qml" line="147" />
         <source>Folder</source>
         <translation>Folder</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="114" />
+        <location filename="../qml/TrayPanel.qml" line="148" />
         <source>Storage</source>
         <translation>Storage</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="118" />
+        <location filename="../qml/TrayPanel.qml" line="152" />
         <source>Downloading</source>
         <translation>Downloading</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="141" />
+        <location filename="../qml/TrayPanel.qml" line="175" />
         <source>Storage limit reached</source>
         <translation>Storage limit reached</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="142" />
+        <location filename="../qml/TrayPanel.qml" line="176" />
         <source>Episode %1 of %2</source>
         <translation>Episode %1 of %2</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="150" />
+        <location filename="../qml/TrayPanel.qml" line="184" />
         <source>Watch</source>
         <translation>Watch</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="157" />
+        <location filename="../qml/TrayPanel.qml" line="191" />
         <source>Sharing with peers</source>
         <translation>Sharing with peers</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayPanel.qml" line="157" />
+        <location filename="../qml/TrayPanel.qml" line="191" />
         <source>%n video(s)</source>
         <translation><numerusform>%n video</numerusform><numerusform>%n videos</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="172" />
+        <location filename="../qml/TrayPanel.qml" line="206" />
         <source>Shared %1</source>
         <translation>Shared %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayPanel.qml" line="172" />
+        <location filename="../qml/TrayPanel.qml" line="206" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform><numerusform>%n peers</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="184" />
+        <location filename="../qml/TrayPanel.qml" line="218" />
         <source>No videos yet. Open a magnet link or a .torrent file to start.</source>
         <translation>No videos yet. Open a magnet link or a .torrent file to start.</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="206" />
+        <location filename="../qml/TrayPanel.qml" line="240" />
         <source>Resume sharing</source>
         <translation>Resume sharing</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="206" />
+        <location filename="../qml/TrayPanel.qml" line="240" />
         <source>Pause sharing</source>
         <translation>Pause sharing</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="210" />
+        <location filename="../qml/TrayPanel.qml" line="244" />
         <source>Help</source>
         <translation>Help</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="215" />
+        <location filename="../qml/TrayPanel.qml" line="249" />
         <source>Close to tray</source>
         <translation>Close to tray</translation>
     </message>

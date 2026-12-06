@@ -1477,102 +1477,127 @@
         <translation>%1 열기</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="98" />
+        <location filename="../qml/TrayPanel.qml" line="113" />
+        <source>Restart to update</source>
+        <translation>다시 시작하여 업데이트</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="114" />
+        <source>Downloading %1%</source>
+        <translation>다운로드 중 %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="115" />
+        <source>Version %1 is available</source>
+        <translation>버전 %1을(를) 사용할 수 있습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="121" />
+        <source>Update now</source>
+        <translation>지금 업데이트</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="121" />
+        <source>Open</source>
+        <translation>열기</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="132" />
         <source>Down</source>
         <translation>다운</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="99" />
+        <location filename="../qml/TrayPanel.qml" line="133" />
         <source>Up</source>
         <translation>업</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="100" />
+        <location filename="../qml/TrayPanel.qml" line="134" />
         <source>Peers</source>
         <translation>연결된 피어</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="108" />
+        <location filename="../qml/TrayPanel.qml" line="142" />
         <source>Open video</source>
         <translation>동영상 열기</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="110" />
+        <location filename="../qml/TrayPanel.qml" line="144" />
         <source>Paste link</source>
         <translation>링크 붙여넣기</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="113" />
+        <location filename="../qml/TrayPanel.qml" line="147" />
         <source>Folder</source>
         <translation>폴더</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="114" />
+        <location filename="../qml/TrayPanel.qml" line="148" />
         <source>Storage</source>
         <translation>저장 공간</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="118" />
+        <location filename="../qml/TrayPanel.qml" line="152" />
         <source>Downloading</source>
         <translation>다운로드 중</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="141" />
+        <location filename="../qml/TrayPanel.qml" line="175" />
         <source>Storage limit reached</source>
         <translation>용량 제한에 도달했습니다</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="142" />
+        <location filename="../qml/TrayPanel.qml" line="176" />
         <source>Episode %1 of %2</source>
         <translation>%2화 중 %1화</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="150" />
+        <location filename="../qml/TrayPanel.qml" line="184" />
         <source>Watch</source>
         <translation>보기</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="157" />
+        <location filename="../qml/TrayPanel.qml" line="191" />
         <source>Sharing with peers</source>
         <translation>다른 사람과 공유 중</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayPanel.qml" line="157" />
+        <location filename="../qml/TrayPanel.qml" line="191" />
         <source>%n video(s)</source>
         <translation><numerusform>%n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="172" />
+        <location filename="../qml/TrayPanel.qml" line="206" />
         <source>Shared %1</source>
         <translation>%1 공유함</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayPanel.qml" line="172" />
+        <location filename="../qml/TrayPanel.qml" line="206" />
         <source>%n peer(s)</source>
         <translation><numerusform>피어 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="184" />
+        <location filename="../qml/TrayPanel.qml" line="218" />
         <source>No videos yet. Open a magnet link or a .torrent file to start.</source>
         <translation>아직 동영상이 없습니다. magnet 링크나 .torrent 파일을 여세요.</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="206" />
+        <location filename="../qml/TrayPanel.qml" line="240" />
         <source>Resume sharing</source>
         <translation>공유 재개</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="206" />
+        <location filename="../qml/TrayPanel.qml" line="240" />
         <source>Pause sharing</source>
         <translation>공유 일시 정지</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="210" />
+        <location filename="../qml/TrayPanel.qml" line="244" />
         <source>Help</source>
         <translation>도움말</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="215" />
+        <location filename="../qml/TrayPanel.qml" line="249" />
         <source>Close to tray</source>
         <translation>트레이로 닫기</translation>
     </message>

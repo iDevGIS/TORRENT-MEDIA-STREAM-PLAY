@@ -1477,102 +1477,127 @@
         <translation>Buka %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="98" />
+        <location filename="../qml/TrayPanel.qml" line="113" />
+        <source>Restart to update</source>
+        <translation>Mulai ulang untuk memperbarui</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="114" />
+        <source>Downloading %1%</source>
+        <translation>Mengunduh %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="115" />
+        <source>Version %1 is available</source>
+        <translation>Versi %1 tersedia</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="121" />
+        <source>Update now</source>
+        <translation>Perbarui sekarang</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="121" />
+        <source>Open</source>
+        <translation>Buka</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayPanel.qml" line="132" />
         <source>Down</source>
         <translation>Unduh</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="99" />
+        <location filename="../qml/TrayPanel.qml" line="133" />
         <source>Up</source>
         <translation>Unggah</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="100" />
+        <location filename="../qml/TrayPanel.qml" line="134" />
         <source>Peers</source>
         <translation>Peer terhubung</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="108" />
+        <location filename="../qml/TrayPanel.qml" line="142" />
         <source>Open video</source>
         <translation>Buka video</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="110" />
+        <location filename="../qml/TrayPanel.qml" line="144" />
         <source>Paste link</source>
         <translation>Tempel tautan</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="113" />
+        <location filename="../qml/TrayPanel.qml" line="147" />
         <source>Folder</source>
         <translation>Folder</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="114" />
+        <location filename="../qml/TrayPanel.qml" line="148" />
         <source>Storage</source>
         <translation>Penyimpanan</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="118" />
+        <location filename="../qml/TrayPanel.qml" line="152" />
         <source>Downloading</source>
         <translation>Sedang diunduh</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="141" />
+        <location filename="../qml/TrayPanel.qml" line="175" />
         <source>Storage limit reached</source>
         <translation>Batas ruang tercapai</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="142" />
+        <location filename="../qml/TrayPanel.qml" line="176" />
         <source>Episode %1 of %2</source>
         <translation>Episode %1 dari %2</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="150" />
+        <location filename="../qml/TrayPanel.qml" line="184" />
         <source>Watch</source>
         <translation>Tonton</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="157" />
+        <location filename="../qml/TrayPanel.qml" line="191" />
         <source>Sharing with peers</source>
         <translation>Dibagikan ke peer</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayPanel.qml" line="157" />
+        <location filename="../qml/TrayPanel.qml" line="191" />
         <source>%n video(s)</source>
         <translation><numerusform>%n video</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="172" />
+        <location filename="../qml/TrayPanel.qml" line="206" />
         <source>Shared %1</source>
         <translation>Dibagikan %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayPanel.qml" line="172" />
+        <location filename="../qml/TrayPanel.qml" line="206" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="184" />
+        <location filename="../qml/TrayPanel.qml" line="218" />
         <source>No videos yet. Open a magnet link or a .torrent file to start.</source>
         <translation>Belum ada video. Buka tautan magnet atau file .torrent untuk mulai.</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="206" />
+        <location filename="../qml/TrayPanel.qml" line="240" />
         <source>Resume sharing</source>
         <translation>Lanjutkan berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="206" />
+        <location filename="../qml/TrayPanel.qml" line="240" />
         <source>Pause sharing</source>
         <translation>Jeda berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="210" />
+        <location filename="../qml/TrayPanel.qml" line="244" />
         <source>Help</source>
         <translation>Bantuan</translation>
     </message>
     <message>
-        <location filename="../qml/TrayPanel.qml" line="215" />
+        <location filename="../qml/TrayPanel.qml" line="249" />
         <source>Close to tray</source>
         <translation>Tutup ke baki</translation>
     </message>

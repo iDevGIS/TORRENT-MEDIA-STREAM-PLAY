@@ -63,6 +63,14 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
         </a>
       </div>
 
+      <sc-if value="{{update}}" hint-placeholder-val="{{ false }}">
+        <a href="{{appHref}}" class="cbtn" style="margin: 0 16px 12px; height: 46px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; background: {{c.accentSoft}}; border: 1px solid {{c.accent}}55; color: {{c.text}}; text-decoration: none; display: flex; align-items: center; gap: 10px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.upgrade}}"></path></svg>
+          <strong style="flex: 1; font-size: 13px; font-weight: 600">Version 1.5.0 is available</strong>
+          <span style="font-size: 12px; font-weight: 600; color: {{c.accent}}">Update now</span>
+        </a>
+      </sc-if>
+
       <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 16px 12px">
         <div style="padding: 9px 11px; border-radius: 10px; background: {{c.hi}}"><div style="font-size: 11px; color: {{c.dim}}">↓ Down</div><div style="font-family: 'Geist Mono', monospace; font-size: 14px; margin-top: 2px">{{down}}</div></div>
         <div style="padding: 9px 11px; border-radius: 10px; background: {{c.hi}}"><div style="font-size: 11px; color: {{c.dim}}">↑ Up</div><div style="font-family: 'Geist Mono', monospace; font-size: 14px; margin-top: 2px">{{up}}</div></div>
@@ -297,7 +305,7 @@ class Component extends DCLogic {
       { d: I.settings, label: 'Storage' }
     ];
     return {
-      c, I, mac, win: !mac, logo: I.logo, logoSrc: LOGO_SRC,
+      c, I, mac, win: !mac, logo: I.logo, logoSrc: LOGO_SRC, update: !!this.props.update,
       panel: view === 'panel',
       showPanel: view === 'panel', showMenu: view === 'menu', showToast: view === 'toast',
       p: anchor.panel, m: anchor.menu, t: anchor.toast,

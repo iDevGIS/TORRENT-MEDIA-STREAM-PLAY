@@ -21,7 +21,7 @@ It does not report crashes or count usage. From version 1.4.0 it checks GitHub f
 | Resume data | `…\P2P Stream Play\resume\<id>.resume` | Download progress and the torrent's metadata, so a video restarts without the original `.torrent` file. It may also list the addresses of peers seen recently |
 | Log | `…\P2P Stream Play\p2pstream.log` | When the app starts, its version, and warnings and errors. These can include file paths and video names |
 | Settings | Registry: `HKEY_CURRENT_USER\Software\P2P Stream Play\P2P Stream Play` | Theme, language, picture modes, speed limits, the downloads folder and its space limit, whether closing the window keeps the app in the tray, whether to check for updates (with when it last checked, the last version it told you about and the version that ran last, for "What's new"), and the pairing keys of AirPlay TVs you paired with (so they don't ask for a code again) |
-| Updates | `…\P2P Stream Play\updates\` | The Setup file of a new version while it downloads and until it is installed. Deleted at the next start |
+| Updates | `…\P2P Stream Play\updates\` and `…\P2P Stream Play\update-setup.log` | The Setup file of a new version while it downloads and until it is installed (deleted at the next start), and the log Setup wrote during the last update (file paths and what it installed) |
 | Videos | `Videos\P2P Stream Play\` by default, or the folder you choose | The downloaded files, and any snapshots you take (`snapshot-<time>.png`) |
 | Installed app (Setup only) | `%LOCALAPPDATA%\Programs\TORRENT-MEDIA-STREAM-PLAY\` (or `Program Files` when installed for all users), a Start menu shortcut, and, if you keep that option, registry keys under `HKEY_CURRENT_USER\Software\Classes` that open `.torrent` files and magnet links with the app | The app itself. Uninstalling removes these, and only these |
 
@@ -51,7 +51,7 @@ being shared (until you pause or remove it, or quit the app):
 
 - **Peers** (other computers in the same swarm) connect to you directly. They see your IP address, the video
   you are downloading or sharing, which parts of it you have, and the app's name and version
-  (for example `P2P Stream Play/1.4.0`).
+  (for example `P2P Stream Play/1.4.1`).
 - **Trackers** named in the torrent, if any, receive your IP address, your port and the video's ID (the info-hash),
   plus how much you have downloaded and uploaded.
 - **The DHT** (a shared, public directory of peers) records that your IP address has this video.
@@ -81,7 +81,7 @@ one-time address. It cannot be reached from other computers.
 
 - About 20 seconds after the app starts, and then once a day, it asks GitHub for the latest release
   (`https://api.github.com/repos/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/latest`). GitHub sees your IP address
-  and the app's name and version (`TORRENT-MEDIA-STREAM-PLAY/1.4.0`). Nothing about your videos or library is sent.
+  and the app's name and version (`TORRENT-MEDIA-STREAM-PLAY/1.4.1`). Nothing about your videos or library is sent.
 - Only when you choose **Update now** does it download the new Setup file from GitHub. It is checked against the size and
   SHA-256 that GitHub lists for it, then run when you choose **Restart to update**.
   [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to these requests.
