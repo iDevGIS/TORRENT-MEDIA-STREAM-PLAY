@@ -530,10 +530,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
               <sc-if value="{{o.check}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{k.accent}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
             </button>
           </sc-for>
+          <p style="margin: 0; padding: 2px 10px 6px; font-size: 11px; line-height: 1.45; color: {{k.dim}}">This video is shown smaller than it is, so upscaling has nothing to do here. It sharpens videos that are enlarged to fill the screen, like 720p or 1080p on a bigger screen.</p>
           <div style="height: 1px; background: {{k.barLine}}; margin: 4px"></div>
           <span style="font-size: 11px; font-weight: 600; color: {{k.dim}}; padding: 8px 10px 4px">HDR and RTX</span>
           <sc-for list="{{hdrOpts}}" as="o" hint-placeholder-count="3">
-            <button type="button" class="cbtn" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 8px; border: 0; background: transparent; color: {{k.text}}; font-size: 13px; text-align: left">
+            <button type="button" class="cbtn" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 8px; border: 0; background: transparent; color: {{o.ink}}; font-size: 13px; text-align: left">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{k.dim}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{o.d}}"></path></svg>
               <span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{o.label}}</span>
               <span style="font-size: 11px; color: {{k.dim}}">{{o.note}}</span>
@@ -1053,7 +1054,8 @@ class Component extends DCLogic {
         { id: 'usb', label: 'Headphones (USB Audio)' }
       ].map((o) => ({ ...o, ...opt(s.out || 'auto', o.id, () => this.setState({ out: o.id })) })),
       speedOpts: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((v) => ({ label: v + '×', note: v === 1 ? 'Normal' : '', ...opt(s.speed, v, () => this.setState({ speed: v, menu: 'none' })) })),
-      // Picture menu (app: PlayerPage picMenu): picture size tiles (Z cycles), upscaling (FSR, NIS and FSRCNNX shaders ship with the app), HDR and RTX, motion
+      // Picture menu (app: PlayerPage picMenu): picture size tiles (Z cycles), upscaling (FSR, NIS and FSRCNNX shaders ship with the app;
+      // a note when the video is shrunk, as this 4K one is), HDR and RTX (needs HDR while HDR output is off), motion
       sizeName: SIZES.find((z) => z.id === size).name,
       sizeTiles: SIZES.map((z) => ({ ...z, on: z.id === size, bg: z.id === size ? k.accentSoft : 'transparent', line: z.id === size ? k.accent : 'transparent', ink: z.id === size ? k.accent : k.dim, txt: z.id === size ? k.text : k.dim, weight: z.id === size ? 600 : 400, pick: () => this.setState({ size: z.id }) })),
       upOpts: [
@@ -1064,10 +1066,11 @@ class Component extends DCLogic {
         { d: 'M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9-4.9-1.9 4.9-1.9zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z', label: 'AI super resolution — best for slides and text', note: '' }
       ].map((o) => ({ check: false, off: false, ...o, ink: o.off ? k.dim : k.text })),
       hdrOpts: [
+        // HDR output is off here, so the RTX rows are dimmed and say why (app: hint "needs HDR")
         { d: 'M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18', label: 'HDR output', note: 'H' },
-        { d: 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4', label: 'RTX Video Super Resolution', note: '' },
-        { d: 'M15.5 14.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM12 2.5v5M9.5 5 12 2.5 14.5 5', label: 'RTX Video HDR', note: 'SDR to HDR' }
-      ],
+        { d: 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4', label: 'RTX Video Super Resolution', note: 'needs HDR', off: true },
+        { d: 'M15.5 14.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM12 2.5v5M9.5 5 12 2.5 14.5 5', label: 'RTX Video HDR', note: 'needs HDR', off: true }
+      ].map((o) => ({ off: false, ...o, ink: o.off ? k.dim : k.text })),
       moreOpts: [
         { d: 'M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM15 12.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0', label: 'Take a snapshot', key: 'Shift+S' },
         { d: 'M7 5H5v14h2M17 5h2v14h-2M10 12h4', label: 'A–B loop', key: 'L' },
