@@ -181,6 +181,8 @@ class MpvVideo(QQuickFramebufferObject):
     levelsChanged = Signal()
     bandsChanged = Signal()
     levelingChanged = Signal()
+    equalizerChanged = Signal()
+    imageAdjustChanged = Signal()
     audioDevicesChanged = Signal()
     endReached = Signal()
     fileLoaded = Signal()
@@ -221,6 +223,8 @@ class MpvVideo(QQuickFramebufferObject):
         self._ch_layout = ("", 0)       # ffmpeg's name of the decoded channel layout, for bands_filter
         self._music = False           # no picture, or only a cover image: an audio file
         self._leveling = "off"      # Auto volume: off | even | night (audio.py)
+        self._eq: list[float] | None = None     # the equalizer's ten gains (dB), None = off (audio.eq_filter)
+        self._picture = [0, 0, 0, 0, 0]          # brightness, contrast, saturation, gamma, hue: -100..100
         self._audio_device = "auto"     # sound output picked in the Audio menu (mpv audio-device)
         self._audio_devices = [{"id": "auto", "name": ""}]
         self._audio_used = "auto"       # what mpv plays through: the pick, or "auto" while it is unplugged
@@ -641,7 +645,8 @@ class MpvVideo(QQuickFramebufferObject):
         """mpv's audio filters: the meter first (it reads the film's own levels), then Auto volume."""
         if self._player is None or self._dead:
             return
-        chain = [audio.AF_METER if self._meter_ok else "",
+        chain = [audio.eq_filter(self._eq) if self._eq is not None else "",      # first: the rest hears what you hear
+                 audio.AF_METER if self._meter_ok else "",
                  audio.bands_filter(*self._ch_layout) if self._spectrum_on else "",
                  audio.leveling_filter(self._leveling, self._audio_info.get("speakers") or [])]
         af = ",".join(c for c in chain if c)
@@ -665,6 +670,66 @@ class MpvVideo(QQuickFramebufferObject):
 
     # Auto volume: "off", "even" (every video at the same loudness) or "night" (speech up, booms down)
     leveling = Property(str, _get_leveling, _set_leveling, notify=levelingChanged)
+
+    # -- equalizer and picture adjustments (the Effects panel) ---------------------------------------------------
+    def _get_equalizer(self):
+        return list(self._eq) if self._eq is not None else []
+
+    def _set_equalizer(self, gains):
+        """Ten gains in dB, or an empty list for off. While it stays on, a change moves the bands that changed with
+        af-command (rebuilding the filter chain would break the sound for a moment on every slider step)."""
+        new = audio.eq_gains(gains) if gains else None
+        old = self._eq
+        if new == old:
+            return
+        self._eq = new
+        self.equalizerChanged.emit()
+        live = (old is not None and new is not None and self._player is not None and not self._dead
+                and "@eq:" in (self._af or ""))
+        if live:
+            try:
+                for cmd in audio.eq_commands(old, new):
+                    self._player.command(*cmd)
+                # what the chain now is, so _apply_af doesn't rebuild it for nothing
+                self._af = self._af.replace(audio.eq_filter(old), audio.eq_filter(new))
+                return
+            except Exception as e:
+                log.debug("equalizer af-command: %s", e)
+        self._apply_af()
+
+    # [] = off, else ten gains in dB for audio.EQ_BANDS (31 Hz ... 16 kHz)
+    equalizer = Property("QVariantList", _get_equalizer, _set_equalizer, notify=equalizerChanged)
+
+    PICTURE_PROPS = ("brightness", "contrast", "saturation", "gamma", "hue")
+
+    def _get_image_adjust(self):
+        return list(self._picture)
+
+    def _set_image_adjust(self, values):
+        vals = []
+        for i in range(5):
+            try:
+                v = int(round(float(values[i])))
+            except (TypeError, ValueError, IndexError):
+                v = 0
+            vals.append(max(-100, min(100, v)))
+        if vals == self._picture:
+            return
+        self._picture = vals
+        self._apply_picture()
+        self.imageAdjustChanged.emit()
+
+    def _apply_picture(self):
+        if self._player is None or self._dead:
+            return
+        for name, v in zip(self.PICTURE_PROPS, self._picture):
+            try:
+                self._player[name] = v
+            except Exception as e:
+                log.debug("picture %s: %s", name, e)
+
+    # brightness, contrast, saturation, gamma, hue (mpv's video equalizer, -100..100, 0 = as filmed)
+    imageAdjust = Property("QVariantList", _get_image_adjust, _set_image_adjust, notify=imageAdjustChanged)
 
     # -- sound output ------------------------------------------------------------
     def _apply_audio_device(self):

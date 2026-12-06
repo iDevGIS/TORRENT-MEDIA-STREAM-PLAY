@@ -100,6 +100,8 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   list). A file with no picture shows the music visualizer (`MusicVisualizer.qml`): Spectrum, Waveform, Sine wave,
   Ring or Terrain, from 16 bands measured by `audio.bands_filter`. The Tracks panel shows each track's download
   state and sound (`tags.py`: FLAC/MP3/WAV details), with a details card.
+- Effects panel (`EffectsPanel.qml`, Ctrl+E): a ten-band equalizer with presets (`audio.eq_filter`, moved live
+  with `af-command`) and brightness/contrast/saturation/gamma/hue (`MpvVideo.imageAdjust`).
 - Windows media controls (`smtc.py`): the media flyout, lock screen and media keys (WinRT, `winrt-*` packages).
 - Picture quality (✨ button, `U`): upscaling Standard / Sharp (mpv `ewa_lanczossharp`) /
   AMD FSR / NVIDIA Image Scaling / AI super resolution (FSRCNNX); the last three are GLSL shaders

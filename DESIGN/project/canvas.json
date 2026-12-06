@@ -616,6 +616,22 @@
    "h": 800,
    "title": "02p Music · Terrain · Tracks list · dark",
    "is_interactive": true
+  },
+  "PlayerEffects.dc.html": {
+   "x": 29960,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "02q Effects · Picture: brightness, contrast, saturation, gamma, hue (Ctrl+E)",
+   "is_interactive": true
+  },
+  "PlayerEffectsDark.dc.html": {
+   "x": 29960,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "02q Effects · Sound: 10-band equalizer and presets · dark",
+   "is_interactive": true
   }
  },
  "order": [
@@ -688,7 +704,9 @@
   "PlayerVideoInfoRtx.dc.html",
   "PlayerPicture.dc.html",
   "PlayerMusic.dc.html",
-  "PlayerMusicDark.dc.html"
+  "PlayerMusicDark.dc.html",
+  "PlayerEffects.dc.html",
+  "PlayerEffectsDark.dc.html"
  ],
  "notes": {
   "rowL": {
@@ -696,14 +714,14 @@
    "y": -260,
    "text": "LIGHT — P2P Stream Play desktop · Phase 1 (Draft 2)",
    "kind": "title1",
-   "maxW": 29880
+   "maxW": 31240
   },
   "rowD": {
    "x": 0,
    "y": 940,
    "text": "DARK — P2P Stream Play desktop · Phase 1 (Draft 2)",
    "kind": "title1",
-   "maxW": 29880
+   "maxW": 31240
   },
   "rowC": {
    "x": 0,

@@ -207,6 +207,73 @@ def leveling_filter(mode: str, speaker_ids: list[str]) -> str:
     return "@level:lavfi=[" + ",".join(parts) + "]"
 
 
+# -- equalizer: ten octave bands, as on a hi-fi graphic EQ --------------------------------------------------------
+EQ_BANDS = (31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000)
+EQ_RANGE = 12.0         # dB up or down per band
+
+# Presets (dB per band, 31 Hz ... 16 kHz). The names are shown translated in the Effects panel.
+EQ_PRESETS = {
+    "flat":       (0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+    "bass":       (6, 5, 4, 2, 0, 0, 0, 0, 0, 0),
+    "treble":     (0, 0, 0, 0, 0, 0, 2, 4, 5, 6),
+    "vocal":      (-3, -2, -1, 1, 3, 4, 3, 1, 0, -1),
+    "speech":     (-6, -4, -2, 0, 2, 4, 4, 3, 1, -2),
+    "rock":       (4, 3, 2, 0, -1, -1, 1, 2, 3, 4),
+    "pop":        (-1, 1, 3, 4, 3, 0, -1, -1, 0, 1),
+    "jazz":       (3, 2, 1, 2, -1, -1, 0, 1, 2, 3),
+    "classical":  (3, 2, 1, 0, 0, 0, -1, -1, 1, 2),
+    "electronic": (5, 4, 1, 0, -2, 2, 1, 1, 4, 5),
+    "hiphop":     (5, 4, 1, 3, -1, -1, 1, -1, 2, 3),
+    "acoustic":   (4, 4, 3, 1, 2, 1, 3, 3, 3, 2),
+}
+
+
+def eq_gains(values) -> list[float]:
+    """Ten gains in dB, clamped; anything missing or broken is 0."""
+    out = []
+    for i in range(len(EQ_BANDS)):
+        try:
+            g = float(values[i])
+        except (TypeError, ValueError, IndexError):
+            g = 0.0
+        out.append(round(max(-EQ_RANGE, min(EQ_RANGE, g)), 1) if g == g else 0.0)
+    return out
+
+
+def eq_preset_of(gains) -> str:
+    """The preset these gains are, or "custom"."""
+    g = eq_gains(gains)
+    for name, p in EQ_PRESETS.items():
+        if all(abs(a - b) < 0.05 for a, b in zip(g, p)):
+            return name
+    return "custom"
+
+
+def eq_preamp(gains) -> float:
+    """dB taken off before the bands, so the loudest boost can't clip."""
+    return -max(0.0, *eq_gains(gains))
+
+
+def eq_filter(gains) -> str:
+    """The mpv af entry for the equalizer (always all ten bands, so af-command can move one while it plays).
+    The filters inside are named Parsed_volume_0 and Parsed_equalizer_1..10 (see MpvVideo._set_equalizer)."""
+    g = eq_gains(gains)
+    bands = ",".join(f"equalizer=f={f}:t=o:w=1:g={v:g}" for f, v in zip(EQ_BANDS, g))
+    return f"@eq:lavfi=[volume={eq_preamp(g):g}dB,{bands}]"
+
+
+
+def eq_commands(old, new) -> list[tuple[str, ...]]:
+    """mpv commands that move a playing eq_filter(old) to new without rebuilding the chain (no gap in the sound)."""
+    old, new = eq_gains(old), eq_gains(new)
+    cmds = []
+    if eq_preamp(new) != eq_preamp(old):
+        cmds.append(("af-command", "eq", "volume", f"{eq_preamp(new):g}dB", "Parsed_volume_0"))
+    for i, (a, b) in enumerate(zip(old, new)):
+        if a != b:
+            cmds.append(("af-command", "eq", "g", f"{b:g}", f"Parsed_equalizer_{i + 1}"))
+    return cmds
+
 # -- sound output: which device (sound card, HDMI screen, USB DAC…) the player plays through --------------------------
 def output_devices(device_list) -> list[dict]:
     """mpv's audio-device-list as the Audio menu shows it: "auto" (the system default, which follows Windows when you

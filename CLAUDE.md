@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 41 passed
+python -m pytest -q              # must print 43 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -148,6 +148,12 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
     colours), the render API with a software grab (swscale for SDR; zimg for HDR, since swscale keeps PQ/BT.2020
     and the card came out grey). The streamer's `serve_forever` polls every 0.05 s: `shutdown()` waited up to 0.5 s.
   - HDR mode's menus (`Popup.Window`) take ~80 ms the first time only (the window is made), then ~6 ms.
+- **Effects panel** (`EffectsPanel.qml`, Ctrl+E, settings `eqOn` / `eqGains` / `pictureAdjust`): the equalizer is
+  `audio.eq_filter`, the **first** `af` (the meter and visualizer hear what you hear): a `volume` preamp (−the biggest
+  boost, so nothing clips) and ten `equalizer` bands, always all ten. A slider step must not rebuild `af` (the sound
+  gaps): `MpvVideo.equalizer` sends `audio.eq_commands` (`af-command eq g <dB> Parsed_equalizer_N`, `volume` to
+  `Parsed_volume_0`) and rewrites `_af` to match. Picture = mpv's `brightness/contrast/saturation/gamma/hue`.
+  QML: a property named `picture` makes `pictureChanged`, and `top`/`toggled` are taken by Item/AbstractButton.
 - **Ticks in menus: `tickable` / `ticked`, never `checkable` / `checked`** on `StyledMenuItem`. A checkable MenuItem
   toggles `checked` itself on click, so clicking the row that was already on removed its tick while the setting stayed
   ("I can't switch modes"). `ticked:` only shows the state; `onTriggered` sets it.

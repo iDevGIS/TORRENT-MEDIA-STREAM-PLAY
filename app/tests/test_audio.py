@@ -230,3 +230,72 @@ def test_spectrum_bands_find_the_tones(tmp_path):
     finally:
         p.terminate()
     assert audio.bands_filter("", 0) == ""
+
+
+def test_equalizer_presets_and_filter():
+    """The Effects panel's equalizer (audio.eq_*): ten bands, clamped, presets found back, never clipping."""
+    assert len(audio.EQ_BANDS) == 10 and all(len(g) == 10 for g in audio.EQ_PRESETS.values())
+    assert audio.eq_gains([30, -30, "x", None]) == [12.0, -12.0] + [0.0] * 8
+    assert audio.eq_preset_of(audio.EQ_PRESETS["rock"]) == "rock"
+    assert audio.eq_preset_of([1] + [0] * 9) == "custom"
+    assert audio.eq_preamp(audio.EQ_PRESETS["bass"]) == -6 and audio.eq_preamp([-3] * 10) == 0
+    f = audio.eq_filter(audio.EQ_PRESETS["bass"])
+    assert f.startswith("@eq:lavfi=[volume=-6dB,equalizer=f=31:") and f.count("equalizer=") == 10
+    assert audio.eq_commands([0] * 10, [0] * 10) == []
+    assert audio.eq_commands([0] * 10, [0, 0, 0, 0, 0, 3] + [0] * 4) == [
+        ("af-command", "eq", "volume", "-3dB", "Parsed_volume_0"),
+        ("af-command", "eq", "g", "3", "Parsed_equalizer_6")]
+
+
+def test_mpv_equalizer_moves_a_band_while_it_plays(tmp_path):
+    """A 1 kHz tone through eq_filter: the 1 kHz band goes up 9 dB live (af-command, no rebuild); the preamp
+    takes the same 9 dB off, so the level comes back; a band far away changes nothing."""
+    from p2pstream.platform import prepare_libmpv
+    prepare_libmpv()
+    import mpv
+
+    path = tmp_path / "1k.wav"
+    rate = 48000
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+        w.writeframes(b"".join(struct.pack("<h", int(8000 * math.sin(2 * math.pi * 1000 * i / rate)))
+                               for i in range(rate * 8)))
+
+    locale.setlocale(locale.LC_NUMERIC, "C")
+    p = mpv.MPV(vo="null", ao="null", loglevel="warn")
+
+    def rms():
+        time.sleep(0.4)                  # let the change reach the meter
+        vals = []
+        for _ in range(8):
+            meta = p._get_property("af-metadata/meter") or {}
+            v = meta.get("lavfi.astats.Overall.RMS_level")
+            if v not in (None, "-inf"):
+                vals.append(float(v))
+            time.sleep(0.05)
+        return sum(vals) / len(vals)
+
+    try:
+        flat = [0.0] * 10
+        p["af"] = audio.eq_filter(flat) + "," + audio.AF_METER
+        p.loadfile(str(path))
+        end = time.time() + 10
+        while time.time() < end and not p._get_property("af-metadata/meter"):
+            time.sleep(0.05)
+        base = rms()
+        up = flat[:5] + [9.0] + flat[6:]
+        for cmd in audio.eq_commands(flat, up):
+            if cmd[2] == "g":            # the band alone first: +9 dB
+                p.command(*cmd)
+        assert abs(rms() - base - 9) < 1.0
+        for cmd in audio.eq_commands(flat, up):
+            if cmd[2] == "volume":       # then the preamp: back to where it was
+                p.command(*cmd)
+        assert abs(rms() - base) < 1.0
+        far = up[:]
+        far[0] = -12.0                   # 31 Hz: a 1 kHz tone doesn't hear it
+        for cmd in audio.eq_commands(up, far):
+            p.command(*cmd)
+        assert abs(rms() - base) < 1.0
+    finally:
+        p.terminate()

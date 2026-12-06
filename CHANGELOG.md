@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Effects panel** (Ctrl+E, or Equalizer… in the Audio menu and Adjust picture… in the Picture menu), on the right
+  of the player:
+  - **Sound:** a ten-band equalizer (31 Hz to 16 kHz, ±12 dB) with presets: Flat, Bass boost, Treble boost, Vocal,
+    Speech, Rock, Pop, Jazz, Classical, Electronic, Hip-hop and Acoustic. Bands move while the sound plays, without
+    a gap, and the whole sound is turned down by the biggest boost so it never clips.
+  - **Picture:** brightness, contrast, saturation, gamma and hue, each with its own reset and a Reset all.
+  - Both are kept for every video until you change them back. While you cast, the TV plays the file as it is.
+
 ## [1.8.3] - 2026-12-07
 
 ### Changed

@@ -36,6 +36,8 @@ a source, so the more people watch a video, the faster it reaches the next perso
     (FLAC 24/96, MP3 320k), length and size
   - Windows media controls: what's playing shows in the media flyout and on the lock screen, and the media keys
     play, pause and skip
+  - Effects (<kbd>Ctrl</kbd>+<kbd>E</kbd>): a ten-band equalizer with presets, and brightness, contrast, saturation,
+    gamma and hue for the picture
   - picture modes: Sharp upscaling and Smooth motion
   - **picture size** (<kbd>Z</kbd>): fit, fill, stretch, 1:1, or **crop black bars**: it finds the bars burned into the
     video and zooms them away, and when an IMAX scene opens up to the full frame it shows all of it at once
@@ -131,7 +133,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 41 passed
+python -m pytest -q                 # offline tests: must print 43 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).

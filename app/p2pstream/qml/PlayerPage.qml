@@ -27,6 +27,7 @@ Item {
             if (e) trackPanel.openFile = e.index
             return
         }
+        if (what.startsWith("effects")) { openEffects(what.slice(8) || "sound"); return }    // effects:sound|picture
         if (what === "subs") player.openMenu(subMenu, subBtn)
         else if (what === "audio") player.openMenu(audioMenu, audioBtn)
         else if (what === "speed") player.openMenu(speedMenu, speedBtn)
@@ -135,7 +136,16 @@ Item {
         } else episodesPopup.open()
     }
     property bool tracksOpen: false
-    onDrawerChanged: if (drawer) tracksOpen = false
+    onDrawerChanged: if (drawer) { tracksOpen = false; effectsOpen = false }
+    onTracksOpenChanged: if (tracksOpen) effectsOpen = false
+    // the Effects panel (EffectsPanel.qml): equalizer and picture adjustments, in the same right-hand slot
+    property bool effectsOpen: false
+    onEffectsOpenChanged: if (effectsOpen) { drawer = false; tracksOpen = false }
+    function openEffects(tab) {
+        if (effectsOpen && effectsPanel.tab === tab) { effectsOpen = false; return }
+        effectsPanel.tab = tab
+        effectsOpen = true
+    }
     // an album opens with its tracks in view when the window has room for them
     property string albumShown: ""
     function showAlbum() {
@@ -431,6 +441,8 @@ Item {
             smoothMotion: backend.smoothMotion
             fitMode: backend.pictureSize
             leveling: backend.autoVolume
+            equalizer: backend.eqOn ? backend.eqGains : []
+            imageAdjust: backend.pictureAdjust
             audioDevice: backend.audioDevice
             // HDR / RTX mode: mpv in a native HDR window (not while casting: the TV plays then)
             // (not under a dialog of the main window: Qt can't draw it over the native video, see Main.dialogOpen)
@@ -1008,8 +1020,8 @@ Item {
     // ------------------------------------------------------------------ drawer
     Rectangle {
         id: drawerPane
-        visible: (player.drawer || player.tracksOpen) && !player.full
-        width: player.tracksOpen ? 400 : 340
+        visible: (player.drawer || player.tracksOpen || player.effectsOpen) && !player.full
+        width: player.tracksOpen || player.effectsOpen ? 400 : 340
         anchors { top: topBar.bottom; bottom: parent.bottom; right: parent.right }
         color: Theme.side
         Rectangle { anchors { top: parent.top; bottom: parent.bottom; left: parent.left } width: 1; color: Theme.line }
@@ -1030,8 +1042,17 @@ Item {
             onClose: player.tracksOpen = false
         }
 
+        EffectsPanel {
+            id: effectsPanel
+            anchors.fill: parent
+            visible: player.effectsOpen
+            z: 2
+            casting: player.casting
+            onClose: player.effectsOpen = false
+        }
+
         Flickable {
-            visible: !player.tracksOpen
+            visible: !player.tracksOpen && !player.effectsOpen
             anchors.fill: parent
             anchors.margins: 20
             contentHeight: dcol.implicitHeight
@@ -1393,6 +1414,12 @@ Item {
             text: qsTr("HDR output sends HDR videos to the screen in HDR. Turn on HDR in Windows display settings first. The RTX options need HDR output and an NVIDIA RTX graphics card.")
         }
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
+        StyledMenuItem {
+            iconName: "sun"; text: qsTr("Adjust picture…")
+            hint: effectsPanel.pictureEdited ? qsTr("Changed") : ""
+            onTriggered: player.openEffects("picture")
+        }
+        MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         MenuHeader { text: qsTr("Motion") }
         StyledMenuItem {
             iconName: "motion"
@@ -1467,6 +1494,11 @@ Item {
         StyledMenuItem { iconName: "forward"; text: qsTr("Audio later"); onTriggered: video.audioDelay = video.audioDelay + 0.1 }
         StyledMenuItem { iconName: "volume"; text: qsTr("Reset volume to 100%"); onTriggered: video.volume = 100 }
         // Auto volume (audio.py): the same loudness for every video, or night mode for speech you can follow
+        StyledMenuItem {
+            iconName: "audio"; text: qsTr("Equalizer…")
+            hint: backend.eqOn ? effectsPanel.presetName(backend.eqPreset) : qsTr("Off")
+            onTriggered: player.openEffects("sound")
+        }
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         MenuHeader { text: qsTr("Auto volume") }
         Repeater {
@@ -1808,7 +1840,7 @@ Item {
     Shortcut { sequence: "Down"; onActivated: video.volume = Math.max(0, video.volume - 5) }
     Shortcut { sequence: "M"; onActivated: video.muted = !video.muted }
     Shortcut { sequence: "F"; onActivated: player.toggleFull() }
-    Shortcut { sequence: "Esc"; onActivated: if (player.full) player.appWindow.showNormal(); else if (player.drawer) player.drawer = false; else if (player.tracksOpen) player.tracksOpen = false }
+    Shortcut { sequence: "Esc"; onActivated: if (player.full) player.appWindow.showNormal(); else if (player.drawer) player.drawer = false; else if (player.effectsOpen) player.effectsOpen = false; else if (player.tracksOpen) player.tracksOpen = false }
     Shortcut { sequence: "["; onActivated: video.speed = Math.max(0.25, video.speed - 0.25) }
     Shortcut { sequence: "]"; onActivated: video.speed = Math.min(4, video.speed + 0.25) }
     Shortcut { sequence: "S"; onActivated: player.openMenu(subMenu, subBtn) }
@@ -1823,6 +1855,7 @@ Item {
     Shortcut { sequence: "H"; enabled: !pinField.activeFocus; onActivated: backend.hdrOutput = !backend.hdrOutput }
     Shortcut { sequences: [StandardKey.Back]; onActivated: player.leave() }
     Shortcut { sequence: "B"; enabled: !pinField.activeFocus; onActivated: backend.playerSidebar = !backend.playerSidebar }
+    Shortcut { sequence: "Ctrl+E"; onActivated: player.openEffects(player.effectsOpen ? effectsPanel.tab : "sound") }
 
     // ------------------------------------------------------------------ parts
     component CtrlButton: AbstractButton {

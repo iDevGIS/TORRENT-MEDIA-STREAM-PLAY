@@ -11,7 +11,7 @@ from PySide6.QtGui import QDesktopServices, QGuiApplication
 
 import libtorrent as lt
 
-from . import __version__, video
+from . import __version__, audio, video
 from .engine import Library, SourceError
 from .mpvitem import upscalers_available
 
@@ -276,6 +276,61 @@ class Backend(QObject):
 
     # Auto volume in the player's Audio menu: off | even | night (audio.leveling_filter)
     autoVolume = Property(str, _get_auto_volume, _set_auto_volume, notify=settingsChanged)
+
+    # -- Effects panel: the equalizer and the picture adjustments (kept for every video until reset) --------------
+    def _get_eq_on(self):
+        return self.settings.value("eqOn", False, type=bool)
+
+    def _set_eq_on(self, v):
+        self.settings.setValue("eqOn", bool(v))
+        self.settingsChanged.emit()
+
+    eqOn = Property(bool, _get_eq_on, _set_eq_on, notify=settingsChanged)
+
+    def _get_eq_gains(self):
+        raw = str(self.settings.value("eqGains", "") or "")
+        return audio.eq_gains(raw.split(",") if raw else [])
+
+    def _set_eq_gains(self, v):
+        self.settings.setValue("eqGains", ",".join(f"{g:g}" for g in audio.eq_gains(list(v or []))))
+        self.settingsChanged.emit()
+
+    # ten gains in dB (audio.EQ_BANDS); MpvVideo.equalizer gets them while eqOn
+    eqGains = Property("QVariantList", _get_eq_gains, _set_eq_gains, notify=settingsChanged)
+
+    def _get_eq_preset(self):
+        return audio.eq_preset_of(self._get_eq_gains())
+
+    # the preset the gains match, or "custom"
+    eqPreset = Property(str, _get_eq_preset, notify=settingsChanged)
+
+    @Slot(str)
+    def setEqPreset(self, name):
+        if name in audio.EQ_PRESETS:
+            self._set_eq_gains(list(audio.EQ_PRESETS[name]))
+
+    @Slot(result="QVariantList")
+    def eqPresetGains(self):
+        """{name: gains} as a list of [name, gains], in the panel's order."""
+        return [[n, list(g)] for n, g in audio.EQ_PRESETS.items()]
+
+    def _get_pic_adjust(self):
+        raw = str(self.settings.value("pictureAdjust", "") or "")
+        vals = []
+        for x in (raw.split(",") if raw else []):
+            try:
+                vals.append(max(-100, min(100, int(float(x)))))
+            except ValueError:
+                vals.append(0)
+        return (vals + [0] * 5)[:5]
+
+    def _set_pic_adjust(self, v):
+        vals = [max(-100, min(100, int(round(float(x))))) for x in (list(v or []) + [0] * 5)[:5]]
+        self.settings.setValue("pictureAdjust", ",".join(str(x) for x in vals))
+        self.settingsChanged.emit()
+
+    # brightness, contrast, saturation, gamma, hue (-100..100); MpvVideo.imageAdjust
+    pictureAdjust = Property("QVariantList", _get_pic_adjust, _set_pic_adjust, notify=settingsChanged)
 
     def _get_audio_device(self):
         return str(self.settings.value("audioDevice", "auto") or "auto")
