@@ -441,8 +441,7 @@ class Backend(QObject):
         path = self.lib.thumb_path(lid)
         if not replace and os.path.exists(path):
             return
-        if video.thumbnail(path):
-            self._tick()
+        video.thumbnail(path)      # saved on a worker thread; the card picks it up on a later tick (thumb_url)
 
     @Slot(float, float)
     def leavePlayer(self, position: float, duration: float):

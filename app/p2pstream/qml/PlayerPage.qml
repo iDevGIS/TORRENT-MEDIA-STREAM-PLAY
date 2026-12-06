@@ -21,6 +21,12 @@ Item {
         if (what === "episodes") { openEpisodes(); return }
         if (what === "upnext") { upNext.start(); return }
         if (what.startsWith("castTo:")) { startCast(what.slice(7)); return }
+        if (what.startsWith("track:")) {      // track:<no>: the Tracks panel with that track's details open
+            tracksOpen = true
+            const e = episodeList.find((x) => x.no === Number(what.slice(6)))
+            if (e) trackPanel.openFile = e.index
+            return
+        }
         if (what === "subs") player.openMenu(subMenu, subBtn)
         else if (what === "audio") player.openMenu(audioMenu, audioBtn)
         else if (what === "speed") player.openMenu(speedMenu, speedBtn)
@@ -51,10 +57,52 @@ Item {
         // the card shows where you stopped (a dark frame is skipped and the old one kept)
         if (video.position > 3) backend.captureThumb(video, true)
         // Stop mpv for good before the page goes: otherwise it kept playing (sound and all) with no controls left.
-        video.shutdown()
+        // release(): silent now, mpv's core closes on a worker thread (shutdown() here froze the app for ~1 s)
+        video.release()
+        if (media) media.hide()
         backend.leavePlayer(p, d)
     }
-    Component.onDestruction: video.stop()     // any other way out: at least the sound stops
+    Component.onDestruction: {      // any other way out: at least the sound stops
+        video.stop()
+        if (media) media.hide()
+    }
+
+    // ---- Windows media controls (smtc.py): the flyout and the media keys show and drive what plays here
+    readonly property var media: typeof mediaControls !== "undefined" ? mediaControls : null
+    property string mediaKey: ""
+    function mediaTick() {
+        if (!media || !ready) return
+        let title = cur.name || "", artist = series ? episodeLabel() : "", albumName = "", cover = cur.thumb || ""
+        if (album) {
+            const e = (tracksOpen ? episodeList : backend.episodes(backend.lessonId)).find((x) => x.current) || {}
+            title = e.title || e.name || title
+            artist = e.artist || ""
+            albumName = cur.name || ""
+            cover = e.cover || ""
+        }
+        const key = [title, artist, albumName, cover, album, cur.nextEpisode, cur.prevEpisode].join("
+")
+        if (key !== mediaKey) {
+            mediaKey = key
+            media.show(title, artist, albumName, cover, album, (cur.nextEpisode ?? -1) >= 0, (cur.prevEpisode ?? -1) >= 0)
+        }
+        media.setState(!isPaused, pos, dur)
+    }
+    Timer { interval: 1000; repeat: true; running: player.ready && player.media !== null; triggeredOnStart: true; onTriggered: player.mediaTick() }
+    onIsPausedChanged: mediaTick()
+    Connections {
+        target: player.media
+        function onPlayRequested() { if (player.isPaused) player.togglePlay() }
+        function onPauseRequested() { if (!player.isPaused) player.togglePlay() }
+        function onToggleRequested() { player.togglePlay() }
+        function onStopRequested() { if (!player.isPaused) player.togglePlay() }
+        function onNextRequested() { player.playEpisode(player.cur.nextEpisode ?? -1) }
+        function onPreviousRequested() {        // like every player: back to the start first, then the one before
+            if (player.pos > 3 || (player.cur.prevEpisode ?? -1) < 0) player.seekTo(0)
+            else player.playEpisode(player.cur.prevEpisode)
+        }
+        function onSeekRequested(s) { player.seekTo(s) }
+    }
 
     // ---- episodes: a torrent with several videos (a series, a course)
     readonly property bool series: (cur.episodes || 0) > 1
@@ -159,7 +207,7 @@ Item {
         }
     }
     function toggleFull() {
-        if (full) appWindow.showNormal(); else appWindow.showFullScreen()
+        if (full) appWindow.showNormal(); else appWindow.showFull()
     }
     // a player menu above its button; when the bar is narrow the buttons are folded into ⋯, so above that
     function openMenu(menu, btn) {
@@ -366,7 +414,8 @@ Item {
         anchors {
             left: parent.left; top: topBar.bottom
             right: drawerPane.visible ? drawerPane.left : parent.right
-            bottom: player.full ? parent.bottom : controls.top
+            // the controls move into the HDR overlay window in fullscreen: anchor to them only while they are ours
+            bottom: player.full || controls.parent !== player ? parent.bottom : controls.top
         }
         color: "#050608"
         clip: true
@@ -956,12 +1005,13 @@ Item {
     Rectangle {
         id: drawerPane
         visible: (player.drawer || player.tracksOpen) && !player.full
-        width: player.tracksOpen ? 380 : 340
+        width: player.tracksOpen ? 400 : 340
         anchors { top: topBar.bottom; bottom: parent.bottom; right: parent.right }
         color: Theme.side
         Rectangle { anchors { top: parent.top; bottom: parent.bottom; left: parent.left } width: 1; color: Theme.line }
 
         TrackPanel {
+            id: trackPanel
             anchors.fill: parent
             visible: player.tracksOpen
             z: 2
@@ -969,6 +1019,10 @@ Item {
             albumName: player.cur.name || ""
             playing: !video.paused
             onPick: (index) => player.playEpisode(index)
+            onWant: (index, wanted) => {
+                backend.setFileWanted(backend.lessonId, index, wanted)
+                player.episodeList = backend.episodes(backend.lessonId)
+            }
             onClose: player.tracksOpen = false
         }
 

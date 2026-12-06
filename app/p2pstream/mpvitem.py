@@ -136,6 +136,29 @@ class _Renderer(QQuickFramebufferObject.Renderer):
 GRAB_OPTS = {"screenshot-sw": True, "sws-allow-zimg": False, "sws-fast": True}
 
 
+_closing: list[threading.Thread] = []      # players being terminated in the background (MpvVideo.release)
+
+
+def _terminate(p, host, later: bool = False) -> None:
+    try:
+        p.terminate()
+    except Exception:
+        pass
+    if host is not None:                # after mpv let go of it
+        if later:
+            host.deleteLater()          # thread-safe: the window goes on the GUI thread
+        else:
+            host.destroy()
+
+
+def wait_released(timeout: float = 3.0) -> None:
+    """Before the app quits: let players still terminating in the background finish."""
+    end = time.monotonic() + timeout
+    for t in list(_closing):
+        t.join(max(0.0, end - time.monotonic()))
+    _closing.clear()
+
+
 @QmlElement
 class MpvVideo(QQuickFramebufferObject):
     """libmpv player as a QML item."""
@@ -277,6 +300,11 @@ class MpvVideo(QQuickFramebufferObject):
         self._frameReady.connect(self.update)
         self._ctxReady.connect(self._load_source)
         self._propChanged.connect(self._apply_prop)
+        # mpv answers observe_property at once, on its own thread. A signal emitted there while this thread was
+        # still building the item crashed now and then (an access violation in __init__), so those first values
+        # wait in _early and go out from the GUI thread once the item is built.
+        self._early: list | None = []
+        self._early_lock = threading.Lock()
         for name in ("pause", "time-pos", "duration", "volume", "mute", "speed",
                      "paused-for-cache", "track-list", "sub-delay", "audio-delay",
                      "eof-reached", "audio-params", "current-tracks/audio",
@@ -298,10 +326,21 @@ class MpvVideo(QQuickFramebufferObject):
                 self._propChanged.emit("__error", str(err))
 
         _KEEP.append((_loaded, _ended))
+        QTimer.singleShot(0, self._send_early)
+
+    def _send_early(self):
+        with self._early_lock:
+            early, self._early = self._early or [], None
+        for name, value in early:
+            self._propChanged.emit(name, value)
 
     # -- mpv thread -> GUI thread ----------------------------------------------
     def _make_observer(self, name):
         def cb(_n, value):
+            with self._early_lock:
+                if self._early is not None:      # the item is not built yet: see __init__
+                    self._early.append((name, value))
+                    return
             self._propChanged.emit(name, value)
         _KEEP.append(cb)
         return cb
@@ -794,6 +833,15 @@ class MpvVideo(QQuickFramebufferObject):
         mpv requires the render context to be freed, with its GL context current,
         before the core is destroyed. That has to happen on Qt's render thread.
         """
+        self._shutdown(wait=True)
+
+    @Slot()
+    def release(self):
+        """Leaving the player: like shutdown, but mpv's core is terminated on a worker thread. terminate() waits for
+        mpv to close its stream and sound, and that froze the app for ~1 s on the way back to the library."""
+        self._shutdown(wait=False)
+
+    def _shutdown(self, wait: bool):
         if self._player is None:
             return
         self._dead = True
@@ -832,14 +880,24 @@ class MpvVideo(QQuickFramebufferObject):
         p, self._player = self._player, None
         if grabbing:
             self._grab_lock.release()
-        if freed:
-            try:
-                p.terminate()
-            except Exception:
-                pass
-        if self._host is not None:      # after mpv let go of it
-            self._host.destroy()
-            self._host = None
+        host, self._host = self._host, None
+        if not freed:                   # leave the core alone: destroying it with a live render context can hang
+            if host is not None:
+                host.destroy()
+            return
+        if wait:
+            _terminate(p, host)
+            return
+        try:                            # silent at once; the rest can take its time
+            p.pause = True
+            p.mute = True
+        except Exception:
+            pass
+        if host is not None:
+            host.setVisible(False)
+        t = threading.Thread(target=_terminate, args=(p, host, True), name="mpv-terminate", daemon=True)
+        _closing.append(t)
+        t.start()
         # else: leave the core alone; destroying it with a live render context
         # can hang, and the process is exiting anyway.
 
@@ -1165,33 +1223,69 @@ class MpvVideo(QQuickFramebufferObject):
 
     @Slot(str, result=bool)
     def thumbnail(self, path):
-        """Save the current frame (video only, no subtitles) as a small JPEG for the library card.
-        A dark frame (a fade, a black screen) is not saved, so it never replaces a good one."""
-        if self._player is None:
+        """Save the current frame (video only, no subtitles) as a small JPEG for the library card, on a worker
+        thread: the file is there a moment later (the card's URL carries its time, so it reloads). A dark frame (a
+        fade, a black screen) is not saved, so it never replaces a good one. Returns whether a grab started.
+
+        It used to be screenshot-to-file on the GUI thread: a 4K frame written as PNG and read back froze the app
+        for ~0.66 s, every time you left the player. Now a software raw grab (GRAB_OPTS, ~50 ms) under _grab_lock,
+        so shutdown waits for the grab alone, and the scaling and JPEG off the GUI thread."""
+        if self._player is None or self._dead:
             return False
-        tmp = path + ".grab.png"
+        if not self._grab_lock.acquire(blocking=False):
+            return False
+        self._grabbing = True
+        # how to grab: HDR mode's own window (vo=gpu-next) renders it right and fast, away from Qt's render thread;
+        # the render API (vo_libmpv) needs Qt's render thread, so a software grab: swscale is ~10 ms but keeps an
+        # HDR frame's PQ curve and BT.2020 colours (flat and grey), zimg converts them (~0.35 s at 1080p)
+        if self._native_on:
+            opts = {"screenshot-sw": False}
+        elif self._video_info.get("family", "sdr") != "sdr":
+            opts = {"screenshot-sw": True, "sws-allow-zimg": True}
+        else:
+            opts = GRAB_OPTS
+        threading.Thread(target=self._grab_thumb, args=(self._player, path, opts), daemon=True, name="thumb-grab").start()
+        return True
+
+    def _grab_thumb(self, p, path, opts):
+        img = None
         try:
-            self._player.command("screenshot-to-file", tmp, "video")
-            img = QImage(tmp)
-            if img.isNull():
-                return False
+            old = {}
+            for k, v in opts.items():
+                try:
+                    old[k] = p[k]
+                    p[k] = v
+                except Exception:
+                    pass
+            try:
+                r = p.command("screenshot-raw", "video")
+            finally:
+                for k, v in old.items():
+                    try:
+                        p[k] = v
+                    except Exception:
+                        pass
+            w, h, stride = int(r["w"]), int(r["h"]), int(r["stride"])
+            if r.get("format") in ("bgr0", "bgra") and w and h:
+                img = QImage(r["data"], w, h, stride, QImage.Format.Format_RGB32).copy()
+        except Exception as e:      # no frame yet, or mpv is going away
+            log.debug("thumbnail grab: %s", e)
+        finally:
+            self._grabbing = False
+            self._grab_lock.release()           # mpv may go now: the rest needs only the copy
+        if img is None:
+            return
+        try:
             probe = img.scaled(32, 18, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
             luma = [QColor(probe.pixel(x, y)).lightness() for x in range(32) for y in range(18)]
             if sum(luma) / len(luma) < 28 or max(luma) - min(luma) < 12:
-                return False
+                return
             small = img.scaledToWidth(min(640, img.width()), Qt.SmoothTransformation)
             out = path + ".tmp.jpg"
-            if not small.save(out, "JPG", 82):
-                return False
-            os.replace(out, path)
-            return True
-        except Exception:
-            return False
-        finally:
-            try:
-                os.remove(tmp)
-            except OSError:
-                pass
+            if small.save(out, "JPG", 82):
+                os.replace(out, path)
+        except Exception as e:
+            log.debug("thumbnail save: %s", e)
 
     @Slot(str, result=bool)
     def screenshot(self, path):

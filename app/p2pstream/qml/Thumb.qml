@@ -9,13 +9,15 @@ AbstractButton {
     id: th
     property var lesson: null
     property int tone: 0
+    // a Repeater sets index -1 on a card it is dropping: keep the colour index in 0..3
+    readonly property int ti: ((tone % 4) + 4) % 4
     property bool big: false
     hoverEnabled: true
     implicitHeight: width * 9 / 16
 
     background: Rectangle {
         radius: th.big ? 14 : 12
-        color: Theme.tones[(th.tone || 0) % 4]
+        color: Theme.tones[th.ti]
         clip: true
         Shape {
             anchors.fill: parent
@@ -23,7 +25,7 @@ AbstractButton {
             opacity: 0.45
             preferredRendererType: Shape.CurveRenderer
             ShapePath {
-                strokeColor: Theme.inks[(th.tone || 0) % 4]
+                strokeColor: Theme.inks[th.ti]
                 fillColor: "transparent"
                 strokeWidth: 1.4
                 capStyle: ShapePath.RoundCap
@@ -82,7 +84,7 @@ AbstractButton {
             Rectangle {
                 height: parent.height
                 width: th.lesson && th.lesson.duration > 0 ? parent.width * Math.min(1, th.lesson.position / th.lesson.duration) : 0
-                color: Theme.inks[(th.tone || 0) % 4]
+                color: Theme.inks[th.ti]
             }
         }
     }
@@ -104,7 +106,7 @@ AbstractButton {
                 name: "play"; filled: true
                 size: th.big ? 26 : 19
                 // the circle is white in both themes, so use the dark half of the pair
-                color: Theme.dark ? Theme.tones[(th.tone || 0) % 4] : Theme.inks[(th.tone || 0) % 4]
+                color: Theme.dark ? Theme.tones[th.ti] : Theme.inks[th.ti]
             }
         }
         Rectangle {

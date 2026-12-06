@@ -24,7 +24,9 @@ def _flac(comments: dict, picture: bytes) -> bytes:
     mime = b"image/png"
     pic = struct.pack(">II", 3, len(mime)) + mime + struct.pack(">I", 0) + struct.pack(">IIII", 1, 1, 24, 0) \
         + struct.pack(">I", len(picture)) + picture
-    streaminfo = b"\x00" * 34
+    # 96 kHz, 2 channels, 24-bit, 960000 samples (10 s): 20 + 3 + 5 + 36 bits after the block/frame sizes
+    v = (96000 << 44) | ((2 - 1) << 41) | ((24 - 1) << 36) | 960000
+    streaminfo = b"\x00" * 10 + v.to_bytes(8, "big") + b"\x00" * 16
     block = lambda t, d, last=False: bytes([t | (0x80 if last else 0)]) + len(d).to_bytes(3, "big") + d
     return b"fLaC" + block(0, streaminfo) + block(4, vc) + block(6, pic, last=True)
 
@@ -54,7 +56,24 @@ def test_id3_and_flac_tags(tmp_path):
     flac.write_bytes(_flac({"TITLE": "Glass City", "ARTIST": "Mira Lane"}, PNG) + b"\xff\xf8" + b"\x00" * 100)
     got = tags.read(str(flac), lambda n: True)
     assert (got["title"], got["artist"], got["cover"]) == ("Glass City", "Mira Lane", PNG)
+    assert (got["codec"], got["rate"], got["bits"], got["channels"], got["length"]) == ("FLAC", 96000, 24, 2, 10.0)
 
     plain = tmp_path / "t.m4a"
     plain.write_bytes(b"\x00\x00\x00\x20ftypM4A " + b"\x00" * 100)
     assert tags.read(str(plain), lambda n: True) == {}                   # tags we don't read: the name is used
+
+
+def test_mp3_details(tmp_path):
+    """An MPEG-1 Layer III stream at 44.1 kHz stereo: the bit rate and length, from a Xing frame count or the size."""
+    head = bytes([0xFF, 0xFB, 0x90, 0x00])        # MPEG-1 L3, 128 kb/s, 44.1 kHz, stereo
+    frame = head + b"\x00" * 32 + b"Xing" + (1).to_bytes(4, "big") + (1000).to_bytes(4, "big")
+    vbr = tmp_path / "vbr.mp3"
+    vbr.write_bytes(_id3v23([("TIT2", b"\x03Song")]) + frame + b"\x00" * 5000)
+    got = tags.read(str(vbr), lambda n: True)
+    assert (got["title"], got["codec"], got["rate"], got["channels"]) == ("Song", "MP3", 44100, 2)
+    assert abs(got["length"] - 1000 * 1152 / 44100) < 1e-6        # 26.1 s from the frame count
+
+    cbr = tmp_path / "cbr.mp3"                                    # no tag, no Xing: size / bit rate
+    cbr.write_bytes(head + b"\x00" * (160000 - 4))
+    got = tags.read(str(cbr), lambda n: True)
+    assert got["bitrate"] == 128 and abs(got["length"] - 10.0) < 1e-6

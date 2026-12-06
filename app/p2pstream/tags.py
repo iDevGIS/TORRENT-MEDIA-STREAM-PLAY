@@ -180,25 +180,108 @@ def parse_flac(data: bytes) -> dict:
 MAX_TAG = 24 * 1024 * 1024       # never read more than this for the tags
 
 
-def read(path: str, ready: Callable[[int], bool]) -> dict | None:
-    """The tags of a music file, or None when the bytes they need are not on disk yet.
-    ready(n) says whether the first n bytes of the file are downloaded."""
+# -- what the sound is: codec, sample rate, bit depth, channels, length, bit rate --------------------------------
+_MP3_RATES = {1: (0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320),
+              2: (0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160)}
+
+
+def flac_audio(data: bytes, size: int) -> dict:
+    """Sample rate, bit depth, channels and length from FLAC's STREAMINFO (always the first block)."""
+    if data[:4] != b"fLaC" or len(data) < 26 or (data[4] & 0x7F) != 0:
+        return {}
+    v = int.from_bytes(data[18:26], "big")
+    rate, ch, bits, total = v >> 44, ((v >> 41) & 7) + 1, ((v >> 36) & 31) + 1, v & 0xFFFFFFFFF
+    out = {"codec": "FLAC", "rate": rate, "bits": bits, "channels": ch}
+    if rate and total:
+        out["length"] = total / rate
+        out["bitrate"] = round(size * 8 / out["length"] / 1000)
+    return out
+
+
+def mp3_audio(buf: bytes, size: int) -> dict:
+    """From the first MPEG audio frame in buf (the bytes after the ID3 tag): sample rate, channels, bit rate, and
+    the length (the frame count of a Xing/Info or VBRI header, else size / bit rate). size: bytes of audio."""
+    for k in range(0, max(0, min(len(buf), 8192) - 4)):
+        b0, b1, b2, b3 = buf[k], buf[k + 1], buf[k + 2], buf[k + 3]
+        if b0 != 0xFF or b1 & 0xE0 != 0xE0:
+            continue
+        ver, layer, bri, sri = (b1 >> 3) & 3, (b1 >> 1) & 3, b2 >> 4, (b2 >> 2) & 3
+        if ver == 1 or layer != 1 or bri in (0, 15) or sri == 3:
+            continue                                           # not a Layer III header: keep looking
+        mpeg1 = ver == 3
+        rate = (44100, 48000, 32000)[sri] // (1 if mpeg1 else 2 if ver == 2 else 4)
+        mono = b3 >> 6 == 3
+        kbps = _MP3_RATES[1 if mpeg1 else 2][bri]
+        spf = 1152 if mpeg1 else 576
+        frame = buf[k:]
+        side = (17 if mono else 32) if mpeg1 else (9 if mono else 17)
+        frames = 0
+        x = frame[4 + side:4 + side + 16]
+        if x[:4] in (b"Xing", b"Info") and len(x) >= 12 and int.from_bytes(x[4:8], "big") & 1:
+            frames = int.from_bytes(x[8:12], "big")
+        elif frame[36:40] == b"VBRI" and len(frame) >= 54:
+            frames = int.from_bytes(frame[50:54], "big")
+        out = {"codec": "MP3", "rate": rate, "channels": 1 if mono else 2}
+        if frames:
+            out["length"] = frames * spf / rate
+            out["bitrate"] = round((size - k) * 8 / out["length"] / 1000) if out["length"] else kbps
+        else:
+            out["bitrate"] = kbps
+            out["length"] = (size - k) * 8 / (kbps * 1000)
+        return out
+    return {}
+
+
+def wav_audio(data: bytes, size: int) -> dict:
+    if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        return {}
+    pos = 12
+    while pos + 8 <= len(data):
+        cid, ln = data[pos:pos + 4], struct.unpack("<I", data[pos + 4:pos + 8])[0]
+        if cid == b"fmt " and ln >= 16:
+            _, ch, rate, byte_rate, _, bits = struct.unpack("<HHIIHH", data[pos + 8:pos + 24])
+            out = {"codec": "WAV", "rate": rate, "bits": bits, "channels": ch}
+            if byte_rate:
+                out["length"] = size / byte_rate
+                out["bitrate"] = round(byte_rate * 8 / 1000)
+            return out
+        pos += 8 + ln + (ln & 1)
+    return {}
+
+
+def read(path: str, ready: Callable[[int], bool], size: int = 0) -> dict | None:
+    """The tags and sound details of a music file, or None when the bytes they need are not on disk yet.
+    ready(n) says whether the first n bytes of the file are downloaded; size is the file's full size."""
     if not ready(64 * 1024) and not ready(4096):
         return None
     try:
+        size = size or os.path.getsize(path)
         with open(path, "rb") as f:
             head = f.read(64 * 1024)
-            need = id3_size(head) or flac_size(head)
-            if not need:
-                return {}                                   # no tags we read (m4a, ogg...): the name is used
-            need = min(need, MAX_TAG)
-            if not ready(need):
-                return None
-            f.seek(0)
-            data = f.read(need)
+            if head[:4] == b"fLaC":
+                need = min(flac_size(head), MAX_TAG)
+                if not ready(need):
+                    return None
+                f.seek(0)
+                data = f.read(need)
+                out = parse_flac(data)
+                out.update(flac_audio(data, size))
+                return out
+            if head[:4] == b"RIFF":
+                return wav_audio(head, size)
+            tag = id3_size(head)
+            if tag or path.lower().endswith(".mp3"):
+                need = min(tag, MAX_TAG)
+                if not ready(need + 8192):
+                    return None
+                f.seek(0)
+                data = f.read(need + 8192)
+                out = parse_id3(data[:need]) if tag else {}
+                out.update(mp3_audio(data[need:], size - need))
+                return out
     except OSError:
         return None
-    return parse_id3(data) if data[:3] == b"ID3" else parse_flac(data)
+    return {}                                               # tags we don't read (m4a, ogg...): the name is used
 
 
 def cover_ext(mime: str) -> str:

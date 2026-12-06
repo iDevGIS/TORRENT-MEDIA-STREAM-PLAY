@@ -12,14 +12,14 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.8.1)
+## The app (`app/`, v1.8.2)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 40 passed
+python -m pytest -q              # must print 41 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -125,6 +125,27 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   artist and cover for music rows. `tags.py` reads ID3v2 / FLAC tags in plain Python (no tag library) once the
   pieces holding them are on disk, caches per (lesson, file) until more arrives, and writes covers to
   `data/covers/<lesson>/`; else the file name ("004. Title - Artist") and a downloaded cover.jpg/folder.jpg.
+  It also reads what the sound is (codec, rate, bits, channels, length, bit rate) from FLAC STREAMINFO, the first
+  MP3 frame (+ Xing/VBRI frame count) or a WAV fmt chunk. Rows carry the download state (done / loading / queued
+  / partial / off); the ⌄ card can tick a track (`setFileWanted`). Follow the playing track by its file index
+  (`currentFile`): the list is fetched again every second, and reacting to the new row object scrolled it back.
+- **Windows media controls** (`smtc.py`, context property `mediaControls`): a WinRT `MediaPlayer` with its command
+  manager off gives a desktop app SMTC without a window handle; every WinRT call runs on one worker thread with an
+  asyncio loop, button presses come back as Qt signals. `PlayerPage.mediaTick` (1 s) sends title/artist/album/cover
+  when they change and the state/position (smtc throttles: a change, a jump, or every 5 s). Needs the `winrt-*`
+  packages (requirements.txt, hidden imports in the spec); without them it does nothing. Check it with
+  `winrt.windows.media.control` (dev only) `GlobalSystemMediaTransportControlsSessionManager`: sessions, then
+  `try_pause_async` / `try_skip_next_async` drive the app like the media keys.
+- **Responsiveness** (measure, don't guess: a 10 ms QTimer on the GUI thread logs stalls; time from a call to the
+  window's next `frameSwapped`). Found and fixed:
+  - **Fullscreen is one pixel taller than the screen** (`Main.showFull`). A GL window exactly the screen's size
+    goes exclusive fullscreen in the driver, and `showNormal()` blocked for 0.5-0.8 s. Qt still says FullScreen.
+  - **Leaving the player:** `MpvVideo.release()` (not `shutdown()`) mutes, frees the render context and terminates
+    mpv on a worker thread (`terminate()` waits ~1 s for its stream and sound); `app.py` joins them before quitting
+    (`wait_released`). `thumbnail()` grabs on a worker thread: HDR mode's own window through the vo (right
+    colours), the render API with a software grab (swscale for SDR; zimg for HDR, since swscale keeps PQ/BT.2020
+    and the card came out grey). The streamer's `serve_forever` polls every 0.05 s: `shutdown()` waited up to 0.5 s.
+  - HDR mode's menus (`Popup.Window`) take ~80 ms the first time only (the window is made), then ~6 ms.
 - **Ticks in menus: `tickable` / `ticked`, never `checkable` / `checked`** on `StyledMenuItem`. A checkable MenuItem
   toggles `checked` itself on click, so clicking the row that was already on removed its tick while the setting stayed
   ("I can't switch modes"). `ticked:` only shows the state; `onTriggered` sets it.

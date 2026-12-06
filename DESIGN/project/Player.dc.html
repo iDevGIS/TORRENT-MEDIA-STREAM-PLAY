@@ -582,7 +582,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
     </div>
 
     <sc-if value="{{showTracks}}" hint-placeholder-val="{{ false }}">
-      <aside style="width: 380px; flex-shrink: 0; box-sizing: border-box; background: {{c.side}}; border-left: 1px solid {{c.line}}; display: flex; flex-direction: column" aria-label="Tracks">
+      <aside style="width: 400px; flex-shrink: 0; box-sizing: border-box; background: {{c.side}}; border-left: 1px solid {{c.line}}; display: flex; flex-direction: column" aria-label="Tracks">
         <div style="display: flex; gap: 14px; padding: 18px 12px 0 18px">
           <div style="width: 72px; height: 72px; flex-shrink: 0; border-radius: 12px; background: {{tkAlbumArt}}"></div>
           <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
@@ -592,32 +592,68 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
           </div>
           <button type="button" class="cbtn" onClick="{{openEpisodes}}" aria-label="Close tracks" style="width: 32px; height: 32px; border-radius: 10px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
         </div>
-        <div style="margin: 16px 14px 6px; height: 38px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.pop}}; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: {{c.dim}}; font-size: 13px">
+        <div style="margin: 14px 18px 0; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 12px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.amberDot}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"></path></svg>
+            <strong style="flex: 1; font-weight: 600">3 of 12 downloaded</strong>
+            <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">14.6 MB / 58.2 MB</span>
+          </div>
+          <div style="height: 4px; border-radius: 2px; background: {{c.line}}"><div style="width: 25%; height: 100%; border-radius: 2px; background: {{c.amberDot}}"></div></div>
+        </div>
+        <div style="margin: 14px 14px 6px; height: 38px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.pop}}; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: {{c.dim}}; font-size: 13px">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M16 16l4.5 4.5"></path></svg>
           Search tracks
         </div>
         <div style="flex: 1; min-height: 0; overflow: auto; padding: 4px 0">
           <sc-for list="{{tkRows}}" as="t" hint-placeholder-count="8">
-            <button type="button" class="cbtn" onClick="{{t.pick}}" style="position: relative; width: calc(100% - 16px); margin: 0 8px; height: 62px; box-sizing: border-box; padding: 0 12px; border: 0; border-radius: 12px; background: {{t.bg}}; color: {{c.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
-              <sc-if value="{{t.cur}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; top: 11px; bottom: 11px; width: 3px; border-radius: 2px; background: {{c.accent}}"></span></sc-if>
-              <span style="position: relative; width: 44px; height: 44px; flex-shrink: 0; border-radius: 8px; background: {{t.art}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
+            <button type="button" class="cbtn" onClick="{{t.pick}}" style="position: relative; width: calc(100% - 16px); margin: 0 8px; height: 70px; box-sizing: border-box; padding: 0 12px; border: 0; border-radius: 12px; background: {{t.bg}}; color: {{c.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
+              <sc-if value="{{t.cur}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: {{c.accent}}"></span></sc-if>
+              <span style="position: relative; width: 46px; height: 46px; flex-shrink: 0; border-radius: 8px; background: {{t.art}}; opacity: {{t.artOp}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
                 <sc-if value="{{t.cur}}" hint-placeholder-val="{{ false }}">
-                  <span style="position: absolute; inset: 0; background: rgba(8,10,20,.55); display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding-bottom: 13px">
+                  <span style="position: absolute; inset: 0; background: rgba(8,10,20,.55); display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding-bottom: 14px">
                     <span style="width: 4px; height: 12px; border-radius: 2px; background: #fff; animation: tkeq .32s ease-in-out infinite alternate"></span>
                     <span style="width: 4px; height: 16px; border-radius: 2px; background: #fff; animation: tkeq .41s ease-in-out -.2s infinite alternate"></span>
                     <span style="width: 4px; height: 8px; border-radius: 2px; background: #fff; animation: tkeq .36s ease-in-out -.1s infinite alternate"></span>
                   </span>
                 </sc-if>
               </span>
-              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
                 <span style="font-size: 14px; font-weight: {{t.weight}}; color: {{t.ink}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.title}}</span>
-                <span style="display: flex; gap: 6px; font-size: 12px; color: {{c.dim}}"><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.artist}}</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{t.stateInk}}">{{t.state}}</span></span>
+                <span style="font-size: 12px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.artist}}</span>
+                <span style="display: flex; align-items: center; gap: 5px; font-size: 11px; white-space: nowrap; overflow: hidden">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{t.stateInk}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{t.stateIcon}}"></path></svg>
+                  <span style="font-weight: 600; color: {{t.stateInk}}">{{t.state}}</span>
+                  <span style="font-family: 'Geist Mono', monospace; color: {{c.dim}}; overflow: hidden; text-overflow: ellipsis">{{t.meta}}</span>
+                </span>
               </span>
-              <span style="width: 26px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{t.noInk}}">{{t.mark}}</span>
+              <span style="width: 30px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{t.noInk}}">{{t.mark}}</span>
+              <sc-if value="{{t.loading}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 20px; right: 20px; bottom: 3px; height: 2px; border-radius: 1px; background: {{c.line}}"><span style="display: block; width: 61%; height: 100%; border-radius: 1px; background: {{c.amberDot}}"></span></span></sc-if>
             </button>
+            <sc-if value="{{t.open}}" hint-placeholder-val="{{ false }}">
+              <div style="margin: 4px 14px 8px; padding: 14px; border-radius: 12px; border: 1px solid {{c.line}}; background: {{c.pop}}; display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; align-items: center; gap: 7px">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{c.amberDot}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-8.5 6"></path></svg>
+                  <strong style="flex: 1; font-size: 13px; color: {{c.amberDot}}">Downloading 61%</strong>
+                  <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">2.6 MB / 4.2 MB</span>
+                </div>
+                <div style="height: 5px; border-radius: 3px; background: {{c.line}}"><div style="width: 61%; height: 100%; border-radius: 3px; background: {{c.amberDot}}"></div></div>
+                <span style="font-size: 11px; color: {{c.dim}}">Plays next, so it is downloading now.</span>
+                <div style="height: 1px; background: {{c.line}}"></div>
+                <div style="display: grid; grid-template-columns: 64px 1fr; gap: 7px 10px; font-size: 12px">
+                  <span style="font-size: 11px; color: {{c.dim}}">Format</span><span>FLAC · 24-bit · 96 kHz · Stereo</span>
+                  <span style="font-size: 11px; color: {{c.dim}}">Length</span><span>3:09</span>
+                  <span style="font-size: 11px; color: {{c.dim}}">Bit rate</span><span>2310 kb/s</span>
+                  <span style="font-size: 11px; color: {{c.dim}}">Size</span><span>4.2 MB</span>
+                  <span style="font-size: 11px; color: {{c.dim}}">File</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; word-break: break-all">[Album title]/04. [Paper Moons].flac</span>
+                </div>
+                <div style="display: flex; gap: 8px">
+                  <span style="height: 32px; padding: 0 14px; border-radius: 10px; background: {{c.accent}}; color: #fff; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"></path></svg>Play</span>
+                </div>
+              </div>
+            </sc-if>
           </sc-for>
         </div>
-        <p style="margin: 0; padding: 10px 18px 12px; border-top: 1px solid {{c.line}}; font-size: 11px; line-height: 1.5; color: {{c.dim}}">Only the track you play and the next one download. Tick others in Details and files to get them too.</p>
+        <p style="margin: 0; padding: 10px 18px 12px; border-top: 1px solid {{c.line}}; font-size: 11px; line-height: 1.5; color: {{c.dim}}">Only the track you play and the next one download. Open a track's details to download others too.</p>
       </aside>
     </sc-if>
     <sc-if value="{{showDrawer}}" hint-placeholder-val="{{ false }}">
@@ -963,7 +999,7 @@ class Component extends DCLogic {
     const output = this.get('output', 'output', vid.family === 'sdr' ? 'sdr' : 'tonemapped');
     // the bar narrows with the sidebar and the drawer open: the panel drops the wave, then the text, then the
     // picture (like the app: AudioMeter.qml); the picture takes ~170 px when it shows
-    const barW = 1280 - (side ? 248 : 0) - (drawer && !full ? 340 : 0) - (this.get('music', 'music', 'none') !== 'none' && menu === 'episodes' && !full ? 380 : 0) - 790;
+    const barW = 1280 - (side ? 248 : 0) - (drawer && !full ? 340 : 0) - (this.get('music', 'music', 'none') !== 'none' && menu === 'episodes' && !full ? 400 : 0) - 790;
     const music = this.get('music', 'music', 'none');
     const musicOn = music !== 'none' && !casting;
     const showVid = barW >= 360 && music === 'none';
@@ -1114,8 +1150,11 @@ class Component extends DCLogic {
           art: 'linear-gradient(160deg, ' + RAMP[i % 5] + ', ' + RAMP[(i + 2) % 5] + ')',
           bg: cur ? (theme === 'dark' ? 'rgba(139,147,255,.14)' : 'rgba(79,91,213,.10)') : 'transparent',
           ink: cur ? c.accent : c.text, weight: cur ? 700 : 600,
-          state: no === epCur + 1 ? '61%' : no > epCur + 1 ? (3 + i * 0.4).toFixed(1) + ' MB' : '',
-          stateInk: no === epCur + 1 ? c.amberDot : c.dim,
+          loading: no === epCur + 1, open: no === epCur + 1, artOp: no > epCur + 1 ? 0.55 : 1,
+          state: no === epCur + 1 ? '61%' : no > epCur + 1 ? 'Not downloaded' : '',
+          stateIcon: no <= epCur ? 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12.5l2.7 2.7L16 9.8' : no === epCur + 1 ? 'M12 3a9 9 0 1 1-8.5 6' : 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14',
+          stateInk: no <= epCur ? (theme === 'dark' ? '#5FD39A' : '#1E9E5A') : no === epCur + 1 ? c.amberDot : c.dim,
+          meta: (no <= epCur ? '' : '·  ') + 'FLAC 24/96  ·  ' + (3 + (i * 37) % 3) + ':' + String((i * 23) % 60).padStart(2, '0') + '  ·  ' + (3 + i * 0.4).toFixed(1) + ' MB',
           mark: played ? '✓' : String(no), noInk: played ? (theme === 'dark' ? '#5FD39A' : '#1E9E5A') : cur ? c.accent : c.dim,
           pick: () => this.setState({ ep: no, pos: 0, playing: true }) };
       }),

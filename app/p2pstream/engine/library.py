@@ -395,12 +395,17 @@ class Library:
             if music:
                 meta = self._track_meta(lid, h, lesson, fs, i, int(done[i]))
                 row.update(title=meta["title"], artist=meta["artist"],
-                           cover=meta["cover"] or folder_art.get(os.path.dirname(fs.file_path(i)), ""))
+                           cover=meta["cover"] or folder_art.get(os.path.dirname(fs.file_path(i)), ""),
+                           file=fs.file_path(i), ticked=i in lesson.wanted,
+                           codec=meta.get("codec") or os.path.splitext(fs.file_path(i))[1][1:].upper(),
+                           rate=meta.get("rate", 0), bits=meta.get("bits", 0), channels=meta.get("channels", 0),
+                           bitrate=meta.get("bitrate", 0), length=meta.get("length", 0.0) or row["duration"],
+                           album=meta.get("album", ""))
             out.append(row)
         return out
 
     def _track_meta(self, lid: str, h, lesson, fs, i: int, done: int) -> dict:
-        """Title, artist and cover of an album track: from its tags once their bytes are on disk (tags.py), else
+        """Title, artist, cover and sound details (codec, rate, length...) of an album track: from its tags once their bytes are on disk (tags.py), else
         from the file name. Read again only when more of the file has arrived."""
         key = (lid, i)
         old = self._tags.get(key)
@@ -417,8 +422,10 @@ class Library:
             first, last = base // plen, (base + n - 1) // plen
             return all(h.have_piece(p) for p in range(first, last + 1))
 
-        found = tags.read(os.path.join(lesson.save_path, fs.file_path(i)), ready)
+        found = tags.read(os.path.join(lesson.save_path, fs.file_path(i)), ready, size)
         if found:
+            meta.update({k: found[k] for k in ("codec", "rate", "bits", "channels", "bitrate", "length", "album")
+                         if found.get(k)})
             if found.get("title"):
                 meta["title"] = found["title"]
                 meta["artist"] = found.get("artist") or meta["artist"]

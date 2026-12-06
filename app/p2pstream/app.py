@@ -18,6 +18,7 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 from . import APP_NAME, DISPLAY_NAME, ORG_NAME, TAGLINE, __version__  # noqa: E402
 from .backend import Backend  # noqa: E402
 from .caster import Caster  # noqa: E402
+from .smtc import MediaControls  # noqa: E402
 from .engine import Library, make_session  # noqa: E402
 from .migrate import OLD_NAME, migrate  # noqa: E402
 from .tray import Tray, logo_icon  # noqa: E402
@@ -135,6 +136,8 @@ def main(argv: list[str] | None = None) -> int:
     engine.rootContext().setContextProperty("updater", updater)
     engine.rootContext().setContextProperty("backend", backend)
     engine.rootContext().setContextProperty("caster", caster)
+    media_controls = MediaControls()
+    engine.rootContext().setContextProperty("mediaControls", media_controls)
     engine.rootContext().setContextProperty("appName", DISPLAY_NAME)
     engine.rootContext().setContextProperty("appTagline", TAGLINE)
     engine.addImportPath(os.path.join(PKG, "qml"))
@@ -183,8 +186,10 @@ def main(argv: list[str] | None = None) -> int:
         quitting["done"] = True
         window.saveAndStop()                    # QML: save watch position, stop the player (and the TV)
         caster.stop()
+        media_controls.close()
         for item in window.findChildren(mpvitem.MpvVideo):
             item.shutdown()
+        mpvitem.wait_released()
         library.shutdown()
         if tray is not None:
             tray.icon.hide()

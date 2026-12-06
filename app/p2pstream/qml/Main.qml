@@ -41,6 +41,14 @@ ApplicationWindow {
 
     readonly property bool inPlayer: backend.page === "player"
     readonly property bool isFull: win.visibility === Window.FullScreen
+    // Fullscreen one pixel taller than the screen. A window exactly the size of the screen makes the GPU driver
+    // switch to exclusive fullscreen, and leaving that froze the whole app for ~0.5 s (measured 480-550 ms, then
+    // 13 ms with this). Qt still reports it as FullScreen.
+    function showFull() {
+        win.showFullScreen()
+        const sc = win.screen       // QQuickScreenInfo: virtualX/virtualY are the screen's place on the desktop
+        win.setGeometry(sc.virtualX, sc.virtualY, sc.width, sc.height + 1)
+    }
     // HDR mode: mpv draws in a native window over the video, and nothing Qt draws in this window can cover it.
     // Menus become windows of their own while it is on (else they open hidden under the video); a dialog as a window
     // gets a system title bar, so while one is open the player leaves HDR mode instead (PlayerPage, nativeOutput)

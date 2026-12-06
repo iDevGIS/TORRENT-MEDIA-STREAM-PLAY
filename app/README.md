@@ -1,4 +1,4 @@
-# TORRENT-MEDIA-STREAM-PLAY app (v1.8.1)
+# TORRENT-MEDIA-STREAM-PLAY app (v1.8.2)
 
 The **P2P Stream Play** desktop app for Windows (macOS coming soon). Open a video with a magnet link or a
 `.torrent` file, watch it while it downloads, and keep sharing it with other peers from the tray.
@@ -83,7 +83,7 @@ Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.re
 Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Stream Play`. `P2PSTREAM_PROFILE=<dir>` runs with a throwaway profile;
 `P2PSTREAM_SCREENSHOT=<png>` saves the window after `P2PSTREAM_SCREENSHOT_DELAY` ms and quits.
 
-## What the app does (1.8.1)
+## What the app does (1.8.2)
 
 - Library: paste a magnet (Enter, or "Open" pastes from the clipboard), open or drop a `.torrent`,
   cards with live status, filters, "Continue watching", right-click menu
@@ -98,7 +98,9 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   episodes download; tick others in the details dialog.
 - Music: a torrent with no video plays its music files as tracks (track 1 first, straight on to the next, Tracks
   list). A file with no picture shows the music visualizer (`MusicVisualizer.qml`): Spectrum, Waveform, Sine wave,
-  Ring or Terrain, from 16 bands measured by `audio.bands_filter`.
+  Ring or Terrain, from 16 bands measured by `audio.bands_filter`. The Tracks panel shows each track's download
+  state and sound (`tags.py`: FLAC/MP3/WAV details), with a details card.
+- Windows media controls (`smtc.py`): the media flyout, lock screen and media keys (WinRT, `winrt-*` packages).
 - Picture quality (✨ button, `U`): upscaling Standard / Sharp (mpv `ewa_lanczossharp`) /
   AMD FSR / NVIDIA Image Scaling / AI super resolution (FSRCNNX); the last three are GLSL shaders
   shipped in `vendor/shaders/` (sources, licenses and how they were checked in its README). Smooth motion = mpv interpolation with

@@ -503,8 +503,10 @@ class Streamer:
     def _start(self, host: str, port: int, lan: bool) -> ThreadingHTTPServer:
         httpd = _QuietServer((host, port), self._handler(lan))
         httpd.daemon_threads = True
-        threading.Thread(target=httpd.serve_forever, name="streamer-http-lan" if lan else "streamer-http",
-                         daemon=True).start()
+        # shutdown() waits for serve_forever to look again: with the default 0.5 s, leaving the player froze the app
+        # for up to half a second (stop() runs on the GUI thread)
+        threading.Thread(target=httpd.serve_forever, kwargs={"poll_interval": 0.05},
+                         name="streamer-http-lan" if lan else "streamer-http", daemon=True).start()
         return httpd
 
     def serve(self, port: int = 0) -> str:

@@ -6,6 +6,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-07
+
+### Added
+- **Windows media controls.** What is playing (title, artist, album and cover for music; the title for a video)
+  shows in Windows' media flyout and on the lock screen, and the keyboard's media keys and the flyout's buttons
+  play, pause, skip to the next or previous track or episode, and seek.
+- **Track details in the Tracks panel.** Every track shows whether it is here (a tick), downloading (a ring and a
+  percentage), queued or not downloaded, with what the sound is: FLAC 24/96, MP3 320k, its length and size. The
+  ⌄ button opens a card with the format, sample rate, bit depth, channels, bit rate, album and file, and buttons
+  to play it or download it now. The top of the panel shows how much of the album is downloaded.
+
+### Changed
+- **The app responds faster.** Measured on a 4K HDR video: leaving fullscreen took 0.5-0.8 s and now takes about
+  0.05 s; going back to My videos took 1.0-1.2 s and now takes 0.05-0.15 s (the frame for the card is saved in the
+  background, the player closes in the background, and the stream stops at once).
+
+### Fixed
+- The Tracks panel jumped back to the playing track every second, so a long album could not be scrolled.
+- Warnings in the log when the library list changed, and when the player switched layout.
+
 ## [1.8.1] - 2026-12-07
 
 ### Changed
@@ -429,7 +449,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.1...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.2...HEAD
+[1.8.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.7.0...v1.7.1
