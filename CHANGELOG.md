@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-06
+
+### Changed
+- **A new look for the sound panel.** The speaker map is now a round scope: each channel is a beam at its place around
+  you that grows with its level, the subwoofer pulses in the middle, and a radar sweep turns while sound plays. The
+  wave became a neon ribbon with the left side above the line and the right side below, scaled to the last few seconds
+  so it moves even when a film stays loud. The channel layout (5.1, STEREO…) sits in its own tag.
+- **The My videos button** is now a pill with a round arrow badge, and the sidebar button is round to match.
+
+### Fixed
+- Icon-only buttons drew their icon off-centre (the sidebar button in the player).
+
 ## [1.5.0] - 2026-12-06
 
 ### Added
@@ -315,7 +327,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.3...v1.5.0
 [1.4.3]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.4.1...v1.4.2

@@ -21,8 +21,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
 .cbtn:hover{filter:brightness(1.15)}
 .vol{accent-color:#8B93FF}
 .nav:hover{background:rgba(127,127,127,.10)}
-@keyframes p2pwave{0%{transform:scaleY(.28)}100%{transform:scaleY(1)}}
-@keyframes p2pdot{0%{opacity:.55;box-shadow:0 0 0 0 rgba(139,147,255,0)}100%{opacity:1;box-shadow:0 0 0 3px rgba(139,147,255,.3)}}
+@keyframes p2phead{0%{transform:scale(.8)}100%{transform:scale(1.25)}}
+.backpill{transition:border-color .14s}
+.backpill .badge{transition:background-color .14s,color .14s}
+.backpill .badge svg{transition:transform .16s cubic-bezier(.33,1,.68,1)}
+.backpill:hover{border-color:rgba(139,147,255,.55) !important}
+.backpill:hover .badge{background:#8B93FF !important;color:#fff !important}
+.backpill:hover .badge svg{transform:translateX(-2px)}
 </style>
 </helmet>
 <div style="width: 1280px; height: 800px; overflow: hidden; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: 'Inter', 'Noto Sans Thai', system-ui, sans-serif">
@@ -64,11 +69,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
   <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
   <sc-if value="{{notFull}}" hint-placeholder-val="{{ true }}">
     <div style="height: 60px; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 16px 0 14px; background: {{c.side}}; border-bottom: 1px solid {{c.line}}">
-      <button type="button" class="cbtn" onClick="{{toggleSide}}" aria-pressed="{{showSide}}" aria-label="{{sideLabel}}" title="{{sideLabel}} (B)" style="width: 36px; height: 36px; flex-shrink: 0; box-sizing: border-box; border-radius: 10px; border: 1px solid {{sideBtnLine}}; background: {{sideBtnBg}}; color: {{sideBtnInk}}; display: flex; align-items: center; justify-content: center">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect><path d="M9 4.5v15M5.5 8.5h1.5M5.5 11.5h1.5"></path></svg>
+      <button type="button" class="cbtn" onClick="{{toggleSide}}" aria-pressed="{{showSide}}" aria-label="{{sideLabel}}" title="{{sideLabel}} (B)" style="width: 36px; height: 36px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: 1px solid {{sideBtnLine}}; background: {{sideBtnBg}}; color: {{sideBtnInk}}; display: flex; align-items: center; justify-content: center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect><path d="M9 4.5v15M5.5 8.5h1.5M5.5 11.5h1.5"></path></svg>
       </button>
-      <a href="{{mainHref}}" title="Stops the video and goes back to your library" style="display: inline-flex; align-items: center; gap: 7px; height: 36px; box-sizing: border-box; padding: 0 14px 0 11px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.bg}}; color: {{c.text}}; text-decoration: none; font-size: 13px; font-weight: 500">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      <a class="backpill" href="{{mainHref}}" title="Stops the video and goes back to your library" style="display: inline-flex; align-items: center; gap: 9px; height: 36px; flex-shrink: 0; box-sizing: border-box; padding: 0 15px 0 4px; border-radius: 18px; border: 1px solid {{c.line}}; background: {{c.bg}}; color: {{c.text}}; text-decoration: none; font-size: 13px; font-weight: 600">
+        <span class="badge" style="width: 26px; height: 26px; border-radius: 50%; background: rgba(139,147,255,.16); color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>
         My videos
       </a>
       <span style="width: 1px; height: 26px; background: {{c.line}}"></span>
@@ -217,28 +222,27 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
 
           <div role="group" aria-label="Sound: {{snd.system}} {{snd.extra}} {{snd.layout}}" style="flex: 1; min-width: 0; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 14px; overflow: hidden">
             <sc-if value="{{sndMap}}" hint-placeholder-val="{{ true }}">
-            <span title="{{snd.labels}}" style="position: relative; width: 60px; height: 42px; flex-shrink: 0; box-sizing: border-box; border-radius: 10px; background: {{sndRoom}}; border: 1px solid {{sndBox}}">
-              <span style="position: absolute; left: 19.5px; top: 2.5px; width: 21px; height: 1.5px; border-radius: 1px; background: {{sndScreen}}"></span>
-              <span style="position: absolute; left: 27px; top: 24px; width: 6px; height: 6px; box-sizing: border-box; border-radius: 50%; border: 1.2px solid {{sndYou}}"></span>
-              <sc-for list="{{snd.dots}}" as="d" hint-placeholder-count="6">
-                <span style="position: absolute; left: {{d.x}}px; top: {{d.y}}px; width: 5px; height: 5px; box-sizing: border-box; border-radius: {{d.r}}; background: {{d.bg}}; border: {{d.border}}; animation: {{d.anim}}; animation-play-state: {{wavePlay}}"></span>
-              </sc-for>
-            </span>
+            <img src="{{scopeSrc}}" width="44" height="44" alt="" title="{{snd.labels}}" style="display: block; flex-shrink: 0">
             </sc-if>
             <sc-if value="{{sndText}}" hint-placeholder-val="{{ true }}">
-            <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex-shrink: 1">
+            <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex-shrink: 1">
               <span style="display: flex; align-items: center; gap: 6px; white-space: nowrap">
-                <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: {{snd.ink}}">{{snd.systemUp}}</span>
+                <span style="font-size: 11px; font-weight: 900; letter-spacing: 1.6px; color: {{snd.ink}}">{{snd.systemUp}}</span>
                 <sc-if value="{{snd.hasExtra}}" hint-placeholder-val="{{ true }}"><span style="height: 16px; padding: 0 6px; border-radius: 8px; background: linear-gradient(90deg, #38BDF8, #8B93FF 55%, #E879F9); color: #0F1117; font-size: 9px; font-weight: 900; letter-spacing: 1px; display: inline-flex; align-items: center">{{snd.extraUp}}</span></sc-if>
               </span>
-              <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{k.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sndDetail}}</span>
+              <span style="display: flex; align-items: center; gap: 8px; white-space: nowrap; min-width: 0">
+                <span style="height: 16px; box-sizing: border-box; padding: 0 5px; border-radius: 4px; border: 1px solid rgba(56,189,248,.45); background: rgba(56,189,248,.1); color: {{sndPillInk}}; font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: .8px; display: inline-flex; align-items: center; flex-shrink: 0">{{sndPill}}</span>
+                <sc-if value="{{sndWave}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'Geist Mono', monospace; font-size: 10px; color: {{k.dim}}; overflow: hidden; text-overflow: ellipsis">{{sndDetail}}</span></sc-if>
+              </span>
             </span>
             </sc-if>
             <sc-if value="{{sndWave}}" hint-placeholder-val="{{ true }}">
-            <span aria-hidden="true" style="flex: 1; min-width: 0; height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 2px; overflow: hidden">
-              <sc-for list="{{bars}}" as="b" hint-placeholder-count="60">
-                <span style="flex: 0 0 3px; height: {{b.h}}%; border-radius: 2px; background: {{b.bg}}; transform-origin: center; animation: p2pwave {{b.dur}}s ease-in-out {{b.delay}}s infinite alternate; animation-play-state: {{wavePlay}}"></span>
-              </sc-for>
+            <span aria-hidden="true" style="flex: 1; min-width: 0; height: 42px; position: relative">
+              <img src="{{rib.src}}" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block">
+              <span style="position: absolute; left: 0; top: 0; font-family: 'Geist Mono', monospace; font-size: 8px; font-weight: 700; line-height: 8px; color: {{sndLR}}">L</span>
+              <span style="position: absolute; left: 0; bottom: 0; font-family: 'Geist Mono', monospace; font-size: 8px; font-weight: 700; line-height: 8px; color: {{sndLR}}">R</span>
+              <span style="position: absolute; right: -2px; top: {{rib.top}}%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: #FFEBFF; box-shadow: 0 0 0 3px rgba(232,121,249,.3), 0 0 8px rgba(232,121,249,.8); animation: p2phead .5s ease-in-out infinite alternate; animation-play-state: {{wavePlay}}"></span>
+              <span style="position: absolute; right: -2px; top: {{rib.bot}}%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: #FFEBFF; box-shadow: 0 0 0 3px rgba(232,121,249,.3), 0 0 8px rgba(232,121,249,.8); animation: p2phead .5s ease-in-out -.25s infinite alternate; animation-play-state: {{wavePlay}}"></span>
             </span>
             </sc-if>
           </div>
@@ -499,17 +503,98 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"menu":{"editor":"enum","options":["none","subs","audio","speed","settings","cast"],"default":"none"},"casting":{"editor":"enum","options":["none","living","bed","atv","atvpin"],"default":"none"},"drawer":{"editor":"boolean","default":false},"sidebar":{"editor":"boolean","default":false},"sound":{"editor":"enum","options":["ddp-atmos","dtsx","aac"],"default":"ddp-atmos"},"full":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
 const LOGO_SRC = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MUEzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwRiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjJEM0VFIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNDcyQjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDNEI1RkQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QjVDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJodWIiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQTc4QkZBIiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBNzhCRkEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0E1RjNGQyIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzIyRDNFRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4OTFCMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMjUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMC40OCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjEiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2wiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2IiIHgxPSIwIiB5MT0iMCIgeDI9IjAuMyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0Y1RjNGRiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDNEI1RkQiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JpbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC4yIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC40NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnc2giIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2NvcmUiIGN4PSIwLjQiIGN5PSIwLjUiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNndykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDgiIHN0cm9rZS13aWR0aD0iNC41Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3JpbmcpIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAwIDIwMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDMyIDMyKSIvPjxjaXJjbGUgY3g9IjMyLjUzIiBjeT0iMzIiIHI9IjE3LjY1IiBmaWxsPSJ1cmwoI2h1YikiLz48cGF0aCBkPSJNMjcuNDAgMjQuMjBMNDMuNDAgMzMuODBMMjcuNDAgNDMuNDBaIiBmaWxsPSIjMDIwNjE3IiBmaWxsLW9wYWNpdHk9Ii41IiBzdHJva2U9IiMwMjA2MTciIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnY29yZSkiIHN0cm9rZT0idXJsKCNnY29yZSkiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnYikiIHN0cm9rZT0idXJsKCNnYikiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIzLjU1TDI4LjE2IDIyLjk4TDM4LjcyIDI5LjMxTDI3LjIwIDMyLjAwWiIgZmlsbD0idXJsKCNnc2gpIiBzdHJva2U9InVybCgjZ3NoKSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjcuMjAgMjIuNDBMNDMuMjAgMzIuMDBMMjcuMjAgNDEuNjBaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ3JpbSkiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSIyMi40MCIgcj0iNC4zMCIgZmlsbD0iI0E3OEJGQSIgZmlsbC1vcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSIyNy4yMCIgY3k9IjIyLjQwIiByPSIzLjQwIiBmaWxsPSJ1cmwoI25kKSIvPjxjaXJjbGUgY3g9IjI2LjE4IiBjeT0iMjEuMjEiIHI9IjEuMDkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0My4yMCIgY3k9IjMyLjAwIiByPSI0LjMwIiBmaWxsPSIjQTc4QkZBIiBmaWxsLW9wYWNpdHk9Ii4yNSIvPjxjaXJjbGUgY3g9IjQzLjIwIiBjeT0iMzIuMDAiIHI9IjMuNDAiIGZpbGw9InVybCgjbmQpIi8+PGNpcmNsZSBjeD0iNDIuMTgiIGN5PSIzMC44MSIgcj0iMS4wOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI3LjIwIiBjeT0iNDEuNjAiIHI9IjQuMzAiIGZpbGw9IiNBNzhCRkEiIGZpbGwtb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSI0MS42MCIgcj0iMy40MCIgZmlsbD0idXJsKCNuZCkiLz48Y2lyY2xlIGN4PSIyNi4xOCIgY3k9IjQwLjQxIiByPSIxLjA5IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZ2wpIi8+PHJlY3QgeD0iLjc1IiB5PSIuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+';
-// The sound panel (app: AudioMeter.qml + audio.py): system name from codec + profile, speakers on a map, a live wave.
+// The sound panel (app: AudioMeter.qml + audio.py): system name from codec + profile, a speaker scope, a neon ribbon.
 const SOUND = {
   'ddp-atmos': { system: 'Dolby Digital Plus', extra: 'Atmos', family: 'dolby', layout: '5.1', rate: '48 kHz', bitrate: '768 kb/s', spk: ['fl', 'fr', 'fc', 'lfe', 'sl', 'sr'], labels: 'L R C LFE Ls Rs' },
   'dtsx': { system: 'DTS-HD MA', extra: 'DTS:X', family: 'dts', layout: '7.1', rate: '48 kHz', bitrate: '', spk: ['fl', 'fr', 'fc', 'lfe', 'bl', 'br', 'sl', 'sr'], labels: 'L R C LFE Lb Rb Ls Rs' },
   'aac': { system: 'AAC', extra: '', family: 'aac', layout: 'Stereo', rate: '44.1 kHz', bitrate: '160 kb/s', spk: ['fl', 'fr'], labels: 'L R' }
 };
 // [angle, 0 = ahead, clockwise; distance] at the ITU-R BS.775 angles, like AudioMeter.qml. The sub stands beside the screen.
-const PLACE = { fc: [0, 1], fl: [-30, 1], fr: [30, 1], sl: [-105, 1], sr: [105, 1], bl: [-145, 1], br: [145, 1], lfe: [54, 1] };
-function spot(id) {            // centre of a 5 px dot in the 60 x 42 room: listener at (30, 24), ring 23 x 14
-  const a = PLACE[id][0] * Math.PI / 180, r = PLACE[id][1];
-  return [30 + 23 * r * Math.sin(a), 24 - 14 * r * Math.cos(a)];
+// ITU-R BS.775 angles (0 = the screen, clockwise), as in AudioMeter.qml
+const PLACE = { fc: 0, fl: -30, fr: 30, sl: -105, sr: 105, bl: -145, br: 145 };
+const NEON = ['#38BDF8', '#8B93FF', '#E879F9'];
+function tone(t) { return t < 0.5 ? mix(NEON[0], NEON[1], t * 2) : mix(NEON[1], NEON[2], (t - 0.5) * 2); }
+const svgSrc = (w, h, body, extra) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"' + (extra || '') + '>' + body + '</svg>');
+// The speaker scope (44 x 44): rings, a crosshair, the screen arc on top, a beam per channel that grows with its
+// level, the sub as the pulsing core, a radar sweep while it plays. Levels are a still sample for the design.
+function scopeSvg(spk, dimRGB, playing) {
+  const cx = 22, cy = 22, R = 21, f = (v) => v.toFixed(2);
+  const ray = (deg, r) => [cx + r * Math.sin(deg * Math.PI / 180), cy - r * Math.cos(deg * Math.PI / 180)];
+  const arcPath = (r, a0, a1) => { const p = ray(a0, r), q = ray(a1, r); return 'M' + f(p[0]) + ' ' + f(p[1]) + 'A' + r + ' ' + r + ' 0 0 1 ' + f(q[0]) + ' ' + f(q[1]); };
+  const dim = (a) => 'rgba(' + dimRGB + ',' + a + ')';
+  const LV = { fc: 0.95, fl: 0.7, fr: 0.62, sl: 0.42, sr: 0.5, bl: 0.3, br: 0.36 };
+  let b = '<circle cx="22" cy="22" r="20.5" fill="none" stroke="' + dim(0.25) + '"/>'
+    + '<circle cx="22" cy="22" r="12.6" fill="none" stroke="' + dim(0.22) + '" stroke-dasharray="1.1 2.2"/>'
+    + '<path d="M4 22H40M22 4V40" stroke="' + dim(0.1) + '"/>';
+  if (playing) {
+    let w = '';
+    for (let k = 0; k < 10; k++) {
+      const p = ray(-(k + 1) * 6, R - 1.5), q = ray(-k * 6, R - 1.5);
+      w += '<path d="M22 22L' + f(p[0]) + ' ' + f(p[1]) + 'A19.5 19.5 0 0 1 ' + f(q[0]) + ' ' + f(q[1]) + 'Z" fill="#38BDF8" fill-opacity="' + f(0.22 * Math.pow(1 - k / 10, 1.6)) + '"/>';
+    }
+    b += '<g>' + w + '<path d="M22 22V2.5" stroke="#38BDF8" stroke-opacity=".6"/>'
+      + '<animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22" dur="3s" repeatCount="indefinite"/></g>';
+  }
+  b += '<path d="' + arcPath(20.5, -22, 22) + '" fill="none" stroke="#38BDF8" stroke-opacity=".9" stroke-width="2" stroke-linecap="round"/>';
+  const has = (s) => spk.includes(s);
+  ['fl', 'fr', 'fc'].concat(has('bl') ? [] : ['sl']).concat(has('br') ? [] : ['sr']).filter((g) => !has(g)).forEach((g) => {
+    const p = ray(PLACE[g], 9.5), q = ray(PLACE[g], 11);
+    b += '<path d="M' + f(p[0]) + ' ' + f(p[1]) + 'L' + f(q[0]) + ' ' + f(q[1]) + '" stroke="' + dim(0.28) + '" stroke-width="2.5" stroke-linecap="round"/>';
+  });
+  spk.forEach((s, i) => {
+    if (s === 'lfe') return;
+    const a = PLACE[s], lv = LV[s], col = tone(Math.abs(((a + 540) % 360) - 180) / 180);
+    const p = ray(a, 9.5), q = ray(a, 11 + lv * (R - 15)), q2 = ray(a, 11 + lv * 0.45 * (R - 15));
+    const anim = (attr, i0, i1) => playing ? '<animate attributeName="' + attr + '" values="' + f(i0) + ';' + f(i1) + ';' + f(i0) + '" dur="' + (0.5 + (i * 0.17) % 0.5).toFixed(2) + 's" begin="-' + (i * 0.23).toFixed(2) + 's" repeatCount="indefinite"/>' : '';
+    for (const [wd, op] of [[6, 0.18 * (0.3 + lv)], [2.6, 0.45 + 0.55 * lv]])
+      b += '<line x1="' + f(p[0]) + '" y1="' + f(p[1]) + '" x2="' + f(q[0]) + '" y2="' + f(q[1]) + '" stroke="' + col + '" stroke-opacity="' + f(op) + '" stroke-width="' + wd + '" stroke-linecap="round">'
+        + anim('x2', q[0], q2[0]) + anim('y2', q[1], q2[1]) + '</line>';
+  });
+  if (has('lfe')) {
+    const pulse = (a, z) => playing ? '<animate attributeName="r" values="' + a + ';' + z + ';' + a + '" dur="0.55s" repeatCount="indefinite"/>' : '';
+    b += '<circle cx="22" cy="22" r="8" fill="#8B93FF" fill-opacity=".22">' + pulse(5, 9) + '</circle>'
+      + '<circle cx="22" cy="22" r="3.2" fill="#8B93FF" fill-opacity=".9">' + pulse(2.4, 3.5) + '</circle>';
+  } else {
+    b += '<circle cx="22" cy="22" r="2.5" fill="none" stroke="' + dim(0.7) + '" stroke-width="1.2"/>';
+  }
+  return svgSrc(44, 44, b);
+}
+// The ribbon: the last few seconds, left above the line and right below, a soft body under neon edges.
+// Stretched to the space it gets (non-scaling strokes); the scan head's dots are HTML on top.
+function ribbon(dimRGB) {
+  const W = 400, H = 42, mid = 21, amp = 19, n = 110, step = W / (n - 1);
+  const env = (i, ph) => 0.35 + 0.65 * Math.abs(Math.sin(i * 0.37 + ph) * Math.cos(i * 0.11 + 1 + ph));
+  const top = [], bot = [], xs = [];
+  for (let i = 0; i < n; i++) {
+    const fade = Math.min(1, 0.25 + i / n);
+    xs.push(i * step);
+    top.push(mid - Math.max(0.6, (0.04 + 0.96 * Math.pow(env(i, 0), 1.5)) * amp * fade));
+    bot.push(mid + Math.max(0.6, (0.04 + 0.96 * Math.pow(env(i, 0.6), 1.5)) * amp * fade));
+  }
+  const f = (v) => v.toFixed(1);
+  const curve = (ys, back) => {
+    const idx = [...Array(n).keys()]; if (back) idx.reverse();
+    let d = '';
+    for (let k = 0; k < n - 1; k++) { const a = idx[k], c = idx[k + 1]; d += 'Q' + f(xs[a]) + ' ' + f(ys[a]) + ' ' + f((xs[a] + xs[c]) / 2) + ' ' + f((ys[a] + ys[c]) / 2); }
+    return d + 'L' + f(xs[idx[n - 1]]) + ' ' + f(ys[idx[n - 1]]);
+  };
+  const edge = (ys) => 'M0 ' + f(ys[0]) + curve(ys, false);
+  const dim = (a) => 'rgba(' + dimRGB + ',' + a + ')';
+  const grad = (id, a0, a1) => '<linearGradient id="' + id + '" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#38BDF8" stop-opacity="0"/>'
+    + '<stop offset=".18" stop-color="' + tone(0.1) + '" stop-opacity="' + a0 + '"/><stop offset=".65" stop-color="#8B93FF" stop-opacity="' + a1 + '"/>'
+    + '<stop offset="1" stop-color="#E879F9" stop-opacity="' + a1 + '"/></linearGradient>';
+  let ticks = '';
+  for (let i = n - 1 - 7; i >= 0; i -= 15) ticks += 'M' + f(i * step) + ' 18V24';
+  const ns = ' vector-effect="non-scaling-stroke"';
+  const body = '<defs>' + grad('fill', 0.1, 0.22) + grad('glow', 0.16, 0.3) + grad('line', 0.75, 1)
+    + '<linearGradient id="head" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E879F9" stop-opacity="0"/><stop offset=".5" stop-color="#E879F9" stop-opacity=".5"/><stop offset="1" stop-color="#E879F9" stop-opacity="0"/></linearGradient></defs>'
+    + '<path d="M0 21H400" stroke="' + dim(0.28) + '"' + ns + '/><path d="M0 8.5H400M0 33.5H400" stroke="' + dim(0.08) + '"' + ns + '/>'
+    + '<path d="' + ticks + '" stroke="' + dim(0.08) + '"' + ns + '/>'
+    + '<path d="M0 ' + f(top[0]) + curve(top, false) + 'L' + f(xs[n - 1]) + ' ' + f(bot[n - 1]) + curve(bot, true) + 'Z" fill="url(#fill)"/>'
+    + [['glow', 4], ['line', 1.4]].map(([g, w]) => [top, bot].map((ys) => '<path d="' + edge(ys) + '" fill="none" stroke="url(#' + g + ')" stroke-width="' + w + '"' + ns + '/>').join('')).join('')
+    + '<rect x="399" y="0" width="1" height="42" fill="url(#head)"/>';
+  return { src: svgSrc(W, H, body, ' preserveAspectRatio="none"'), top: f(top[n - 1] / H * 100), bot: f(bot[n - 1] / H * 100) };
 }
 const SIDE_NAV = [
   { label: 'All videos', d: 'M4 4h6v7H4zM14 4h6v4h-6zM14 12h6v8h-6zM4 15h6v5H4z', count: '4' },
@@ -647,29 +732,15 @@ class Component extends DCLogic {
       snd: {
         ...snd, systemUp: snd.system.toUpperCase(), extraUp: snd.extra.toUpperCase(), hasExtra: !!snd.extra,
         ink: snd.family === 'dts' ? '#F5A524' : snd.family === 'dolby' ? k.text : k.accent,
-        // the track's channels lit; the rest of a 5.1 skeleton as faint outlines (stereo = only L and R lit)
-        dots: ['fl', 'fr', 'fc', 'lfe'].concat(snd.spk.includes('bl') ? [] : ['sl']).concat(snd.spk.includes('br') ? [] : ['sr'])
-          .filter((g) => !snd.spk.includes(g)).map((id) => ({ id, live: false }))
-          .concat(snd.spk.map((id, i) => ({ id, live: true, i })))
-          .map((d) => {
-            const [x, y] = spot(d.id), sub = d.id === 'lfe';
-            return { x: (x - 2.5).toFixed(1), y: (y - 2.5).toFixed(1), r: sub ? '1.5px' : '50%',
-                     bg: d.live ? k.accent : 'transparent', border: d.live ? '0' : '1px solid ' + (theme === 'dark' || full ? 'rgba(154,163,178,.35)' : 'rgba(90,98,114,.35)'),
-                     anim: d.live ? 'p2pdot ' + (0.45 + (d.i * 0.17) % 0.5).toFixed(2) + 's ease-in-out ' + (-(d.i * 0.23)).toFixed(2) + 's infinite alternate' : 'none' };
-          })
       },
-      sndRoom: theme === 'dark' || full ? 'rgba(154,163,178,.07)' : 'rgba(90,98,114,.06)',
-      sndScreen: theme === 'dark' || full ? 'rgba(154,163,178,.45)' : 'rgba(90,98,114,.45)',
+      scopeSrc: scopeSvg(snd.spk, theme === 'dark' || full ? '154,163,178' : '90,98,114', s.playing && !s.muted),
+      rib: ribbon(theme === 'dark' || full ? '154,163,178' : '90,98,114'),
+      sndPill: snd.layout.toUpperCase(),
+      sndPillInk: theme === 'dark' || full ? '#38BDF8' : '#1F7FAE',
+      sndLR: theme === 'dark' || full ? 'rgba(154,163,178,.55)' : 'rgba(90,98,114,.55)',
       sndMap: panelW >= 88, sndText: panelW >= 170, sndWave: panelW >= 300,
-      sndDetail: [snd.layout].concat(panelW >= 300 ? [snd.rate].concat(snd.bitrate ? [snd.bitrate] : []) : []).join('  ·  '),
-      sndBox: theme === 'dark' || full ? 'rgba(154,163,178,.2)' : 'rgba(90,98,114,.2)',
-      sndYou: theme === 'dark' || full ? 'rgba(154,163,178,.7)' : 'rgba(90,98,114,.7)',
+      sndDetail: [snd.rate].concat(snd.bitrate ? [snd.bitrate] : []).join('  ·  '),
       wavePlay: s.playing && !s.muted ? 'running' : 'paused',
-      bars: Array.from({ length: 60 }, (_, i) => {
-        const t = i / 59, env = 0.35 + 0.65 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.11 + 1));
-        return { h: Math.round(18 + env * 82), bg: t < 0.65 ? mix('#38BDF8', '#8B93FF', t / 0.65) : mix('#8B93FF', '#E879F9', (t - 0.65) / 0.35),
-                 dur: (0.35 + ((i * 7) % 9) / 18).toFixed(2), delay: (-((i * 13) % 17) / 20).toFixed(2) };
-      }),
       ctlRows: [
         { section: 'This video', d: 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14', title: 'Download this video', on: dlOn,
           note: dlOn ? 'Downloads while you watch, the part you’re at first.' : 'Paused. Playback stops at the first part that isn’t here yet.',

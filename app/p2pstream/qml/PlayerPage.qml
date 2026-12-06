@@ -164,21 +164,55 @@ Item {
             spacing: 14
             // the library's sidebar next to the player (remembered)
             AppButton {
-                kind: "soft"; compact: true
+                kind: "soft"; compact: true; pill: true
                 implicitHeight: 36; implicitWidth: 36
-                iconName: "sidebar"
+                iconName: "sidebar"; iconSize: 16
                 ink: backend.playerSidebar ? Theme.accent : Theme.text
                 Accessible.name: backend.playerSidebar ? qsTr("Hide sidebar") : qsTr("Show sidebar")
                 ToolTip.visible: hovered; ToolTip.delay: 400
                 ToolTip.text: (backend.playerSidebar ? qsTr("Hide sidebar") : qsTr("Show sidebar")) + "  (B)"
                 onClicked: backend.playerSidebar = !backend.playerSidebar
             }
-            // back to the library: a bordered pill, like the status pill on the right
-            AppButton {
-                kind: "soft"; compact: true
+            // back to the library: a pill with a round arrow badge (fills with the accent and nudges left on hover)
+            Button {
+                id: backBtn
                 implicitHeight: 36
-                iconName: "back"; text: qsTr("My videos")
+                leftPadding: 5; rightPadding: 15; topPadding: 0; bottomPadding: 0
+                hoverEnabled: true
+                focusPolicy: Qt.StrongFocus
+                text: qsTr("My videos")
+                Accessible.name: text
                 onClicked: player.leave()
+                contentItem: Row {
+                    spacing: 9
+                    Rectangle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 26; height: 26; radius: 13
+                        color: backBtn.hovered ? Theme.accent : Qt.alpha(Theme.accent, 0.16)
+                        Behavior on color { ColorAnimation { duration: 140 } }
+                        Icon {
+                            anchors.centerIn: parent
+                            anchors.horizontalCenterOffset: backBtn.hovered ? -2 : 0
+                            Behavior on anchors.horizontalCenterOffset { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
+                            name: "back"; size: 15; stroke: 2.2
+                            color: backBtn.hovered ? "white" : Theme.accent
+                        }
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: backBtn.text
+                        font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold
+                        color: Theme.text
+                    }
+                }
+                background: Rectangle {
+                    radius: height / 2
+                    color: backBtn.down ? Qt.tint(Theme.card, Qt.alpha(Theme.accent, 0.12))
+                         : backBtn.hovered ? Qt.tint(Theme.card, Theme.hover) : Theme.card
+                    border.width: 1
+                    border.color: backBtn.hovered || backBtn.visualFocus ? Qt.alpha(Theme.accent, 0.55) : Theme.line
+                    Behavior on border.color { ColorAnimation { duration: 140 } }
+                }
             }
             Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 26; color: Theme.line }
             ColumnLayout {

@@ -21,7 +21,16 @@ Button {
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
 
-    contentItem: Row {
+    property bool pill: false             // fully round ends (a circle when there is no text)
+    readonly property real corner: pill ? height / 2 : compact ? 10 : 12
+
+    // The Button sizes contentItem to the space inside the padding: the row is centred in it, so an icon-only
+    // button keeps its icon in the middle (a bare Row got stretched and drew the icon at its left edge).
+    contentItem: Item {
+        implicitWidth: row.implicitWidth
+        implicitHeight: row.implicitHeight
+    Row {
+        id: row
         spacing: 8
         anchors.centerIn: parent
         Icon {
@@ -40,13 +49,14 @@ Button {
             anchors.verticalCenter: parent.verticalCenter
         }
     }
+    }
 
     background: Item {
         implicitHeight: b.implicitHeight
         Rectangle {
             id: bgRect
             anchors.fill: parent
-            radius: b.compact ? 10 : 12
+            radius: b.corner
             visible: b.kind !== "primary"
             color: b.kind === "ghost" ? (b.hovered ? Theme.hover : "transparent")
                                       : (b.hovered ? Qt.tint(Theme.card, Theme.hover) : Theme.card)
@@ -56,7 +66,7 @@ Button {
         Rectangle {
             id: prim
             anchors.fill: parent
-            radius: b.compact ? 10 : 12
+            radius: b.corner
             visible: b.kind === "primary"
             opacity: b.enabled ? 1 : 0.5
             color: b.down ? Qt.darker(Theme.primary, 1.08) : b.hovered ? Theme.primaryHover : Theme.primary
@@ -65,7 +75,7 @@ Button {
         Rectangle {   // keyboard focus ring
             anchors.fill: parent
             anchors.margins: -3
-            radius: (b.compact ? 10 : 12) + 3
+            radius: b.corner + 3
             color: "transparent"
             border.width: 2
             border.color: Theme.accent
