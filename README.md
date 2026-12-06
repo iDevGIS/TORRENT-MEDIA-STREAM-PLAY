@@ -30,8 +30,9 @@ a source, so the more people watch a video, the faster it reaches the next perso
   - resume where you stopped
   - **series and courses**: a torrent with several videos becomes a list of episodes in order, with a next-episode
     button, an Episodes menu and "Up next". Only the episode you watch and the next one download.
-  - **music and albums**: an album plays its tracks in order, one after another, with a Tracks list; while music
-    plays, the screen shows the sound live (Spectrum, Waveform, Sine wave, Ring or Terrain)
+  - **music and albums**: an album plays its tracks in order, one after another, with a Tracks panel (covers,
+    titles and artists from the files' tags, search); while music plays, the screen shows the sound live
+    (Spectrum, Waveform, Sine wave, Ring or Terrain)
   - picture modes: Sharp upscaling and Smooth motion
   - **picture size** (<kbd>Z</kbd>): fit, fill, stretch, 1:1, or **crop black bars**: it finds the bars burned into the
     video and zooms them away, and when an IMAX scene opens up to the full frame it shows all of it at once
@@ -90,7 +91,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/music.jpg" alt="Music visualizer"><br><b>Music visualizer.</b> Music doesn't play over a black screen: the sound is drawn live as Spectrum, Waveform, Sine wave, Ring or Terrain, in step with what you hear. Pick one at the top; the player remembers it.</td>
-<td width="50%" valign="top"><img src="docs/screenshots/tracks.jpg" alt="Album tracks"><br><b>Albums play as tracks.</b> A torrent of music starts at track 1 and goes straight on to the next one. Pick any track from Tracks (<kbd>E</kbd>); only the one you play and the next one download.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/tracks.jpg" alt="Album tracks"><br><b>Albums play as tracks.</b> A torrent of music starts at track 1 and goes straight on to the next one. The Tracks panel (<kbd>E</kbd>) shows each track's cover, title and artist, with a search box for long albums; only the track you play and the next one download.</td>
 </tr>
 </table>
 
@@ -127,7 +128,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 38 passed
+python -m pytest -q                 # offline tests: must print 40 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).

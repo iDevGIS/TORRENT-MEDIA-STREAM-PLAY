@@ -212,7 +212,7 @@ Item {
             for (let pass = 0; pass < 2; pass++) {          // a glow under the tops, then the bars
                 for (let i = 0; i < n; i++) {
                     const t = i / (n - 1), x = i * slot + (slot - bw) / 2
-                    const h = Math.max(3, s.shown[i] * room), top = base - h
+                    const h = Math.max(3, (s.shown[i] || 0) * room), top = base - h
                     if (pass === 0) {
                         if (h < 12) continue
                         const g = ctx.createRadialGradient(x + bw / 2, top + 4, 0, x + bw / 2, top + 4, bw * 1.3)
@@ -229,7 +229,7 @@ Item {
                     ctx.arcTo(x, top, x + r, top, r); ctx.lineTo(x + bw - r, top)
                     ctx.arcTo(x + bw, top, x + bw, top + r, r); ctx.lineTo(x + bw, base)
                     ctx.closePath(); ctx.fill()
-                    const pk = base - s.peak[i] * room - 6
+                    const pk = base - (s.peak[i] || 0) * room - 6
                     ctx.fillStyle = viz.hue(t, 0.95, 0.55)
                     ctx.fillRect(x, pk, bw, 2)
                 }

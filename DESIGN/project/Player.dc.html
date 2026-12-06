@@ -34,6 +34,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
 @keyframes vhalo{50%{transform:scale(1.35)}}
 .vhalo{animation:vhalo 1.8s ease-in-out infinite}
 @keyframes vblink{50%{opacity:.3}}
+@keyframes tkeq{0%{height:5px}100%{height:17px}}
 .vblink{animation:vblink 1.4s ease-in-out infinite}
 </style>
 </helmet>
@@ -473,7 +474,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
         </div>
       </sc-if>
 
-      <sc-if value="{{menuEpisodes}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{menuEpisodesPop}}" hint-placeholder-val="{{ false }}">
         <div role="dialog" aria-label="Episodes" style="position: absolute; right: 300px; bottom: 112px; width: 400px; box-sizing: border-box; padding: 8px; border-radius: 16px; background: {{k.pop}}; border: 1px solid {{k.barLine}}; color: {{k.text}}; box-shadow: 0 16px 40px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 2px">
           <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 8px">
             <strong style="font-size: 13px">{{epTitle}}</strong>
@@ -580,6 +581,45 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
       </sc-if>
     </div>
 
+    <sc-if value="{{showTracks}}" hint-placeholder-val="{{ false }}">
+      <aside style="width: 380px; flex-shrink: 0; box-sizing: border-box; background: {{c.side}}; border-left: 1px solid {{c.line}}; display: flex; flex-direction: column" aria-label="Tracks">
+        <div style="display: flex; gap: 14px; padding: 18px 12px 0 18px">
+          <div style="width: 72px; height: 72px; flex-shrink: 0; border-radius: 12px; background: {{tkAlbumArt}}"></div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+            <span style="font-size: 10px; font-weight: 700; letter-spacing: 1.6px; color: {{c.accent}}">TRACKS</span>
+            <strong style="font-size: 15px; font-weight: 700; line-height: 1.3">[Album title]</strong>
+            <span style="font-size: 12px; color: {{c.dim}}">12 tracks · 2 of 12 played</span>
+          </div>
+          <button type="button" class="cbtn" onClick="{{openEpisodes}}" aria-label="Close tracks" style="width: 32px; height: 32px; border-radius: 10px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </div>
+        <div style="margin: 16px 14px 6px; height: 38px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.pop}}; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: {{c.dim}}; font-size: 13px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M16 16l4.5 4.5"></path></svg>
+          Search tracks
+        </div>
+        <div style="flex: 1; min-height: 0; overflow: auto; padding: 4px 0">
+          <sc-for list="{{tkRows}}" as="t" hint-placeholder-count="8">
+            <button type="button" class="cbtn" onClick="{{t.pick}}" style="position: relative; width: calc(100% - 16px); margin: 0 8px; height: 62px; box-sizing: border-box; padding: 0 12px; border: 0; border-radius: 12px; background: {{t.bg}}; color: {{c.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
+              <sc-if value="{{t.cur}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; top: 11px; bottom: 11px; width: 3px; border-radius: 2px; background: {{c.accent}}"></span></sc-if>
+              <span style="position: relative; width: 44px; height: 44px; flex-shrink: 0; border-radius: 8px; background: {{t.art}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
+                <sc-if value="{{t.cur}}" hint-placeholder-val="{{ false }}">
+                  <span style="position: absolute; inset: 0; background: rgba(8,10,20,.55); display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding-bottom: 13px">
+                    <span style="width: 4px; height: 12px; border-radius: 2px; background: #fff; animation: tkeq .32s ease-in-out infinite alternate"></span>
+                    <span style="width: 4px; height: 16px; border-radius: 2px; background: #fff; animation: tkeq .41s ease-in-out -.2s infinite alternate"></span>
+                    <span style="width: 4px; height: 8px; border-radius: 2px; background: #fff; animation: tkeq .36s ease-in-out -.1s infinite alternate"></span>
+                  </span>
+                </sc-if>
+              </span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                <span style="font-size: 14px; font-weight: {{t.weight}}; color: {{t.ink}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.title}}</span>
+                <span style="display: flex; gap: 6px; font-size: 12px; color: {{c.dim}}"><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.artist}}</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{t.stateInk}}">{{t.state}}</span></span>
+              </span>
+              <span style="width: 26px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{t.noInk}}">{{t.mark}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <p style="margin: 0; padding: 10px 18px 12px; border-top: 1px solid {{c.line}}; font-size: 11px; line-height: 1.5; color: {{c.dim}}">Only the track you play and the next one download. Tick others in Details and files to get them too.</p>
+      </aside>
+    </sc-if>
     <sc-if value="{{showDrawer}}" hint-placeholder-val="{{ false }}">
       <aside style="width: 340px; flex-shrink: 0; box-sizing: border-box; background: {{c.side}}; border-left: 1px solid {{c.line}}; display: flex; flex-direction: column" aria-label="Download and sharing">
         <div style="height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 18px; border-bottom: 1px solid {{c.line}}">
@@ -923,7 +963,7 @@ class Component extends DCLogic {
     const output = this.get('output', 'output', vid.family === 'sdr' ? 'sdr' : 'tonemapped');
     // the bar narrows with the sidebar and the drawer open: the panel drops the wave, then the text, then the
     // picture (like the app: AudioMeter.qml); the picture takes ~170 px when it shows
-    const barW = 1280 - (side ? 248 : 0) - (drawer && !full ? 340 : 0) - 790;
+    const barW = 1280 - (side ? 248 : 0) - (drawer && !full ? 340 : 0) - (this.get('music', 'music', 'none') !== 'none' && menu === 'episodes' && !full ? 380 : 0) - 790;
     const music = this.get('music', 'music', 'none');
     const musicOn = music !== 'none' && !casting;
     const showVid = barW >= 360 && music === 'none';
@@ -1063,6 +1103,22 @@ class Component extends DCLogic {
       casting, notCasting: !casting,
       series, notSeries: !series,
       titleText: musicOn ? '[Album title]' : '[Video title]',
+      menuEpisodesPop: menu === 'episodes' && (music === 'none' || full),
+      showTracks: menu === 'episodes' && music !== 'none' && !full,
+      tkAlbumArt: 'linear-gradient(135deg, #8B5CFF, #22D3EE 60%, #3DDC84)',
+      tkRows: [['Night Drive', 'The Testers'], ['Glass City', 'Mira Lane'], ['3am Call', 'Studio Seven'], ['Paper Moons', 'The Testers'],
+        ['Slow Signal', 'Kite & Co'], ['Afterglow', 'Mira Lane'], ['Low Tide', 'Studio Seven'], ['Static Hearts', 'Kite & Co'],
+        ['Blue Hour', 'The Testers'], ['Echo Park', 'Mira Lane']].map(([title, artist], i) => {
+        const no = i + 1, cur = no === epCur, played = no < epCur, RAMP = ['#8B5CFF', '#5B8CFF', '#22D3EE', '#3DDC84', '#F472B6'];
+        return { title: '[' + title + ']', artist: '[' + artist + ']', cur,
+          art: 'linear-gradient(160deg, ' + RAMP[i % 5] + ', ' + RAMP[(i + 2) % 5] + ')',
+          bg: cur ? (theme === 'dark' ? 'rgba(139,147,255,.14)' : 'rgba(79,91,213,.10)') : 'transparent',
+          ink: cur ? c.accent : c.text, weight: cur ? 700 : 600,
+          state: no === epCur + 1 ? '61%' : no > epCur + 1 ? (3 + i * 0.4).toFixed(1) + ' MB' : '',
+          stateInk: no === epCur + 1 ? c.amberDot : c.dim,
+          mark: played ? '✓' : String(no), noInk: played ? (theme === 'dark' ? '#5FD39A' : '#1E9E5A') : cur ? c.accent : c.dim,
+          pick: () => this.setState({ ep: no, pos: 0, playing: true }) };
+      }),
       musicOn, showFrame: !casting && !musicOn,
       vizSrc: musicOn ? vizSvg(music) : '',
       vizOpts: VIZ.map((v) => ({ ...v, sel: v.id === music, bg: v.id === music ? 'rgba(92,99,230,.28)' : 'transparent',

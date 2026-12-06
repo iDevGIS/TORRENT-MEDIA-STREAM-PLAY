@@ -10,6 +10,7 @@ LANGS = ["th", "ja", "ko", "zh", "vi", "id"]
 EN_PLURALS = {
     "%n peer(s)": ["%n peer", "%n peers"],
     "%n file(s)": ["%n file", "%n files"],
+    "%n track(s)": ["%n track", "%n tracks"],
     "Up next in %n second(s)": ["Up next in %n second", "Up next in %n seconds"],
     "Sharing %n video(s)": ["Sharing %n video", "Sharing %n videos"],
     "%n peer(s) online": ["%n peer online", "%n peers online"],
@@ -632,6 +633,10 @@ T = {
         'perlu HDR',
     ),
     # --- Music visualizer (a file with no picture) ---------------------------------
+    "%n track(s)": ("%n เพลง", "%n トラック", "%n곡", "%n 首", "%n bài", "%n lagu"),
+    'Search tracks': ('ค้นหาเพลง', 'トラックを検索', '트랙 검색', '搜索曲目', 'Tìm bài hát', 'Cari lagu'),
+    'Clear': ('ล้าง', 'クリア', '지우기', '清除', 'Xóa', 'Hapus'),
+    'No track matches “%1”': ('ไม่มีเพลงที่ตรงกับ “%1”', '“%1” に一致するトラックはありません', '“%1”와 일치하는 트랙이 없습니다', '没有与“%1”匹配的曲目', 'Không có bài nào khớp “%1”', 'Tidak ada lagu yang cocok dengan “%1”'),
     'Played': ('ฟังแล้ว', '再生済み', '재생함', '已播放', 'Đã nghe', 'Sudah diputar'),
     'Only the track you play and the next one download. Tick others in Details and files to get them too.': (
         'โหลดแค่เพลงที่กำลังเล่นกับเพลงถัดไป อยากได้เพลงอื่นด้วยให้ติ๊กใน รายละเอียดและไฟล์',

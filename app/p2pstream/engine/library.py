@@ -21,7 +21,8 @@ from dataclasses import asdict, dataclass, field
 import libtorrent as lt
 
 from .session import set_upload_off, upload_is_off
-from .streamer import SUB_EXT, Streamer, pick_video, plan_priorities, video_files
+from .. import tags
+from .streamer import AUDIO_EXT, SUB_EXT, Streamer, pick_video, plan_priorities, video_files
 
 SAVE_EVERY = 60.0  # seconds between periodic resume-data saves
 
@@ -92,6 +93,8 @@ class Library:
         self.resume_dir = os.path.join(data_dir, "resume")
         self.index_path = os.path.join(data_dir, "library.json")
         self.thumb_dir = os.path.join(data_dir, "thumbs")
+        self.cover_dir = os.path.join(data_dir, "covers")       # album tracks' cover pictures, per lesson
+        self._tags: dict = {}       # (lid, file) -> (final, bytes done when read, {title, artist, cover})
         os.makedirs(self.resume_dir, exist_ok=True)
         os.makedirs(self.thumb_dir, exist_ok=True)
         os.makedirs(download_dir, exist_ok=True)
@@ -238,6 +241,8 @@ class Library:
                 os.remove(path)
             except OSError:
                 pass
+        shutil.rmtree(os.path.join(self.cover_dir, lid), ignore_errors=True)
+        self._tags = {k: v for k, v in self._tags.items() if k[0] != lid}
         self.errors.pop(lid, None)
         self._prio_pending.pop(lid, None)
         self.full_paused.discard(lid)
@@ -376,16 +381,72 @@ class Library:
         done = h.file_progress(flags=lt.torrent_handle.piece_granularity)
         prios = self._priorities(lid, h)
         cur = self.current_video(lid)
+        music = fs.file_path(videos[0]).lower().endswith(AUDIO_EXT)
+        folder_art = self._folder_art(lesson, fs, done) if music else {}
         out = []
         for no, i in enumerate(videos, 1):
             size = fs.file_size(i)
             ep = lesson.episodes.get(str(i), {})
-            out.append({"index": i, "no": no, "name": os.path.basename(fs.file_path(i)), "size": size,
-                        "progress": min(int(done[i]), size) / size if size else 1.0,
-                        "position": float(ep.get("p", 0)), "duration": float(ep.get("d", 0)),
-                        "watched": bool(ep.get("w")), "current": i == cur,
-                        "wanted": (prios[i] if i < len(prios) else 4) > 0})
+            row = {"index": i, "no": no, "name": os.path.basename(fs.file_path(i)), "size": size,
+                   "progress": min(int(done[i]), size) / size if size else 1.0,
+                   "position": float(ep.get("p", 0)), "duration": float(ep.get("d", 0)),
+                   "watched": bool(ep.get("w")), "current": i == cur,
+                   "wanted": (prios[i] if i < len(prios) else 4) > 0, "music": music}
+            if music:
+                meta = self._track_meta(lid, h, lesson, fs, i, int(done[i]))
+                row.update(title=meta["title"], artist=meta["artist"],
+                           cover=meta["cover"] or folder_art.get(os.path.dirname(fs.file_path(i)), ""))
+            out.append(row)
         return out
+
+    def _track_meta(self, lid: str, h, lesson, fs, i: int, done: int) -> dict:
+        """Title, artist and cover of an album track: from its tags once their bytes are on disk (tags.py), else
+        from the file name. Read again only when more of the file has arrived."""
+        key = (lid, i)
+        old = self._tags.get(key)
+        if old is not None and (old[0] or old[1] == done):
+            return old[2]
+        size = fs.file_size(i)
+        meta = dict(tags.from_name(fs.file_path(i)), cover="")
+
+        def ready(n: int) -> bool:
+            n = max(1, min(n, size))
+            if done >= size:
+                return True
+            base, plen = fs.file_offset(i), fs.piece_length()
+            first, last = base // plen, (base + n - 1) // plen
+            return all(h.have_piece(p) for p in range(first, last + 1))
+
+        found = tags.read(os.path.join(lesson.save_path, fs.file_path(i)), ready)
+        if found:
+            if found.get("title"):
+                meta["title"] = found["title"]
+                meta["artist"] = found.get("artist") or meta["artist"]
+            if found.get("cover"):
+                path = os.path.join(self.cover_dir, lid, f"{i}{tags.cover_ext(found.get('mime', ''))}")
+                try:
+                    os.makedirs(os.path.dirname(path), exist_ok=True)
+                    with open(path, "wb") as f:
+                        f.write(found["cover"])
+                    meta["cover"] = pathlib.Path(path).as_uri()
+                except OSError:
+                    pass
+        self._tags[key] = (found is not None, done, meta)
+        return meta
+
+    def _folder_art(self, lesson, fs, done) -> dict:
+        """A downloaded picture in an album folder (cover.jpg, folder.jpg, or the only picture there), per folder."""
+        found: dict[str, tuple[int, str]] = {}
+        for i in range(fs.num_files()):
+            path = fs.file_path(i)
+            if not path.lower().endswith(tags.IMAGE_EXT) or int(done[i]) < fs.file_size(i):
+                continue
+            stem = os.path.splitext(os.path.basename(path))[0].lower()
+            rank = 0 if stem in tags.COVER_NAMES else 1
+            d = os.path.dirname(path)
+            if d not in found or rank < found[d][0]:
+                found[d] = (rank, pathlib.Path(os.path.join(lesson.save_path, path)).as_uri())
+        return {d: url for d, (_, url) in found.items()}
 
     def apply_priorities(self, lid: str) -> None:
         """Download only what the current episode needs (see plan_priorities)."""

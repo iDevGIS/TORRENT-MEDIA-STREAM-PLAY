@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 38 passed
+python -m pytest -q              # must print 40 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -121,6 +121,10 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   (`DESKTOP-DECK/apps/mobile/lib/ui/shell/deck_sound.dart`) is the reference for looks and tuning.
   **Albums:** `streamer.video_files` falls back to `AUDIO_EXT` when a torrent has no video; tracks are episodes, the
   first track plays first, and the next one starts with no countdown (`PlayerPage.album`).
+  **Tracks panel** (`TrackPanel.qml`, in the drawer slot, `PlayerPage.tracksOpen`): `Library.episodes` adds title,
+  artist and cover for music rows. `tags.py` reads ID3v2 / FLAC tags in plain Python (no tag library) once the
+  pieces holding them are on disk, caches per (lesson, file) until more arrives, and writes covers to
+  `data/covers/<lesson>/`; else the file name ("004. Title - Artist") and a downloaded cover.jpg/folder.jpg.
 - **Ticks in menus: `tickable` / `ticked`, never `checkable` / `checked`** on `StyledMenuItem`. A checkable MenuItem
   toggles `checked` itself on click, so clicking the row that was already on removed its tick while the setting stayed
   ("I can't switch modes"). `ticked:` only shows the state; `onTriggered` sets it.

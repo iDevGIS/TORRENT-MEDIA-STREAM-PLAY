@@ -78,7 +78,26 @@ Item {
     KeptModel { id: episodeRows }
     function openEpisodes() {
         episodeList = backend.episodes(backend.lessonId)
-        episodesPopup.open()
+        if (album && !full) {          // an album: the Tracks panel on the right (TrackPanel.qml)
+            tracksOpen = !tracksOpen
+            if (tracksOpen) drawer = false
+        } else episodesPopup.open()
+    }
+    property bool tracksOpen: false
+    onDrawerChanged: if (drawer) tracksOpen = false
+    // an album opens with its tracks in view when the window has room for them
+    property string albumShown: ""
+    function showAlbum() {
+        if (!album || !series || albumShown === backend.lessonId) return
+        albumShown = backend.lessonId
+        episodeList = backend.episodes(backend.lessonId)
+        if (width >= 1100 && !drawer) tracksOpen = true
+    }
+    onAlbumChanged: showAlbum()
+    onSeriesChanged: showAlbum()
+    Timer {         // keep the panel's download progress and covers fresh
+        interval: 1000; repeat: true; running: player.tracksOpen && player.visible
+        onTriggered: player.episodeList = backend.episodes(backend.lessonId)
     }
 
     // ---- casting: the TV plays the video and this page is its remote (see caster.py)
@@ -865,7 +884,7 @@ Item {
                     id: episodesBtn
                     visible: player.series && controls.fitButtons
                     iconName: "episodes"
-                    on: episodesPopup.opened
+                    on: episodesPopup.opened || player.tracksOpen
                     tip: (player.album ? qsTr("Tracks") : qsTr("Episodes")) + "  (E)"
                     onClicked: player.openEpisodes()
                 }
@@ -936,13 +955,25 @@ Item {
     // ------------------------------------------------------------------ drawer
     Rectangle {
         id: drawerPane
-        visible: player.drawer && !player.full
-        width: 340
+        visible: (player.drawer || player.tracksOpen) && !player.full
+        width: player.tracksOpen ? 380 : 340
         anchors { top: topBar.bottom; bottom: parent.bottom; right: parent.right }
         color: Theme.side
         Rectangle { anchors { top: parent.top; bottom: parent.bottom; left: parent.left } width: 1; color: Theme.line }
 
+        TrackPanel {
+            anchors.fill: parent
+            visible: player.tracksOpen
+            z: 2
+            tracks: player.episodeList
+            albumName: player.cur.name || ""
+            playing: !video.paused
+            onPick: (index) => player.playEpisode(index)
+            onClose: player.tracksOpen = false
+        }
+
         Flickable {
+            visible: !player.tracksOpen
             anchors.fill: parent
             anchors.margins: 20
             contentHeight: dcol.implicitHeight
@@ -1719,7 +1750,7 @@ Item {
     Shortcut { sequence: "Down"; onActivated: video.volume = Math.max(0, video.volume - 5) }
     Shortcut { sequence: "M"; onActivated: video.muted = !video.muted }
     Shortcut { sequence: "F"; onActivated: player.toggleFull() }
-    Shortcut { sequence: "Esc"; onActivated: if (player.full) player.appWindow.showNormal(); else if (player.drawer) player.drawer = false }
+    Shortcut { sequence: "Esc"; onActivated: if (player.full) player.appWindow.showNormal(); else if (player.drawer) player.drawer = false; else if (player.tracksOpen) player.tracksOpen = false }
     Shortcut { sequence: "["; onActivated: video.speed = Math.max(0.25, video.speed - 0.25) }
     Shortcut { sequence: "]"; onActivated: video.speed = Math.min(4, video.speed + 0.25) }
     Shortcut { sequence: "S"; onActivated: player.openMenu(subMenu, subBtn) }

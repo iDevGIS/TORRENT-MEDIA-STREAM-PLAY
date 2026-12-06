@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **Tracks panel for albums.** The track list is now a panel on the right of the player (E, or the list button),
+  open by default when an album starts in a wide window. Each track shows its cover picture (from the file's own
+  tags, or a cover.jpg in its folder), its title and artist on two lines instead of a cut-off file name, and how
+  much of it has downloaded; the playing track has a moving equalizer on its cover. Long albums get a search box.
+
+### Fixed
+- The Spectrum view logged errors for its first frame.
+
 ## [1.8.0] - 2026-12-07
 
 ### Added
