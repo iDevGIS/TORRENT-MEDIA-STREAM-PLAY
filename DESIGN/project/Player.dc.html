@@ -1037,14 +1037,15 @@ class Component extends DCLogic {
         { id: 'night', label: 'Night mode: clear speech', desc: 'Speech up, explosions down', note: '' }
       ].map((o) => ({ ...o, ...opt(s.level || 'off', o.id, () => this.setState({ level: o.id })) })),
       speedOpts: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((v) => ({ label: v + '×', note: v === 1 ? 'Normal' : '', ...opt(s.speed, v, () => this.setState({ speed: v, menu: 'none' })) })),
-      // Picture menu (app: PlayerPage picMenu): picture size tiles (Z cycles), upscaling, HDR and RTX, motion
+      // Picture menu (app: PlayerPage picMenu): picture size tiles (Z cycles), upscaling (FSR, NIS and FSRCNNX shaders ship with the app), HDR and RTX, motion
       sizeName: SIZES.find((z) => z.id === size).name,
       sizeTiles: SIZES.map((z) => ({ ...z, on: z.id === size, bg: z.id === size ? k.accentSoft : 'transparent', line: z.id === size ? k.accent : 'transparent', ink: z.id === size ? k.accent : k.dim, txt: z.id === size ? k.text : k.dim, weight: z.id === size ? 600 : 400, pick: () => this.setState({ size: z.id }) })),
       upOpts: [
         { d: 'M4.5 4.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM8 21h8M12 17.5V21', label: 'Standard', note: '' },
         { d: 'M4 14v6h6M4 20l6.5-6.5M20 10V4h-6M20 4l-6.5 6.5', label: 'Sharp (high-quality scaler)', note: '', check: true },
-        { d: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 12l4-4', label: 'AMD FSR — crisp, light on the GPU', note: 'not installed', off: true },
-        { d: 'M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4', label: 'NVIDIA Image Scaling', note: 'not installed', off: true }
+        { d: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 12l4-4', label: 'AMD FSR — crisp, light on the GPU', note: '' },
+        { d: 'M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4', label: 'NVIDIA Image Scaling', note: '' },
+        { d: 'M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9-4.9-1.9 4.9-1.9zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z', label: 'AI super resolution — best for slides and text', note: '' }
       ].map((o) => ({ check: false, off: false, ...o, ink: o.off ? k.dim : k.text })),
       hdrOpts: [
         { d: 'M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18', label: 'HDR output', note: 'H' },

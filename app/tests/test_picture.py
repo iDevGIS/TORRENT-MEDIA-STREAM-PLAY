@@ -52,7 +52,13 @@ def test_upscale_and_smooth_motion(tmp_path):
         info = item.pictureInfo()
         assert info["videoH"] == 360 and info["hz"] > 1
 
-        item.setProperty("upscale", "fsr" if "fsr" not in mpvitem.upscalers_available() else "standard")
+        # the app ships the FSR, NIS and FSRCNNX shaders (vendor/shaders), and each one reaches mpv
+        assert set(mpvitem.SHADERS) <= set(mpvitem.upscalers_available())
+        for mode, name in mpvitem.SHADERS.items():
+            item.setProperty("upscale", mode)
+            assert item.property("upscale") == mode
+            assert [os.path.basename(f) for f in p["glsl-shaders"]] == [name]
+            assert p["scale"] == "ewa_lanczossharp"     # mpv still scales what the shader leaves (chroma, the rest)
         item.setProperty("upscale", "standard")
         item.setProperty("smoothMotion", False)
         assert p["scale"] == default_scale

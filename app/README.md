@@ -97,8 +97,8 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   Episodes menu (`E`), "Up next" with an 8-second countdown, per-episode positions. Only the current and next
   episodes download; tick others in the details dialog.
 - Picture quality (✨ button, `U`): upscaling Standard / Sharp (mpv `ewa_lanczossharp`) /
-  AMD FSR / NVIDIA Image Scaling / AI super resolution (FSRCNNX); the last three need their
-  shader in `vendor/shaders/` (see its README). Smooth motion = mpv interpolation with
+  AMD FSR / NVIDIA Image Scaling / AI super resolution (FSRCNNX); the last three are GLSL shaders
+  shipped in `vendor/shaders/` (sources, licenses and how they were checked in its README). Smooth motion = mpv interpolation with
   `video-sync=display-resample` at the screen's refresh rate. Both remembered in settings.
 - Details and files (ⓘ on a card, or the hero): size, % and bytes done, time left, speeds, peers,
   bytes shared, added date, watch position, location; every file with its own progress. Untick a file

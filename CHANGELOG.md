@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- The **AMD FSR**, **NVIDIA Image Scaling** and **AI super resolution** (FSRCNNX) upscalers in the Picture menu now
+  work out of the box: the app ships their shaders (`app/vendor/shaders/`, MIT, MIT and LGPL-3.0 with the license
+  text) instead of showing "not installed". They run on any GPU and only while a video is being enlarged.
+
 ## [1.6.2] - 2026-12-07
 
 ### Fixed

@@ -36,6 +36,8 @@ a source, so the more people watch a video, the faster it reaches the next perso
   - **the picture at a glance**: resolution (4K, 1080p…) with an **HDR10**, **Dolby Vision** or **HLG** chip, codec,
     bit depth and frame rate next to the sound panel, and a live **Video info** panel (<kbd>V</kbd>): size shown,
     screen refresh, mastering peak, decoder, upscaler, dropped frames, buffer and a bitrate graph
+  - **upscaling** for small videos: Sharp, **AMD FSR**, **NVIDIA Image Scaling** or **AI super resolution** (FSRCNNX,
+    best for slides and text), on any GPU
   - **HDR output** (<kbd>H</kbd>): HDR10 and Dolby Vision videos reach an HDR screen in real HDR (Windows HDR on), and
     on an NVIDIA RTX card **RTX Video Super Resolution** (AI upscaling to your screen) and **RTX Video HDR** (SDR made HDR)
   - **sound panel**: the track's audio system (Dolby Digital Plus, TrueHD, Atmos, DTS-HD MA, DTS:X, AAC, FLAC…),
