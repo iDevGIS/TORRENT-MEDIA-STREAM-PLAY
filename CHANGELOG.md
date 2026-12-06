@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Series and courses.** A torrent with several videos of similar size is now treated as episodes in name order
+  ("Ep 2" before "Ep 10"). Before, the app picked the largest file (a random middle episode) and downloaded the
+  whole torrent.
+  - It starts at the first episode. Only the episode you watch and the next one download; tick others in
+    **Details and files** to fetch them in the background. Each episode row there also has a play button.
+  - In the player: a next-episode button (`N`, `P` for the previous one), an **Episodes** menu (`E`) with what
+    you watched and downloaded, and **Up next** with an 8-second countdown when an episode ends.
+  - Each episode remembers its own watch position. Cards and the top bar say "Episode 3 of 12".
+  - Samples and trailers are left out of the list. A film with a short extra still plays the film.
+  - New test: `tests/test_episodes.py` (a 4-episode torrent made by the test).
+
 ## [1.2.1] - 2026-12-06
 
 ### Added

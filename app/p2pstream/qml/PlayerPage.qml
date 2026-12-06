@@ -15,6 +15,8 @@ Item {
     function devShow(what) {
         controlsShown = true
         if (what === "cast") { openCast(); return }
+        if (what === "episodes") { openEpisodes(); return }
+        if (what === "upnext") { upNext.start(); return }
         if (what.startsWith("castTo:")) { startCast(what.slice(7)); return }
         if (what === "subs") subMenu.popup(subBtn, 0, -subMenu.implicitHeight - 8)
         else if (what === "audio") audioMenu.popup(audioBtn, 0, -audioMenu.implicitHeight - 8)
@@ -42,6 +44,26 @@ Item {
         // the card shows where you stopped (a dark frame is skipped and the old one kept)
         if (video.position > 3) backend.captureThumb(video, true)
         backend.leavePlayer(p, d)
+    }
+
+    // ---- episodes: a torrent with several videos (a series, a course)
+    readonly property bool series: (cur.episodes || 0) > 1
+    function episodeLabel() {
+        return series ? qsTr("Episode %1 of %2").arg(cur.episodeNo).arg(cur.episodes) : ""
+    }
+    function playEpisode(index) {
+        if (index < 0) return
+        upNext.cancel()
+        episodesPopup.close()
+        if (casting) caster.stop()
+        if (video.position > 3) backend.captureThumb(video, true)
+        player.thumbTaken = false
+        backend.playEpisode(backend.lessonId, index, player.pos, player.dur)
+    }
+    property var episodeList: []
+    function openEpisodes() {
+        episodeList = backend.episodes(backend.lessonId)
+        episodesPopup.open()
     }
 
     // ---- casting: the TV plays the video and this page is its remote (see caster.py)
@@ -148,7 +170,8 @@ Item {
                 Text {
                     Layout.fillWidth: true
                     visible: text !== ""
-                    text: player.cur.video && player.cur.video !== player.cur.name ? player.cur.video : ""
+                    text: player.series ? player.episodeLabel() + "  ·  " + (player.cur.video || "")
+                        : player.cur.video && player.cur.video !== player.cur.name ? player.cur.video : ""
                     font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
                     elide: Text.ElideMiddle
                 }
@@ -249,6 +272,7 @@ Item {
                 if (backend.resumeAt > 5) video.seekTo(backend.resumeAt)
             }
             onErrorOccurred: (msg) => errorText.text = msg
+            onEndReached: if (!player.casting && (player.cur.nextEpisode ?? -1) >= 0) upNext.start()
         }
 
         MouseArea {
@@ -444,6 +468,64 @@ Item {
             }
         }
 
+        // Up next: an episode ended and the series has another one (design board "Up next")
+        Rectangle {
+            id: upNext
+            property int remaining: 0
+            readonly property int seconds: 8
+            function start() { remaining = seconds; visible = true; upNextTimer.restart() }
+            function cancel() { visible = false; upNextTimer.stop() }
+            visible: false
+            anchors { right: parent.right; bottom: parent.bottom; margins: 24 }
+            width: 340
+            height: upCol.implicitHeight + 32
+            radius: 16
+            color: Qt.rgba(0.07, 0.08, 0.1, 0.92)
+            border.color: Qt.rgba(1, 1, 1, 0.12)
+            Timer {
+                id: upNextTimer
+                interval: 1000; repeat: true
+                onTriggered: if (--upNext.remaining <= 0) { stop(); player.playEpisode(player.cur.nextEpisode) }
+            }
+            ColumnLayout {
+                id: upCol
+                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 16 }
+                spacing: 6
+                Text {
+                    text: qsTr("Up next in %n second(s)", "", upNext.remaining)
+                    font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: "#8B93FF"
+                    font.features: { "tnum": 1 }
+                }
+                Text {
+                    Layout.fillWidth: true
+                    text: qsTr("Episode %1").arg((player.cur.episodeNo || 0) + 1)
+                    font.family: Theme.font; font.pixelSize: 16; font.weight: Font.DemiBold; color: "#ECEEF2"
+                    elide: Text.ElideRight
+                }
+                Text {
+                    Layout.fillWidth: true
+                    text: player.cur.nextName || ""
+                    font.family: Theme.font; font.pixelSize: 12; color: "#A9B1BE"
+                    elide: Text.ElideMiddle
+                }
+                Rectangle {
+                    Layout.fillWidth: true; Layout.topMargin: 2
+                    height: 3; radius: 2; color: Qt.rgba(1, 1, 1, 0.15)
+                    Rectangle {
+                        height: parent.height; radius: 2; color: "#8B93FF"
+                        width: parent.width * (1 - upNext.remaining / upNext.seconds)
+                        Behavior on width { NumberAnimation { duration: 1000 } }
+                    }
+                }
+                RowLayout {
+                    Layout.topMargin: 8
+                    spacing: 8
+                    AppButton { compact: true; iconName: "skipNext"; text: qsTr("Play now"); onClicked: player.playEpisode(player.cur.nextEpisode) }
+                    AppButton { kind: "ghost"; compact: true; text: qsTr("Cancel"); ink: "#ECEEF2"; onClicked: upNext.cancel() }
+                }
+            }
+        }
+
         Text {
             id: errorText
             visible: text !== ""
@@ -463,7 +545,7 @@ Item {
             }
             Text {
                 anchors { left: parent.left; top: parent.top; margins: 22 }
-                text: player.cur.name || ""
+                text: (player.cur.name || "") + (player.series ? "  ·  " + player.episodeLabel() : "")
                 font.family: Theme.font; font.pixelSize: 16; font.weight: Font.DemiBold; color: "white"
             }
         }
@@ -536,6 +618,14 @@ Item {
                 }
                 CtrlButton { iconName: "replay"; label: "10"; tip: qsTr("Back 10 seconds") + "  (←)"; onClicked: player.seekBy(-10) }
                 CtrlButton { iconName: "forward"; label: "10"; tip: qsTr("Forward 10 seconds") + "  (→)"; onClicked: player.seekBy(10) }
+                CtrlButton {
+                    visible: player.series
+                    enabled: (player.cur.nextEpisode ?? -1) >= 0
+                    opacity: enabled ? 1 : 0.4
+                    iconName: "skipNext"
+                    tip: qsTr("Next episode") + "  (N)"
+                    onClicked: player.playEpisode(player.cur.nextEpisode)
+                }
 
                 CtrlButton {
                     iconName: video.muted || video.volume === 0 ? "mute" : video.volume < 50 ? "volumeLow" : "volume"
@@ -578,6 +668,14 @@ Item {
                 }
                 Item { Layout.fillWidth: true }
 
+                CtrlButton {
+                    id: episodesBtn
+                    visible: player.series
+                    iconName: "episodes"
+                    on: episodesPopup.opened
+                    tip: qsTr("Episodes") + "  (E)"
+                    onClicked: player.openEpisodes()
+                }
                 CtrlButton {
                     id: speedBtn
                     enabled: !player.casting
@@ -957,6 +1055,113 @@ Item {
         }
     }
 
+    // Episodes (design board "Episodes")
+    Popup {
+        id: episodesPopup
+        parent: player
+        width: 400
+        height: Math.min(epList.contentHeight + 112, player.height - 140)
+        y: controls.y - height - 8
+        onAboutToShow: {
+            x = Math.min(player.width - width - 16,
+                         Math.max(16, episodesBtn.mapToItem(player, episodesBtn.width / 2, 0).x - width / 2))
+            const k = player.episodeList.findIndex(e => e.current)
+            if (k >= 0) epList.positionViewAtIndex(k, ListView.Center)
+        }
+        padding: 8
+        background: Rectangle { radius: 16; color: Theme.pop; border.color: Theme.line }
+        Timer { interval: 1000; repeat: true; running: episodesPopup.visible; onTriggered: player.episodeList = backend.episodes(backend.lessonId) }
+        contentItem: ColumnLayout {
+            spacing: 4
+            RowLayout {
+                Layout.fillWidth: true; Layout.preferredHeight: 34
+                Text {
+                    Layout.leftMargin: 10
+                    text: qsTr("Episodes")
+                    font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                }
+                Item { Layout.fillWidth: true }
+                Text {
+                    Layout.rightMargin: 10
+                    text: qsTr("%1 of %2 watched").arg(player.cur.episodesWatched || 0).arg(player.cur.episodes || 0)
+                    font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
+                }
+            }
+            ListView {
+                id: epList
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                model: player.episodeList
+                boundsBehavior: Flickable.StopAtBounds
+                ScrollBar.vertical: ScrollBar { policy: epList.contentHeight > epList.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+                delegate: AbstractButton {
+                    id: epRow
+                    required property var modelData
+                    width: epList.width - 10
+                    implicitHeight: 54
+                    hoverEnabled: true
+                    onClicked: if (!modelData.current) player.playEpisode(modelData.index)
+                    background: Rectangle { radius: 12; color: epRow.modelData.current || epRow.hovered ? Theme.hover : "transparent" }
+                    contentItem: RowLayout {
+                        spacing: 12
+                        Rectangle {
+                            Layout.leftMargin: 8
+                            width: 34; height: 34; radius: 10
+                            color: epRow.modelData.current ? Theme.accentSoft : Theme.tile
+                            Text {
+                                anchors.centerIn: parent
+                                visible: !epRow.modelData.current
+                                text: epRow.modelData.no
+                                font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                                font.features: { "tnum": 1 }
+                            }
+                            Icon { anchors.centerIn: parent; visible: epRow.modelData.current; name: "play"; filled: true; size: 14; color: Theme.accent }
+                        }
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 4
+                            Text {
+                                Layout.fillWidth: true
+                                text: epRow.modelData.name
+                                elide: Text.ElideMiddle
+                                font.family: Theme.font; font.pixelSize: 13; font.weight: epRow.modelData.current ? Font.DemiBold : Font.Normal
+                                color: epRow.modelData.current ? Theme.accent : Theme.text
+                            }
+                            // watch progress
+                            Rectangle {
+                                Layout.fillWidth: true
+                                height: 3; radius: 2; color: Theme.track
+                                visible: epRow.modelData.duration > 0 && !epRow.modelData.watched
+                                Rectangle {
+                                    height: parent.height; radius: 2; color: Theme.accent
+                                    width: parent.width * Math.min(1, epRow.modelData.position / Math.max(1, epRow.modelData.duration))
+                                }
+                            }
+                        }
+                        Text {
+                            Layout.rightMargin: 8
+                            text: epRow.modelData.current ? qsTr("Playing")
+                                : epRow.modelData.watched ? qsTr("Watched")
+                                : epRow.modelData.progress >= 1 ? qsTr("Downloaded")
+                                : epRow.modelData.progress > 0 ? Math.floor(epRow.modelData.progress * 100) + "%"
+                                : Theme.bytes(epRow.modelData.size)
+                            font.family: Theme.font; font.pixelSize: 12; font.features: { "tnum": 1 }
+                            color: epRow.modelData.current ? Theme.accent : epRow.modelData.watched || epRow.modelData.progress >= 1 ? Theme.green : Theme.dim
+                        }
+                    }
+                }
+            }
+            Text {
+                Layout.fillWidth: true
+                leftPadding: 10; rightPadding: 10; topPadding: 4; bottomPadding: 4
+                wrapMode: Text.Wrap
+                text: qsTr("Only the episode you watch and the next one download. Tick others in Details and files to get them too.")
+                font.family: Theme.font; font.pixelSize: 11; color: Theme.dim; lineHeight: 1.2
+            }
+        }
+    }
+
     function snapshot() {
         const name = "snapshot-" + new Date().toISOString().replace(/[:.]/g, "-") + ".png"
         const path = backend.downloadDir + "/" + name
@@ -992,6 +1197,9 @@ Item {
     Shortcut { sequence: "S"; onActivated: subMenu.popup(subBtn, 0, -subMenu.implicitHeight - 8) }
     Shortcut { sequence: "Shift+S"; onActivated: player.snapshot() }
     Shortcut { sequence: "I"; onActivated: player.drawer = !player.drawer }
+    Shortcut { sequence: "N"; enabled: player.series && !pinField.activeFocus; onActivated: player.playEpisode(player.cur.nextEpisode) }
+    Shortcut { sequence: "P"; enabled: player.series && !pinField.activeFocus; onActivated: player.playEpisode(player.cur.prevEpisode) }
+    Shortcut { sequence: "E"; enabled: player.series && !pinField.activeFocus; onActivated: player.openEpisodes() }
     Shortcut { sequence: "U"; onActivated: player.openPicture() }
     Shortcut { sequences: [StandardKey.Back]; onActivated: player.leave() }
 

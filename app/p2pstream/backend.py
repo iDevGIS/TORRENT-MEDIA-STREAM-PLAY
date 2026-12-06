@@ -99,6 +99,7 @@ class Backend(QObject):
             if st.has_metadata():
                 try:
                     st.setup()
+                    self.lib.note_priorities(lid, st.priorities)
                     st.serve()
                     self._phase = "buffering"
                 except Exception as e:  # noqa: BLE001 - show any engine failure to the user
@@ -108,6 +109,8 @@ class Backend(QObject):
                 self._phase = "metadata"
             changed = True
         elif not self._stream_url and st.head_ready():
+            if self._resume_at < 0:
+                self._resume_at = self.lib.episode_resume(lid)
             self._stream_url = st.url or ""
             self._phase = "ready"
             changed = True
@@ -262,14 +265,28 @@ class Backend(QObject):
         self._lesson_id = lid
         self._stream_url = st.url if st.ready and st.head_ready() else ""
         self._phase = "ready" if self._stream_url else "metadata"
-        near_end = lesson.duration and lesson.position > lesson.duration - 15
-        self._resume_at = 0.0 if (lesson.watched or near_end) else lesson.position
+        self._resume_at = self.lib.episode_resume(lid) if st.ready else -1.0   # -1: decide once set up
         self._segments, self._cells = [], []
         self._current = self.lib.status(lid)
         self._page = "player"
         self.pageChanged.emit()
         self.playerChanged.emit()
         self._tick_player()
+
+    @Slot(str, int, float, float)
+    def playEpisode(self, lid: str, index: int, position: float = 0.0, duration: float = 0.0):
+        """Switch to another episode of a series. position/duration: where the current one was left."""
+        if lid not in self.lib.lessons:
+            return
+        if lid == self._lesson_id and duration > 0:
+            self.savePosition(position, duration)
+        if self.lib.set_episode(lid, index):
+            self._stream_url = ""
+            self.play(lid)
+
+    @Slot(str, result="QVariantList")
+    def episodes(self, lid: str):
+        return self.lib.episodes(lid) if lid in self.lib.lessons else []
 
     @Slot(float, float)
     def savePosition(self, position: float, duration: float):

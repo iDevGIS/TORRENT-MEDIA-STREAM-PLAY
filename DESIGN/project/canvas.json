@@ -456,6 +456,38 @@
    "h": 800,
    "title": "02i AirPlay pairing code · dark",
    "is_interactive": true
+  },
+  "PlayerEpisodes.dc.html": {
+   "x": 16320,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "02j Episodes · a torrent with several videos (series, course)",
+   "is_interactive": true
+  },
+  "PlayerUpNext.dc.html": {
+   "x": 17680,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "02k Up next · an episode ended, the next one plays",
+   "is_interactive": true
+  },
+  "PlayerEpisodesDark.dc.html": {
+   "x": 14960,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "02j Episodes · dark",
+   "is_interactive": true
+  },
+  "PlayerUpNextDark.dc.html": {
+   "x": 16320,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "02k Up next · dark",
+   "is_interactive": true
   }
  },
  "order": [
@@ -471,6 +503,8 @@
   "PlayerCast.dc.html",
   "PlayerCasting.dc.html",
   "PlayerCastPin.dc.html",
+  "PlayerEpisodes.dc.html",
+  "PlayerUpNext.dc.html",
   "MainDark.dc.html",
   "MainDropDark.dc.html",
   "PlayerDark.dc.html",
@@ -482,6 +516,8 @@
   "PlayerCastDark.dc.html",
   "PlayerCastingDark.dc.html",
   "PlayerCastPinDark.dc.html",
+  "PlayerEpisodesDark.dc.html",
+  "PlayerUpNextDark.dc.html",
   "Tray.dc.html",
   "TrayMenu.dc.html",
   "TrayToast.dc.html",

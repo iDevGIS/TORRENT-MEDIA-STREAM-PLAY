@@ -10,6 +10,7 @@ LANGS = ["th", "ja", "ko", "zh", "vi", "id"]
 EN_PLURALS = {
     "%n peer(s)": ["%n peer", "%n peers"],
     "%n file(s)": ["%n file", "%n files"],
+    "Up next in %n second(s)": ["Up next in %n second", "Up next in %n seconds"],
 }
 
 T = {
@@ -238,4 +239,23 @@ T = {
     "The TV couldn’t reach this computer. Allow %1 in Windows Firewall for private networks, and check the TV is on the same Wi-Fi.": ("ทีวีเชื่อมมาที่เครื่องนี้ไม่ได้ อนุญาต %1 ใน Windows Firewall สำหรับเครือข่ายส่วนตัว และเช็คว่าทีวีอยู่ใน Wi-Fi เดียวกัน", "テレビがこのPCに接続できませんでした。Windows ファイアウォールでプライベートネットワークの %1 を許可し、テレビが同じWi-Fiにあるか確認してください。", "TV가 이 컴퓨터에 연결하지 못했습니다. Windows 방화벽에서 개인 네트워크에 %1을(를) 허용하고 TV가 같은 Wi-Fi에 있는지 확인하세요.", "电视无法连接这台电脑。请在 Windows 防火墙中为专用网络允许 %1，并确认电视在同一 Wi-Fi。", "TV không kết nối được tới máy này. Hãy cho phép %1 trong Windows Firewall cho mạng riêng và kiểm tra TV dùng chung Wi-Fi.", "TV tidak bisa menjangkau komputer ini. Izinkan %1 di Windows Firewall untuk jaringan pribadi, dan pastikan TV di Wi-Fi yang sama."),
     "Casting stopped: %1": ("หยุดส่งขึ้นทีวี: %1", "キャストが停止しました: %1", "전송이 중지됨: %1", "投屏已停止：%1", "Đã dừng truyền: %1", "Transmisi berhenti: %1"),
     "Finished playing on %1.": ("เล่นบน %1 จบแล้ว", "%1 での再生が終わりました。", "%1에서 재생을 마쳤습니다.", "已在 %1 上播放完毕。", "Đã phát xong trên %1.", "Selesai diputar di %1."),
+    # --- episodes (a torrent with several videos) -------------------------------------
+    "Episode %1 of %2": ("ตอนที่ %1 จาก %2", "第%1話 / 全%2話", "%2화 중 %1화", "第 %1 集，共 %2 集", "Tập %1 / %2", "Episode %1 dari %2"),
+    "Episode %1": ("ตอนที่ %1", "第%1話", "%1화", "第 %1 集", "Tập %1", "Episode %1"),
+    "Episodes": ("ตอนทั้งหมด", "エピソード", "에피소드", "剧集", "Danh sách tập", "Episode"),
+    "Next episode": ("ตอนถัดไป", "次のエピソード", "다음 화", "下一集", "Tập tiếp theo", "Episode berikutnya"),
+    "Up next in %n second(s)": ("ตอนถัดไปใน %n วินาที", "あと %n 秒で次へ", "%n초 후 다음 화", "%n 秒后播放下一集", "Tập tiếp theo sau %n giây", "Berikutnya dalam %n detik"),
+    "Play now": ("เล่นเลย", "今すぐ再生", "지금 재생", "立即播放", "Phát ngay", "Putar sekarang"),
+    "%1 of %2 watched": ("ดูแล้ว %1 จาก %2", "%2話中 %1話 視聴済み", "%2화 중 %1화 시청", "已看 %1 / %2", "Đã xem %1 / %2", "%1 dari %2 ditonton"),
+    "%1 of %2 episodes": ("%1 จาก %2 ตอน", "%2話中 %1話", "%2화 중 %1화", "%1 / %2 集", "%1 / %2 tập", "%1 dari %2 episode"),
+    "Only the episode you watch and the next one download. Tick others in Details and files to get them too.": (
+        "จะโหลดแค่ตอนที่ดูอยู่กับตอนถัดไป อยากได้ตอนอื่นด้วยให้ติ๊กเลือกใน รายละเอียดและไฟล์",
+        "ダウンロードするのは視聴中と次のエピソードだけです。ほかも欲しい場合は「詳細とファイル」でチェックしてください。",
+        "보고 있는 화와 다음 화만 다운로드합니다. 다른 화도 받으려면 '세부 정보 및 파일'에서 체크하세요.",
+        "只下载正在看的这一集和下一集。想要其他集，请在“详情和文件”中勾选。",
+        "Chỉ tải tập đang xem và tập tiếp theo. Muốn tải tập khác, hãy đánh dấu trong Chi tiết và tệp.",
+        "Hanya episode yang ditonton dan berikutnya yang diunduh. Centang yang lain di Detail dan file untuk mengunduhnya juga."),
+    "Tick an episode to download it in the background": ("ติ๊กตอนที่อยากโหลดเก็บไว้ล่วงหน้า", "チェックしたエピソードをバックグラウンドでダウンロード", "체크한 화를 백그라운드에서 다운로드", "勾选的剧集会在后台下载", "Đánh dấu tập để tải ngầm", "Centang episode untuk mengunduhnya di latar belakang"),
+    "The episode you watch is always downloaded.": ("ตอนที่กำลังดูจะถูกโหลดเสมอ", "視聴中のエピソードは常にダウンロードされます。", "보고 있는 화는 항상 다운로드됩니다.", "正在看的这一集总会下载。", "Tập đang xem luôn được tải.", "Episode yang ditonton selalu diunduh."),
+    "Play this episode": ("เล่นตอนนี้", "このエピソードを再生", "이 화 재생", "播放这一集", "Phát tập này", "Putar episode ini"),
 }

@@ -28,6 +28,8 @@ a source, so the more people watch a video, the faster it reaches the next perso
   - subtitles (found in the torrent or added from `.srt`) and audio tracks, each with its own delay
   - volume boost up to 200 %, playback speed, screenshots, fullscreen
   - resume where you stopped
+  - **series and courses**: a torrent with several videos becomes a list of episodes in order, with a next-episode
+    button, an Episodes menu and "Up next". Only the episode you watch and the next one download.
   - picture modes: Sharp upscaling and Smooth motion
 - **Library.** Cards with real video thumbnails, live progress and a "Continue watching" hero.
   - A details window shows size, speed, peers, amount shared and the files in the torrent.
@@ -92,7 +94,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 14 passed
+python -m pytest -q                 # offline tests: must print 16 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).

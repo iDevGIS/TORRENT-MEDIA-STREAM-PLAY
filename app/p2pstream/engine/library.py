@@ -21,7 +21,7 @@ from dataclasses import asdict, dataclass, field
 import libtorrent as lt
 
 from .session import set_upload_off, upload_is_off
-from .streamer import SUB_EXT, Streamer, pick_video
+from .streamer import SUB_EXT, Streamer, pick_video, plan_priorities, video_files
 
 SAVE_EVERY = 60.0  # seconds between periodic resume-data saves
 
@@ -74,6 +74,11 @@ class Lesson:
     duration: float = 0.0
     watched: bool = False
     paused: bool = False        # paused by the user (not auto-managed)
+    # A torrent with several videos (a series, a course): position/duration/watched above are for the
+    # current episode; every episode's own are kept in `episodes`.
+    episode: int = -1           # file index of the current episode (-1: the default pick)
+    episodes: dict = field(default_factory=dict)   # "<file index>" -> {"p": seconds, "d": duration, "w": watched}
+    wanted: list = field(default_factory=list)     # other episodes ticked to download in the background
 
     def record(self) -> dict:
         return asdict(self)
@@ -211,6 +216,7 @@ class Library:
         self._add_handle(lesson, atp)
         self.save_index()
         if atp.ti is not None:
+            self.apply_priorities(lid)  # several videos: only the first episode and the next one
             self.request_resume(lid)   # keep the info dict even if the .torrent moves
         return lesson, True
 
@@ -265,7 +271,7 @@ class Library:
         if self.all_paused:
             self.set_all_paused(False)
         lesson.last_opened = time.time()
-        self.streamer = Streamer(h, lesson.save_path)
+        self.streamer = Streamer(h, lesson.save_path, file_index=lesson.episode, wanted=lesson.wanted)
         self.streaming_id = lid
         self.save_index()
         return self.streamer
@@ -290,8 +296,104 @@ class Library:
         lesson.position = max(0.0, position)
         if duration > 0:
             lesson.duration = duration
-            if position >= duration * 0.95:
+        videos = self._videos(lid)
+        if len(videos) < 2:
+            if duration > 0 and position >= duration * 0.95:
                 lesson.watched = True
+            return
+        idx = self.current_video(lid)
+        ep = dict(lesson.episodes.get(str(idx), {}))
+        ep["p"] = lesson.position
+        if duration > 0:
+            ep["d"] = duration
+            if position >= duration * 0.95:
+                ep["w"] = True
+        lesson.episodes[str(idx)] = ep
+        lesson.watched = all(lesson.episodes.get(str(i), {}).get("w") for i in videos)
+
+    # -- episodes (a torrent with several videos) ---------------------------------------
+    def _videos(self, lid: str) -> list[int]:
+        h = self.handles.get(lid)
+        try:
+            ti = h.torrent_file() if h is not None and h.is_valid() else None
+            return video_files(ti.layout()) if ti is not None else []
+        except Exception:
+            return []
+
+    def current_video(self, lid: str) -> int:
+        """File index of the video that plays for this lesson (-1 before the metadata arrives)."""
+        if self.streaming_id == lid and self.streamer is not None and self.streamer.ready:
+            return self.streamer.file_index
+        h = self.handles.get(lid)
+        try:
+            ti = h.torrent_file() if h is not None and h.is_valid() else None
+            return pick_video(ti.layout(), self.lessons[lid].episode) if ti is not None else -1
+        except Exception:
+            return -1
+
+    def set_episode(self, lid: str, index: int) -> bool:
+        """Make `index` the current episode. Its own watch position becomes the lesson's."""
+        lesson = self.lessons.get(lid)
+        if lesson is None or index not in self._videos(lid):
+            return False
+        if self.streaming_id == lid:
+            self.stop_stream()
+        lesson.episode = index
+        ep = lesson.episodes.get(str(index), {})
+        lesson.position, lesson.duration = float(ep.get("p", 0.0)), float(ep.get("d", 0.0))
+        if index in lesson.wanted:
+            lesson.wanted.remove(index)
+        self.apply_priorities(lid)
+        self.save_index()
+        return True
+
+    def episode_resume(self, lid: str) -> float:
+        """Where to start the current video: the saved position, or 0 if it was watched or nearly ended."""
+        lesson = self.lessons[lid]
+        if len(self._videos(lid)) >= 2:
+            ep = lesson.episodes.get(str(self.current_video(lid)), {})
+            pos, dur, watched = float(ep.get("p", 0)), float(ep.get("d", 0)), bool(ep.get("w"))
+        else:
+            pos, dur, watched = lesson.position, lesson.duration, lesson.watched
+        return 0.0 if watched or (dur and pos > dur - 15) else pos
+
+    def episodes(self, lid: str) -> list[dict]:
+        """The videos of a lesson in order, with each one's download and watch progress."""
+        h = self.handles.get(lid)
+        lesson = self.lessons.get(lid)
+        videos = self._videos(lid)
+        if lesson is None or not videos:
+            return []
+        fs = h.torrent_file().layout()
+        done = h.file_progress(flags=lt.torrent_handle.piece_granularity)
+        prios = self._priorities(lid, h)
+        cur = self.current_video(lid)
+        out = []
+        for no, i in enumerate(videos, 1):
+            size = fs.file_size(i)
+            ep = lesson.episodes.get(str(i), {})
+            out.append({"index": i, "no": no, "name": os.path.basename(fs.file_path(i)), "size": size,
+                        "progress": min(int(done[i]), size) / size if size else 1.0,
+                        "position": float(ep.get("p", 0)), "duration": float(ep.get("d", 0)),
+                        "watched": bool(ep.get("w")), "current": i == cur,
+                        "wanted": (prios[i] if i < len(prios) else 4) > 0})
+        return out
+
+    def apply_priorities(self, lid: str) -> None:
+        """Download only what the current episode needs (see plan_priorities)."""
+        h = self.handles.get(lid)
+        lesson = self.lessons.get(lid)
+        if h is None or lesson is None or not h.is_valid() or h.torrent_file() is None:
+            return
+        fs = h.torrent_file().layout()
+        prios = plan_priorities(fs, pick_video(fs, lesson.episode), self._priorities(lid, h), lesson.wanted)
+        h.prioritize_files(prios)
+        self._prio_pending[lid] = prios
+        self.request_resume(lid)
+
+    def note_priorities(self, lid: str, prios: list[int]) -> None:
+        """The streamer just set these (asynchronously): answer with them until libtorrent catches up."""
+        self._prio_pending[lid] = list(prios)
 
     # -- polling ----------------------------------------------------------------
     def _id_of(self, h: lt.torrent_handle) -> str | None:
@@ -325,6 +427,8 @@ class Library:
                         self.lessons[lid].name = a.handle.torrent_file().name()
                     except Exception:
                         pass
+                    if self.streaming_id != lid:
+                        self.apply_priorities(lid)
                     self.request_resume(lid)
                     self.save_index()
                     events.append(("metadata", lid, ""))
@@ -356,7 +460,10 @@ class Library:
         d.update(state="missing", progress=0.0, down=0, up=0, peers=0, seeds=0,
                  size=0, done=0, uploaded=0, downloaded=0, total=0, eta=-1, files=0,
                  location=os.path.normpath(lesson.save_path), error=self.errors.get(lid, ""), video="",
-                 thumb=self.thumb_url(lid))
+                 thumb=self.thumb_url(lid), episodes=0, episodeNo=0, nextEpisode=-1, prevEpisode=-1,
+                 episodesWatched=0, nextName="")
+        d.pop("wanted", None)
+        d.pop("episode", None)
         if h is None or not h.is_valid():
             return d
         s = h.status()
@@ -384,8 +491,17 @@ class Library:
             try:
                 ti = h.torrent_file()
                 fs = ti.layout()
-                d["video"] = os.path.basename(fs.file_path(pick_video(fs)))
+                videos = video_files(fs)
+                cur = self.current_video(lid)
+                d["video"] = os.path.basename(fs.file_path(cur)) if cur >= 0 else ""
                 d["files"] = sum(1 for i in range(fs.num_files()) if not fs.file_flags(i) & lt.file_storage.flag_pad_file)
+                if len(videos) >= 2 and cur in videos:
+                    k = videos.index(cur)
+                    d.update(episodes=len(videos), episodeNo=k + 1,
+                             nextEpisode=videos[k + 1] if k + 1 < len(videos) else -1,
+                             prevEpisode=videos[k - 1] if k > 0 else -1,
+                             episodesWatched=sum(1 for i in videos if lesson.episodes.get(str(i), {}).get("w")),
+                             nextName=os.path.basename(fs.file_path(videos[k + 1])) if k + 1 < len(videos) else "")
             except Exception:
                 pass
         return d
@@ -414,7 +530,9 @@ class Library:
         fs = ti.layout()
         done = h.file_progress(flags=lt.torrent_handle.piece_granularity)
         prios = self._priorities(lid, h)
-        video = pick_video(fs)
+        video = self.current_video(lid)
+        videos = video_files(fs)
+        multi = len(videos) >= 2
         out = []
         for i in range(fs.num_files()):
             if fs.file_flags(i) & lt.file_storage.flag_pad_file:
@@ -423,7 +541,8 @@ class Library:
             got = min(int(done[i]) if i < len(done) else 0, size)
             out.append({"index": i, "path": fs.file_path(i).replace("\\", "/"), "size": size, "done": got,
                         "progress": (got / size) if size else 1.0,
-                        "wanted": (prios[i] if i < len(prios) else 4) > 0, "video": i == video})
+                        "wanted": (prios[i] if i < len(prios) else 4) > 0, "video": i == video,
+                        "episode": multi and i in videos})
         return out
 
     def set_file_wanted(self, lid: str, index: int, wanted: bool) -> None:
@@ -432,8 +551,16 @@ class Library:
         if h is None or not h.is_valid() or h.torrent_file() is None:
             return
         fs = h.torrent_file().layout()
-        if not 0 <= index < fs.num_files() or index == pick_video(fs):
+        if not 0 <= index < fs.num_files() or index == self.current_video(lid):
             return
+        lesson = self.lessons[lid]
+        videos = video_files(fs)
+        if len(videos) >= 2 and index in videos:      # an episode: remembered, so it survives switching
+            if wanted and index not in lesson.wanted:
+                lesson.wanted.append(index)
+            elif not wanted and index in lesson.wanted:
+                lesson.wanted.remove(index)
+            self.save_index()
         prios = self._priorities(lid, h)
         prios[index] = (7 if fs.file_path(index).lower().endswith(SUB_EXT) else 1) if wanted else 0
         h.prioritize_files(prios)

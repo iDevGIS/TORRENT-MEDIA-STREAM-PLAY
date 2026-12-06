@@ -71,6 +71,7 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | `tests/test_engine.py` | Offline E2E: magnet-only join, Range reads mid-download, resume after restart, mpv seeking ahead |
 | `tests/test_cast.py` | Casting against a fake DLNA TV, subtitle conversion, the no-pull (firewall) error |
 | `tests/test_single.py` | A second start hands over its magnet to the running app |
+| `tests/test_episodes.py` | A torrent with several videos: episode order, only the watched and next episodes download, positions per episode |
 
 Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.resume`).
 Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Stream Play`. `P2PSTREAM_PROFILE=<dir>` runs with a throwaway profile;
@@ -86,6 +87,9 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   snapshot, fullscreen with auto-hiding controls, download drawer with a piece map.
   The seek bar shows what is downloaded. Seeking ahead fetches that part first.
   Watch position is saved and restored.
+- Episodes: a torrent with several videos (a series, a course) plays them in name order. Next episode (`N`/`P`),
+  Episodes menu (`E`), "Up next" with an 8-second countdown, per-episode positions. Only the current and next
+  episodes download; tick others in the details dialog.
 - Picture quality (✨ button, `U`): upscaling Standard / Sharp (mpv `ewa_lanczossharp`) /
   AMD FSR / NVIDIA Image Scaling / AI super resolution (FSRCNNX); the last three need their
   shader in `vendor/shaders/` (see its README). Smooth motion = mpv interpolation with

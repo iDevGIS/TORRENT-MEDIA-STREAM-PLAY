@@ -342,7 +342,8 @@ Item {
                             visible: page.hero !== null && page.hero.size > 0
                             text: !page.hero ? "" : [
                                 qsTr("%1 of %2").arg(Theme.bytes(page.hero.done)).arg(Theme.bytes(page.hero.size)) + " (" + Math.floor(page.hero.progress * 100) + "%)",
-                                qsTr("%n file(s)", "", page.hero.files),
+                                page.hero.episodes > 1 ? qsTr("Episode %1 of %2").arg(page.hero.episodeNo).arg(page.hero.episodes)
+                                                       : qsTr("%n file(s)", "", page.hero.files),
                                 qsTr("%n peer(s)", "", page.hero.peers),
                                 page.hero.uploaded > 0 ? qsTr("shared %1").arg(Theme.bytes(page.hero.uploaded)) : ""
                             ].filter(x => x).join("  ·  ")

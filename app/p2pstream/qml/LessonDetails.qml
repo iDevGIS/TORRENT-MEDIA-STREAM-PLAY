@@ -22,7 +22,7 @@ Dialog {
     function refreshFiles() { files = lessonId ? backend.lessonFiles(lessonId) : [] }
     function fileIcon(f) {
         const p = f.path.toLowerCase()
-        if (f.video) return "play"
+        if (f.video || f.episode) return "play"
         if (/\.(srt|vtt|ass|ssa)$/.test(p)) return "cc"
         return "file"
     }
@@ -139,8 +139,9 @@ Dialog {
             Stat { iconName: "file"; label: qsTr("Size"); value: dlg.lesson ? Theme.bytes(dlg.lesson.size) : "" }
             Stat { iconName: "library"; label: qsTr("Files"); value: dlg.lesson ? dlg.lesson.files + "" : "" }
             Stat { iconName: "recent"; label: qsTr("Added"); value: dlg.lesson ? dlg.addedText(dlg.lesson.added) : "" }
-            Stat { iconName: "play"; label: qsTr("Watched"); value: dlg.lesson && dlg.lesson.duration > 0
-                   ? Theme.time(dlg.lesson.position) + " / " + Theme.time(dlg.lesson.duration) : "–" }
+            Stat { iconName: "play"; label: qsTr("Watched"); value: !dlg.lesson ? "–"
+                   : dlg.lesson.episodes > 1 ? qsTr("%1 of %2 episodes").arg(dlg.lesson.episodesWatched).arg(dlg.lesson.episodes)
+                   : dlg.lesson.duration > 0 ? Theme.time(dlg.lesson.position) + " / " + Theme.time(dlg.lesson.duration) : "–" }
         }
 
         // -- location -----------------------------------------------------------------
@@ -182,7 +183,8 @@ Dialog {
                 }
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: qsTr("Untick a file to skip it")
+                    text: dlg.lesson && dlg.lesson.episodes > 1 ? qsTr("Tick an episode to download it in the background")
+                                                                : qsTr("Untick a file to skip it")
                     font.family: Theme.font; font.pixelSize: 12; color: Theme.faint
                     visible: dlg.files.length > 1
                 }
@@ -231,7 +233,7 @@ Dialog {
                                 hoverEnabled: true
                                 ToolTip.visible: hovered
                                 ToolTip.delay: 400
-                                ToolTip.text: row.modelData.video ? qsTr("The video is always downloaded.")
+                                ToolTip.text: row.modelData.video ? (row.modelData.episode ? qsTr("The episode you watch is always downloaded.") : qsTr("The video is always downloaded."))
                                               : row.modelData.wanted ? qsTr("Skip this file") : qsTr("Download this file")
                                 onClicked: { backend.setFileWanted(dlg.lessonId, row.modelData.index, !row.modelData.wanted); dlg.refreshFiles() }
                                 background: Rectangle {
@@ -252,6 +254,15 @@ Dialog {
                                 color: row.modelData.wanted ? Theme.text : Theme.faint
                                 font.strikeout: !row.modelData.wanted
                                 elide: Text.ElideMiddle
+                            }
+                            // play this episode
+                            AppButton {
+                                visible: row.modelData.episode
+                                kind: "ghost"; compact: true; implicitWidth: 30; implicitHeight: 30
+                                iconName: "play"
+                                Accessible.name: qsTr("Play this episode")
+                                ToolTip.visible: hovered; ToolTip.delay: 400; ToolTip.text: qsTr("Play this episode")
+                                onClicked: { dlg.close(); backend.playEpisode(dlg.lessonId, row.modelData.index, 0, 0) }
                             }
                             Text {
                                 text: Theme.bytes(row.modelData.size)

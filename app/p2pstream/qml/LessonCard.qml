@@ -88,7 +88,9 @@ Rectangle {
             text: card.lesson.progress < 1
                   ? qsTr("%1 of %2").arg(Theme.bytes(card.lesson.done)).arg(Theme.bytes(card.lesson.size))
                     + (card.lesson.eta >= 0 ? " · " + qsTr("%1 left").arg(Theme.time(card.lesson.eta)) : "")
-                  : Theme.bytes(card.lesson.size) + " · " + qsTr("%n file(s)", "", card.lesson.files)
+                  : Theme.bytes(card.lesson.size) + " · " + (card.lesson.episodes > 1
+                        ? qsTr("Episode %1 of %2").arg(card.lesson.episodeNo).arg(card.lesson.episodes)
+                        : qsTr("%n file(s)", "", card.lesson.files))
                     + (card.lesson.uploaded > 0 ? " · " + qsTr("shared %1").arg(Theme.bytes(card.lesson.uploaded)) : "")
             font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
             font.features: { "tnum": 1 }

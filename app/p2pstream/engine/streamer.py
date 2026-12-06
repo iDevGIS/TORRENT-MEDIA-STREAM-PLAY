@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import mimetypes
 import os
+import re
 import secrets
 from collections import OrderedDict
 import threading
@@ -40,13 +41,63 @@ def is_pad(path: str) -> bool:
     return len(parts) >= 2 and parts[-2] == ".pad"
 
 
-def pick_video(fs) -> int:
-    """Index of the largest video file (largest file if there is no video)."""
+_SAMPLE = re.compile(r"(?i)(^|[\W_])(sample|trailer)([\W_]|$)")
+
+
+def _natural(path: str) -> list:
+    """Sort key: "Ep 2" before "Ep 10"."""
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", path.replace("\\", "/"))]
+
+
+def video_files(fs) -> list[int]:
+    """The video files of a torrent in name order (episodes of a series, parts of a course).
+    Samples and trailers are left out, unless they are the only videos."""
     real = [i for i in range(fs.num_files()) if not is_pad(fs.file_path(i)) and fs.file_size(i) > 0]
-    if not real:
-        raise ValueError("torrent has no files")
     videos = [i for i in real if fs.file_path(i).lower().endswith(VIDEO_EXT)]
-    return max(videos or real, key=fs.file_size)
+    main = [i for i in videos if not _SAMPLE.search(os.path.basename(fs.file_path(i)))]
+    return sorted(main or videos, key=lambda i: _natural(fs.file_path(i)))
+
+
+def pick_video(fs, preferred: int = -1) -> int:
+    """The video to play: `preferred` if it is one of the videos; else, when there are several videos of
+    similar size (a series), the first one in name order; else the largest (a film, maybe with extras)."""
+    videos = video_files(fs)
+    if preferred in videos:
+        return preferred
+    if not videos:
+        real = [i for i in range(fs.num_files()) if not is_pad(fs.file_path(i)) and fs.file_size(i) > 0]
+        if not real:
+            raise ValueError("torrent has no files")
+        return max(real, key=fs.file_size)
+    largest = max(fs.file_size(i) for i in videos)
+    similar = [i for i in videos if fs.file_size(i) >= largest / 2]
+    return similar[0] if len(similar) >= 2 else max(videos, key=fs.file_size)
+
+
+def plan_priorities(fs, current: int, old: list[int], wanted=()) -> list[int]:
+    """File priorities while `current` is the video being watched.
+
+    One video: subtitles first (7), the video (4), the other files after it (1).
+    Several videos: only the one you watch and the next one are downloaded, plus any you ticked in the
+    details dialog (`wanted`), so a 45-episode series doesn't fetch all 45 at once.
+    A non-video file the user unticked (priority 0) stays skipped.
+    """
+    videos = video_files(fs)
+    multi = len(videos) >= 2
+    nxt = videos[videos.index(current) + 1] if current in videos and videos.index(current) + 1 < len(videos) else -1
+    keep = set(wanted)
+    prios = []
+    for i in range(fs.num_files()):
+        p = fs.file_path(i).lower()
+        if i == current:
+            prios.append(4)
+        elif multi and i in videos:
+            prios.append(1 if i == nxt or i in keep else 0)
+        elif i < len(old) and old[i] == 0:
+            prios.append(0)
+        else:
+            prios.append(7 if p.endswith(SUB_EXT) else 1)
+    return prios
 
 
 def read_text(path: str) -> str:
@@ -99,9 +150,12 @@ class _QuietServer(ThreadingHTTPServer):
 class Streamer:
     WINDOW = 16  # pieces ahead of the read position that get deadlines
 
-    def __init__(self, handle: lt.torrent_handle, save_path: str, host: str = "127.0.0.1"):
+    def __init__(self, handle: lt.torrent_handle, save_path: str, host: str = "127.0.0.1",
+                 file_index: int = -1, wanted=()):
         self.h = handle
         self.save_path = save_path
+        self.want_index = file_index     # the episode to play (-1: the default pick_video choice)
+        self.wanted = tuple(wanted)      # other videos ticked in the details dialog
         self.host = host
         self.token = secrets.token_urlsafe(12)
         self.ready = False
@@ -129,7 +183,7 @@ class Streamer:
         ti = self.h.torrent_file()
         fs = ti.layout()
         self.plen = ti.piece_length()
-        idx = pick_video(fs)
+        idx = pick_video(fs, self.want_index)
         self.file_index = idx
         self.rel_path = fs.file_path(idx)
         self.name = os.path.basename(self.rel_path)
@@ -147,17 +201,8 @@ class Streamer:
                         else os.path.join(self.save_path, fs.file_path(i)))
                        for i in range(fs.num_files())]
 
-        # Subtitles first, then the video; other files (handouts) after the video.
-        # A file the user unticked in the details dialog (priority 0) stays skipped.
-        old = list(self.h.get_file_priorities())
-        prios = []
-        for i in range(fs.num_files()):
-            p = fs.file_path(i).lower()
-            if i != idx and i < len(old) and old[i] == 0:
-                prios.append(0)
-            else:
-                prios.append(4 if i == idx else (7 if p.endswith(SUB_EXT) else 1))
-        self.h.prioritize_files(prios)
+        self.priorities = plan_priorities(fs, idx, list(self.h.get_file_priorities()), self.wanted)
+        self.h.prioritize_files(self.priorities)
         self.h.set_flags(lt.torrent_flags.sequential_download)
         self.h.resume()
         tail = max(2, -(-TAIL_BYTES // self.plen))

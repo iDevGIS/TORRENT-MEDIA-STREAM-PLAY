@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 14 passed
+python -m pytest -q              # must print 16 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -35,7 +35,11 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   A running copy locks its files. If one is running, build with `--distpath dist-next` instead.
 
 ## How streaming works
-1. Wait for the metadata, then pick the largest video file. Ignore the `.pad/` files that v2/hybrid torrents add.
+1. Wait for the metadata, then pick the video (`pick_video`). Ignore the `.pad/` files that v2/hybrid torrents add,
+   and samples/trailers. **Several videos of similar size** (a series, a course): they are episodes in name order
+   ("Ep 2" before "Ep 10"); play the first, or the one the user picked (`Lesson.episode`). Otherwise the largest.
+   `plan_priorities` downloads only the current episode, the next one and episodes ticked in the details dialog
+   (`Lesson.wanted`), never the whole season. Watch positions are kept per episode (`Lesson.episodes`).
    Every other file gets priority 0, and `sequential_download` is turned on.
 2. The head pieces and the tail pieces (the last 2 MB) get deadlines first, because the MP4/MOV `moov` and the MKV
    cues live there. The player gets the URL only once the head and the last piece are in, so `head_ready()` sets those
