@@ -9,7 +9,9 @@ MenuItem {
     implicitHeight: 36
     implicitWidth: 240
     leftPadding: 8
-    rightPadding: 10
+    rightPadding: 14
+    // an item with its own icon that can be ticked shows the icon (in the accent colour when on) and a tick at the end
+    readonly property bool iconCheck: checkable && iconName !== ""
     font.family: Theme.font
     font.pixelSize: 13
     hoverEnabled: true
@@ -31,14 +33,18 @@ MenuItem {
             anchors.verticalCenter: parent.verticalCenter
             Icon {
                 anchors.centerIn: parent
-                name: mi.checkable ? (mi.checked ? "check" : "") : mi.iconName
+                name: mi.checkable && !mi.iconCheck ? (mi.checked ? "check" : "") : mi.iconName
                 size: 17
-                stroke: mi.checkable ? 2.4 : 1.9
-                color: mi.checkable ? Theme.accent : (mi.danger ? Theme.err : Theme.dim)
+                stroke: mi.checkable && !mi.iconCheck ? 2.4 : 1.9
+                color: !mi.enabled ? Theme.faint
+                     : mi.checkable && (!mi.iconCheck || mi.checked) ? Theme.accent
+                     : mi.danger ? Theme.err : Theme.dim
             }
         }
         Text {
-            width: mi.availableWidth - 28 - hintText.implicitWidth - (mi.subMenu ? 18 : 0)
+            // the icon (18) and the row's gaps, the hint, the end tick and the submenu arrow
+            width: mi.availableWidth - 18 - parent.spacing * (mi.iconCheck ? 3 : 2) - hintText.implicitWidth
+                   - (mi.iconCheck ? 16 : 0) - (mi.subMenu ? 18 : 0)
             text: mi.text
             font: mi.font
             color: !mi.enabled ? Theme.faint : mi.danger ? Theme.err : Theme.text
@@ -52,6 +58,12 @@ MenuItem {
             font.pixelSize: 12
             color: Theme.faint
             anchors.verticalCenter: parent.verticalCenter
+        }
+        Item {
+            visible: mi.iconCheck
+            width: 16; height: 16
+            anchors.verticalCenter: parent.verticalCenter
+            Icon { anchors.centerIn: parent; name: mi.checked ? "check" : ""; size: 15; stroke: 2.4; color: Theme.accent }
         }
     }
     background: Rectangle {

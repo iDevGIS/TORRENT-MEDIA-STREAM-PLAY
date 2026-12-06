@@ -24,7 +24,8 @@ import threading
 import time
 from collections import deque
 
-from PySide6.QtCore import Property, QCoreApplication, QObject, QPointF, QRect, QRunnable, Qt, QTimer, QUrl, Signal, Slot
+from PySide6.QtCore import (Property, QCoreApplication, QEasingCurve, QObject, QPointF, QRect, QRunnable, Qt, QTimer,
+                            QUrl, QVariantAnimation, Signal, Slot)
 from PySide6.QtGui import QColor, QImage, QOpenGLContext, QWindow
 from PySide6.QtOpenGL import QOpenGLFramebufferObject
 from PySide6.QtQml import QmlElement
@@ -128,6 +129,13 @@ class _Renderer(QQuickFramebufferObject.Renderer):
         )
 
 
+# Crop mode grabs a frame every second. vo_libmpv takes screenshots on Qt's render thread while mpv's core waits,
+# and the GUI thread waits for the core whenever it reads a property (the meter does, 30 times a second), so the
+# render thread waits for the GUI thread: grabs took 0.2-4 s and frames dropped. A software screenshot leaves the
+# render thread out, and swscale's fast path converts a 4K HDR frame in ~50 ms (zimg: ~380 ms).
+GRAB_OPTS = {"screenshot-sw": True, "sws-allow-zimg": False, "sws-fast": True}
+
+
 @QmlElement
 class MpvVideo(QQuickFramebufferObject):
     """libmpv player as a QML item."""
@@ -155,6 +163,8 @@ class MpvVideo(QQuickFramebufferObject):
     _frameReady = Signal()
     _ctxReady = Signal()
     _propChanged = Signal(str, object)
+    _cropSample = Signal(object)
+    fitModeChanged = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -199,6 +209,28 @@ class MpvVideo(QQuickFramebufferObject):
         self._vf = ""
         self._vf_error = ""
         self._placed = (QRect(), QRect())
+        # picture size (video.fit_options); "crop" zooms onto the picture inside burned-in black bars
+        self._fit = "fit"
+        self._crop = video.CropTracker()
+        self._view = video.FULL               # the box shown now (it moves to a new one smoothly)
+        self._view_from = self._view_to = video.FULL
+        self._view_set = (0.0, 0.0, 0.0)      # video-zoom, -pan-x, -pan-y as last set
+        self._view_anim = QVariantAnimation(self)
+        self._view_anim.setDuration(350)
+        self._view_anim.setStartValue(0.0)
+        self._view_anim.setEndValue(1.0)
+        self._view_anim.setEasingCurve(QEasingCurve.Type.OutCubic)
+        self._view_anim.valueChanged.connect(self._step_view)
+        self._crop_timer = QTimer(self)
+        self._crop_timer.setInterval(1000)
+        self._crop_timer.timeout.connect(self._sample_crop)
+        self._grab_defaults: dict = {}
+        self._grabbing = False                  # a grab is running: the GUI thread leaves mpv alone
+        self._last_stats: dict = {}
+        self._grab_lock = threading.Lock()      # one frame grab at a time, and none while mpv shuts down
+        self._cropSample.connect(self._take_crop)
+        self.widthChanged.connect(self._apply_view)
+        self.heightChanged.connect(self._apply_view)
         self.setMirrorVertically(False)
         self.windowChanged.connect(self._track_screen)
         self.windowChanged.connect(self._track_window)
@@ -299,24 +331,36 @@ class MpvVideo(QQuickFramebufferObject):
         elif name in ("audio-params", "current-tracks/audio"):
             self._update_audio_info()
         elif name in ("video-params", "current-tracks/video"):
+            size = (self._video_info.get("w"), self._video_info.get("h"))
             self._update_video_info()
             self._apply_vf()
+            if size != (self._video_info.get("w"), self._video_info.get("h")):    # another video: find its bars again
+                self._crop.reset()
+                self._move_view(video.FULL, animate=False)
         elif name == "eof-reached":
             if value:
                 self.endReached.emit()
         elif name == "__loaded":
+            if self._fit == "crop":          # a new file: its bars are found again
+                self._crop.reset()
+                self._move_view(video.FULL, animate=False)
             self.fileLoaded.emit()
         elif name == "__error":
             self.errorOccurred.emit(value)
 
     # -- sound: the track's audio system and live channel levels ------------------
     def _prop(self, name):
+        if self._grabbing:      # mpv's core is busy with a frame grab: never wait on it here (see GRAB_OPTS)
+            return None
         try:
             return self._player._get_property(name) if self._player is not None else None
         except Exception:
             return None
 
     def _update_audio_info(self):
+        if self._grabbing:      # _prop reads nothing now: try again when the grab is done
+            QTimer.singleShot(150, self._update_audio_info)
+            return
         params = self._prop("audio-params")
         track = self._prop("current-tracks/audio")
         if not isinstance(params, dict) or not isinstance(track, dict):
@@ -335,6 +379,9 @@ class MpvVideo(QQuickFramebufferObject):
 
     # -- picture: what the video is (video.py) and how it is being shown -----------
     def _update_video_info(self):
+        if self._grabbing:
+            QTimer.singleShot(150, self._update_video_info)
+            return
         track = self._prop("current-tracks/video")
         params = self._prop("video-params")
         info = video.describe(track if isinstance(track, dict) else {}, params if isinstance(params, dict) else {})
@@ -354,6 +401,8 @@ class MpvVideo(QQuickFramebufferObject):
                "bitrate": 0.0, "buffer": 0.0, "upscale": self._upscale, "scaler": "", "output": "SDR"}
         if self._player is None or self._dead:
             return out
+        if self._grabbing and self._last_stats:
+            return self._last_stats
         out["decoder"] = video.decoder_name(self._prop("hwdec-current") or "")
         osd = self._prop("osd-dimensions") or {}
         if isinstance(osd, dict) and osd.get("w"):
@@ -373,6 +422,7 @@ class MpvVideo(QQuickFramebufferObject):
         out["native"] = self._native_on
         out["rtxScale"] = self._rtx_scale() if "scaling-mode=nvidia" in self._vf else 0.0
         out["rtxError"] = self._vf_error
+        self._last_stats = out
         return out
 
     # -- HDR / RTX mode -----------------------------------------------------------
@@ -650,6 +700,8 @@ class MpvVideo(QQuickFramebufferObject):
             return
         self._dead = True
         self._meter.stop()
+        self._crop_timer.stop()
+        self._view_anim.stop()
         if self._native_on:
             self._native_on = False
             if self._overlay is not None:
@@ -678,7 +730,10 @@ class MpvVideo(QQuickFramebufferObject):
             self._render_ctx = None
             if self._renderer_ref is not None:
                 self._renderer_ref._ctx = None
+        grabbing = self._grab_lock.acquire(timeout=2.0)      # let a frame grab finish before mpv goes
         p, self._player = self._player, None
+        if grabbing:
+            self._grab_lock.release()
         if freed:
             try:
                 p.terminate()
@@ -878,6 +933,121 @@ class MpvVideo(QQuickFramebufferObject):
 
     smoothMotion = Property(bool, _get_smooth, _set_smooth, notify=pictureChanged)
 
+    # -- picture size --------------------------------------------------------------
+    def _get_fit(self):
+        return self._fit
+
+    def _set_fit(self, mode):
+        mode = mode if mode in video.FIT_MODES else "fit"
+        if mode == self._fit:
+            return
+        self._fit = mode
+        p = self._player
+        if p is not None:
+            if not self._grab_defaults:
+                for k in GRAB_OPTS:
+                    try:
+                        self._grab_defaults[k] = p[k]
+                    except Exception:
+                        pass
+            for k, v in (GRAB_OPTS if mode == "crop" else self._grab_defaults).items():
+                try:
+                    p[k] = v
+                except Exception:
+                    pass
+            for k, v in video.fit_options(mode).items():
+                try:
+                    p[k] = v
+                except Exception as e:
+                    log.warning("picture size %s: %s failed: %s", mode, k, e)
+        if mode == "crop":
+            self._crop.reset()
+            self._crop_timer.start()
+            QTimer.singleShot(150, self._sample_crop)
+        else:
+            self._crop_timer.stop()
+            self._move_view(video.FULL, animate=False)
+        self.fitModeChanged.emit()
+
+    # fit | fill | stretch | original | crop (the black bars burned into the video)
+    fitMode = Property(str, _get_fit, _set_fit, notify=fitModeChanged)
+
+    @Slot()
+    def _sample_crop(self):
+        """Every second in crop mode: grab the frame on a worker thread and find the picture in it."""
+        if self._player is None or self._dead or self._paused or self._buffering or not self._video_info:
+            return
+        if not self._grab_lock.acquire(blocking=False):
+            return
+        self._grabbing = True
+        threading.Thread(target=self._grab_crop, args=(self._player,), daemon=True, name="crop-grab").start()
+
+    def _grab_crop(self, p):
+        try:
+            if self._dead:
+                return
+            r = p.command("screenshot-raw", "video")    # the whole decoded frame: zoom and pan don't touch it
+            w, h, stride = int(r["w"]), int(r["h"]), int(r["stride"])
+            if r.get("format") not in ("bgr0", "bgra") or not w or not h:
+                return
+            img = QImage(r["data"], w, h, stride, QImage.Format.Format_RGB32)
+            sw = 192
+            sh = max(8, round(h * sw / w))
+            small = img.scaled(sw, sh, Qt.AspectRatioMode.IgnoreAspectRatio,
+                               Qt.TransformationMode.SmoothTransformation).convertToFormat(QImage.Format.Format_Grayscale8)
+            bpl, raw = small.bytesPerLine(), bytes(small.constBits())
+            gray = b"".join(raw[y * bpl:y * bpl + sw] for y in range(sh))
+            self._cropSample.emit(video.find_picture(gray, sw, sh))
+        except Exception as e:      # no frame yet, or mpv is going away
+            log.debug("crop grab: %s", e)
+        finally:
+            self._grabbing = False
+            self._grab_lock.release()
+
+    @Slot(object)
+    def _take_crop(self, sample):
+        if self._fit != "crop" or self._dead:
+            return
+        box = self._crop.feed(sample)
+        if box is not None:
+            self._move_view(box)
+
+    def _move_view(self, box, animate=True):
+        self._view_anim.stop()
+        if not animate or box == self._view:
+            self._view = self._view_from = self._view_to = box
+            self._apply_view()
+            return
+        self._view_from, self._view_to = self._view, box
+        self._view_anim.start()
+
+    @Slot("QVariant")
+    def _step_view(self, t):
+        t = float(t)
+        self._view = tuple(a + (b - a) * t for a, b in zip(self._view_from, self._view_to))
+        self._apply_view()
+
+    @Slot()
+    def _apply_view(self, *_):
+        p = self._player
+        if p is None or self._dead:
+            return
+        if self._grabbing:
+            QTimer.singleShot(60, self._apply_view)
+            return
+        zoom = px = py = 0.0
+        if self._view != video.FULL:
+            vp = self._prop("video-params") or {}
+            dw, dh = int(vp.get("dw") or 0), int(vp.get("dh") or 0)
+            zoom, px, py = video.crop_view(self._view, dw, dh, self.width(), self.height())
+        if (zoom, px, py) == self._view_set:
+            return
+        try:
+            p["video-zoom"], p["video-pan-x"], p["video-pan-y"] = zoom, px, py
+            self._view_set = (zoom, px, py)
+        except Exception:
+            pass
+
     @Slot(result="QVariantMap")
     def pictureInfo(self):
         """For the menu: source size, output size, display Hz, dropped frames."""
@@ -886,11 +1056,11 @@ class MpvVideo(QQuickFramebufferObject):
         if p is None:
             return info
         try:
-            vp = p.video_params or {}
+            vp = self._prop("video-params") or {}
             info["videoW"], info["videoH"] = int(vp.get("w") or 0), int(vp.get("h") or 0)
-            info["hz"] = float(p.display_fps or 0)
-            info["dropped"] = int(p.frame_drop_count or 0)
-            info["syncing"] = bool(p.display_sync_active)
+            info["hz"] = float(self._prop("display-fps") or 0)
+            info["dropped"] = int(self._prop("frame-drop-count") or 0)
+            info["syncing"] = bool(self._prop("display-sync-active"))
         except Exception:
             pass
         return info

@@ -48,3 +48,43 @@ def test_rtx_filter_and_output():
     assert video.output_kind(True, "sdr", "pq", True) == "rtxhdr"
     assert video.output_kind(True, "hdr", "bt.1886", False) == "hdroff"
     assert video.output_kind(True, "sdr", "bt.1886", False) == "sdr"
+
+
+def _frame(w, h, box, level=180, noise=12):
+    """A small grey frame: black bars (with a little compression noise) around a bright picture at `box` (pixels)."""
+    l, t, r, b = box
+    return bytes(level if l <= x < r and t <= y < b else (noise if (x * 7 + y * 3) % 11 == 0 else 0)
+                 for y in range(h) for x in range(w))
+
+
+def test_crop_black_bars():
+    # a 2.39 scene burned into a 1.90 IMAX frame: bars above and below only
+    w, h = 192, 101
+    box = video.find_picture(_frame(w, h, (0, 10, w, 91)), w, h)
+    assert box[0] == 0.0 and box[2] == 1.0
+    assert 0.08 < box[1] < 0.1 and 0.9 < box[3] < 0.92        # one sample of slack, never into the picture
+    # bars on all four sides; a black frame or a thin bright line in the dark tells nothing
+    assert video.find_picture(_frame(w, h, (20, 10, 172, 91)), w, h)[0] > 0.09
+    assert video.find_picture(bytes(w * h), w, h) is None
+    assert video.find_picture(_frame(w, h, (0, 50, w, 53)), w, h) is None
+    # a frame with no bars is shown whole
+    assert video.find_picture(_frame(w, h, (0, 0, w, h)), w, h) == video.FULL
+
+    # the tracker: a smaller box needs 3 samples that agree; a wider one (IMAX opens up) applies at once
+    t = video.CropTracker()
+    scope = (0.0, 0.1, 1.0, 0.9)
+    assert t.feed(scope) is None and t.feed(None) is None and t.feed(scope) is None
+    assert t.feed(scope) == scope
+    assert t.feed((0.0, 0.105, 1.0, 0.9)) is None             # within 1 %: no jitter
+    assert t.feed((0.0, 0.0, 1.0, 1.0)) == video.FULL           # the full frame again, at once
+    t.feed(scope); t.feed((0.0, 0.3, 1.0, 0.7)); t.feed(scope)  # a dark scene in between restarts the count
+    assert t.box == video.FULL and t.feed(scope) is None and t.feed(scope) == scope
+
+    # the view: a 1.90 frame with a 2.39 picture on a 2.25 stage zooms until the picture fills the width
+    zoom, px, py = video.crop_view((0.0, 0.1, 1.0, 0.9), 1920, 1012, 2250, 1000)
+    s0, s1 = min(2250 / 1920, 1000 / 1012), min(2250 / 1920, 1000 / (0.8 * 1012))
+    assert abs(2 ** zoom - s1 / s0) < 0.001 and (px, py) == (0.0, 0.0)
+    assert video.crop_view((0.0, 0.0, 0.5, 1.0), 1000, 1000, 500, 1000)[1] == 0.25   # pan to the left half
+    assert video.crop_view(video.FULL, 1920, 1080, 1920, 1080) == (0.0, 0.0, 0.0)
+    assert video.fit_options("fill")["panscan"] == 1.0 and video.fit_options("stretch")["keepaspect"] is False
+    assert video.fit_options("crop") == video.fit_options("fit")

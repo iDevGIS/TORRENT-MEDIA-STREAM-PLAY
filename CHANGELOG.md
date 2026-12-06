@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-06
+
+### Added
+- **Picture size** (Picture menu, or <kbd>Z</kbd> to cycle): fit to screen, fill screen, stretch, original size (1:1), and
+  **crop black bars**. Crop finds the black bars burned into a video (a 2.39 film inside a 16:9 or IMAX 1.90 frame) and
+  zooms them away. When the picture opens up again, like an IMAX scene going full frame, it shows all of it at once.
+  Narrowing waits a few seconds, so a dark scene is never cut. Your choice is remembered.
+
+### Changed
+- Every row of the **Picture** menu has an icon, and options you can turn on show a tick at the end. Shortcut hints
+  no longer touch the menu's edge.
+- **When the player is narrow** (the library sidebar open, or a small window), the speed, picture, subtitle, audio,
+  episode and cast buttons fold into the **⋯** menu, so the time, the picture badge and the sound panel keep their room.
+- The **Video info** panel is a little more see-through, so more of the picture shows behind it.
+
+### Fixed
+- In the download and sharing panel, the icons of "Share this video" and "Share with peers" sat in the top-left corner
+  instead of next to their titles.
+
 ## [1.6.0] - 2026-12-06
 
 ### Added
@@ -355,7 +374,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.0...v1.5.1

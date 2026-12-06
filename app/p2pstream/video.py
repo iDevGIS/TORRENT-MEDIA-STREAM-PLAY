@@ -6,6 +6,7 @@ the frame rate and the mastering peak. Pure functions, so they are tested withou
 """
 from __future__ import annotations
 
+import math
 import re
 
 CODECS = {
@@ -149,3 +150,103 @@ def output_kind(native: bool, family: str, target_gamma: str, rtx_hdr: bool) -> 
     if family == "sdr":
         return "sdr"
     return "hdroff" if native else "tonemapped"
+
+
+# -- picture size: fit, fill, stretch, original, or crop the black bars ------------------------------------------
+FIT_MODES = ("fit", "fill", "stretch", "original", "crop")
+
+
+def fit_options(mode: str) -> dict:
+    """mpv options for a picture size. "crop" starts like fit: MpvVideo then zooms onto the picture (crop_view)."""
+    return {"keepaspect": mode != "stretch",
+            "panscan": 1.0 if mode == "fill" else 0.0,
+            "video-unscaled": mode == "original"}
+
+
+def find_picture(gray: bytes, w: int, h: int, level: int = 40) -> tuple[float, float, float, float] | None:
+    """Where the picture is inside a frame with black bars burned in, from a small grey copy of it (one byte a pixel,
+    w x h): (left, top, right, bottom) as fractions of the frame. None when it can't tell: a black or very dark frame,
+    or "picture" so thin it is more likely a bright line in a dark scene.
+    A row or column is picture when more than 1.5 % of it is brighter than `level` (bars are not pure black after
+    compression). The box grows by one sample on each side, so a soft edge is never cut."""
+    if w < 8 or h < 8 or len(gray) < w * h:
+        return None
+    need_r, need_c = max(2, w * 0.015), max(2, h * 0.015)
+    rows = [sum(1 for v in gray[y * w:(y + 1) * w] if v > level) > need_r for y in range(h)]
+    if not any(rows):
+        return None
+    top = rows.index(True)
+    bottom = h - 1 - rows[::-1].index(True)
+    cols = [sum(1 for y in range(top, bottom + 1) if gray[y * w + x] > level) > need_c for x in range(w)]
+    if not any(cols):
+        return None
+    left = cols.index(True)
+    right = w - 1 - cols[::-1].index(True)
+    top, left = max(0, top - 1), max(0, left - 1)
+    bottom, right = min(h - 1, bottom + 1), min(w - 1, right + 1)
+    box = (left / w, top / h, (right + 1) / w, (bottom + 1) / h)
+    if box[2] - box[0] < 0.3 or box[3] - box[1] < 0.3:
+        return None
+    # bars thinner than 1.5 % are noise or a soft edge: keep that side whole
+    return (box[0] if box[0] > 0.015 else 0.0, box[1] if box[1] > 0.015 else 0.0,
+            box[2] if box[2] < 0.985 else 1.0, box[3] if box[3] < 0.985 else 1.0)
+
+
+FULL = (0.0, 0.0, 1.0, 1.0)
+
+
+class CropTracker:
+    """Decides which part of the frame to show from find_picture's samples, so the crop never cuts the picture:
+    a sample that reaches past the shown box (an IMAX scene opening up to the full frame) widens it at once;
+    a smaller box needs `settle` samples in a row that agree (a dark scene can hide the picture's edge).
+    feed() returns the new box when it changes, else None. reset() for a new video."""
+
+    def __init__(self, settle: int = 3):
+        self.settle = settle
+        self.reset()
+
+    def reset(self):
+        self.box = FULL
+        self._cand, self._count = None, 0
+
+    @staticmethod
+    def _near(a, b, tol=0.01):
+        return all(abs(x - y) <= tol for x, y in zip(a, b))
+
+    def feed(self, sample):
+        if sample is None:
+            return None
+        cur = self.box
+        wider = (sample[0] < cur[0] - 0.01, sample[1] < cur[1] - 0.01,
+                 sample[2] > cur[2] + 0.01, sample[3] > cur[3] + 0.01)
+        if any(wider):
+            new = (min(cur[0], sample[0]), min(cur[1], sample[1]), max(cur[2], sample[2]), max(cur[3], sample[3]))
+            self.box, self._cand, self._count = new, None, 0
+            return new
+        if self._near(sample, cur):
+            self._cand, self._count = None, 0
+            return None
+        if self._cand is not None and self._near(sample, self._cand):
+            self._count += 1
+        else:
+            self._cand, self._count = sample, 1
+        if self._count >= self.settle:
+            self.box, self._cand, self._count = self._cand, None, 0
+            return self.box
+        return None
+
+
+def crop_view(box, dw: int, dh: int, sw: float, sh: float) -> tuple[float, float, float]:
+    """mpv's video-zoom (log2), video-pan-x and video-pan-y that make `box` (fractions of the dw x dh picture) fill a
+    sw x sh stage as fit would show it alone. Zooming rather than video-crop keeps screenshots whole, so the
+    tracker still sees the picture grow back."""
+    if not (dw and dh and sw and sh) or box is None:
+        return 0.0, 0.0, 0.0
+    l, t, r, b = box
+    bw, bh = (r - l) * dw, (b - t) * dh
+    if bw <= 0 or bh <= 0:
+        return 0.0, 0.0, 0.0
+    s0 = min(sw / dw, sh / dh)          # fit, whole frame
+    s1 = min(sw / bw, sh / bh)          # fit, the box alone
+    zoom = math.log2(s1 / s0)
+    return round(zoom, 4), round(0.5 - (l + r) / 2, 4), round(0.5 - (t + b) / 2, 4)

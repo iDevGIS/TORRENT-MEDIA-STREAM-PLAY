@@ -21,9 +21,9 @@ Item {
         if (what === "episodes") { openEpisodes(); return }
         if (what === "upnext") { upNext.start(); return }
         if (what.startsWith("castTo:")) { startCast(what.slice(7)); return }
-        if (what === "subs") subMenu.popup(subBtn, 0, -subMenu.implicitHeight - 8)
-        else if (what === "audio") audioMenu.popup(audioBtn, 0, -audioMenu.implicitHeight - 8)
-        else if (what === "speed") speedMenu.popup(speedBtn, 0, -speedMenu.implicitHeight - 8)
+        if (what === "subs") player.openMenu(subMenu, subBtn)
+        else if (what === "audio") player.openMenu(audioMenu, audioBtn)
+        else if (what === "speed") player.openMenu(speedMenu, speedBtn)
         else if (what === "more") moreMenu.popup(moreBtn, 0, -moreMenu.implicitHeight - 8)
         else if (what === "picture") openPicture()
         else if (what === "info") drawer = true
@@ -138,6 +138,11 @@ Item {
     }
     function toggleFull() {
         if (full) appWindow.showNormal(); else appWindow.showFullScreen()
+    }
+    // a player menu above its button; when the bar is narrow the buttons are folded into ⋯, so above that
+    function openMenu(menu, btn) {
+        const at = controls.fitButtons ? btn : moreBtn
+        menu.popup(at, 0, -menu.implicitHeight - 8)
     }
     function poke() {
         controlsShown = true
@@ -350,6 +355,7 @@ Item {
             source: backend.streamUrl
             upscale: backend.upscale
             smoothMotion: backend.smoothMotion
+            fitMode: backend.pictureSize
             leveling: backend.autoVolume
             // HDR / RTX mode: mpv in a native HDR window (not while casting: the TV plays then)
             nativeOutput: backend.hdrOutput && !player.casting
@@ -380,6 +386,30 @@ Item {
                 onPressed: if (video.nativeActive) player.appWindow.requestActivate()   // the overlay never takes focus
                 onClicked: { player.poke(); if (player.ready && !player.casting) video.togglePause() }
                 onDoubleClicked: player.toggleFull()
+            }
+
+            // Z cycles the picture size: say which one, briefly, over the picture
+            Rectangle {
+                id: sizeToast
+                anchors { top: parent.top; topMargin: 18; horizontalCenter: parent.horizontalCenter }
+                width: sizeToastRow.implicitWidth + 28; height: 36; radius: 18
+                color: Qt.rgba(0.04, 0.05, 0.08, 0.82)
+                border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.12)
+                opacity: sizeToastTimer.running ? 1 : 0
+                visible: opacity > 0
+                Behavior on opacity { NumberAnimation { duration: 220 } }
+                Row {
+                    id: sizeToastRow
+                    anchors.centerIn: parent
+                    spacing: 8
+                    Icon { anchors.verticalCenter: parent.verticalCenter; name: player.sizeIcon(backend.pictureSize); size: 16; color: Theme.accent }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: player.sizeName(backend.pictureSize)
+                        font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: "#F2F4F8"
+                    }
+                }
+                Timer { id: sizeToastTimer; interval: 1600 }
             }
 
             // Waiting for metadata / the first pieces
@@ -692,6 +722,9 @@ Item {
         color: player.full ? Qt.rgba(0.07, 0.08, 0.1, 0.82) : Theme.bar
         visible: !player.full || player.controlsShown
         // narrow (the sidebar and the drawer open): drop the volume slider, then ±10 s, then the time
+        // narrow: fold speed, picture, subtitles, audio, episodes and cast into ⋯ first (the time and the picture
+        // and sound panel matter more), then drop the volume slider, ±10 s and the time
+        readonly property bool fitButtons: width >= 1220
         readonly property bool fitSlider: width >= 860
         readonly property bool fitSkips: width >= 760
         readonly property bool fitTime: width >= 660
@@ -810,7 +843,7 @@ Item {
 
                 CtrlButton {
                     id: episodesBtn
-                    visible: player.series
+                    visible: player.series && controls.fitButtons
                     iconName: "episodes"
                     on: episodesPopup.opened
                     tip: qsTr("Episodes") + "  (E)"
@@ -818,15 +851,17 @@ Item {
                 }
                 CtrlButton {
                     id: speedBtn
+                    visible: controls.fitButtons
                     enabled: !player.casting
                     opacity: enabled ? 1 : 0.4
                     label: video.speed === 1 ? "1×" : video.speed + "×"
                     wide: true
                     tip: qsTr("Playback speed") + "  ([ ])"
-                    onClicked: speedMenu.popup(speedBtn, 0, -speedMenu.implicitHeight - 8)
+                    onClicked: player.openMenu(speedMenu, speedBtn)
                 }
                 CtrlButton {
                     id: picBtn
+                    visible: controls.fitButtons
                     enabled: !player.casting
                     opacity: enabled ? 1 : 0.4
                     iconName: "sparkle"
@@ -836,29 +871,33 @@ Item {
                 }
                 CtrlButton {
                     id: subBtn
+                    visible: controls.fitButtons
                     enabled: !player.casting
                     opacity: enabled ? 1 : 0.4
                     iconName: "cc"
                     on: !player.casting && player.selectedTrack("sub") !== null
                     tip: qsTr("Subtitles") + "  (S)"
-                    onClicked: subMenu.popup(subBtn, 0, -subMenu.implicitHeight - 8)
+                    onClicked: player.openMenu(subMenu, subBtn)
                 }
                 CtrlButton {
                     id: audioBtn
+                    visible: controls.fitButtons
                     enabled: !player.casting
                     opacity: enabled ? 1 : 0.4
                     iconName: "audio"
                     tip: qsTr("Audio")
-                    onClicked: audioMenu.popup(audioBtn, 0, -audioMenu.implicitHeight - 8)
+                    onClicked: player.openMenu(audioMenu, audioBtn)
                 }
                 CtrlButton {
                     id: moreBtn
                     iconName: "more"
+                    on: !controls.fitButtons && (player.casting || moreMenu.opened)
                     tip: qsTr("More")
                     onClicked: moreMenu.popup(moreBtn, 0, -moreMenu.implicitHeight - 8)
                 }
                 CtrlButton {
                     id: castBtn
+                    visible: controls.fitButtons
                     iconName: "tv"
                     on: player.casting || castPopup.opened
                     enabled: player.ready
@@ -1021,33 +1060,37 @@ Item {
             color: row.hovered ? Theme.card2 : Theme.bg
             border.width: 1; border.color: Theme.line
         }
-        contentItem: RowLayout {
-            spacing: 10
-            anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 12; rightMargin: 12 }
-            Icon { Layout.alignment: Qt.AlignTop; Layout.topMargin: 1; name: row.iconName; size: 16; color: row.on ? Theme.accent : Theme.dim }
-            ColumnLayout {
-                id: rowCol
-                Layout.fillWidth: true
-                spacing: 2
-                Text { text: row.title; font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text }
-                Text {
+        // the button stretches contentItem over the whole row: anchor the row inside an Item, or the anchors are
+        // ignored and the icon (aligned to the top) sat on the top edge, away from the title
+        contentItem: Item {
+            RowLayout {
+                spacing: 10
+                anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 12; rightMargin: 12 }
+                Icon { Layout.alignment: Qt.AlignTop; Layout.topMargin: 1; name: row.iconName; size: 16; color: row.on ? Theme.accent : Theme.dim }
+                ColumnLayout {
+                    id: rowCol
                     Layout.fillWidth: true
-                    text: row.note
-                    wrapMode: Text.Wrap
-                    font.family: Theme.font; font.pixelSize: 12; color: Theme.dim; lineHeight: 1.2
+                    spacing: 2
+                    Text { text: row.title; font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text }
+                    Text {
+                        Layout.fillWidth: true
+                        text: row.note
+                        wrapMode: Text.Wrap
+                        font.family: Theme.font; font.pixelSize: 12; color: Theme.dim; lineHeight: 1.2
+                    }
                 }
-            }
-            // the switch
-            Rectangle {
-                Layout.alignment: Qt.AlignVCenter
-                width: 36; height: 20; radius: 10
-                color: row.on ? Theme.primary : Theme.track
-                Behavior on color { ColorAnimation { duration: 120 } }
+                // the switch
                 Rectangle {
-                    width: 16; height: 16; radius: 8; y: 2
-                    x: row.on ? parent.width - width - 2 : 2
-                    color: "white"
-                    Behavior on x { NumberAnimation { duration: 120 } }
+                    Layout.alignment: Qt.AlignVCenter
+                    width: 36; height: 20; radius: 10
+                    color: row.on ? Theme.primary : Theme.track
+                    Behavior on color { ColorAnimation { duration: 120 } }
+                    Rectangle {
+                        width: 16; height: 16; radius: 8; y: 2
+                        x: row.on ? parent.width - width - 2 : 2
+                        color: "white"
+                        Behavior on x { NumberAnimation { duration: 120 } }
+                    }
                 }
             }
         }
@@ -1070,7 +1113,36 @@ Item {
     property var picInfo: ({})
     function openPicture() {
         picInfo = video.pictureInfo()
-        picMenu.popup(picBtn, 0, -picMenu.implicitHeight - 8)
+        player.openMenu(picMenu, picBtn)
+    }
+    // picture size (MpvVideo.fitMode): Z cycles them
+    readonly property var sizes: ["fit", "crop", "fill", "stretch", "original"]
+    function sizeName(m) {
+        switch (m) {
+        case "fit": return qsTr("Fit to screen")
+        case "crop": return qsTr("Crop black bars")
+        case "fill": return qsTr("Fill screen")
+        case "stretch": return qsTr("Stretch")
+        case "original": return qsTr("Original size")
+        }
+        return m
+    }
+    function sizeShort(m) {    // under the tiles: short
+        switch (m) {
+        case "fit": return qsTr("Fit")
+        case "crop": return qsTr("Crop bars")
+        case "fill": return qsTr("Fill")
+        case "stretch": return qsTr("Stretch")
+        case "original": return "1:1"
+        }
+        return m
+    }
+    function sizeIcon(m) {
+        return ({ fit: "sizeFit", crop: "sizeCrop", fill: "sizeFill", stretch: "sizeStretch", original: "sizeOriginal" })[m] || "sizeFit"
+    }
+    function cycleSize() {
+        backend.pictureSize = sizes[(sizes.indexOf(backend.pictureSize) + 1) % sizes.length]
+        sizeToastTimer.restart()
     }
     function upscaleName(m) {
         switch (m) {
@@ -1086,11 +1158,60 @@ Item {
         id: picMenu
         popupType: player.popupKind
         width: 360
+        MenuHeader { text: qsTr("Picture size") + "  ·  " + player.sizeName(backend.pictureSize) }
+        // one row of tiles (five menu rows made the menu taller than the window); Z cycles them too
+        Item {
+            width: 340; height: 62
+            Row {
+                anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
+                spacing: 4
+                Repeater {
+                    model: player.sizes
+                    AbstractButton {
+                        id: sizeTile
+                        readonly property bool on: backend.pictureSize === modelData
+                        width: 62; height: 56
+                        hoverEnabled: true
+                        Accessible.name: player.sizeName(modelData)
+                        onClicked: backend.pictureSize = modelData
+                        background: Rectangle {
+                            radius: 9
+                            color: sizeTile.on ? Theme.accentSoft : sizeTile.hovered ? Theme.hover : "transparent"
+                            border.width: sizeTile.on ? 1 : 0
+                            border.color: Qt.alpha(Theme.accent, 0.55)
+                        }
+                        contentItem: Item {
+                            Column {
+                                anchors.centerIn: parent
+                                spacing: 5
+                                Icon {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    name: player.sizeIcon(modelData); size: 20
+                                    color: sizeTile.on ? Theme.accent : Theme.dim
+                                }
+                                Text {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    width: 58
+                                    horizontalAlignment: Text.AlignHCenter
+                                    elide: Text.ElideRight
+                                    text: player.sizeShort(modelData)
+                                    font.family: Theme.font; font.pixelSize: 11
+                                    font.weight: sizeTile.on ? Font.DemiBold : Font.Normal
+                                    color: sizeTile.on ? Theme.text : Theme.dim
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         MenuHeader { text: qsTr("Upscaling") }
         Repeater {
             model: ["standard", "sharp", "fsr", "nis", "ai"]
             StyledMenuItem {
                 readonly property bool installed: backend.upscalers.indexOf(modelData) >= 0
+                iconName: ({ standard: "screen", sharp: "upscale", fsr: "speed", nis: "settings", ai: "sparkle" })[modelData]
                 text: player.upscaleName(modelData)
                 checkable: true
                 checked: backend.upscale === modelData
@@ -1101,6 +1222,7 @@ Item {
         }
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         StyledMenuItem {
+            iconName: "info"
             text: qsTr("Video info")
             hint: "V"
             checkable: true
@@ -1110,6 +1232,7 @@ Item {
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         MenuHeader { text: qsTr("HDR and RTX") }
         StyledMenuItem {
+            iconName: "hdr"
             text: qsTr("HDR output")
             hint: "H"
             checkable: true
@@ -1117,6 +1240,7 @@ Item {
             onTriggered: backend.hdrOutput = !backend.hdrOutput
         }
         StyledMenuItem {
+            iconName: "chip"
             text: qsTr("RTX Video Super Resolution")
             hint: video.rtxGpu ? "" : qsTr("needs an RTX card")
             checkable: true
@@ -1125,6 +1249,7 @@ Item {
             onTriggered: backend.rtxUpscale = !backend.rtxUpscale
         }
         StyledMenuItem {
+            iconName: "hdrBoost"
             text: qsTr("RTX Video HDR")
             hint: video.rtxGpu ? qsTr("SDR to HDR") : qsTr("needs an RTX card")
             checkable: true
@@ -1143,6 +1268,7 @@ Item {
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         MenuHeader { text: qsTr("Motion") }
         StyledMenuItem {
+            iconName: "motion"
             text: qsTr("Smooth motion")
             hint: player.picInfo.hz ? Math.round(player.picInfo.hz) + " Hz" : ""
             checkable: true
@@ -1235,6 +1361,46 @@ Item {
         id: moreMenu
         popupType: player.popupKind
         width: 280
+        // the bar's buttons, when it is too narrow for them (controls.fitButtons): each opens its own menu
+        component Folded: StyledMenuItem {
+            visible: !controls.fitButtons
+            height: visible ? implicitHeight : 0
+        }
+        Folded {
+            iconName: "speed"; text: qsTr("Playback speed"); hint: video.speed + "×"
+            enabled: !player.casting
+            onTriggered: Qt.callLater(player.openMenu, speedMenu, speedBtn)
+        }
+        Folded {
+            iconName: "sparkle"; text: qsTr("Picture quality"); hint: "U"
+            enabled: !player.casting
+            onTriggered: Qt.callLater(player.openPicture)
+        }
+        Folded {
+            iconName: "cc"; text: qsTr("Subtitles"); hint: "S"
+            enabled: !player.casting
+            onTriggered: Qt.callLater(player.openMenu, subMenu, subBtn)
+        }
+        Folded {
+            iconName: "audio"; text: qsTr("Audio")
+            enabled: !player.casting
+            onTriggered: Qt.callLater(player.openMenu, audioMenu, audioBtn)
+        }
+        Folded {
+            visible: !controls.fitButtons && player.series
+            iconName: "episodes"; text: qsTr("Episodes"); hint: "E"
+            onTriggered: Qt.callLater(player.openEpisodes)
+        }
+        Folded {
+            iconName: "tv"; text: qsTr("Cast to TV"); hint: "C"
+            enabled: player.ready
+            onTriggered: Qt.callLater(player.openCast)
+        }
+        MenuSeparator {
+            visible: !controls.fitButtons
+            height: visible ? implicitHeight : 0
+            contentItem: Rectangle { implicitHeight: 1; color: Theme.line }
+        }
         StyledMenuItem {
             iconName: "camera"; text: qsTr("Take a snapshot"); hint: "Shift+S"
             onTriggered: player.snapshot()
@@ -1498,7 +1664,7 @@ Item {
     Shortcut { sequence: "Esc"; onActivated: if (player.full) player.appWindow.showNormal(); else if (player.drawer) player.drawer = false }
     Shortcut { sequence: "["; onActivated: video.speed = Math.max(0.25, video.speed - 0.25) }
     Shortcut { sequence: "]"; onActivated: video.speed = Math.min(4, video.speed + 0.25) }
-    Shortcut { sequence: "S"; onActivated: subMenu.popup(subBtn, 0, -subMenu.implicitHeight - 8) }
+    Shortcut { sequence: "S"; onActivated: player.openMenu(subMenu, subBtn) }
     Shortcut { sequence: "Shift+S"; onActivated: player.snapshot() }
     Shortcut { sequence: "I"; onActivated: player.drawer = !player.drawer }
     Shortcut { sequence: "N"; enabled: player.series && !pinField.activeFocus; onActivated: player.playEpisode(player.cur.nextEpisode) }
@@ -1506,6 +1672,7 @@ Item {
     Shortcut { sequence: "E"; enabled: player.series && !pinField.activeFocus; onActivated: player.openEpisodes() }
     Shortcut { sequence: "U"; onActivated: player.openPicture() }
     Shortcut { sequence: "V"; enabled: !pinField.activeFocus; onActivated: player.videoPanel = !player.videoPanel }
+    Shortcut { sequence: "Z"; enabled: !pinField.activeFocus; onActivated: player.cycleSize() }
     Shortcut { sequence: "H"; enabled: !pinField.activeFocus; onActivated: backend.hdrOutput = !backend.hdrOutput }
     Shortcut { sequences: [StandardKey.Back]; onActivated: player.leave() }
     Shortcut { sequence: "B"; enabled: !pinField.activeFocus; onActivated: backend.playerSidebar = !backend.playerSidebar }

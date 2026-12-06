@@ -12,14 +12,14 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.6.0)
+## The app (`app/`, v1.6.1)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 33 passed
+python -m pytest -q              # must print 34 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -96,6 +96,14 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   the screen, ≤4) and `nvidia-true-hdr:format=x2bgr10` (SDR → HDR10; nv12 is refused); `video.rtx_filter`.
   Make an HDR10 test clip with ffmpeg: `lutyuv` + `setparams=...:color_trc=smpte2084` + libx265 `hdr10=1` (zscale
   refuses testsrc's RGB input).
+- **Picture size** (`video.fit_options`, setting `pictureSize`, key Z): fit / fill (`panscan`) / stretch / original /
+  **crop black bars**. Crop zooms and pans (`video.crop_view`), never `video-crop`, because screenshots come back cropped
+  and the picture growing back (IMAX 2.39 → 1.90) would go unseen. A worker grabs `screenshot-raw video` every second,
+  `video.find_picture` finds the bars, `CropTracker` widens at once and narrows only after 3 samples that agree.
+- **Never grab a frame through vo_libmpv while the GUI thread may call mpv.** It takes screenshots on Qt's render
+  thread while the core waits; the GUI thread blocked on a property read (the meter) stops the render thread's sync:
+  grabs took 0.2–4 s and frames dropped. Crop mode sets `screenshot-sw` + `sws-fast` (no zimg: 4K HDR ~50 ms instead
+  of ~380 ms) and `MpvVideo._grabbing` keeps the GUI thread off mpv (`_prop` returns None) until the grab is done.
 - **Menus fed by a model that fills in late** (audio/subtitle tracks): use `Instantiator` + `insertItem`, not a
   `Repeater`, or the late items land in the wrong place.
 

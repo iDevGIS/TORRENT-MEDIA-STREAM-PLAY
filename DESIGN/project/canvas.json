@@ -592,6 +592,14 @@
    "h": 800,
    "title": "02n Video info · RTX Video Super Resolution + RTX Video HDR (1080p SDR) · dark",
    "is_interactive": true
+  },
+  "PlayerPicture.dc.html": {
+   "x": 27240,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "02o Picture menu · picture size tiles (Z) · crop black bars · upscaling · HDR and RTX · dark",
+   "is_interactive": true
   }
  },
  "order": [
@@ -661,7 +669,8 @@
   "MainAboutDark.dc.html",
   "PlayerVideoInfo.dc.html",
   "PlayerVideoInfoDark.dc.html",
-  "PlayerVideoInfoRtx.dc.html"
+  "PlayerVideoInfoRtx.dc.html",
+  "PlayerPicture.dc.html"
  ],
  "notes": {
   "rowL": {

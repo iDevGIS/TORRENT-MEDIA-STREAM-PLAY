@@ -11,7 +11,7 @@ from PySide6.QtGui import QDesktopServices, QGuiApplication
 
 import libtorrent as lt
 
-from . import __version__
+from . import __version__, video
 from .engine import Library, SourceError
 from .mpvitem import upscalers_available
 
@@ -234,6 +234,17 @@ class Backend(QObject):
         self.settingsChanged.emit()
 
     smoothMotion = Property(bool, _get_smooth, _set_smooth, notify=settingsChanged)
+
+    def _get_fit_mode(self):
+        v = str(self.settings.value("pictureSize", "fit"))
+        return v if v in video.FIT_MODES else "fit"
+
+    def _set_fit_mode(self, v):
+        self.settings.setValue("pictureSize", str(v))
+        self.settingsChanged.emit()
+
+    # picture size: fit | fill | stretch | original | crop (black bars), MpvVideo.fitMode
+    pictureSize = Property(str, _get_fit_mode, _set_fit_mode, notify=settingsChanged)
 
     def _get_player_sidebar(self):
         return self.settings.value("playerSidebar", False, type=bool)

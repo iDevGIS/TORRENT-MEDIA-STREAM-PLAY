@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.6.0 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.6.1 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -21,7 +21,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
   This makes it a good fit for offices, schools and events.
 
-## Features (1.6.0)
+## Features (1.6.1)
 
 - **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
 - **VLC-style player**, built on libmpv:
@@ -31,6 +31,8 @@ a source, so the more people watch a video, the faster it reaches the next perso
   - **series and courses**: a torrent with several videos becomes a list of episodes in order, with a next-episode
     button, an Episodes menu and "Up next". Only the episode you watch and the next one download.
   - picture modes: Sharp upscaling and Smooth motion
+  - **picture size** (<kbd>Z</kbd>): fit, fill, stretch, 1:1, or **crop black bars**: it finds the bars burned into the
+    video and zooms them away, and when an IMAX scene opens up to the full frame it shows all of it at once
   - **the picture at a glance**: resolution (4K, 1080p…) with an **HDR10**, **Dolby Vision** or **HLG** chip, codec,
     bit depth and frame rate next to the sound panel, and a live **Video info** panel (<kbd>V</kbd>): size shown,
     screen refresh, mastering peak, decoder, upscaler, dropped frames, buffer and a bitrate graph
@@ -61,7 +63,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 <td width="50%" valign="top"><img src="docs/screenshots/subs.jpg" alt="Subtitles"><br><b>Subtitles.</b> Found in the torrent, or added from your own <code>.srt</code>. Change the size, and show them earlier or later.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/screenshots/picture.jpg" alt="Picture modes"><br><b>Picture modes.</b> Sharp upscaling, <b>HDR output</b> (<kbd>H</kbd>) with RTX Video Super Resolution and RTX Video HDR on NVIDIA RTX cards, and Smooth motion, which matches the video to your screen's refresh rate.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/picture.jpg" alt="Picture modes"><br><b>Picture modes.</b> Picture size (<kbd>Z</kbd>): fit, fill, stretch, 1:1, or crop the black bars burned into a film. Sharp upscaling, <b>HDR output</b> (<kbd>H</kbd>) with RTX Video Super Resolution and RTX Video HDR on NVIDIA RTX cards, and Smooth motion, which matches the video to your screen's refresh rate.</td>
 <td width="50%" valign="top"><img src="docs/screenshots/audio.jpg" alt="Audio"><br><b>Audio.</b> Pick the audio track, shift it earlier or later, and turn on Auto volume: the same level for every video, or Night mode for clear speech.</td>
 </tr>
 <tr>
@@ -97,10 +99,10 @@ a source, so the more people watch a video, the faster it reaches the next perso
 ## Download
 
 - **Windows 10/11 (64-bit):** from the [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page get
-  - `TORRENT-MEDIA-STREAM-PLAY-1.6.0-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
+  - `TORRENT-MEDIA-STREAM-PLAY-1.6.1-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
     prompt), adds a Start menu shortcut and can open `.torrent` files and magnet links. Updating keeps your library,
     and uninstalling (Settings → Apps) keeps your library and downloaded videos.
-  - or `TORRENT-MEDIA-STREAM-PLAY-1.6.0-windows-x64.zip`, the portable version: unzip it anywhere and run
+  - or `TORRENT-MEDIA-STREAM-PLAY-1.6.1-windows-x64.zip`, the portable version: unzip it anywhere and run
     `TORRENT-MEDIA-STREAM-PLAY.exe`, keeping it next to its `_internal` folder.
 
   The build is not code-signed yet, so Windows SmartScreen may ask you to confirm (More info → Run anyway). Allow it
@@ -115,7 +117,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 33 passed
+python -m pytest -q                 # offline tests: must print 34 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).

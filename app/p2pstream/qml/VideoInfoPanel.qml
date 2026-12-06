@@ -65,7 +65,7 @@ Item {
         Rectangle {
             anchors { fill: parent; margins: 1 }
             radius: 17
-            color: Qt.rgba(0.03, 0.04, 0.07, 0.94)
+            color: Qt.rgba(0.03, 0.04, 0.07, 0.78)
             clip: true
             Rectangle {        // a glow from the top edge
                 anchors { left: parent.left; right: parent.right; top: parent.top }

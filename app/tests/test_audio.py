@@ -123,11 +123,17 @@ def test_auto_volume_evens_a_quiet_and_a_loud_video(tmp_path, monkeypatch):
         post = ("@post:lavfi=[astats=metadata=1:reset=1:measure_perchannel=none:measure_overall=RMS_level,"
                 f"ametadata=mode=print:key=lavfi.astats.Overall.RMS_level:file={log}]")
         locale.setlocale(locale.LC_NUMERIC, "C")
-        p = mpv.MPV(vo="null", ao="null", loglevel="error", ao_null_untimed=True, load_scripts=False)   # as fast as it decodes
+        # as fast as it decodes. No built-in Lua scripts either: at the end of an untimed file one threw (LuaJIT
+        # 0xe24c4a02) while terminate() tore the core down under the event thread, and the run died (access violation)
+        p = mpv.MPV(vo="null", ao="null", loglevel="error", ao_null_untimed=True, load_scripts=False,
+                    load_stats_overlay=False, load_console=False, load_auto_profiles=False, load_select=False,
+                    load_commands=False, load_positioning=False)
         try:
             p["af"] = ",".join(f for f in (audio.leveling_filter(mode, ["fl", "fr"]), post) if f)
             p.play(path)
             p.wait_for_playback(timeout=30)
+            p.quit()                                # stop the core first, so terminate() doesn't race the event thread
+            p.wait_for_shutdown(timeout=10)
         finally:
             p.terminate()
         got, at = [], 0.0

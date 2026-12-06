@@ -43,6 +43,17 @@ var paths = {
     exitFull: "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",
     check: "M5 12.5l4.5 4.5L19 7",
     plus: "M12 5v14M5 12h14",
+    // the Picture menu: upscaling, HDR and RTX
+    upscale: "M4 14v6h6M4 20l6.5-6.5M20 10V4h-6M20 4l-6.5 6.5",
+    chip: "M7 7h10v10H7zM10 10h4v4h-4zM9.5 3.5V7M14.5 3.5V7M9.5 17v3.5M14.5 17v3.5M3.5 9.5H7M3.5 14.5H7M17 9.5h3.5M17 14.5h3.5",
+    hdr: O(12, 12, 8.5) + "M12 3.5v17M12 7h5.5M12 10.5h8M12 14h7.5M12 17.5h4.5",
+    // picture size (Picture menu): a screen frame with the picture fitted, filled, stretched, 1:1, or the crop marks
+    sizeFit: "M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17V7A1.5 1.5 0 0 1 5 5.5zM8 5.5v13M16 5.5v13",
+    sizeFill: "M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17V7A1.5 1.5 0 0 1 5 5.5zM10 10 7 8M14 10l3-2M10 14l-3 2M14 14l3 2",
+    sizeStretch: "M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17V7A1.5 1.5 0 0 1 5 5.5zM7.5 12h9M9.5 10l-2 2 2 2M14.5 10l2 2-2 2",
+    sizeOriginal: "M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17V7A1.5 1.5 0 0 1 5 5.5zM9.5 9.5h5v5h-5z",
+    sizeCrop: "M6.5 2.5v13a2 2 0 0 0 2 2h13M2.5 6.5h13a2 2 0 0 1 2 2v13",
+    hdrBoost: O(12, 14.5, 3.5) + "M12 2.5v5M9.5 5 12 2.5 14.5 5M4.5 14.5h-1.5M21 14.5h-1.5M6.7 19.8l-1.1 1.1M17.3 19.8l1.1 1.1M6.7 9.2 5.6 8.1M17.3 9.2l1.1-1.1",
     // tray panel (design board 03)
     addVideo: O(12, 12, 9) + "M12 8v8M8 12h8",
     clipboard: "M9 3.5h6v3H9zM9 5H6.5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H15M9 12h6M9 16h4",
