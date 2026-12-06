@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.8.4] - 2026-12-07
+
 ### Added
 - **Effects panel** (Ctrl+E, or Equalizer… in the Audio menu and Adjust picture… in the Picture menu), on the right
   of the player:
@@ -464,7 +466,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.3...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.4...HEAD
+[1.8.4]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.3...v1.8.4
 [1.8.3]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.2...v1.8.3
 [1.8.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.0...v1.8.1
