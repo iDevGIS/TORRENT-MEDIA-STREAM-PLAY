@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 34 passed
+python -m pytest -q              # must print 36 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -81,6 +81,11 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   with the centre at full level, built from the track's speakers (rebuilt when the track changes). Measured: a 27 dB
   quiet/loud file gap becomes 0.2 dB, a 20 dB speech/boom gap ~5 dB, and A/V sync holds. To test filters fast, use
   `ao-null-untimed` and `ametadata=mode=print:file=<relative name>`: polling properties misses frames.
+- **Sound output** (setting `audioDevice`, `MpvVideo.audioDevice` / `audioDevices` / `audioDeviceUsed`): the list is
+  mpv's observed `audio-device-list` (it updates on plug/unplug), cut to one audio API by `audio.output_devices`
+  (OpenAL's "Default" is the same default again). mpv plays **nothing** on a device that is gone, so
+  `audio.pick_device` falls back to "auto" while the pick is unplugged and keeps the pick for when it is back.
+  Read it with `_get_property("audio-device-list")`: `p["audio-device-list"]` reads `options/…` and fails.
 - **Video info** (`video.py`, `VideoBadge.qml`, `VideoInfoPanel.qml`): HDR format from `current-tracks/video`
   (`dolby-vision-profile`) and `video-params` `gamma` (pq = HDR10, hlg). Bit depth comes from `hw-pixelformat`
   (p010 = 10-bit). The panel is a HUD: signal path (source → decode → scale → screen), tiles, a nits bar.

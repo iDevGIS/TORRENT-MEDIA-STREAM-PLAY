@@ -169,3 +169,26 @@ def leveling_filter(mode: str, speaker_ids: list[str]) -> str:
         parts.append(_COMPRESS)
     parts.append(_LOUDNORM)
     return "@level:lavfi=[" + ",".join(parts) + "]"
+
+
+# -- sound output: which device (sound card, HDMI screen, USB DAC…) the player plays through --------------------------
+def output_devices(device_list) -> list[dict]:
+    """mpv's audio-device-list as the Audio menu shows it: "auto" (the system default, which follows Windows when you
+    switch there) first, then one entry per device. Only one audio API is listed (WASAPI on Windows, Core Audio on a
+    Mac…): mpv also offers OpenAL's "Default", the same default under another name."""
+    out, seen = [{"id": "auto", "name": ""}], {"auto"}
+    apis = [str(d.get("name", "")).split("/", 1)[0] for d in device_list or [] if "/" in str(d.get("name", ""))]
+    main = max(set(apis), key=apis.count) if apis else ""
+    for d in device_list or []:
+        dev = str(d.get("name") or "")
+        if dev in seen or "/" not in dev or dev.split("/", 1)[0] != main:
+            continue
+        seen.add(dev)
+        out.append({"id": dev, "name": str(d.get("description") or dev.split("/", 1)[1])})
+    return out
+
+
+def pick_device(wanted: str, devices: list[dict]) -> str:
+    """The device to play through: the one picked in the menu while it is plugged in, else the system default
+    (mpv plays no sound at all on a device that is gone)."""
+    return wanted if wanted and any(d["id"] == wanted for d in devices) else "auto"

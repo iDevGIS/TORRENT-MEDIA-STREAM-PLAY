@@ -10,6 +10,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The **AMD FSR**, **NVIDIA Image Scaling** and **AI super resolution** (FSRCNNX) upscalers in the Picture menu now
   work out of the box: the app ships their shaders (`app/vendor/shaders/`, MIT, MIT and LGPL-3.0 with the license
   text) instead of showing "not installed". They run on any GPU and only while a video is being enlarged.
+- **Sound output** in the Audio menu: pick the device the sound plays through (speakers, headphones, the TV or
+  monitor over HDMI, a USB DAC…) instead of always the Windows default. It switches while the video plays, the list
+  follows devices you plug in or out, and if the device you picked is unplugged the system default plays until it
+  is back. The choice is remembered.
 
 ## [1.6.2] - 2026-12-07
 

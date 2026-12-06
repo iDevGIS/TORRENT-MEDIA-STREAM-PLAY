@@ -76,7 +76,7 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | `tests/test_episodes.py` | A torrent with several videos: episode order, only the watched and next episodes download, positions per episode |
 | `tests/test_updater.py` | Updates against a fake GitHub: version order, release notes, the CHANGELOG sections for "What's new", a download that doesn't match its SHA-256 is thrown away, and the Updater's states |
 | `tests/test_video.py` | The picture's names: 4K HDR10 HEVC, Dolby Vision, HLG and SDR files, wide films, bit depths and decoders; the RTX Video filter and the HDR output states |
-| `tests/test_audio.py` | The sound panel: audio system and layout names (Atmos, DTS:X, 5.1.2), level parsing, and mpv's meter hearing a loud left and quiet right channel, Auto volume's filters and mpv evening out a quiet and a loud file |
+| `tests/test_audio.py` | The sound panel: audio system and layout names (Atmos, DTS:X, 5.1.2), level parsing, and mpv's meter hearing a loud left and quiet right channel, Auto volume's filters and mpv evening out a quiet and a loud file, the Sound output list and mpv switching devices |
 | `tests/test_storage.py` | The space limit pauses a download and lets it go on when lifted; moving videos to a new folder |
 
 Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.resume`).

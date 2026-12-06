@@ -436,6 +436,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
               <span style="font-size: 12px; color: {{k.dim}}">{{o.note}}</span>
             </button>
           </sc-for>
+          <div style="height: 1px; background: {{k.barLine}}; margin: 6px 4px"></div>
+          <span style="padding: 4px 10px 2px; font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{k.dim}}">Sound output</span>
+          <sc-for list="{{outOpts}}" as="o" hint-placeholder-count="3">
+            <button type="button" class="cbtn" role="menuitemradio" onClick="{{o.pick}}" aria-checked="{{o.sel}}" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 10px; border: 0; background: {{o.bg}}; color: {{k.text}}; font-size: 14px; text-align: left">
+              <span style="width: 16px; color: {{k.accent}}">{{o.mark}}</span>
+              <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{o.label}}</span>
+            </button>
+          </sc-for>
         </div>
       </sc-if>
 
@@ -1036,6 +1044,14 @@ class Component extends DCLogic {
         { id: 'even', label: 'Same level for every video', desc: 'Every video at the same loudness', note: '−16 LUFS' },
         { id: 'night', label: 'Night mode: clear speech', desc: 'Speech up, explosions down', note: '' }
       ].map((o) => ({ ...o, ...opt(s.level || 'off', o.id, () => this.setState({ level: o.id })) })),
+      // Sound output (app: MpvVideo.audioDevice, mpv audio-device): the system default, then each device; a pick that
+      // is unplugged is kept, and the default plays meanwhile
+      outOpts: [
+        { id: 'auto', label: 'System default' },
+        { id: 'spk', label: 'Speakers (Realtek(R) Audio)' },
+        { id: 'hdmi', label: 'Monitor (NVIDIA High Definition Audio)' },
+        { id: 'usb', label: 'Headphones (USB Audio)' }
+      ].map((o) => ({ ...o, ...opt(s.out || 'auto', o.id, () => this.setState({ out: o.id })) })),
       speedOpts: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((v) => ({ label: v + '×', note: v === 1 ? 'Normal' : '', ...opt(s.speed, v, () => this.setState({ speed: v, menu: 'none' })) })),
       // Picture menu (app: PlayerPage picMenu): picture size tiles (Z cycles), upscaling (FSR, NIS and FSRCNNX shaders ship with the app), HDR and RTX, motion
       sizeName: SIZES.find((z) => z.id === size).name,

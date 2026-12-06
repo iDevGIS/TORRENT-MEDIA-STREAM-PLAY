@@ -264,6 +264,17 @@ class Backend(QObject):
     # Auto volume in the player's Audio menu: off | even | night (audio.leveling_filter)
     autoVolume = Property(str, _get_auto_volume, _set_auto_volume, notify=settingsChanged)
 
+    def _get_audio_device(self):
+        return str(self.settings.value("audioDevice", "auto") or "auto")
+
+    def _set_audio_device(self, v):
+        self.settings.setValue("audioDevice", str(v or "auto"))
+        self.settingsChanged.emit()
+
+    # Sound output in the player's Audio menu: "auto" (the system default) or an mpv audio-device id such as
+    # "wasapi/{guid}". Kept while that device is unplugged; MpvVideo plays through the default meanwhile.
+    audioDevice = Property(str, _get_audio_device, _set_audio_device, notify=settingsChanged)
+
     # HDR / RTX mode (the Picture menu): mpv draws in a window of its own, so HDR10 reaches an HDR screen,
     # and the RTX Video options (NVIDIA RTX only) work. See mpvitem.MpvVideo.nativeOutput.
     def _flag(name):

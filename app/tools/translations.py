@@ -614,6 +614,31 @@ T = {
         'Mã nguồn trên GitHub',
         'Kode sumber di GitHub',
     ),
+    # --- Sound output (audio menu) -----------------------------------------------
+    'Sound output': (
+        'ส่งเสียงออกทาง',
+        '音声の出力先',
+        '사운드 출력',
+        '声音输出',
+        'Đầu ra âm thanh',
+        'Keluaran suara',
+    ),
+    'System default': (
+        'ตามค่าเริ่มต้นของระบบ',
+        'システムの既定',
+        '시스템 기본값',
+        '系统默认',
+        'Mặc định của hệ thống',
+        'Bawaan sistem',
+    ),
+    'your pick is unplugged': (
+        'อุปกรณ์ที่เลือกถูกถอดอยู่',
+        '選んだ機器が未接続',
+        '선택한 장치가 분리됨',
+        '所选设备已拔出',
+        'thiết bị đã chọn đang rút ra',
+        'pilihan Anda sedang dicabut',
+    ),
     # --- Auto volume (audio menu) ------------------------------------------------
     'Auto volume': (
         'ปรับระดับเสียงอัตโนมัติ',

@@ -150,3 +150,38 @@ def test_auto_volume_evens_a_quiet_and_a_loud_video(tmp_path, monkeypatch):
     quiet, loud = tone("quiet", 0.03), tone("loud", 0.7)
     assert loudness(loud, "off") - loudness(quiet, "off") > 20
     assert abs(loudness(loud, "even") - loudness(quiet, "even")) < 2
+
+
+def test_sound_output_devices():
+    raw = [{"name": "auto", "description": "Autoselect device"},
+           {"name": "wasapi/{0e1e}", "description": "Speakers (Realtek(R) Audio)"},
+           {"name": "wasapi/{4f67}", "description": "LG ULTRAGEAR+ (NVIDIA High Definition Audio)"},
+           {"name": "wasapi/{4f67}", "description": "a duplicate"},
+           {"name": "openal", "description": "Default (openal)"}]
+    devs = audio.output_devices(raw)
+    # the system default first, then one row per device of the main audio API; OpenAL's "Default" is the same default
+    assert [d["id"] for d in devs] == ["auto", "wasapi/{0e1e}", "wasapi/{4f67}"]
+    assert devs[2]["name"] == "LG ULTRAGEAR+ (NVIDIA High Definition Audio)"
+    assert audio.output_devices(None) == [{"id": "auto", "name": ""}]
+    # the pick while it is plugged in, else the default (mpv plays nothing on a device that is gone)
+    assert audio.pick_device("wasapi/{4f67}", devs) == "wasapi/{4f67}"
+    assert audio.pick_device("wasapi/{gone}", devs) == "auto"
+    assert audio.pick_device("", devs) == "auto"
+
+
+def test_mpv_switches_sound_output():
+    """The real list from mpv, and switching to one of its devices while mpv runs (what the menu does)."""
+    from p2pstream.platform import prepare_libmpv
+    prepare_libmpv()
+    import mpv
+
+    locale.setlocale(locale.LC_NUMERIC, "C")
+    p = mpv.MPV(vo="null", idle="yes", loglevel="error")
+    try:
+        devs = audio.output_devices(p._get_property("audio-device-list"))
+        assert devs[0]["id"] == "auto"
+        for d in devs[:2]:
+            p["audio-device"] = d["id"]
+            assert p._get_property("audio-device") == d["id"]
+    finally:
+        p.terminate()

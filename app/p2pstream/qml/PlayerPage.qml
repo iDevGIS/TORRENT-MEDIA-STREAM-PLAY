@@ -357,6 +357,7 @@ Item {
             smoothMotion: backend.smoothMotion
             fitMode: backend.pictureSize
             leveling: backend.autoVolume
+            audioDevice: backend.audioDevice
             // HDR / RTX mode: mpv in a native HDR window (not while casting: the TV plays then)
             // (not under a dialog of the main window: Qt can't draw it over the native video, see Main.dialogOpen)
             nativeOutput: backend.hdrOutput && !player.casting && !(player.appWindow && player.appWindow.dialogOpen)
@@ -1323,7 +1324,7 @@ Item {
     StyledMenu {
         id: audioMenu
         popupType: player.popupKind
-        width: 330
+        width: 360   // device names are long: "LG ULTRAGEAR+ (NVIDIA High Definition Audio)"
         Instantiator {
             model: player.tracks("audio")
             delegate: StyledMenuItem {
@@ -1355,6 +1356,25 @@ Item {
                 checked: backend.autoVolume === modelData[0]
                 onTriggered: backend.autoVolume = modelData[0]
             }
+        }
+        // Sound output: which device plays the sound (speakers, headphones, the TV over HDMI, a USB DAC…).
+        // The list changes when a device is plugged in or out, so it is an Instantiator (see the track list above).
+        MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
+        MenuHeader { text: qsTr("Sound output") }
+        Instantiator {
+            model: video.audioDevices
+            delegate: StyledMenuItem {
+                required property var modelData
+                readonly property bool unplugged: modelData.id === "auto" && video.audioDevice !== "auto"
+                                                  && video.audioDeviceUsed === "auto"
+                text: modelData.id === "auto" ? qsTr("System default") : modelData.name
+                hint: unplugged ? qsTr("your pick is unplugged") : ""
+                checkable: true
+                checked: video.audioDeviceUsed === modelData.id
+                onTriggered: backend.audioDevice = modelData.id
+            }
+            onObjectAdded: (index, object) => audioMenu.addItem(object)
+            onObjectRemoved: (index, object) => audioMenu.removeItem(object)
         }
     }
 

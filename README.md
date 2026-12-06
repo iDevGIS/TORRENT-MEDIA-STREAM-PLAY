@@ -44,6 +44,8 @@ a source, so the more people watch a video, the faster it reaches the next perso
     its channels (2.0, 5.1, 7.1, 5.1.2…) and rate, a round speaker scope where each channel's beam grows with its level (the sub pulses in the middle), and a live ribbon of the sound with the left side above the line and the right below
   - **Auto volume**: every video at the same loudness (EBU R128, −16 LUFS), or **Night mode** for speech you can
     follow: dialogue up, explosions down, and surround folded to stereo with the centre channel up front
+  - **Sound output**: play through the device you pick (speakers, headphones, the TV or monitor over HDMI, a USB DAC),
+    switched mid-play; if it is unplugged the system default plays until it is back
   - **control downloading and sharing while you watch**, and keep the library sidebar open next to the video (<kbd>B</kbd>)
 - **Library.** Cards with real video thumbnails, live progress and a "Continue watching" hero.
   - A details window shows size, speed, peers, amount shared and the files in the torrent.
@@ -119,7 +121,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 34 passed
+python -m pytest -q                 # offline tests: must print 36 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).

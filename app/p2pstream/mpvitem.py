@@ -157,6 +157,7 @@ class MpvVideo(QQuickFramebufferObject):
     outputChanged = Signal()
     levelsChanged = Signal()
     levelingChanged = Signal()
+    audioDevicesChanged = Signal()
     endReached = Signal()
     fileLoaded = Signal()
     errorOccurred = Signal(str)
@@ -192,6 +193,9 @@ class MpvVideo(QQuickFramebufferObject):
         self._meter_on = False
         self._meter_ok = False
         self._leveling = "off"      # Auto volume: off | even | night (audio.py)
+        self._audio_device = "auto"     # sound output picked in the Audio menu (mpv audio-device)
+        self._audio_devices = [{"id": "auto", "name": ""}]
+        self._audio_used = "auto"       # what mpv plays through: the pick, or "auto" while it is unplugged
         self._af = ""
         self._pending = deque()          # (time, levels, overall): the filter runs ahead of the speakers
         self._meter_ticks = 0
@@ -271,7 +275,7 @@ class MpvVideo(QQuickFramebufferObject):
         for name in ("pause", "time-pos", "duration", "volume", "mute", "speed",
                      "paused-for-cache", "track-list", "sub-delay", "audio-delay",
                      "eof-reached", "audio-params", "current-tracks/audio",
-                     "video-params", "current-tracks/video"):
+                     "video-params", "current-tracks/video", "audio-device-list"):
             self._player.observe_property(name, self._make_observer(name))
 
         @self._player.event_callback("file-loaded")
@@ -330,6 +334,9 @@ class MpvVideo(QQuickFramebufferObject):
             self.tracksChanged.emit()
         elif name in ("audio-params", "current-tracks/audio"):
             self._update_audio_info()
+        elif name == "audio-device-list":         # a device plugged in or out (mpv watches for that)
+            self._audio_devices = audio.output_devices(value)
+            self._apply_audio_device()
         elif name in ("video-params", "current-tracks/video"):
             size = (self._video_info.get("w"), self._video_info.get("h"))
             self._update_video_info()
@@ -597,6 +604,35 @@ class MpvVideo(QQuickFramebufferObject):
 
     # Auto volume: "off", "even" (every video at the same loudness) or "night" (speech up, booms down)
     leveling = Property(str, _get_leveling, _set_leveling, notify=levelingChanged)
+
+    # -- sound output ------------------------------------------------------------
+    def _apply_audio_device(self):
+        """Play through the picked device while it is plugged in, else the system default; mpv switches mid-play."""
+        used = audio.pick_device(self._audio_device, self._audio_devices)
+        if self._player is not None and not self._dead and used != self._audio_used:
+            try:
+                self._player["audio-device"] = used
+            except Exception as e:
+                log.warning("audio device %s failed: %s", used, e)
+                return
+        self._audio_used = used
+        self.audioDevicesChanged.emit()
+
+    def _get_audio_device(self):
+        return self._audio_device
+
+    def _set_audio_device(self, dev):
+        dev = str(dev or "auto")
+        if dev != self._audio_device:
+            self._audio_device = dev
+            self._apply_audio_device()
+
+    # the device picked in the Audio menu ("auto" = the system default); kept even while it is unplugged
+    audioDevice = Property(str, _get_audio_device, _set_audio_device, notify=audioDevicesChanged)
+    # [{id, name}]: "auto" first (its name is "", the menu names it), then each device mpv can play through
+    audioDevices = Property("QVariantList", lambda self: self._audio_devices, notify=audioDevicesChanged)
+    # the device mpv plays through now: the pick, or "auto" while the pick is unplugged
+    audioDeviceUsed = Property(str, lambda self: self._audio_used, notify=audioDevicesChanged)
 
     def _get_audio_info(self):
         return self._audio_info
