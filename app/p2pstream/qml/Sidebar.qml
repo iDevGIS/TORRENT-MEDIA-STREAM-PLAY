@@ -12,6 +12,7 @@ Item {
     property bool current: true          // false next to the player: no filter is "the page you're on"
     signal navigate(string filter)       // a library filter was picked (Main leaves the player first)
     signal openStorage()
+    property int popupKind: Popup.Item      // Popup.Window while the player shows HDR video (Main.popupKind)
     signal openUpdates()
     signal openAbout()
 
@@ -276,6 +277,7 @@ Item {
                     onClicked: langMenu.open()
                     StyledMenu {
                         id: langMenu
+                        popupType: page.popupKind
                         y: -implicitHeight - 6
                         Repeater {
                             model: backend.languages
@@ -318,7 +320,7 @@ Item {
     // Speed limits, opened from the Online card (the player's drawer has the same menu)
     readonly property bool uploadOff: (backend.totals.upLimit || 0) < 0
     function limitName(v) { return limitMenu.limitName(v) }
-    LimitMenu { id: limitMenu }
+    LimitMenu { id: limitMenu; popupType: page.popupKind }
 
     component SectionLabel: Text {
         font.family: Theme.font

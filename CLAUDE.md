@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.6.1)
+## The app (`app/`, v1.6.2)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -91,6 +91,9 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   `stageUi` layer (and the fullscreen controls) reparent into `stageOverlay`, a transparent owned `Window`
   (`WindowDoesNotAcceptFocus`, so shortcuts stay with the app window) that MpvVideo keeps over the stage
   (`afterAnimating` + window moves). Menus over the video use `popupType: Popup.Window` then. Off while casting.
+  Dialogs and menus of the main window (sidebar: Storage, Online limits, language, Updates, About) hit the same wall:
+  menus take `Main.popupKind`; a `Dialog` as `Popup.Window` gets a system title bar, so `Main.dialogOpen` turns
+  `nativeOutput` off while one is open.
   "On screen" = HDR10 when `video-target-params` gamma is pq (Windows HDR on); mpv's target `max-luma` is a guess, not shown.
   RTX (NVIDIA RTX only, `platform.rtx_gpu()`, hwdec `d3d11va`): `vf=d3d11vpp=scale=S:scaling-mode=nvidia` (VSR, S fills
   the screen, ≤4) and `nvidia-true-hdr:format=x2bgr10` (SDR → HDR10; nv12 is refused); `video.rtx_filter`.

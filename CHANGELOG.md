@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-07
+
+### Fixed
+- With **HDR output** on, the Storage card and the Online card in the sidebar next to the player seemed dead: the
+  Storage window opened hidden under the video (and blocked everything else), and the speed-limit menu was cut off
+  where it crossed the video. Menus now open over the video, and a dialog briefly switches the player out of HDR
+  output until you close it. The Updates and About windows and the language menu had the same problem.
+- In the download and sharing panel, the icons of "Download this video" and "Share with peers" now sit in the middle
+  of their cards, level with the switch, instead of above the title.
+
 ## [1.6.1] - 2026-12-06
 
 ### Added
@@ -374,7 +384,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.5.1...v1.5.2

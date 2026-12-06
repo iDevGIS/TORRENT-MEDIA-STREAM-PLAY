@@ -358,7 +358,8 @@ Item {
             fitMode: backend.pictureSize
             leveling: backend.autoVolume
             // HDR / RTX mode: mpv in a native HDR window (not while casting: the TV plays then)
-            nativeOutput: backend.hdrOutput && !player.casting
+            // (not under a dialog of the main window: Qt can't draw it over the native video, see Main.dialogOpen)
+            nativeOutput: backend.hdrOutput && !player.casting && !(player.appWindow && player.appWindow.dialogOpen)
             overlay: stageOverlay
             rtxUpscale: backend.rtxUpscale
             rtxHdr: backend.rtxHdr
@@ -1061,12 +1062,12 @@ Item {
             border.width: 1; border.color: Theme.line
         }
         // the button stretches contentItem over the whole row: anchor the row inside an Item, or the anchors are
-        // ignored and the icon (aligned to the top) sat on the top edge, away from the title
+        // ignored. The icon sits in the middle of the card, like the switch on the other side.
         contentItem: Item {
             RowLayout {
                 spacing: 10
-                anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 12; rightMargin: 12 }
-                Icon { Layout.alignment: Qt.AlignTop; Layout.topMargin: 1; name: row.iconName; size: 16; color: row.on ? Theme.accent : Theme.dim }
+                anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 14; rightMargin: 12 }
+                Icon { Layout.alignment: Qt.AlignVCenter; name: row.iconName; size: 18; color: row.on ? Theme.accent : Theme.dim }
                 ColumnLayout {
                     id: rowCol
                     Layout.fillWidth: true

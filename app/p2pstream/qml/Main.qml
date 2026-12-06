@@ -41,6 +41,11 @@ ApplicationWindow {
 
     readonly property bool inPlayer: backend.page === "player"
     readonly property bool isFull: win.visibility === Window.FullScreen
+    // HDR mode: mpv draws in a native window over the video, and nothing Qt draws in this window can cover it.
+    // Menus become windows of their own while it is on (else they open hidden under the video); a dialog as a window
+    // gets a system title bar, so while one is open the player leaves HDR mode instead (PlayerPage, nativeOutput)
+    readonly property int popupKind: playerLoader.item ? playerLoader.item.popupKind : Popup.Item
+    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible
 
     // The sidebar: always next to the library; next to the player when you turn it on (not in fullscreen).
     Sidebar {
@@ -49,6 +54,7 @@ ApplicationWindow {
         anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
         width: implicitWidth
         visible: !win.inPlayer || (backend.playerSidebar && !win.isFull)
+        popupKind: win.popupKind
         current: !win.inPlayer
         filter: library.filter
         onNavigate: (f) => {
