@@ -21,6 +21,7 @@ from .caster import Caster  # noqa: E402
 from .engine import Library, make_session  # noqa: E402
 from .migrate import OLD_NAME, migrate  # noqa: E402
 from .tray import Tray, logo_icon  # noqa: E402
+from . import single  # noqa: E402
 from . import mpvitem  # noqa: E402,F401  (registers the MpvVideo QML type)
 
 PKG = os.path.join(resource_dir(), "p2pstream") if hasattr(sys, "_MEIPASS") else os.path.dirname(__file__)
@@ -90,6 +91,11 @@ def main(argv: list[str] | None = None) -> int:
 
     # P2PSTREAM_PROFILE=<dir> runs with a throwaway profile (tests, screenshots).
     profile = os.environ.get("P2PSTREAM_PROFILE")
+    # Already running (with this profile)? Hand it the magnet/.torrent, or just ask it to show its window.
+    instance = single.server_name(os.path.join(profile, "data") if profile else
+                                  QStandardPaths.writableLocation(QStandardPaths.AppDataLocation))
+    if single.hand_over(instance, [a for a in argv[1:] if a.startswith("magnet:") or a.lower().endswith(".torrent")]):
+        return 0
     migrated: list[str] = []
     if profile:
         data_dir = os.path.join(profile, "data")
@@ -144,6 +150,17 @@ def main(argv: list[str] | None = None) -> int:
     if tray is not None:
         window.hiddenToTray.connect(tray.window_hidden)
     backend.showWindowRequested.connect(show_window)
+
+    def from_another_start(args: list):
+        for arg in args:
+            if arg.startswith("magnet:") or arg.lower().endswith(".torrent"):
+                backend.openSource(arg)
+                break
+        show_window()
+
+    listener = single.Listener(instance)
+    listener.received.connect(from_another_start)
+    single.hold_mutex()
 
     quitting = {"done": False}
 

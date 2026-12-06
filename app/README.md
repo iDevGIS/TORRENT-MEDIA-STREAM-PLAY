@@ -1,4 +1,4 @@
-# TORRENT-MEDIA-STREAM-PLAY app (v1.2.0)
+# TORRENT-MEDIA-STREAM-PLAY app (v1.2.1)
 
 The **P2P Stream Play** desktop app for Windows (macOS coming soon). Open a video with a magnet link or a
 `.torrent` file, watch it while it downloads, and keep sharing it with other peers from the tray.
@@ -32,6 +32,7 @@ or run `git lfs pull` afterwards. Without it the file is a small text pointer an
 pip install pyinstaller pillow
 python tools/make_icon.py                      # after changing p2pstream/qml/logo.svg (the one logo file) -> assets/p2pstream.ico
 python -m PyInstaller p2pstream.spec --noconfirm   # -> dist/TORRENT-MEDIA-STREAM-PLAY/TORRENT-MEDIA-STREAM-PLAY.exe
+python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) and the portable .zip
 ```
 
 - One folder (~284 MB, mostly libmpv 118 MB + Qt). Copy or zip **the whole `dist/TORRENT-MEDIA-STREAM-PLAY/` folder**;
@@ -60,19 +61,22 @@ python -m PyInstaller p2pstream.spec --noconfirm   # -> dist/TORRENT-MEDIA-STREA
 | `p2pstream/cast/` | No Qt. Cast to TV: `CastManager`, `dlna.py` (SSDP + SOAP), `chromecast.py` (pychromecast), `airplay.py` (pyatv, pairing) |
 | `p2pstream/caster.py` | The QObject for casting (`caster` in QML), polls `CastManager` |
 | `p2pstream/tray.py` | System tray: open, downloads folder, pause all sharing, quit |
+| `p2pstream/single.py` | One app per profile: a second start hands its magnet/`.torrent` to the running app (local socket) |
 | `p2pstream/app.py` | Entry point: forces Qt Quick onto OpenGL, loads translations, wires everything |
 | `p2pstream/qml/` | `Main`, `LibraryPage`, `LessonCard`, `Thumb`, `PlayerPage`, `SeekBar`, `Theme` (design colours), `Icons.js` |
 | `p2pstream/i18n/` | Generated `.ts`/`.qm` for en, th, ja, ko, zh, vi, id |
 | `tools/translations.py` | The translation table (edit this, then run `tools/i18n.py`) |
+| `tools/package.py` | Release files from `dist/`: the Setup (`installer.iss`, Inno Setup 6) and the portable zip |
 | `tools/seed_lesson.py` | Dev: share a test file as the first seeder and print a magnet with `x.pe=127.0.0.1:port` |
 | `tests/test_engine.py` | Offline E2E: magnet-only join, Range reads mid-download, resume after restart, mpv seeking ahead |
 | `tests/test_cast.py` | Casting against a fake DLNA TV, subtitle conversion, the no-pull (firewall) error |
+| `tests/test_single.py` | A second start hands over its magnet to the running app |
 
 Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.resume`).
 Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Stream Play`. `P2PSTREAM_PROFILE=<dir>` runs with a throwaway profile;
 `P2PSTREAM_SCREENSHOT=<png>` saves the window after `P2PSTREAM_SCREENSHOT_DELAY` ms and quits.
 
-## What the app does (1.2.0)
+## What the app does (1.2.1)
 
 - Library: paste a magnet (Enter, or "Open" pastes from the clipboard), open or drop a `.torrent`,
   cards with live status, filters, "Continue watching", right-click menu
@@ -120,5 +124,4 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
 ## Not yet (next versions)
 
 App menu bar (VLC style), settings screen (download folder, start with OS, speed limits),
-single instance + `magnet:` / `.torrent` file association, cast to TV, "Share a video" (publish your own),
-installer (Inno Setup) + code signing, macOS testing.
+"Share a video" (publish your own), code signing, macOS testing.

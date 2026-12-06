@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.2.0 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.2.1 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -21,7 +21,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
   This makes it a good fit for offices, schools and events.
 
-## Features (1.2.0)
+## Features (1.2.1)
 
 - **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
 - **VLC-style player**, built on libmpv:
@@ -73,10 +73,15 @@ a source, so the more people watch a video, the faster it reaches the next perso
 
 ## Download
 
-- **Windows 10/11 (64-bit):** get `TORRENT-MEDIA-STREAM-PLAY-1.2.0-windows-x64.zip` from the
-  [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page, unzip it anywhere and run
-  `TORRENT-MEDIA-STREAM-PLAY.exe`. Nothing is installed. The build is not code-signed yet, so Windows SmartScreen may
-  ask you to confirm (More info → Run anyway). Allow it through the firewall when asked, so peers can reach you.
+- **Windows 10/11 (64-bit):** from the [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page get
+  - `TORRENT-MEDIA-STREAM-PLAY-1.2.1-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
+    prompt), adds a Start menu shortcut and can open `.torrent` files and magnet links. Updating keeps your library,
+    and uninstalling (Settings → Apps) keeps your library and downloaded videos.
+  - or `TORRENT-MEDIA-STREAM-PLAY-1.2.1-windows-x64.zip`, the portable version: unzip it anywhere and run
+    `TORRENT-MEDIA-STREAM-PLAY.exe`, keeping it next to its `_internal` folder.
+
+  The build is not code-signed yet, so Windows SmartScreen may ask you to confirm (More info → Run anyway). Allow it
+  through the firewall when asked, so peers (and TVs you cast to) can reach you.
 - **macOS:** coming soon.
 
 ## Build from source
@@ -87,7 +92,7 @@ git clone https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY.git
 cd TORRENT-MEDIA-STREAM-PLAY/app
 pip install -r requirements.txt
 python -m p2pstream                    # run the app
-python -m pytest -q                 # offline tests: must print 13 passed
+python -m pytest -q                 # offline tests: must print 14 passed
 ```
 
 To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/README.md](app/README.md).
@@ -113,9 +118,8 @@ To build the Windows `.exe` (PyInstaller, one folder of about 284 MB), see [app/
 ## Roadmap
 
 - Publish from the app: create a torrent from your own video and start sharing it
-- Single instance, plus `magnet:` and `.torrent` file associations
 - A signed catalog: a JSON list of magnets that a publisher can update
-- **macOS build (coming soon)**, an installer, and code signing
+- **macOS build (coming soon)** and code signing
 - Web seeds and browser viewers (WebTorrent / WebRTC hybrid peers)
 
 ## Privacy and terms

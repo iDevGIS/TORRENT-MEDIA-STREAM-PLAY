@@ -21,13 +21,14 @@ It does not check for updates, report crashes or count usage.
 | Log | `…\P2P Stream Play\p2pstream.log` | When the app starts, its version, and warnings and errors. These can include file paths and video names |
 | Settings | Registry: `HKEY_CURRENT_USER\Software\P2P Stream Play\P2P Stream Play` | Theme, language, picture modes, speed limits, the downloads folder, whether closing the window keeps the app in the tray, and the pairing keys of AirPlay TVs you paired with (so they don't ask for a code again) |
 | Videos | `Videos\P2P Stream Play\` by default, or the folder you choose | The downloaded files, and any snapshots you take (`snapshot-<time>.png`) |
+| Installed app (Setup only) | `%LOCALAPPDATA%\Programs\TORRENT-MEDIA-STREAM-PLAY\` (or `Program Files` when installed for all users), a Start menu shortcut, and, if you keep that option, registry keys under `HKEY_CURRENT_USER\Software\Classes` that open `.torrent` files and magnet links with the app | The app itself. Uninstalling removes these, and only these |
 
 macOS is coming soon. On macOS the same files will be in the standard Application Support folder and preferences.
 
 Nothing is encrypted by the app; anyone with access to your user account can read these files.
 **To delete everything:** remove each video in the app (choose to delete its files), then delete the folder
 `%APPDATA%\P2P Stream Play` and the registry key `HKEY_CURRENT_USER\Software\P2P Stream Play`.
-Uninstalling or deleting the app folder alone does not remove them.
+Uninstalling or deleting the app folder alone does not remove them, so a reinstall finds your library again.
 
 ## 3. What the app can access, and when
 
@@ -35,7 +36,9 @@ Uninstalling or deleting the app folder alone does not remove them.
   the player also looks for subtitle files with a matching name in that video's folder.
 - **Clipboard:** read only when you press **Open** with the link box empty, to paste a magnet link.
   The app writes to the clipboard only when you choose **Copy magnet link**.
-- **Network:** see the next section.
+- **Network:** see the next section. While it runs, the app also listens on a local named pipe that only your
+  user account on this computer can reach: a second start of the app uses it to hand over a magnet link or
+  `.torrent` file and then exits.
 - The app does **not** use your camera, microphone, location or contacts, does not start with Windows,
   and does not run in the background after you choose **Quit**.
 
@@ -46,7 +49,7 @@ being shared (until you pause or remove it, or quit the app):
 
 - **Peers** (other computers in the same swarm) connect to you directly. They see your IP address, the video
   you are downloading or sharing, which parts of it you have, and the app's name and version
-  (for example `P2P Stream Play/1.2.0`).
+  (for example `P2P Stream Play/1.2.1`).
 - **Trackers** named in the torrent, if any, receive your IP address, your port and the video's ID (the info-hash),
   plus how much you have downloaded and uploaded.
 - **The DHT** (a shared, public directory of peers) records that your IP address has this video.

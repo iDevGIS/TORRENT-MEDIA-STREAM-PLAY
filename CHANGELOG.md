@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-06
+
+### Added
+- **Windows installer** (`…-windows-x64-setup.exe`, Inno Setup). It installs for your user only (no admin prompt),
+  adds a Start menu shortcut (and a desktop one if you tick it) and can open `.torrent` files and magnet links with
+  the app. It only becomes the default for them when no other app has claimed them. Updating closes the running app
+  first and keeps your library; uninstalling keeps your library, settings and downloaded videos.
+  The portable zip is still published. `tools/package.py` makes both.
+- **One app at a time.** Starting the app again (from the Start menu, a `.torrent` file or a magnet link in the
+  browser) brings the running window forward and opens that video there, instead of starting a second copy that
+  would share the same library and port. New test: `tests/test_single.py`.
+
 ## [1.2.0] - 2026-12-06
 
 ### Added
@@ -186,7 +198,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.0.0...v1.0.1

@@ -12,17 +12,18 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.2.0)
+## The app (`app/`, v1.2.1)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 13 passed
+python -m pytest -q              # must print 14 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
+python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
 ```
 - **UI text:** English source strings go in QML `qsTr()`. Translations for th, ja, ko, zh, vi and id live in
   `app/tools/translations.py`. Say "videos" and "peers", not "lessons", "teachers" or "students".
@@ -80,7 +81,7 @@ copy ideas across instead. `cd POC && python test_stream.py` must print `ALL TES
 ## Roadmap ideas
 - Publish from the app
 - A signed catalog (a JSON list of magnets)
-- An installer and code signing
+- Code signing
 - A macOS build
 - Browser viewers via WebTorrent (WebRTC hybrid)
 - Per-file encryption for paid content
