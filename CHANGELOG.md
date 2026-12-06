@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-06
+
 ### Changed
 - **The right-click tray menu looks like the design** (board 03b): a header with the logo and live speeds,
   an icon on every row, a tick for sharing, and Quit in red. It was the plain Windows menu before
@@ -251,7 +253,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.3.2...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.3.3...HEAD
+[1.3.3]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.2.1...v1.3.0
