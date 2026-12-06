@@ -16,6 +16,7 @@ Item {
     property var mpv
     property string mode: "spectrum"
     property bool chrome: true            // the mode picker shows with the player's controls
+    property string cover: ""             // the playing track's cover (file: URL): Ring shows it in its heart
     signal picked(string mode)
 
     readonly property var modes: [
@@ -163,9 +164,17 @@ Item {
         }
     }
 
+    // the cover's size, to crop it square; the canvas draws it from its own copy (loadImage)
+    Image { id: coverSize; visible: false; source: viz.cover; asynchronous: true }
+    onCoverChanged: {
+        if (cover) canvas.loadImage(cover)
+        canvas.requestPaint()
+    }
+
     Canvas {
         id: canvas
         anchors.fill: parent       // drawn inside margins, but the canvas covers it all (no visible edge)
+        onImageLoaded: requestPaint()
         readonly property real cw: width - 72
         readonly property real ch: height - 92
         renderTarget: Canvas.FramebufferObject
@@ -387,6 +396,20 @@ Item {
             g.addColorStop(1, "rgba(14,16,40,0.95)")
             ctx.fillStyle = g
             ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill()
+            const iw = coverSize.implicitWidth, ih = coverSize.implicitHeight
+            if (viz.cover && iw > 0 && ih > 0 && isImageLoaded(viz.cover)) {
+                // the cover in the heart, cropped square, beating with it; darker at the edge so the rim stays crisp
+                const side = Math.min(iw, ih)
+                ctx.save()
+                ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.closePath(); ctx.clip()
+                ctx.drawImage(viz.cover, (iw - side) / 2, (ih - side) / 2, side, side, cx - R, cy - R, 2 * R, 2 * R)
+                const v = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, R)
+                v.addColorStop(0, "rgba(14,16,40,0)")
+                v.addColorStop(1, "rgba(14,16,40," + (0.55 - 0.25 * viz.bass).toFixed(3) + ")")
+                ctx.fillStyle = v
+                ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R)
+                ctx.restore()
+            }
             for (const w of [[7, 0.18], [1.8, 1]]) {           // the rim: a glow, then sharp
                 ctx.lineWidth = w[0]
                 ctx.strokeStyle = viz.rampGradient(ctx, cx - R, cy - R, cx + R, cy + R, w[1])

@@ -790,7 +790,13 @@ function vizSvg(mode) {
       b += '<path d="M' + f(x0) + ' ' + f(y0) + 'L' + f(x1) + ' ' + f(y1) + '" stroke="' + col(m, 0.95) + '" stroke-width="5" stroke-linecap="round"/>'
         + '<circle cx="' + f(cx + Math.cos(a) * (R + 20 + len)) + '" cy="' + f(cy + Math.sin(a) * (R + 20 + len)) + '" r="2" fill="' + col(m, 0.8) + '"/>'; }
     b += '<radialGradient id="h"><stop offset="0" stop-color="rgba(139,92,255,.7)"/><stop offset=".7" stop-color="rgba(40,40,110,.9)"/><stop offset="1" stop-color="rgba(14,16,40,.95)"/></radialGradient>'
-      + '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="url(#h)" stroke="url(#r)" stroke-width="2"/>';
+      + '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="url(#h)"/>'
+      // the playing track's cover fills the heart (MusicVisualizer.cover), cropped round, darker at the edge
+      + '<linearGradient id="cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#5B8CFF"/><stop offset="1" stop-color="#8B5CFF"/></linearGradient>'
+      + '<radialGradient id="vg"><stop offset=".55" stop-color="rgba(14,16,40,0)"/><stop offset="1" stop-color="rgba(14,16,40,.5)"/></radialGradient>'
+      + '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="url(#cv)"/>'
+      + '<text x="' + cx + '" y="' + (cy + 78) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,.85)">[Track cover]</text>'
+      + '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="url(#vg)" stroke="url(#r)" stroke-width="2"/>';
   } else {
     const rows = 26, near = H - 30, far = 40;
     for (let j = 0; j < rows; j++) { const d = (rows - 1 - j) / (rows - 1), sc = 1 - 0.58 * d, y0 = near - (near - far) * (1 - Math.pow(1 - d, 1.6));

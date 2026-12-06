@@ -70,8 +70,9 @@ Item {
     // ---- Windows media controls (smtc.py): the flyout and the media keys show and drive what plays here
     readonly property var media: typeof mediaControls !== "undefined" ? mediaControls : null
     property string mediaKey: ""
+    property string nowCover: ""        // the playing track's cover (or the video's card picture): the Ring shows it
     function mediaTick() {
-        if (!media || !ready) return
+        if (!ready) return
         let title = cur.name || "", artist = series ? episodeLabel() : "", albumName = "", cover = cur.thumb || ""
         if (album) {
             const e = (tracksOpen ? episodeList : backend.episodes(backend.lessonId)).find((x) => x.current) || {}
@@ -80,6 +81,8 @@ Item {
             albumName = cur.name || ""
             cover = e.cover || ""
         }
+        nowCover = cover
+        if (!media) return
         const key = [title, artist, albumName, cover, album, cur.nextEpisode, cur.prevEpisode].join("
 ")
         if (key !== mediaKey) {
@@ -88,7 +91,7 @@ Item {
         }
         media.setState(!isPaused, pos, dur)
     }
-    Timer { interval: 1000; repeat: true; running: player.ready && player.media !== null; triggeredOnStart: true; onTriggered: player.mediaTick() }
+    Timer { interval: 1000; repeat: true; running: player.ready; triggeredOnStart: true; onTriggered: player.mediaTick() }
     onIsPausedChanged: mediaTick()
     Connections {
         target: player.media
@@ -472,6 +475,7 @@ Item {
                 visible: video.musicOnly && !player.casting
                 mpv: video
                 mode: backend.visualizer
+                cover: player.nowCover
                 chrome: !player.full || player.controlsShown
                 onPicked: (m) => backend.visualizer = m
             }

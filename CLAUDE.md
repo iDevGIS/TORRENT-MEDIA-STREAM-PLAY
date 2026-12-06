@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.8.2)
+## The app (`app/`, v1.8.3)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -113,7 +113,9 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   grabs took 0.2–4 s and frames dropped. Crop mode sets `screenshot-sw` + `sws-fast` (no zimg: 4K HDR ~50 ms instead
   of ~380 ms) and `MpvVideo._grabbing` keeps the GUI thread off mpv (`_prop` returns None) until the grab is done.
 - **Music visualizer** (`MusicVisualizer.qml`, setting `visualizer`, `MpvVideo.musicOnly` / `spectrumOn` / `bands`):
-  shown when there is no picture or only a cover (`albumart`/`image` track). `audio.bands_filter` is a second `af`
+  shown when there is no picture or only a cover (`albumart`/`image` track). Ring draws the playing track's cover in its heart
+  (`MusicVisualizer.cover` = `PlayerPage.nowCover`, set by `mediaTick` even without SMTC; `loadImage` + a hidden
+  `Image` for its size, cropped square). `audio.bands_filter` is a second `af`
   (`@bands`, only while shown): fold to mono, 16 double-bandpass bands, `amerge` them after the file's channels so one
   `astats` reads them as channels N+1…, then `pan` back to the file's own layout (sound unchanged). Read with the meter
   timer and the same `audio-buffer` delay. Easing runs per display frame (`FrameAnimation`; up k=28, down k=9, caps
