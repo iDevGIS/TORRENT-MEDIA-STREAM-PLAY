@@ -85,9 +85,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
       </a>
       <span style="width: 1px; height: 26px; background: {{c.line}}"></span>
       <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
-        <strong style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">[Video title]</strong>
+        <strong style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{titleText}}</strong>
         <sc-if value="{{notSeries}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: {{c.dim}}">[Channel] · [Creator]</span></sc-if>
-        <sc-if value="{{series}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: {{c.dim}}"><span style="height: 20px; padding: 0 7px; border-radius: 6px; background: {{c.accentSoft}}; color: {{c.accent}}; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center">Episode {{epNo}} of {{epCount}}</span>[Episode file name].mkv</span></sc-if>
+        <sc-if value="{{series}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: {{c.dim}}"><span style="height: 20px; padding: 0 7px; border-radius: 6px; background: {{c.accentSoft}}; color: {{c.accent}}; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center">{{epWord}} {{epNo}} of {{epCount}}</span>{{epFile}}</span></sc-if>
       </div>
       <button type="button" class="cbtn" onClick="{{toggleDrawer}}" aria-expanded="{{drawer}}" aria-label="Download details" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid {{pillLine}}; background: {{pillBg}}; color: {{c.text}}; font-size: 13px">
         <span style="width: 8px; height: 8px; border-radius: 50%; background: {{pillDot}}" aria-hidden="true"></span>
@@ -102,8 +102,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
     <div style="flex: 1; min-width: 0; position: relative; background: #000">
 
       <div style="position: absolute; left: 0; right: 0; top: 0; bottom: {{stageBottom}}px; overflow: hidden; background: #050608; display: flex; align-items: center; justify-content: center">
-        <sc-if value="{{notCasting}}" hint-placeholder-val="{{ true }}">
+        <sc-if value="{{showFrame}}" hint-placeholder-val="{{ true }}">
           <span style="font-size: 14px; color: #4D5563; letter-spacing: 1px" aria-hidden="true">[ Video frame ]</span>
+        </sc-if>
+        <sc-if value="{{musicOn}}" hint-placeholder-val="{{ false }}">
+          <div aria-label="Music visualizer" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(70,56,170,.30), rgba(70,56,170,0) 70%), linear-gradient(180deg, #07080D, #0A0C16 60%, #05060A)">
+            <img src="{{vizSrc}}" alt="" style="position: absolute; left: 36px; right: 36px; top: 64px; bottom: 28px; width: calc(100% - 72px); height: calc(100% - 92px); object-fit: contain">
+            <div role="radiogroup" aria-label="Visualizer" style="position: absolute; top: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; border-radius: 12px; background: rgba(20,25,36,.82); border: 1px solid rgba(255,255,255,.08)">
+              <sc-for list="{{vizOpts}}" as="v" hint-placeholder-count="5">
+                <button type="button" class="cbtn" role="radio" aria-checked="{{v.sel}}" onClick="{{v.pick}}" title="{{v.name}}" style="height: 28px; padding: 0 9px; border-radius: 8px; border: 1px solid {{v.line}}; background: {{v.bg}}; color: {{v.ink}}; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{v.d}}"></path></svg>
+                  <sc-if value="{{v.sel}}" hint-placeholder-val="{{ false }}"><span>{{v.name}}</span></sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </div>
         </sc-if>
         <sc-if value="{{vInfo}}" hint-placeholder-val="{{ false }}">
           <section aria-label="Video info" style="position: absolute; left: 16px; top: 16px; width: 400px; box-sizing: border-box; padding: 1px; border-radius: 18px; background: linear-gradient(90deg, rgba(34,211,238,.55), rgba(139,147,255,.18), rgba(244,114,182,.45)); z-index: 2">
@@ -463,8 +476,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
       <sc-if value="{{menuEpisodes}}" hint-placeholder-val="{{ false }}">
         <div role="dialog" aria-label="Episodes" style="position: absolute; right: 300px; bottom: 112px; width: 400px; box-sizing: border-box; padding: 8px; border-radius: 16px; background: {{k.pop}}; border: 1px solid {{k.barLine}}; color: {{k.text}}; box-shadow: 0 16px 40px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 2px">
           <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 8px">
-            <strong style="font-size: 13px">Episodes</strong>
-            <span style="font-size: 11px; color: {{k.dim}}">{{epWatched}} of {{epCount}} watched</span>
+            <strong style="font-size: 13px">{{epTitle}}</strong>
+            <span style="font-size: 11px; color: {{k.dim}}">{{epWatched}} of {{epCount}} {{epDone}}</span>
           </div>
           <div style="max-height: 360px; overflow: hidden; display: flex; flex-direction: column; gap: 2px">
           <sc-for list="{{epOpts}}" as="o" hint-placeholder-count="6">
@@ -478,7 +491,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
             </button>
           </sc-for>
           </div>
-          <p style="margin: 0; padding: 6px 10px 6px; font-size: 11px; line-height: 1.5; color: {{k.dim}}">Only the episode you watch and the next one download. Tick others in Details and files to get them too.</p>
+          <p style="margin: 0; padding: 6px 10px 6px; font-size: 11px; line-height: 1.5; color: {{k.dim}}">{{epNote}}</p>
         </div>
       </sc-if>
 
@@ -631,14 +644,86 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"menu":{"editor":"enum","options":["none","subs","audio","speed","picture","settings","cast"],"default":"none"},"size":{"editor":"enum","options":["fit","crop","fill","stretch","original"],"default":"fit"},"casting":{"editor":"enum","options":["none","living","bed","atv","atvpin"],"default":"none"},"drawer":{"editor":"boolean","default":false},"sidebar":{"editor":"boolean","default":false},"sound":{"editor":"enum","options":["ddp-atmos","dtsx","aac"],"default":"ddp-atmos"},"full":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"menu":{"editor":"enum","options":["none","subs","audio","speed","picture","settings","cast"],"default":"none"},"size":{"editor":"enum","options":["fit","crop","fill","stretch","original"],"default":"fit"},"casting":{"editor":"enum","options":["none","living","bed","atv","atvpin"],"default":"none"},"drawer":{"editor":"boolean","default":false},"sidebar":{"editor":"boolean","default":false},"sound":{"editor":"enum","options":["ddp-atmos","dtsx","aac","flac"],"default":"ddp-atmos"},"full":{"editor":"boolean","default":false},"music":{"editor":"enum","options":["none","spectrum","waveform","sine","ring","terrain"],"default":"none"},"$preview":{"width":1280,"height":800}}'>
 const LOGO_SRC = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MUEzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwRiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjJEM0VFIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNDcyQjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDNEI1RkQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QjVDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJodWIiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQTc4QkZBIiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBNzhCRkEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0E1RjNGQyIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzIyRDNFRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4OTFCMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMjUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMC40OCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjEiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2wiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2IiIHgxPSIwIiB5MT0iMCIgeDI9IjAuMyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0Y1RjNGRiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDNEI1RkQiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JpbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC4yIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC40NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnc2giIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2NvcmUiIGN4PSIwLjQiIGN5PSIwLjUiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNndykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDgiIHN0cm9rZS13aWR0aD0iNC41Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3JpbmcpIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAwIDIwMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDMyIDMyKSIvPjxjaXJjbGUgY3g9IjMyLjUzIiBjeT0iMzIiIHI9IjE3LjY1IiBmaWxsPSJ1cmwoI2h1YikiLz48cGF0aCBkPSJNMjcuNDAgMjQuMjBMNDMuNDAgMzMuODBMMjcuNDAgNDMuNDBaIiBmaWxsPSIjMDIwNjE3IiBmaWxsLW9wYWNpdHk9Ii41IiBzdHJva2U9IiMwMjA2MTciIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnY29yZSkiIHN0cm9rZT0idXJsKCNnY29yZSkiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnYikiIHN0cm9rZT0idXJsKCNnYikiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIzLjU1TDI4LjE2IDIyLjk4TDM4LjcyIDI5LjMxTDI3LjIwIDMyLjAwWiIgZmlsbD0idXJsKCNnc2gpIiBzdHJva2U9InVybCgjZ3NoKSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjcuMjAgMjIuNDBMNDMuMjAgMzIuMDBMMjcuMjAgNDEuNjBaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ3JpbSkiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSIyMi40MCIgcj0iNC4zMCIgZmlsbD0iI0E3OEJGQSIgZmlsbC1vcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSIyNy4yMCIgY3k9IjIyLjQwIiByPSIzLjQwIiBmaWxsPSJ1cmwoI25kKSIvPjxjaXJjbGUgY3g9IjI2LjE4IiBjeT0iMjEuMjEiIHI9IjEuMDkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0My4yMCIgY3k9IjMyLjAwIiByPSI0LjMwIiBmaWxsPSIjQTc4QkZBIiBmaWxsLW9wYWNpdHk9Ii4yNSIvPjxjaXJjbGUgY3g9IjQzLjIwIiBjeT0iMzIuMDAiIHI9IjMuNDAiIGZpbGw9InVybCgjbmQpIi8+PGNpcmNsZSBjeD0iNDIuMTgiIGN5PSIzMC44MSIgcj0iMS4wOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI3LjIwIiBjeT0iNDEuNjAiIHI9IjQuMzAiIGZpbGw9IiNBNzhCRkEiIGZpbGwtb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSI0MS42MCIgcj0iMy40MCIgZmlsbD0idXJsKCNuZCkiLz48Y2lyY2xlIGN4PSIyNi4xOCIgY3k9IjQwLjQxIiByPSIxLjA5IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZ2wpIi8+PHJlY3QgeD0iLjc1IiB5PSIuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+';
 // The sound panel (app: AudioMeter.qml + audio.py): system name from codec + profile, a speaker scope, a neon ribbon.
 const SOUND = {
   'ddp-atmos': { system: 'Dolby Digital Plus', extra: 'Atmos', family: 'dolby', layout: '5.1', rate: '48 kHz', bitrate: '768 kb/s', spk: ['fl', 'fr', 'fc', 'lfe', 'sl', 'sr'], labels: 'L R C LFE Ls Rs' },
   'dtsx': { system: 'DTS-HD MA', extra: 'DTS:X', family: 'dts', layout: '7.1', rate: '48 kHz', bitrate: '', spk: ['fl', 'fr', 'fc', 'lfe', 'bl', 'br', 'sl', 'sr'], labels: 'L R C LFE Lb Rb Ls Rs' },
-  'aac': { system: 'AAC', extra: '', family: 'aac', layout: 'Stereo', rate: '44.1 kHz', bitrate: '160 kb/s', spk: ['fl', 'fr'], labels: 'L R' }
+  'aac': { system: 'AAC', extra: '', family: 'aac', layout: 'Stereo', rate: '44.1 kHz', bitrate: '160 kb/s', spk: ['fl', 'fr'], labels: 'L R' },
+  'flac': { system: 'FLAC', extra: '', family: 'aac', layout: 'Stereo', rate: '96 kHz', bitrate: '3186 kb/s', spk: ['fl', 'fr'], labels: 'L R' }
 };
+// Music visualizer (app: MusicVisualizer.qml): a file with no picture shows its sound, five ways. 16 bands
+// (40 Hz to 16 kHz, audio.bands_filter) eased per frame; palette low -> high pitch: violet, blue, cyan, mint.
+const VIZ = [
+  { id: 'spectrum', name: 'Spectrum', d: 'M5 20v-7M9.5 20V6M14 20v-9M18.5 20V9M3 20h18' },
+  { id: 'waveform', name: 'Waveform', d: 'M3 12h2l1.5-4 2 9 2-12 2 14 2-10 2 6 1.5-3H21' },
+  { id: 'sine', name: 'Sine wave', d: 'M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4 5-3' },
+  { id: 'ring', name: 'Ring', d: 'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1' },
+  { id: 'terrain', name: 'Terrain', d: 'M2 19l5-8 4 5 3-4 3 3 5-6M2 15l4-5 4 4 3-5 4 3 5-5' }
+];
+function vizSvg(mode) {
+  const W = 1200, H = 560, f = (v) => v.toFixed(1);
+  const RAMP = [[0, [139, 92, 255]], [0.34, [91, 140, 255]], [0.68, [34, 211, 238]], [1, [61, 220, 132]]];
+  const col = (t, a) => { t = Math.max(0, Math.min(1, t)); let i = 0; while (i < 2 && t > RAMP[i + 1][0]) i++;
+    const A = RAMP[i], B = RAMP[i + 1], q = (t - A[0]) / (B[0] - A[0]);
+    return 'rgba(' + [0, 1, 2].map((j) => Math.round(A[1][j] + (B[1][j] - A[1][j]) * q)).join(',') + ',' + a + ')'; };
+  const band = (u, tt) => Math.max(0.04, Math.min(1, 0.62 * Math.exp(-Math.pow((u - 0.12) / 0.10, 2)) + 0.55 * Math.exp(-Math.pow((u - 0.42) / 0.12, 2))
+    + 0.42 * Math.exp(-Math.pow((u - 0.82) / 0.09, 2)) + 0.12 + 0.08 * Math.sin(u * 23 + tt)));
+  const ramp = (id, a, x0, x1) => '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + x0 + '" x2="' + x1 + '" y1="0" y2="0">'
+    + RAMP.map((r) => '<stop offset="' + r[0] + '" stop-color="' + col(r[0], 1) + '" stop-opacity="' + a + '"/>').join('') + '</linearGradient>';
+  const smooth = (pts) => { let d = 'M' + f(pts[0][0]) + ' ' + f(pts[0][1]);
+    for (let i = 1; i < pts.length - 1; i++) d += 'Q' + f(pts[i][0]) + ' ' + f(pts[i][1]) + ' ' + f((pts[i][0] + pts[i + 1][0]) / 2) + ' ' + f((pts[i][1] + pts[i + 1][1]) / 2);
+    return d + 'L' + f(pts[pts.length - 1][0]) + ' ' + f(pts[pts.length - 1][1]); };
+  let b = '<defs>' + ramp('r', 1, 0, W) + ramp('rf', 0.3, 0, W) + '</defs>';
+  if (mode === 'spectrum') {
+    const n = 32, slot = W / n, bw = slot * 0.74, base = H - 40;
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1), h = band(u, 0) * (base - 30), x = i * slot + (slot - bw) / 2;
+      b += '<linearGradient id="b' + i + '" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="' + col(u, 0.22) + '"/><stop offset=".7" stop-color="' + col(u, 0.72) + '"/><stop offset="1" stop-color="' + col(u, 1) + '"/></linearGradient>'
+        + '<rect x="' + f(x) + '" y="' + f(base - h) + '" width="' + f(bw) + '" height="' + f(h) + '" rx="4" fill="url(#b' + i + ')"/>'
+        + '<rect x="' + f(x) + '" y="' + f(base - h - 18 - 30 * Math.abs(Math.sin(i * 1.7))) + '" width="' + f(bw) + '" height="2" fill="' + col(u, 0.95) + '"/>';
+    }
+  } else if (mode === 'waveform') {
+    const n = 90, mid = H / 2; let up = [], dn = [];
+    for (let i = 0; i < n; i++) { const x = i / (n - 1) * W, e = 0.55 + 0.3 * Math.sin(i * 0.7) * Math.sin(i * 0.13 + 1);
+      up.push([x, mid - e * 220]); dn.push([x, mid + (0.75 * e + 0.1 * Math.cos(i * 1.3)) * 200]); }
+    for (const side of [up, dn]) {
+      b += '<path d="M0 ' + mid + smooth(side).replace(/^M/, 'L') + 'L' + W + ' ' + mid + 'Z" fill="url(#rf)"/>'
+        + '<path d="' + smooth(side) + '" fill="none" stroke="url(#r)" stroke-width="6" stroke-opacity=".15"/>'
+        + '<path d="' + smooth(side) + '" fill="none" stroke="url(#r)" stroke-width="1.6"/>';
+    }
+    b += '<rect x="' + (W - 3) + '" y="' + (mid - 230) + '" width="3" height="460" fill="' + col(1, 1) + '"/>';
+  } else if (mode === 'sine') {
+    const hz = H * 0.62;
+    for (let i = -12; i <= 12; i++) b += '<path d="M' + f(W / 2 + i * 12) + ' ' + hz + 'L' + f(W / 2 + i * 170) + ' ' + H + '" stroke="rgba(34,211,238,' + (0.16 - Math.abs(i) * 0.009).toFixed(3) + ')"/>';
+    for (let j = 1; j <= 10; j++) { const t = j / 10, y = hz + (H - hz) * t * t; b += '<path d="M0 ' + f(y) + 'H' + W + '" stroke="rgba(34,211,238,' + (0.03 + 0.15 * t).toFixed(3) + ')"/>'; }
+    const L = [[0.7, 1.6, 0, 0], [0.5, 3.1, 1.2, 0.5], [0.4, 5.3, 2.1, 1]], cy = hz - 60;
+    for (const [lvl, k, p, c] of L) for (const tw of [0.55, 1]) {
+      let pts = [];
+      for (let i = 0; i <= 160; i++) { const u = i / 160, x = u * k * 2 * Math.PI, fade = Math.pow(Math.sin(Math.PI * u), 2);
+        pts.push([u * W, cy + 150 * lvl * tw * fade * (0.78 * Math.sin(x + p * tw) + 0.22 * Math.sin(2.3 * x - 1.4 * p))]); }
+      b += '<path d="' + smooth(pts) + '" fill="none" stroke="' + col(c, tw === 1 ? 1 : 0.35) + '" stroke-width="' + (tw === 1 ? 2.2 : 1) + '"/>';
+    }
+    [['Bass', 0], ['Mid', 0.5], ['Treble', 1]].forEach(([t, c], i) => { b += '<circle cx="' + (W / 2 - 110 + i * 90) + '" cy="' + (H - 8) + '" r="4" fill="' + col(c, 1) + '"/><text x="' + (W / 2 - 100 + i * 90) + '" y="' + (H - 4) + '" font-family="Inter, sans-serif" font-size="12" fill="#C8CEDC">' + t + '</text>'; });
+  } else if (mode === 'ring') {
+    const cx = W / 2, cy = H / 2, R = 120;
+    for (let k = 1; k <= 3; k++) b += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + k * 55) + '" fill="none" stroke="rgba(91,140,255,' + (0.18 - k * 0.05).toFixed(2) + ')"/>';
+    for (let i = 0; i < 64; i++) { const m = i < 32 ? i / 31 : (63 - i) / 31, a = -Math.PI / 2 + (i + 0.5) / 64 * 2 * Math.PI, len = 6 + band(m, 1) * 130;
+      const x0 = cx + Math.cos(a) * (R + 10), y0 = cy + Math.sin(a) * (R + 10), x1 = cx + Math.cos(a) * (R + 10 + len), y1 = cy + Math.sin(a) * (R + 10 + len);
+      b += '<path d="M' + f(x0) + ' ' + f(y0) + 'L' + f(x1) + ' ' + f(y1) + '" stroke="' + col(m, 0.95) + '" stroke-width="5" stroke-linecap="round"/>'
+        + '<circle cx="' + f(cx + Math.cos(a) * (R + 20 + len)) + '" cy="' + f(cy + Math.sin(a) * (R + 20 + len)) + '" r="2" fill="' + col(m, 0.8) + '"/>'; }
+    b += '<radialGradient id="h"><stop offset="0" stop-color="rgba(139,92,255,.7)"/><stop offset=".7" stop-color="rgba(40,40,110,.9)"/><stop offset="1" stop-color="rgba(14,16,40,.95)"/></radialGradient>'
+      + '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="url(#h)" stroke="url(#r)" stroke-width="2"/>';
+  } else {
+    const rows = 26, near = H - 30, far = 40;
+    for (let j = 0; j < rows; j++) { const d = (rows - 1 - j) / (rows - 1), sc = 1 - 0.58 * d, y0 = near - (near - far) * (1 - Math.pow(1 - d, 1.6));
+      let pts = []; for (let i = 0; i <= 48; i++) { const u = i / 48; pts.push([W / 2 + (u - 0.5) * W * sc, y0 - band(u, j * 0.5) * 0.5 * H * sc]); }
+      b += '<path d="M' + f(pts[0][0]) + ' ' + f(y0 + 1) + smooth(pts).replace(/^M/, 'L') + 'L' + f(pts[48][0]) + ' ' + f(y0 + 1) + 'Z" fill="#080A12"/>'
+        + '<path d="' + smooth(pts) + '" fill="none" stroke="url(#r)" stroke-opacity="' + Math.pow(1 - d, 1.2).toFixed(3) + '" stroke-width="' + (d === 0 ? 2 : 1.3) + '"/>'; }
+  }
+  return svgSrc(W, H, b);
+}
 // [angle, 0 = ahead, clockwise; distance] at the ITU-R BS.775 angles, like AudioMeter.qml. The sub stands beside the screen.
 // ITU-R BS.775 angles (0 = the screen, clockwise), as in AudioMeter.qml
 // Picture size (app: video.fit_options / MpvVideo.fitMode, key Z). "Crop bars" zooms the black bars burned into the video away.
@@ -839,7 +924,9 @@ class Component extends DCLogic {
     // the bar narrows with the sidebar and the drawer open: the panel drops the wave, then the text, then the
     // picture (like the app: AudioMeter.qml); the picture takes ~170 px when it shows
     const barW = 1280 - (side ? 248 : 0) - (drawer && !full ? 340 : 0) - 790;
-    const showVid = barW >= 360;
+    const music = this.get('music', 'music', 'none');
+    const musicOn = music !== 'none' && !casting;
+    const showVid = barW >= 360 && music === 'none';
     const panelW = barW - (showVid ? 170 : 0);
     const dlOn = s.dlOn !== false, shareAll = s.shareAll !== false;
     const tv = TVS.find((t) => t.id === (castPin ? 'atv' : castId));
@@ -975,6 +1062,18 @@ class Component extends DCLogic {
       showBigPlay: !s.playing && !buffering && menu === 'none' && !casting && !(series && this.get('upNext', 'upnext', false)),
       casting, notCasting: !casting,
       series, notSeries: !series,
+      titleText: musicOn ? '[Album title]' : '[Video title]',
+      musicOn, showFrame: !casting && !musicOn,
+      vizSrc: musicOn ? vizSvg(music) : '',
+      vizOpts: VIZ.map((v) => ({ ...v, sel: v.id === music, bg: v.id === music ? 'rgba(92,99,230,.28)' : 'transparent',
+        line: v.id === music ? 'rgba(140,148,255,.55)' : 'transparent', ink: v.id === music ? '#E4E6FF' : '#9CA4B3',
+        pick: () => this.setState({ music: v.id }) })),
+      epWord: music !== 'none' ? 'Track' : 'Episode',
+      epFile: music !== 'none' ? '[Track file name].flac' : '[Episode file name].mkv',
+      epTitle: music !== 'none' ? 'Tracks' : 'Episodes',
+      epDone: music !== 'none' ? 'played' : 'watched',
+      epNote: music !== 'none' ? 'Only the track you play and the next one download. Tick others in Details and files to get them too.'
+        : 'Only the episode you watch and the next one download. Tick others in Details and files to get them too.',
       epNo: epCur, epCount: 12, epNextNo: epCur + 1, epWatched: 2,
       menuEpisodes: menu === 'episodes',
       bEpisodes: menu === 'episodes' ? k.hi : 'transparent',
@@ -985,11 +1084,11 @@ class Component extends DCLogic {
       epOpts: EPS.map((e) => {
         const cur = e.no === epCur;
         return {
-          sel: cur, badge: cur ? '▶' : String(e.no), name: '[Episode ' + e.no + ' file name].mkv',
+          sel: cur, badge: cur ? '▶' : String(e.no), name: music !== 'none' ? '[Track ' + e.no + ' file name].flac' : '[Episode ' + e.no + ' file name].mkv',
           bg: cur ? k.hi : 'transparent', tile: cur ? k.accentSoft : k.hi, ink: cur ? k.accent : k.text,
           weight: cur ? 600 : 400,
           showBar: !!e.watch, watchPct: e.watch || 0,
-          note: cur ? 'Playing' : e.watched ? 'Watched' : e.done ? e.done + '%' : e.size,
+          note: cur ? 'Playing' : e.watched ? (music !== 'none' ? 'Played' : 'Watched') : e.done ? e.done + '%' : e.size,
           noteInk: cur ? k.accent : e.watched ? (theme === 'dark' ? '#5FD39A' : '#1E9E5A') : k.dim,
           pick: () => this.setState({ ep: e.no, menu: 'none', pos: 0, playing: true })
         };
@@ -1022,7 +1121,7 @@ class Component extends DCLogic {
       bSpeed: menu === 'speed' ? k.hi : 'transparent',
       bSettings: menu === 'settings' ? k.hi : 'transparent',
       subIconInk: s.sub === 'off' ? k.dim : k.accent,
-      showSub: s.sub !== 'off' && !casting && !(series && this.get('upNext', 'upnext', false)),
+      showSub: s.sub !== 'off' && !casting && !musicOn && !(series && this.get('upNext', 'upnext', false)),
       subText: subTexts[s.sub] || '',
       subPx, subBg: s.subBox ? 'rgba(0,0,0,.62)' : 'transparent',
       subBox: s.subBox,

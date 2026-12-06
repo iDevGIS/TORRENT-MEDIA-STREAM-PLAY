@@ -88,6 +88,10 @@ a source, so the more people watch a video, the faster it reaches the next perso
 <td width="50%" valign="top"><img src="docs/screenshots/cast.jpg" alt="Cast to TV"><br><b>Cast to TV.</b> Finds DLNA TVs, Chromecast and AirPlay on your Wi-Fi. The TV pulls the video from your computer, and the player becomes its remote.</td>
 <td width="50%" valign="top"><img src="docs/screenshots/light-th.png" alt="7 languages, light and dark"><br><b>7 languages, light and dark.</b> Here in Thai with the light theme. It follows your system's language and theme until you pick one.</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/music.jpg" alt="Music visualizer"><br><b>Music visualizer.</b> Music doesn't play over a black screen: the sound is drawn live as Spectrum, Waveform, Sine wave, Ring or Terrain, in step with what you hear. Pick one at the top; the player remembers it.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/tracks.jpg" alt="Album tracks"><br><b>Albums play as tracks.</b> A torrent of music starts at track 1 and goes straight on to the next one. Pick any track from Tracks (<kbd>E</kbd>); only the one you play and the next one download.</td>
+</tr>
 </table>
 
 <sub>Videos in the screenshots: *Tears of Steel* and the *Sintel* and *Big Buck Bunny* trailers, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shared to the app over a local test swarm. The subtitle text is ours.</sub>

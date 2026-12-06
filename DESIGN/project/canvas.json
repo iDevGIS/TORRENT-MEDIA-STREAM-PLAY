@@ -600,6 +600,22 @@
    "h": 800,
    "title": "02o Picture menu · picture size tiles (Z) · crop black bars · upscaling · HDR and RTX · dark",
    "is_interactive": true
+  },
+  "PlayerMusic.dc.html": {
+   "x": 28600,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "02p Music · a file with no picture shows its sound (Spectrum, Waveform, Sine wave, Ring, Terrain) · album tracks",
+   "is_interactive": true
+  },
+  "PlayerMusicDark.dc.html": {
+   "x": 28600,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "02p Music · Terrain · Tracks list · dark",
+   "is_interactive": true
   }
  },
  "order": [
@@ -670,7 +686,9 @@
   "PlayerVideoInfo.dc.html",
   "PlayerVideoInfoDark.dc.html",
   "PlayerVideoInfoRtx.dc.html",
-  "PlayerPicture.dc.html"
+  "PlayerPicture.dc.html",
+  "PlayerMusic.dc.html",
+  "PlayerMusicDark.dc.html"
  ],
  "notes": {
   "rowL": {
@@ -678,14 +696,14 @@
    "y": -260,
    "text": "LIGHT — P2P Stream Play desktop · Phase 1 (Draft 2)",
    "kind": "title1",
-   "maxW": 25760
+   "maxW": 29880
   },
   "rowD": {
    "x": 0,
    "y": 940,
    "text": "DARK — P2P Stream Play desktop · Phase 1 (Draft 2)",
    "kind": "title1",
-   "maxW": 25760
+   "maxW": 29880
   },
   "rowC": {
    "x": 0,
