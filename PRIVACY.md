@@ -22,6 +22,7 @@ It does not report crashes or count usage. From version 1.4.0 it checks GitHub f
 | Log | `…\P2P Stream Play\p2pstream.log` | When the app starts, its version, and warnings and errors. These can include file paths and video names |
 | Settings | Registry: `HKEY_CURRENT_USER\Software\P2P Stream Play\P2P Stream Play` | Theme, language, picture modes, the equalizer and picture adjustments, speed limits, the downloads folder and its space limit, whether closing the window keeps the app in the tray, whether to check for updates (with when it last checked, the last version it told you about and the version that ran last, for "What's new"), and the pairing keys of AirPlay TVs you paired with (so they don't ask for a code again) |
 | Updates | `…\P2P Stream Play\updates\` and `…\P2P Stream Play\update-setup.log` | The Setup file of a new version while it downloads and until it is installed (deleted at the next start), and the log Setup wrote during the last update (file paths and what it installed) |
+| Shader cache | `%LOCALAPPDATA%\P2P Stream Play\P2P Stream Play\cache\shaders\` | Graphics shaders the video player compiled for your graphics card, so the next video starts sooner. Nothing about your videos. Safe to delete |
 | Videos | `Videos\P2P Stream Play\` by default, or the folder you choose | The downloaded files, and any snapshots you take (`snapshot-<time>.png`) |
 | Installed app (Setup only) | `%LOCALAPPDATA%\Programs\TORRENT-MEDIA-STREAM-PLAY\` (or `Program Files` when installed for all users), a Start menu shortcut, and, if you keep that option, registry keys under `HKEY_CURRENT_USER\Software\Classes` that open `.torrent` files and magnet links with the app | The app itself. Uninstalling removes these, and only these |
 
@@ -29,7 +30,7 @@ macOS is coming soon. On macOS the same files will be in the standard Applicatio
 
 Nothing is encrypted by the app; anyone with access to your user account can read these files.
 **To delete everything:** remove each video in the app (choose to delete its files), then delete the folder
-`%APPDATA%\P2P Stream Play` and the registry key `HKEY_CURRENT_USER\Software\P2P Stream Play`.
+`%APPDATA%\P2P Stream Play`, the shader cache `%LOCALAPPDATA%\P2P Stream Play`, and the registry key `HKEY_CURRENT_USER\Software\P2P Stream Play`.
 Uninstalling or deleting the app folder alone does not remove them, so a reinstall finds your library again.
 
 ## 3. What the app can access, and when

@@ -111,6 +111,13 @@ def main(argv: list[str] | None = None) -> int:
         download_dir = str(settings.value("downloadDir", "")) or os.path.join(videos, APP_NAME)
     os.makedirs(data_dir, exist_ok=True)
     _start_log(os.path.join(data_dir, "p2pstream.log"))
+    # compiled shaders (GPU-specific, safe to delete): the local cache folder, not the roaming data one
+    mpvitem.SHADER_CACHE = (os.path.join(profile, "cache", "shaders") if profile else
+                            os.path.join(QStandardPaths.writableLocation(QStandardPaths.CacheLocation), "shaders"))
+    try:
+        os.makedirs(mpvitem.SHADER_CACHE, exist_ok=True)
+    except OSError:
+        mpvitem.SHADER_CACHE = ""
     if not profile and migrated:
         logging.getLogger("p2pstream").info("migrated from %s: %s", OLD_NAME, "; ".join(migrated))
 

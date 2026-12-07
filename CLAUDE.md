@@ -153,6 +153,18 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
     colours), the render API with a software grab (swscale for SDR; zimg for HDR, since swscale keeps PQ/BT.2020
     and the card came out grey). The streamer's `serve_forever` polls every 0.05 s: `shutdown()` waited up to 0.5 s.
   - HDR mode's menus (`Popup.Window`) take ~80 ms the first time only (the window is made), then ~6 ms.
+  - **Opening a video: the GUI thread never waits on mpv's core.** While a file opens (most of all as HDR mode's
+    gpu-next/d3d11 output starts), every synchronous read or set waits for the core: the window froze ~0.9 s in
+    3 stalls. `_update_audio_info` / `_update_video_info` read `MpvVideo._obs` (the last observed values, so add a
+    property to the observe list rather than `_prop()` it). `loadfile`, `pause` and `af` go out with
+    `command_async`; a failed `af` comes back as `__af_failed`. Observers and callbacks check `_dead` and catch
+    `RuntimeError`: mpv reports while the item is deleted. Now one ~0.3 s stall is left: Qt building the page, and
+    the render thread creating `MpvRenderContext` (~0.1 s, still needed because dialogs switch HDR mode off).
+    Find stalls by sampling the GUI thread's stack (`sys._current_frames()`) from a watchdog thread; cProfile
+    misses native waits. Poll mpv from that thread too, never from a GUI timer.
+  - **Shader cache** (`mpvitem.SHADER_CACHE`, set by `app.py`): `gpu-shader-cache-dir` = the local
+    `CacheLocation/shaders` (profile: `<profile>/cache/shaders`). libmpv has no default and compiled again for every
+    video: HDR mode's first frame took ~0.79 s, ~0.38 s with the cache (standalone); ~0.98 → ~0.82 s in the app.
 - **Effects panel** (`EffectsPanel.qml`, one page, no tabs: `tab` sound = Equalizer… in the Audio menu / Ctrl+E, picture =
   Adjust picture… in the Picture quality menu; settings `eqOn` / `eqGains` / `pictureAdjust`): the equalizer is
   `audio.eq_filter`, the **first** `af` (the meter and visualizer hear what you hear): a `volume` preamp (−the biggest

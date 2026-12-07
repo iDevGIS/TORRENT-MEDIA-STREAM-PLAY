@@ -136,6 +136,10 @@ class _Renderer(QQuickFramebufferObject.Renderer):
 GRAB_OPTS = {"screenshot-sw": True, "sws-allow-zimg": False, "sws-fast": True}
 
 
+# Where mpv keeps the shaders it compiled (app.py sets it). Without it libmpv compiled them again for every video:
+# HDR mode's first frame took ~0.79 s, ~0.38 s with the cache.
+SHADER_CACHE = ""
+
 _closing: list[threading.Thread] = []      # players being terminated in the background (MpvVideo.release)
 
 
@@ -214,6 +218,9 @@ class MpvVideo(QQuickFramebufferObject):
         self._scaler_defaults: dict = {}
         self._audio_info: dict = {}
         self._video_info: dict = {}
+        # The last value mpv sent for each observed property. The GUI thread reads these, not mpv: a read waits for
+        # mpv's core, and while a file opens (most of all as HDR mode's output starts) that froze the app ~0.25 s.
+        self._obs: dict = {}
         self._levels: list[float] = []
         self._level = 0.0
         self._meter_on = False
@@ -287,6 +294,7 @@ class MpvVideo(QQuickFramebufferObject):
             input_vo_keyboard=False,
             osc=False,
             ytdl=False,
+            gpu_shader_cache_dir=SHADER_CACHE,
             log_handler=_log if os.environ.get("P2PSTREAM_MPV_LOG") else None,
             loglevel=os.environ.get("P2PSTREAM_MPV_LOG") or "warn",
         )
@@ -312,7 +320,7 @@ class MpvVideo(QQuickFramebufferObject):
         for name in ("pause", "time-pos", "duration", "volume", "mute", "speed",
                      "paused-for-cache", "track-list", "sub-delay", "audio-delay",
                      "eof-reached", "audio-params", "current-tracks/audio",
-                     "video-params", "current-tracks/video", "audio-device-list"):
+                     "video-params", "current-tracks/video", "audio-device-list", "audio-bitrate"):
             self._player.observe_property(name, self._make_observer(name))
 
         @self._player.event_callback("file-loaded")
@@ -345,7 +353,12 @@ class MpvVideo(QQuickFramebufferObject):
                 if self._early is not None:      # the item is not built yet: see __init__
                     self._early.append((name, value))
                     return
-            self._propChanged.emit(name, value)
+            if self._dead:          # shutting down: mpv may still report while the item is being deleted
+                return
+            try:
+                self._propChanged.emit(name, value)
+            except RuntimeError:    # the item is already gone
+                pass
         _KEEP.append(cb)
         return cb
 
@@ -354,6 +367,7 @@ class MpvVideo(QQuickFramebufferObject):
 
     @Slot(str, object)
     def _apply_prop(self, name, value):
+        self._obs[name] = value
         if name == "pause":
             self._paused = bool(value); self.pausedChanged.emit()
         elif name == "time-pos":
@@ -382,6 +396,9 @@ class MpvVideo(QQuickFramebufferObject):
             self.tracksChanged.emit()
         elif name in ("audio-params", "current-tracks/audio"):
             self._update_audio_info()
+        elif name == "audio-bitrate":       # often unknown when the track starts: fill it in once
+            if value and self._audio_info and not self._audio_info.get("bitrate"):
+                self._update_audio_info()
         elif name == "audio-device-list":         # a device plugged in or out (mpv watches for that)
             self._audio_devices = audio.output_devices(value)
             self._apply_audio_device()
@@ -400,6 +417,9 @@ class MpvVideo(QQuickFramebufferObject):
                 self._crop.reset()
                 self._move_view(video.FULL, animate=False)
             self.fileLoaded.emit()
+        elif name == "__af_failed":
+            if self._af == value:       # mpv kept the chain it had: try again on the next change
+                self._af = None
         elif name == "__error":
             self.errorOccurred.emit(value)
 
@@ -413,21 +433,18 @@ class MpvVideo(QQuickFramebufferObject):
             return None
 
     def _update_audio_info(self):
-        if self._grabbing:      # _prop reads nothing now: try again when the grab is done
-            QTimer.singleShot(150, self._update_audio_info)
-            return
-        params = self._prop("audio-params")
-        track = self._prop("current-tracks/audio")
+        params = self._obs.get("audio-params")
+        track = self._obs.get("current-tracks/audio")
         if not isinstance(params, dict) or not isinstance(track, dict):
             info = {}
             self._ch_layout = ("", 0)
         else:
-            info = audio.describe(track.get("codec") or self._prop("audio-codec-name") or "",
+            info = audio.describe(track.get("codec") or "",
                                   track.get("codec-profile") or "",
                                   params.get("channels") or track.get("demux-channels") or "",
                                   int(params.get("channel-count") or 0),
                                   int(track.get("demux-samplerate") or params.get("samplerate") or 0),
-                                  float(self._prop("audio-bitrate") or 0))
+                                  float(self._obs.get("audio-bitrate") or 0))
             self._ch_layout = (str(params.get("channels") or ""), int(params.get("channel-count") or 0))
         if info != self._audio_info:
             self._audio_info = info
@@ -437,11 +454,8 @@ class MpvVideo(QQuickFramebufferObject):
 
     # -- picture: what the video is (video.py) and how it is being shown -----------
     def _update_video_info(self):
-        if self._grabbing:
-            QTimer.singleShot(150, self._update_video_info)
-            return
-        track = self._prop("current-tracks/video")
-        params = self._prop("video-params")
+        track = self._obs.get("current-tracks/video")
+        params = self._obs.get("video-params")
         info = video.describe(track if isinstance(track, dict) else {}, params if isinstance(params, dict) else {})
         cover = isinstance(track, dict) and bool(track.get("albumart") or track.get("image"))
         music = (not info or cover) and self._has_sound()
@@ -457,7 +471,7 @@ class MpvVideo(QQuickFramebufferObject):
 
     def _has_sound(self):
         """A file is open and has sound (before that there is no picture yet either: not music)."""
-        return bool(self._audio_info) or bool(self._prop("current-tracks/audio"))
+        return bool(self._audio_info) or bool(self._obs.get("current-tracks/audio"))
 
     def _get_music(self):
         return self._music
@@ -652,11 +666,21 @@ class MpvVideo(QQuickFramebufferObject):
         af = ",".join(c for c in chain if c)
         if af == self._af:
             return
+        # async: setting af rebuilds mpv's sound chain and waited for the core (~0.3 s as a file opened)
+        self._af = af
+
+        def done(error, _result):       # on mpv's event thread
+            if error and not self._dead:    # a filter this ffmpeg lacks: keep playing without it
+                log.warning("audio filter %s failed: %s", af, error)
+                try:
+                    self._propChanged.emit("__af_failed", af)
+                except RuntimeError:        # the item is already gone
+                    pass
+
         try:
-            self._player["af"] = af
-            self._af = af
-        except Exception as e:       # a filter this ffmpeg lacks: keep playing without it
-            log.warning("audio filter %s failed: %s", af, e)
+            self._player.command_async("set", "af", af, callback=done)
+        except Exception as e:
+            done(e, None)
 
     def _get_leveling(self):
         return self._leveling
@@ -971,8 +995,9 @@ class MpvVideo(QQuickFramebufferObject):
         if self._player is None or self._render_ctx is None:
             return
         if self._source:
-            self._player.loadfile(self._source, "replace")
-            self._player.pause = False
+            # async: a plain command waits for mpv's core, which may still be busy starting HDR mode's output
+            self._player.command_async("loadfile", self._source, "replace")
+            self._player.command_async("set", "pause", "no")
 
     # -- properties ----------------------------------------------------------
     def _get_source(self):

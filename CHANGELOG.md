@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **Videos open faster, most of all in HDR mode.** The window no longer freezes while a video starts: in HDR mode
+  it used to stop for about 0.9 s in all, and now for about 0.3 s. The player stops waiting on mpv for things it
+  already knows, and it starts the file and sets the sound filters without waiting for them to finish.
+- **The first picture comes sooner.** mpv now keeps the shaders it compiles in the app's cache folder, so it
+  doesn't compile them again for every video. In HDR mode the first frame appears about 0.16 s sooner.
+
 ## [1.8.5] - 2026-12-07
 
 ### Added
