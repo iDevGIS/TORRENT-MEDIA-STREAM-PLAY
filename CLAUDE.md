@@ -30,6 +30,9 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   `python tools/zh_tw_draft.py` drafts its rows for new strings from the zh column (Windows `LCMapStringEx` +
   a Taiwan word list); check them before pasting. Say "videos" and "peers", not "lessons", "teachers" or "students".
 - **Tests** use ports 46893–46898. Keep dev seeders such as `tools/seed_lesson.py` on port 6893, away from them.
+  `app/pytest.ini` turns pytest's **faulthandler off**. mpv's Lua scripts raise and then catch LuaJIT SEH exceptions
+  (`0xe24c4a02`), and faulthandler dumps every running thread on each one. That dump killed about 1 run in 10 with an
+  access violation in a random place. Don't turn it back on to chase a crash: use `python -X faulthandler` once instead.
 - **Names:** `APP_NAME` / `ORG_NAME` ("P2P Stream Play") name the data, settings and downloads folders.
   Changing them needs a migration like `p2pstream/migrate.py`, which moved installs from the first name, "P2P Edu".
   That old name survives only in `POC/` and in code names such as `Lesson`.
