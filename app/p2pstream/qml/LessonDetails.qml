@@ -320,6 +320,13 @@ Dialog {
                       : dlg.lesson.progress >= 1 ? qsTr("Pause sharing") : qsTr("Pause download")
                 onClicked: backend.setPaused(dlg.lessonId, dlg.lesson.state !== "paused")
             }
+            AppButton {
+                id: limitBtn
+                kind: "soft"; compact: true; iconName: "speed"
+                text: qsTr("Speed limits")
+                ink: dlg.lesson && ((dlg.lesson.down_limit || 0) > 0 || (dlg.lesson.up_limit || 0) > 0) ? Theme.accent : Theme.text
+                onClicked: detailLimits.popup(limitBtn, 0, limitBtn.height + 6)
+            }
             Item { Layout.fillWidth: true }
             AppButton {
                 id: removeBtn
@@ -329,6 +336,8 @@ Dialog {
             }
         }
     }
+
+    VideoLimitMenu { id: detailLimits; objectName: "detailLimits"; lesson: dlg.lesson }
 
     StyledMenu {
         id: removeMenu

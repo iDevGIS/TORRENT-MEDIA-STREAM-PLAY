@@ -441,4 +441,9 @@ ZH_TW = {
     'Forward 10 s': '前進 10 秒',
     'Back to the app': '返回應用程式',
     'Picture in picture': '子母畫面',
+    'Limits for this video': '此影片的限速',
+    'Download limit for this video': '此影片的下載限速',
+    'Upload limit for this video': '此影片的上傳限速',
+    'Same as all videos': '與所有影片相同',
+    'This video’s limit also holds back computers on your local network. It can’t make the video faster than the limit for all videos.': '此影片的限速對同一區域網路中的電腦也有效，但不能讓它快於所有影片的限速。',
 }

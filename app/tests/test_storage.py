@@ -67,3 +67,36 @@ def test_move_to_another_folder(tmp_path, teacher):
     assert not os.path.exists(os.path.join(old, "Clip.mp4"))
     assert lib.download_dir == str(new)
     lib.shutdown()
+
+
+def test_one_video_has_its_own_speed_limit(tmp_path, teacher):
+    """A video's own limit holds it back, LAN peers included (the limits for all videos skip those); 0 sets it
+    back to the limits for all videos. It is kept in library.json."""
+    import json
+    import time
+
+    src = tmp_path / "teacher" / "Lecture.mp4"
+    src.parent.mkdir(parents=True)
+    src.write_bytes(os.urandom(6 * MB + 5))
+    magnet = teacher(str(src))
+    lib = student_library(tmp_path, limit=0)          # no limit for all videos, LAN speed
+    lesson, _ = lib.add(magnet)
+    lib.set_lesson_limits(lesson.id, 256 * 1024, 128 * 1024)
+    h = lib.handles[lesson.id]
+    assert h.download_limit() == 256 * 1024 and h.upload_limit() == 128 * 1024
+    rec = json.load(open(lib.index_path, encoding="utf-8"))["lessons"][0]
+    assert (rec["down_limit"], rec["up_limit"]) == (256 * 1024, 128 * 1024)
+    assert lib.status(lesson.id)["down_limit"] == 256 * 1024
+
+    h.connect_peer(("127.0.0.1", TEACHER_PORT))
+    wait(lambda: (lib.poll(), h.status().total_done > 0)[1], 30, "the first bytes")
+    t0, d0 = time.monotonic(), h.status().total_done
+    time.sleep(3)
+    rate = (h.status().total_done - d0) / (time.monotonic() - t0)
+    assert rate < 256 * 1024 * 1.6, rate                 # held back (a LAN peer is never held by the overall limit)
+    assert not h.status().is_seeding
+
+    lib.set_lesson_limits(lesson.id, 0, 0)               # back to the limits for all videos: none here
+    assert h.download_limit() <= 0 and h.upload_limit() <= 0
+    wait(lambda: (lib.poll(), h.status().is_seeding)[1], 20, "the rest at LAN speed")
+    lib.shutdown()

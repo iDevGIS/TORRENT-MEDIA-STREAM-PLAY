@@ -81,6 +81,9 @@ class Lesson:
     episode: int = -1           # file index of the current episode (-1: the default pick)
     episodes: dict = field(default_factory=dict)   # "<file index>" -> {"p": seconds, "d": duration, "w": watched}
     wanted: list = field(default_factory=list)     # other episodes ticked to download in the background
+    # this video's own speed limits, bytes/s; 0 = only the limits for all videos (set_rate_limits) apply
+    down_limit: int = 0
+    up_limit: int = 0
 
     def record(self) -> dict:
         return asdict(self)
@@ -197,6 +200,7 @@ class Library:
         h = self.ses.add_torrent(atp)
         self.lessons[lesson.id] = lesson
         self.handles[lesson.id] = h
+        self._apply_lesson_limits(lesson, h)
         return h
 
     def add(self, src: str) -> tuple[Lesson, bool]:
@@ -750,6 +754,23 @@ class Library:
                 if h.is_valid() and not h.status().flags & lt.torrent_flags.paused:
                     h.pause()
                     h.resume()
+
+    def set_lesson_limits(self, lid: str, down: int, up: int) -> None:
+        """One video's own limits (bytes/s, 0 = back to the limits for all videos). libtorrent counts them inside
+        the session's: a video can be held below the limit for all videos, never above it."""
+        lesson = self.lessons.get(lid)
+        if lesson is None:
+            return
+        lesson.down_limit, lesson.up_limit = max(0, int(down)), max(0, int(up))
+        h = self.handles.get(lid)
+        if h is not None and h.is_valid():
+            self._apply_lesson_limits(lesson, h)
+        self.save_index()
+
+    @staticmethod
+    def _apply_lesson_limits(lesson: Lesson, h: lt.torrent_handle) -> None:
+        h.set_download_limit(lesson.down_limit if lesson.down_limit > 0 else -1)      # -1: no limit of its own
+        h.set_upload_limit(lesson.up_limit if lesson.up_limit > 0 else -1)
 
     def rate_limits(self) -> tuple[int, int]:
         s = self.ses.get_settings()

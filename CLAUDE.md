@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 45 passed
+python -m pytest -q              # must print 46 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -69,6 +69,11 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   unchoke slots. "Don't upload" sets `unchoke_slots_limit` and `allowed_fast_set_size` to 0 and turns off the local
   peer class's `ignore_unchoke_slots` (`session.set_upload_off`). Peers choked that way are never unchoked again,
   so switching it off pauses and resumes each torrent to reconnect them.
+- **Per-video speed limits** (`Lesson.down_limit` / `up_limit`, 0 = follow the global ones, `Library.set_lesson_limits`,
+  `VideoLimitMenu.qml`): libtorrent's per-torrent limits work *inside* the session's limits, so a video can only be
+  slower than the global limit, never faster. They do throttle LAN peers, which the global limit skips. The menu is its
+  own file with fixed step lists: a `Repeater` in a `Menu` whose model changes after it is built appends its rows at
+  the end (the Upload header landed at the bottom).
 - **Storage limit** (`Library.storage_limit`, setting `storageLimit`, 0 = no limit) counts `total_done` of every
   torrent. At the limit, downloading torrents are paused and kept in `full_paused` (state "full"); finished ones
   keep seeding. A new folder (`set_download_dir`, setting `downloadDir`) uses `move_storage` and updates

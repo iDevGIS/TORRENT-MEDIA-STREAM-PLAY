@@ -65,7 +65,7 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | `p2pstream/tray.py` | System tray: open, downloads folder, pause all sharing, quit |
 | `p2pstream/single.py` | One app per profile: a second start hands its magnet/`.torrent` to the running app (local socket) |
 | `p2pstream/app.py` | Entry point: forces Qt Quick onto OpenGL, loads translations, wires everything |
-| `p2pstream/qml/` | `Main`, `Sidebar`, `LibraryPage`, `LessonCard`, `Thumb`, `PlayerPage`, `SeekBar`, `AudioMeter` (the sound panel, with `VideoBadge` for the picture), `VideoInfoPanel` (V), `LimitMenu`, `AboutDialog` (+ `team/` photos), `Theme` (design colours), `Icons.js` |
+| `p2pstream/qml/` | `Main`, `Sidebar`, `LibraryPage`, `LessonCard`, `Thumb`, `PlayerPage`, `SeekBar`, `AudioMeter` (the sound panel, with `VideoBadge` for the picture), `VideoInfoPanel` (V), `LimitMenu`, `VideoLimitMenu`, `AboutDialog` (+ `team/` photos), `Theme` (design colours), `Icons.js` |
 | `p2pstream/i18n/` | Generated `.ts`/`.qm` for en, th, ja, ko, zh, zh_TW, vi, id |
 | `tools/translations.py` | The translation table (edit this, then run `tools/i18n.py`) |
 | `tools/package.py` | Release files from `dist/`: the Setup (`installer.iss`, Inno Setup 6) and the portable zip |
@@ -117,6 +117,8 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   settings. LAN peers are not limited (libtorrent's local peer class). "Don't upload" (upLimit -1) keeps every
   peer choked, LAN included: no unchoke slots, no allowed-fast pieces, and the local peer class stops ignoring
   the slot count. Turning it off reconnects the torrents, since libtorrent never unchokes those peers again.
+- Per-video limits (`VideoLimitMenu`, details dialog and the player's drawer): `Lesson.down_limit` / `up_limit`
+  in library.json (0 = follow the global limits), applied with `set_download_limit` / `set_upload_limit`.
 - Cast to TV (`C`): DLNA, Chromecast and AirPlay (one-time PIN pairing). The player is the remote; "Stop casting
   and play here" carries on locally from the TV's position. Subtitles: a picked external SRT/VTT goes along to
   Chromecast (as WebVTT) and DLNA (SRT, `sec:CaptionInfoEx` for Samsung); none over AirPlay.

@@ -1251,6 +1251,39 @@ Item {
                         Icon { name: "chevron"; size: 14; color: Theme.dim }
                     }
                 }
+                // this video's own limits (0 = the same as all videos)
+                AbstractButton {
+                    id: videoLimitsBtn
+                    readonly property bool own: (player.cur.down_limit || 0) > 0 || (player.cur.up_limit || 0) > 0
+                    function short(v) { return v > 0 ? Theme.rate(v) : qsTr("Same as all videos") }
+                    Layout.fillWidth: true
+                    implicitHeight: videoLimitsRow.implicitHeight + 22
+                    hoverEnabled: true
+                    onClicked: videoLimits.popup(videoLimitsBtn, 0, videoLimitsBtn.height + 6)
+                    background: Rectangle {
+                        radius: 12
+                        color: videoLimitsBtn.hovered ? Theme.card2 : Theme.bg
+                        border.width: 1; border.color: videoLimitsBtn.hovered ? Theme.accent : Theme.line
+                    }
+                    contentItem: RowLayout {
+                        id: videoLimitsRow
+                        spacing: 10
+                        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 12; rightMargin: 12 }
+                        Icon { name: "speed"; size: 16; color: videoLimitsBtn.own ? Theme.accent : Theme.dim }
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 2
+                            Text { text: qsTr("Limits for this video"); font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text }
+                            Text {
+                                Layout.fillWidth: true
+                                text: "↓ " + videoLimitsBtn.short(player.cur.down_limit || 0) + "    ↑ " + videoLimitsBtn.short(player.cur.up_limit || 0)
+                                elide: Text.ElideRight
+                                font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
+                            }
+                        }
+                        Icon { name: "chevron"; size: 14; color: Theme.dim }
+                    }
+                }
                 AppButton { kind: "soft"; compact: true; iconName: "folder"; text: qsTr("Open folder"); onClicked: backend.openFolder(backend.lessonId) }
             }
         }
@@ -1258,6 +1291,7 @@ Item {
 
     // ------------------------------------------------------------------ menus
     LimitMenu { id: playerLimits }
+    VideoLimitMenu { id: videoLimits; lesson: player.cur && player.cur.id ? player.cur : null }
 
     // A switch with a title and a line of explanation (the drawer's transfer controls)
     component ControlRow: AbstractButton {

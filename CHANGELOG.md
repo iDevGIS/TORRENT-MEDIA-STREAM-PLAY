@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Speed limits for one video.** Set a download and an upload limit for a single video from its details dialog
+  (Speed limits) or from the player's download panel (Limits for this video). "Same as all videos" (the default,
+  and what a reset goes back to) follows the limits you set for all videos. A video's own limit can only hold it
+  back: it can't make it faster than the limit for all videos. Unlike that one, it also applies to computers on
+  your local network.
+
 ### Changed
 - **Cleaner video titles.** A release name such as `Sintel.2010.2160p.UHD.BluRay.x265-GROUP` shows as
   **Sintel (2010)**: the name, the year, and the season and episode of a series. The format is already on the

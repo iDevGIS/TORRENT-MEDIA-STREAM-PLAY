@@ -549,6 +549,12 @@ class Backend(QObject):
         self.lib.set_rate_limits(down, up)
         self._tick()
 
+    @Slot(str, int, int)
+    def setVideoLimits(self, lid: str, down: int, up: int):
+        """One video's own speed limits, bytes/s; 0 = the limits for all videos. Kept in library.json."""
+        self.lib.set_lesson_limits(lid, down, up)
+        self._tick()
+
     @Slot(str)
     def openFolder(self, lid: str):
         if lid in self.lib.lessons:
