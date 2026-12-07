@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.8.7] - 2026-12-08
+
 ### Added
 - **Speed limits for one video.** Set a download and an upload limit for a single video from its details dialog
   (Speed limits) or from the player's download panel (Limits for this video). "Same as all videos" (the default,
@@ -509,7 +511,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.6...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.7...HEAD
+[1.8.7]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.6...v1.8.7
 [1.8.6]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.5...v1.8.6
 [1.8.5]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.4...v1.8.5
 [1.8.4]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.8.3...v1.8.4
