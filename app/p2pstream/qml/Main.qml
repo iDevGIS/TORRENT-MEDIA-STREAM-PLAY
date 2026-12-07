@@ -10,7 +10,7 @@ ApplicationWindow {
     minimumWidth: 960       // PiP lowers these while it is on (enterPip)
     minimumHeight: 620
     visible: true
-    title: backend.page === "player" && backend.current.name ? backend.current.name + " — " + appName : appName
+    title: backend.page === "player" && backend.current.name ? (backend.current.title || backend.current.name) + " — " + appName : appName
     color: Theme.bg
     font.family: Theme.font
 

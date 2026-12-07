@@ -43,7 +43,7 @@ Rectangle {
                 Layout.preferredHeight: nameMetrics.height * 2
                 Layout.alignment: Qt.AlignTop
                 verticalAlignment: Text.AlignTop
-                text: card.lesson.name || ""
+                text: card.lesson.title || card.lesson.name || ""
                 font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold
                 color: Theme.text
                 elide: Text.ElideRight
@@ -150,7 +150,7 @@ Rectangle {
             Text {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
-                text: qsTr("“%1” will be deleted from this computer and you stop sharing it.").arg(card.lesson.name)
+                text: qsTr("“%1” will be deleted from this computer and you stop sharing it.").arg(card.lesson.title || card.lesson.name)
                 font.family: Theme.font; font.pixelSize: 14; color: Theme.dim
             }
             RowLayout {

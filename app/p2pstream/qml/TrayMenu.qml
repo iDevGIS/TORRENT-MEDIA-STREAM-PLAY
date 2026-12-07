@@ -71,7 +71,7 @@ Window {
             Item_ {
                 visible: menu.last !== null
                 iconName: "play"
-                text: menu.last ? qsTr("Continue: %1 · %2%").arg(menu.last.name).arg(Math.floor((menu.last.progress || 0) * 100)) : ""
+                text: menu.last ? qsTr("Continue: %1 · %2%").arg(menu.last.title || menu.last.name).arg(Math.floor((menu.last.progress || 0) * 100)) : ""
                 onClicked: { const id = menu.last.id; menu.inWindow(() => backend.play(id)) }
             }
             Item_ { iconName: "addVideo"; text: qsTr("Open a video…"); onClicked: menu.inWindow(() => menu.appWindow.openTorrentFile()) }

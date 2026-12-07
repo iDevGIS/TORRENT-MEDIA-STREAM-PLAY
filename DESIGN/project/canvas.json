@@ -640,6 +640,14 @@
    "h": 800,
    "title": "02r Picture in picture (Ctrl+P)",
    "is_interactive": true
+  },
+  "PlayerFullInfo.dc.html": {
+   "x": 25840,
+   "y": 3600,
+   "w": 1280,
+   "h": 800,
+   "title": "02o Fullscreen with Video info: the panel starts below the title bar",
+   "is_interactive": true
   }
  },
  "order": [
@@ -710,6 +718,7 @@
   "PlayerVideoInfo.dc.html",
   "PlayerVideoInfoDark.dc.html",
   "PlayerVideoInfoRtx.dc.html",
+  "PlayerFullInfo.dc.html",
   "PlayerPicture.dc.html",
   "PlayerMusic.dc.html",
   "PlayerMusicDark.dc.html",

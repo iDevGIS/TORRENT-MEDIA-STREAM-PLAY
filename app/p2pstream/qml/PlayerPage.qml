@@ -82,12 +82,12 @@ Item {
     property string nowCover: ""        // the playing track's cover (or the video's card picture): the Ring shows it
     function mediaTick() {
         if (!ready) return
-        let title = cur.name || "", artist = series ? episodeLabel() : "", albumName = "", cover = cur.thumb || ""
+        let title = cur.title || cur.name || "", artist = series ? episodeLabel() : "", albumName = "", cover = cur.thumb || ""
         if (album) {
             const e = (tracksOpen ? episodeList : backend.episodes(backend.lessonId)).find((x) => x.current) || {}
             title = e.title || e.name || title
             artist = e.artist || ""
-            albumName = cur.name || ""
+            albumName = cur.title || cur.name || ""
             cover = e.cover || ""
         }
         nowCover = cover
@@ -324,7 +324,7 @@ Item {
                 spacing: 3
                 Text {
                     Layout.fillWidth: true
-                    text: player.cur.name || ""
+                    text: player.cur.title || player.cur.name || ""
                     font.family: Theme.font; font.pixelSize: 15; font.weight: Font.DemiBold; color: Theme.text
                     elide: Text.ElideRight
                 }
@@ -349,7 +349,8 @@ Item {
                     Text {
                         id: fileName
                         Layout.fillWidth: true
-                        text: player.cur.video && (player.series || player.cur.video !== player.cur.name) ? player.cur.video : ""
+                        // an episode's own name; one video needs no second line (the badges show its format)
+                        text: player.series ? (player.cur.videoTitle || player.cur.video || "") : ""
                         font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
                         elide: Text.ElideMiddle
                     }
@@ -785,7 +786,8 @@ Item {
             // Video info (V): the picture's format and how it is shown, live
             VideoInfoPanel {
                 visible: player.videoPanel && player.ready && !player.casting
-                anchors { left: parent.left; top: parent.top; margins: 16 }
+                // fullscreen puts the title in the top-left corner: start below it, so the two never overlap
+                anchors { left: parent.left; top: parent.top; margins: 16; topMargin: player.full ? 64 : 16 }
                 mpv: video
                 upscaleLabel: player.upscaleName(backend.upscale)
                 onClosed: player.videoPanel = false
@@ -867,8 +869,9 @@ Item {
                     GradientStop { position: 1; color: "transparent" }
                 }
                 Text {
-                    anchors { left: parent.left; top: parent.top; margins: 22 }
-                    text: (player.cur.name || "") + (player.series ? "  ·  " + player.episodeLabel() : "")
+                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 22 }
+                    elide: Text.ElideRight
+                    text: (player.cur.title || player.cur.name || "") + (player.series ? "  ·  " + player.episodeLabel() : "")
                     font.family: Theme.font; font.pixelSize: 16; font.weight: Font.DemiBold; color: "white"
                 }
             }
@@ -1116,7 +1119,7 @@ Item {
             visible: player.tracksOpen
             z: 2
             tracks: player.episodeList
-            albumName: player.cur.name || ""
+            albumName: player.cur.title || player.cur.name || ""
             playing: !video.paused
             onPick: (index) => player.playEpisode(index)
             onWant: (index, wanted) => {

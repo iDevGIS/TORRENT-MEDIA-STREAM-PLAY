@@ -13,6 +13,7 @@ import libtorrent as lt
 
 from . import __version__, audio, video
 from .engine import Library, SourceError
+from .names import pretty_title
 from .mpvitem import upscalers_available
 
 LANGUAGES = [
@@ -84,7 +85,7 @@ class Backend(QObject):
     def _tick(self):
         for kind, lid, detail in self.lib.poll():
             if kind == "finished" and lid in self.lib.lessons:
-                self.lessonFinished.emit(self.lib.lessons[lid].name)
+                self.lessonFinished.emit(pretty_title(self.lib.lessons[lid].name))
             elif kind == "error":
                 self.toast.emit("error", detail)
             elif kind == "moved" and not self.lib.moving:

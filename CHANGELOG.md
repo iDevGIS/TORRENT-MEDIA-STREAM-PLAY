@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **Cleaner video titles.** A release name such as `Sintel.2010.2160p.UHD.BluRay.x265-GROUP` shows as
+  **Sintel (2010)**: the name, the year, and the season and episode of a series. The format is already on the
+  picture and sound badges. The details dialog still shows the full name under the title.
+
+### Fixed
+- In fullscreen, the Video info panel (V) covered the title. It now starts below it.
+
 ## [1.8.6] - 2026-12-07
 
 ### Changed

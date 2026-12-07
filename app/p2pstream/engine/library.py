@@ -22,6 +22,7 @@ import libtorrent as lt
 
 from .session import set_upload_off, upload_is_off
 from .. import tags
+from ..names import pretty_title
 from .streamer import AUDIO_EXT, SUB_EXT, Streamer, pick_video, plan_priorities, video_files
 
 SAVE_EVERY = 60.0  # seconds between periodic resume-data saves
@@ -549,9 +550,9 @@ class Library:
         d = lesson.record()
         d.update(state="missing", progress=0.0, down=0, up=0, peers=0, seeds=0,
                  size=0, done=0, uploaded=0, downloaded=0, total=0, eta=-1, files=0,
-                 location=os.path.normpath(lesson.save_path), error=self.errors.get(lid, ""), video="",
+                 location=os.path.normpath(lesson.save_path), error=self.errors.get(lid, ""), video="", videoTitle="",
                  thumb=self.thumb_url(lid), episodes=0, episodeNo=0, nextEpisode=-1, prevEpisode=-1,
-                 episodesWatched=0, nextName="")
+                 episodesWatched=0, nextName="", title=pretty_title(lesson.name))
         d.pop("wanted", None)
         d.pop("episode", None)
         if h is None or not h.is_valid():
@@ -588,6 +589,7 @@ class Library:
                 videos = video_files(fs)
                 cur = self.current_video(lid)
                 d["video"] = os.path.basename(fs.file_path(cur)) if cur >= 0 else ""
+                d["videoTitle"] = pretty_title(d["video"]) if d["video"] else ""
                 d["files"] = sum(1 for i in range(fs.num_files()) if not fs.file_flags(i) & lt.file_storage.flag_pad_file)
                 if len(videos) >= 2 and cur in videos:
                     k = videos.index(cur)

@@ -60,8 +60,16 @@ Dialog {
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: dlg.lesson ? dlg.lesson.name : ""
+                    text: dlg.lesson ? (dlg.lesson.title || dlg.lesson.name) : ""
                     font.family: Theme.font; font.pixelSize: 18; font.weight: Font.Bold; color: Theme.text
+                    wrapMode: Text.WrapAnywhere; maximumLineCount: 2; elide: Text.ElideRight
+                }
+                // the torrent's own name, when the title above was cleaned up from it
+                Text {
+                    Layout.fillWidth: true
+                    visible: !!dlg.lesson && !!dlg.lesson.title && dlg.lesson.title !== dlg.lesson.name
+                    text: dlg.lesson ? dlg.lesson.name : ""
+                    font.family: Theme.mono; font.pixelSize: 11; color: Theme.dim
                     wrapMode: Text.WrapAnywhere; maximumLineCount: 2; elide: Text.ElideRight
                 }
                 RowLayout {
@@ -348,7 +356,7 @@ Dialog {
             Text {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
-                text: qsTr("“%1” will be deleted from this computer and you stop sharing it.").arg(dlg.lesson ? dlg.lesson.name : "")
+                text: qsTr("“%1” will be deleted from this computer and you stop sharing it.").arg(dlg.lesson ? (dlg.lesson.title || dlg.lesson.name) : "")
                 font.family: Theme.font; font.pixelSize: 14; color: Theme.dim
             }
             RowLayout {

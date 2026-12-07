@@ -120,7 +120,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
           </div>
         </sc-if>
         <sc-if value="{{vInfo}}" hint-placeholder-val="{{ false }}">
-          <section aria-label="Video info" style="position: absolute; left: 16px; top: 16px; width: 400px; box-sizing: border-box; padding: 1px; border-radius: 18px; background: linear-gradient(90deg, rgba(34,211,238,.55), rgba(139,147,255,.18), rgba(244,114,182,.45)); z-index: 2">
+          <section aria-label="Video info" style="position: absolute; left: 16px; top: {{vInfoTop}}px; width: 400px; box-sizing: border-box; padding: 1px; border-radius: 18px; background: linear-gradient(90deg, rgba(34,211,238,.55), rgba(139,147,255,.18), rgba(244,114,182,.45)); z-index: 2">
             <div style="position: relative; border-radius: 17px; background: linear-gradient(180deg, rgba(34,211,238,.10), rgba(8,10,18,0) 90px), rgba(8,10,18,.94); padding: 17px; display: flex; flex-direction: column; gap: 14px; color: #ECEEF2">
               <span aria-hidden="true" style="position: absolute; left: 7px; top: 7px; width: 10px; height: 10px; border-left: 1.5px solid #22D3EE; border-top: 1.5px solid #22D3EE; opacity: .8"></span>
               <span aria-hidden="true" style="position: absolute; right: 7px; top: 7px; width: 10px; height: 10px; border-right: 1.5px solid #22D3EE; border-top: 1.5px solid #22D3EE; opacity: .8"></span>
@@ -1204,6 +1204,7 @@ class Component extends DCLogic {
       os: this.props.os === 'mac' ? 'mac' : 'windows',
       mainHref: theme === 'dark' ? 'MainDark.dc.html' : 'Main.dc.html',
       full, notFull: !full,
+      vInfoTop: full ? 76 : 16,      // fullscreen: below the title bar, never over it
       drawer, showDrawer: drawer && !full,
       stageBottom: full ? 0 : 104,
       pillBg: drawer ? c.accentSoft : c.bg,

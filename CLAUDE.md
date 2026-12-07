@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 43 passed
+python -m pytest -q              # must print 45 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -172,6 +172,11 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   gaps): `MpvVideo.equalizer` sends `audio.eq_commands` (`af-command eq g <dB> Parsed_equalizer_N`, `volume` to
   `Parsed_volume_0`) and rewrites `_af` to match. Picture = mpv's `brightness/contrast/saturation/gamma/hue`.
   QML: a property named `picture` makes `pictureChanged`, and `top`/`toggled` are taken by Item/AbstractButton.
+- **Titles** (`names.pretty_title`, status `title` / `videoTitle`): the UI shows the cleaned-up title, never the raw
+  torrent name (`name` stays the record and the details dialog's second line). It cuts at the first format word
+  (resolution, source, codec, audio, HDR), keeps the year (the last year-like word: "Blade Runner 2049 2017") and
+  SxxEyy, and leaves a name that doesn't look like a release name alone. QML uses `title || name`.
+- **Fullscreen title vs. the Video info panel:** both sit top-left; the panel's `topMargin` is 64 in fullscreen.
 - **Ticks in menus: `tickable` / `ticked`, never `checkable` / `checked`** on `StyledMenuItem`. A checkable MenuItem
   toggles `checked` itself on click, so clicking the row that was already on removed its tick while the setting stayed
   ("I can't switch modes"). `ticked:` only shows the state; `onTriggered` sets it.

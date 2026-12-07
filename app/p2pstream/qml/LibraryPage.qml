@@ -184,7 +184,7 @@ Item {
                         Text { text: qsTr("Continue watching"); font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.accent }
                         Text {
                             Layout.fillWidth: true
-                            text: page.hero ? page.hero.name : ""
+                            text: page.hero ? (page.hero.title || page.hero.name) : ""
                             font.family: Theme.font; font.pixelSize: 24; font.weight: Font.Bold; color: Theme.text
                             elide: Text.ElideRight; maximumLineCount: 2; wrapMode: Text.Wrap
                         }
