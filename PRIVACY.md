@@ -1,6 +1,6 @@
 # Privacy
 
-**P2P Stream Play** (the desktop app TORRENT-MEDIA-STREAM-PLAY) · Effective 2026-12-06 · applies to version 1.0.0 and later
+**P2P Stream Play** (the desktop app TORRENT-MEDIA-STREAM-PLAY) · Effective 2026-12-07 · applies to version 1.0.0 and later
 
 **The short version:** there is no account, no server of ours, no analytics, no ads and no crash reporting.
 Everything the app keeps stays on your computer. However, BitTorrent is a public network: while you download or share a video,
@@ -55,7 +55,7 @@ being shared (until you pause or remove it, or quit the app):
 
 - **Peers** (other computers in the same swarm) connect to you directly. They see your IP address, the video
   you are downloading or sharing, which parts of it you have, and the app's name and version
-  (for example `P2P Stream Play/1.8.5`).
+  (for example `P2P Stream Play/1.8.6`).
 - **Trackers** named in the torrent, if any, receive your IP address, your port and the video's ID (the info-hash),
   plus how much you have downloaded and uploaded.
 - **The DHT** (a shared, public directory of peers) records that your IP address has this video.
@@ -85,7 +85,7 @@ one-time address. It cannot be reached from other computers.
 
 - About 20 seconds after the app starts, and then once a day, it asks GitHub for the latest release
   (`https://api.github.com/repos/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/latest`). GitHub sees your IP address
-  and the app's name and version (`TORRENT-MEDIA-STREAM-PLAY/1.8.5`). Nothing about your videos or library is sent.
+  and the app's name and version (`TORRENT-MEDIA-STREAM-PLAY/1.8.6`). Nothing about your videos or library is sent.
 - Only when you choose **Update now** does it download the new Setup file from GitHub. It is checked against the size and
   SHA-256 that GitHub lists for it, then run when you choose **Restart to update**.
   [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to these requests.
