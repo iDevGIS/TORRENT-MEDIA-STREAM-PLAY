@@ -845,6 +845,21 @@
         <translation>ย้ายวิดีโอไปโฟลเดอร์ใหม่แล้ว</translation>
     </message>
     <message>
+        <location filename="../qml/Main.qml" line="227" />
+        <source>The .torrent file is saved.</source>
+        <translation>บันทึกไฟล์ .torrent แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="228" />
+        <source>The .torrent file couldn’t be saved.</source>
+        <translation>บันทึกไฟล์ .torrent ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="229" />
+        <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
+        <translation>ยังไม่ได้ข้อมูลของวิดีโอ จึงยังไม่มีไฟล์ .torrent ให้บันทึก</translation>
+    </message>
+    <message>
         <location filename="../qml/Main.qml" line="212" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>รับไฟล์ .torrent · เริ่มเล่นได้ทันทีที่โหลดหัวไฟล์เสร็จ</translation>
@@ -2839,111 +2854,175 @@
 <context>
     <name>WebSeedPanel</name>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="26" />
+        <location filename="../qml/WebSeedPanel.qml" line="33" />
         <source>Checking…</source>
         <translation>กำลังตรวจ…</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="27" />
+        <location filename="../qml/WebSeedPanel.qml" line="60" />
         <source>Ready: the file is there, and it can send parts of it</source>
         <translation>พร้อม: มีไฟล์อยู่ และส่งเป็นช่วงได้</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="28" />
+        <location filename="../qml/WebSeedPanel.qml" line="34" />
         <source>Not found on the server (404)</source>
         <translation>ไม่พบไฟล์บนเซิร์ฟเวอร์ (404)</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="29" />
+        <location filename="../qml/WebSeedPanel.qml" line="35" />
         <source>The server answered with error %1</source>
         <translation>เซิร์ฟเวอร์ตอบกลับด้วยข้อผิดพลาด %1</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="30" />
+        <location filename="../qml/WebSeedPanel.qml" line="61" />
         <source>The server can only send the whole file, not parts of it</source>
         <translation>เซิร์ฟเวอร์ส่งได้แค่ทั้งไฟล์ ส่งเป็นช่วงไม่ได้</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="31" />
+        <location filename="../qml/WebSeedPanel.qml" line="62" />
         <source>The file on the server is a different size (%1)</source>
         <translation>ไฟล์บนเซิร์ฟเวอร์ขนาดไม่ตรงกัน (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="32" />
+        <location filename="../qml/WebSeedPanel.qml" line="36" />
         <source>Can’t connect: %1</source>
         <translation>เชื่อมต่อไม่ได้: %1</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="33" />
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
         <source>Can’t connect: no server has that name</source>
         <translation>เชื่อมต่อไม่ได้: ไม่มีเซิร์ฟเวอร์ชื่อนี้</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="34" />
+        <location filename="../qml/WebSeedPanel.qml" line="38" />
         <source>Can’t connect: nothing answers at that address</source>
         <translation>เชื่อมต่อไม่ได้: ไม่มีอะไรตอบที่อยู่นี้</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="35" />
+        <location filename="../qml/WebSeedPanel.qml" line="39" />
         <source>Can’t connect: the server took too long to answer</source>
         <translation>เชื่อมต่อไม่ได้: เซิร์ฟเวอร์ตอบช้าเกินไป</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <location filename="../qml/WebSeedPanel.qml" line="45" />
+        <source>Found: it is this video’s .torrent file</source>
+        <translation>เจอแล้ว: เป็นไฟล์ .torrent ของวิดีโอนี้</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="46" />
+        <source>That is the .torrent file of another video</source>
+        <translation>นี่เป็นไฟล์ .torrent ของวิดีโออื่น</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="47" />
+        <source>That isn’t a .torrent file</source>
+        <translation>นี่ไม่ใช่ไฟล์ .torrent</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="48" />
+        <source>That file is too big to be a .torrent file</source>
+        <translation>ไฟล์นี้ใหญ่เกินกว่าจะเป็นไฟล์ .torrent</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="49" />
+        <location filename="../qml/WebSeedPanel.qml" line="63" />
         <source>Not checked yet</source>
         <translation>ยังไม่ได้ตรวจ</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <location filename="../qml/WebSeedPanel.qml" line="63" />
         <source>From the torrent · not checked</source>
         <translation>มากับ torrent · ยังไม่ได้ตรวจ</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="56" />
+        <location filename="../qml/WebSeedPanel.qml" line="91" />
         <source>Web seeds</source>
         <translation>เว็บซีด</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="62" />
+        <location filename="../qml/WebSeedPanel.qml" line="97" />
         <source>A web server with the same file, such as your own cloud storage. When no peer has the part a viewer needs, it comes from there. Copy magnet link takes it along.</source>
         <translation>เว็บเซิร์ฟเวอร์ที่มีไฟล์เดียวกัน เช่น คลาวด์สตอเรจของคุณเอง ถ้าไม่มี peer ไหนมีส่วนที่ผู้ชมต้องใช้ ก็จะดึงจากที่นี่ และคัดลอกลิงก์ magnet จะแนบไปด้วย</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="101" />
-        <location filename="../qml/WebSeedPanel.qml" line="102" />
+        <location filename="../qml/WebSeedPanel.qml" line="136" />
+        <location filename="../qml/WebSeedPanel.qml" line="137" />
+        <location filename="../qml/WebSeedPanel.qml" line="232" />
+        <location filename="../qml/WebSeedPanel.qml" line="233" />
         <source>Check again</source>
         <translation>ตรวจอีกครั้ง</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="109" />
-        <location filename="../qml/WebSeedPanel.qml" line="110" />
+        <location filename="../qml/WebSeedPanel.qml" line="144" />
+        <location filename="../qml/WebSeedPanel.qml" line="145" />
         <source>Remove this web seed</source>
         <translation>เอาเว็บซีดนี้ออก</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="130" />
+        <location filename="../qml/WebSeedPanel.qml" line="165" />
         <source>Web seed address</source>
         <translation>ที่อยู่เว็บซีด</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="137" />
+        <location filename="../qml/WebSeedPanel.qml" line="172" />
         <source>Add</source>
         <translation>เพิ่ม</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="146" />
+        <location filename="../qml/WebSeedPanel.qml" line="181" />
         <source>This video already has that web seed.</source>
         <translation>วิดีโอนี้มีเว็บซีดนี้อยู่แล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="147" />
+        <location filename="../qml/WebSeedPanel.qml" line="182" />
+        <location filename="../qml/WebSeedPanel.qml" line="241" />
         <source>Use a web address that starts with http:// or https://.</source>
         <translation>ใส่ที่อยู่เว็บที่ขึ้นต้นด้วย http:// หรือ https://</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="153" />
-        <source>For a torrent with several files, give the folder that holds the torrent’s folder. A magnet link alone can’t start from a web seed: viewers first need one peer, or the .torrent file, to learn what is in it.</source>
-        <translation>ถ้า torrent มีหลายไฟล์ ให้ใส่โฟลเดอร์ที่มีโฟลเดอร์ของ torrent อยู่ข้างใน · ลิงก์ magnet อย่างเดียวเริ่มจากเว็บซีดไม่ได้ ผู้ชมต้องเจอ peer สักเครื่องหรือมีไฟล์ .torrent ก่อน ถึงจะรู้ว่าข้างในมีอะไร</translation>
+        <location filename="../qml/WebSeedPanel.qml" line="188" />
+        <source>For a torrent with several files, give the folder that holds the torrent’s folder.</source>
+        <translation>ถ้า torrent มีหลายไฟล์ ให้ใส่โฟลเดอร์ที่มีโฟลเดอร์ของ torrent อยู่ข้างใน</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="195" />
+        <source>.torrent file on the web</source>
+        <translation>ไฟล์ .torrent บนเว็บ</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="201" />
+        <source>A magnet link has no list of what is in the video, and a web seed can’t send one. Upload the .torrent file next to the video and give its address: Copy magnet link takes it along, so a viewer can start with no peer at all.</source>
+        <translation>ลิงก์ magnet ไม่มีรายการว่าข้างในวิดีโอมีอะไร และเว็บซีดก็ส่งรายการนี้ให้ไม่ได้ อัปโหลดไฟล์ .torrent ไว้ข้างวิดีโอแล้วใส่ที่อยู่ของมัน คัดลอกลิงก์ magnet จะแนบไปด้วย ผู้ชมจึงเริ่มดูได้แม้ไม่มี peer สักเครื่อง</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="216" />
+        <source>Address of the .torrent file</source>
+        <translation>ที่อยู่ของไฟล์ .torrent</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="223" />
+        <source>Set</source>
+        <translation>ตั้ง</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="252" />
+        <source>Save .torrent…</source>
+        <translation>บันทึก .torrent…</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="258" />
+        <source>With the web seeds above in it</source>
+        <translation>พร้อมเว็บซีดด้านบนอยู่ในไฟล์</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="267" />
+        <source>Save the .torrent file</source>
+        <translation>บันทึกไฟล์ .torrent</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="269" />
+        <source>Torrent files (*.torrent)</source>
+        <translation>ไฟล์ทอร์เรนต์ (*.torrent)</translation>
     </message>
 </context>
 </TS>

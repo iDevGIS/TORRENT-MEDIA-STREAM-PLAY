@@ -88,6 +88,8 @@ class Backend(QObject):
                 self.toast.emit("error", detail)
             elif kind == "moved" and not self.lib.moving:
                 self.toast.emit("info", "moved")
+            elif kind in ("exported", "export_failed"):
+                self._export_done(kind)
         self._lessons = self.lib.snapshot()
         self.lessonsChanged.emit()
         self._totals = self.lib.totals()
@@ -563,6 +565,32 @@ class Backend(QObject):
         err = self.lib.add_web_seed(lid, url)
         self._tick()
         return err
+
+    @Slot(str, str, result=str)
+    def setTorrentUrl(self, lid: str, url: str):
+        """Where the video's .torrent file is on the web ("" = none). Returns "" or bad_url."""
+        err = self.lib.set_torrent_url(lid, url)
+        self._tick()
+        return err
+
+    @Slot(str)
+    def checkTorrentUrl(self, lid: str):
+        self.lib.check_torrent_url(lid)
+
+    @Slot(str, result="QVariantMap")
+    def torrentCheck(self, lid: str):
+        return self.lib.torrent_check(lid)
+
+    @Slot(str, str)
+    def exportTorrent(self, lid: str, file_url: str):
+        """Save the video's .torrent file (with its web seeds) where the user picked (a file: URL)."""
+        path = QUrl(file_url).toLocalFile() or file_url
+        ev = self.lib.export_torrent(lid, path)
+        if ev is not None:                      # else poll() reports it once libtorrent has the resume data
+            self._export_done(ev[0])
+
+    def _export_done(self, kind: str):
+        self.toast.emit("info" if kind == "exported" else "error", kind)
 
     @Slot(str, str)
     def checkWebSeed(self, lid: str, url: str):

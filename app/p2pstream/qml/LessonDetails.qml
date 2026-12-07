@@ -191,7 +191,7 @@ Dialog {
                 implicitHeight: 48
                 hoverEnabled: true
                 Accessible.name: qsTr("Web seeds")
-                onClicked: { seedPanel.lessonId = dlg.lessonId; seedPanel.open() }
+                onClicked: { seedPanel.lessonId = dlg.lessonId; seedPanel.videoName = dlg.lesson ? dlg.lesson.name : ""; seedPanel.open() }
                 background: Rectangle {
                     radius: 12
                     color: seedCard.hovered ? Theme.card2 : Theme.card

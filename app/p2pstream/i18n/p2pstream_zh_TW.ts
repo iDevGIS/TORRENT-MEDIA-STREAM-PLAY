@@ -849,6 +849,21 @@
         <source>Your videos are in the new folder.</source>
         <translation>影片已移到新資料夾。</translation>
     </message>
+    <message>
+        <location filename="../qml/Main.qml" line="227" />
+        <source>The .torrent file is saved.</source>
+        <translation>.torrent 檔案已儲存。</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="228" />
+        <source>The .torrent file couldn’t be saved.</source>
+        <translation>無法儲存 .torrent 檔案。</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="229" />
+        <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
+        <translation>影片資訊尚未到達，所以還沒有可儲存的 .torrent 檔案。</translation>
+    </message>
 </context>
 <context>
     <name>MusicVisualizer</name>
@@ -2839,111 +2854,175 @@
 <context>
     <name>WebSeedPanel</name>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="26" />
+        <location filename="../qml/WebSeedPanel.qml" line="33" />
         <source>Checking…</source>
         <translation>正在檢查…</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="27" />
+        <location filename="../qml/WebSeedPanel.qml" line="60" />
         <source>Ready: the file is there, and it can send parts of it</source>
         <translation>就緒：檔案在，而且可以分段傳送</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="28" />
+        <location filename="../qml/WebSeedPanel.qml" line="34" />
         <source>Not found on the server (404)</source>
         <translation>伺服器上找不到 (404)</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="29" />
+        <location filename="../qml/WebSeedPanel.qml" line="35" />
         <source>The server answered with error %1</source>
         <translation>伺服器回傳錯誤 %1</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="30" />
+        <location filename="../qml/WebSeedPanel.qml" line="61" />
         <source>The server can only send the whole file, not parts of it</source>
         <translation>伺服器只能傳送整個檔案，無法分段傳送</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="31" />
+        <location filename="../qml/WebSeedPanel.qml" line="62" />
         <source>The file on the server is a different size (%1)</source>
         <translation>伺服器上的檔案大小不同 (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="32" />
+        <location filename="../qml/WebSeedPanel.qml" line="36" />
         <source>Can’t connect: %1</source>
         <translation>無法連線：%1</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="33" />
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
         <source>Can’t connect: no server has that name</source>
         <translation>無法連線：沒有這個名稱的伺服器</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="34" />
+        <location filename="../qml/WebSeedPanel.qml" line="38" />
         <source>Can’t connect: nothing answers at that address</source>
         <translation>無法連線：該位址沒有任何回應</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="35" />
+        <location filename="../qml/WebSeedPanel.qml" line="39" />
         <source>Can’t connect: the server took too long to answer</source>
         <translation>無法連線：伺服器回應太慢</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <location filename="../qml/WebSeedPanel.qml" line="45" />
+        <source>Found: it is this video’s .torrent file</source>
+        <translation>找到了：這是此影片的 .torrent 檔案</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="46" />
+        <source>That is the .torrent file of another video</source>
+        <translation>這是另一部影片的 .torrent 檔案</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="47" />
+        <source>That isn’t a .torrent file</source>
+        <translation>這不是 .torrent 檔案</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="48" />
+        <source>That file is too big to be a .torrent file</source>
+        <translation>這個檔案太大，不可能是 .torrent 檔案</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="49" />
+        <location filename="../qml/WebSeedPanel.qml" line="63" />
         <source>Not checked yet</source>
         <translation>尚未檢查</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <location filename="../qml/WebSeedPanel.qml" line="63" />
         <source>From the torrent · not checked</source>
         <translation>來自 torrent · 未檢查</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="56" />
+        <location filename="../qml/WebSeedPanel.qml" line="91" />
         <source>Web seeds</source>
         <translation>Web 種子</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="62" />
+        <location filename="../qml/WebSeedPanel.qml" line="97" />
         <source>A web server with the same file, such as your own cloud storage. When no peer has the part a viewer needs, it comes from there. Copy magnet link takes it along.</source>
         <translation>存有同一檔案的 Web 伺服器，例如你自己的雲端儲存空間。當沒有節點擁有觀眾需要的部分時，就從這裡取得。複製 magnet 連結時會一併帶上。</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="101" />
-        <location filename="../qml/WebSeedPanel.qml" line="102" />
+        <location filename="../qml/WebSeedPanel.qml" line="136" />
+        <location filename="../qml/WebSeedPanel.qml" line="137" />
+        <location filename="../qml/WebSeedPanel.qml" line="232" />
+        <location filename="../qml/WebSeedPanel.qml" line="233" />
         <source>Check again</source>
         <translation>重新檢查</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="109" />
-        <location filename="../qml/WebSeedPanel.qml" line="110" />
+        <location filename="../qml/WebSeedPanel.qml" line="144" />
+        <location filename="../qml/WebSeedPanel.qml" line="145" />
         <source>Remove this web seed</source>
         <translation>移除此 Web 種子</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="130" />
+        <location filename="../qml/WebSeedPanel.qml" line="165" />
         <source>Web seed address</source>
         <translation>Web 種子位址</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="137" />
+        <location filename="../qml/WebSeedPanel.qml" line="172" />
         <source>Add</source>
         <translation>新增</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="146" />
+        <location filename="../qml/WebSeedPanel.qml" line="181" />
         <source>This video already has that web seed.</source>
         <translation>此影片已有該 Web 種子。</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="147" />
+        <location filename="../qml/WebSeedPanel.qml" line="182" />
+        <location filename="../qml/WebSeedPanel.qml" line="241" />
         <source>Use a web address that starts with http:// or https://.</source>
         <translation>請輸入以 http:// 或 https:// 開頭的網址。</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="153" />
-        <source>For a torrent with several files, give the folder that holds the torrent’s folder. A magnet link alone can’t start from a web seed: viewers first need one peer, or the .torrent file, to learn what is in it.</source>
-        <translation>多檔案的 torrent 請填寫包含該 torrent 資料夾的資料夾。只有 magnet 連結無法從 Web 種子開始：觀眾需要先有一個節點或 .torrent 檔案，才能知道裡面有什麼。</translation>
+        <location filename="../qml/WebSeedPanel.qml" line="188" />
+        <source>For a torrent with several files, give the folder that holds the torrent’s folder.</source>
+        <translation>多檔案的 torrent 請填寫包含該 torrent 資料夾的資料夾。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="195" />
+        <source>.torrent file on the web</source>
+        <translation>網路上的 .torrent 檔案</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="201" />
+        <source>A magnet link has no list of what is in the video, and a web seed can’t send one. Upload the .torrent file next to the video and give its address: Copy magnet link takes it along, so a viewer can start with no peer at all.</source>
+        <translation>magnet 連結裡沒有影片內容的清單，Web 種子也無法傳送它。把 .torrent 檔案上傳到影片旁邊並填寫它的位址：複製 magnet 連結時會一併帶上，觀眾即使沒有任何節點也能開始觀看。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="216" />
+        <source>Address of the .torrent file</source>
+        <translation>.torrent 檔案的位址</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="223" />
+        <source>Set</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="252" />
+        <source>Save .torrent…</source>
+        <translation>儲存 .torrent…</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="258" />
+        <source>With the web seeds above in it</source>
+        <translation>包含上面的 Web 種子</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="267" />
+        <source>Save the .torrent file</source>
+        <translation>儲存 .torrent 檔案</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="269" />
+        <source>Torrent files (*.torrent)</source>
+        <translation>種子檔 (*.torrent)</translation>
     </message>
 </context>
 </TS>

@@ -12,6 +12,7 @@ No Qt here: the UI polls `poll()` and `snapshot()` on a timer.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import pathlib
 import shutil
@@ -29,6 +30,8 @@ from .session import set_upload_off, upload_is_off
 from .. import __version__, tags
 from ..names import pretty_title
 from .streamer import AUDIO_EXT, SUB_EXT, Streamer, pick_video, plan_priorities, video_files
+
+log = logging.getLogger("p2pstream")
 
 SAVE_EVERY = 60.0  # seconds between periodic resume-data saves
 
@@ -94,11 +97,25 @@ def seed_file_url(url: str, ti: lt.torrent_info, index: int) -> str:
     return url
 
 
+def net_error(e: Exception) -> tuple[str, str]:
+    """A failed web request as (code, detail): not_found, http (detail: the status), no_host (the name isn't
+    known), refused (nothing answers there), timeout, unreachable (detail: why)."""
+    if isinstance(e, urllib.error.HTTPError):
+        return ("not_found", "") if e.code in (404, 410) else ("http", str(e.code))
+    reason = getattr(e, "reason", e)
+    if isinstance(reason, socket.gaierror):
+        return "no_host", ""
+    if isinstance(reason, ConnectionRefusedError):
+        return "refused", ""
+    if isinstance(reason, TimeoutError) or "timed out" in str(reason):
+        return "timeout", ""
+    return "unreachable", str(reason)
+
+
 def probe_web_seed(url: str, size: int = -1, timeout: float = 10) -> tuple[str, str]:
-    """Ask a web seed for the first byte of a file. Returns (code, detail): ok, not_found, http (detail: the
-    status), no_ranges (the server sends the whole file, so libtorrent can't use it), size (detail: the
-    server's size; it doesn't match), no_host (the name isn't known), refused (nothing answers there), timeout,
-    unreachable (detail: why)."""
+    """Ask a web seed for the first byte of a file. Returns (code, detail): ok, no_ranges (the server sends the
+    whole file, so libtorrent can't use it), size (detail: the server's size; it doesn't match), or a
+    net_error code."""
     req = urllib.request.Request(url, headers={"Range": "bytes=0-0",
                                                "User-Agent": f"P2P Stream Play/{__version__}"})
     try:
@@ -109,17 +126,50 @@ def probe_web_seed(url: str, size: int = -1, timeout: float = 10) -> tuple[str, 
             if size >= 0 and total.isdigit() and int(total) != size:
                 return "size", total
             return "ok", ""
-    except urllib.error.HTTPError as e:
-        return ("not_found", "") if e.code in (404, 410) else ("http", str(e.code))
     except (urllib.error.URLError, OSError, ValueError) as e:
-        reason = getattr(e, "reason", e)
-        if isinstance(reason, socket.gaierror):
-            return "no_host", ""
-        if isinstance(reason, ConnectionRefusedError):
-            return "refused", ""
-        if isinstance(reason, TimeoutError) or "timed out" in str(reason):
-            return "timeout", ""
-        return "unreachable", str(reason)
+        return net_error(e)
+
+
+TORRENT_MAX = 32 * 1024 * 1024       # a .torrent bigger than this is not one
+
+
+def exact_sources(magnet: str) -> list[str]:
+    """The http(s) addresses of the .torrent file a magnet link names (xs=, "exact source")."""
+    if not magnet.lower().startswith("magnet:"):
+        return []
+    q = urllib.parse.parse_qs(magnet.partition("?")[2])
+    return [u for u in q.get("xs", []) if check_web_seed(u)]
+
+
+def same_torrent(a: lt.info_hash_t, b: lt.info_hash_t) -> bool:
+    """True when the hashes both have agree, and at least one is there (v1 and/or v2)."""
+    shared = False
+    for has, get in (("has_v1", "v1"), ("has_v2", "v2")):
+        if getattr(a, has)() and getattr(b, has)():
+            if getattr(a, get) != getattr(b, get):
+                return False
+            shared = True
+    return shared
+
+
+def fetch_torrent(url: str, want: lt.info_hash_t | None = None, timeout: float = 20) -> tuple[str, object]:
+    """Download a .torrent file. Returns ("ok", torrent_info), or an error code and detail:
+    net_error codes, too_big, not_torrent, other (it is the .torrent of another video)."""
+    req = urllib.request.Request(url, headers={"User-Agent": f"P2P Stream Play/{__version__}"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = r.read(TORRENT_MAX + 1)
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        return net_error(e)
+    if len(data) > TORRENT_MAX:
+        return "too_big", ""
+    try:
+        ti = lt.torrent_info(data)
+    except Exception:
+        return "not_torrent", ""
+    if want is not None and not same_torrent(ti.info_hashes(), want):
+        return "other", ""
+    return "ok", ti
 
 
 def hash_id(atp: lt.add_torrent_params) -> str:
@@ -150,6 +200,9 @@ class Lesson:
     # web seeds the user added (BEP 19 URLs: an HTTP server holding the same files). Seeds that came in the
     # .torrent (url-list) or the magnet (ws=) are libtorrent's own and are not listed here.
     web_seeds: list = field(default_factory=list)
+    # where the user put this video's .torrent file on the web; Copy magnet link adds it as xs= so a viewer
+    # can start without any peer (a web seed can't give a magnet its metadata)
+    torrent_url: str = ""
 
     def record(self) -> dict:
         return asdict(self)
@@ -173,6 +226,9 @@ class Library:
         self.errors: dict[str, str] = {}
         # lid -> web seed URL -> the last check of it: {"code": checking | ok | not_found | ..., "detail", "at"}
         self.seed_checks: dict[str, dict[str, dict]] = {}
+        self.torrent_checks: dict[str, dict] = {}            # lid -> the last check of its torrent_url
+        self.xs_fetching: set[str] = set()                   # magnets whose .torrent is being fetched (xs=)
+        self._exports: dict[str, str] = {}                   # lid -> where to write its .torrent (resume data)
         self.streamer: Streamer | None = None
         self.streaming_id: str | None = None
         self._pending_resume = 0
@@ -205,7 +261,9 @@ class Library:
                     atp = parse_source(lesson.source)
                 except SourceError:
                     continue
-            self._add_handle(lesson, atp)
+            h = self._add_handle(lesson, atp)
+            if not h.status().has_metadata:
+                self.fetch_metadata(lesson.id)
 
     def save_index(self) -> None:
         tmp = self.index_path + ".tmp"
@@ -301,7 +359,37 @@ class Library:
         if atp.ti is not None:
             self.apply_priorities(lid)  # several videos: only the first episode and the next one
             self.request_resume(lid)   # keep the info dict even if the .torrent moves
+        else:
+            self.fetch_metadata(lid)   # xs=: the .torrent on the web, while peers are looked for too
         return lesson, True
+
+    def fetch_metadata(self, lid: str) -> None:
+        """A magnet with xs= (the address of its .torrent file): download that file on a worker thread and give
+        libtorrent its info, checked against the magnet's hash. With a web seed, a video then starts with no
+        peer at all. The metadata_received_alert that follows does the rest, as when peers send it."""
+        lesson, h = self.lessons.get(lid), self.handles.get(lid)
+        urls = exact_sources(lesson.source) if lesson else []
+        if not urls or h is None or lid in self.xs_fetching:
+            return
+        want = h.info_hashes()
+        self.xs_fetching.add(lid)
+
+        def run():
+            try:
+                for url in urls:
+                    if not h.is_valid() or h.status().has_metadata:
+                        return
+                    code, got = fetch_torrent(url, want)
+                    if code == "ok":
+                        h.set_metadata(got.info_section())
+                        return
+                    log.warning("xs %s: %s %s", url, code, got)
+            except Exception as e:                       # the video was removed meanwhile, ...
+                log.warning("xs: %r", e)
+            finally:
+                self.xs_fetching.discard(lid)
+
+        threading.Thread(target=run, name="xs-fetch", daemon=True).start()
 
     def remove(self, lid: str, delete_files: bool = False) -> None:
         if self.streaming_id == lid:
@@ -320,6 +408,8 @@ class Library:
         self._tags = {k: v for k, v in self._tags.items() if k[0] != lid}
         self.errors.pop(lid, None)
         self.seed_checks.pop(lid, None)
+        self.torrent_checks.pop(lid, None)
+        self._exports.pop(lid, None)
         self._prio_pending.pop(lid, None)
         self.full_paused.discard(lid)
         self.moving.discard(lid)
@@ -561,6 +651,8 @@ class Library:
             if isinstance(a, lt.save_resume_data_alert):
                 self._pending_resume = max(0, self._pending_resume - 1)
                 lid = self._id_of(a.handle)
+                if lid and lid in self._exports:
+                    events.append(self._write_torrent(lid, self._exports.pop(lid), a.params))
                 if lid:
                     try:
                         buf = lt.write_resume_data_buf(a.params)
@@ -572,6 +664,9 @@ class Library:
                         pass
             elif isinstance(a, lt.save_resume_data_failed_alert):
                 self._pending_resume = max(0, self._pending_resume - 1)
+                lid = self._id_of(a.handle)
+                if lid and lid in self._exports:
+                    events.append(("export_failed", lid, self._exports.pop(lid)))
             elif isinstance(a, lt.metadata_received_alert):
                 lid = self._id_of(a.handle)
                 if lid:
@@ -940,7 +1035,84 @@ class Library:
             seeds = h.url_seeds() if h.is_valid() else lesson.web_seeds
         except Exception:
             seeds = lesson.web_seeds
-        return with_web_seeds(link, sorted(seeds))
+        link = with_web_seeds(link, sorted(seeds))
+        if lesson.torrent_url and lesson.torrent_url not in exact_sources(link):
+            link += "&xs=" + urllib.parse.quote(lesson.torrent_url, safe="")
+        return link
+
+    # -- the .torrent file: its address on the web, and saving it ---------------------------------
+    def set_torrent_url(self, lid: str, url: str) -> str:
+        """Where the video's .torrent file is on the web ("" = none). Checked at once. Returns "" or bad_url."""
+        lesson = self.lessons.get(lid)
+        if lesson is None:
+            return "bad_url"
+        url = url.strip()
+        if url and not check_web_seed(url):
+            return "bad_url"
+        lesson.torrent_url = url
+        self.torrent_checks.pop(lid, None)
+        self.save_index()
+        if url:
+            self.check_torrent_url(lid)
+        return ""
+
+    def check_torrent_url(self, lid: str) -> None:
+        """Download the .torrent at torrent_url on a worker thread: is it there, and is it this video's?"""
+        lesson, h = self.lessons.get(lid), self.handles.get(lid)
+        if lesson is None or h is None or not lesson.torrent_url:
+            return
+        url, want = lesson.torrent_url, h.info_hashes()
+        self.torrent_checks[lid] = dict(code="checking", detail="", url=url)
+
+        def run():
+            code, got = fetch_torrent(url, want)
+            self.torrent_checks[lid] = dict(code=code, detail="" if code == "ok" else str(got), url=url)
+
+        threading.Thread(target=run, name="torrent-url-check", daemon=True).start()
+
+    def torrent_check(self, lid: str) -> dict:
+        lesson = self.lessons.get(lid)
+        if lesson is None or not lesson.torrent_url:
+            return dict(url="", code="", detail="")
+        c = self.torrent_checks.get(lid, {})
+        if c.get("url") != lesson.torrent_url:
+            c = {}
+        return dict(url=lesson.torrent_url, code=c.get("code", ""), detail=c.get("detail", ""))
+
+    def export_torrent(self, lid: str, path: str) -> tuple[str, str, str] | None:
+        """Write the video's .torrent file, with its web seeds and trackers, to `path`. Returns the event
+        ("exported" / "export_failed" / "export_no_meta", lid, path), or None when it waits for libtorrent's
+        resume data (a hybrid torrent added by magnet has its v2 piece layers there; poll() writes it)."""
+        h = self.handles.get(lid)
+        if h is None or not h.is_valid() or h.torrent_file() is None:
+            return ("export_no_meta", lid, path)
+        p = lt.add_torrent_params()
+        p.ti = h.torrent_file()
+        p.url_seeds = h.url_seeds()
+        p.trackers = [t.url for t in h.trackers()]
+        try:
+            return self._write_torrent(lid, path, p, quiet=True)
+        except RuntimeError:                       # missing piece layer hashes
+            self._exports[lid] = path
+            h.save_resume_data(lt.save_resume_flags_t.save_info_dict)
+            self._pending_resume += 1
+            return None
+
+    @staticmethod
+    def _write_torrent(lid: str, path: str, params, quiet: bool = False) -> tuple[str, str, str]:
+        try:
+            data = lt.bencode(lt.write_torrent_file(params))
+            tmp = path + ".tmp"
+            with open(tmp, "wb") as f:
+                f.write(data)
+            os.replace(tmp, path)
+            return ("exported", lid, path)
+        except RuntimeError:
+            if quiet:
+                raise
+            return ("export_failed", lid, path)
+        except OSError:
+            return ("export_failed", lid, path)
 
     def rate_limits(self) -> tuple[int, int]:
         s = self.ses.get_settings()

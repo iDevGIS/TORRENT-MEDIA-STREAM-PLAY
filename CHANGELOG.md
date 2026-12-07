@@ -12,8 +12,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   peer has the part a viewer needs, it comes from there, and the player still gets the start and the end of the
   file first. **Copy magnet link** takes the web seeds along, and web seeds that come in a `.torrent` or a magnet
   link are used as before. Each address is checked when you add it, and the panel says what is wrong: not found,
-  a different size, no support for sending parts, or no server at that address. A magnet link alone can't start
-  from a web seed: a viewer needs one peer, or the `.torrent` file, first.
+  a different size, no support for sending parts, or no server at that address.
+- **A magnet link that starts with no peer at all.** A magnet link has no list of what is in the video, and a web
+  seed can't send one. Upload the `.torrent` file next to the video and give its address in the same panel:
+  **Copy magnet link** adds it (`xs=`), and the app that opens the link downloads that file, checks that it is
+  this video's, and starts playing from the web seed. The address is checked when you set it.
+- **Save .torrent…** in the same panel writes the video's `.torrent` file with its web seeds in it, ready to upload.
 
 ### Fixed
 - Videos from a web seed started only when the whole file was in: libtorrent asked the server for up to 16 MB at a

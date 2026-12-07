@@ -78,6 +78,7 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | `tests/test_video.py` | The picture's names: 4K HDR10 HEVC, Dolby Vision, HLG and SDR files, wide films, bit depths and decoders; the RTX Video filter and the HDR output states |
 | `tests/test_audio.py` | The sound panel: audio system and layout names (Atmos, DTS:X, 5.1.2), level parsing, and mpv's meter hearing a loud left and quiet right channel, Auto volume's filters and mpv evening out a quiet and a loud file, the Sound output list and mpv switching devices |
 | `tests/test_storage.py` | The space limit pauses a download and lets it go on when lifted; moving videos to a new folder |
+| `tests/test_xs.py` | A magnet with `xs=` and a web seed plays with no peer; another video's .torrent is refused; the address goes into the magnet; Save .torrent |
 | `tests/test_webseed.py` | A web seed alone streams a video (head and tail first); adding, keeping and removing one; its check says what is wrong |
 
 Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.resume`).
@@ -123,6 +124,10 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
 - Web seeds (`WebSeedPanel`, details dialog): `Lesson.web_seeds` (the user's own; seeds from the torrent or the
   magnet are libtorrent's), `Library.add_web_seed` / `remove_web_seed` / `check_web_seed` (`probe_web_seed` asks
   for byte 0 of the file at the URL `seed_file_url` builds, BEP 19), `magnet_link` adds `ws=`.
+- `xs=` (the .torrent's address): `Library.fetch_metadata` downloads it for a magnet without metadata (on add and
+  on load), `same_torrent` checks the hash, then `set_metadata(info_section())`. `Lesson.torrent_url` +
+  `set_torrent_url` / `check_torrent_url` for the creator (`magnet_link` adds it); `export_torrent` writes a
+  .torrent with the web seeds (from resume data when v2 piece layers are missing).
 - Cast to TV (`C`): DLNA, Chromecast and AirPlay (one-time PIN pairing). The player is the remote; "Stop casting
   and play here" carries on locally from the TV's position. Subtitles: a picked external SRT/VTT goes along to
   Chromecast (as WebVTT) and DLNA (SRT, `sec:CaptionInfoEx` for Samsung); none over AirPlay.

@@ -16,7 +16,7 @@ It does not report crashes or count usage. From version 1.4.0 it checks GitHub f
 
 | What | Where (Windows) | Contents |
 |---|---|---|
-| Library | `%APPDATA%\P2P Stream Play\P2P Stream Play\library.json` | For each video: its name, the magnet link or the path of the `.torrent` file you opened, the save folder, when you added and last opened it, how far you watched, whether you finished it, whether you paused it, its own speed limits if you set any, and the web seeds you added to it |
+| Library | `%APPDATA%\P2P Stream Play\P2P Stream Play\library.json` | For each video: its name, the magnet link or the path of the `.torrent` file you opened, the save folder, when you added and last opened it, how far you watched, whether you finished it, whether you paused it, its own speed limits if you set any, the web seeds you added to it, and the web address of its `.torrent` file if you gave one |
 | Thumbnails | `…\P2P Stream Play\thumbs\<id>.jpg` | One frame from each video you have played, shown on its library card. Deleted when you remove the video |
 | Resume data | `…\P2P Stream Play\resume\<id>.resume` | Download progress and the torrent's metadata, so a video restarts without the original `.torrent` file. It may also list the addresses of peers seen recently |
 | Log | `…\P2P Stream Play\p2pstream.log` | When the app starts, its version, and warnings and errors. These can include file paths and video names |
@@ -68,6 +68,10 @@ being shared (until you pause or remove it, or quit the app):
   When you add a web seed, press **Check again**, or a web seed fails, the app asks the server for the file's first
   byte to say what is wrong (sending `P2P Stream Play/<version>`). **Copy magnet link** puts the video's web seeds
   in the link.
+- **The .torrent file's address (`xs=`):** when a magnet link you open names the web address of its `.torrent`
+  file, the app downloads that file once (that server sees your IP address) and uses it only if it is the same
+  video. When you give a video's `.torrent` address yourself, the app downloads it to check it, and **Copy
+  magnet link** puts it in the link.
 
 When a video is playing, the player reads it from a server on `127.0.0.1` (this computer only), behind a random,
 one-time address. It cannot be reached from other computers.

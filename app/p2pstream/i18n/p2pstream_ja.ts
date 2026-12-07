@@ -845,6 +845,21 @@
         <translation>動画を新しいフォルダーに移動しました。</translation>
     </message>
     <message>
+        <location filename="../qml/Main.qml" line="227" />
+        <source>The .torrent file is saved.</source>
+        <translation>.torrent ファイルを保存しました。</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="228" />
+        <source>The .torrent file couldn’t be saved.</source>
+        <translation>.torrent ファイルを保存できませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="229" />
+        <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
+        <translation>動画の情報がまだ届いていないため、保存できる .torrent ファイルがありません。</translation>
+    </message>
+    <message>
         <location filename="../qml/Main.qml" line="212" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>.torrent ファイルに対応 · 先頭が届けばすぐ再生</translation>
@@ -2839,111 +2854,175 @@
 <context>
     <name>WebSeedPanel</name>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="26" />
+        <location filename="../qml/WebSeedPanel.qml" line="33" />
         <source>Checking…</source>
         <translation>確認中…</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="27" />
+        <location filename="../qml/WebSeedPanel.qml" line="60" />
         <source>Ready: the file is there, and it can send parts of it</source>
         <translation>準備完了: ファイルがあり、部分的に送信できます</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="28" />
+        <location filename="../qml/WebSeedPanel.qml" line="34" />
         <source>Not found on the server (404)</source>
         <translation>サーバーに見つかりません (404)</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="29" />
+        <location filename="../qml/WebSeedPanel.qml" line="35" />
         <source>The server answered with error %1</source>
         <translation>サーバーがエラー %1 を返しました</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="30" />
+        <location filename="../qml/WebSeedPanel.qml" line="61" />
         <source>The server can only send the whole file, not parts of it</source>
         <translation>サーバーはファイル全体しか送れず、部分送信できません</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="31" />
+        <location filename="../qml/WebSeedPanel.qml" line="62" />
         <source>The file on the server is a different size (%1)</source>
         <translation>サーバー上のファイルのサイズが違います (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="32" />
+        <location filename="../qml/WebSeedPanel.qml" line="36" />
         <source>Can’t connect: %1</source>
         <translation>接続できません: %1</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="33" />
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
         <source>Can’t connect: no server has that name</source>
         <translation>接続できません: その名前のサーバーはありません</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="34" />
+        <location filename="../qml/WebSeedPanel.qml" line="38" />
         <source>Can’t connect: nothing answers at that address</source>
         <translation>接続できません: そのアドレスでは何も応答しません</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="35" />
+        <location filename="../qml/WebSeedPanel.qml" line="39" />
         <source>Can’t connect: the server took too long to answer</source>
         <translation>接続できません: サーバーの応答が遅すぎます</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <location filename="../qml/WebSeedPanel.qml" line="45" />
+        <source>Found: it is this video’s .torrent file</source>
+        <translation>確認済み: この動画の .torrent ファイルです</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="46" />
+        <source>That is the .torrent file of another video</source>
+        <translation>別の動画の .torrent ファイルです</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="47" />
+        <source>That isn’t a .torrent file</source>
+        <translation>.torrent ファイルではありません</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="48" />
+        <source>That file is too big to be a .torrent file</source>
+        <translation>.torrent ファイルにしては大きすぎます</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="49" />
+        <location filename="../qml/WebSeedPanel.qml" line="63" />
         <source>Not checked yet</source>
         <translation>未確認</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <location filename="../qml/WebSeedPanel.qml" line="63" />
         <source>From the torrent · not checked</source>
         <translation>torrent に含まれていたもの · 未確認</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="56" />
+        <location filename="../qml/WebSeedPanel.qml" line="91" />
         <source>Web seeds</source>
         <translation>Web シード</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="62" />
+        <location filename="../qml/WebSeedPanel.qml" line="97" />
         <source>A web server with the same file, such as your own cloud storage. When no peer has the part a viewer needs, it comes from there. Copy magnet link takes it along.</source>
         <translation>同じファイルを置いた Web サーバー（自分のクラウドストレージなど）。視聴者が必要な部分をどのピアも持っていないとき、ここから取得します。magnet リンクをコピーすると一緒に含まれます。</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="101" />
-        <location filename="../qml/WebSeedPanel.qml" line="102" />
+        <location filename="../qml/WebSeedPanel.qml" line="136" />
+        <location filename="../qml/WebSeedPanel.qml" line="137" />
+        <location filename="../qml/WebSeedPanel.qml" line="232" />
+        <location filename="../qml/WebSeedPanel.qml" line="233" />
         <source>Check again</source>
         <translation>再確認</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="109" />
-        <location filename="../qml/WebSeedPanel.qml" line="110" />
+        <location filename="../qml/WebSeedPanel.qml" line="144" />
+        <location filename="../qml/WebSeedPanel.qml" line="145" />
         <source>Remove this web seed</source>
         <translation>この Web シードを削除</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="130" />
+        <location filename="../qml/WebSeedPanel.qml" line="165" />
         <source>Web seed address</source>
         <translation>Web シードのアドレス</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="137" />
+        <location filename="../qml/WebSeedPanel.qml" line="172" />
         <source>Add</source>
         <translation>追加</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="146" />
+        <location filename="../qml/WebSeedPanel.qml" line="181" />
         <source>This video already has that web seed.</source>
         <translation>この動画にはその Web シードがすでにあります。</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="147" />
+        <location filename="../qml/WebSeedPanel.qml" line="182" />
+        <location filename="../qml/WebSeedPanel.qml" line="241" />
         <source>Use a web address that starts with http:// or https://.</source>
         <translation>http:// または https:// で始まるアドレスを入力してください。</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="153" />
-        <source>For a torrent with several files, give the folder that holds the torrent’s folder. A magnet link alone can’t start from a web seed: viewers first need one peer, or the .torrent file, to learn what is in it.</source>
-        <translation>複数ファイルの torrent では、torrent のフォルダーを含むフォルダーを指定してください。magnet リンクだけでは Web シードから始められません。中身を知るため、視聴者には最初にピアが 1 つか .torrent ファイルが必要です。</translation>
+        <location filename="../qml/WebSeedPanel.qml" line="188" />
+        <source>For a torrent with several files, give the folder that holds the torrent’s folder.</source>
+        <translation>複数ファイルの torrent では、torrent のフォルダーを含むフォルダーを指定してください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="195" />
+        <source>.torrent file on the web</source>
+        <translation>Web 上の .torrent ファイル</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="201" />
+        <source>A magnet link has no list of what is in the video, and a web seed can’t send one. Upload the .torrent file next to the video and give its address: Copy magnet link takes it along, so a viewer can start with no peer at all.</source>
+        <translation>magnet リンクには動画の中身の一覧がなく、Web シードもそれを送れません。動画の隣に .torrent ファイルをアップロードし、そのアドレスを入力してください。magnet リンクをコピーすると一緒に含まれ、ピアがいなくても視聴を始められます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="216" />
+        <source>Address of the .torrent file</source>
+        <translation>.torrent ファイルのアドレス</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="223" />
+        <source>Set</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="252" />
+        <source>Save .torrent…</source>
+        <translation>.torrent を保存…</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="258" />
+        <source>With the web seeds above in it</source>
+        <translation>上の Web シード入り</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="267" />
+        <source>Save the .torrent file</source>
+        <translation>.torrent ファイルを保存</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="269" />
+        <source>Torrent files (*.torrent)</source>
+        <translation>Torrent ファイル (*.torrent)</translation>
     </message>
 </context>
 </TS>

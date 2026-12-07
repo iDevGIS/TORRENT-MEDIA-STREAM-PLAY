@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 50 passed
+python -m pytest -q              # must print 55 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -82,7 +82,13 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   telling why (a 404 says "completed successfully"; a refused connection posts none), so `probe_web_seed` asks for
   byte 0 itself at the URL libtorrent would use (`seed_file_url`: a folder URL, and any URL of a torrent with
   several files, gets the file's path, the torrent's folder included). A magnet can't get its metadata from a web
-  seed: it still needs a peer or the `.torrent`.
+  seed: it needs a peer, or its `xs=` .torrent address.
+- **`xs=`** (`Library.fetch_metadata`, `tests/test_xs.py`): libtorrent ignores it. The app downloads the .torrent
+  (≤ 32 MB), refuses one whose hash differs from the magnet's (`same_torrent`: every hash both have must agree),
+  and calls `h.set_metadata(ti.info_section())`; `metadata_received_alert` follows as from peers, and a hybrid
+  torrent then downloads from a web seed alone. **Save .torrent** (`export_torrent`): `write_torrent_file` refuses a
+  hybrid torrent added by magnet ("missing piece layer hashes": its info has none), so it is written from
+  `save_resume_data(save_info_dict)` params instead (they have the merkle trees once the data is in).
 - **Storage limit** (`Library.storage_limit`, setting `storageLimit`, 0 = no limit) counts `total_done` of every
   torrent. At the limit, downloading torrents are paused and kept in `full_paused` (state "full"); finished ones
   keep seeding. A new folder (`set_download_dir`, setting `downloadDir`) uses `move_storage` and updates

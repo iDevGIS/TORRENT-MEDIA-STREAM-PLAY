@@ -223,7 +223,11 @@ ApplicationWindow {
         target: backend
         function onToast(kind, text) {
             toast.show(kind, text === "copied" ? qsTr("Link copied. Anyone with it can watch.")
-                           : text === "moved" ? qsTr("Your videos are in the new folder.") : text)
+                           : text === "moved" ? qsTr("Your videos are in the new folder.")
+                           : text === "exported" ? qsTr("The .torrent file is saved.")
+                           : text === "export_failed" ? qsTr("The .torrent file couldn’t be saved.")
+                           : text === "export_no_meta" ? qsTr("The video’s info hasn’t arrived yet, so there is no .torrent file to save.")
+                           : text)
         }
     }
 }
