@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Any speed for one video.** The menu for one video's limits has a Custom row for download and for upload:
+  type a speed in KB/s and press Enter or Set. The list of ready-made speeds is shorter, so the menu fits a small
+  window.
+
 ## [1.8.7] - 2026-12-08
 
 ### Added

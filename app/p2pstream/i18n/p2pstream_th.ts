@@ -2781,14 +2781,34 @@
         <translation>จำกัดความเร็วโหลดของวิดีโอนี้</translation>
     </message>
     <message>
-        <location filename="../qml/VideoLimitMenu.qml" line="29" />
+        <location filename="../qml/VideoLimitMenu.qml" line="28" />
+        <source>Custom download limit in KB/s</source>
+        <translation>จำกัดความเร็วดาวน์โหลดเอง (KB/s)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="30" />
         <source>Upload limit for this video</source>
         <translation>จำกัดความเร็วอัปโหลดของวิดีโอนี้</translation>
     </message>
     <message>
-        <location filename="../qml/VideoLimitMenu.qml" line="43" />
+        <location filename="../qml/VideoLimitMenu.qml" line="40" />
+        <source>Custom upload limit in KB/s</source>
+        <translation>จำกัดความเร็วอัปโหลดเอง (KB/s)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="45" />
         <source>This video’s limit also holds back computers on your local network. It can’t make the video faster than the limit for all videos.</source>
         <translation>ค่านี้จำกัดความเร็วกับเครื่องในเครือข่ายเดียวกันด้วย และตั้งให้เร็วกว่าค่าจำกัดของทุกวิดีโอไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="71" />
+        <source>Custom</source>
+        <translation>กำหนดเอง</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="97" />
+        <source>Set</source>
+        <translation>ตั้ง</translation>
     </message>
 </context>
 </TS>

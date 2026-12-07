@@ -2781,14 +2781,34 @@
         <translation>Giới hạn tải xuống của video này</translation>
     </message>
     <message>
-        <location filename="../qml/VideoLimitMenu.qml" line="29" />
+        <location filename="../qml/VideoLimitMenu.qml" line="28" />
+        <source>Custom download limit in KB/s</source>
+        <translation>Giới hạn tải xuống tùy chỉnh (KB/s)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="30" />
         <source>Upload limit for this video</source>
         <translation>Giới hạn tải lên của video này</translation>
     </message>
     <message>
-        <location filename="../qml/VideoLimitMenu.qml" line="43" />
+        <location filename="../qml/VideoLimitMenu.qml" line="40" />
+        <source>Custom upload limit in KB/s</source>
+        <translation>Giới hạn tải lên tùy chỉnh (KB/s)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="45" />
         <source>This video’s limit also holds back computers on your local network. It can’t make the video faster than the limit for all videos.</source>
         <translation>Giới hạn của video này cũng áp dụng cho máy tính trong cùng mạng nội bộ. Không thể làm video nhanh hơn giới hạn cho mọi video.</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="71" />
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="97" />
+        <source>Set</source>
+        <translation>Đặt</translation>
     </message>
 </context>
 </TS>

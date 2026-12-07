@@ -2781,14 +2781,34 @@
         <translation>Batas unduh untuk video ini</translation>
     </message>
     <message>
-        <location filename="../qml/VideoLimitMenu.qml" line="29" />
+        <location filename="../qml/VideoLimitMenu.qml" line="28" />
+        <source>Custom download limit in KB/s</source>
+        <translation>Batas unduh kustom (KB/s)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="30" />
         <source>Upload limit for this video</source>
         <translation>Batas unggah untuk video ini</translation>
     </message>
     <message>
-        <location filename="../qml/VideoLimitMenu.qml" line="43" />
+        <location filename="../qml/VideoLimitMenu.qml" line="40" />
+        <source>Custom upload limit in KB/s</source>
+        <translation>Batas unggah kustom (KB/s)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="45" />
         <source>This video’s limit also holds back computers on your local network. It can’t make the video faster than the limit for all videos.</source>
         <translation>Batas video ini juga berlaku untuk komputer di jaringan lokal yang sama. Video ini tidak bisa lebih cepat dari batas untuk semua video.</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="71" />
+        <source>Custom</source>
+        <translation>Kustom</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="97" />
+        <source>Set</source>
+        <translation>Atur</translation>
     </message>
 </context>
 </TS>

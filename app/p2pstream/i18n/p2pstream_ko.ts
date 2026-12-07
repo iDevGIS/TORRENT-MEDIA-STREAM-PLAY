@@ -2781,14 +2781,34 @@
         <translation>이 동영상의 다운로드 제한</translation>
     </message>
     <message>
-        <location filename="../qml/VideoLimitMenu.qml" line="29" />
+        <location filename="../qml/VideoLimitMenu.qml" line="28" />
+        <source>Custom download limit in KB/s</source>
+        <translation>다운로드 제한 직접 입력 (KB/s)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="30" />
         <source>Upload limit for this video</source>
         <translation>이 동영상의 업로드 제한</translation>
     </message>
     <message>
-        <location filename="../qml/VideoLimitMenu.qml" line="43" />
+        <location filename="../qml/VideoLimitMenu.qml" line="40" />
+        <source>Custom upload limit in KB/s</source>
+        <translation>업로드 제한 직접 입력 (KB/s)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="45" />
         <source>This video’s limit also holds back computers on your local network. It can’t make the video faster than the limit for all videos.</source>
         <translation>이 동영상의 제한은 같은 로컬 네트워크의 컴퓨터에도 적용됩니다. 모든 동영상의 제한보다 빠르게 할 수는 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="71" />
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoLimitMenu.qml" line="97" />
+        <source>Set</source>
+        <translation>설정</translation>
     </message>
 </context>
 </TS>

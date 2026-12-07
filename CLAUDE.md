@@ -73,7 +73,8 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   `VideoLimitMenu.qml`): libtorrent's per-torrent limits work *inside* the session's limits, so a video can only be
   slower than the global limit, never faster. They do throttle LAN peers, which the global limit skips. The menu is its
   own file with fixed step lists: a `Repeater` in a `Menu` whose model changes after it is built appends its rows at
-  the end (the Upload header landed at the bottom).
+  the end (the Upload header landed at the bottom). Each section ends in a Custom row (a `TextField` in KB/s inside the
+  menu, ticked when the limit is not a step); keep the steps few, the menu must fit the 620 px minimum window.
 - **Storage limit** (`Library.storage_limit`, setting `storageLimit`, 0 = no limit) counts `total_done` of every
   torrent. At the limit, downloading torrents are paused and kept in `full_paused` (state "full"); finished ones
   keep seeding. A new folder (`set_download_dir`, setting `downloadDir`) uses `move_storage` and updates
