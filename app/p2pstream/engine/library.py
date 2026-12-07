@@ -11,6 +11,7 @@ No Qt here: the UI polls `poll()` and `snapshot()` on a timer.
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import logging
 import os
@@ -206,6 +207,58 @@ class Lesson:
 
     def record(self) -> dict:
         return asdict(self)
+
+
+PEER_SOURCES = (("tracker", lt.peer_info.tracker), ("dht", lt.peer_info.dht), ("pex", lt.peer_info.pex),
+                ("lsd", lt.peer_info.lsd), ("resume", lt.peer_info.resume_data))
+UTP_SOCKET = 1 << 17                     # peer_info::utp_socket (the bindings leave it out)
+
+
+def peer_row(p) -> dict:
+    """One connected peer (or web seed) for the Peers panel: who, how fast both ways, how much it has,
+    how we are connected, and where we heard of it. Nothing here leaves the computer."""
+    web = p.connection_type in (lt.peer_info.web_seed, lt.peer_info.http_seed)
+    try:
+        host, port = p.ip
+    except Exception:
+        host, port = "", 0
+    try:
+        client = p.client or ""          # bytes: the program's name as the peer sends it
+        if isinstance(client, bytes):
+            client = client.decode("utf-8", "replace")
+    except Exception:
+        client = ""
+    flags = int(p.flags)
+    src = int(p.source)
+    if web:
+        address = host
+    else:
+        address = f"[{host}]:{port}" if ":" in host else f"{host}:{port}"
+    return dict(
+        address=address, client=client if not web else "", web=web,
+        down=int(p.payload_down_speed), up=int(p.payload_up_speed),
+        got=int(p.total_download), sent=int(p.total_upload),
+        progress=1.0 if web else float(p.progress), seed=bool(flags & lt.peer_info.seed) or web,
+        transport="http" if web else "utp" if flags & UTP_SOCKET else "tcp",
+        encrypted=bool(flags & (lt.peer_info.rc4_encrypted | lt.peer_info.plaintext_encrypted)),
+        incoming=not web and not flags & lt.peer_info.outgoing_connection,
+        connecting=bool(flags & (lt.peer_info.connecting | lt.peer_info.handshake)),
+        sources=[n for n, bit in PEER_SOURCES if src & bit],
+        lan=not web and is_lan(host))
+
+
+def is_lan(host: str) -> bool:
+    try:
+        a = ipaddress.ip_address(host)
+        return a.is_private or a.is_loopback or a.is_link_local
+    except ValueError:
+        return False
+
+
+def peer_sort_key(r: dict):
+    """Peers that send or get something first, then whole copies, then the rest; by address within those.
+    Not by speed: that changes every second and the rows would jump around."""
+    return (not (r["down"] or r["up"]), r["connecting"], not r["seed"], r["address"])
 
 
 class Library:
@@ -796,7 +849,9 @@ class Library:
         s = self.ses.status()
         peers = sum(h.status().num_peers for h in self.handles.values() if h.is_valid())
         down_limit, up_limit = self.rate_limits()
+        sending, receiving = self.peer_counts()
         return {"down": int(s.payload_download_rate), "up": int(s.payload_upload_rate), "peers": peers,
+                "sending": sending, "receiving": receiving,
                 "paused": self.all_paused, "downLimit": down_limit, "upLimit": up_limit,
                 "used": self.used_bytes(), "storageLimit": self.storage_limit, "full": bool(self.full_paused),
                 "downloadDir": os.path.normpath(self.download_dir), "free": free_space(self.download_dir)}
@@ -954,6 +1009,49 @@ class Library:
         h.set_upload_limit(lesson.up_limit if lesson.up_limit > 0 else -1)
 
     # -- web seeds --------------------------------------------------------------
+    # -- peers: who we are connected to ------------------------------------------------
+    def peers(self, lid: str = "") -> list[dict]:
+        """Connected peers, grouped by video (just one video when lid is given). Each group: id, title,
+        rows (peer_row, busiest first), and the counts the Online card shows."""
+        groups = []
+        for l in sorted(self.lessons.values(), key=lambda l: max(l.last_opened, l.added), reverse=True):
+            if lid and l.id != lid:
+                continue
+            h = self.handles.get(l.id)
+            if h is None or not h.is_valid():
+                continue
+            try:
+                # half-open connections (an address from DHT that never answers) aren't peers yet
+                rows = sorted((r for r in map(peer_row, h.get_peer_info()) if not r["connecting"]), key=peer_sort_key)
+                seeds = h.url_seeds()
+            except Exception:
+                continue
+            for r in rows:                   # a web seed's own address: its URL, when only one is on that host
+                if r["web"]:
+                    same = [u for u in seeds if urllib.parse.urlsplit(u).hostname == r["address"].strip("[]")]
+                    if len(same) == 1:
+                        r["address"] = same[0]
+            if not rows and not lid:
+                continue
+            groups.append(dict(id=l.id, title=pretty_title(l.name) or l.name, rows=rows,
+                               sending=sum(1 for r in rows if r["down"] > 0),
+                               receiving=sum(1 for r in rows if r["up"] > 0)))
+        return groups
+
+    def peer_counts(self) -> tuple[int, int]:
+        """(peers sending to us, peers we send to), over all videos."""
+        sending = receiving = 0
+        for h in self.handles.values():
+            try:
+                if not h.is_valid() or h.status().num_peers == 0:
+                    continue
+                for p in h.get_peer_info():
+                    sending += p.payload_down_speed > 0
+                    receiving += p.payload_up_speed > 0
+            except Exception:
+                pass
+        return sending, receiving
+
     def web_seeds(self, lid: str) -> list[dict]:
         """Every web seed of the video: url, own (added by the user, so it can be removed), and its last check:
         check = "" (not checked), checking, or probe_web_seed's code; detail."""

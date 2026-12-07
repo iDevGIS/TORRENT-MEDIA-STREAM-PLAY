@@ -556,6 +556,11 @@ class Backend(QObject):
         self._tick()
 
     @Slot(str, result="QVariantList")
+    def peers(self, lid: str):
+        """Connected peers grouped by video ("" = every video with peers); see Library.peers."""
+        return self.lib.peers(lid)
+
+    @Slot(str, result="QVariantList")
     def webSeeds(self, lid: str):
         return self.lib.web_seeds(lid)
 

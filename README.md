@@ -61,6 +61,8 @@ a source, so the more people watch a video, the faster it reaches the next perso
   - Skip the files you don't need, then pause, continue or remove a video (keeping or deleting its files).
 - **Storage**: choose the drive and folder for your videos, move the ones you have, and set a space limit (default: no limit).
 - **Speed limits** for download and upload, set separately. Computers on the same LAN are never limited. **Don’t upload (0 B/s)** turns sharing off for everyone, LAN included. A single video can have limits of its own (details dialog → Speed limits), which hold back LAN peers too.
+- **See your peers**: click the Online card (or the Peers tile in a video's details) for every peer you are
+  connected to: address, program, how much of the video it has, the speed both ways, and how you are connected.
 - **Web seeds**: add the address of your own copy on a web or cloud server (details dialog → Web seed), and viewers get the parts no peer has from there. The app checks the address and says what is wrong; **Copy magnet link** takes it along. Give the address of the `.torrent` file too (`xs=`), and a magnet link starts with no peer online at all; **Save .torrent…** writes one with the web seeds in it.
 - **Cast to TV**: DLNA smart TVs, Chromecast and AirPlay on the same Wi-Fi. The TV pulls the video from your computer
   while it downloads, and the player becomes the remote. Picked subtitles go along to DLNA TVs and Chromecast.

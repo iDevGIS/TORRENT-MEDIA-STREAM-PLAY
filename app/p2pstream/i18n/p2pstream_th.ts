@@ -435,178 +435,183 @@
         <translation>ความเร็วอัปโหลด</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="146" />
+        <location filename="../qml/LessonDetails.qml" line="148" />
         <source>Peers</source>
         <translation>เครื่องที่เชื่อมต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="147" />
+        <location filename="../qml/LessonDetails.qml" line="149" />
+        <source>See the peers</source>
+        <translation>ดูเครื่องที่เชื่อมต่อ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="152" />
         <source>Shared with others</source>
         <translation>แชร์ให้คนอื่นแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="148" />
+        <location filename="../qml/LessonDetails.qml" line="153" />
         <source>Size</source>
         <translation>ขนาด</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="149" />
+        <location filename="../qml/LessonDetails.qml" line="154" />
         <source>Files</source>
         <translation>ไฟล์</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="150" />
+        <location filename="../qml/LessonDetails.qml" line="155" />
         <source>Added</source>
         <translation>เพิ่มเมื่อ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="151" />
+        <location filename="../qml/LessonDetails.qml" line="156" />
         <source>Watched</source>
         <translation>ดูจบแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="152" />
+        <location filename="../qml/LessonDetails.qml" line="157" />
         <source>%1 of %2 episodes</source>
         <translation>%1 จาก %2 ตอน</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="180" />
+        <location filename="../qml/LessonDetails.qml" line="185" />
         <source>Open folder</source>
         <translation>เปิดโฟลเดอร์</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="193" />
+        <location filename="../qml/LessonDetails.qml" line="198" />
         <source>Web seeds</source>
         <translation>เว็บซีด</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="207" />
+        <location filename="../qml/LessonDetails.qml" line="212" />
         <source>Web seed</source>
         <translation>เว็บซีด</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="210" />
+        <location filename="../qml/LessonDetails.qml" line="215" />
         <source>Sending %1</source>
         <translation>กำลังส่ง %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LessonDetails.qml" line="211" />
+        <location filename="../qml/LessonDetails.qml" line="216" />
         <source>%n web seed(s)</source>
         <translation><numerusform>เว็บซีด %n แห่ง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="212" />
+        <location filename="../qml/LessonDetails.qml" line="217" />
         <source>None · add one</source>
         <translation>ยังไม่มี · เพิ่ม</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="235" />
+        <location filename="../qml/LessonDetails.qml" line="240" />
         <source>Files in this torrent</source>
         <translation>ไฟล์ใน torrent นี้</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="240" />
+        <location filename="../qml/LessonDetails.qml" line="245" />
         <source>Tick an episode to download it in the background</source>
         <translation>ติ๊กตอนที่อยากโหลดเก็บไว้ล่วงหน้า</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="256" />
+        <location filename="../qml/LessonDetails.qml" line="261" />
         <source>Getting video info…</source>
         <translation>กำลังดึงข้อมูลวิดีโอ…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="290" />
+        <location filename="../qml/LessonDetails.qml" line="295" />
         <source>The episode you watch is always downloaded.</source>
         <translation>ตอนที่กำลังดูจะถูกโหลดเสมอ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="317" />
-        <location filename="../qml/LessonDetails.qml" line="318" />
+        <location filename="../qml/LessonDetails.qml" line="322" />
+        <location filename="../qml/LessonDetails.qml" line="323" />
         <source>Play this episode</source>
         <translation>เล่นตอนนี้</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="371" />
+        <location filename="../qml/LessonDetails.qml" line="376" />
         <source>Speed limits</source>
         <translation>จำกัดความเร็ว</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="409" />
+        <location filename="../qml/LessonDetails.qml" line="414" />
         <source>Delete this video?</source>
         <translation>ลบวิดีโอนี้ไหม?</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="241" />
+        <location filename="../qml/LessonDetails.qml" line="246" />
         <source>Untick a file to skip it</source>
         <translation>เอาเครื่องหมายถูกออกเพื่อข้ามไฟล์</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="290" />
+        <location filename="../qml/LessonDetails.qml" line="295" />
         <source>The video is always downloaded.</source>
         <translation>ไฟล์วิดีโอจะโหลดเสมอ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="291" />
+        <location filename="../qml/LessonDetails.qml" line="296" />
         <source>Skip this file</source>
         <translation>ข้ามไฟล์นี้</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="291" />
+        <location filename="../qml/LessonDetails.qml" line="296" />
         <source>Download this file</source>
         <translation>โหลดไฟล์นี้</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="341" />
+        <location filename="../qml/LessonDetails.qml" line="346" />
         <source>Skipped</source>
         <translation>ข้าม</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="358" />
+        <location filename="../qml/LessonDetails.qml" line="363" />
         <source>Copy magnet link</source>
         <translation>คัดลอกลิงก์ magnet</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="364" />
+        <location filename="../qml/LessonDetails.qml" line="369" />
         <source>Continue</source>
         <translation>ทำต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="365" />
+        <location filename="../qml/LessonDetails.qml" line="370" />
         <source>Pause sharing</source>
         <translation>หยุดแชร์ชั่วคราว</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="365" />
+        <location filename="../qml/LessonDetails.qml" line="370" />
         <source>Pause download</source>
         <translation>หยุดโหลดชั่วคราว</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="378" />
+        <location filename="../qml/LessonDetails.qml" line="383" />
         <source>Remove…</source>
         <translation>เอาออก…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="390" />
+        <location filename="../qml/LessonDetails.qml" line="395" />
         <source>Remove from library</source>
         <translation>เอาออกจากคลัง (เก็บไฟล์ไว้)</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="394" />
+        <location filename="../qml/LessonDetails.qml" line="399" />
         <source>Remove and delete files</source>
         <translation>เอาออกและลบไฟล์</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="413" />
+        <location filename="../qml/LessonDetails.qml" line="418" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>“%1” จะถูกลบออกจากเครื่องนี้ และจะหยุดแชร์ให้คนอื่น</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="420" />
+        <location filename="../qml/LessonDetails.qml" line="425" />
         <source>Cancel</source>
         <translation>ยกเลิก</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="422" />
+        <location filename="../qml/LessonDetails.qml" line="427" />
         <source>Delete</source>
         <translation>ลบ</translation>
     </message>
@@ -906,6 +911,110 @@
         <location filename="../qml/MusicVisualizer.qml" line="355" />
         <source>Treble</source>
         <translation>เสียงแหลม</translation>
+    </message>
+</context>
+<context>
+    <name>PeersPanel</name>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="33" />
+        <source>Tracker</source>
+        <translation>Tracker</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="34" />
+        <source>DHT</source>
+        <translation>DHT</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="35" />
+        <source>Peer exchange</source>
+        <translation>แลกรายชื่อจากเครื่องอื่น (PEX)</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="36" />
+        <source>Local network</source>
+        <translation>วง LAN</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="37" />
+        <source>Link or saved list</source>
+        <translation>ลิงก์ หรือรายชื่อที่จำไว้</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="42" />
+        <source>Web seed · HTTP</source>
+        <translation>Web seed · HTTP</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="44" />
+        <source>Encrypted</source>
+        <translation>เข้ารหัส</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="45" />
+        <source>They connected</source>
+        <translation>เขาต่อเข้ามา</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="45" />
+        <source>We connected</source>
+        <translation>เราต่อไปหา</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="46" />
+        <source>On your network</source>
+        <translation>อยู่ในวง LAN เดียวกัน</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="47" />
+        <source>Found by %1</source>
+        <translation>เจอผ่าน %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="72" />
+        <source>Peers</source>
+        <translation>เครื่องที่เชื่อมต่อ</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/PeersPanel.qml" line="77" />
+        <location filename="../qml/PeersPanel.qml" line="133" />
+        <source>%n peer(s)</source>
+        <translation><numerusform>%n เครื่อง</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="78" />
+        <source>Sending to you: %1</source>
+        <translation>ส่งให้เรา: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="79" />
+        <source>Getting from you: %1</source>
+        <translation>รับจากเรา: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="88" />
+        <source>Close</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="99" />
+        <source>No one is connected right now. Peers show up here as they connect.</source>
+        <translation>ตอนนี้ยังไม่มีเครื่องไหนเชื่อมต่อ จะขึ้นที่นี่ทันทีที่มีเครื่องต่อเข้ามา</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="148" />
+        <source>Got %1 · sent %2 since connecting</source>
+        <translation>ได้รับ %1 · ส่งไป %2 ตั้งแต่เชื่อมต่อ</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="175" />
+        <source>Connecting…</source>
+        <translation>กำลังเชื่อมต่อ…</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="194" />
+        <source>Whole</source>
+        <translation>ครบ</translation>
     </message>
 </context>
 <context>
@@ -1831,7 +1940,7 @@
     </message>
     <message>
         <location filename="../qml/Sidebar.qml" line="114" />
-        <location filename="../qml/Sidebar.qml" line="305" />
+        <location filename="../qml/Sidebar.qml" line="328" />
         <source>Version %1</source>
         <translation>เวอร์ชัน %1</translation>
     </message>
@@ -1861,63 +1970,74 @@
         <translation>ว่าง %1 ในไดรฟ์ %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="209" />
+        <location filename="../qml/Sidebar.qml" line="210" />
+        <source>See the peers</source>
+        <translation>ดูเครื่องที่เชื่อมต่อ</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="218" />
+        <location filename="../qml/Sidebar.qml" line="219" />
         <source>Speed limits</source>
         <translation>จำกัดความเร็ว</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="227" />
+        <location filename="../qml/Sidebar.qml" line="241" />
         <source>Sharing paused</source>
         <translation>หยุดแชร์ไว้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="227" />
+        <location filename="../qml/Sidebar.qml" line="241" />
         <source>Online</source>
         <translation>ออนไลน์</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="231" />
+        <location filename="../qml/Sidebar.qml" line="245" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n เครื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="250" />
+        <location filename="../qml/Sidebar.qml" line="265" />
+        <source>%1 sending · %2 getting</source>
+        <translation>%1 ส่งให้เรา · %2 รับจากเรา</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="273" />
         <source>Limit</source>
         <translation>จำกัด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="266" />
+        <location filename="../qml/Sidebar.qml" line="289" />
         <source>Dark</source>
         <translation>มืด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="266" />
+        <location filename="../qml/Sidebar.qml" line="289" />
         <source>Light</source>
         <translation>สว่าง</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="266" />
+        <location filename="../qml/Sidebar.qml" line="289" />
         <source>Match system</source>
         <translation>ตามเครื่อง</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="268" />
+        <location filename="../qml/Sidebar.qml" line="291" />
         <source>Theme</source>
         <translation>ธีม</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="276" />
+        <location filename="../qml/Sidebar.qml" line="299" />
         <source>Language</source>
         <translation>ภาษา</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="305" />
-        <location filename="../qml/Sidebar.qml" line="306" />
+        <location filename="../qml/Sidebar.qml" line="328" />
+        <location filename="../qml/Sidebar.qml" line="329" />
         <source>Updates</source>
         <translation>อัปเดต</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="312" />
+        <location filename="../qml/Sidebar.qml" line="335" />
         <source>About</source>
         <translation>เกี่ยวกับ</translation>
     </message>

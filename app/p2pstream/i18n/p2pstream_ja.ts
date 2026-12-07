@@ -435,178 +435,183 @@
         <translation>アップロード速度</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="146" />
+        <location filename="../qml/LessonDetails.qml" line="148" />
         <source>Peers</source>
         <translation>接続中のピア</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="147" />
+        <location filename="../qml/LessonDetails.qml" line="149" />
+        <source>See the peers</source>
+        <translation>ピアを見る</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="152" />
         <source>Shared with others</source>
         <translation>他の人に共有</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="148" />
+        <location filename="../qml/LessonDetails.qml" line="153" />
         <source>Size</source>
         <translation>サイズ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="149" />
+        <location filename="../qml/LessonDetails.qml" line="154" />
         <source>Files</source>
         <translation>ファイル</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="150" />
+        <location filename="../qml/LessonDetails.qml" line="155" />
         <source>Added</source>
         <translation>追加日</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="151" />
+        <location filename="../qml/LessonDetails.qml" line="156" />
         <source>Watched</source>
         <translation>視聴済み</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="152" />
+        <location filename="../qml/LessonDetails.qml" line="157" />
         <source>%1 of %2 episodes</source>
         <translation>%2話中 %1話</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="180" />
+        <location filename="../qml/LessonDetails.qml" line="185" />
         <source>Open folder</source>
         <translation>フォルダーを開く</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="193" />
+        <location filename="../qml/LessonDetails.qml" line="198" />
         <source>Web seeds</source>
         <translation>Web シード</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="207" />
+        <location filename="../qml/LessonDetails.qml" line="212" />
         <source>Web seed</source>
         <translation>Web シード</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="210" />
+        <location filename="../qml/LessonDetails.qml" line="215" />
         <source>Sending %1</source>
         <translation>送信中 %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LessonDetails.qml" line="211" />
+        <location filename="../qml/LessonDetails.qml" line="216" />
         <source>%n web seed(s)</source>
         <translation><numerusform>Web シード %n 件</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="212" />
+        <location filename="../qml/LessonDetails.qml" line="217" />
         <source>None · add one</source>
         <translation>なし · 追加する</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="235" />
+        <location filename="../qml/LessonDetails.qml" line="240" />
         <source>Files in this torrent</source>
         <translation>この torrent のファイル</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="240" />
+        <location filename="../qml/LessonDetails.qml" line="245" />
         <source>Tick an episode to download it in the background</source>
         <translation>チェックしたエピソードをバックグラウンドでダウンロード</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="256" />
+        <location filename="../qml/LessonDetails.qml" line="261" />
         <source>Getting video info…</source>
         <translation>動画の情報を取得中…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="290" />
+        <location filename="../qml/LessonDetails.qml" line="295" />
         <source>The episode you watch is always downloaded.</source>
         <translation>視聴中のエピソードは常にダウンロードされます。</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="317" />
-        <location filename="../qml/LessonDetails.qml" line="318" />
+        <location filename="../qml/LessonDetails.qml" line="322" />
+        <location filename="../qml/LessonDetails.qml" line="323" />
         <source>Play this episode</source>
         <translation>このエピソードを再生</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="371" />
+        <location filename="../qml/LessonDetails.qml" line="376" />
         <source>Speed limits</source>
         <translation>速度制限</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="409" />
+        <location filename="../qml/LessonDetails.qml" line="414" />
         <source>Delete this video?</source>
         <translation>この動画を削除しますか？</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="241" />
+        <location filename="../qml/LessonDetails.qml" line="246" />
         <source>Untick a file to skip it</source>
         <translation>チェックを外すとスキップ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="290" />
+        <location filename="../qml/LessonDetails.qml" line="295" />
         <source>The video is always downloaded.</source>
         <translation>動画は常にダウンロードされます。</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="291" />
+        <location filename="../qml/LessonDetails.qml" line="296" />
         <source>Skip this file</source>
         <translation>このファイルをスキップ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="291" />
+        <location filename="../qml/LessonDetails.qml" line="296" />
         <source>Download this file</source>
         <translation>このファイルをダウンロード</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="341" />
+        <location filename="../qml/LessonDetails.qml" line="346" />
         <source>Skipped</source>
         <translation>スキップ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="358" />
+        <location filename="../qml/LessonDetails.qml" line="363" />
         <source>Copy magnet link</source>
         <translation>magnet リンクをコピー</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="364" />
+        <location filename="../qml/LessonDetails.qml" line="369" />
         <source>Continue</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="365" />
+        <location filename="../qml/LessonDetails.qml" line="370" />
         <source>Pause sharing</source>
         <translation>共有を一時停止</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="365" />
+        <location filename="../qml/LessonDetails.qml" line="370" />
         <source>Pause download</source>
         <translation>ダウンロードを一時停止</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="378" />
+        <location filename="../qml/LessonDetails.qml" line="383" />
         <source>Remove…</source>
         <translation>削除…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="390" />
+        <location filename="../qml/LessonDetails.qml" line="395" />
         <source>Remove from library</source>
         <translation>ライブラリから削除（ファイルは残す）</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="394" />
+        <location filename="../qml/LessonDetails.qml" line="399" />
         <source>Remove and delete files</source>
         <translation>削除してファイルも消す</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="413" />
+        <location filename="../qml/LessonDetails.qml" line="418" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>「%1」をこのPCから削除し、共有も停止します。</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="420" />
+        <location filename="../qml/LessonDetails.qml" line="425" />
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="422" />
+        <location filename="../qml/LessonDetails.qml" line="427" />
         <source>Delete</source>
         <translation>削除</translation>
     </message>
@@ -906,6 +911,110 @@
         <location filename="../qml/MusicVisualizer.qml" line="355" />
         <source>Treble</source>
         <translation>高音</translation>
+    </message>
+</context>
+<context>
+    <name>PeersPanel</name>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="33" />
+        <source>Tracker</source>
+        <translation>トラッカー</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="34" />
+        <source>DHT</source>
+        <translation>DHT</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="35" />
+        <source>Peer exchange</source>
+        <translation>ピア交換 (PEX)</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="36" />
+        <source>Local network</source>
+        <translation>ローカルネットワーク</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="37" />
+        <source>Link or saved list</source>
+        <translation>リンクか保存済みリスト</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="42" />
+        <source>Web seed · HTTP</source>
+        <translation>Web シード · HTTP</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="44" />
+        <source>Encrypted</source>
+        <translation>暗号化</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="45" />
+        <source>They connected</source>
+        <translation>相手から接続</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="45" />
+        <source>We connected</source>
+        <translation>こちらから接続</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="46" />
+        <source>On your network</source>
+        <translation>同じネットワーク内</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="47" />
+        <source>Found by %1</source>
+        <translation>%1 で発見</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="72" />
+        <source>Peers</source>
+        <translation>接続中のピア</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/PeersPanel.qml" line="77" />
+        <location filename="../qml/PeersPanel.qml" line="133" />
+        <source>%n peer(s)</source>
+        <translation><numerusform>%n ピア</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="78" />
+        <source>Sending to you: %1</source>
+        <translation>あなたへ送信中: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="79" />
+        <source>Getting from you: %1</source>
+        <translation>あなたから受信中: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="88" />
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="99" />
+        <source>No one is connected right now. Peers show up here as they connect.</source>
+        <translation>今は誰も接続していません。接続するとここに表示されます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="148" />
+        <source>Got %1 · sent %2 since connecting</source>
+        <translation>接続以来 受信 %1 · 送信 %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="175" />
+        <source>Connecting…</source>
+        <translation>接続中…</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="194" />
+        <source>Whole</source>
+        <translation>全体</translation>
     </message>
 </context>
 <context>
@@ -1831,7 +1940,7 @@
     </message>
     <message>
         <location filename="../qml/Sidebar.qml" line="114" />
-        <location filename="../qml/Sidebar.qml" line="305" />
+        <location filename="../qml/Sidebar.qml" line="328" />
         <source>Version %1</source>
         <translation>バージョン %1</translation>
     </message>
@@ -1861,63 +1970,74 @@
         <translation>%2 の空き %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="209" />
+        <location filename="../qml/Sidebar.qml" line="210" />
+        <source>See the peers</source>
+        <translation>ピアを見る</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="218" />
+        <location filename="../qml/Sidebar.qml" line="219" />
         <source>Speed limits</source>
         <translation>速度制限</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="227" />
+        <location filename="../qml/Sidebar.qml" line="241" />
         <source>Sharing paused</source>
         <translation>共有を一時停止中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="227" />
+        <location filename="../qml/Sidebar.qml" line="241" />
         <source>Online</source>
         <translation>オンライン</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="231" />
+        <location filename="../qml/Sidebar.qml" line="245" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n ピア</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="250" />
+        <location filename="../qml/Sidebar.qml" line="265" />
+        <source>%1 sending · %2 getting</source>
+        <translation>%1 送信中 · %2 受信中</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="273" />
         <source>Limit</source>
         <translation>制限</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="266" />
+        <location filename="../qml/Sidebar.qml" line="289" />
         <source>Dark</source>
         <translation>ダーク</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="266" />
+        <location filename="../qml/Sidebar.qml" line="289" />
         <source>Light</source>
         <translation>ライト</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="266" />
+        <location filename="../qml/Sidebar.qml" line="289" />
         <source>Match system</source>
         <translation>システムに合わせる</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="268" />
+        <location filename="../qml/Sidebar.qml" line="291" />
         <source>Theme</source>
         <translation>テーマ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="276" />
+        <location filename="../qml/Sidebar.qml" line="299" />
         <source>Language</source>
         <translation>言語</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="305" />
-        <location filename="../qml/Sidebar.qml" line="306" />
+        <location filename="../qml/Sidebar.qml" line="328" />
+        <location filename="../qml/Sidebar.qml" line="329" />
         <source>Updates</source>
         <translation>アップデート</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="312" />
+        <location filename="../qml/Sidebar.qml" line="335" />
         <source>About</source>
         <translation>このアプリについて</translation>
     </message>

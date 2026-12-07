@@ -435,178 +435,183 @@
         <translation>上傳速度</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="146" />
+        <location filename="../qml/LessonDetails.qml" line="148" />
         <source>Peers</source>
         <translation>連線的節點</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="147" />
+        <location filename="../qml/LessonDetails.qml" line="149" />
+        <source>See the peers</source>
+        <translation>查看節點</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="152" />
         <source>Shared with others</source>
         <translation>已分享給他人</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="148" />
+        <location filename="../qml/LessonDetails.qml" line="153" />
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="149" />
+        <location filename="../qml/LessonDetails.qml" line="154" />
         <source>Files</source>
         <translation>檔案</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="150" />
+        <location filename="../qml/LessonDetails.qml" line="155" />
         <source>Added</source>
         <translation>新增日期</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="151" />
+        <location filename="../qml/LessonDetails.qml" line="156" />
         <source>Watched</source>
         <translation>已看完</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="152" />
+        <location filename="../qml/LessonDetails.qml" line="157" />
         <source>%1 of %2 episodes</source>
         <translation>%1 / %2 集</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="180" />
+        <location filename="../qml/LessonDetails.qml" line="185" />
         <source>Open folder</source>
         <translation>開啟資料夾</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="193" />
+        <location filename="../qml/LessonDetails.qml" line="198" />
         <source>Web seeds</source>
         <translation>Web 種子</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="207" />
+        <location filename="../qml/LessonDetails.qml" line="212" />
         <source>Web seed</source>
         <translation>Web 種子</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="210" />
+        <location filename="../qml/LessonDetails.qml" line="215" />
         <source>Sending %1</source>
         <translation>正在傳送 %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LessonDetails.qml" line="211" />
+        <location filename="../qml/LessonDetails.qml" line="216" />
         <source>%n web seed(s)</source>
         <translation><numerusform>%n 個 Web 種子</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="212" />
+        <location filename="../qml/LessonDetails.qml" line="217" />
         <source>None · add one</source>
         <translation>無 · 新增一個</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="235" />
+        <location filename="../qml/LessonDetails.qml" line="240" />
         <source>Files in this torrent</source>
         <translation>此種子中的檔案</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="240" />
+        <location filename="../qml/LessonDetails.qml" line="245" />
         <source>Tick an episode to download it in the background</source>
         <translation>勾選的劇集會在背景下載</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="241" />
+        <location filename="../qml/LessonDetails.qml" line="246" />
         <source>Untick a file to skip it</source>
         <translation>取消勾選即可跳過</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="256" />
+        <location filename="../qml/LessonDetails.qml" line="261" />
         <source>Getting video info…</source>
         <translation>正在取得影片資訊…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="290" />
+        <location filename="../qml/LessonDetails.qml" line="295" />
         <source>The episode you watch is always downloaded.</source>
         <translation>正在看的這一集總會下載。</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="290" />
+        <location filename="../qml/LessonDetails.qml" line="295" />
         <source>The video is always downloaded.</source>
         <translation>影片始終會下載。</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="291" />
+        <location filename="../qml/LessonDetails.qml" line="296" />
         <source>Skip this file</source>
         <translation>跳過此檔案</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="291" />
+        <location filename="../qml/LessonDetails.qml" line="296" />
         <source>Download this file</source>
         <translation>下載此檔案</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="317" />
-        <location filename="../qml/LessonDetails.qml" line="318" />
+        <location filename="../qml/LessonDetails.qml" line="322" />
+        <location filename="../qml/LessonDetails.qml" line="323" />
         <source>Play this episode</source>
         <translation>播放這一集</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="341" />
+        <location filename="../qml/LessonDetails.qml" line="346" />
         <source>Skipped</source>
         <translation>已跳過</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="358" />
+        <location filename="../qml/LessonDetails.qml" line="363" />
         <source>Copy magnet link</source>
         <translation>複製 magnet 連結</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="364" />
+        <location filename="../qml/LessonDetails.qml" line="369" />
         <source>Continue</source>
         <translation>繼續</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="365" />
+        <location filename="../qml/LessonDetails.qml" line="370" />
         <source>Pause sharing</source>
         <translation>暫停分享</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="365" />
+        <location filename="../qml/LessonDetails.qml" line="370" />
         <source>Pause download</source>
         <translation>暫停下載</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="371" />
+        <location filename="../qml/LessonDetails.qml" line="376" />
         <source>Speed limits</source>
         <translation>速度限制</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="378" />
+        <location filename="../qml/LessonDetails.qml" line="383" />
         <source>Remove…</source>
         <translation>移除…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="390" />
+        <location filename="../qml/LessonDetails.qml" line="395" />
         <source>Remove from library</source>
         <translation>從媒體庫移除（保留檔案）</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="394" />
+        <location filename="../qml/LessonDetails.qml" line="399" />
         <source>Remove and delete files</source>
         <translation>移除並刪除檔案</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="409" />
+        <location filename="../qml/LessonDetails.qml" line="414" />
         <source>Delete this video?</source>
         <translation>刪除此影片？</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="413" />
+        <location filename="../qml/LessonDetails.qml" line="418" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>「%1」將從本機刪除，並停止分享。</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="420" />
+        <location filename="../qml/LessonDetails.qml" line="425" />
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="422" />
+        <location filename="../qml/LessonDetails.qml" line="427" />
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
@@ -906,6 +911,110 @@
         <location filename="../qml/MusicVisualizer.qml" line="355" />
         <source>Treble</source>
         <translation>高音</translation>
+    </message>
+</context>
+<context>
+    <name>PeersPanel</name>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="33" />
+        <source>Tracker</source>
+        <translation>Tracker</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="34" />
+        <source>DHT</source>
+        <translation>DHT</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="35" />
+        <source>Peer exchange</source>
+        <translation>節點交換 (PEX)</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="36" />
+        <source>Local network</source>
+        <translation>區域網路</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="37" />
+        <source>Link or saved list</source>
+        <translation>連結或已儲存的清單</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="42" />
+        <source>Web seed · HTTP</source>
+        <translation>Web 種子 · HTTP</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="44" />
+        <source>Encrypted</source>
+        <translation>已加密</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="45" />
+        <source>They connected</source>
+        <translation>對方連入</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="45" />
+        <source>We connected</source>
+        <translation>我方連出</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="46" />
+        <source>On your network</source>
+        <translation>在你的區域網路內</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="47" />
+        <source>Found by %1</source>
+        <translation>透過 %1 找到</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="72" />
+        <source>Peers</source>
+        <translation>連線的節點</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/PeersPanel.qml" line="77" />
+        <location filename="../qml/PeersPanel.qml" line="133" />
+        <source>%n peer(s)</source>
+        <translation><numerusform>%n 個節點</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="78" />
+        <source>Sending to you: %1</source>
+        <translation>正在傳給你：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="79" />
+        <source>Getting from you: %1</source>
+        <translation>正在從你接收：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="88" />
+        <source>Close</source>
+        <translation>關閉</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="99" />
+        <source>No one is connected right now. Peers show up here as they connect.</source>
+        <translation>目前沒有任何連線。節點連上後會顯示在這裡。</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="148" />
+        <source>Got %1 · sent %2 since connecting</source>
+        <translation>連線以來 收到 %1 · 傳送 %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="175" />
+        <source>Connecting…</source>
+        <translation>正在連線…</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="194" />
+        <source>Whole</source>
+        <translation>完整</translation>
     </message>
 </context>
 <context>
@@ -1831,7 +1940,7 @@
     </message>
     <message>
         <location filename="../qml/Sidebar.qml" line="114" />
-        <location filename="../qml/Sidebar.qml" line="305" />
+        <location filename="../qml/Sidebar.qml" line="328" />
         <source>Version %1</source>
         <translation>版本 %1</translation>
     </message>
@@ -1861,63 +1970,74 @@
         <translation>%2 可用 %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="209" />
+        <location filename="../qml/Sidebar.qml" line="210" />
+        <source>See the peers</source>
+        <translation>查看節點</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="218" />
+        <location filename="../qml/Sidebar.qml" line="219" />
         <source>Speed limits</source>
         <translation>速度限制</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="227" />
+        <location filename="../qml/Sidebar.qml" line="241" />
         <source>Sharing paused</source>
         <translation>已暫停分享</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="227" />
+        <location filename="../qml/Sidebar.qml" line="241" />
         <source>Online</source>
         <translation>線上</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="231" />
+        <location filename="../qml/Sidebar.qml" line="245" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n 個節點</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="250" />
+        <location filename="../qml/Sidebar.qml" line="265" />
+        <source>%1 sending · %2 getting</source>
+        <translation>%1 在傳給你 · %2 在接收</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="273" />
         <source>Limit</source>
         <translation>限速</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="266" />
+        <location filename="../qml/Sidebar.qml" line="289" />
         <source>Dark</source>
         <translation>深色</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="266" />
+        <location filename="../qml/Sidebar.qml" line="289" />
         <source>Light</source>
         <translation>淺色</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="266" />
+        <location filename="../qml/Sidebar.qml" line="289" />
         <source>Match system</source>
         <translation>跟隨系統</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="268" />
+        <location filename="../qml/Sidebar.qml" line="291" />
         <source>Theme</source>
         <translation>主題</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="276" />
+        <location filename="../qml/Sidebar.qml" line="299" />
         <source>Language</source>
         <translation>語言</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="305" />
-        <location filename="../qml/Sidebar.qml" line="306" />
+        <location filename="../qml/Sidebar.qml" line="328" />
+        <location filename="../qml/Sidebar.qml" line="329" />
         <source>Updates</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="312" />
+        <location filename="../qml/Sidebar.qml" line="335" />
         <source>About</source>
         <translation>關於</translation>
     </message>

@@ -143,7 +143,12 @@ Dialog {
             rowSpacing: 10
             Stat { iconName: "down"; label: qsTr("Download speed"); value: dlg.lesson ? Theme.rate(dlg.lesson.down) : "" }
             Stat { iconName: "up"; label: qsTr("Upload speed"); value: dlg.lesson ? Theme.rate(dlg.lesson.up) : "" }
-            Stat { iconName: "users"; label: qsTr("Peers"); value: dlg.lesson ? dlg.lesson.peers + "" : "" }
+            Stat {
+                objectName: "peersStat"
+                iconName: "users"; label: qsTr("Peers"); value: dlg.lesson ? dlg.lesson.peers + "" : ""
+                hint: qsTr("See the peers")
+                onTapped: { peerPanel.lessonId = dlg.lessonId; peerPanel.open() }
+            }
             Stat { iconName: "share"; label: qsTr("Shared with others"); value: dlg.lesson ? Theme.bytes(dlg.lesson.uploaded) : "" }
             Stat { iconName: "file"; label: qsTr("Size"); value: dlg.lesson ? Theme.bytes(dlg.lesson.size) : "" }
             Stat { iconName: "library"; label: qsTr("Files"); value: dlg.lesson ? dlg.lesson.files + "" : "" }
@@ -426,16 +431,39 @@ Dialog {
         }
     }
 
+    // the peers of this video, from the Peers tile
+    PeersPanel {
+        id: peerPanel
+        objectName: "detailPeers"
+        parent: Overlay.overlay
+        x: (parent.width - width) / 2
+        y: (parent.height - height) / 2
+    }
+
+    // a number tile; one with a hint opens something when clicked
     component Stat: Rectangle {
+        id: stat
         property string iconName: ""
         property string label: ""
         property string value: ""
+        property string hint: ""
+        signal tapped()
         Layout.fillWidth: true
         Layout.preferredWidth: 1
         implicitHeight: 66
         radius: 12
-        color: Theme.card
-        border.color: Theme.line
+        color: hint && statHover.hovered ? Theme.card2 : Theme.card
+        border.color: hint && statHover.hovered ? Theme.accent : Theme.line
+        HoverHandler { id: statHover; enabled: stat.hint !== ""; cursorShape: Qt.PointingHandCursor }
+        TapHandler { enabled: stat.hint !== ""; onTapped: stat.tapped() }
+        ToolTip.visible: hint !== "" && statHover.hovered
+        ToolTip.delay: 600
+        ToolTip.text: hint
+        Icon {
+            visible: stat.hint !== ""
+            anchors { right: parent.right; top: parent.top; margins: 12 }
+            name: "chevron"; size: 13; color: statHover.hovered ? Theme.accent : Theme.faint
+        }
         ColumnLayout {
             anchors.fill: parent
             anchors.margins: 12

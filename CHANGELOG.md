@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **See your peers.** Click the Online card in the sidebar, or the Peers tile in a video's details, for every
+  peer you are connected to, grouped by video: its address and program, how much of the video it has, the speed
+  both ways, and how you are connected (TCP or uTP, encrypted, who connected to whom, and whether it was found by
+  DHT, a tracker, peer exchange or the local network). Web seeds are listed with their address. The card also says
+  how many peers are sending to you and getting from you. The speed-limit menu moved to the button in the
+  card's corner.
+
 ## [1.9.0] - 2026-12-08
 
 ### Added

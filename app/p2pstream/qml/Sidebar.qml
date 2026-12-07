@@ -192,25 +192,39 @@ Item {
                 }
             }
 
-            // Online card (click: speed limits)
+            // Online card (click: the peers; the speed button in its corner: speed limits)
             Rectangle {
                 id: onlineCard
                 objectName: "onlineCard"
                 function openLimits() { limitMenu.popup(onlineCard, 0, -limitMenu.implicitHeight - 8) }
+                function openPeers() { peersPanel.open() }
                 Layout.fillWidth: true
                 implicitHeight: onlineCol.implicitHeight + 28
                 radius: 14
                 color: onlineHover.hovered ? Theme.card2 : Theme.card
                 border.color: onlineHover.hovered ? Theme.accent : Theme.line
                 HoverHandler { id: onlineHover; cursorShape: Qt.PointingHandCursor }
-                TapHandler { onTapped: onlineCard.openLimits() }
-                ToolTip.visible: onlineHover.hovered
+                TapHandler { onTapped: if (!speedBtn.hovered) onlineCard.openPeers() }   // the speed button has its own
+                ToolTip.visible: onlineHover.hovered && !speedBtn.hovered
                 ToolTip.delay: 600
-                ToolTip.text: qsTr("Speed limits")
-                Icon {
-                    anchors { right: parent.right; top: parent.top; margins: 12 }
-                    name: "speed"; size: 15
-                    color: (backend.totals.downLimit || backend.totals.upLimit) ? Theme.accent : Theme.faint
+                ToolTip.text: qsTr("See the peers")
+                AppButton {
+                    id: speedBtn
+                    objectName: "speedLimitsButton"
+                    anchors { right: parent.right; top: parent.top; margins: 6 }
+                    kind: "ghost"; compact: true; implicitWidth: 30; implicitHeight: 30
+                    iconName: "speed"; iconSize: 15
+                    ink: (backend.totals.downLimit || backend.totals.upLimit) ? Theme.accent : Theme.faint
+                    Accessible.name: qsTr("Speed limits")
+                    ToolTip.visible: hovered; ToolTip.delay: 400; ToolTip.text: qsTr("Speed limits")
+                    onClicked: onlineCard.openLimits()
+                }
+                PeersPanel {
+                    id: peersPanel
+                    objectName: "peersPanel"
+                    popupType: page.popupKind
+                    x: onlineCard.width + 12
+                    y: onlineCard.height - height
                 }
                 Column {
                     id: onlineCol
@@ -243,6 +257,15 @@ Item {
                             Icon { name: "up"; size: 14; color: Theme.dim; anchors.verticalCenter: parent.verticalCenter }
                             Text { text: Theme.rate(backend.totals.up || 0); font.family: Theme.mono; font.pixelSize: 12; color: Theme.text }
                         }
+                    }
+                    // who the traffic is with
+                    Text {
+                        visible: (backend.totals.peers || 0) > 0
+                        width: parent.width
+                        text: qsTr("%1 sending · %2 getting").arg(backend.totals.sending || 0).arg(backend.totals.receiving || 0)
+                        font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
+                        elide: Text.ElideRight
+                        topPadding: -4
                     }
                     Text {
                         visible: (backend.totals.downLimit || 0) > 0 || (backend.totals.upLimit || 0) !== 0

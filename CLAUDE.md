@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 55 passed
+python -m pytest -q              # must print 56 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -89,6 +89,13 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   torrent then downloads from a web seed alone. **Save .torrent** (`export_torrent`): `write_torrent_file` refuses a
   hybrid torrent added by magnet ("missing piece layer hashes": its info has none), so it is written from
   `save_resume_data(save_info_dict)` params instead (they have the merkle trees once the data is in).
+- **Peers panel** (`PeersPanel.qml`, `Library.peers` / `peer_row`, `tests/test_peers.py`): `peer_info.client` is
+  **bytes** (decode it), the bindings leave out the `utp_socket` flag (`1 << 17`), a web seed's `ip` is only
+  host:port (the row shows its URL when one seed is on that host), and a magnet's `x.pe` peers come with the
+  `resume_data` source ("Link or saved list"). Half-open connections are hidden, so the panel and the Online card
+  count the same peers. Rows sort by "sending or getting" then whole copies, never by speed (they would jump).
+  The card's TapHandler opens the panel unless the speed button is hovered (a parent TapHandler fires too).
+  To try it: `tools/seed_lesson.py` in its own process; a second session inside the app's process never connected.
 - **Storage limit** (`Library.storage_limit`, setting `storageLimit`, 0 = no limit) counts `total_done` of every
   torrent. At the limit, downloading torrents are paused and kept in `full_paused` (state "full"); finished ones
   keep seeding. A new folder (`set_download_dir`, setting `downloadDir`) uses `move_storage` and updates

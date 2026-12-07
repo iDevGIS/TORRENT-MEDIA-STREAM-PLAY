@@ -435,178 +435,183 @@
         <translation>업로드 속도</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="146" />
+        <location filename="../qml/LessonDetails.qml" line="148" />
         <source>Peers</source>
         <translation>연결된 피어</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="147" />
+        <location filename="../qml/LessonDetails.qml" line="149" />
+        <source>See the peers</source>
+        <translation>피어 보기</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="152" />
         <source>Shared with others</source>
         <translation>다른 사람에게 공유</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="148" />
+        <location filename="../qml/LessonDetails.qml" line="153" />
         <source>Size</source>
         <translation>크기</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="149" />
+        <location filename="../qml/LessonDetails.qml" line="154" />
         <source>Files</source>
         <translation>파일</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="150" />
+        <location filename="../qml/LessonDetails.qml" line="155" />
         <source>Added</source>
         <translation>추가한 날</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="151" />
+        <location filename="../qml/LessonDetails.qml" line="156" />
         <source>Watched</source>
         <translation>시청 완료</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="152" />
+        <location filename="../qml/LessonDetails.qml" line="157" />
         <source>%1 of %2 episodes</source>
         <translation>%2화 중 %1화</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="180" />
+        <location filename="../qml/LessonDetails.qml" line="185" />
         <source>Open folder</source>
         <translation>폴더 열기</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="193" />
+        <location filename="../qml/LessonDetails.qml" line="198" />
         <source>Web seeds</source>
         <translation>웹 시드</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="207" />
+        <location filename="../qml/LessonDetails.qml" line="212" />
         <source>Web seed</source>
         <translation>웹 시드</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="210" />
+        <location filename="../qml/LessonDetails.qml" line="215" />
         <source>Sending %1</source>
         <translation>전송 중 %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LessonDetails.qml" line="211" />
+        <location filename="../qml/LessonDetails.qml" line="216" />
         <source>%n web seed(s)</source>
         <translation><numerusform>웹 시드 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="212" />
+        <location filename="../qml/LessonDetails.qml" line="217" />
         <source>None · add one</source>
         <translation>없음 · 추가</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="235" />
+        <location filename="../qml/LessonDetails.qml" line="240" />
         <source>Files in this torrent</source>
         <translation>이 토렌트의 파일</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="240" />
+        <location filename="../qml/LessonDetails.qml" line="245" />
         <source>Tick an episode to download it in the background</source>
         <translation>체크한 화를 백그라운드에서 다운로드</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="256" />
+        <location filename="../qml/LessonDetails.qml" line="261" />
         <source>Getting video info…</source>
         <translation>동영상 정보를 가져오는 중…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="290" />
+        <location filename="../qml/LessonDetails.qml" line="295" />
         <source>The episode you watch is always downloaded.</source>
         <translation>보고 있는 화는 항상 다운로드됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="317" />
-        <location filename="../qml/LessonDetails.qml" line="318" />
+        <location filename="../qml/LessonDetails.qml" line="322" />
+        <location filename="../qml/LessonDetails.qml" line="323" />
         <source>Play this episode</source>
         <translation>이 화 재생</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="371" />
+        <location filename="../qml/LessonDetails.qml" line="376" />
         <source>Speed limits</source>
         <translation>속도 제한</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="409" />
+        <location filename="../qml/LessonDetails.qml" line="414" />
         <source>Delete this video?</source>
         <translation>이 동영상을 삭제할까요?</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="241" />
+        <location filename="../qml/LessonDetails.qml" line="246" />
         <source>Untick a file to skip it</source>
         <translation>체크를 해제하면 건너뜀</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="290" />
+        <location filename="../qml/LessonDetails.qml" line="295" />
         <source>The video is always downloaded.</source>
         <translation>동영상은 항상 다운로드됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="291" />
+        <location filename="../qml/LessonDetails.qml" line="296" />
         <source>Skip this file</source>
         <translation>이 파일 건너뛰기</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="291" />
+        <location filename="../qml/LessonDetails.qml" line="296" />
         <source>Download this file</source>
         <translation>이 파일 다운로드</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="341" />
+        <location filename="../qml/LessonDetails.qml" line="346" />
         <source>Skipped</source>
         <translation>건너뜀</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="358" />
+        <location filename="../qml/LessonDetails.qml" line="363" />
         <source>Copy magnet link</source>
         <translation>magnet 링크 복사</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="364" />
+        <location filename="../qml/LessonDetails.qml" line="369" />
         <source>Continue</source>
         <translation>계속</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="365" />
+        <location filename="../qml/LessonDetails.qml" line="370" />
         <source>Pause sharing</source>
         <translation>공유 일시 정지</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="365" />
+        <location filename="../qml/LessonDetails.qml" line="370" />
         <source>Pause download</source>
         <translation>다운로드 일시 정지</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="378" />
+        <location filename="../qml/LessonDetails.qml" line="383" />
         <source>Remove…</source>
         <translation>제거…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="390" />
+        <location filename="../qml/LessonDetails.qml" line="395" />
         <source>Remove from library</source>
         <translation>보관함에서 제거 (파일 유지)</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="394" />
+        <location filename="../qml/LessonDetails.qml" line="399" />
         <source>Remove and delete files</source>
         <translation>제거하고 파일 삭제</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="413" />
+        <location filename="../qml/LessonDetails.qml" line="418" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>“%1”이(가) 이 PC에서 삭제되고 공유도 중지됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="420" />
+        <location filename="../qml/LessonDetails.qml" line="425" />
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="422" />
+        <location filename="../qml/LessonDetails.qml" line="427" />
         <source>Delete</source>
         <translation>삭제</translation>
     </message>
@@ -906,6 +911,110 @@
         <location filename="../qml/MusicVisualizer.qml" line="355" />
         <source>Treble</source>
         <translation>고음</translation>
+    </message>
+</context>
+<context>
+    <name>PeersPanel</name>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="33" />
+        <source>Tracker</source>
+        <translation>트래커</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="34" />
+        <source>DHT</source>
+        <translation>DHT</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="35" />
+        <source>Peer exchange</source>
+        <translation>피어 교환(PEX)</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="36" />
+        <source>Local network</source>
+        <translation>로컬 네트워크</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="37" />
+        <source>Link or saved list</source>
+        <translation>링크 또는 저장된 목록</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="42" />
+        <source>Web seed · HTTP</source>
+        <translation>웹 시드 · HTTP</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="44" />
+        <source>Encrypted</source>
+        <translation>암호화됨</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="45" />
+        <source>They connected</source>
+        <translation>상대가 연결함</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="45" />
+        <source>We connected</source>
+        <translation>내가 연결함</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="46" />
+        <source>On your network</source>
+        <translation>같은 네트워크</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="47" />
+        <source>Found by %1</source>
+        <translation>%1(으)로 찾음</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="72" />
+        <source>Peers</source>
+        <translation>연결된 피어</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/PeersPanel.qml" line="77" />
+        <location filename="../qml/PeersPanel.qml" line="133" />
+        <source>%n peer(s)</source>
+        <translation><numerusform>피어 %n개</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="78" />
+        <source>Sending to you: %1</source>
+        <translation>나에게 보내는 중: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="79" />
+        <source>Getting from you: %1</source>
+        <translation>나에게서 받는 중: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="88" />
+        <source>Close</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="99" />
+        <source>No one is connected right now. Peers show up here as they connect.</source>
+        <translation>지금은 연결된 피어가 없습니다. 연결되면 여기에 표시됩니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="148" />
+        <source>Got %1 · sent %2 since connecting</source>
+        <translation>연결 후 받음 %1 · 보냄 %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="175" />
+        <source>Connecting…</source>
+        <translation>연결 중…</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPanel.qml" line="194" />
+        <source>Whole</source>
+        <translation>전체</translation>
     </message>
 </context>
 <context>
@@ -1831,7 +1940,7 @@
     </message>
     <message>
         <location filename="../qml/Sidebar.qml" line="114" />
-        <location filename="../qml/Sidebar.qml" line="305" />
+        <location filename="../qml/Sidebar.qml" line="328" />
         <source>Version %1</source>
         <translation>버전 %1</translation>
     </message>
@@ -1861,63 +1970,74 @@
         <translation>%2에 %1 남음</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="209" />
+        <location filename="../qml/Sidebar.qml" line="210" />
+        <source>See the peers</source>
+        <translation>피어 보기</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="218" />
+        <location filename="../qml/Sidebar.qml" line="219" />
         <source>Speed limits</source>
         <translation>속도 제한</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="227" />
+        <location filename="../qml/Sidebar.qml" line="241" />
         <source>Sharing paused</source>
         <translation>공유 일시 정지됨</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="227" />
+        <location filename="../qml/Sidebar.qml" line="241" />
         <source>Online</source>
         <translation>온라인</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="231" />
+        <location filename="../qml/Sidebar.qml" line="245" />
         <source>%n peer(s)</source>
         <translation><numerusform>피어 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="250" />
+        <location filename="../qml/Sidebar.qml" line="265" />
+        <source>%1 sending · %2 getting</source>
+        <translation>%1 보내는 중 · %2 받는 중</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="273" />
         <source>Limit</source>
         <translation>제한</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="266" />
+        <location filename="../qml/Sidebar.qml" line="289" />
         <source>Dark</source>
         <translation>어둡게</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="266" />
+        <location filename="../qml/Sidebar.qml" line="289" />
         <source>Light</source>
         <translation>밝게</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="266" />
+        <location filename="../qml/Sidebar.qml" line="289" />
         <source>Match system</source>
         <translation>시스템 설정</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="268" />
+        <location filename="../qml/Sidebar.qml" line="291" />
         <source>Theme</source>
         <translation>테마</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="276" />
+        <location filename="../qml/Sidebar.qml" line="299" />
         <source>Language</source>
         <translation>언어</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="305" />
-        <location filename="../qml/Sidebar.qml" line="306" />
+        <location filename="../qml/Sidebar.qml" line="328" />
+        <location filename="../qml/Sidebar.qml" line="329" />
         <source>Updates</source>
         <translation>업데이트</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="312" />
+        <location filename="../qml/Sidebar.qml" line="335" />
         <source>About</source>
         <translation>정보</translation>
     </message>
