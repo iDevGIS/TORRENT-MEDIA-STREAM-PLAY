@@ -1,6 +1,6 @@
 # Privacy
 
-**P2P Stream Play** (the desktop app TORRENT-MEDIA-STREAM-PLAY) · Effective 2026-12-07 · applies to version 1.0.0 and later
+**P2P Stream Play** (the desktop app TORRENT-MEDIA-STREAM-PLAY) · Effective 2026-12-08 · applies to version 1.0.0 and later
 
 **The short version:** there is no account, no server of ours, no analytics, no ads and no crash reporting.
 Everything the app keeps stays on your computer. However, BitTorrent is a public network: while you download or share a video,
@@ -16,7 +16,7 @@ It does not report crashes or count usage. From version 1.4.0 it checks GitHub f
 
 | What | Where (Windows) | Contents |
 |---|---|---|
-| Library | `%APPDATA%\P2P Stream Play\P2P Stream Play\library.json` | For each video: its name, the magnet link or the path of the `.torrent` file you opened, the save folder, when you added and last opened it, how far you watched, whether you finished it, whether you paused it, and its own speed limits if you set any |
+| Library | `%APPDATA%\P2P Stream Play\P2P Stream Play\library.json` | For each video: its name, the magnet link or the path of the `.torrent` file you opened, the save folder, when you added and last opened it, how far you watched, whether you finished it, whether you paused it, its own speed limits if you set any, and the web seeds you added to it |
 | Thumbnails | `…\P2P Stream Play\thumbs\<id>.jpg` | One frame from each video you have played, shown on its library card. Deleted when you remove the video |
 | Resume data | `…\P2P Stream Play\resume\<id>.resume` | Download progress and the torrent's metadata, so a video restarts without the original `.torrent` file. It may also list the addresses of peers seen recently |
 | Log | `…\P2P Stream Play\p2pstream.log` | When the app starts, its version, and warnings and errors. These can include file paths and video names |
@@ -63,7 +63,11 @@ being shared (until you pause or remove it, or quit the app):
   LAN or Wi-Fi, so they can share at LAN speed.
 - **Your router:** the app asks it to open port 6881 (UPnP and NAT-PMP), so peers can reach you.
   Windows may ask you to allow the app through the firewall the first time.
-- **Web seeds:** if a torrent lists a web address for its file, the app downloads from that server as well.
+- **Web seeds:** if a torrent or magnet link lists a web address for its file, or you add one to a video, the app
+  downloads from that server as well. That server sees your IP address and which parts of the file you ask for.
+  When you add a web seed, press **Check again**, or a web seed fails, the app asks the server for the file's first
+  byte to say what is wrong (sending `P2P Stream Play/<version>`). **Copy magnet link** puts the video's web seeds
+  in the link.
 
 When a video is playing, the player reads it from a server on `127.0.0.1` (this computer only), behind a random,
 one-time address. It cannot be reached from other computers.

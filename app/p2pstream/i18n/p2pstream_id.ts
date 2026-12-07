@@ -470,118 +470,143 @@
         <translation>%1 dari %2 episode</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="177" />
+        <location filename="../qml/LessonDetails.qml" line="180" />
         <source>Open folder</source>
         <translation>Buka folder</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="190" />
+        <location filename="../qml/LessonDetails.qml" line="193" />
+        <source>Web seeds</source>
+        <translation>Web seed</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="207" />
+        <source>Web seed</source>
+        <translation>Web seed</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="210" />
+        <source>Sending %1</source>
+        <translation>Mengirim %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LessonDetails.qml" line="211" />
+        <source>%n web seed(s)</source>
+        <translation><numerusform>%n web seed</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="212" />
+        <source>None · add one</source>
+        <translation>Belum ada · tambah</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="235" />
         <source>Files in this torrent</source>
         <translation>File dalam torrent ini</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="195" />
+        <location filename="../qml/LessonDetails.qml" line="240" />
         <source>Tick an episode to download it in the background</source>
         <translation>Centang episode untuk mengunduhnya di latar belakang</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="211" />
+        <location filename="../qml/LessonDetails.qml" line="256" />
         <source>Getting video info…</source>
         <translation>Mengambil info video…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="245" />
+        <location filename="../qml/LessonDetails.qml" line="290" />
         <source>The episode you watch is always downloaded.</source>
         <translation>Episode yang ditonton selalu diunduh.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="272" />
-        <location filename="../qml/LessonDetails.qml" line="273" />
+        <location filename="../qml/LessonDetails.qml" line="317" />
+        <location filename="../qml/LessonDetails.qml" line="318" />
         <source>Play this episode</source>
         <translation>Putar episode ini</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="326" />
+        <location filename="../qml/LessonDetails.qml" line="371" />
         <source>Speed limits</source>
         <translation>Batas kecepatan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="364" />
+        <location filename="../qml/LessonDetails.qml" line="409" />
         <source>Delete this video?</source>
         <translation>Hapus video ini?</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="196" />
+        <location filename="../qml/LessonDetails.qml" line="241" />
         <source>Untick a file to skip it</source>
         <translation>Hapus centang untuk melewati file</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="245" />
+        <location filename="../qml/LessonDetails.qml" line="290" />
         <source>The video is always downloaded.</source>
         <translation>Video selalu diunduh.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="246" />
+        <location filename="../qml/LessonDetails.qml" line="291" />
         <source>Skip this file</source>
         <translation>Lewati file ini</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="246" />
+        <location filename="../qml/LessonDetails.qml" line="291" />
         <source>Download this file</source>
         <translation>Unduh file ini</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="296" />
+        <location filename="../qml/LessonDetails.qml" line="341" />
         <source>Skipped</source>
         <translation>Dilewati</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="313" />
+        <location filename="../qml/LessonDetails.qml" line="358" />
         <source>Copy magnet link</source>
         <translation>Salin tautan magnet</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="319" />
+        <location filename="../qml/LessonDetails.qml" line="364" />
         <source>Continue</source>
         <translation>Lanjutkan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="320" />
+        <location filename="../qml/LessonDetails.qml" line="365" />
         <source>Pause sharing</source>
         <translation>Jeda berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="320" />
+        <location filename="../qml/LessonDetails.qml" line="365" />
         <source>Pause download</source>
         <translation>Jeda unduhan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="333" />
+        <location filename="../qml/LessonDetails.qml" line="378" />
         <source>Remove…</source>
         <translation>Hapus…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="345" />
+        <location filename="../qml/LessonDetails.qml" line="390" />
         <source>Remove from library</source>
         <translation>Hapus dari pustaka (simpan file)</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="349" />
+        <location filename="../qml/LessonDetails.qml" line="394" />
         <source>Remove and delete files</source>
         <translation>Hapus beserta file</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="368" />
+        <location filename="../qml/LessonDetails.qml" line="413" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>“%1” akan dihapus dari perangkat ini dan tidak dibagikan lagi.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="375" />
+        <location filename="../qml/LessonDetails.qml" line="420" />
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="377" />
+        <location filename="../qml/LessonDetails.qml" line="422" />
         <source>Delete</source>
         <translation>Hapus</translation>
     </message>
@@ -2809,6 +2834,116 @@
         <location filename="../qml/VideoLimitMenu.qml" line="97" />
         <source>Set</source>
         <translation>Atur</translation>
+    </message>
+</context>
+<context>
+    <name>WebSeedPanel</name>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="26" />
+        <source>Checking…</source>
+        <translation>Memeriksa…</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="27" />
+        <source>Ready: the file is there, and it can send parts of it</source>
+        <translation>Siap: file ada, dan bisa dikirim per bagian</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="28" />
+        <source>Not found on the server (404)</source>
+        <translation>Tidak ditemukan di server (404)</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="29" />
+        <source>The server answered with error %1</source>
+        <translation>Server menjawab dengan galat %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="30" />
+        <source>The server can only send the whole file, not parts of it</source>
+        <translation>Server hanya bisa mengirim seluruh file, tidak per bagian</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="31" />
+        <source>The file on the server is a different size (%1)</source>
+        <translation>Ukuran file di server berbeda (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="32" />
+        <source>Can’t connect: %1</source>
+        <translation>Tidak bisa terhubung: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="33" />
+        <source>Can’t connect: no server has that name</source>
+        <translation>Tidak bisa terhubung: tidak ada server dengan nama itu</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="34" />
+        <source>Can’t connect: nothing answers at that address</source>
+        <translation>Tidak bisa terhubung: tidak ada yang menjawab di alamat itu</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="35" />
+        <source>Can’t connect: the server took too long to answer</source>
+        <translation>Tidak bisa terhubung: server terlalu lama menjawab</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <source>Not checked yet</source>
+        <translation>Belum diperiksa</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <source>From the torrent · not checked</source>
+        <translation>Dari torrent · belum diperiksa</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="56" />
+        <source>Web seeds</source>
+        <translation>Web seed</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="62" />
+        <source>A web server with the same file, such as your own cloud storage. When no peer has the part a viewer needs, it comes from there. Copy magnet link takes it along.</source>
+        <translation>Server web dengan file yang sama, misalnya penyimpanan cloud Anda sendiri. Bila tak ada peer yang punya bagian yang dibutuhkan penonton, bagian itu diambil dari sini. Salin tautan magnet ikut menyertakannya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="101" />
+        <location filename="../qml/WebSeedPanel.qml" line="102" />
+        <source>Check again</source>
+        <translation>Periksa lagi</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="109" />
+        <location filename="../qml/WebSeedPanel.qml" line="110" />
+        <source>Remove this web seed</source>
+        <translation>Hapus web seed ini</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="130" />
+        <source>Web seed address</source>
+        <translation>Alamat web seed</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="137" />
+        <source>Add</source>
+        <translation>Tambah</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="146" />
+        <source>This video already has that web seed.</source>
+        <translation>Video ini sudah punya web seed itu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="147" />
+        <source>Use a web address that starts with http:// or https://.</source>
+        <translation>Gunakan alamat web yang diawali http:// atau https://.</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="153" />
+        <source>For a torrent with several files, give the folder that holds the torrent’s folder. A magnet link alone can’t start from a web seed: viewers first need one peer, or the .torrent file, to learn what is in it.</source>
+        <translation>Untuk torrent dengan beberapa file, isi folder yang memuat folder torrent itu. Tautan magnet saja tidak bisa memulai dari web seed: penonton perlu satu peer atau file .torrent dulu untuk tahu isinya.</translation>
     </message>
 </context>
 </TS>

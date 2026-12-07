@@ -470,118 +470,143 @@
         <translation>%1 / %2 tập</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="177" />
+        <location filename="../qml/LessonDetails.qml" line="180" />
         <source>Open folder</source>
         <translation>Mở thư mục</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="190" />
+        <location filename="../qml/LessonDetails.qml" line="193" />
+        <source>Web seeds</source>
+        <translation>Web seed</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="207" />
+        <source>Web seed</source>
+        <translation>Web seed</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="210" />
+        <source>Sending %1</source>
+        <translation>Đang gửi %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LessonDetails.qml" line="211" />
+        <source>%n web seed(s)</source>
+        <translation><numerusform>%n web seed</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="212" />
+        <source>None · add one</source>
+        <translation>Chưa có · thêm</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="235" />
         <source>Files in this torrent</source>
         <translation>Tệp trong torrent này</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="195" />
+        <location filename="../qml/LessonDetails.qml" line="240" />
         <source>Tick an episode to download it in the background</source>
         <translation>Đánh dấu tập để tải ngầm</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="211" />
+        <location filename="../qml/LessonDetails.qml" line="256" />
         <source>Getting video info…</source>
         <translation>Đang lấy thông tin video…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="245" />
+        <location filename="../qml/LessonDetails.qml" line="290" />
         <source>The episode you watch is always downloaded.</source>
         <translation>Tập đang xem luôn được tải.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="272" />
-        <location filename="../qml/LessonDetails.qml" line="273" />
+        <location filename="../qml/LessonDetails.qml" line="317" />
+        <location filename="../qml/LessonDetails.qml" line="318" />
         <source>Play this episode</source>
         <translation>Phát tập này</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="326" />
+        <location filename="../qml/LessonDetails.qml" line="371" />
         <source>Speed limits</source>
         <translation>Giới hạn tốc độ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="364" />
+        <location filename="../qml/LessonDetails.qml" line="409" />
         <source>Delete this video?</source>
         <translation>Xóa video này?</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="196" />
+        <location filename="../qml/LessonDetails.qml" line="241" />
         <source>Untick a file to skip it</source>
         <translation>Bỏ chọn để bỏ qua tệp</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="245" />
+        <location filename="../qml/LessonDetails.qml" line="290" />
         <source>The video is always downloaded.</source>
         <translation>Video luôn được tải xuống.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="246" />
+        <location filename="../qml/LessonDetails.qml" line="291" />
         <source>Skip this file</source>
         <translation>Bỏ qua tệp này</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="246" />
+        <location filename="../qml/LessonDetails.qml" line="291" />
         <source>Download this file</source>
         <translation>Tải tệp này</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="296" />
+        <location filename="../qml/LessonDetails.qml" line="341" />
         <source>Skipped</source>
         <translation>Bỏ qua</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="313" />
+        <location filename="../qml/LessonDetails.qml" line="358" />
         <source>Copy magnet link</source>
         <translation>Sao chép liên kết magnet</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="319" />
+        <location filename="../qml/LessonDetails.qml" line="364" />
         <source>Continue</source>
         <translation>Tiếp tục</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="320" />
+        <location filename="../qml/LessonDetails.qml" line="365" />
         <source>Pause sharing</source>
         <translation>Tạm dừng chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="320" />
+        <location filename="../qml/LessonDetails.qml" line="365" />
         <source>Pause download</source>
         <translation>Tạm dừng tải</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="333" />
+        <location filename="../qml/LessonDetails.qml" line="378" />
         <source>Remove…</source>
         <translation>Xóa…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="345" />
+        <location filename="../qml/LessonDetails.qml" line="390" />
         <source>Remove from library</source>
         <translation>Xóa khỏi thư viện (giữ tệp)</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="349" />
+        <location filename="../qml/LessonDetails.qml" line="394" />
         <source>Remove and delete files</source>
         <translation>Xóa và xóa tệp</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="368" />
+        <location filename="../qml/LessonDetails.qml" line="413" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>“%1” sẽ bị xóa khỏi máy này và ngừng chia sẻ.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="375" />
+        <location filename="../qml/LessonDetails.qml" line="420" />
         <source>Cancel</source>
         <translation>Hủy</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="377" />
+        <location filename="../qml/LessonDetails.qml" line="422" />
         <source>Delete</source>
         <translation>Xóa</translation>
     </message>
@@ -2809,6 +2834,116 @@
         <location filename="../qml/VideoLimitMenu.qml" line="97" />
         <source>Set</source>
         <translation>Đặt</translation>
+    </message>
+</context>
+<context>
+    <name>WebSeedPanel</name>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="26" />
+        <source>Checking…</source>
+        <translation>Đang kiểm tra…</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="27" />
+        <source>Ready: the file is there, and it can send parts of it</source>
+        <translation>Sẵn sàng: có tệp và gửi được từng phần</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="28" />
+        <source>Not found on the server (404)</source>
+        <translation>Không tìm thấy trên máy chủ (404)</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="29" />
+        <source>The server answered with error %1</source>
+        <translation>Máy chủ trả về lỗi %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="30" />
+        <source>The server can only send the whole file, not parts of it</source>
+        <translation>Máy chủ chỉ gửi được cả tệp, không gửi từng phần</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="31" />
+        <source>The file on the server is a different size (%1)</source>
+        <translation>Tệp trên máy chủ khác kích thước (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="32" />
+        <source>Can’t connect: %1</source>
+        <translation>Không kết nối được: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="33" />
+        <source>Can’t connect: no server has that name</source>
+        <translation>Không kết nối được: không có máy chủ nào tên đó</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="34" />
+        <source>Can’t connect: nothing answers at that address</source>
+        <translation>Không kết nối được: không có gì trả lời ở địa chỉ đó</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="35" />
+        <source>Can’t connect: the server took too long to answer</source>
+        <translation>Không kết nối được: máy chủ trả lời quá lâu</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <source>Not checked yet</source>
+        <translation>Chưa kiểm tra</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <source>From the torrent · not checked</source>
+        <translation>Có sẵn trong torrent · chưa kiểm tra</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="56" />
+        <source>Web seeds</source>
+        <translation>Web seed</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="62" />
+        <source>A web server with the same file, such as your own cloud storage. When no peer has the part a viewer needs, it comes from there. Copy magnet link takes it along.</source>
+        <translation>Máy chủ web có cùng tệp, như bộ nhớ đám mây của bạn. Khi không peer nào có phần người xem cần, phần đó sẽ lấy từ đây. Sao chép liên kết magnet sẽ kèm theo nó.</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="101" />
+        <location filename="../qml/WebSeedPanel.qml" line="102" />
+        <source>Check again</source>
+        <translation>Kiểm tra lại</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="109" />
+        <location filename="../qml/WebSeedPanel.qml" line="110" />
+        <source>Remove this web seed</source>
+        <translation>Xóa web seed này</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="130" />
+        <source>Web seed address</source>
+        <translation>Địa chỉ web seed</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="137" />
+        <source>Add</source>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="146" />
+        <source>This video already has that web seed.</source>
+        <translation>Video này đã có web seed đó.</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="147" />
+        <source>Use a web address that starts with http:// or https://.</source>
+        <translation>Hãy dùng địa chỉ web bắt đầu bằng http:// hoặc https://.</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="153" />
+        <source>For a torrent with several files, give the folder that holds the torrent’s folder. A magnet link alone can’t start from a web seed: viewers first need one peer, or the .torrent file, to learn what is in it.</source>
+        <translation>Với torrent nhiều tệp, hãy nhập thư mục chứa thư mục của torrent. Chỉ liên kết magnet thì không thể bắt đầu từ web seed: người xem cần một peer hoặc tệp .torrent trước để biết bên trong có gì.</translation>
     </message>
 </context>
 </TS>

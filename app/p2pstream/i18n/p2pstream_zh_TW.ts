@@ -470,118 +470,143 @@
         <translation>%1 / %2 集</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="177" />
+        <location filename="../qml/LessonDetails.qml" line="180" />
         <source>Open folder</source>
         <translation>開啟資料夾</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="190" />
+        <location filename="../qml/LessonDetails.qml" line="193" />
+        <source>Web seeds</source>
+        <translation>Web 種子</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="207" />
+        <source>Web seed</source>
+        <translation>Web 種子</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="210" />
+        <source>Sending %1</source>
+        <translation>正在傳送 %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LessonDetails.qml" line="211" />
+        <source>%n web seed(s)</source>
+        <translation><numerusform>%n 個 Web 種子</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="212" />
+        <source>None · add one</source>
+        <translation>無 · 新增一個</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="235" />
         <source>Files in this torrent</source>
         <translation>此種子中的檔案</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="195" />
+        <location filename="../qml/LessonDetails.qml" line="240" />
         <source>Tick an episode to download it in the background</source>
         <translation>勾選的劇集會在背景下載</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="196" />
+        <location filename="../qml/LessonDetails.qml" line="241" />
         <source>Untick a file to skip it</source>
         <translation>取消勾選即可跳過</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="211" />
+        <location filename="../qml/LessonDetails.qml" line="256" />
         <source>Getting video info…</source>
         <translation>正在取得影片資訊…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="245" />
+        <location filename="../qml/LessonDetails.qml" line="290" />
         <source>The episode you watch is always downloaded.</source>
         <translation>正在看的這一集總會下載。</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="245" />
+        <location filename="../qml/LessonDetails.qml" line="290" />
         <source>The video is always downloaded.</source>
         <translation>影片始終會下載。</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="246" />
+        <location filename="../qml/LessonDetails.qml" line="291" />
         <source>Skip this file</source>
         <translation>跳過此檔案</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="246" />
+        <location filename="../qml/LessonDetails.qml" line="291" />
         <source>Download this file</source>
         <translation>下載此檔案</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="272" />
-        <location filename="../qml/LessonDetails.qml" line="273" />
+        <location filename="../qml/LessonDetails.qml" line="317" />
+        <location filename="../qml/LessonDetails.qml" line="318" />
         <source>Play this episode</source>
         <translation>播放這一集</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="296" />
+        <location filename="../qml/LessonDetails.qml" line="341" />
         <source>Skipped</source>
         <translation>已跳過</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="313" />
+        <location filename="../qml/LessonDetails.qml" line="358" />
         <source>Copy magnet link</source>
         <translation>複製 magnet 連結</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="319" />
+        <location filename="../qml/LessonDetails.qml" line="364" />
         <source>Continue</source>
         <translation>繼續</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="320" />
+        <location filename="../qml/LessonDetails.qml" line="365" />
         <source>Pause sharing</source>
         <translation>暫停分享</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="320" />
+        <location filename="../qml/LessonDetails.qml" line="365" />
         <source>Pause download</source>
         <translation>暫停下載</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="326" />
+        <location filename="../qml/LessonDetails.qml" line="371" />
         <source>Speed limits</source>
         <translation>速度限制</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="333" />
+        <location filename="../qml/LessonDetails.qml" line="378" />
         <source>Remove…</source>
         <translation>移除…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="345" />
+        <location filename="../qml/LessonDetails.qml" line="390" />
         <source>Remove from library</source>
         <translation>從媒體庫移除（保留檔案）</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="349" />
+        <location filename="../qml/LessonDetails.qml" line="394" />
         <source>Remove and delete files</source>
         <translation>移除並刪除檔案</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="364" />
+        <location filename="../qml/LessonDetails.qml" line="409" />
         <source>Delete this video?</source>
         <translation>刪除此影片？</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="368" />
+        <location filename="../qml/LessonDetails.qml" line="413" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>「%1」將從本機刪除，並停止分享。</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="375" />
+        <location filename="../qml/LessonDetails.qml" line="420" />
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="377" />
+        <location filename="../qml/LessonDetails.qml" line="422" />
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
@@ -2809,6 +2834,116 @@
         <location filename="../qml/VideoLimitMenu.qml" line="97" />
         <source>Set</source>
         <translation>設定</translation>
+    </message>
+</context>
+<context>
+    <name>WebSeedPanel</name>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="26" />
+        <source>Checking…</source>
+        <translation>正在檢查…</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="27" />
+        <source>Ready: the file is there, and it can send parts of it</source>
+        <translation>就緒：檔案在，而且可以分段傳送</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="28" />
+        <source>Not found on the server (404)</source>
+        <translation>伺服器上找不到 (404)</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="29" />
+        <source>The server answered with error %1</source>
+        <translation>伺服器回傳錯誤 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="30" />
+        <source>The server can only send the whole file, not parts of it</source>
+        <translation>伺服器只能傳送整個檔案，無法分段傳送</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="31" />
+        <source>The file on the server is a different size (%1)</source>
+        <translation>伺服器上的檔案大小不同 (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="32" />
+        <source>Can’t connect: %1</source>
+        <translation>無法連線：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="33" />
+        <source>Can’t connect: no server has that name</source>
+        <translation>無法連線：沒有這個名稱的伺服器</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="34" />
+        <source>Can’t connect: nothing answers at that address</source>
+        <translation>無法連線：該位址沒有任何回應</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="35" />
+        <source>Can’t connect: the server took too long to answer</source>
+        <translation>無法連線：伺服器回應太慢</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <source>Not checked yet</source>
+        <translation>尚未檢查</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <source>From the torrent · not checked</source>
+        <translation>來自 torrent · 未檢查</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="56" />
+        <source>Web seeds</source>
+        <translation>Web 種子</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="62" />
+        <source>A web server with the same file, such as your own cloud storage. When no peer has the part a viewer needs, it comes from there. Copy magnet link takes it along.</source>
+        <translation>存有同一檔案的 Web 伺服器，例如你自己的雲端儲存空間。當沒有節點擁有觀眾需要的部分時，就從這裡取得。複製 magnet 連結時會一併帶上。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="101" />
+        <location filename="../qml/WebSeedPanel.qml" line="102" />
+        <source>Check again</source>
+        <translation>重新檢查</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="109" />
+        <location filename="../qml/WebSeedPanel.qml" line="110" />
+        <source>Remove this web seed</source>
+        <translation>移除此 Web 種子</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="130" />
+        <source>Web seed address</source>
+        <translation>Web 種子位址</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="137" />
+        <source>Add</source>
+        <translation>新增</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="146" />
+        <source>This video already has that web seed.</source>
+        <translation>此影片已有該 Web 種子。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="147" />
+        <source>Use a web address that starts with http:// or https://.</source>
+        <translation>請輸入以 http:// 或 https:// 開頭的網址。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="153" />
+        <source>For a torrent with several files, give the folder that holds the torrent’s folder. A magnet link alone can’t start from a web seed: viewers first need one peer, or the .torrent file, to learn what is in it.</source>
+        <translation>多檔案的 torrent 請填寫包含該 torrent 資料夾的資料夾。只有 magnet 連結無法從 Web 種子開始：觀眾需要先有一個節點或 .torrent 檔案，才能知道裡面有什麼。</translation>
     </message>
 </context>
 </TS>

@@ -15,13 +15,18 @@ import json
 import os
 import pathlib
 import shutil
+import socket
+import threading
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from dataclasses import asdict, dataclass, field
 
 import libtorrent as lt
 
 from .session import set_upload_off, upload_is_off
-from .. import tags
+from .. import __version__, tags
 from ..names import pretty_title
 from .streamer import AUDIO_EXT, SUB_EXT, Streamer, pick_video, plan_priorities, video_files
 
@@ -59,6 +64,64 @@ def parse_source(src: str) -> lt.add_torrent_params:
     raise SourceError("not_magnet", src)
 
 
+def check_web_seed(url: str) -> str:
+    """The URL cleaned up, or "" if it can't be a web seed (http/https with a host)."""
+    url = (url or "").strip()
+    try:
+        u = urllib.parse.urlsplit(url)
+    except ValueError:
+        return ""
+    if u.scheme.lower() not in ("http", "https") or not u.hostname or any(c.isspace() for c in url):
+        return ""
+    return url
+
+
+def with_web_seeds(magnet: str, urls: list[str]) -> str:
+    """The magnet link with a ws= for each URL it doesn't carry yet."""
+    have = set(urllib.parse.parse_qs(magnet.partition("?")[2]).get("ws", []))
+    extra = "".join("&ws=" + urllib.parse.quote(u, safe="") for u in urls if u not in have)
+    return magnet + extra
+
+
+def seed_file_url(url: str, ti: lt.torrent_info, index: int) -> str:
+    """The URL libtorrent asks a web seed for one file (BEP 19): a folder URL (ending in /) gets the file's path
+    in the torrent, the torrent's own folder included; a torrent with several files always takes a folder URL."""
+    fs = ti.layout()
+    if ti.num_files() > 1 and not url.endswith("/"):
+        url += "/"
+    if url.endswith("/"):
+        url += urllib.parse.quote(fs.file_path(index).replace("\\", "/"), safe="/")
+    return url
+
+
+def probe_web_seed(url: str, size: int = -1, timeout: float = 10) -> tuple[str, str]:
+    """Ask a web seed for the first byte of a file. Returns (code, detail): ok, not_found, http (detail: the
+    status), no_ranges (the server sends the whole file, so libtorrent can't use it), size (detail: the
+    server's size; it doesn't match), no_host (the name isn't known), refused (nothing answers there), timeout,
+    unreachable (detail: why)."""
+    req = urllib.request.Request(url, headers={"Range": "bytes=0-0",
+                                               "User-Agent": f"P2P Stream Play/{__version__}"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            if r.status != 206:
+                return "no_ranges", ""
+            total = (r.headers.get("Content-Range") or "").rpartition("/")[2]
+            if size >= 0 and total.isdigit() and int(total) != size:
+                return "size", total
+            return "ok", ""
+    except urllib.error.HTTPError as e:
+        return ("not_found", "") if e.code in (404, 410) else ("http", str(e.code))
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        reason = getattr(e, "reason", e)
+        if isinstance(reason, socket.gaierror):
+            return "no_host", ""
+        if isinstance(reason, ConnectionRefusedError):
+            return "refused", ""
+        if isinstance(reason, TimeoutError) or "timed out" in str(reason):
+            return "timeout", ""
+        return "unreachable", str(reason)
+
+
 def hash_id(atp: lt.add_torrent_params) -> str:
     ih = atp.ti.info_hashes() if atp.ti is not None else atp.info_hashes
     return str(ih.get_best())
@@ -84,6 +147,9 @@ class Lesson:
     # this video's own speed limits, bytes/s; 0 = only the limits for all videos (set_rate_limits) apply
     down_limit: int = 0
     up_limit: int = 0
+    # web seeds the user added (BEP 19 URLs: an HTTP server holding the same files). Seeds that came in the
+    # .torrent (url-list) or the magnet (ws=) are libtorrent's own and are not listed here.
+    web_seeds: list = field(default_factory=list)
 
     def record(self) -> dict:
         return asdict(self)
@@ -105,6 +171,8 @@ class Library:
         self.lessons: dict[str, Lesson] = {}
         self.handles: dict[str, lt.torrent_handle] = {}
         self.errors: dict[str, str] = {}
+        # lid -> web seed URL -> the last check of it: {"code": checking | ok | not_found | ..., "detail", "at"}
+        self.seed_checks: dict[str, dict[str, dict]] = {}
         self.streamer: Streamer | None = None
         self.streaming_id: str | None = None
         self._pending_resume = 0
@@ -201,6 +269,8 @@ class Library:
         self.lessons[lesson.id] = lesson
         self.handles[lesson.id] = h
         self._apply_lesson_limits(lesson, h)
+        for url in lesson.web_seeds:
+            h.add_url_seed(url)
         return h
 
     def add(self, src: str) -> tuple[Lesson, bool]:
@@ -249,6 +319,7 @@ class Library:
         shutil.rmtree(os.path.join(self.cover_dir, lid), ignore_errors=True)
         self._tags = {k: v for k, v in self._tags.items() if k[0] != lid}
         self.errors.pop(lid, None)
+        self.seed_checks.pop(lid, None)
         self._prio_pending.pop(lid, None)
         self.full_paused.discard(lid)
         self.moving.discard(lid)
@@ -531,6 +602,13 @@ class Library:
                 if lid:
                     self.moving.discard(lid)
                     events.append(("error", lid, a.message()))
+            elif isinstance(a, lt.url_seed_alert):
+                # its message says little (an HTTP 404 comes as "completed successfully"): check the URL
+                # ourselves for the reason, at most once a minute
+                lid = self._id_of(a.handle)
+                last = self.seed_checks.get(lid, {}).get(a.server_url, {}) if lid else {}
+                if lid and time.monotonic() - last.get("at", -1e9) > 60:
+                    self.check_web_seed(lid, a.server_url)
             elif isinstance(a, (lt.torrent_error_alert, lt.file_error_alert)):
                 lid = self._id_of(a.handle)
                 if lid:
@@ -556,7 +634,7 @@ class Library:
                  size=0, done=0, uploaded=0, downloaded=0, total=0, eta=-1, files=0,
                  location=os.path.normpath(lesson.save_path), error=self.errors.get(lid, ""), video="", videoTitle="",
                  thumb=self.thumb_url(lid), episodes=0, episodeNo=0, nextEpisode=-1, prevEpisode=-1,
-                 episodesWatched=0, nextName="", title=pretty_title(lesson.name))
+                 episodesWatched=0, nextName="", title=pretty_title(lesson.name), webSeeds=0, webSeedDown=0)
         d.pop("wanted", None)
         d.pop("episode", None)
         if h is None or not h.is_valid():
@@ -586,6 +664,14 @@ class Library:
                  total=int(s.total_wanted), eta=int((s.total_wanted - s.total_wanted_done) / s.download_payload_rate)
                  if s.download_payload_rate > 0 and s.total_wanted > s.total_wanted_done else -1,
                  files=0, location=os.path.normpath(lesson.save_path))
+        try:
+            seeds = h.url_seeds()
+            d["webSeeds"] = len(seeds)
+            if seeds and state == "downloading":
+                d["webSeedDown"] = sum(int(p.payload_down_speed) for p in h.get_peer_info()
+                                       if p.connection_type == lt.peer_info.web_seed)
+        except Exception:
+            pass
         if s.has_metadata:
             try:
                 ti = h.torrent_file()
@@ -771,6 +857,90 @@ class Library:
     def _apply_lesson_limits(lesson: Lesson, h: lt.torrent_handle) -> None:
         h.set_download_limit(lesson.down_limit if lesson.down_limit > 0 else -1)      # -1: no limit of its own
         h.set_upload_limit(lesson.up_limit if lesson.up_limit > 0 else -1)
+
+    # -- web seeds --------------------------------------------------------------
+    def web_seeds(self, lid: str) -> list[dict]:
+        """Every web seed of the video: url, own (added by the user, so it can be removed), and its last check:
+        check = "" (not checked), checking, or probe_web_seed's code; detail."""
+        h, lesson = self.handles.get(lid), self.lessons.get(lid)
+        if h is None or lesson is None or not h.is_valid():
+            return []
+        checks = self.seed_checks.get(lid, {})
+        own = set(lesson.web_seeds)
+        urls = sorted(h.url_seeds(), key=lambda u: (u not in own, u))
+        return [dict(url=u, own=u in own, check=checks.get(u, {}).get("code", ""),
+                     detail=checks.get(u, {}).get("detail", "")) for u in urls]
+
+    def check_web_seed(self, lid: str, url: str) -> None:
+        """Check a web seed on a worker thread: is the video's file there, the right size, with Range support?"""
+        h = self.handles.get(lid)
+        if h is None or not h.is_valid():
+            return
+        target, size = url, -1
+        try:
+            ti = h.torrent_file()
+            if ti is not None:
+                fs = ti.layout()
+                i = self.current_video(lid)
+                if i < 0:
+                    i = next(k for k in range(fs.num_files()) if not fs.file_flags(k) & lt.file_storage.flag_pad_file)
+                target, size = seed_file_url(url, ti, i), fs.file_size(i)
+        except Exception:
+            pass
+        checks = self.seed_checks.setdefault(lid, {})
+        checks[url] = dict(code="checking", detail="", at=time.monotonic())
+
+        def run():
+            code, detail = probe_web_seed(target, size)
+            checks[url] = dict(code=code, detail=detail, at=time.monotonic())
+
+        threading.Thread(target=run, name="web-seed-check", daemon=True).start()
+
+    def add_web_seed(self, lid: str, url: str) -> str:
+        """Add a web seed and check it. Returns "" or an error code: bad_url, exists."""
+        h, lesson = self.handles.get(lid), self.lessons.get(lid)
+        if h is None or lesson is None or not h.is_valid():
+            return "bad_url"
+        url = check_web_seed(url)
+        if not url:
+            return "bad_url"
+        if url in lesson.web_seeds or url in h.url_seeds():
+            return "exists"
+        lesson.web_seeds.append(url)
+        h.add_url_seed(url)
+        self.check_web_seed(lid, url)
+        self.request_resume(lid)
+        self.save_index()
+        return ""
+
+    def remove_web_seed(self, lid: str, url: str) -> None:
+        """Remove a web seed the user added (seeds that came with the torrent stay)."""
+        h, lesson = self.handles.get(lid), self.lessons.get(lid)
+        if lesson is None or url not in lesson.web_seeds:
+            return
+        lesson.web_seeds.remove(url)
+        self.seed_checks.get(lid, {}).pop(url, None)
+        if h is not None and h.is_valid():
+            h.remove_url_seed(url)
+            self.request_resume(lid)
+        self.save_index()
+
+    def magnet_link(self, lid: str) -> str:
+        """A magnet link to share: the one it was added with (or made from the torrent), plus its web seeds."""
+        h, lesson = self.handles.get(lid), self.lessons.get(lid)
+        if h is None or lesson is None:
+            return ""
+        link = lesson.source if lesson.source.startswith("magnet:") else ""
+        if not link:
+            ti = h.torrent_file()
+            if ti is None:
+                return ""
+            link = lt.make_magnet_uri(ti)
+        try:
+            seeds = h.url_seeds() if h.is_valid() else lesson.web_seeds
+        except Exception:
+            seeds = lesson.web_seeds
+        return with_web_seeds(link, sorted(seeds))
 
     def rate_limits(self) -> tuple[int, int]:
         s = self.ses.get_settings()

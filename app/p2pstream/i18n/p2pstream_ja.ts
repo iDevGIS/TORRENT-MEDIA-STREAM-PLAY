@@ -470,118 +470,143 @@
         <translation>%2話中 %1話</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="177" />
+        <location filename="../qml/LessonDetails.qml" line="180" />
         <source>Open folder</source>
         <translation>フォルダーを開く</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="190" />
+        <location filename="../qml/LessonDetails.qml" line="193" />
+        <source>Web seeds</source>
+        <translation>Web シード</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="207" />
+        <source>Web seed</source>
+        <translation>Web シード</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="210" />
+        <source>Sending %1</source>
+        <translation>送信中 %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LessonDetails.qml" line="211" />
+        <source>%n web seed(s)</source>
+        <translation><numerusform>Web シード %n 件</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="212" />
+        <source>None · add one</source>
+        <translation>なし · 追加する</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="235" />
         <source>Files in this torrent</source>
         <translation>この torrent のファイル</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="195" />
+        <location filename="../qml/LessonDetails.qml" line="240" />
         <source>Tick an episode to download it in the background</source>
         <translation>チェックしたエピソードをバックグラウンドでダウンロード</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="211" />
+        <location filename="../qml/LessonDetails.qml" line="256" />
         <source>Getting video info…</source>
         <translation>動画の情報を取得中…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="245" />
+        <location filename="../qml/LessonDetails.qml" line="290" />
         <source>The episode you watch is always downloaded.</source>
         <translation>視聴中のエピソードは常にダウンロードされます。</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="272" />
-        <location filename="../qml/LessonDetails.qml" line="273" />
+        <location filename="../qml/LessonDetails.qml" line="317" />
+        <location filename="../qml/LessonDetails.qml" line="318" />
         <source>Play this episode</source>
         <translation>このエピソードを再生</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="326" />
+        <location filename="../qml/LessonDetails.qml" line="371" />
         <source>Speed limits</source>
         <translation>速度制限</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="364" />
+        <location filename="../qml/LessonDetails.qml" line="409" />
         <source>Delete this video?</source>
         <translation>この動画を削除しますか？</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="196" />
+        <location filename="../qml/LessonDetails.qml" line="241" />
         <source>Untick a file to skip it</source>
         <translation>チェックを外すとスキップ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="245" />
+        <location filename="../qml/LessonDetails.qml" line="290" />
         <source>The video is always downloaded.</source>
         <translation>動画は常にダウンロードされます。</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="246" />
+        <location filename="../qml/LessonDetails.qml" line="291" />
         <source>Skip this file</source>
         <translation>このファイルをスキップ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="246" />
+        <location filename="../qml/LessonDetails.qml" line="291" />
         <source>Download this file</source>
         <translation>このファイルをダウンロード</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="296" />
+        <location filename="../qml/LessonDetails.qml" line="341" />
         <source>Skipped</source>
         <translation>スキップ</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="313" />
+        <location filename="../qml/LessonDetails.qml" line="358" />
         <source>Copy magnet link</source>
         <translation>magnet リンクをコピー</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="319" />
+        <location filename="../qml/LessonDetails.qml" line="364" />
         <source>Continue</source>
         <translation>再開</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="320" />
+        <location filename="../qml/LessonDetails.qml" line="365" />
         <source>Pause sharing</source>
         <translation>共有を一時停止</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="320" />
+        <location filename="../qml/LessonDetails.qml" line="365" />
         <source>Pause download</source>
         <translation>ダウンロードを一時停止</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="333" />
+        <location filename="../qml/LessonDetails.qml" line="378" />
         <source>Remove…</source>
         <translation>削除…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="345" />
+        <location filename="../qml/LessonDetails.qml" line="390" />
         <source>Remove from library</source>
         <translation>ライブラリから削除（ファイルは残す）</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="349" />
+        <location filename="../qml/LessonDetails.qml" line="394" />
         <source>Remove and delete files</source>
         <translation>削除してファイルも消す</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="368" />
+        <location filename="../qml/LessonDetails.qml" line="413" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>「%1」をこのPCから削除し、共有も停止します。</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="375" />
+        <location filename="../qml/LessonDetails.qml" line="420" />
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="377" />
+        <location filename="../qml/LessonDetails.qml" line="422" />
         <source>Delete</source>
         <translation>削除</translation>
     </message>
@@ -2809,6 +2834,116 @@
         <location filename="../qml/VideoLimitMenu.qml" line="97" />
         <source>Set</source>
         <translation>設定</translation>
+    </message>
+</context>
+<context>
+    <name>WebSeedPanel</name>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="26" />
+        <source>Checking…</source>
+        <translation>確認中…</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="27" />
+        <source>Ready: the file is there, and it can send parts of it</source>
+        <translation>準備完了: ファイルがあり、部分的に送信できます</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="28" />
+        <source>Not found on the server (404)</source>
+        <translation>サーバーに見つかりません (404)</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="29" />
+        <source>The server answered with error %1</source>
+        <translation>サーバーがエラー %1 を返しました</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="30" />
+        <source>The server can only send the whole file, not parts of it</source>
+        <translation>サーバーはファイル全体しか送れず、部分送信できません</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="31" />
+        <source>The file on the server is a different size (%1)</source>
+        <translation>サーバー上のファイルのサイズが違います (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="32" />
+        <source>Can’t connect: %1</source>
+        <translation>接続できません: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="33" />
+        <source>Can’t connect: no server has that name</source>
+        <translation>接続できません: その名前のサーバーはありません</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="34" />
+        <source>Can’t connect: nothing answers at that address</source>
+        <translation>接続できません: そのアドレスでは何も応答しません</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="35" />
+        <source>Can’t connect: the server took too long to answer</source>
+        <translation>接続できません: サーバーの応答が遅すぎます</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <source>Not checked yet</source>
+        <translation>未確認</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <source>From the torrent · not checked</source>
+        <translation>torrent に含まれていたもの · 未確認</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="56" />
+        <source>Web seeds</source>
+        <translation>Web シード</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="62" />
+        <source>A web server with the same file, such as your own cloud storage. When no peer has the part a viewer needs, it comes from there. Copy magnet link takes it along.</source>
+        <translation>同じファイルを置いた Web サーバー（自分のクラウドストレージなど）。視聴者が必要な部分をどのピアも持っていないとき、ここから取得します。magnet リンクをコピーすると一緒に含まれます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="101" />
+        <location filename="../qml/WebSeedPanel.qml" line="102" />
+        <source>Check again</source>
+        <translation>再確認</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="109" />
+        <location filename="../qml/WebSeedPanel.qml" line="110" />
+        <source>Remove this web seed</source>
+        <translation>この Web シードを削除</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="130" />
+        <source>Web seed address</source>
+        <translation>Web シードのアドレス</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="137" />
+        <source>Add</source>
+        <translation>追加</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="146" />
+        <source>This video already has that web seed.</source>
+        <translation>この動画にはその Web シードがすでにあります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="147" />
+        <source>Use a web address that starts with http:// or https://.</source>
+        <translation>http:// または https:// で始まるアドレスを入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="153" />
+        <source>For a torrent with several files, give the folder that holds the torrent’s folder. A magnet link alone can’t start from a web seed: viewers first need one peer, or the .torrent file, to learn what is in it.</source>
+        <translation>複数ファイルの torrent では、torrent のフォルダーを含むフォルダーを指定してください。magnet リンクだけでは Web シードから始められません。中身を知るため、視聴者には最初にピアが 1 つか .torrent ファイルが必要です。</translation>
     </message>
 </context>
 </TS>

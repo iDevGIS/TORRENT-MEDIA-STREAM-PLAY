@@ -470,118 +470,143 @@
         <translation>%2화 중 %1화</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="177" />
+        <location filename="../qml/LessonDetails.qml" line="180" />
         <source>Open folder</source>
         <translation>폴더 열기</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="190" />
+        <location filename="../qml/LessonDetails.qml" line="193" />
+        <source>Web seeds</source>
+        <translation>웹 시드</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="207" />
+        <source>Web seed</source>
+        <translation>웹 시드</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="210" />
+        <source>Sending %1</source>
+        <translation>전송 중 %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LessonDetails.qml" line="211" />
+        <source>%n web seed(s)</source>
+        <translation><numerusform>웹 시드 %n개</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="212" />
+        <source>None · add one</source>
+        <translation>없음 · 추가</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="235" />
         <source>Files in this torrent</source>
         <translation>이 토렌트의 파일</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="195" />
+        <location filename="../qml/LessonDetails.qml" line="240" />
         <source>Tick an episode to download it in the background</source>
         <translation>체크한 화를 백그라운드에서 다운로드</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="211" />
+        <location filename="../qml/LessonDetails.qml" line="256" />
         <source>Getting video info…</source>
         <translation>동영상 정보를 가져오는 중…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="245" />
+        <location filename="../qml/LessonDetails.qml" line="290" />
         <source>The episode you watch is always downloaded.</source>
         <translation>보고 있는 화는 항상 다운로드됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="272" />
-        <location filename="../qml/LessonDetails.qml" line="273" />
+        <location filename="../qml/LessonDetails.qml" line="317" />
+        <location filename="../qml/LessonDetails.qml" line="318" />
         <source>Play this episode</source>
         <translation>이 화 재생</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="326" />
+        <location filename="../qml/LessonDetails.qml" line="371" />
         <source>Speed limits</source>
         <translation>속도 제한</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="364" />
+        <location filename="../qml/LessonDetails.qml" line="409" />
         <source>Delete this video?</source>
         <translation>이 동영상을 삭제할까요?</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="196" />
+        <location filename="../qml/LessonDetails.qml" line="241" />
         <source>Untick a file to skip it</source>
         <translation>체크를 해제하면 건너뜀</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="245" />
+        <location filename="../qml/LessonDetails.qml" line="290" />
         <source>The video is always downloaded.</source>
         <translation>동영상은 항상 다운로드됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="246" />
+        <location filename="../qml/LessonDetails.qml" line="291" />
         <source>Skip this file</source>
         <translation>이 파일 건너뛰기</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="246" />
+        <location filename="../qml/LessonDetails.qml" line="291" />
         <source>Download this file</source>
         <translation>이 파일 다운로드</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="296" />
+        <location filename="../qml/LessonDetails.qml" line="341" />
         <source>Skipped</source>
         <translation>건너뜀</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="313" />
+        <location filename="../qml/LessonDetails.qml" line="358" />
         <source>Copy magnet link</source>
         <translation>magnet 링크 복사</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="319" />
+        <location filename="../qml/LessonDetails.qml" line="364" />
         <source>Continue</source>
         <translation>계속</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="320" />
+        <location filename="../qml/LessonDetails.qml" line="365" />
         <source>Pause sharing</source>
         <translation>공유 일시 정지</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="320" />
+        <location filename="../qml/LessonDetails.qml" line="365" />
         <source>Pause download</source>
         <translation>다운로드 일시 정지</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="333" />
+        <location filename="../qml/LessonDetails.qml" line="378" />
         <source>Remove…</source>
         <translation>제거…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="345" />
+        <location filename="../qml/LessonDetails.qml" line="390" />
         <source>Remove from library</source>
         <translation>보관함에서 제거 (파일 유지)</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="349" />
+        <location filename="../qml/LessonDetails.qml" line="394" />
         <source>Remove and delete files</source>
         <translation>제거하고 파일 삭제</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="368" />
+        <location filename="../qml/LessonDetails.qml" line="413" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>“%1”이(가) 이 PC에서 삭제되고 공유도 중지됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="375" />
+        <location filename="../qml/LessonDetails.qml" line="420" />
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="377" />
+        <location filename="../qml/LessonDetails.qml" line="422" />
         <source>Delete</source>
         <translation>삭제</translation>
     </message>
@@ -2809,6 +2834,116 @@
         <location filename="../qml/VideoLimitMenu.qml" line="97" />
         <source>Set</source>
         <translation>설정</translation>
+    </message>
+</context>
+<context>
+    <name>WebSeedPanel</name>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="26" />
+        <source>Checking…</source>
+        <translation>확인 중…</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="27" />
+        <source>Ready: the file is there, and it can send parts of it</source>
+        <translation>준비됨: 파일이 있고 일부씩 보낼 수 있습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="28" />
+        <source>Not found on the server (404)</source>
+        <translation>서버에 없음 (404)</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="29" />
+        <source>The server answered with error %1</source>
+        <translation>서버가 오류 %1을(를) 반환했습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="30" />
+        <source>The server can only send the whole file, not parts of it</source>
+        <translation>서버가 파일 전체만 보낼 수 있고 일부는 보낼 수 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="31" />
+        <source>The file on the server is a different size (%1)</source>
+        <translation>서버의 파일 크기가 다릅니다 (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="32" />
+        <source>Can’t connect: %1</source>
+        <translation>연결할 수 없음: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="33" />
+        <source>Can’t connect: no server has that name</source>
+        <translation>연결할 수 없음: 그 이름의 서버가 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="34" />
+        <source>Can’t connect: nothing answers at that address</source>
+        <translation>연결할 수 없음: 그 주소에서 응답이 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="35" />
+        <source>Can’t connect: the server took too long to answer</source>
+        <translation>연결할 수 없음: 서버 응답이 너무 늦습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <source>Not checked yet</source>
+        <translation>아직 확인 안 함</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="37" />
+        <source>From the torrent · not checked</source>
+        <translation>torrent에 포함됨 · 확인 안 함</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="56" />
+        <source>Web seeds</source>
+        <translation>웹 시드</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="62" />
+        <source>A web server with the same file, such as your own cloud storage. When no peer has the part a viewer needs, it comes from there. Copy magnet link takes it along.</source>
+        <translation>같은 파일이 있는 웹 서버(예: 내 클라우드 저장소). 시청자에게 필요한 부분을 가진 피어가 없으면 여기서 받아옵니다. magnet 링크를 복사하면 함께 들어갑니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="101" />
+        <location filename="../qml/WebSeedPanel.qml" line="102" />
+        <source>Check again</source>
+        <translation>다시 확인</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="109" />
+        <location filename="../qml/WebSeedPanel.qml" line="110" />
+        <source>Remove this web seed</source>
+        <translation>이 웹 시드 제거</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="130" />
+        <source>Web seed address</source>
+        <translation>웹 시드 주소</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="137" />
+        <source>Add</source>
+        <translation>추가</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="146" />
+        <source>This video already has that web seed.</source>
+        <translation>이 동영상에는 이미 그 웹 시드가 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="147" />
+        <source>Use a web address that starts with http:// or https://.</source>
+        <translation>http:// 또는 https://로 시작하는 주소를 입력하세요.</translation>
+    </message>
+    <message>
+        <location filename="../qml/WebSeedPanel.qml" line="153" />
+        <source>For a torrent with several files, give the folder that holds the torrent’s folder. A magnet link alone can’t start from a web seed: viewers first need one peer, or the .torrent file, to learn what is in it.</source>
+        <translation>파일이 여러 개인 torrent는 torrent 폴더가 들어 있는 폴더를 지정하세요. magnet 링크만으로는 웹 시드에서 시작할 수 없습니다. 내용을 알기 위해 시청자에게는 먼저 피어 하나나 .torrent 파일이 필요합니다.</translation>
     </message>
 </context>
 </TS>

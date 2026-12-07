@@ -16,6 +16,10 @@ def make_session(port: int = DEFAULT_PORT, **overrides) -> lt.session:
         "enable_lsd": True,        # finds peers on the same LAN
         "enable_upnp": True,
         "enable_natpmp": True,
+        # Web seeds: libtorrent joins requests to one into ranges of up to 16 MB, and an HTTP connection sends
+        # them in order, so the tail the player needs first waited behind them (head + tail only at 100 %).
+        # 2 MB: head + tail at ~12 % (2 MB/s seed, 24 MB file); 1 MB and less were slower again.
+        "urlseed_max_request_bytes": 2 * 1024 * 1024,
         "alert_mask": (lt.alert.category_t.error_notification
                        | lt.alert.category_t.status_notification
                        | lt.alert.category_t.storage_notification),

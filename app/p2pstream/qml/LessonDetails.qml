@@ -153,29 +153,74 @@ Dialog {
                    : dlg.lesson.duration > 0 ? Theme.time(dlg.lesson.position) + " / " + Theme.time(dlg.lesson.duration) : "–" }
         }
 
-        // -- location -----------------------------------------------------------------
-        Rectangle {
+        // -- location, and the web seeds beside it ---------------------------------------------
+        RowLayout {
             Layout.fillWidth: true
-            implicitHeight: 48
-            radius: 12
-            color: Theme.card
-            border.color: Theme.line
-            RowLayout {
-                anchors.fill: parent
-                anchors.leftMargin: 14
-                anchors.rightMargin: 6
-                spacing: 10
-                Icon { name: "folder"; size: 16; color: Theme.dim }
-                Text {
-                    Layout.fillWidth: true
-                    text: dlg.lesson ? dlg.lesson.location : ""
-                    font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
-                    elide: Text.ElideMiddle
+            spacing: 10
+            Rectangle {
+                Layout.fillWidth: true
+                implicitHeight: 48
+                radius: 12
+                color: Theme.card
+                border.color: Theme.line
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: 14
+                    anchors.rightMargin: 6
+                    spacing: 10
+                    Icon { name: "folder"; size: 16; color: Theme.dim }
+                    Text {
+                        Layout.fillWidth: true
+                        text: dlg.lesson ? dlg.lesson.location : ""
+                        font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
+                        elide: Text.ElideMiddle
+                    }
+                    AppButton {
+                        kind: "ghost"; compact: true; implicitHeight: 36
+                        text: qsTr("Open folder")
+                        onClicked: backend.openFolder(dlg.lessonId)
+                    }
                 }
-                AppButton {
-                    kind: "ghost"; compact: true; implicitHeight: 36
-                    text: qsTr("Open folder")
-                    onClicked: backend.openFolder(dlg.lessonId)
+            }
+            AbstractButton {
+                id: seedCard
+                objectName: "webSeedCard"
+                readonly property int count: dlg.lesson ? (dlg.lesson.webSeeds || 0) : 0
+                readonly property int sending: dlg.lesson ? (dlg.lesson.webSeedDown || 0) : 0
+                Layout.preferredWidth: 210
+                implicitHeight: 48
+                hoverEnabled: true
+                Accessible.name: qsTr("Web seeds")
+                onClicked: { seedPanel.lessonId = dlg.lessonId; seedPanel.open() }
+                background: Rectangle {
+                    radius: 12
+                    color: seedCard.hovered ? Theme.card2 : Theme.card
+                    border.color: seedCard.hovered ? Theme.accent : Theme.line
+                }
+                contentItem: RowLayout {
+                    spacing: 10
+                    anchors { fill: parent; leftMargin: 14; rightMargin: 10 }
+                    Icon { name: "globe"; size: 16; color: seedCard.sending > 0 ? Theme.accent : Theme.dim }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 1
+                        Text { text: qsTr("Web seed"); font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.text }
+                        Text {
+                            Layout.fillWidth: true
+                            text: seedCard.sending > 0 ? qsTr("Sending %1").arg(Theme.rate(seedCard.sending))
+                                : seedCard.count > 0 ? qsTr("%n web seed(s)", "", seedCard.count)
+                                : qsTr("None · add one")
+                            font.family: Theme.font; font.pixelSize: 11; color: seedCard.sending > 0 ? Theme.accent : Theme.dim
+                            elide: Text.ElideRight
+                        }
+                    }
+                    Icon { name: "chevron"; size: 14; color: Theme.dim }
+                }
+                WebSeedPanel {
+                    id: seedPanel
+                    objectName: "webSeedPanel"
+                    x: seedCard.width - width
+                    y: seedCard.height + 6
                 }
             }
         }

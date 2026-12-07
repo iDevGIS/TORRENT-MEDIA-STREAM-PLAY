@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Web seeds: a web server as an always-on source.** Put your video on your own web or cloud storage (R2, S3, any
+  server that can send parts of a file), then add its address to the video: details dialog → **Web seed**. When no
+  peer has the part a viewer needs, it comes from there, and the player still gets the start and the end of the
+  file first. **Copy magnet link** takes the web seeds along, and web seeds that come in a `.torrent` or a magnet
+  link are used as before. Each address is checked when you add it, and the panel says what is wrong: not found,
+  a different size, no support for sending parts, or no server at that address. A magnet link alone can't start
+  from a web seed: a viewer needs one peer, or the `.torrent` file, first.
+
+### Fixed
+- Videos from a web seed started only when the whole file was in: libtorrent asked the server for up to 16 MB at a
+  time, in order, so the end of the file came last. It now asks for 2 MB at a time, and the player starts at
+  about a tenth of the file.
+
 ## [1.8.8] - 2026-12-08
 
 ### Added

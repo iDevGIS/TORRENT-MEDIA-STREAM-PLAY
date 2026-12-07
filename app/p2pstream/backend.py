@@ -9,8 +9,6 @@ import os
 from PySide6.QtCore import (Property, QObject, QSettings, Qt, QTimer, QUrl, Signal, Slot)
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 
-import libtorrent as lt
-
 from . import __version__, audio, video
 from .engine import Library, SourceError
 from .names import pretty_title
@@ -555,6 +553,27 @@ class Backend(QObject):
         self.lib.set_lesson_limits(lid, down, up)
         self._tick()
 
+    @Slot(str, result="QVariantList")
+    def webSeeds(self, lid: str):
+        return self.lib.web_seeds(lid)
+
+    @Slot(str, str, result=str)
+    def addWebSeed(self, lid: str, url: str):
+        """Add a web seed URL to a video. Returns "" or an error code: bad_url, exists."""
+        err = self.lib.add_web_seed(lid, url)
+        self._tick()
+        return err
+
+    @Slot(str, str)
+    def checkWebSeed(self, lid: str, url: str):
+        """Check a web seed again (on a worker thread); webSeeds() shows the answer."""
+        self.lib.check_web_seed(lid, url)
+
+    @Slot(str, str)
+    def removeWebSeed(self, lid: str, url: str):
+        self.lib.remove_web_seed(lid, url)
+        self._tick()
+
     @Slot(str)
     def openFolder(self, lid: str):
         if lid in self.lib.lessons:
@@ -562,15 +581,7 @@ class Backend(QObject):
 
     @Slot(str)
     def copyLink(self, lid: str):
-        h = self.lib.handles.get(lid)
-        lesson = self.lib.lessons.get(lid)
-        if h is None or lesson is None:
-            return
-        link = lesson.source if lesson.source.startswith("magnet:") else ""
-        if not link:
-            ti = h.torrent_file()
-            if ti is not None:
-                link = lt.make_magnet_uri(ti)
+        link = self.lib.magnet_link(lid)     # with its web seeds (ws=), so viewers get them too
         if link:
             QGuiApplication.clipboard().setText(link)
             self.toast.emit("info", "copied")

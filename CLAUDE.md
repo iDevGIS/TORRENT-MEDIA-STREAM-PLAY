@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 46 passed
+python -m pytest -q              # must print 50 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -75,6 +75,14 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   own file with fixed step lists: a `Repeater` in a `Menu` whose model changes after it is built appends its rows at
   the end (the Upload header landed at the bottom). Each section ends in a Custom row (a `TextField` in KB/s inside the
   menu, ticked when the limit is not a step); keep the steps few, the menu must fit the 620 px minimum window.
+- **Web seeds** (BEP 19; `Lesson.web_seeds`, `WebSeedPanel.qml`, `tests/test_webseed.py`, which serves files with its own
+  Range server: `http.server` has no Range support). libtorrent joins web seed requests into ranges of up to
+  `urlseed_max_request_bytes` (16 MB) sent in order on one connection, so the tail the player needs waited for the
+  whole file: `make_session` sets 2 MB (head + tail at ~12 %; smaller was slower). `url_seed_alert` is useless for
+  telling why (a 404 says "completed successfully"; a refused connection posts none), so `probe_web_seed` asks for
+  byte 0 itself at the URL libtorrent would use (`seed_file_url`: a folder URL, and any URL of a torrent with
+  several files, gets the file's path, the torrent's folder included). A magnet can't get its metadata from a web
+  seed: it still needs a peer or the `.torrent`.
 - **Storage limit** (`Library.storage_limit`, setting `storageLimit`, 0 = no limit) counts `total_done` of every
   torrent. At the limit, downloading torrents are paused and kept in `full_paused` (state "full"); finished ones
   keep seeding. A new folder (`set_download_dir`, setting `downloadDir`) uses `move_storage` and updates
