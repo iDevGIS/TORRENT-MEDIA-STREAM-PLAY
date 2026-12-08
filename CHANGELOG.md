@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **The app has its own name on the network.** Other programs now see "BudToZai-P2P Stream Play" and the version,
+  and its peer ID starts with -BZ (for example -BZ1C00-) instead of plain libtorrent's -LT, so it can be told apart
+  from other programs even where only the peer ID is read. Copies of the app that only send that peer ID are still
+  listed as this app on the Peers page.
+- **Program badges on the Peers page:** the map's Programs list and each peer in the List show a small badge for the
+  program (this app's own logo, a letter mark in the program's colour for the others).
+
+### Fixed
+- **Name every peer** turned off did nothing when a video had only a few peers: the map counted the zoom that fits
+  them as zooming in and named them anyway. Now only zooming in past the fit yourself names every peer.
+
 ## [1.11.0] - 2026-12-08
 
 ### Added

@@ -109,7 +109,8 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   every ball into a fan facing away. Videos keep the balls apart (never closer than both shells + 50). The world
   turns about the smoothed middle of the nodes (`sim.ox/oy/oz`), not about you. **Peers' names are pooled `Text`
   items** over the Canvas, moved every frame (`placeNames`): Canvas text is software, and naming every peer
-  there took ~88 fps to ~15. Look defaults are `PeerGraph.defaults` (Reset goes back to them);
+  there took ~88 fps to ~15. Zoom names every peer only past the fit **you** zoomed to (`sim.fitZ`): with few peers the fit
+  itself zooms in far, and a fixed threshold made **Name every peer** off do nothing. Look defaults are `PeerGraph.defaults` (Reset goes back to them);
   `Main.peerGraphCfg` holds only what was changed (the session).
   To look at it with many peers, replace `Library.peers` with fake groups in a dev script (not in the app).
   To try it: `tools/seed_lesson.py` in its own process; a second session inside the app's process never connected.
@@ -128,6 +129,13 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   torrent. At the limit, downloading torrents are paused and kept in `full_paused` (state "full"); finished ones
   keep seeding. A new folder (`set_download_dir`, setting `downloadDir`) uses `move_storage` and updates
   `save_path` on `storage_moved_alert`.
+- **Our name on the network** (`session.CLIENT_NAME`, `peer_fingerprint`, `tests/test_peers.py`): `user_agent` =
+  "BudToZai-P2P Stream Play/<version> libtorrent/<v>" (the handshake; also our HTTP User-Agent) and the peer ID
+  starts `-BZ` + 4 version digits (base 36: 1.11.0 = `-BZ1B00-`). A peer ID is 20 bytes: never make the whole ID
+  fixed (two copies would take each other for themselves and hang up); the other 12 bytes stay random. BZ was checked
+  free in BEP 20, libtorrent's `identify_client` and WebTorrent's `bittorrent-peerid`. A program that knows only the
+  peer ID shows "BZ 1.11.0": `PeersPage.family` counts that as ours, and the old "P2P Stream Play/" name too.
+  `ClientBadge.qml`: our logo, other programs a letter mark in their map colour (no third-party logos: trademarks).
 - Run one libtorrent session per app, on port **6881**. The first run triggers a Windows Firewall prompt.
 - **Destroying the player page does not stop mpv**: Python still holds the `MpvVideo` (render callbacks), so the
   sound played on. `PlayerPage.leave()` calls `video.shutdown()` before the Loader drops the page.

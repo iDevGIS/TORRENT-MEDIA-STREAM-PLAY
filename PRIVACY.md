@@ -55,7 +55,8 @@ being shared (until you pause or remove it, or quit the app):
 
 - **Peers** (other computers in the same swarm) connect to you directly. They see your IP address, the video
   you are downloading or sharing, which parts of it you have, and the app's name and version
-  (for example `P2P Stream Play/1.11.0`).
+  (for example `BudToZai-P2P Stream Play/1.12.0`). Your peer ID, which peers and trackers also see, starts with
+  `-BZ` and the version (for example `-BZ1C00-`); the rest of it is random and new each time the app starts.
 - **Trackers** named in the torrent or link, if any, receive your IP address, your port and the video's ID (the
   info-hash), plus how much you have downloaded and uploaded. The app asks every one of them, not only the first
   that answers.
@@ -67,7 +68,7 @@ being shared (until you pause or remove it, or quit the app):
 - **Web seeds:** if a torrent or magnet link lists a web address for its file, or you add one to a video, the app
   downloads from that server as well. That server sees your IP address and which parts of the file you ask for.
   When you add a web seed, press **Check again**, or a web seed fails, the app asks the server for the file's first
-  byte to say what is wrong (sending `P2P Stream Play/<version>`). **Copy magnet link** puts the video's web seeds
+  byte to say what is wrong (sending `BudToZai-P2P Stream Play/<version>`). **Copy magnet link** puts the video's web seeds
   in the link.
 - **The .torrent file's address (`xs=`):** when a magnet link you open names the web address of its `.torrent`
   file, the app downloads that file once (that server sees your IP address) and uses it only if it is the same

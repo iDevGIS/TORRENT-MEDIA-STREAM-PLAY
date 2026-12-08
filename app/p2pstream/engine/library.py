@@ -27,7 +27,7 @@ from dataclasses import asdict, dataclass, field
 
 import libtorrent as lt
 
-from .session import set_upload_off, upload_is_off
+from .session import CLIENT_NAME, set_upload_off, upload_is_off
 from .. import __version__, tags
 from ..names import pretty_title
 from .streamer import AUDIO_EXT, SUB_EXT, Streamer, pick_video, plan_priorities, video_files
@@ -118,7 +118,7 @@ def probe_web_seed(url: str, size: int = -1, timeout: float = 10) -> tuple[str, 
     whole file, so libtorrent can't use it), size (detail: the server's size; it doesn't match), or a
     net_error code."""
     req = urllib.request.Request(url, headers={"Range": "bytes=0-0",
-                                               "User-Agent": f"P2P Stream Play/{__version__}"})
+                                               "User-Agent": f"{CLIENT_NAME}/{__version__}"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             if r.status != 206:
@@ -156,7 +156,7 @@ def same_torrent(a: lt.info_hash_t, b: lt.info_hash_t) -> bool:
 def fetch_torrent(url: str, want: lt.info_hash_t | None = None, timeout: float = 20) -> tuple[str, object]:
     """Download a .torrent file. Returns ("ok", torrent_info), or an error code and detail:
     net_error codes, too_big, not_torrent, other (it is the .torrent of another video)."""
-    req = urllib.request.Request(url, headers={"User-Agent": f"P2P Stream Play/{__version__}"})
+    req = urllib.request.Request(url, headers={"User-Agent": f"{CLIENT_NAME}/{__version__}"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = r.read(TORRENT_MAX + 1)

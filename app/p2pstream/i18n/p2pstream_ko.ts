@@ -917,8 +917,8 @@
     <name>PeerGraph</name>
     <message>
         <location filename="../qml/PeerGraph.qml" line="184" />
-        <location filename="../qml/PeerGraph.qml" line="511" />
-        <location filename="../qml/PeerGraph.qml" line="820" />
+        <location filename="../qml/PeerGraph.qml" line="512" />
+        <location filename="../qml/PeerGraph.qml" line="822" />
         <source>You</source>
         <translation>나</translation>
     </message>
@@ -929,125 +929,125 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/PeerGraph.qml" line="186" />
-        <location filename="../qml/PeerGraph.qml" line="841" />
         <location filename="../qml/PeerGraph.qml" line="843" />
+        <location filename="../qml/PeerGraph.qml" line="845" />
         <source>%n peer(s)</source>
         <translation><numerusform>피어 %n개</numerusform></translation>
     </message>
     <message numerus="yes">
         <location filename="../qml/PeerGraph.qml" line="186" />
-        <location filename="../qml/PeerGraph.qml" line="841" />
+        <location filename="../qml/PeerGraph.qml" line="843" />
         <source>%n video(s)</source>
         <translation><numerusform>%n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="676" />
+        <location filename="../qml/PeerGraph.qml" line="678" />
         <source>Programs</source>
         <translation>프로그램</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="699" />
+        <location filename="../qml/PeerGraph.qml" line="701" />
         <source>Show on the map</source>
         <translation>지도에서 보기</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="699" />
+        <location filename="../qml/PeerGraph.qml" line="701" />
         <source>Hide from the map</source>
         <translation>지도에서 숨기기</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="730" />
+        <location filename="../qml/PeerGraph.qml" line="732" />
         <source>To you</source>
         <translation>나에게</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="735" />
+        <location filename="../qml/PeerGraph.qml" line="737" />
         <source>From you</source>
         <translation>나에게서</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="742" />
+        <location filename="../qml/PeerGraph.qml" line="744" />
         <source>Size = speed · Drag to turn · Right-drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>크기 = 속도 · 끌어서 회전 · 오른쪽 끌기로 이동 · 스크롤로 확대/축소 · 클릭하면 상세 정보 · 두 번 클릭하면 맞추기</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="743" />
+        <location filename="../qml/PeerGraph.qml" line="745" />
         <source>Size = speed · Drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>크기 = 속도 · 끌어서 이동 · 스크롤로 확대/축소 · 클릭하면 상세 정보 · 두 번 클릭하면 맞추기</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="806" />
+        <location filename="../qml/PeerGraph.qml" line="808" />
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="820" />
+        <location filename="../qml/PeerGraph.qml" line="822" />
         <source>Video</source>
         <translation>동영상</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="842" />
+        <location filename="../qml/PeerGraph.qml" line="844" />
         <source>Sending to you: %1</source>
         <translation>나에게 보내는 중: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="842" />
+        <location filename="../qml/PeerGraph.qml" line="844" />
         <source>Getting from you: %1</source>
         <translation>나에게서 받는 중: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="894" />
+        <location filename="../qml/PeerGraph.qml" line="896" />
         <source>Whole</source>
         <translation>전체</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="900" />
+        <location filename="../qml/PeerGraph.qml" line="902" />
         <source>Got %1 · sent %2 since connecting</source>
         <translation>연결 후 받음 %1 · 보냄 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="937" />
+        <location filename="../qml/PeerGraph.qml" line="939" />
         <source>and %n more</source>
         <translation><numerusform>외 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="951" />
-        <location filename="../qml/PeerGraph.qml" line="984" />
+        <location filename="../qml/PeerGraph.qml" line="953" />
+        <location filename="../qml/PeerGraph.qml" line="986" />
         <source>Look of the map</source>
         <translation>지도 표시 설정</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="960" />
+        <location filename="../qml/PeerGraph.qml" line="962" />
         <source>Fit to the window</source>
         <translation>창에 맞추기</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="989" />
+        <location filename="../qml/PeerGraph.qml" line="991" />
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="998" />
+        <location filename="../qml/PeerGraph.qml" line="1000" />
         <source>Glow</source>
         <translation>빛 번짐</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="999" />
+        <location filename="../qml/PeerGraph.qml" line="1001" />
         <source>Node size</source>
         <translation>노드 크기</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="1000" />
+        <location filename="../qml/PeerGraph.qml" line="1002" />
         <source>Traffic dots</source>
         <translation>트래픽 점</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="1001" />
+        <location filename="../qml/PeerGraph.qml" line="1003" />
         <source>Turn</source>
         <translation>회전</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="1045" />
+        <location filename="../qml/PeerGraph.qml" line="1047" />
         <source>Name every peer</source>
         <translation>모든 피어 이름 표시</translation>
     </message>
@@ -1090,17 +1090,17 @@
         <translation>지도에서 보기</translation>
     </message>
     <message>
-        <location filename="../qml/PeerList.qml" line="155" />
+        <location filename="../qml/PeerList.qml" line="160" />
         <source>Whole</source>
         <translation>전체</translation>
     </message>
     <message>
-        <location filename="../qml/PeerList.qml" line="194" />
+        <location filename="../qml/PeerList.qml" line="199" />
         <source>got %1</source>
         <translation>받음 %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerList.qml" line="199" />
+        <location filename="../qml/PeerList.qml" line="204" />
         <source>sent %1</source>
         <translation>보냄 %1</translation>
     </message>
@@ -1163,127 +1163,127 @@
         <translation>%1(으)로 찾음</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="93" />
+        <location filename="../qml/PeersPage.qml" line="94" />
         <source>Web seed</source>
         <translation>웹 시드</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="95" />
+        <location filename="../qml/PeersPage.qml" line="96" />
         <source>Other programs</source>
         <translation>기타 프로그램</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="153" />
+        <location filename="../qml/PeersPage.qml" line="154" />
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="193" />
+        <location filename="../qml/PeersPage.qml" line="194" />
         <source>Peers</source>
         <translation>연결된 피어</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="206" />
+        <location filename="../qml/PeersPage.qml" line="207" />
         <source>Show every video</source>
         <translation>모든 동영상 보기</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="226" />
+        <location filename="../qml/PeersPage.qml" line="227" />
         <source>%n tracker(s)</source>
         <translation><numerusform>트래커 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="227" />
+        <location filename="../qml/PeersPage.qml" line="228" />
         <source>Working: %1</source>
         <translation>작동 중: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="228" />
+        <location filename="../qml/PeersPage.qml" line="229" />
         <source>With errors: %1</source>
         <translation>오류: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="229" />
+        <location filename="../qml/PeersPage.qml" line="230" />
         <source>%n peer(s)</source>
         <translation><numerusform>피어 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="230" />
+        <location filename="../qml/PeersPage.qml" line="231" />
         <source>Sending to you: %1</source>
         <translation>나에게 보내는 중: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="231" />
+        <location filename="../qml/PeersPage.qml" line="232" />
         <source>Getting from you: %1</source>
         <translation>나에게서 받는 중: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="243" />
+        <location filename="../qml/PeersPage.qml" line="244" />
         <source>Find an address, program or video</source>
         <translation>주소, 프로그램, 동영상 찾기</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="248" />
+        <location filename="../qml/PeersPage.qml" line="249" />
         <source>Find a peer</source>
         <translation>피어 찾기</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="267" />
+        <location filename="../qml/PeersPage.qml" line="268" />
         <source>Map</source>
         <translation>지도</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="267" />
+        <location filename="../qml/PeersPage.qml" line="268" />
         <source>List</source>
         <translation>목록</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="268" />
+        <location filename="../qml/PeersPage.qml" line="269" />
         <source>Trackers</source>
         <translation>트래커</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="298" />
+        <location filename="../qml/PeersPage.qml" line="299" />
         <source>Exit full screen</source>
         <translation>전체 화면 종료</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="298" />
+        <location filename="../qml/PeersPage.qml" line="299" />
         <source>Full screen</source>
         <translation>전체 화면</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="345" />
+        <location filename="../qml/PeersPage.qml" line="346" />
         <source>No one is connected yet</source>
         <translation>아직 연결된 피어가 없습니다</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="353" />
+        <location filename="../qml/PeersPage.qml" line="354" />
         <source>Looking for peers through DHT and peer exchange.</source>
         <translation>DHT와 피어 교환으로 피어를 찾는 중입니다.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="354" />
+        <location filename="../qml/PeersPage.qml" line="355" />
         <source>Looking for peers through %n tracker(s).</source>
         <translation><numerusform>트래커 %n개로 피어를 찾는 중입니다.</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="355" />
+        <location filename="../qml/PeersPage.qml" line="356" />
         <source>Looking for peers through %n tracker(s), DHT and peer exchange.</source>
         <translation><numerusform>트래커 %n개, DHT, 피어 교환으로 피어를 찾는 중입니다.</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="362" />
+        <location filename="../qml/PeersPage.qml" line="363" />
         <source>Peers show up here as they connect.</source>
         <translation>연결되면 여기에 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="387" />
+        <location filename="../qml/PeersPage.qml" line="388" />
         <source>Trackers: %1 of %2 answering</source>
         <translation>트래커: %2개 중 %1개 응답</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="388" />
+        <location filename="../qml/PeersPage.qml" line="389" />
         <source>See the trackers</source>
         <translation>트래커 보기</translation>
     </message>
@@ -2692,22 +2692,22 @@
         <translation>트래커로 연결된 피어: %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrackerList.qml" line="187" />
+        <location filename="../qml/TrackerList.qml" line="186" />
         <source>Tier %1</source>
         <translation>계층 %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrackerList.qml" line="217" />
+        <location filename="../qml/TrackerList.qml" line="216" />
         <source>%1 finished</source>
         <translation>완료 %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrackerList.qml" line="226" />
+        <location filename="../qml/TrackerList.qml" line="225" />
         <source>Now</source>
         <translation>지금</translation>
     </message>
     <message>
-        <location filename="../qml/TrackerList.qml" line="226" />
+        <location filename="../qml/TrackerList.qml" line="225" />
         <source>in %1</source>
         <translation>%1 후</translation>
     </message>

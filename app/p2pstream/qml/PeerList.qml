@@ -109,13 +109,18 @@ Item {
                             name: row.r.web ? "globe" : row.r.lan ? "screen" : "users"
                             color: row.r.down > 0 || row.r.up > 0 ? Theme.accent : Theme.dim
                         }
-                        // the program's colour, as on the map
+                        // the program, in its colour on the map
                         Rectangle {
-                            visible: row.r.group === false
-                            anchors { right: parent.right; bottom: parent.bottom; margins: -2 }
-                            width: 9; height: 9; radius: 4.5
-                            color: row.r.group === false ? lst.page.familyColor(lst.page.family(row.r)) : "transparent"
-                            border.width: 2; border.color: Theme.card
+                            visible: row.r.group === false && !row.r.web
+                            anchors { right: parent.right; bottom: parent.bottom; margins: -4 }
+                            width: 16; height: 16; radius: 5
+                            color: Theme.card
+                            ClientBadge {
+                                anchors.centerIn: parent
+                                size: 13
+                                family: row.r.group === false ? lst.page.family(row.r) : "other"
+                                tint: lst.page.familyColor(family)
+                            }
                         }
                     }
                     ColumnLayout {

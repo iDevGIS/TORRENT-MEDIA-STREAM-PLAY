@@ -71,7 +71,8 @@ Rectangle {
         if (r.web) return "web"
         const c = r.client || ""
         const l = c.toLowerCase()
-        if (l.startsWith("p2p stream play")) return "ours"
+        // ours: the name in the handshake (before 1.12: "P2P Stream Play/"), or only our peer ID code ("BZ 1.11.0")
+        if (l.startsWith("budtozai-p2p stream play") || l.startsWith("p2p stream play") || /^BZ \d/.test(c)) return "ours"
         if (l.startsWith("qbittorrent")) return "qbit"
         if (l.startsWith("µtorrent") || l.startsWith("utorrent") || l.startsWith("bittorrent")) return "utorrent"
         if (l.startsWith("transmission")) return "transmission"
@@ -83,7 +84,7 @@ Rectangle {
     readonly property var families: ["ours", "qbit", "utorrent", "transmission", "rtorrent", "deluge", "biglybt", "web", "other"]
     function familyName(f) {
         switch (f) {
-        case "ours": return "P2P Stream Play"
+        case "ours": return "BudToZai-P2P Stream Play"
         case "qbit": return "qBittorrent"
         case "utorrent": return "µTorrent / BitTorrent"
         case "transmission": return "Transmission"

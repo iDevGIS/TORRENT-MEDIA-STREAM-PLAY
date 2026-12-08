@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import os
 
+import libtorrent as lt
+
+from p2pstream import __version__
 from p2pstream.engine.library import peer_sort_key
+from p2pstream.engine.session import CLIENT_NAME, peer_fingerprint
 from test_engine import TEACHER_PORT, student_library, teacher, wait  # noqa: F401 (teacher: fixture)
 from test_webseed import web_server  # noqa: F401 (fixture)
 
@@ -34,6 +38,8 @@ def test_peers_of_a_video(tmp_path, teacher, web_server):
     def busy():                     # the student's 512 KB/s limit keeps the download going ~16 s
         lib.poll()
         seen["rows"] = rows = lib.peers()[0]["rows"] if lib.peers() else []
+        seen["ids"] = [p.pid.to_bytes() for p in h.get_peer_info()
+                       if p.connection_type == lt.peer_info.standard_bittorrent] or seen.get("ids", [])
         return any(r["web"] for r in rows) and any(not r["web"] and r["down"] > 0 for r in rows)
     wait(busy, 30, "a peer and the web seed sending")
     rows = seen["rows"]
@@ -43,7 +49,9 @@ def test_peers_of_a_video(tmp_path, teacher, web_server):
     assert peer["address"] == f"127.0.0.1:{TEACHER_PORT}"
     assert peer["seed"] and peer["progress"] == 1.0 and peer["lan"]
     assert peer["transport"] in ("tcp", "utp") and not peer["incoming"]       # we connected to it
-    assert peer["client"].startswith("P2P Stream Play/")          # our own user agent
+    assert peer["client"].startswith(f"{CLIENT_NAME}/{__version__} ")      # the name in our handshake
+    assert seen["ids"] and all(i.startswith(peer_fingerprint().encode()) and len(i) == 20 for i in seen["ids"])
+    assert peer_fingerprint("1.11.0") == "-BZ1B00-" and peer_fingerprint("2.0") == "-BZ2000-"   # base 36 digits
     web = next(r for r in rows if r["web"])
     assert web["address"] == base + "Open%20Movie.mp4" and web["transport"] == "http" and web["client"] == ""
     assert rows == sorted(rows, key=peer_sort_key)

@@ -6,12 +6,28 @@ import libtorrent as lt
 from .. import __version__
 
 DEFAULT_PORT = 6881
+# How the app introduces itself to peers, trackers and web seeds. CLIENT_NAME goes in the handshake (qBittorrent and
+# most clients show it); the peer ID starts with -BZ<version>- (BZ = BudToZai, an Azureus-style code no other client
+# uses: checked against BEP 20, libtorrent's identify_client and WebTorrent's table), so trackers and clients that only
+# read peer IDs tell us apart from plain libtorrent (-LT...-). The other 12 bytes stay random: a fixed whole ID
+# would make two copies of the app take each other for themselves and hang up.
+CLIENT_NAME = "BudToZai-P2P Stream Play"
+CLIENT_CODE = "BZ"
+
+
+def peer_fingerprint(version: str = __version__) -> str:
+    """-BZ1B00- for 1.11.0: four version digits, 0-9 then A-Z (libtorrent reads 'B' as 11)."""
+    parts = [int(p) if p.isdigit() else 0 for p in (version.split(".") + ["0", "0", "0"])[:4]]
+    major, minor, rev, tag = (max(0, min(35, p)) for p in parts)
+    return lt.generate_fingerprint(CLIENT_CODE, major, minor, rev, tag)
+
 
 
 def make_session(port: int = DEFAULT_PORT, **overrides) -> lt.session:
     settings = {
         "listen_interfaces": f"0.0.0.0:{port},[::]:{port}",
-        "user_agent": f"P2P Stream Play/{__version__} libtorrent/{lt.__version__}",
+        "user_agent": f"{CLIENT_NAME}/{__version__} libtorrent/{lt.__version__}",
+        "peer_fingerprint": peer_fingerprint(),
         "enable_dht": True,
         "enable_lsd": True,        # finds peers on the same LAN
         "enable_upnp": True,

@@ -362,6 +362,7 @@ Item {
             if (Math.abs(sim.target.panX - sim.panX) + Math.abs(sim.target.panY - sim.panY) < 0.5) sim.target = null
         } else if (!sim.userMoved) {
             const z = fitZoom()
+            sim.fitZ = z
             if (!sim.fitted && sim.list.length > 1) { sim.zoom = z; sim.fitted = true }
             sim.zoom += (z - sim.zoom) * k
             sim.panX += (0 - sim.panX) * k
@@ -519,13 +520,14 @@ Item {
         }
     }
 
-    // Peers' names: every peer when "Name every peer" is on or when zoomed in, else the lit ones. They are Text items
+    // Peers' names: every peer when "Name every peer" is on or when you zoomed in well past the fit, else the lit ones.
+    // Past the fit, not past a fixed zoom: with few peers the fit alone zooms in that far, and the switch did nothing. They are Text items
     // from a pool, laid over the canvas and moved every frame: the Canvas draws text in software, and naming every
     // peer there took the map from ~88 to ~15 fps.
     property int namePool: 0
     function placeNames() {
         const W = width, H = height
-        const all = c("labels") || sim.zoom >= 1.6
+        const all = c("labels") || (sim.userMoved && sim.zoom >= Math.min(5, 1.6 * (sim.fitZ || 1)))
         const focus = sim.nodes[hoverKey || selectedKey]
         const lit = sim.lit
         let i = 0
@@ -700,11 +702,11 @@ Item {
                     RowLayout {
                         anchors { fill: parent; leftMargin: 4; rightMargin: 4 }
                         spacing: 8
-                        Rectangle {
-                            implicitWidth: 10; implicitHeight: 10; radius: 5
-                            color: lrow.off ? "transparent" : g.page.familyColor(lrow.modelData.f)
-                            border.width: lrow.off ? 1.5 : 0
-                            border.color: g.page.familyColor(lrow.modelData.f)
+                        ClientBadge {
+                            size: 16
+                            family: lrow.modelData.f
+                            tint: g.page.familyColor(lrow.modelData.f)
+                            off: lrow.off
                         }
                         Text {
                             Layout.fillWidth: true
