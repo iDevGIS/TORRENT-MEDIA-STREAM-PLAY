@@ -3547,102 +3547,102 @@
         <translation>あなた</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="630" />
-        <location filename="../qml/WorldMap.qml" line="887" />
+        <location filename="../qml/WorldMap.qml" line="635" />
+        <location filename="../qml/WorldMap.qml" line="892" />
         <source>You are here</source>
         <translation>現在地</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="631" />
-        <location filename="../qml/WorldMap.qml" line="888" />
+        <location filename="../qml/WorldMap.qml" line="636" />
+        <location filename="../qml/WorldMap.qml" line="893" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n ピア</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="653" />
-        <location filename="../qml/WorldMap.qml" line="765" />
+        <location filename="../qml/WorldMap.qml" line="658" />
+        <location filename="../qml/WorldMap.qml" line="770" />
         <source>Countries</source>
         <translation>国・地域</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="823" />
+        <location filename="../qml/WorldMap.qml" line="828" />
         <source>Peers out on the internet show up here, by country.</source>
         <translation>インターネット上のピアが国・地域ごとにここに表示されます。</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="832" />
+        <location filename="../qml/WorldMap.qml" line="837" />
         <source>On your network</source>
         <translation>同じネットワーク内</translation>
     </message>
     <message>
         <location filename="../qml/WorldMap.qml" line="122" />
         <location filename="../qml/WorldMap.qml" line="129" />
-        <location filename="../qml/WorldMap.qml" line="840" />
+        <location filename="../qml/WorldMap.qml" line="845" />
         <source>Place not known</source>
         <translation>場所不明</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="654" />
+        <location filename="../qml/WorldMap.qml" line="659" />
         <source>Peers</source>
         <translation>接続中のピア</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="655" />
+        <location filename="../qml/WorldMap.qml" line="660" />
         <source>To you</source>
         <translation>あなたへ</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="656" />
+        <location filename="../qml/WorldMap.qml" line="661" />
         <source>From you</source>
         <translation>あなたから</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="706" />
+        <location filename="../qml/WorldMap.qml" line="711" />
         <source>Live</source>
         <translation>ライブ</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="732" />
+        <location filename="../qml/WorldMap.qml" line="737" />
         <source>Joined</source>
         <translation>接続</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="733" />
+        <location filename="../qml/WorldMap.qml" line="738" />
         <source>Left</source>
         <translation>切断</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="847" />
+        <location filename="../qml/WorldMap.qml" line="852" />
         <source>A line's colour is the peer's program, as on the graph · Scroll to zoom · Drag to move · Click a country · Double-click to fit</source>
         <translation>線の色 = ピアのプログラム（グラフと同じ） · スクロールでズーム · ドラッグで移動 · クリックで国・地域 · ダブルクリックで全体表示</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="882" />
+        <location filename="../qml/WorldMap.qml" line="887" />
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="887" />
+        <location filename="../qml/WorldMap.qml" line="892" />
         <source>You are here (your system's region)</source>
         <translation>現在地（システムの地域設定から）</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="922" />
+        <location filename="../qml/WorldMap.qml" line="927" />
         <source>Show on the graph</source>
         <translation>グラフで表示</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="942" />
+        <location filename="../qml/WorldMap.qml" line="947" />
         <source>and %n more</source>
         <translation><numerusform>ほか %n 件</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="952" />
+        <location filename="../qml/WorldMap.qml" line="963" />
         <source>IP locations: DB-IP.com · Map: Natural Earth</source>
         <translation>IP の位置: DB-IP.com · 地図: Natural Earth</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="964" />
+        <location filename="../qml/WorldMap.qml" line="976" />
         <source>Fit to the window</source>
         <translation>ウィンドウに合わせる</translation>
     </message>

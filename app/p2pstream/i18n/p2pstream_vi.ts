@@ -3547,102 +3547,102 @@
         <translation>Bạn</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="630" />
-        <location filename="../qml/WorldMap.qml" line="887" />
+        <location filename="../qml/WorldMap.qml" line="635" />
+        <location filename="../qml/WorldMap.qml" line="892" />
         <source>You are here</source>
         <translation>Bạn ở đây</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="631" />
-        <location filename="../qml/WorldMap.qml" line="888" />
+        <location filename="../qml/WorldMap.qml" line="636" />
+        <location filename="../qml/WorldMap.qml" line="893" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="653" />
-        <location filename="../qml/WorldMap.qml" line="765" />
+        <location filename="../qml/WorldMap.qml" line="658" />
+        <location filename="../qml/WorldMap.qml" line="770" />
         <source>Countries</source>
         <translation>Quốc gia</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="823" />
+        <location filename="../qml/WorldMap.qml" line="828" />
         <source>Peers out on the internet show up here, by country.</source>
         <translation>Các peer trên internet sẽ hiện ở đây, theo quốc gia.</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="832" />
+        <location filename="../qml/WorldMap.qml" line="837" />
         <source>On your network</source>
         <translation>Cùng mạng của bạn</translation>
     </message>
     <message>
         <location filename="../qml/WorldMap.qml" line="122" />
         <location filename="../qml/WorldMap.qml" line="129" />
-        <location filename="../qml/WorldMap.qml" line="840" />
+        <location filename="../qml/WorldMap.qml" line="845" />
         <source>Place not known</source>
         <translation>Không rõ vị trí</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="654" />
+        <location filename="../qml/WorldMap.qml" line="659" />
         <source>Peers</source>
         <translation>Peer kết nối</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="655" />
+        <location filename="../qml/WorldMap.qml" line="660" />
         <source>To you</source>
         <translation>Đến bạn</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="656" />
+        <location filename="../qml/WorldMap.qml" line="661" />
         <source>From you</source>
         <translation>Từ bạn</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="706" />
+        <location filename="../qml/WorldMap.qml" line="711" />
         <source>Live</source>
         <translation>Trực tiếp</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="732" />
+        <location filename="../qml/WorldMap.qml" line="737" />
         <source>Joined</source>
         <translation>Vào</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="733" />
+        <location filename="../qml/WorldMap.qml" line="738" />
         <source>Left</source>
         <translation>Rời</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="847" />
+        <location filename="../qml/WorldMap.qml" line="852" />
         <source>A line's colour is the peer's program, as on the graph · Scroll to zoom · Drag to move · Click a country · Double-click to fit</source>
         <translation>Màu đường = chương trình của peer (như trên đồ thị) · Cuộn để phóng to · Kéo để di chuyển · Bấm vào một quốc gia · Bấm đúp để vừa màn hình</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="882" />
+        <location filename="../qml/WorldMap.qml" line="887" />
         <source>Close</source>
         <translation>Đóng</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="887" />
+        <location filename="../qml/WorldMap.qml" line="892" />
         <source>You are here (your system's region)</source>
         <translation>Bạn ở đây (theo vùng của hệ thống)</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="922" />
+        <location filename="../qml/WorldMap.qml" line="927" />
         <source>Show on the graph</source>
         <translation>Xem trên đồ thị</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="942" />
+        <location filename="../qml/WorldMap.qml" line="947" />
         <source>and %n more</source>
         <translation><numerusform>và %n peer khác</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="952" />
+        <location filename="../qml/WorldMap.qml" line="963" />
         <source>IP locations: DB-IP.com · Map: Natural Earth</source>
         <translation>Vị trí IP: DB-IP.com · Bản đồ: Natural Earth</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="964" />
+        <location filename="../qml/WorldMap.qml" line="976" />
         <source>Fit to the window</source>
         <translation>Vừa cửa sổ</translation>
     </message>

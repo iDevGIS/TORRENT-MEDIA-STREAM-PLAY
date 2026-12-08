@@ -3547,102 +3547,102 @@
         <translation>Kamu</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="630" />
-        <location filename="../qml/WorldMap.qml" line="887" />
+        <location filename="../qml/WorldMap.qml" line="635" />
+        <location filename="../qml/WorldMap.qml" line="892" />
         <source>You are here</source>
         <translation>Anda di sini</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="631" />
-        <location filename="../qml/WorldMap.qml" line="888" />
+        <location filename="../qml/WorldMap.qml" line="636" />
+        <location filename="../qml/WorldMap.qml" line="893" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="653" />
-        <location filename="../qml/WorldMap.qml" line="765" />
+        <location filename="../qml/WorldMap.qml" line="658" />
+        <location filename="../qml/WorldMap.qml" line="770" />
         <source>Countries</source>
         <translation>Negara</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="823" />
+        <location filename="../qml/WorldMap.qml" line="828" />
         <source>Peers out on the internet show up here, by country.</source>
         <translation>Peer di internet muncul di sini, per negara.</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="832" />
+        <location filename="../qml/WorldMap.qml" line="837" />
         <source>On your network</source>
         <translation>Di jaringan Anda</translation>
     </message>
     <message>
         <location filename="../qml/WorldMap.qml" line="122" />
         <location filename="../qml/WorldMap.qml" line="129" />
-        <location filename="../qml/WorldMap.qml" line="840" />
+        <location filename="../qml/WorldMap.qml" line="845" />
         <source>Place not known</source>
         <translation>Lokasi tidak diketahui</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="654" />
+        <location filename="../qml/WorldMap.qml" line="659" />
         <source>Peers</source>
         <translation>Peer terhubung</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="655" />
+        <location filename="../qml/WorldMap.qml" line="660" />
         <source>To you</source>
         <translation>Ke kamu</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="656" />
+        <location filename="../qml/WorldMap.qml" line="661" />
         <source>From you</source>
         <translation>Dari kamu</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="706" />
+        <location filename="../qml/WorldMap.qml" line="711" />
         <source>Live</source>
         <translation>Langsung</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="732" />
+        <location filename="../qml/WorldMap.qml" line="737" />
         <source>Joined</source>
         <translation>Masuk</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="733" />
+        <location filename="../qml/WorldMap.qml" line="738" />
         <source>Left</source>
         <translation>Keluar</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="847" />
+        <location filename="../qml/WorldMap.qml" line="852" />
         <source>A line's colour is the peer's program, as on the graph · Scroll to zoom · Drag to move · Click a country · Double-click to fit</source>
         <translation>Warna garis = program peer (seperti di grafik) · Gulir untuk zoom · Seret untuk geser · Klik sebuah negara · Klik ganda untuk menyesuaikan</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="882" />
+        <location filename="../qml/WorldMap.qml" line="887" />
         <source>Close</source>
         <translation>Tutup</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="887" />
+        <location filename="../qml/WorldMap.qml" line="892" />
         <source>You are here (your system's region)</source>
         <translation>Anda di sini (menurut wilayah sistem)</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="922" />
+        <location filename="../qml/WorldMap.qml" line="927" />
         <source>Show on the graph</source>
         <translation>Tampilkan di grafik</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="942" />
+        <location filename="../qml/WorldMap.qml" line="947" />
         <source>and %n more</source>
         <translation><numerusform>dan %n lagi</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="952" />
+        <location filename="../qml/WorldMap.qml" line="963" />
         <source>IP locations: DB-IP.com · Map: Natural Earth</source>
         <translation>Lokasi IP: DB-IP.com · Peta: Natural Earth</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="964" />
+        <location filename="../qml/WorldMap.qml" line="976" />
         <source>Fit to the window</source>
         <translation>Sesuaikan dengan jendela</translation>
     </message>

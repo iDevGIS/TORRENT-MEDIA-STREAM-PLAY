@@ -3547,102 +3547,102 @@
         <translation>나</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="630" />
-        <location filename="../qml/WorldMap.qml" line="887" />
+        <location filename="../qml/WorldMap.qml" line="635" />
+        <location filename="../qml/WorldMap.qml" line="892" />
         <source>You are here</source>
         <translation>현재 위치</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="631" />
-        <location filename="../qml/WorldMap.qml" line="888" />
+        <location filename="../qml/WorldMap.qml" line="636" />
+        <location filename="../qml/WorldMap.qml" line="893" />
         <source>%n peer(s)</source>
         <translation><numerusform>피어 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="653" />
-        <location filename="../qml/WorldMap.qml" line="765" />
+        <location filename="../qml/WorldMap.qml" line="658" />
+        <location filename="../qml/WorldMap.qml" line="770" />
         <source>Countries</source>
         <translation>국가</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="823" />
+        <location filename="../qml/WorldMap.qml" line="828" />
         <source>Peers out on the internet show up here, by country.</source>
         <translation>인터넷에 있는 피어가 여기에 국가별로 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="832" />
+        <location filename="../qml/WorldMap.qml" line="837" />
         <source>On your network</source>
         <translation>같은 네트워크</translation>
     </message>
     <message>
         <location filename="../qml/WorldMap.qml" line="122" />
         <location filename="../qml/WorldMap.qml" line="129" />
-        <location filename="../qml/WorldMap.qml" line="840" />
+        <location filename="../qml/WorldMap.qml" line="845" />
         <source>Place not known</source>
         <translation>위치 알 수 없음</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="654" />
+        <location filename="../qml/WorldMap.qml" line="659" />
         <source>Peers</source>
         <translation>연결된 피어</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="655" />
+        <location filename="../qml/WorldMap.qml" line="660" />
         <source>To you</source>
         <translation>나에게</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="656" />
+        <location filename="../qml/WorldMap.qml" line="661" />
         <source>From you</source>
         <translation>나에게서</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="706" />
+        <location filename="../qml/WorldMap.qml" line="711" />
         <source>Live</source>
         <translation>실시간</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="732" />
+        <location filename="../qml/WorldMap.qml" line="737" />
         <source>Joined</source>
         <translation>연결됨</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="733" />
+        <location filename="../qml/WorldMap.qml" line="738" />
         <source>Left</source>
         <translation>나감</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="847" />
+        <location filename="../qml/WorldMap.qml" line="852" />
         <source>A line's colour is the peer's program, as on the graph · Scroll to zoom · Drag to move · Click a country · Double-click to fit</source>
         <translation>선 색 = 피어의 프로그램 (그래프와 같음) · 스크롤로 확대/축소 · 끌어서 이동 · 클릭하면 국가 · 두 번 클릭하면 맞추기</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="882" />
+        <location filename="../qml/WorldMap.qml" line="887" />
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="887" />
+        <location filename="../qml/WorldMap.qml" line="892" />
         <source>You are here (your system's region)</source>
         <translation>현재 위치 (시스템 지역 기준)</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="922" />
+        <location filename="../qml/WorldMap.qml" line="927" />
         <source>Show on the graph</source>
         <translation>그래프에서 보기</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="942" />
+        <location filename="../qml/WorldMap.qml" line="947" />
         <source>and %n more</source>
         <translation><numerusform>외 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="952" />
+        <location filename="../qml/WorldMap.qml" line="963" />
         <source>IP locations: DB-IP.com · Map: Natural Earth</source>
         <translation>IP 위치: DB-IP.com · 지도: Natural Earth</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="964" />
+        <location filename="../qml/WorldMap.qml" line="976" />
         <source>Fit to the window</source>
         <translation>창에 맞추기</translation>
     </message>

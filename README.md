@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.13.0 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.14.0 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -21,7 +21,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
   This makes it a good fit for offices, schools and events.
 
-## Features (1.13.0)
+## Features (1.14.0)
 
 - **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
 - **VLC-style player**, built on libmpv:
@@ -63,8 +63,8 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Speed limits** for download and upload, set separately. Computers on the same LAN are never limited. **Don’t upload (0 B/s)** turns sharing off for everyone, LAN included. A single video can have limits of its own (details dialog → Speed limits), which hold back LAN peers too.
 - **See your peers**: click the Online card (or the Peers tile in a video's details) for the Peers page: a 3D graph
   (or flat, 2D) of you, your videos and every peer linked to them, coloured and badged by program, with the traffic flowing
-  along the links; a world map with a curved line from you to every peer's country (worked out on your computer,
-  nothing is sent); or a list with address, program, how much of the video it has, the speed both ways, and how you
+  along the links; a live world map with a curved line from you to every peer's country, comets running with
+  the traffic and a feed of who joins and leaves (countries are worked out on your computer, nothing is sent); or a list with address, program, how much of the video it has, the speed both ways, and how you
   are connected; or its trackers: which work, how many peers each gave, seeds and downloaders, the next ask
   (passkeys hidden). The app introduces itself as **BudToZai-P2P Stream Play** (peer ID `-BZ…`), so other programs
   can tell it apart.
@@ -128,10 +128,10 @@ a source, so the more people watch a video, the faster it reaches the next perso
 ## Download
 
 - **Windows 10/11 (64-bit):** from the [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page get
-  - `TORRENT-MEDIA-STREAM-PLAY-1.13.0-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
+  - `TORRENT-MEDIA-STREAM-PLAY-1.14.0-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
     prompt), adds a Start menu shortcut and can open `.torrent` files and magnet links. Updating keeps your library,
     and uninstalling (Settings → Apps) keeps your library and downloaded videos.
-  - or `TORRENT-MEDIA-STREAM-PLAY-1.13.0-windows-x64.zip`, the portable version: unzip it anywhere and run
+  - or `TORRENT-MEDIA-STREAM-PLAY-1.14.0-windows-x64.zip`, the portable version: unzip it anywhere and run
     `TORRENT-MEDIA-STREAM-PLAY.exe`, keeping it next to its `_internal` folder.
 
   The build is not code-signed yet, so Windows SmartScreen may ask you to confirm (More info → Run anyway). Allow it
