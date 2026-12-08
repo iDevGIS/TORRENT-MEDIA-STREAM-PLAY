@@ -46,7 +46,7 @@ ZH_TW = {
     'Light': '淺色',
     'Match system': '跟隨系統',
     'Language': '語言',
-    'Paste a magnet link, or drop a .torrent file…': '貼上 magnet 連結，或拖入 .torrent 檔案…',
+    'Paste a magnet link': '貼上 magnet 連結',
     'Magnet link': 'magnet 連結',
     'Open': '開啟',
     'Open .torrent': '開啟 .torrent',

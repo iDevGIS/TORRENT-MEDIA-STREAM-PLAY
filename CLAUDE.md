@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 66 passed
+python -m pytest -q              # must print 67 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -96,6 +96,11 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   host:port (the row shows its URL when one seed is on that host), and a magnet's `x.pe` peers come with the
   `resume_data` source ("Link or saved list"). Half-open connections are hidden, so the panel and the Online card
   count the same peers. Rows sort by "sending or getting" then whole copies, never by speed (they would jump).
+  **Stop / start buttons** are `PauseButton.qml` (round; `off` = solid amber play; `pulse` = the ring, Online card
+  only): a video card's (`cardPauseButton`) while everything is paused runs that video only (`Library.set_paused`
+  pauses the others one by one and lifts the global pause). **Adding a video** is the sidebar's `addMagnet` field
+  (Sidebar.qml; errors via `errorText` from Main = LibraryPage's wording); the library page has no command bar.
+  The sidebar is a `Flickable` (`sideScroll`): at the 620 px minimum it needs ~850 px.
   The Online card has no click of its own: its pause button (`pauseAllButton`, `backend.setAllPaused` = `ses.pause()`,
   as in the tray; per-video pauses are kept; round, 32 px; paused = solid amber play with a pulsing ring, amber
   frame, peers and speeds at half opacity) stops every download and upload; its peers chip (`onlinePeersChip`) opens the page, its speeds and limits

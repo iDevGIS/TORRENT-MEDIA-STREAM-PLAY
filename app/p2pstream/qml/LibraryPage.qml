@@ -5,7 +5,6 @@ import QtQuick.Effects
 
 Item {
     id: page
-    signal openTorrentFile()
     property string filter: "all"      // the sidebar's choice (Sidebar.qml, in Main.qml)
 
     function errorText(code) {
@@ -60,16 +59,6 @@ Item {
         return null
     }
 
-    function submit() {
-        const err = backend.openSource(magnetField.text)
-        if (err) {
-            magnetError.text = errorText(err)
-        } else {
-            magnetField.text = ""
-            magnetError.text = ""
-        }
-    }
-
     Rectangle { anchors.fill: parent; color: Theme.bg }
 
     // ---------------------------------------------------------------- main
@@ -88,75 +77,6 @@ Item {
             y: 28
             width: flick.width - 64
             spacing: 24
-
-            // Command bar: paste a magnet or open a .torrent
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 8
-                RowLayout {
-                    Layout.fillWidth: true
-                    spacing: 10
-                    Rectangle {
-                        Layout.fillWidth: true
-                        height: 52
-                        radius: 14
-                        color: Theme.card
-                        border.width: magnetField.activeFocus ? 2 : 1
-                        border.color: magnetError.text ? Theme.err : magnetField.activeFocus ? Theme.accent : Theme.line
-                        RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: 16
-                            anchors.rightMargin: 6
-                            spacing: 10
-                            Icon { name: "link"; size: 18; color: Theme.dim }
-                            TextField {
-                                id: magnetField
-                                Layout.fillWidth: true
-                                placeholderText: qsTr("Paste a magnet link, or drop a .torrent file…")
-                                placeholderTextColor: Theme.faint
-                                color: Theme.text
-                                font.family: Theme.font
-                                font.pixelSize: 14
-                                background: Item {}
-                                selectByMouse: true
-                                Accessible.name: qsTr("Magnet link")
-                                onAccepted: page.submit()
-                                onTextChanged: magnetError.text = ""
-                            }
-                            Text {
-                                visible: !magnetField.text
-                                text: Qt.platform.os === "osx" ? "⌘V" : "Ctrl+V"
-                                font.family: Theme.mono; font.pixelSize: 11; color: Theme.faint
-                            }
-                            AppButton {
-                                kind: "primary"
-                                compact: true
-                                iconName: "arrow"
-                                text: qsTr("Open")
-                                onClicked: {
-                                    if (!magnetField.text) magnetField.text = backend.clipboardText().trim()
-                                    page.submit()
-                                }
-                            }
-                        }
-                    }
-                    AppButton {
-                        kind: "soft"
-                        implicitHeight: 52
-                        iconName: "file"
-                        text: qsTr("Open .torrent")
-                        onClicked: page.openTorrentFile()
-                    }
-                }
-                Text {
-                    id: magnetError
-                    visible: text.length > 0
-                    color: Theme.err
-                    font.family: Theme.font
-                    font.pixelSize: 13
-                    Layout.leftMargin: 4
-                }
-            }
 
             // Continue watching / first-run hero
             Rectangle {

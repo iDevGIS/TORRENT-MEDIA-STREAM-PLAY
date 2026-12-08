@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Stop and start each video from its card**: the same round button as on the Online card, next to the video's
+  title. While everything is paused, the play button on a card starts that video only; the others stay paused.
+
+### Changed
+- **Add a video from the sidebar**: the magnet field and **Open .torrent** moved from the top of the library into
+  the sidebar, under the logo, so the videos get the room. The arrow opens what you typed, or what you copied when
+  the field is empty; Ctrl+V and dropping a .torrent file still work anywhere.
+
+### Fixed
+- **The sidebar scrolls when the window is short.** At the smallest window size its last cards ran off the bottom.
+
 ## [1.18.0] - 2026-12-09
 
 ### Added

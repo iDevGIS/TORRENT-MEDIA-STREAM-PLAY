@@ -100,3 +100,28 @@ def test_one_video_has_its_own_speed_limit(tmp_path, teacher):
     assert h.download_limit() <= 0 and h.upload_limit() <= 0
     wait(lambda: (lib.poll(), h.status().is_seeding)[1], 20, "the rest at LAN speed")
     lib.shutdown()
+
+
+def test_start_one_while_everything_is_paused(tmp_path, teacher):
+    """Pause everything, then start one video from its card: that one runs, the others stay paused (one by one),
+    and a video paused by hand before stays paused too."""
+    mags = []
+    for name in ("One.mp4", "Two.mp4", "Three.mp4"):
+        src = tmp_path / "teacher" / name
+        src.parent.mkdir(parents=True, exist_ok=True)
+        src.write_bytes(os.urandom(MB + 11))
+        mags.append(teacher(str(src)))
+    lib = student_library(tmp_path)
+    one, two, three = (lib.add(m)[0].id for m in mags)
+    lib.set_paused(three, True)               # paused by hand before
+    lib.set_all_paused(True)
+    lib.poll()
+    assert all(lib.status(i)["state"] == "paused" for i in (one, two, three))
+
+    lib.set_paused(one, False)                # its card's play button
+    lib.poll()
+    assert not lib.all_paused
+    assert not lib.lessons[one].paused and lib.status(one)["state"] != "paused"
+    assert lib.lessons[two].paused and lib.status(two)["state"] == "paused"
+    assert lib.lessons[three].paused and lib.status(three)["state"] == "paused"
+    lib.shutdown()

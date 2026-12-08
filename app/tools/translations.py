@@ -80,7 +80,7 @@ T = {
     "Light": ("สว่าง", "ライト", "밝게", "浅色", "Sáng", "Terang"),
     "Match system": ("ตามเครื่อง", "システムに合わせる", "시스템 설정", "跟随系统", "Theo hệ thống", "Ikuti sistem"),
     "Language": ("ภาษา", "言語", "언어", "语言", "Ngôn ngữ", "Bahasa"),
-    "Paste a magnet link, or drop a .torrent file…": ("วางลิงก์ magnet หรือลากไฟล์ .torrent มาวาง…", "magnet リンクを貼り付けるか、.torrent ファイルをドロップ…", "magnet 링크를 붙여넣거나 .torrent 파일을 끌어다 놓으세요…", "粘贴 magnet 链接，或拖入 .torrent 文件…", "Dán liên kết magnet hoặc thả tệp .torrent…", "Tempel tautan magnet, atau seret file .torrent…"),
+    "Paste a magnet link": ("วางลิงก์ magnet", "magnet リンクを貼り付け", "magnet 링크 붙여넣기", "粘贴 magnet 链接", "Dán liên kết magnet", "Tempel tautan magnet"),
     "Magnet link": ("ลิงก์ magnet", "magnet リンク", "magnet 링크", "magnet 链接", "Liên kết magnet", "Tautan magnet"),
     "Open": ("เปิด", "開く", "열기", "打开", "Mở", "Buka"),
     "Open .torrent": ("เปิดไฟล์ .torrent", ".torrent を開く", ".torrent 열기", "打开 .torrent", "Mở tệp .torrent", "Buka .torrent"),

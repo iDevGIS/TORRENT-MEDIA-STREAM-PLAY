@@ -50,6 +50,17 @@ Rectangle {
                 maximumLineCount: 2
                 wrapMode: Text.Wrap
             }
+            // stop / start this video (as the Online card's button does for all). While everything is paused,
+            // play runs this one only (Library.set_paused)
+            PauseButton {
+                objectName: "cardPauseButton"
+                Layout.alignment: Qt.AlignTop
+                Layout.rightMargin: 2
+                size: 28
+                off: card.lesson.state === "paused"
+                Accessible.name: off ? qsTr("Continue") : (card.lesson.progress >= 1 ? qsTr("Pause sharing") : qsTr("Pause download"))
+                onClicked: backend.setPaused(card.lesson.id, !off)
+            }
             AppButton {
                 kind: "ghost"; compact: true
                 Layout.alignment: Qt.AlignTop

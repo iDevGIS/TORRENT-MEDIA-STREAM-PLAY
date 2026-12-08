@@ -539,6 +539,14 @@ class Library:
         h, lesson = self.handles.get(lid), self.lessons.get(lid)
         if h is None or lesson is None:
             return
+        if not paused and self.all_paused:
+            # Everything is paused and this one is started (its card's play button): run this one only. The
+            # session goes on; every other video stays paused, now one by one (resuming the session alone did
+            # nothing for this card, and starting them all was more than was asked)
+            for other, ol in self.lessons.items():
+                if other != lid and not ol.paused:
+                    self.set_paused(other, True)
+            self.set_all_paused(False)
         lesson.paused = paused
         self.full_paused.discard(lid)
         if paused:

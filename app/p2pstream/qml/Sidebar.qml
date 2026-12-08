@@ -16,6 +16,14 @@ Item {
     signal openUpdates()
     signal openAbout()
     signal openPeers()                   // the Online card: the Peers page (Main)
+    signal openTorrentFile()             // the "Open .torrent" link under the magnet field (Main's file dialog)
+    property var errorText: (code) => code   // Main gives the library page's wording for openSource's codes
+
+    function submitMagnet() {
+        const err = backend.openSource(magnetField.text)
+        if (err) addError.text = page.errorText(err)
+        else { magnetField.text = ""; addError.text = ""; magnetField.focus = false }
+    }
 
     function inFilter(l, f) {
         if (f === "downloading") return ["metadata", "checking", "downloading", "full", "moving"].indexOf(l.state) >= 0
@@ -35,500 +43,574 @@ Item {
         color: Theme.side
         Rectangle { anchors { top: parent.top; bottom: parent.bottom; right: parent.right } width: 1; color: Theme.line }
 
-        ColumnLayout {
+        // Everything scrolls when the window is short (at the 620 px minimum the cards ran off the bottom); when
+        // there is room, the spacer keeps the cards at the bottom as before
+        Flickable {
+            id: sideFlick
+            objectName: "sideScroll"
             anchors.fill: parent
-            anchors.margins: 16
-            anchors.topMargin: 20
-            spacing: 4
+            contentWidth: width
+            contentHeight: sideCol.implicitHeight + 36
+            interactive: contentHeight > height
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            ScrollBar.vertical: ScrollBar { policy: sideFlick.interactive ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff }
+            ColumnLayout {
+                id: sideCol
+                x: 16; y: 20
+                width: sideFlick.width - 32
+                height: Math.max(implicitHeight, sideFlick.height - 36)
+                spacing: 4
 
-            RowLayout {
-                spacing: 12
-                Layout.fillWidth: true
-                Layout.bottomMargin: 20
-                Layout.leftMargin: 4
-                Image {
-                    // the app icon itself (same file as the window / tray / .exe icon)
-                    width: 40; height: 40
-                    source: "logo.svg"
-                    sourceSize: Qt.size(80, 80)
-                    smooth: true
-                    layer.enabled: true
-                    layer.effect: MultiEffect { shadowEnabled: true; shadowColor: Theme.glow; shadowBlur: 0.7; shadowVerticalOffset: 4; autoPaddingEnabled: true }
-                }
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 1
-                    Text {
-                        // long product name: wraps after a hyphen (TORRENT-MEDIA- / STREAM-PLAY) instead of being cut off
-                        Layout.fillWidth: true
-                        text: appName
-                        font.family: Theme.font; font.pixelSize: 14; font.weight: Font.Bold; color: Theme.text
-                        wrapMode: Text.Wrap; lineHeight: 0.95
-                    }
-                    Text { text: appTagline; font.family: Theme.font; font.pixelSize: 12; color: Theme.dim }
-                }
-            }
-
-            SectionLabel { text: qsTr("My library") }
-            NavItem { iconName: "library"; text: qsTr("All videos"); count: page.count("all"); active: page.current &&  page.filter === "all"; onClicked: page.navigate("all") }
-            NavItem { iconName: "down"; text: qsTr("Downloading"); count: page.count("downloading"); active: page.current &&  page.filter === "downloading"; onClicked: page.navigate("downloading") }
-            NavItem { iconName: "share"; text: qsTr("Sharing"); count: page.count("sharing"); active: page.current &&  page.filter === "sharing"; onClicked: page.navigate("sharing") }
-            NavItem { iconName: "done"; text: qsTr("Watched"); count: page.count("watched"); active: page.current &&  page.filter === "watched"; onClicked: page.navigate("watched") }
-
-            SectionLabel { text: qsTr("Publish"); Layout.topMargin: 18 }
-            NavItem { iconName: "publish"; text: qsTr("Share a video"); badge: qsTr("Soon"); enabled: false }
-
-            Item { Layout.fillHeight: true }
-
-            // Update card: only while a new version is found, downloading or ready (click: the Updates dialog)
-            Rectangle {
-                id: updateCard
-                objectName: "updateCard"
-                readonly property string st: updater.state
-                visible: st === "available" || st === "downloading" || st === "ready"
-                Layout.fillWidth: true
-                Layout.bottomMargin: 6
-                implicitHeight: updRow.implicitHeight + 22
-                radius: 14
-                color: updHover.hovered ? Qt.lighter(Theme.accentSoft, Theme.dark ? 1.15 : 0.98) : Theme.accentSoft
-                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, updHover.hovered ? 0.7 : 0.35)
-                HoverHandler { id: updHover; cursorShape: Qt.PointingHandCursor }
-                TapHandler { onTapped: page.openUpdates() }
                 RowLayout {
-                    id: updRow
-                    anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 14; rightMargin: 12 }
-                    spacing: 10
-                    Icon { name: updateCard.st === "ready" ? "sparkle" : "update"; size: 16; color: Theme.accent }
+                    spacing: 12
+                    Layout.fillWidth: true
+                    Layout.bottomMargin: 16
+                    Layout.leftMargin: 4
+                    Image {
+                        // the app icon itself (same file as the window / tray / .exe icon)
+                        width: 40; height: 40
+                        source: "logo.svg"
+                        sourceSize: Qt.size(80, 80)
+                        smooth: true
+                        layer.enabled: true
+                        layer.effect: MultiEffect { shadowEnabled: true; shadowColor: Theme.glow; shadowBlur: 0.7; shadowVerticalOffset: 4; autoPaddingEnabled: true }
+                    }
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 1
                         Text {
+                            // long product name: wraps after a hyphen (TORRENT-MEDIA- / STREAM-PLAY) instead of being cut off
                             Layout.fillWidth: true
-                            text: updateCard.st === "ready" ? qsTr("Restart to update") : qsTr("Update available")
-                            elide: Text.ElideRight
-                            font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                            text: appName
+                            font.family: Theme.font; font.pixelSize: 14; font.weight: Font.Bold; color: Theme.text
+                            wrapMode: Text.Wrap; lineHeight: 0.95
                         }
-                        Text {
-                            Layout.fillWidth: true
-                            text: updateCard.st === "downloading"
-                                  ? qsTr("Downloading %1%").arg(Math.floor(100 * updater.done / Math.max(1, updater.total)))
-                                  : qsTr("Version %1").arg(updater.version)
-                            elide: Text.ElideRight
-                            font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
-                            font.features: { "tnum": 1 }
-                        }
-                        Rectangle {
-                            // how far the download is (only while downloading)
-                            visible: updateCard.st === "downloading"
-                            Layout.fillWidth: true
-                            Layout.topMargin: 5
-                            height: 4; radius: 2; color: Theme.track
-                            Rectangle {
-                                height: parent.height; radius: 2; color: Theme.accent
-                                width: parent.width * Math.min(1, updater.done / Math.max(1, updater.total))
-                                Behavior on width { NumberAnimation { duration: 200 } }
-                            }
-                        }
-                    }
-                    Icon { name: "chevron"; size: 14; color: Theme.accent }
-                }
-            }
-
-            // Storage card (click: drive, folder and space limit)
-            Rectangle {
-                id: storageCard
-                objectName: "storageCard"
-                readonly property real used: backend.totals.used || 0
-                readonly property real limit: backend.totals.storageLimit || 0
-                readonly property bool full: !!backend.totals.full
-                Layout.fillWidth: true
-                Layout.bottomMargin: 6
-                implicitHeight: storageCol.implicitHeight + 24
-                radius: 14
-                color: storageHover.hovered ? Theme.card2 : Theme.card
-                border.color: storageCard.full ? Theme.amberDot : storageHover.hovered ? Theme.accent : Theme.line
-                HoverHandler { id: storageHover; cursorShape: Qt.PointingHandCursor }
-                TapHandler { onTapped: page.openStorage() }
-                Column {
-                    id: storageCol
-                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12; leftMargin: 14; rightMargin: 14 }
-                    spacing: 7
-                    RowLayout {
-                        width: parent.width
-                        spacing: 8
-                        Icon { name: "folder"; size: 15; color: storageCard.full ? Theme.amberDot : Theme.dim }
-                        Text {
-                            Layout.fillWidth: true
-                            text: qsTr("Storage")
-                            font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
-                        }
-                        Text {
-                            text: storageCard.limit > 0 ? qsTr("%1 of %2").arg(Theme.bytes(storageCard.used)).arg(Theme.bytes(storageCard.limit))
-                                                        : Theme.bytes(storageCard.used)
-                            font.family: Theme.font; font.pixelSize: 11; color: Theme.dim; font.features: { "tnum": 1 }
-                        }
-                    }
-                    Rectangle {
-                        visible: storageCard.limit > 0
-                        width: parent.width; height: 4; radius: 2; color: Theme.track
-                        Rectangle {
-                            height: parent.height; radius: 2
-                            width: parent.width * Math.min(1, storageCard.used / Math.max(1, storageCard.limit))
-                            color: storageCard.full || storageCard.used > storageCard.limit * 0.9 ? Theme.amberDot : Theme.accent
-                        }
-                    }
-                    Text {
-                        width: parent.width
-                        text: storageCard.full ? qsTr("Limit reached · downloads paused")
-                            : (storageCard.limit > 0 ? "" : qsTr("No limit") + " · ")
-                              + qsTr("%1 free on %2").arg(Theme.bytes(Math.max(0, backend.totals.free || 0)))
-                                    .arg(((backend.totals.downloadDir || "").match(/^[A-Za-z]:/) || ["/"])[0].toUpperCase())
-                        font.family: Theme.font; font.pixelSize: 11
-                        color: storageCard.full ? Theme.amber : Theme.faint
-                        elide: Text.ElideRight
+                        Text { text: appTagline; font.family: Theme.font; font.pixelSize: 12; color: Theme.dim }
                     }
                 }
-            }
 
-            // Online card. Two clear targets, no click on the card itself: the peers chip opens the Peers page, the
-            // speeds and limits (and the gauge in the corner) open the speed limits.
-            Rectangle {
-                id: onlineCard
-                objectName: "onlineCard"
-                function openLimits() { limitMenu.popup(onlineCard, 0, -limitMenu.implicitHeight - 8) }
-                function openPeers() { page.openPeers() }
-                Layout.fillWidth: true
-                implicitHeight: onlineCol.implicitHeight + 24
-                radius: 14
-                color: Theme.card
-                border.color: backend.allPaused ? Qt.alpha(Theme.amber, 0.5) : Theme.line
-                Behavior on border.color { ColorAnimation { duration: 200 } }
-                // header / the peers (a full-width row: opens the Peers page) / the two speeds (equal tiles, each with
-                // its limit: open the speed limits) / the reach warning. The card itself opens nothing.
-                Column {
-                    id: onlineCol
-                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
-                    spacing: 8
-                    // the control row: status on the left; the speed limits and the big stop / start button on the right
-                    Item {
-                        width: parent.width; height: 34
-                        readonly property bool off: backend.allPaused
-                        Rectangle {
-                            id: statusDot
-                            anchors { left: parent.left; leftMargin: 4; verticalCenter: parent.verticalCenter }
-                            width: 8; height: 8; radius: 4
-                            color: backend.allPaused ? Theme.amberDot : Theme.green
-                            Behavior on color { ColorAnimation { duration: 200 } }
-                            Rectangle {     // a soft halo
-                                anchors.centerIn: parent; width: 16; height: 16; radius: 8; z: -1
-                                color: Qt.alpha(parent.color, 0.18)
-                            }
-                        }
-                        Column {
-                            anchors { left: statusDot.right; leftMargin: 10; right: controls.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
-                            spacing: 0
-                            Text {
-                                width: parent.width
-                                text: backend.allPaused ? qsTr("Sharing paused") : qsTr("Online")
-                                font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold
-                                color: backend.allPaused ? Theme.amber : Theme.text
-                                fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11      // long languages shrink a little
-                                elide: Text.ElideRight
-                            }
-                            Text {
-                                width: parent.width
-                                visible: backend.allPaused
-                                text: qsTr("Downloads too")
-                                font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
-                                elide: Text.ElideRight
-                            }
-                        }
-                        Row {
-                            id: controls
-                            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-                            spacing: 4
-                            AppButton {
-                                id: speedBtn
-                                objectName: "speedLimitsButton"
-                                anchors.verticalCenter: parent.verticalCenter
-                                kind: "ghost"; compact: true; implicitWidth: 30; implicitHeight: 30
-                                iconName: "speed"; iconSize: 15
-                                ink: (backend.totals.downLimit || backend.totals.upLimit) ? Theme.accent : Theme.faint
-                                Accessible.name: qsTr("Speed limits")
-                                onClicked: onlineCard.openLimits()
-                            }
-                            // stop / start everything: every video's download and upload (the session pauses, as in
-                            // the tray; videos paused one by one stay paused). Paused: solid amber with a slow ring
-                            AbstractButton {
-                                id: pauseAllBtn
-                                objectName: "pauseAllButton"
-                                anchors.verticalCenter: parent.verticalCenter
-                                implicitWidth: 32; implicitHeight: 32
-                                hoverEnabled: true
-                                padding: 0
-                                readonly property bool off: backend.allPaused
-                                Accessible.name: off ? qsTr("Resume sharing") : qsTr("Pause sharing")
-                                onClicked: backend.setAllPaused(!off)
-                                HoverHandler { cursorShape: Qt.PointingHandCursor }
-                                background: Item {
-                                    Rectangle {     // the ring that calls you back while everything waits
-                                        id: ring
-                                        anchors.centerIn: parent
-                                        width: 32; height: 32; radius: 16
-                                        color: "transparent"
-                                        border.width: 2; border.color: Theme.amber
-                                        visible: pauseAllBtn.off
-                                        opacity: 0
-                                        SequentialAnimation on scale {
-                                            running: pauseAllBtn.off && pauseAllBtn.visible; loops: Animation.Infinite
-                                            NumberAnimation { from: 1; to: 1.55; duration: 1600; easing.type: Easing.OutCubic }
-                                            PauseAnimation { duration: 500 }
-                                        }
-                                        SequentialAnimation on opacity {
-                                            running: pauseAllBtn.off && pauseAllBtn.visible; loops: Animation.Infinite
-                                            NumberAnimation { from: 0.55; to: 0; duration: 1600; easing.type: Easing.OutCubic }
-                                            PauseAnimation { duration: 500 }
-                                        }
-                                    }
-                                    Rectangle {
-                                        anchors.fill: parent
-                                        radius: 16
-                                        color: pauseAllBtn.off ? (pauseAllBtn.hovered ? Qt.lighter(Theme.amber, 1.1) : Theme.amber)
-                                             : pauseAllBtn.pressed ? Qt.alpha(Theme.accent, 0.26)
-                                             : pauseAllBtn.hovered ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.text, 0.05)
-                                        border.width: pauseAllBtn.off ? 0 : 1
-                                        border.color: pauseAllBtn.hovered ? Qt.alpha(Theme.accent, 0.55) : Theme.line
-                                        scale: pauseAllBtn.pressed ? 0.92 : 1
-                                        Behavior on color { ColorAnimation { duration: 160 } }
-                                        Behavior on scale { NumberAnimation { duration: 90 } }
-                                    }
-                                }
-                                contentItem: Item {
-                                    Icon {
-                                        anchors.centerIn: parent
-                                        anchors.horizontalCenterOffset: pauseAllBtn.off ? 1 : 0     // a triangle looks centred a bit right
-                                        name: pauseAllBtn.off ? "play" : "pause"
-                                        size: pauseAllBtn.off ? 13 : 14
-                                        filled: pauseAllBtn.off
-                                        stroke: 2.6
-                                        color: pauseAllBtn.off ? Theme.card : pauseAllBtn.hovered ? Theme.link : Theme.text
-                                    }
-                                }
-                            }
-                        }
+                // Add a video (was a bar over the library; here the list gets the room): a magnet field whose arrow
+                // opens what is typed, or what is on the clipboard when it is empty; .torrent files under it, Ctrl+V
+                // works anywhere, and a .torrent can be dropped anywhere in the window (Main)
+                Rectangle {
+                    id: addField
+                    objectName: "addMagnet"
+                    Layout.fillWidth: true
+                    implicitHeight: 40
+                    radius: 12
+                    color: magnetField.activeFocus ? Theme.card : Qt.alpha(Theme.accent, addHover.hovered ? 0.12 : 0.08)
+                    border.width: magnetField.activeFocus ? 2 : 1
+                    border.color: addError.text ? Theme.err : magnetField.activeFocus ? Theme.accent : Qt.alpha(Theme.accent, 0.35)
+                    Behavior on color { ColorAnimation { duration: 120 } }
+                    HoverHandler { id: addHover; cursorShape: Qt.IBeamCursor }
+                    Icon {
+                        id: linkIcon
+                        anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
+                        name: "link"; size: 15; color: magnetField.activeFocus ? Theme.link : Theme.dim
+                    }
+                    TextField {
+                        id: magnetField
+                        anchors { left: linkIcon.right; leftMargin: 6; right: goBtn.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                        placeholderText: qsTr("Paste a magnet link")
+                        placeholderTextColor: Theme.dim
+                        color: Theme.text
+                        font.family: Theme.font; font.pixelSize: 13
+                        background: Item {}
+                        selectByMouse: true
+                        leftPadding: 2; rightPadding: 2
+                        Accessible.name: qsTr("Magnet link")
+                        onAccepted: page.submitMagnet()
+                        onTextChanged: addError.text = ""
                     }
                     AbstractButton {
-                        id: peersChip
-                        opacity: backend.allPaused ? 0.5 : 1
-                        Behavior on opacity { NumberAnimation { duration: 200 } }
-                        objectName: "onlinePeersChip"
-                        width: parent.width
-                        implicitHeight: 48
+                        id: goBtn
+                        objectName: "addMagnetGo"
+                        anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter }
+                        implicitWidth: 30; implicitHeight: 30
                         hoverEnabled: true
-                        padding: 0
-                        Accessible.name: qsTr("See the peers")
-                        onClicked: onlineCard.openPeers()
+                        Accessible.name: qsTr("Open")
+                        onClicked: {
+                            if (!magnetField.text) magnetField.text = backend.clipboardText().trim()
+                            page.submitMagnet()
+                        }
                         HoverHandler { cursorShape: Qt.PointingHandCursor }
                         background: Rectangle {
-                            radius: 11
-                            color: Qt.alpha(Theme.accent, peersChip.pressed ? 0.22 : peersChip.hovered ? 0.16 : 0.09)
-                            border.width: 1
-                            border.color: Qt.alpha(Theme.accent, peersChip.hovered ? 0.5 : 0.22)
-                            Behavior on color { ColorAnimation { duration: 120 } }
+                            radius: 9
+                            gradient: Gradient {
+                                GradientStop { position: 0; color: goBtn.hovered ? Theme.primaryHover : Theme.primaryTop }
+                                GradientStop { position: 1; color: goBtn.hovered ? Theme.primaryHover : Theme.primaryBottom }
+                            }
+                            scale: goBtn.pressed ? 0.92 : 1
+                            Behavior on scale { NumberAnimation { duration: 90 } }
                         }
+                        contentItem: Item { Icon { anchors.centerIn: parent; name: "arrow"; size: 15; stroke: 2.2; color: "white" } }
+                    }
+                }
+                Text {
+                    id: addError
+                    objectName: "addMagnetError"
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 4
+                    visible: text.length > 0
+                    wrapMode: Text.Wrap
+                    font.family: Theme.font; font.pixelSize: 11; color: Theme.err
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    Layout.bottomMargin: 14
+                    spacing: 6
+                    AbstractButton {
+                        id: fileBtn
+                        objectName: "addTorrentFile"
+                        implicitHeight: 28
+                        implicitWidth: fileRow.implicitWidth + 16
+                        hoverEnabled: true
+                        onClicked: page.openTorrentFile()
+                        HoverHandler { cursorShape: Qt.PointingHandCursor }
+                        background: Rectangle { radius: 8; color: fileBtn.hovered ? Theme.hover : "transparent" }
                         contentItem: Item {
+                            Row {
+                                id: fileRow
+                                anchors.centerIn: parent
+                                spacing: 6
+                                Icon { anchors.verticalCenter: parent.verticalCenter; name: "file"; size: 14; color: fileBtn.hovered ? Theme.link : Theme.dim }
+                                Text {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: qsTr("Open .torrent")
+                                    font.family: Theme.font; font.pixelSize: 12; font.weight: Font.Medium
+                                    color: fileBtn.hovered ? Theme.link : Theme.dim
+                                }
+                            }
+                        }
+                    }
+                    Item { Layout.fillWidth: true }
+                    Rectangle {           // the shortcut: paste anywhere
+                        implicitWidth: keyText.implicitWidth + 10; implicitHeight: 20; radius: 5
+                        color: "transparent"; border.color: Theme.line
+                        Text {
+                            id: keyText
+                            anchors.centerIn: parent
+                            text: Qt.platform.os === "osx" ? "⌘V" : "Ctrl+V"
+                            font.family: Theme.mono; font.pixelSize: 10; color: Theme.faint
+                        }
+                    }
+                }
+
+                SectionLabel { text: qsTr("My library") }
+                NavItem { iconName: "library"; text: qsTr("All videos"); count: page.count("all"); active: page.current &&  page.filter === "all"; onClicked: page.navigate("all") }
+                NavItem { iconName: "down"; text: qsTr("Downloading"); count: page.count("downloading"); active: page.current &&  page.filter === "downloading"; onClicked: page.navigate("downloading") }
+                NavItem { iconName: "share"; text: qsTr("Sharing"); count: page.count("sharing"); active: page.current &&  page.filter === "sharing"; onClicked: page.navigate("sharing") }
+                NavItem { iconName: "done"; text: qsTr("Watched"); count: page.count("watched"); active: page.current &&  page.filter === "watched"; onClicked: page.navigate("watched") }
+
+                SectionLabel { text: qsTr("Publish"); Layout.topMargin: 18 }
+                NavItem { iconName: "publish"; text: qsTr("Share a video"); badge: qsTr("Soon"); enabled: false }
+
+                Item { Layout.fillHeight: true }
+
+                // Update card: only while a new version is found, downloading or ready (click: the Updates dialog)
+                Rectangle {
+                    id: updateCard
+                    objectName: "updateCard"
+                    readonly property string st: updater.state
+                    visible: st === "available" || st === "downloading" || st === "ready"
+                    Layout.fillWidth: true
+                    Layout.bottomMargin: 6
+                    implicitHeight: updRow.implicitHeight + 22
+                    radius: 14
+                    color: updHover.hovered ? Qt.lighter(Theme.accentSoft, Theme.dark ? 1.15 : 0.98) : Theme.accentSoft
+                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, updHover.hovered ? 0.7 : 0.35)
+                    HoverHandler { id: updHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: page.openUpdates() }
+                    RowLayout {
+                        id: updRow
+                        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 14; rightMargin: 12 }
+                        spacing: 10
+                        Icon { name: updateCard.st === "ready" ? "sparkle" : "update"; size: 16; color: Theme.accent }
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 1
+                            Text {
+                                Layout.fillWidth: true
+                                text: updateCard.st === "ready" ? qsTr("Restart to update") : qsTr("Update available")
+                                elide: Text.ElideRight
+                                font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                            }
+                            Text {
+                                Layout.fillWidth: true
+                                text: updateCard.st === "downloading"
+                                      ? qsTr("Downloading %1%").arg(Math.floor(100 * updater.done / Math.max(1, updater.total)))
+                                      : qsTr("Version %1").arg(updater.version)
+                                elide: Text.ElideRight
+                                font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
+                                font.features: { "tnum": 1 }
+                            }
                             Rectangle {
-                                id: peersIcon
-                                anchors { left: parent.left; leftMargin: 9; verticalCenter: parent.verticalCenter }
-                                width: 30; height: 30; radius: 15
-                                color: Qt.alpha(Theme.accent, 0.18)
-                                Icon { anchors.centerIn: parent; name: "users"; size: 15; stroke: 2; color: Theme.link }
+                                // how far the download is (only while downloading)
+                                visible: updateCard.st === "downloading"
+                                Layout.fillWidth: true
+                                Layout.topMargin: 5
+                                height: 4; radius: 2; color: Theme.track
+                                Rectangle {
+                                    height: parent.height; radius: 2; color: Theme.accent
+                                    width: parent.width * Math.min(1, updater.done / Math.max(1, updater.total))
+                                    Behavior on width { NumberAnimation { duration: 200 } }
+                                }
+                            }
+                        }
+                        Icon { name: "chevron"; size: 14; color: Theme.accent }
+                    }
+                }
+
+                // Storage card (click: drive, folder and space limit)
+                Rectangle {
+                    id: storageCard
+                    objectName: "storageCard"
+                    readonly property real used: backend.totals.used || 0
+                    readonly property real limit: backend.totals.storageLimit || 0
+                    readonly property bool full: !!backend.totals.full
+                    Layout.fillWidth: true
+                    Layout.bottomMargin: 6
+                    implicitHeight: storageCol.implicitHeight + 24
+                    radius: 14
+                    color: storageHover.hovered ? Theme.card2 : Theme.card
+                    border.color: storageCard.full ? Theme.amberDot : storageHover.hovered ? Theme.accent : Theme.line
+                    HoverHandler { id: storageHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: page.openStorage() }
+                    Column {
+                        id: storageCol
+                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12; leftMargin: 14; rightMargin: 14 }
+                        spacing: 7
+                        RowLayout {
+                            width: parent.width
+                            spacing: 8
+                            Icon { name: "folder"; size: 15; color: storageCard.full ? Theme.amberDot : Theme.dim }
+                            Text {
+                                Layout.fillWidth: true
+                                text: qsTr("Storage")
+                                font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                            }
+                            Text {
+                                text: storageCard.limit > 0 ? qsTr("%1 of %2").arg(Theme.bytes(storageCard.used)).arg(Theme.bytes(storageCard.limit))
+                                                            : Theme.bytes(storageCard.used)
+                                font.family: Theme.font; font.pixelSize: 11; color: Theme.dim; font.features: { "tnum": 1 }
+                            }
+                        }
+                        Rectangle {
+                            visible: storageCard.limit > 0
+                            width: parent.width; height: 4; radius: 2; color: Theme.track
+                            Rectangle {
+                                height: parent.height; radius: 2
+                                width: parent.width * Math.min(1, storageCard.used / Math.max(1, storageCard.limit))
+                                color: storageCard.full || storageCard.used > storageCard.limit * 0.9 ? Theme.amberDot : Theme.accent
+                            }
+                        }
+                        Text {
+                            width: parent.width
+                            text: storageCard.full ? qsTr("Limit reached · downloads paused")
+                                : (storageCard.limit > 0 ? "" : qsTr("No limit") + " · ")
+                                  + qsTr("%1 free on %2").arg(Theme.bytes(Math.max(0, backend.totals.free || 0)))
+                                        .arg(((backend.totals.downloadDir || "").match(/^[A-Za-z]:/) || ["/"])[0].toUpperCase())
+                            font.family: Theme.font; font.pixelSize: 11
+                            color: storageCard.full ? Theme.amber : Theme.faint
+                            elide: Text.ElideRight
+                        }
+                    }
+                }
+
+                // Online card. Two clear targets, no click on the card itself: the peers chip opens the Peers page, the
+                // speeds and limits (and the gauge in the corner) open the speed limits.
+                Rectangle {
+                    id: onlineCard
+                    objectName: "onlineCard"
+                    function openLimits() { limitMenu.popup(onlineCard, 0, -limitMenu.implicitHeight - 8) }
+                    function openPeers() { page.openPeers() }
+                    Layout.fillWidth: true
+                    implicitHeight: onlineCol.implicitHeight + 24
+                    radius: 14
+                    color: Theme.card
+                    border.color: backend.allPaused ? Qt.alpha(Theme.amber, 0.5) : Theme.line
+                    Behavior on border.color { ColorAnimation { duration: 200 } }
+                    // header / the peers (a full-width row: opens the Peers page) / the two speeds (equal tiles, each with
+                    // its limit: open the speed limits) / the reach warning. The card itself opens nothing.
+                    Column {
+                        id: onlineCol
+                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
+                        spacing: 8
+                        // the control row: status on the left; the speed limits and the big stop / start button on the right
+                        Item {
+                            width: parent.width; height: 34
+                            readonly property bool off: backend.allPaused
+                            Rectangle {
+                                id: statusDot
+                                anchors { left: parent.left; leftMargin: 4; verticalCenter: parent.verticalCenter }
+                                width: 8; height: 8; radius: 4
+                                color: backend.allPaused ? Theme.amberDot : Theme.green
+                                Behavior on color { ColorAnimation { duration: 200 } }
+                                Rectangle {     // a soft halo
+                                    anchors.centerIn: parent; width: 16; height: 16; radius: 8; z: -1
+                                    color: Qt.alpha(parent.color, 0.18)
+                                }
                             }
                             Column {
-                                anchors { left: peersIcon.right; leftMargin: 10; right: peersArrow.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
-                                spacing: 1
+                                anchors { left: statusDot.right; leftMargin: 10; right: controls.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                                spacing: 0
                                 Text {
                                     width: parent.width
-                                    text: qsTr("%n peer(s)", "", backend.totals.peers || 0)
-                                    font.family: Theme.font; font.pixelSize: 14; font.weight: Font.DemiBold; color: Theme.link
-                                    font.features: { "tnum": 1 }
+                                    text: backend.allPaused ? qsTr("Sharing paused") : qsTr("Online")
+                                    font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold
+                                    color: backend.allPaused ? Theme.amber : Theme.text
+                                    fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11      // long languages shrink a little
                                     elide: Text.ElideRight
                                 }
                                 Text {
                                     width: parent.width
-                                    visible: (backend.totals.peers || 0) > 0
-                                    text: qsTr("%1 sending · %2 getting").arg(backend.totals.sending || 0).arg(backend.totals.receiving || 0)
+                                    visible: backend.allPaused
+                                    text: qsTr("Downloads too")
                                     font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
                                     elide: Text.ElideRight
                                 }
                             }
-                            Icon {
-                                id: peersArrow
-                                anchors { right: parent.right; rightMargin: 10 + (peersChip.hovered ? -2 : 0); verticalCenter: parent.verticalCenter }
-                                name: "chevron"; size: 14; stroke: 2.2; color: Theme.link
-                                opacity: peersChip.hovered ? 1 : 0.55
-                                Behavior on anchors.rightMargin { NumberAnimation { duration: 120 } }
+                            Row {
+                                id: controls
+                                anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                spacing: 4
+                                AppButton {
+                                    id: speedBtn
+                                    objectName: "speedLimitsButton"
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    kind: "ghost"; compact: true; implicitWidth: 30; implicitHeight: 30
+                                    iconName: "speed"; iconSize: 15
+                                    ink: (backend.totals.downLimit || backend.totals.upLimit) ? Theme.accent : Theme.faint
+                                    Accessible.name: qsTr("Speed limits")
+                                    onClicked: onlineCard.openLimits()
+                                }
+                                // stop / start everything: every video's download and upload (the session pauses, as in
+                                // the tray; videos paused one by one stay paused). Paused: solid amber with a slow ring
+                                PauseButton {
+                                    id: pauseAllBtn
+                                    objectName: "pauseAllButton"
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    off: backend.allPaused
+                                    pulse: true
+                                    Accessible.name: off ? qsTr("Resume sharing") : qsTr("Pause sharing")
+                                    onClicked: backend.setAllPaused(!off)
+                                }
                             }
                         }
-                    }
-                    Row {
-                        id: speedZone
-                        opacity: backend.allPaused ? 0.5 : 1
-                        Behavior on opacity { NumberAnimation { duration: 200 } }
-                        objectName: "onlineSpeedZone"
-                        width: parent.width
-                        spacing: 8
-                        SpeedTile {
-                            width: (parent.width - parent.spacing) / 2
-                            onClicked: onlineCard.openLimits()
-                            icon: "down"; ink: Theme.link; wash: Theme.accentSoft
-                            rate: backend.totals.down || 0
-                            limit: (backend.totals.downLimit || 0) > 0 ? qsTr("Limit") + " " + Theme.rate(backend.totals.downLimit) : qsTr("No limit")
-                            limited: (backend.totals.downLimit || 0) > 0
-                        }
-                        SpeedTile {
-                            width: (parent.width - parent.spacing) / 2
-                            onClicked: onlineCard.openLimits()
-                            icon: "up"; ink: Theme.greenInk; wash: Theme.greenSoft
-                            rate: backend.totals.up || 0
-                            limit: page.uploadOff ? qsTr("Off") : (backend.totals.upLimit || 0) > 0 ? qsTr("Limit") + " " + Theme.rate(backend.totals.upLimit) : qsTr("No limit")
-                            limited: (backend.totals.upLimit || 0) !== 0
-                        }
-                    }
-                    // nobody on the internet can connect to us (engine/reach.py): say so, click for why and what to do
-                    Rectangle {
-                        id: reachRow
-                        objectName: "reachWarning"
-                        visible: backend.totals.reach === "blocked"
-                        width: parent.width
-                        implicitHeight: reachText.implicitHeight + 12
-                        radius: 8
-                        color: reachHover.hovered ? Qt.darker(Theme.amberSoft, 1.08) : Theme.amberSoft
-                        HoverHandler { id: reachHover; cursorShape: Qt.PointingHandCursor }
-                        TapHandler { onTapped: reachPop.open() }
-                        Icon {
-                            id: reachIcon
-                            anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
-                            name: "alert"; size: 14; color: Theme.amber
-                        }
-                        Text {
-                            id: reachText
-                            anchors { left: reachIcon.right; leftMargin: 6; right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
-                            text: qsTr("Others can't connect to you")
-                            font.family: Theme.font; font.pixelSize: 11; font.weight: Font.DemiBold; color: Theme.amber
-                            elide: Text.ElideRight
-                        }
-                        Popup {
-                            id: reachPop
-                            objectName: "reachPopup"
-                            popupType: page.popupKind
-                            x: reachRow.width + 30; y: reachRow.height + 12 - height   // beside the sidebar, over the page
-                            width: 320
-                            padding: 16
-                            background: Rectangle { radius: 14; color: Theme.card; border.color: Theme.line }
-                            readonly property string why: backend.totals.reachWhy || "blocked"
-                            readonly property int port: backend.totals.port || 6881
-                            contentItem: Column {
-                                spacing: 10
-                                Row {
-                                    spacing: 8
-                                    Icon { name: "alert"; size: 16; color: Theme.amber; anchors.verticalCenter: parent.verticalCenter }
+                        AbstractButton {
+                            id: peersChip
+                            opacity: backend.allPaused ? 0.5 : 1
+                            Behavior on opacity { NumberAnimation { duration: 200 } }
+                            objectName: "onlinePeersChip"
+                            width: parent.width
+                            implicitHeight: 48
+                            hoverEnabled: true
+                            padding: 0
+                            Accessible.name: qsTr("See the peers")
+                            onClicked: onlineCard.openPeers()
+                            HoverHandler { cursorShape: Qt.PointingHandCursor }
+                            background: Rectangle {
+                                radius: 11
+                                color: Qt.alpha(Theme.accent, peersChip.pressed ? 0.22 : peersChip.hovered ? 0.16 : 0.09)
+                                border.width: 1
+                                border.color: Qt.alpha(Theme.accent, peersChip.hovered ? 0.5 : 0.22)
+                                Behavior on color { ColorAnimation { duration: 120 } }
+                            }
+                            contentItem: Item {
+                                Rectangle {
+                                    id: peersIcon
+                                    anchors { left: parent.left; leftMargin: 9; verticalCenter: parent.verticalCenter }
+                                    width: 30; height: 30; radius: 15
+                                    color: Qt.alpha(Theme.accent, 0.18)
+                                    Icon { anchors.centerIn: parent; name: "users"; size: 15; stroke: 2; color: Theme.link }
+                                }
+                                Column {
+                                    anchors { left: peersIcon.right; leftMargin: 10; right: peersArrow.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                                    spacing: 1
                                     Text {
-                                        text: qsTr("Others can't connect to you")
-                                        font.family: Theme.font; font.pixelSize: 14; font.weight: Font.DemiBold; color: Theme.text
+                                        width: parent.width
+                                        text: qsTr("%n peer(s)", "", backend.totals.peers || 0)
+                                        font.family: Theme.font; font.pixelSize: 14; font.weight: Font.DemiBold; color: Theme.link
+                                        font.features: { "tnum": 1 }
+                                        elide: Text.ElideRight
+                                    }
+                                    Text {
+                                        width: parent.width
+                                        visible: (backend.totals.peers || 0) > 0
+                                        text: qsTr("%1 sending · %2 getting").arg(backend.totals.sending || 0).arg(backend.totals.receiving || 0)
+                                        font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
+                                        elide: Text.ElideRight
                                     }
                                 }
-                                Text {
-                                    width: 288
-                                    wrapMode: Text.Wrap
-                                    font.family: Theme.font; font.pixelSize: 12; color: Theme.dim; lineHeight: 1.25
-                                    text: (reachPop.why === "cgnat"
-                                           ? qsTr("Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.")
-                                           : reachPop.why === "router"
-                                           ? qsTr("Your router didn't open a port for the app, so computers on the internet can't start a connection to you.")
-                                           : qsTr("Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours."))
-                                          + "
+                                Icon {
+                                    id: peersArrow
+                                    anchors { right: parent.right; rightMargin: 10 + (peersChip.hovered ? -2 : 0); verticalCenter: parent.verticalCenter }
+                                    name: "chevron"; size: 14; stroke: 2.2; color: Theme.link
+                                    opacity: peersChip.hovered ? 1 : 0.55
+                                    Behavior on anchors.rightMargin { NumberAnimation { duration: 120 } }
+                                }
+                            }
+                        }
+                        Row {
+                            id: speedZone
+                            opacity: backend.allPaused ? 0.5 : 1
+                            Behavior on opacity { NumberAnimation { duration: 200 } }
+                            objectName: "onlineSpeedZone"
+                            width: parent.width
+                            spacing: 8
+                            SpeedTile {
+                                width: (parent.width - parent.spacing) / 2
+                                onClicked: onlineCard.openLimits()
+                                icon: "down"; ink: Theme.link; wash: Theme.accentSoft
+                                rate: backend.totals.down || 0
+                                limit: (backend.totals.downLimit || 0) > 0 ? qsTr("Limit") + " " + Theme.rate(backend.totals.downLimit) : qsTr("No limit")
+                                limited: (backend.totals.downLimit || 0) > 0
+                            }
+                            SpeedTile {
+                                width: (parent.width - parent.spacing) / 2
+                                onClicked: onlineCard.openLimits()
+                                icon: "up"; ink: Theme.greenInk; wash: Theme.greenSoft
+                                rate: backend.totals.up || 0
+                                limit: page.uploadOff ? qsTr("Off") : (backend.totals.upLimit || 0) > 0 ? qsTr("Limit") + " " + Theme.rate(backend.totals.upLimit) : qsTr("No limit")
+                                limited: (backend.totals.upLimit || 0) !== 0
+                            }
+                        }
+                        // nobody on the internet can connect to us (engine/reach.py): say so, click for why and what to do
+                        Rectangle {
+                            id: reachRow
+                            objectName: "reachWarning"
+                            visible: backend.totals.reach === "blocked"
+                            width: parent.width
+                            implicitHeight: reachText.implicitHeight + 12
+                            radius: 8
+                            color: reachHover.hovered ? Qt.darker(Theme.amberSoft, 1.08) : Theme.amberSoft
+                            HoverHandler { id: reachHover; cursorShape: Qt.PointingHandCursor }
+                            TapHandler { onTapped: reachPop.open() }
+                            Icon {
+                                id: reachIcon
+                                anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
+                                name: "alert"; size: 14; color: Theme.amber
+                            }
+                            Text {
+                                id: reachText
+                                anchors { left: reachIcon.right; leftMargin: 6; right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                                text: qsTr("Others can't connect to you")
+                                font.family: Theme.font; font.pixelSize: 11; font.weight: Font.DemiBold; color: Theme.amber
+                                elide: Text.ElideRight
+                            }
+                            Popup {
+                                id: reachPop
+                                objectName: "reachPopup"
+                                popupType: page.popupKind
+                                x: reachRow.width + 30; y: reachRow.height + 12 - height   // beside the sidebar, over the page
+                                width: 320
+                                padding: 16
+                                background: Rectangle { radius: 14; color: Theme.card; border.color: Theme.line }
+                                readonly property string why: backend.totals.reachWhy || "blocked"
+                                readonly property int port: backend.totals.port || 6881
+                                contentItem: Column {
+                                    spacing: 10
+                                    Row {
+                                        spacing: 8
+                                        Icon { name: "alert"; size: 16; color: Theme.amber; anchors.verticalCenter: parent.verticalCenter }
+                                        Text {
+                                            text: qsTr("Others can't connect to you")
+                                            font.family: Theme.font; font.pixelSize: 14; font.weight: Font.DemiBold; color: Theme.text
+                                        }
+                                    }
+                                    Text {
+                                        width: 288
+                                        wrapMode: Text.Wrap
+                                        font.family: Theme.font; font.pixelSize: 12; color: Theme.dim; lineHeight: 1.25
+                                        text: (reachPop.why === "cgnat"
+                                               ? qsTr("Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.")
+                                               : reachPop.why === "router"
+                                               ? qsTr("Your router didn't open a port for the app, so computers on the internet can't start a connection to you.")
+                                               : qsTr("Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours."))
+                                              + "
 
-" + qsTr("Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.")
-                                }
-                                Text {
-                                    width: 288
-                                    wrapMode: Text.Wrap
-                                    font.family: Theme.font; font.pixelSize: 12; color: Theme.text; lineHeight: 1.25
-                                    text: reachPop.why === "cgnat"
-                                          ? qsTr("To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.")
-                                          : reachPop.why === "router"
-                                          ? qsTr("To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.").arg(reachPop.port)
-                                          : qsTr("To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.").arg(reachPop.port)
-                                }
-                                AppButton {
-                                    anchors.right: parent.right
-                                    kind: "soft"; compact: true
-                                    text: qsTr("Got it")
-                                    onClicked: reachPop.close()
+    " + qsTr("Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.")
+                                    }
+                                    Text {
+                                        width: 288
+                                        wrapMode: Text.Wrap
+                                        font.family: Theme.font; font.pixelSize: 12; color: Theme.text; lineHeight: 1.25
+                                        text: reachPop.why === "cgnat"
+                                              ? qsTr("To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.")
+                                              : reachPop.why === "router"
+                                              ? qsTr("To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.").arg(reachPop.port)
+                                              : qsTr("To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.").arg(reachPop.port)
+                                    }
+                                    AppButton {
+                                        anchors.right: parent.right
+                                        kind: "soft"; compact: true
+                                        text: qsTr("Got it")
+                                        onClicked: reachPop.close()
+                                    }
                                 }
                             }
                         }
                     }
                 }
-            }
 
-            // Theme + language
-            RowLayout {
-                Layout.topMargin: 8
-                spacing: 6
-                AppButton {
-                    kind: "ghost"; compact: true
+                // Theme + language
+                RowLayout {
+                    Layout.topMargin: 8
+                    spacing: 6
+                    AppButton {
+                        kind: "ghost"; compact: true
+                        Layout.fillWidth: true
+                        iconName: backend.theme === "dark" ? "moon" : backend.theme === "light" ? "sun" : "settings"
+                        text: backend.theme === "dark" ? qsTr("Dark") : backend.theme === "light" ? qsTr("Light") : qsTr("Match system")
+                        onClicked: backend.theme = backend.theme === "system" ? "light" : backend.theme === "light" ? "dark" : "system"
+                    }
+                    AppButton {
+                        id: langBtn
+                        kind: "soft"; compact: true
+                        iconName: "globe"
+                        text: backend.languages.find(l => l.code === backend.lang).short
+                        Accessible.name: qsTr("Language")
+                        onClicked: langMenu.open()
+                        StyledMenu {
+                            id: langMenu
+                            popupType: page.popupKind
+                            y: -implicitHeight - 6
+                            Repeater {
+                                model: backend.languages
+                                StyledMenuItem {
+                                    text: modelData.name
+                                    tickable: true
+                                    ticked: modelData.code === backend.lang
+                                    font.family: Theme.font
+                                    onTriggered: backend.lang = modelData.code
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // This version (click: Updates and what's new) · About (the people who make the app)
+                RowLayout {
                     Layout.fillWidth: true
-                    iconName: backend.theme === "dark" ? "moon" : backend.theme === "light" ? "sun" : "settings"
-                    text: backend.theme === "dark" ? qsTr("Dark") : backend.theme === "light" ? qsTr("Light") : qsTr("Match system")
-                    onClicked: backend.theme = backend.theme === "system" ? "light" : backend.theme === "light" ? "dark" : "system"
-                }
-                AppButton {
-                    id: langBtn
-                    kind: "soft"; compact: true
-                    iconName: "globe"
-                    text: backend.languages.find(l => l.code === backend.lang).short
-                    Accessible.name: qsTr("Language")
-                    onClicked: langMenu.open()
-                    StyledMenu {
-                        id: langMenu
-                        popupType: page.popupKind
-                        y: -implicitHeight - 6
-                        Repeater {
-                            model: backend.languages
-                            StyledMenuItem {
-                                text: modelData.name
-                                tickable: true
-                                ticked: modelData.code === backend.lang
-                                font.family: Theme.font
-                                onTriggered: backend.lang = modelData.code
-                            }
-                        }
+                    Layout.topMargin: 2
+                    spacing: 0
+                    Item { Layout.fillWidth: true }
+                    FootLink {
+                        id: versionBtn
+                        objectName: "versionButton"
+                        text: qsTr("Version %1").arg(backend.version) + "  ·  " + qsTr("Updates")
+                        Accessible.name: qsTr("Updates")
+                        onClicked: page.openUpdates()
                     }
+                    Text { text: "  ·  "; font.family: Theme.font; font.pixelSize: 11; color: Theme.faint }
+                    FootLink {
+                        objectName: "aboutButton"
+                        text: qsTr("About")
+                        onClicked: page.openAbout()
+                    }
+                    Item { Layout.fillWidth: true }
                 }
-            }
-
-            // This version (click: Updates and what's new) · About (the people who make the app)
-            RowLayout {
-                Layout.fillWidth: true
-                Layout.topMargin: 2
-                spacing: 0
-                Item { Layout.fillWidth: true }
-                FootLink {
-                    id: versionBtn
-                    objectName: "versionButton"
-                    text: qsTr("Version %1").arg(backend.version) + "  ·  " + qsTr("Updates")
-                    Accessible.name: qsTr("Updates")
-                    onClicked: page.openUpdates()
-                }
-                Text { text: "  ·  "; font.family: Theme.font; font.pixelSize: 11; color: Theme.faint }
-                FootLink {
-                    objectName: "aboutButton"
-                    text: qsTr("About")
-                    onClicked: page.openAbout()
-                }
-                Item { Layout.fillWidth: true }
             }
         }
     }

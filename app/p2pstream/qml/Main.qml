@@ -124,13 +124,14 @@ ApplicationWindow {
         onOpenUpdates: updateDialog.showUpdates()
         onOpenAbout: aboutDialog.show()
         onOpenPeers: win.openPeers("")
+        onOpenTorrentFile: fileDialog.open()
+        errorText: (code) => library.errorText(code)
     }
 
     LibraryPage {
         id: library
         anchors { top: parent.top; bottom: parent.bottom; left: sidebar.right; right: parent.right }
         visible: backend.page === "library" && !win.peersOpen
-        onOpenTorrentFile: fileDialog.open()
     }
 
     // Storage: drive, folder and space limit (sidebar card, or the player when the limit is reached)
