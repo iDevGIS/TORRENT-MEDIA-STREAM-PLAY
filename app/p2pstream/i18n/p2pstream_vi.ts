@@ -916,138 +916,138 @@
 <context>
     <name>PeerGraph</name>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="174" />
-        <location filename="../qml/PeerGraph.qml" line="457" />
-        <location filename="../qml/PeerGraph.qml" line="731" />
+        <location filename="../qml/PeerGraph.qml" line="179" />
+        <location filename="../qml/PeerGraph.qml" line="491" />
+        <location filename="../qml/PeerGraph.qml" line="800" />
         <source>You</source>
         <translation>Bạn</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="175" />
+        <location filename="../qml/PeerGraph.qml" line="180" />
         <source>Web seed</source>
         <translation>Web seed</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="176" />
-        <location filename="../qml/PeerGraph.qml" line="752" />
-        <location filename="../qml/PeerGraph.qml" line="754" />
+        <location filename="../qml/PeerGraph.qml" line="181" />
+        <location filename="../qml/PeerGraph.qml" line="821" />
+        <location filename="../qml/PeerGraph.qml" line="823" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="176" />
-        <location filename="../qml/PeerGraph.qml" line="752" />
+        <location filename="../qml/PeerGraph.qml" line="181" />
+        <location filename="../qml/PeerGraph.qml" line="821" />
         <source>%n video(s)</source>
         <translation><numerusform>%n video</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="587" />
+        <location filename="../qml/PeerGraph.qml" line="656" />
         <source>Programs</source>
         <translation>Chương trình</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="610" />
+        <location filename="../qml/PeerGraph.qml" line="679" />
         <source>Show on the map</source>
         <translation>Xem trên bản đồ</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="610" />
+        <location filename="../qml/PeerGraph.qml" line="679" />
         <source>Hide from the map</source>
         <translation>Ẩn khỏi bản đồ</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="641" />
+        <location filename="../qml/PeerGraph.qml" line="710" />
         <source>To you</source>
         <translation>Đến bạn</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="646" />
+        <location filename="../qml/PeerGraph.qml" line="715" />
         <source>From you</source>
         <translation>Từ bạn</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="653" />
+        <location filename="../qml/PeerGraph.qml" line="722" />
         <source>Size = speed · Drag to turn · Right-drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>Kích thước = tốc độ · Kéo để xoay · Kéo chuột phải để di chuyển · Cuộn để phóng to · Bấm để xem chi tiết · Bấm đúp để vừa màn hình</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="654" />
+        <location filename="../qml/PeerGraph.qml" line="723" />
         <source>Size = speed · Drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>Kích thước = tốc độ · Kéo để di chuyển · Cuộn để phóng to · Bấm để xem chi tiết · Bấm đúp để vừa màn hình</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="717" />
+        <location filename="../qml/PeerGraph.qml" line="786" />
         <source>Close</source>
         <translation>Đóng</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="731" />
+        <location filename="../qml/PeerGraph.qml" line="800" />
         <source>Video</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="753" />
+        <location filename="../qml/PeerGraph.qml" line="822" />
         <source>Sending to you: %1</source>
         <translation>Đang gửi cho bạn: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="753" />
+        <location filename="../qml/PeerGraph.qml" line="822" />
         <source>Getting from you: %1</source>
         <translation>Đang nhận từ bạn: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="805" />
+        <location filename="../qml/PeerGraph.qml" line="874" />
         <source>Whole</source>
         <translation>Đủ cả</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="811" />
+        <location filename="../qml/PeerGraph.qml" line="880" />
         <source>Got %1 · sent %2 since connecting</source>
         <translation>Đã nhận %1 · đã gửi %2 từ khi kết nối</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="848" />
+        <location filename="../qml/PeerGraph.qml" line="917" />
         <source>and %n more</source>
         <translation><numerusform>và %n peer khác</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="862" />
-        <location filename="../qml/PeerGraph.qml" line="895" />
+        <location filename="../qml/PeerGraph.qml" line="931" />
+        <location filename="../qml/PeerGraph.qml" line="964" />
         <source>Look of the map</source>
         <translation>Giao diện bản đồ</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="871" />
+        <location filename="../qml/PeerGraph.qml" line="940" />
         <source>Fit to the window</source>
         <translation>Vừa cửa sổ</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="900" />
+        <location filename="../qml/PeerGraph.qml" line="969" />
         <source>Reset</source>
         <translation>Đặt lại</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="909" />
+        <location filename="../qml/PeerGraph.qml" line="978" />
         <source>Glow</source>
         <translation>Độ phát sáng</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="910" />
+        <location filename="../qml/PeerGraph.qml" line="979" />
         <source>Node size</source>
         <translation>Cỡ nút</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="911" />
+        <location filename="../qml/PeerGraph.qml" line="980" />
         <source>Traffic dots</source>
         <translation>Chấm lưu lượng</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="912" />
+        <location filename="../qml/PeerGraph.qml" line="981" />
         <source>Turn</source>
         <translation>Xoay</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="956" />
+        <location filename="../qml/PeerGraph.qml" line="1025" />
         <source>Name every peer</source>
         <translation>Hiện tên mọi peer</translation>
     </message>

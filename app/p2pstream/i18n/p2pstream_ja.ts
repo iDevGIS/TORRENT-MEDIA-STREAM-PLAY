@@ -916,138 +916,138 @@
 <context>
     <name>PeerGraph</name>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="174" />
-        <location filename="../qml/PeerGraph.qml" line="457" />
-        <location filename="../qml/PeerGraph.qml" line="731" />
+        <location filename="../qml/PeerGraph.qml" line="179" />
+        <location filename="../qml/PeerGraph.qml" line="491" />
+        <location filename="../qml/PeerGraph.qml" line="800" />
         <source>You</source>
         <translation>あなた</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="175" />
+        <location filename="../qml/PeerGraph.qml" line="180" />
         <source>Web seed</source>
         <translation>Web シード</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="176" />
-        <location filename="../qml/PeerGraph.qml" line="752" />
-        <location filename="../qml/PeerGraph.qml" line="754" />
+        <location filename="../qml/PeerGraph.qml" line="181" />
+        <location filename="../qml/PeerGraph.qml" line="821" />
+        <location filename="../qml/PeerGraph.qml" line="823" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n ピア</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="176" />
-        <location filename="../qml/PeerGraph.qml" line="752" />
+        <location filename="../qml/PeerGraph.qml" line="181" />
+        <location filename="../qml/PeerGraph.qml" line="821" />
         <source>%n video(s)</source>
         <translation><numerusform>%n 本</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="587" />
+        <location filename="../qml/PeerGraph.qml" line="656" />
         <source>Programs</source>
         <translation>プログラム</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="610" />
+        <location filename="../qml/PeerGraph.qml" line="679" />
         <source>Show on the map</source>
         <translation>マップで表示</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="610" />
+        <location filename="../qml/PeerGraph.qml" line="679" />
         <source>Hide from the map</source>
         <translation>マップで非表示</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="641" />
+        <location filename="../qml/PeerGraph.qml" line="710" />
         <source>To you</source>
         <translation>あなたへ</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="646" />
+        <location filename="../qml/PeerGraph.qml" line="715" />
         <source>From you</source>
         <translation>あなたから</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="653" />
+        <location filename="../qml/PeerGraph.qml" line="722" />
         <source>Size = speed · Drag to turn · Right-drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>大きさ = 速度 · ドラッグで回転 · 右ドラッグで移動 · スクロールでズーム · クリックで詳細 · ダブルクリックで全体表示</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="654" />
+        <location filename="../qml/PeerGraph.qml" line="723" />
         <source>Size = speed · Drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>大きさ = 速度 · ドラッグで移動 · スクロールでズーム · クリックで詳細 · ダブルクリックで全体表示</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="717" />
+        <location filename="../qml/PeerGraph.qml" line="786" />
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="731" />
+        <location filename="../qml/PeerGraph.qml" line="800" />
         <source>Video</source>
         <translation>動画</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="753" />
+        <location filename="../qml/PeerGraph.qml" line="822" />
         <source>Sending to you: %1</source>
         <translation>あなたへ送信中: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="753" />
+        <location filename="../qml/PeerGraph.qml" line="822" />
         <source>Getting from you: %1</source>
         <translation>あなたから受信中: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="805" />
+        <location filename="../qml/PeerGraph.qml" line="874" />
         <source>Whole</source>
         <translation>全体</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="811" />
+        <location filename="../qml/PeerGraph.qml" line="880" />
         <source>Got %1 · sent %2 since connecting</source>
         <translation>接続以来 受信 %1 · 送信 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="848" />
+        <location filename="../qml/PeerGraph.qml" line="917" />
         <source>and %n more</source>
         <translation><numerusform>ほか %n 件</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="862" />
-        <location filename="../qml/PeerGraph.qml" line="895" />
+        <location filename="../qml/PeerGraph.qml" line="931" />
+        <location filename="../qml/PeerGraph.qml" line="964" />
         <source>Look of the map</source>
         <translation>マップの表示</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="871" />
+        <location filename="../qml/PeerGraph.qml" line="940" />
         <source>Fit to the window</source>
         <translation>ウィンドウに合わせる</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="900" />
+        <location filename="../qml/PeerGraph.qml" line="969" />
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="909" />
+        <location filename="../qml/PeerGraph.qml" line="978" />
         <source>Glow</source>
         <translation>グロー</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="910" />
+        <location filename="../qml/PeerGraph.qml" line="979" />
         <source>Node size</source>
         <translation>ノードの大きさ</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="911" />
+        <location filename="../qml/PeerGraph.qml" line="980" />
         <source>Traffic dots</source>
         <translation>通信の点</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="912" />
+        <location filename="../qml/PeerGraph.qml" line="981" />
         <source>Turn</source>
         <translation>回転</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="956" />
+        <location filename="../qml/PeerGraph.qml" line="1025" />
         <source>Name every peer</source>
         <translation>すべてのピアに名前を表示</translation>
     </message>

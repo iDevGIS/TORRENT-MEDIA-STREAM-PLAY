@@ -104,7 +104,13 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   is a Shape under the Canvas (a full-window gradient painted per frame halved the frame rate: the Canvas paints
   in software) and small halos are solid circles, not gradients (fill rate). The fit uses the projected size
   (grows at once, shrinks slowly, so turning doesn't make it breathe). A peer is one node per address without
-  the port (`peerKey`), linked to every video it shares. Look sliders live in `Main.peerGraphCfg` (the session).
+  the port (`peerKey`), linked to every video it shares. **Each video's peers make a ball around it** (`shell`):
+  only the ball's own video and peers push a peer (`together`); you, other videos and their peers pushing it bent
+  every ball into a fan facing away. Videos keep the balls apart (never closer than both shells + 50). The world
+  turns about the smoothed middle of the nodes (`sim.ox/oy/oz`), not about you. **Peers' names are pooled `Text`
+  items** over the Canvas, moved every frame (`placeNames`): Canvas text is software, and naming every peer
+  there took ~88 fps to ~15. Look defaults are `PeerGraph.defaults` (Reset goes back to them);
+  `Main.peerGraphCfg` holds only what was changed (the session).
   To look at it with many peers, replace `Library.peers` with fake groups in a dev script (not in the app).
   To try it: `tools/seed_lesson.py` in its own process; a second session inside the app's process never connected.
 - **Storage limit** (`Library.storage_limit`, setting `storageLimit`, 0 = no limit) counts `total_done` of every

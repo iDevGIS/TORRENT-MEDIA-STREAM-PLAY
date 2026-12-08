@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **The peer map in 3D: a ball of peers around each video**, like a dandelion, instead of a fan pointing away
+  from you, and the map turns about its middle (one video's ball sits in the middle, not off to the side).
+  It now starts with every peer named, a softer glow, smaller nodes, fewer traffic dots and a slower turn;
+  Reset in the gear goes back to these. Naming every peer no longer slows the map down.
+
 ## [1.10.0] - 2026-12-08
 
 ### Added

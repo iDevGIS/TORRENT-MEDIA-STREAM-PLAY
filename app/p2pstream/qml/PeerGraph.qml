@@ -29,11 +29,14 @@ Item {
     // camera: yaw/pitch turn the world (3D), rot turns it in its plane (2D), zoom and pan as on a page
     property var sim: ({ nodes: {}, list: [], edges: [], alpha: 1, t: 0, zoom: 1, panX: 0, panY: 0, rot: 0,
                          yaw: 0.5, pitch: -0.32, flat: 0, userMoved: false, fitted: false, target: null, lit: null,
+                         ox: 0, oy: 0, oz: 0,
                          stars: [], order: [] })
     readonly property real eye: 1500      // the camera's distance (world units): the strength of the perspective
 
-    function c(k, d) { return cfg && cfg[k] !== undefined ? cfg[k] : d }
-    readonly property bool is3d: { look.rev; return c("mode", "3d") === "3d" }
+    // the look's defaults (also what Reset goes back to); Main.peerGraphCfg holds only what was changed
+    readonly property var defaults: ({ mode: "3d", glow: 0.39, size: 0.48, motion: 0.27, spin: 0.29, labels: true })
+    function c(k) { return cfg && cfg[k] !== undefined ? cfg[k] : defaults[k] }
+    readonly property bool is3d: { look.rev; return c("mode") === "3d" }
     function setMode(m) {
         if (cfg) cfg.mode = m
         look.rev++
@@ -96,6 +99,8 @@ Item {
             if (n.kind === "peer") {
                 counts[n.fam] = (counts[n.fam] || 0) + 1
                 n.deg = n.rows.length
+                n.vids = {}
+                for (const x of n.rows) n.vids["v:" + x.vid] = true
                 n.r = 4.2 + 2.4 * Math.log10(1 + (n.down + n.up) / 4096) + (n.seed ? 0.8 : 0) + 2 * (n.deg - 1)
             } else if (n.kind === "video") n.r = 9 + 1.6 * Math.sqrt(n.deg)
             else n.r = 15
@@ -197,8 +202,10 @@ Item {
     function fit() { sim.userMoved = false; sim.target = null }
 
     // -- the camera --------------------------------------------------------------------------------------------------
-    // world -> camera: turn in the plane (rot), around the vertical (yaw), then tip (pitch); [x, y, depth, scale]
+    // world -> camera: turn in the plane (rot), around the vertical (yaw), then tip (pitch); [x, y, depth, scale].
+    // The world turns about the middle of what is drawn (ox, oy, oz), not about you: one video's ball sat to the side
     function view(x, y, z) {
+        x -= sim.ox; y -= sim.oy; z -= sim.oz
         let c1 = Math.cos(sim.rot), s1 = Math.sin(sim.rot)
         const x0 = x * c1 - y * s1, y0 = x * s1 + y * c1
         const c2 = Math.cos(sim.yaw), s2 = Math.sin(sim.yaw)
@@ -226,7 +233,7 @@ Item {
         }
         sim.order = sim.list.slice().sort((a, b) => b.depth - a.depth)        // far first
     }
-    function rad(n) { return n.r * c("size", 1) * sim.zoom * n.sf }       // on screen
+    function rad(n) { return n.r * c("size") * sim.zoom * n.sf }       // on screen
     function fog(n) { return Math.max(0.35, Math.min(1, 0.55 + (n.sf - 0.85) * 1.6)) }   // far ones fade
     function shown(n) { return n.kind !== "peer" || !hidden[n.fam] }
     function hit(sx, sy) {
@@ -253,19 +260,40 @@ Item {
     }
 
     // -- the layout: repulsion between all, springs on the links (in 3D, or flat in 2D) ------------------------------
+    // Each video's peers make a ball around it (a ring in 2D), like a dandelion: they sit on a shell whose radius
+    // grows with their number and push each other apart over it. Only a ball's own nodes push its peers: you, other
+    // videos and their peers pushing them bent every ball into a fan facing away from the rest. The balls keep apart
+    // through their videos instead, which never come closer than the two shells and a gap.
+    function shell(deg) { return 34 + 15 * Math.sqrt(deg) }
+    function strength(p) { return p.kind === "peer" ? 110 : p.kind === "video" ? 500 + 40 * p.deg : 900 }
+    function together(p, q) {                          // may p and q push each other?
+        if (p.kind === "peer" && q.kind === "peer") { for (const v in p.vids) if (q.vids[v]) return true; return false }
+        if (p.kind === "peer") return q.kind === "video" && !!p.vids[q.key]
+        if (q.kind === "peer") return p.kind === "video" && !!q.vids[p.key]
+        return true
+    }
     function tick() {
         const L = sim.list, a = sim.alpha
         const n = L.length
         for (let i = 0; i < n; i++) {
             const p = L[i]
-            const sp = p.kind === "peer" ? 70 : p.kind === "video" ? 420 : 900
+            const sp = strength(p)
             for (let j = i + 1; j < n; j++) {
                 const q = L[j]
+                if (!together(p, q)) continue
                 let dx = p.x - q.x, dy = p.y - q.y, dz = p.z - q.z
                 let d2 = dx * dx + dy * dy + dz * dz
-                if (d2 < 1) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; d2 = 1 }
+                if (d2 < 1) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; dz = is3d ? Math.random() - 0.5 : 0; d2 = 1 }
+                if (p.kind === "video" && q.kind === "video") {        // two balls must not overlap
+                    const d = Math.sqrt(d2), gap = shell(p.deg) + shell(q.deg) + 50
+                    if (d < gap) {
+                        const f = (gap - d) / d * 0.12
+                        p.vx += dx * f; p.vy += dy * f; p.vz += dz * f
+                        q.vx -= dx * f; q.vy -= dy * f; q.vz -= dz * f
+                    }
+                }
                 if (d2 > 640000) continue                      // farther than 800: too far to matter
-                const sq = q.kind === "peer" ? 70 : q.kind === "video" ? 420 : 900
+                const sq = strength(q)
                 const f = a / d2
                 p.vx += dx * sq * f; p.vy += dy * sq * f; p.vz += dz * sq * f
                 q.vx -= dx * sp * f; q.vy -= dy * sp * f; q.vz -= dz * sp * f
@@ -273,8 +301,8 @@ Item {
         }
         for (const e of sim.edges) {
             const s = e.a, t = e.b
-            const len = t.kind === "you" ? 170 + 9 * Math.sqrt(s.deg) : 64 + 7 * Math.sqrt(t.deg)
-            const k = t.kind === "you" ? 0.06 : 0.12
+            const len = t.kind === "you" ? 140 + shell(s.deg) : shell(t.deg)
+            const k = t.kind === "you" ? 0.06 : 0.3
             let dx = t.x - s.x, dy = t.y - s.y, dz = t.z - s.z
             const d = Math.max(1, Math.hypot(dx, dy, dz))
             const f = (d - len) / d * a * k
@@ -305,14 +333,21 @@ Item {
             if (sim.list.length < 160) tick()                 // small maps settle twice as fast
         }
         const k = 1 - Math.pow(0.0015, dt)
+        // the middle of the map (the turning point) follows the nodes slowly
+        let mx = 0, my = 0, mz = 0, mn = 0
+        for (const n of sim.list) if (shown(n)) { mx += n.x; my += n.y; mz += n.z; mn++ }
+        if (mn) {
+            const km = k * 0.5
+            sim.ox += (mx / mn - sim.ox) * km; sim.oy += (my / mn - sim.oy) * km; sim.oz += (mz / mn - sim.oz) * km
+        }
         // the slow turn (paused under the mouse); 2D lays the world flat and turns it in its plane
         const still = mouse.drag || hoverKey || mouse.orbiting
         if (is3d) {
-            if (!still) sim.yaw += dt * c("spin", 0.25) * 0.16
+            if (!still) sim.yaw += dt * c("spin") * 0.16
         } else {
             sim.yaw += (Math.round(sim.yaw / 6.2832) * 6.2832 - sim.yaw) * k
             sim.pitch += (0 - sim.pitch) * k
-            if (!still) sim.rot += dt * c("spin", 0.25) * 0.08
+            if (!still) sim.rot += dt * c("spin") * 0.08
         }
         // the camera: fit everything until you move it; a selected node is brought to the middle
         if (sim.target) {
@@ -332,6 +367,7 @@ Item {
             const n = sim.nodes[hoverKey]
             if (n) { tipX = n.sx; tipY = n.sy - rad(n) }
         }
+        placeNames()
         canvas.requestPaint()
     }
 
@@ -369,7 +405,7 @@ Item {
             ctx.fillStyle = "rgba(200,210,255," + (s.a * (0.6 + 0.4 * Math.sin(sim.t * 0.8 + s.ph))).toFixed(3) + ")"
             ctx.fillRect(x, y, s.s, s.s)
         }
-        const glow = c("glow", 1), size = c("size", 1), motion = c("motion", 1), z = sim.zoom
+        const glow = c("glow"), size = c("size"), motion = c("motion"), z = sim.zoom
         const lit = sim.lit
         const on = (n) => !lit || !!lit[n.key]
         ctx.globalCompositeOperation = "lighter"
@@ -445,31 +481,64 @@ Item {
             ctx.lineWidth = 1.6
             ctx.beginPath(); ctx.arc(sel.sx, sel.sy, rad(sel) + 5, 0, 6.2832); ctx.stroke()
         }
-        // names: you, every video, and peers when close enough (or asked for, or lit)
-        const all = c("labels", false) || z >= 1.6
-        const focus = sim.nodes[hoverKey || selectedKey]
+        // names of you and the videos (peers' names are Text items: see placeNames)
+        ctx.textAlign = "center"
+        ctx.lineWidth = 3
         for (const n of sim.order) {
-            if (!shown(n)) continue
-            const lighted = n.key === hoverKey || n.key === selectedKey || (focus && focus.kind === "peer" && lit && lit[n.key])
-            if (n.kind === "peer" && !all && !lighted) continue
+            if (n.kind === "peer") continue
             if (n.sx < -50 || n.sy < -20 || n.sx > W + 50 || n.sy > H + 20) continue
             const a = (on(n) ? 1 : 0.3) * fog(n)
             let t = n.kind === "you" ? qsTr("You") : n.label || ""
-            if (n.kind === "peer") {
-                ctx.font = "10px 'Cascadia Mono', Consolas, monospace"
-                if (t.length > 28) t = t.slice(0, 13) + "…" + t.slice(-13)
-            } else {
-                ctx.font = "bold " + (n.kind === "you" ? 13 : 12) + "px '" + Theme.font + "'"
-                if (t.length > 34) t = t.slice(0, 32) + "…"
-            }
-            const y = n.sy + rad(n) + (n.kind === "peer" ? 13 : 17)
-            ctx.textAlign = "center"
-            ctx.lineWidth = 3
+            if (t.length > 34) t = t.slice(0, 32) + "…"
+            ctx.font = "bold " + (n.kind === "you" ? 13 : 12) + "px '" + Theme.font + "'"
+            const y = n.sy + rad(n) + 17
             ctx.strokeStyle = "rgba(4,5,10," + (0.85 * a).toFixed(3) + ")"
             ctx.strokeText(t, n.sx, y)
-            ctx.fillStyle = n.kind === "peer" ? "rgba(" + n.rgb + "," + (0.95 * a).toFixed(3) + ")"
-                          : "rgba(234,236,246," + a.toFixed(3) + ")"
+            ctx.fillStyle = "rgba(234,236,246," + a.toFixed(3) + ")"
             ctx.fillText(t, n.sx, y)
+        }
+    }
+
+    // Peers' names: every peer when "Name every peer" is on or when zoomed in, else the lit ones. They are Text items
+    // from a pool, laid over the canvas and moved every frame: the Canvas draws text in software, and naming every
+    // peer there took the map from ~88 to ~15 fps.
+    property int namePool: 0
+    function placeNames() {
+        const W = width, H = height
+        const all = c("labels") || sim.zoom >= 1.6
+        const focus = sim.nodes[hoverKey || selectedKey]
+        const lit = sim.lit
+        let i = 0
+        for (const n of sim.order) {
+            if (n.kind !== "peer" || !shown(n)) continue
+            const lighted = n.key === hoverKey || n.key === selectedKey || (focus && focus.kind === "peer" && lit && lit[n.key])
+            if (!all && !lighted) continue
+            if (n.sx < -50 || n.sy < -20 || n.sx > W + 50 || n.sy > H + 20) continue
+            if (i >= namePool) { namePool = Math.max(32, namePool * 2); break }   // grow the pool; placed next frame
+            const t = names.itemAt(i++)
+            if (!t) break
+            let s = n.label || ""
+            if (s.length > 28) s = s.slice(0, 13) + "…" + s.slice(-13)
+            if (t.text !== s) t.text = s
+            t.color = n.color
+            t.x = n.sx - t.width / 2
+            t.y = n.sy + rad(n) + 3
+            t.z = lighted ? 1 : 0
+            t.opacity = 0.95 * (!lit || lit[n.key] ? 1 : 0.3) * fog(n)
+            t.visible = true
+        }
+        for (let j = i; j < namePool; j++) { const t = names.itemAt(j); if (t && t.visible) t.visible = false }
+    }
+    Item {
+        anchors.fill: parent
+        Repeater {
+            id: names
+            model: g.namePool
+            Text {
+                visible: false
+                font.family: Theme.mono; font.pixelSize: 10
+                style: Text.Outline; styleColor: "#D904050A"
+            }
         }
     }
 
@@ -900,16 +969,16 @@ Item {
                     text: qsTr("Reset"); ink: "#9CA4B3"
                     onClicked: {
                         if (!g.cfg) return
-                        Object.assign(g.cfg, { glow: 1, size: 1, motion: 1, spin: 0.25, labels: false })
+                        for (const k of ["glow", "size", "motion", "spin", "labels"]) delete g.cfg[k]
                         look.rev++
                     }
                 }
             }
             Repeater {
-                model: [{ k: "glow", label: qsTr("Glow"), icon: "sun", from: 0, to: 2.5, d: 1 },
-                        { k: "size", label: qsTr("Node size"), icon: "sizeFill", from: 0.4, to: 2.5, d: 1 },
-                        { k: "motion", label: qsTr("Traffic dots"), icon: "motion", from: 0, to: 2.5, d: 1 },
-                        { k: "spin", label: qsTr("Turn"), icon: "replay", from: 0, to: 2, d: 0.25 }]
+                model: [{ k: "glow", label: qsTr("Glow"), icon: "sun", from: 0, to: 2.5 },
+                        { k: "size", label: qsTr("Node size"), icon: "sizeFill", from: 0.4, to: 2.5 },
+                        { k: "motion", label: qsTr("Traffic dots"), icon: "motion", from: 0, to: 2.5 },
+                        { k: "spin", label: qsTr("Turn"), icon: "replay", from: 0, to: 2 }]
                 RowLayout {
                     id: srow
                     required property var modelData
@@ -926,7 +995,7 @@ Item {
                         id: sl
                         Layout.fillWidth: true
                         from: srow.modelData.from; to: srow.modelData.to
-                        value: { look.rev; return g.c(srow.modelData.k, srow.modelData.d) }
+                        value: { look.rev; return g.c(srow.modelData.k) }
                         onMoved: if (g.cfg) g.cfg[srow.modelData.k] = value
                         background: Rectangle {
                             x: sl.leftPadding; y: sl.topPadding + sl.availableHeight / 2 - 2
@@ -958,7 +1027,7 @@ Item {
                 }
                 Switch {
                     id: labelsSwitch
-                    checked: { look.rev; return g.c("labels", false) }
+                    checked: { look.rev; return g.c("labels") }
                     onToggled: if (g.cfg) g.cfg.labels = checked
                     indicator: Rectangle {
                         implicitWidth: 34; implicitHeight: 20; radius: 10

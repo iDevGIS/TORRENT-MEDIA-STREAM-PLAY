@@ -99,7 +99,7 @@ ApplicationWindow {
     property bool peersOpen: false
     property string peersLesson: ""
     property string peerView: "graph"                 // graph | list, kept for the session
-    property var peerGraphCfg: ({ mode: "3d", glow: 1, size: 1, motion: 1, spin: 0.25, labels: false })
+    property var peerGraphCfg: ({})                  // what was changed from PeerGraph.defaults
     function openPeers(lid) {
         peersLesson = lid || ""
         if (peersOpen && peersLoader.item) peersLoader.item.lessonId = peersLesson

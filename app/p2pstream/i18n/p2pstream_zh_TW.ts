@@ -916,138 +916,138 @@
 <context>
     <name>PeerGraph</name>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="174" />
-        <location filename="../qml/PeerGraph.qml" line="457" />
-        <location filename="../qml/PeerGraph.qml" line="731" />
+        <location filename="../qml/PeerGraph.qml" line="179" />
+        <location filename="../qml/PeerGraph.qml" line="491" />
+        <location filename="../qml/PeerGraph.qml" line="800" />
         <source>You</source>
         <translation>你</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="175" />
+        <location filename="../qml/PeerGraph.qml" line="180" />
         <source>Web seed</source>
         <translation>Web 種子</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="176" />
-        <location filename="../qml/PeerGraph.qml" line="752" />
-        <location filename="../qml/PeerGraph.qml" line="754" />
+        <location filename="../qml/PeerGraph.qml" line="181" />
+        <location filename="../qml/PeerGraph.qml" line="821" />
+        <location filename="../qml/PeerGraph.qml" line="823" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n 個節點</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="176" />
-        <location filename="../qml/PeerGraph.qml" line="752" />
+        <location filename="../qml/PeerGraph.qml" line="181" />
+        <location filename="../qml/PeerGraph.qml" line="821" />
         <source>%n video(s)</source>
         <translation><numerusform>%n 個影片</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="587" />
+        <location filename="../qml/PeerGraph.qml" line="656" />
         <source>Programs</source>
         <translation>程式</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="610" />
+        <location filename="../qml/PeerGraph.qml" line="679" />
         <source>Show on the map</source>
         <translation>在圖中顯示</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="610" />
+        <location filename="../qml/PeerGraph.qml" line="679" />
         <source>Hide from the map</source>
         <translation>在圖中隱藏</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="641" />
+        <location filename="../qml/PeerGraph.qml" line="710" />
         <source>To you</source>
         <translation>傳給你</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="646" />
+        <location filename="../qml/PeerGraph.qml" line="715" />
         <source>From you</source>
         <translation>從你傳出</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="653" />
+        <location filename="../qml/PeerGraph.qml" line="722" />
         <source>Size = speed · Drag to turn · Right-drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>大小 = 速度 · 拖曳可旋轉 · 按右鍵拖曳可移動 · 滾輪縮放 · 點一下看詳細資料 · 點兩下符合視窗</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="654" />
+        <location filename="../qml/PeerGraph.qml" line="723" />
         <source>Size = speed · Drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>大小 = 速度 · 拖曳可移動 · 滾輪縮放 · 點一下看詳細資料 · 點兩下符合視窗</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="717" />
+        <location filename="../qml/PeerGraph.qml" line="786" />
         <source>Close</source>
         <translation>關閉</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="731" />
+        <location filename="../qml/PeerGraph.qml" line="800" />
         <source>Video</source>
         <translation>影片</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="753" />
+        <location filename="../qml/PeerGraph.qml" line="822" />
         <source>Sending to you: %1</source>
         <translation>正在傳給你：%1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="753" />
+        <location filename="../qml/PeerGraph.qml" line="822" />
         <source>Getting from you: %1</source>
         <translation>正在從你接收：%1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="805" />
+        <location filename="../qml/PeerGraph.qml" line="874" />
         <source>Whole</source>
         <translation>完整</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="811" />
+        <location filename="../qml/PeerGraph.qml" line="880" />
         <source>Got %1 · sent %2 since connecting</source>
         <translation>連線以來 收到 %1 · 傳送 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="848" />
+        <location filename="../qml/PeerGraph.qml" line="917" />
         <source>and %n more</source>
         <translation><numerusform>還有 %n 個</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="862" />
-        <location filename="../qml/PeerGraph.qml" line="895" />
+        <location filename="../qml/PeerGraph.qml" line="931" />
+        <location filename="../qml/PeerGraph.qml" line="964" />
         <source>Look of the map</source>
         <translation>圖的外觀</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="871" />
+        <location filename="../qml/PeerGraph.qml" line="940" />
         <source>Fit to the window</source>
         <translation>符合視窗大小</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="900" />
+        <location filename="../qml/PeerGraph.qml" line="969" />
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="909" />
+        <location filename="../qml/PeerGraph.qml" line="978" />
         <source>Glow</source>
         <translation>光暈</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="910" />
+        <location filename="../qml/PeerGraph.qml" line="979" />
         <source>Node size</source>
         <translation>節點大小</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="911" />
+        <location filename="../qml/PeerGraph.qml" line="980" />
         <source>Traffic dots</source>
         <translation>流量光點</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="912" />
+        <location filename="../qml/PeerGraph.qml" line="981" />
         <source>Turn</source>
         <translation>旋轉</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="956" />
+        <location filename="../qml/PeerGraph.qml" line="1025" />
         <source>Name every peer</source>
         <translation>顯示每個節點的名稱</translation>
     </message>
