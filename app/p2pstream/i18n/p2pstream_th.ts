@@ -894,128 +894,128 @@
 <context>
     <name>PeerGraph</name>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="184" />
-        <location filename="../qml/PeerGraph.qml" line="512" />
-        <location filename="../qml/PeerGraph.qml" line="820" />
+        <location filename="../qml/PeerGraph.qml" line="189" />
+        <location filename="../qml/PeerGraph.qml" line="569" />
+        <location filename="../qml/PeerGraph.qml" line="877" />
         <source>You</source>
         <translation>เรา</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="185" />
+        <location filename="../qml/PeerGraph.qml" line="190" />
         <source>Web seed</source>
         <translation>เว็บซีด</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="186" />
-        <location filename="../qml/PeerGraph.qml" line="841" />
-        <location filename="../qml/PeerGraph.qml" line="843" />
+        <location filename="../qml/PeerGraph.qml" line="191" />
+        <location filename="../qml/PeerGraph.qml" line="898" />
+        <location filename="../qml/PeerGraph.qml" line="900" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n เครื่อง</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="186" />
-        <location filename="../qml/PeerGraph.qml" line="841" />
+        <location filename="../qml/PeerGraph.qml" line="191" />
+        <location filename="../qml/PeerGraph.qml" line="898" />
         <source>%n video(s)</source>
         <translation><numerusform>%n เรื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="678" />
+        <location filename="../qml/PeerGraph.qml" line="735" />
         <source>Programs</source>
         <translation>โปรแกรม</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="730" />
+        <location filename="../qml/PeerGraph.qml" line="787" />
         <source>To you</source>
         <translation>เข้าหาเรา</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="735" />
+        <location filename="../qml/PeerGraph.qml" line="792" />
         <source>From you</source>
         <translation>ออกจากเรา</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="742" />
+        <location filename="../qml/PeerGraph.qml" line="799" />
         <source>Size = speed · Drag to turn · Right-drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>ขนาด = ความเร็ว · ลาก = หมุนรอบตัว · คลิกขวาลาก = เลื่อน · scroll = ซูม · คลิก = รายละเอียด · ดับเบิลคลิก = พอดีจอ</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="743" />
+        <location filename="../qml/PeerGraph.qml" line="800" />
         <source>Size = speed · Drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>ขนาด = ความเร็ว · ลาก = เลื่อน · scroll = ซูม · คลิก = รายละเอียด · ดับเบิลคลิก = พอดีจอ</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="806" />
+        <location filename="../qml/PeerGraph.qml" line="863" />
         <source>Close</source>
         <translation>ปิด</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="820" />
+        <location filename="../qml/PeerGraph.qml" line="877" />
         <source>Video</source>
         <translation>วิดีโอ</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="842" />
+        <location filename="../qml/PeerGraph.qml" line="899" />
         <source>Sending to you: %1</source>
         <translation>ส่งให้เรา: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="842" />
+        <location filename="../qml/PeerGraph.qml" line="899" />
         <source>Getting from you: %1</source>
         <translation>รับจากเรา: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="894" />
+        <location filename="../qml/PeerGraph.qml" line="951" />
         <source>Whole</source>
         <translation>ครบ</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="900" />
+        <location filename="../qml/PeerGraph.qml" line="957" />
         <source>Got %1 · sent %2 since connecting</source>
         <translation>ได้รับ %1 · ส่งไป %2 ตั้งแต่เชื่อมต่อ</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="937" />
+        <location filename="../qml/PeerGraph.qml" line="994" />
         <source>and %n more</source>
         <translation><numerusform>และอีก %n เครื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="951" />
-        <location filename="../qml/PeerGraph.qml" line="982" />
+        <location filename="../qml/PeerGraph.qml" line="1008" />
+        <location filename="../qml/PeerGraph.qml" line="1039" />
         <source>Look of the map</source>
         <translation>ปรับแต่งการแสดงผล</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="959" />
+        <location filename="../qml/PeerGraph.qml" line="1016" />
         <source>Fit to the window</source>
         <translation>พอดีหน้าต่าง</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="987" />
+        <location filename="../qml/PeerGraph.qml" line="1044" />
         <source>Reset</source>
         <translation>รีเซ็ต</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="996" />
+        <location filename="../qml/PeerGraph.qml" line="1053" />
         <source>Glow</source>
         <translation>แสงฟุ้ง</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="997" />
+        <location filename="../qml/PeerGraph.qml" line="1054" />
         <source>Node size</source>
         <translation>ขนาดจุด</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="998" />
+        <location filename="../qml/PeerGraph.qml" line="1055" />
         <source>Traffic dots</source>
         <translation>จุดข้อมูลวิ่ง</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="999" />
+        <location filename="../qml/PeerGraph.qml" line="1056" />
         <source>Turn</source>
         <translation>หมุนเอง</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="1043" />
+        <location filename="../qml/PeerGraph.qml" line="1100" />
         <source>Name every peer</source>
         <translation>แสดงชื่อทุกเครื่อง</translation>
     </message>
