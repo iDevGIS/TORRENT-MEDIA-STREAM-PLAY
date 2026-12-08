@@ -201,62 +201,126 @@ Item {
                 implicitHeight: onlineCol.implicitHeight + 24
                 radius: 14
                 color: Theme.card
-                border.color: Theme.line
-                AppButton {
-                    id: speedBtn
-                    objectName: "speedLimitsButton"
-                    anchors { right: parent.right; top: parent.top; topMargin: 7; rightMargin: 8 }
-                    kind: "ghost"; compact: true; implicitWidth: 28; implicitHeight: 28
-                    iconName: "speed"; iconSize: 15
-                    ink: (backend.totals.downLimit || backend.totals.upLimit) ? Theme.accent : Theme.faint
-                    Accessible.name: qsTr("Speed limits")
-                    onClicked: onlineCard.openLimits()
-                }
-                // stop / start everything: every video's download and upload (the session pauses, as in the tray)
-                AppButton {
-                    id: pauseAllBtn
-                    objectName: "pauseAllButton"
-                    anchors { right: speedBtn.left; top: speedBtn.top; rightMargin: 2 }
-                    kind: "ghost"; compact: true; implicitWidth: 28; implicitHeight: 28
-                    iconName: backend.allPaused ? "play" : "pause"; iconSize: 14
-                    ink: backend.allPaused ? Theme.amber : Theme.faint
-                    Rectangle {          // paused: an amber wash, so the way back is easy to see
-                        anchors.fill: parent; radius: 8; z: -1
-                        visible: backend.allPaused
-                        color: Theme.amberSoft
-                    }
-                    Accessible.name: backend.allPaused ? qsTr("Resume sharing") : qsTr("Pause sharing")
-                    onClicked: backend.setAllPaused(!backend.allPaused)
-                }
+                border.color: backend.allPaused ? Qt.alpha(Theme.amber, 0.5) : Theme.line
+                Behavior on border.color { ColorAnimation { duration: 200 } }
                 // header / the peers (a full-width row: opens the Peers page) / the two speeds (equal tiles, each with
                 // its limit: open the speed limits) / the reach warning. The card itself opens nothing.
                 Column {
                     id: onlineCol
                     anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
                     spacing: 8
+                    // the control row: status on the left; the speed limits and the big stop / start button on the right
                     Item {
-                        width: parent.width; height: 18
-                        Row {
-                            anchors { left: parent.left; leftMargin: 2; verticalCenter: parent.verticalCenter }
-                            spacing: 8
-                            Rectangle {
-                                width: 8; height: 8; radius: 4
-                                anchors.verticalCenter: parent.verticalCenter
-                                color: backend.totals.paused ? Theme.amberDot : Theme.green
-                                Rectangle {     // a soft halo
-                                    anchors.centerIn: parent; width: 16; height: 16; radius: 8; z: -1
-                                    color: Qt.alpha(parent.color, 0.18)
-                                }
+                        width: parent.width; height: 34
+                        readonly property bool off: backend.allPaused
+                        Rectangle {
+                            id: statusDot
+                            anchors { left: parent.left; leftMargin: 4; verticalCenter: parent.verticalCenter }
+                            width: 8; height: 8; radius: 4
+                            color: backend.allPaused ? Theme.amberDot : Theme.green
+                            Behavior on color { ColorAnimation { duration: 200 } }
+                            Rectangle {     // a soft halo
+                                anchors.centerIn: parent; width: 16; height: 16; radius: 8; z: -1
+                                color: Qt.alpha(parent.color, 0.18)
+                            }
+                        }
+                        Column {
+                            anchors { left: statusDot.right; leftMargin: 10; right: controls.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                            spacing: 0
+                            Text {
+                                width: parent.width
+                                text: backend.allPaused ? qsTr("Sharing paused") : qsTr("Online")
+                                font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold
+                                color: backend.allPaused ? Theme.amber : Theme.text
+                                fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11      // long languages shrink a little
+                                elide: Text.ElideRight
                             }
                             Text {
+                                width: parent.width
+                                visible: backend.allPaused
+                                text: qsTr("Downloads too")
+                                font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
+                                elide: Text.ElideRight
+                            }
+                        }
+                        Row {
+                            id: controls
+                            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                            spacing: 4
+                            AppButton {
+                                id: speedBtn
+                                objectName: "speedLimitsButton"
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: backend.totals.paused ? qsTr("Sharing paused") : qsTr("Online")
-                                font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                                kind: "ghost"; compact: true; implicitWidth: 30; implicitHeight: 30
+                                iconName: "speed"; iconSize: 15
+                                ink: (backend.totals.downLimit || backend.totals.upLimit) ? Theme.accent : Theme.faint
+                                Accessible.name: qsTr("Speed limits")
+                                onClicked: onlineCard.openLimits()
+                            }
+                            // stop / start everything: every video's download and upload (the session pauses, as in
+                            // the tray; videos paused one by one stay paused). Paused: solid amber with a slow ring
+                            AbstractButton {
+                                id: pauseAllBtn
+                                objectName: "pauseAllButton"
+                                anchors.verticalCenter: parent.verticalCenter
+                                implicitWidth: 32; implicitHeight: 32
+                                hoverEnabled: true
+                                padding: 0
+                                readonly property bool off: backend.allPaused
+                                Accessible.name: off ? qsTr("Resume sharing") : qsTr("Pause sharing")
+                                onClicked: backend.setAllPaused(!off)
+                                HoverHandler { cursorShape: Qt.PointingHandCursor }
+                                background: Item {
+                                    Rectangle {     // the ring that calls you back while everything waits
+                                        id: ring
+                                        anchors.centerIn: parent
+                                        width: 32; height: 32; radius: 16
+                                        color: "transparent"
+                                        border.width: 2; border.color: Theme.amber
+                                        visible: pauseAllBtn.off
+                                        opacity: 0
+                                        SequentialAnimation on scale {
+                                            running: pauseAllBtn.off && pauseAllBtn.visible; loops: Animation.Infinite
+                                            NumberAnimation { from: 1; to: 1.55; duration: 1600; easing.type: Easing.OutCubic }
+                                            PauseAnimation { duration: 500 }
+                                        }
+                                        SequentialAnimation on opacity {
+                                            running: pauseAllBtn.off && pauseAllBtn.visible; loops: Animation.Infinite
+                                            NumberAnimation { from: 0.55; to: 0; duration: 1600; easing.type: Easing.OutCubic }
+                                            PauseAnimation { duration: 500 }
+                                        }
+                                    }
+                                    Rectangle {
+                                        anchors.fill: parent
+                                        radius: 16
+                                        color: pauseAllBtn.off ? (pauseAllBtn.hovered ? Qt.lighter(Theme.amber, 1.1) : Theme.amber)
+                                             : pauseAllBtn.pressed ? Qt.alpha(Theme.accent, 0.26)
+                                             : pauseAllBtn.hovered ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.text, 0.05)
+                                        border.width: pauseAllBtn.off ? 0 : 1
+                                        border.color: pauseAllBtn.hovered ? Qt.alpha(Theme.accent, 0.55) : Theme.line
+                                        scale: pauseAllBtn.pressed ? 0.92 : 1
+                                        Behavior on color { ColorAnimation { duration: 160 } }
+                                        Behavior on scale { NumberAnimation { duration: 90 } }
+                                    }
+                                }
+                                contentItem: Item {
+                                    Icon {
+                                        anchors.centerIn: parent
+                                        anchors.horizontalCenterOffset: pauseAllBtn.off ? 1 : 0     // a triangle looks centred a bit right
+                                        name: pauseAllBtn.off ? "play" : "pause"
+                                        size: pauseAllBtn.off ? 13 : 14
+                                        filled: pauseAllBtn.off
+                                        stroke: 2.6
+                                        color: pauseAllBtn.off ? Theme.card : pauseAllBtn.hovered ? Theme.link : Theme.text
+                                    }
+                                }
                             }
                         }
                     }
                     AbstractButton {
                         id: peersChip
+                        opacity: backend.allPaused ? 0.5 : 1
+                        Behavior on opacity { NumberAnimation { duration: 200 } }
                         objectName: "onlinePeersChip"
                         width: parent.width
                         implicitHeight: 48
@@ -309,6 +373,8 @@ Item {
                     }
                     Row {
                         id: speedZone
+                        opacity: backend.allPaused ? 0.5 : 1
+                        Behavior on opacity { NumberAnimation { duration: 200 } }
                         objectName: "onlineSpeedZone"
                         width: parent.width
                         spacing: 8

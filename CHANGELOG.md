@@ -7,8 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
-- **Pause everything from the Online card**: a pause button next to the speed limits stops every video's
-  download and upload at once; the play button starts them again (videos you paused yourself stay paused).
+- **Stop and start everything from the Online card**: a round pause button in the card's top corner stops every
+  video's download and upload at once. While everything waits, the card says so in amber, the peers and speeds
+  step back, and the button turns into a glowing play button that starts it all again (videos you paused
+  yourself stay paused).
 
 ## [1.17.2] - 2026-12-08
 

@@ -97,7 +97,8 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   `resume_data` source ("Link or saved list"). Half-open connections are hidden, so the panel and the Online card
   count the same peers. Rows sort by "sending or getting" then whole copies, never by speed (they would jump).
   The Online card has no click of its own: its pause button (`pauseAllButton`, `backend.setAllPaused` = `ses.pause()`,
-  as in the tray; per-video pauses are kept) stops every download and upload; its peers chip (`onlinePeersChip`) opens the page, its speeds and limits
+  as in the tray; per-video pauses are kept; round, 32 px; paused = solid amber play with a pulsing ring, amber
+  frame, peers and speeds at half opacity) stops every download and upload; its peers chip (`onlinePeersChip`) opens the page, its speeds and limits
   (`onlineSpeedZone`) and the gauge open the speed limits; in the player the peer count in the status pill does too.
   The page is a Loader over everything in Main (`peersOpen`); the player keeps playing under it, so `dialogOpen`
   includes it (HDR mode's native window would cover it) and every player `Shortcut` checks `keysOn` (Shortcuts fire

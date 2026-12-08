@@ -696,6 +696,14 @@
    "h": 800,
    "title": "01g Online card · others can't connect to you (CGNAT) · why and what to do",
    "is_interactive": true
+  },
+  "MainPausedDark.dc.html": {
+   "x": 36760,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "01g Online card · everything paused (round play button, amber frame) · dark",
+   "is_interactive": true
   }
  },
  "order": [
@@ -778,7 +786,8 @@
   "PeersWorld.dc.html",
   "PeersTrackers.dc.html",
   "PeersEmpty.dc.html",
-  "MainReach.dc.html"
+  "MainReach.dc.html",
+  "MainPausedDark.dc.html"
  ],
  "notes": {
   "rowL": {

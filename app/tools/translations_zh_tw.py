@@ -508,6 +508,7 @@ ZH_TW = {
     'From you': '從你傳出',
     'Glow': '光暈',
     'Node size': '節點大小',
+    'Downloads too': '下載也一樣',
     'Traffic dots': '流量光點',
     'Turn': '旋轉',
     'Has': '已有',
