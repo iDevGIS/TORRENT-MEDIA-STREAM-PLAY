@@ -1,8 +1,9 @@
 import QtQuick
 
-// A peer's program as a small tile: our own logo for this app, a tile in the program's map colour with a letter mark
-// for the others (no third-party logos: they are trademarks), a globe for a web seed. `off` draws the outline only
-// (the legend's hidden rows).
+// A peer's program as a small tile, all the same size: a dark tile tinted with the program's map colour, holding our
+// own logo, the program's icon (the open-source ones, from their own repositories: clients/README.md), a mark drawn
+// for the rest (µTorrent's logo is a closed trademark, rTorrent has none: tools/make_client_logos.py), or a globe for a
+// web seed. `off` draws the outline only (the legend's hidden rows).
 Item {
     id: b
     property string family: "other"
@@ -11,45 +12,39 @@ Item {
     property real size: 18
     implicitWidth: size; implicitHeight: size
 
-    function mark(f) {
-        switch (f) {
-        case "qbit": return "qB"
-        case "utorrent": return "µT"
-        case "transmission": return "Tr"
-        case "rtorrent": return "rT"
-        case "deluge": return "De"
-        case "biglybt": return "Bi"
-        }
-        return "?"
-    }
+    readonly property string art: family === "ours" ? "logo.svg"
+        : ["qbit", "transmission", "deluge", "biglybt", "utorrent", "rtorrent"].indexOf(family) >= 0
+          ? "clients/" + family + ".png" : family === "web" ? "" : "clients/other.png"
 
-    Image {
-        anchors.fill: parent
-        visible: b.family === "ours"
-        source: b.family === "ours" ? "logo.svg" : ""
-        sourceSize: Qt.size(b.size * 2, b.size * 2)
-        smooth: true
-        opacity: b.off ? 0.35 : 1
-    }
     Rectangle {
         anchors.fill: parent
+        radius: b.size * 0.28
         visible: b.family !== "ours"
-        radius: b.size * 0.3
-        color: b.off ? "transparent" : b.tint
-        border.width: b.off ? 1.5 : 0
-        border.color: b.tint
-        Icon {
-            anchors.centerIn: parent
-            visible: b.family === "web"
-            name: "globe"; size: b.size * 0.68
-            color: b.off ? b.tint : "#10131C"
+        color: "transparent"
+        border.width: 1
+        border.color: Qt.rgba(b.tint.r, b.tint.g, b.tint.b, b.off ? 0.8 : 0.55)
+        gradient: b.off ? null : fill
+        Gradient {
+            id: fill
+            GradientStop { position: 0; color: Qt.tint("#1C2233", Qt.rgba(b.tint.r, b.tint.g, b.tint.b, 0.28)) }
+            GradientStop { position: 1; color: Qt.tint("#121624", Qt.rgba(b.tint.r, b.tint.g, b.tint.b, 0.12)) }
         }
-        Text {
-            anchors.centerIn: parent
-            visible: b.family !== "web"
-            text: b.mark(b.family)
-            font.family: Theme.font; font.pixelSize: Math.round(b.size * (text.length > 1 ? 0.5 : 0.6)); font.weight: Font.Bold
-            color: b.off ? b.tint : "#10131C"
-        }
+    }
+    Image {
+        anchors.centerIn: parent
+        readonly property real k: b.family === "ours" ? 1 : 0.78
+        width: Math.round(b.size * k); height: width
+        visible: b.art !== ""
+        source: b.art
+        sourceSize: Qt.size(64, 64)
+        smooth: true; mipmap: true
+        opacity: b.off ? 0.35 : 1
+    }
+    Icon {
+        anchors.centerIn: parent
+        visible: b.family === "web"
+        name: "globe"; size: b.size * 0.66
+        color: b.tint
+        opacity: b.off ? 0.5 : 1
     }
 }

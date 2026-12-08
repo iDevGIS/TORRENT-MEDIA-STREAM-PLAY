@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **Each peer's program shows its own icon** on the Peers page: qBittorrent, Transmission, Deluge and BiglyBT
+  have their real icons (open source, from their own projects), the others a mark of their own, all in tiles of
+  the same size in the program's colour.
+
 ## [1.15.0] - 2026-12-08
 
 ### Added

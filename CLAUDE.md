@@ -154,7 +154,9 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   fixed (two copies would take each other for themselves and hang up); the other 12 bytes stay random. BZ was checked
   free in BEP 20, libtorrent's `identify_client` and WebTorrent's `bittorrent-peerid`. A program that knows only the
   peer ID shows "BZ 1.11.0": `PeersPage.family` counts that as ours, and the old "P2P Stream Play/" name too.
-  `ClientBadge.qml`: our logo, other programs a letter mark in their map colour (no third-party logos: trademarks).
+  `ClientBadge.qml`: one tile per program, tinted with its map colour: our logo, the open-source programs' own icons
+  (qBittorrent, Transmission, Deluge, BiglyBT: GPL, from their repositories, `qml/clients/README.md`), marks of our own
+  for µTorrent (a closed trademark: never its logo or a lookalike), rTorrent (none) and the rest; `tools/make_client_logos.py`.
 - Run one libtorrent session per app, on port **6881**. The first run triggers a Windows Firewall prompt.
 - **Destroying the player page does not stop mpv**: Python still holds the `MpvVideo` (render callbacks), so the
   sound played on. `PlayerPage.leave()` calls `video.shutdown()` before the Loader drops the page.

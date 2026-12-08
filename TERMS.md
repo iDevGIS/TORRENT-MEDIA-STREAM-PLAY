@@ -35,7 +35,9 @@ The app's source code is licensed under the **GNU General Public License v3.0** 
 change and share it under that license. It includes third-party components under their own licenses:
 libmpv (GPL), libtorrent (BSD), Qt for Python / PySide6 (LGPLv3), the upscaling shaders AMD FSR (MIT),
 NVIDIA Image Scaling (MIT) and FSRCNNX (LGPLv3), and for casting pychromecast (MIT), pyatv (MIT)
-and python-zeroconf (LGPL-2.1).
+and python-zeroconf (LGPL-2.1), country flags from flag-icons (MIT), and the icons of qBittorrent, Transmission,
+Deluge and BiglyBT (GPL) on the Peers page. Those programs' names and icons belong to their owners; they are shown only
+to say which program a peer runs, and this project is not affiliated with or endorsed by them.
 
 "P2P Stream Play" and its logo identify this project. If you publish a changed version, give it a name that makes
 clear it is not the original.
