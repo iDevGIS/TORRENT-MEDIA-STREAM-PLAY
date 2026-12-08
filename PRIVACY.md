@@ -59,8 +59,8 @@ being shared (until you pause or remove it, or quit the app):
 
 - **Peers** (other computers in the same swarm) connect to you directly. They see your IP address, the video
   you are downloading or sharing, which parts of it you have, and the app's name and version
-  (for example `BudToZai-P2P Stream Play/1.18.0`). Your peer ID, which peers and trackers also see, starts with
-  `-BZ` and the version (for example `-BZ1I00-`); the rest of it is random and new each time the app starts.
+  (for example `BudToZai-P2P Stream Play/1.19.0`). Your peer ID, which peers and trackers also see, starts with
+  `-BZ` and the version (for example `-BZ1J00-`); the rest of it is random and new each time the app starts.
 - **Trackers** named in the torrent or link, if any, receive your IP address, your port and the video's ID (the
   info-hash), plus how much you have downloaded and uploaded. The app asks every one of them, not only the first
   that answers.
@@ -102,7 +102,7 @@ one-time address. It cannot be reached from other computers.
 
 - About 20 seconds after the app starts, and then once a day, it asks GitHub for the latest release
   (`https://api.github.com/repos/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/latest`). GitHub sees your IP address
-  and the app's name and version (`TORRENT-MEDIA-STREAM-PLAY/1.18.0`). Nothing about your videos or library is sent.
+  and the app's name and version (`TORRENT-MEDIA-STREAM-PLAY/1.19.0`). Nothing about your videos or library is sent.
 - Only when you choose **Update now** does it download the new Setup file from GitHub. It is checked against the size and
   SHA-256 that GitHub lists for it, then run when you choose **Restart to update**.
   [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to these requests.
