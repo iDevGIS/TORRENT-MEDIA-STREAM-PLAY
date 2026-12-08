@@ -212,6 +212,22 @@ Item {
                     Accessible.name: qsTr("Speed limits")
                     onClicked: onlineCard.openLimits()
                 }
+                // stop / start everything: every video's download and upload (the session pauses, as in the tray)
+                AppButton {
+                    id: pauseAllBtn
+                    objectName: "pauseAllButton"
+                    anchors { right: speedBtn.left; top: speedBtn.top; rightMargin: 2 }
+                    kind: "ghost"; compact: true; implicitWidth: 28; implicitHeight: 28
+                    iconName: backend.allPaused ? "play" : "pause"; iconSize: 14
+                    ink: backend.allPaused ? Theme.amber : Theme.faint
+                    Rectangle {          // paused: an amber wash, so the way back is easy to see
+                        anchors.fill: parent; radius: 8; z: -1
+                        visible: backend.allPaused
+                        color: Theme.amberSoft
+                    }
+                    Accessible.name: backend.allPaused ? qsTr("Resume sharing") : qsTr("Pause sharing")
+                    onClicked: backend.setAllPaused(!backend.allPaused)
+                }
                 // header / the peers (a full-width row: opens the Peers page) / the two speeds (equal tiles, each with
                 // its limit: open the speed limits) / the reach warning. The card itself opens nothing.
                 Column {

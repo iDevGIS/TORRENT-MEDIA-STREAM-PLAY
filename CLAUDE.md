@@ -96,7 +96,8 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   host:port (the row shows its URL when one seed is on that host), and a magnet's `x.pe` peers come with the
   `resume_data` source ("Link or saved list"). Half-open connections are hidden, so the panel and the Online card
   count the same peers. Rows sort by "sending or getting" then whole copies, never by speed (they would jump).
-  The Online card has no click of its own: its peers chip (`onlinePeersChip`) opens the page, its speeds and limits
+  The Online card has no click of its own: its pause button (`pauseAllButton`, `backend.setAllPaused` = `ses.pause()`,
+  as in the tray; per-video pauses are kept) stops every download and upload; its peers chip (`onlinePeersChip`) opens the page, its speeds and limits
   (`onlineSpeedZone`) and the gauge open the speed limits; in the player the peer count in the status pill does too.
   The page is a Loader over everything in Main (`peersOpen`); the player keeps playing under it, so `dialogOpen`
   includes it (HDR mode's native window would cover it) and every player `Shortcut` checks `keysOn` (Shortcuts fire

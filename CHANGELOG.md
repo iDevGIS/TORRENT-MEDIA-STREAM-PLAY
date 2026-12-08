@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Pause everything from the Online card**: a pause button next to the speed limits stops every video's
+  download and upload at once; the play button starts them again (videos you paused yourself stay paused).
+
 ## [1.17.2] - 2026-12-08
 
 ### Added
