@@ -28,3 +28,12 @@ def test_world_map_has_every_country_named():
             assert code in w["points"] and w["names"].get(code), (lang, code)
     assert json.loads(geo.world("th"))["names"]["TH"] == "ไทย"
     assert json.loads(geo.world("xx"))["names"]["TH"] == "Thailand"     # unknown language: English
+
+
+def test_land_dots_shrink_as_you_zoom_in():
+    sizes = [geo.dot_size(k) for k in range(geo.DOT_LEVELS)]
+    assert sizes[0] == 2 and all(a > b for a, b in zip(sizes, sizes[1:]))
+    for k in (0, geo.DOT_LEVELS - 1):
+        dots = json.loads(geo.world_dots(k))
+        assert len(dots) > 200 and dots["TH"].startswith("M") and f"h{2 * sizes[k]:g}v" in dots["TH"]
+    assert geo.world_dots(99) == geo.world_dots(geo.DOT_LEVELS - 1)

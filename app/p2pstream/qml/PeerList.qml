@@ -129,6 +129,13 @@ Item {
                         RowLayout {
                             Layout.fillWidth: true
                             spacing: 10
+                            Flag {
+                                code: row.r.group === false ? row.r.country || "" : ""
+                                ToolTip.visible: flagHover.hovered && ok
+                                ToolTip.text: lst.page.countryName(code)
+                                ToolTip.delay: 300
+                                HoverHandler { id: flagHover }
+                            }
                             Text {
                                 Layout.maximumWidth: row.r.web ? 520 : 300
                                 text: row.r.address || ""
@@ -144,7 +151,7 @@ Item {
                         }
                         Text {
                             Layout.fillWidth: true
-                            text: row.r.group === false ? lst.page.howText(row.r) : ""
+                            text: row.r.group !== false ? "" : (row.r.country ? lst.page.countryName(row.r.country) + " · " : "") + lst.page.howText(row.r)
                             font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
                             elide: Text.ElideRight
                         }

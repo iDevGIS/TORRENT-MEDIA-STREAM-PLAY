@@ -18,6 +18,12 @@ Rectangle {
     property var trackerGroups: []        // backend.trackers(lessonId): on the Trackers view, and while nobody is here
     property string view: appWindow ? appWindow.peerView : "graph"   // graph | world | list | trackers (kept for the session)
     property string query: search.text.trim().toLowerCase()
+    property var countryNames: JSON.parse(backend.countryNames())   // { code: name } in the app's language
+    Connections {
+        target: backend
+        function onLangChanged() { page.countryNames = JSON.parse(backend.countryNames()) }
+    }
+    function countryName(code) { return code ? countryNames[code] || code : "" }
     readonly property int peerCount: groups.reduce((n, g) => n + g.rows.length, 0)
     readonly property int sendingCount: groups.reduce((n, g) => n + g.sending, 0)
     readonly property int receivingCount: groups.reduce((n, g) => n + g.receiving, 0)
@@ -114,6 +120,7 @@ Rectangle {
         if (!query) return true
         return (r.address || "").toLowerCase().indexOf(query) >= 0 || (r.client || "").toLowerCase().indexOf(query) >= 0
             || familyName(family(r)).toLowerCase().indexOf(query) >= 0 || (title || "").toLowerCase().indexOf(query) >= 0
+            || (r.country ? countryName(r.country).toLowerCase().indexOf(query) >= 0 || r.country.toLowerCase() === query : false)
     }
 
     Component.onCompleted: refresh()

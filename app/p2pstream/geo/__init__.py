@@ -80,9 +80,7 @@ def warm() -> None:
     threading.Thread(target=_load, name="geo-load", daemon=True).start()
 
 
-@functools.lru_cache(maxsize=4)
-def world(lang: str) -> str:
-    """world.json for the World view as one JSON string, with the country names of `lang` (English if missing)."""
+def _data() -> dict:
     global _world
     if _world is None:
         try:
@@ -90,11 +88,25 @@ def world(lang: str) -> str:
                 _world = json.load(f)
         except (OSError, ValueError):
             _world = {"bounds": [-2700, -1400, 2700, 1400], "shapes": {}, "boxes": {}, "points": {}, "names": {}}
+    return _world
+
+
+@functools.lru_cache(maxsize=4)
+def world(lang: str) -> str:
+    """world.json for the World view as one JSON string, with the country names of `lang` (English if missing)."""
+    _data()
     names = _world["names"].get(lang) or _world["names"].get("en", {})
     out = {k: v for k, v in _world.items() if k not in ("names", "dots", "grid")}
     out["names"] = names
     out.update(_svg())
     return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+
+
+@functools.lru_cache(maxsize=4)
+def names(lang: str) -> str:
+    """Country names in `lang` (English if missing) as JSON {code: name}: the Peers list's flags and search."""
+    n = _data()["names"]
+    return json.dumps(n.get(lang) or n.get("en", {}), ensure_ascii=False, separators=(",", ":"))
 
 
 @functools.lru_cache(maxsize=1)
@@ -103,8 +115,40 @@ def _svg() -> dict:
     outline, its land dots (small squares) and the grid of meridians and parallels."""
     shapes = {c: "".join("M" + " ".join(f"{r[i]} {r[i + 1]}" for i in range(0, len(r), 2)) + "Z" for r in rings)
               for c, rings in _world.get("shapes", {}).items()}
-    h = 2                                         # half a dot, in map units (~0.6 px with the whole world in view)
-    dots = {c: "".join(f"M{d[i] - h} {d[i + 1] - h}h{2 * h}v{2 * h}h{-2 * h}z" for i in range(0, len(d), 2))
-            for c, d in _world.get("dots", {}).items()}
     grid = "".join("M" + " ".join(f"{g[i]} {g[i + 1]}" for i in range(0, len(g), 2)) for g in _world.get("grid", []))
-    return {"outlines": shapes, "dots": dots, "grid": grid}
+    return {"outlines": shapes, "dots": _dot_paths(0), "grid": grid, "cores": _cores()}
+
+
+def _cores() -> dict:
+    """Each country's main land (its biggest ring) as a box: the glow's size. The whole box was the wrong one for
+    countries with far-off parts: the USA's spans Alaska and Hawaii, Russia's the whole world (Chukotka wraps)."""
+    out = {}
+    for c, rings in _world.get("shapes", {}).items():
+        def area(r):
+            return abs(sum(r[i] * r[(i + 3) % len(r)] - r[(i + 2) % len(r)] * r[i + 1] for i in range(0, len(r), 2))) / 2
+        r = max(rings, key=area)
+        xs, ys = r[0::2], r[1::2]
+        out[c] = [min(xs), min(ys), max(xs), max(ys)]
+    return out
+
+
+DOT_LEVELS = 8          # dot sizes for zooming in: level k is for zoom ~1.6^k
+
+
+def dot_size(level: int) -> float:
+    """Half a land dot at a zoom level, in map units: 2 (~0.6 px with the whole world in view), smaller as you zoom
+    in, so that on screen a dot grows only with zoom^0.35 (drawn at one size, the dots grew into big squares)."""
+    return round(2 * 1.6 ** (-0.65 * max(0, min(DOT_LEVELS - 1, level))), 2)
+
+
+@functools.lru_cache(maxsize=DOT_LEVELS)
+def _dot_paths(level: int) -> dict:
+    h = dot_size(level)
+    return {c: "".join(f"M{d[i] - h:g} {d[i + 1] - h:g}h{2 * h:g}v{2 * h:g}h{-2 * h:g}z" for i in range(0, len(d), 2))
+            for c, d in _data().get("dots", {}).items()}
+
+
+@functools.lru_cache(maxsize=DOT_LEVELS)
+def world_dots(level: int) -> str:
+    """The land dots for a zoom level (see dot_size) as JSON: {country: SVG path}."""
+    return json.dumps(_dot_paths(max(0, min(DOT_LEVELS - 1, level))), separators=(",", ":"))

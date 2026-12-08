@@ -139,7 +139,8 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   passkeys.
   `totals()` adds `sending` / `receiving` for the card. `WorldMap` (World view, W) puts each peer in its country:
   `peer_row`'s `country` comes from `p2pstream/geo` (a DB-IP table in the app, looked up locally: nothing online),
-  the map is `geo.world()` (Natural Earth shapes, CLDR names), made by `tools/make_geo.py`.
+  the map is `geo.world()` (Natural Earth shapes, CLDR names), made by `tools/make_geo.py`. The list, the map's
+  panels and the LIVE feed show the country's flag (`Flag.qml`, PNGs made by `tools/make_flags.py`).
 - Cast to TV (`C`): DLNA, Chromecast and AirPlay (one-time PIN pairing). The player is the remote; "Stop casting
   and play here" carries on locally from the TV's position. Subtitles: a picked external SRT/VTT goes along to
   Chromecast (as WebVTT) and DLNA (SRT, `sec:CaptionInfoEx` for Samsung); none over AirPlay.

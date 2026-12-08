@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 60 passed
+python -m pytest -q              # must print 61 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -122,8 +122,14 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   nothing). Two Canvases: `lines` (lines, peers, hotspots; repainted only on camera/data/hover change via
   `geometry()`) and `fx` (comets, ripples, newborn lines, your pulse; every frame, additive) - ~150 fps with 70
   peers. Labels are Text items placed by `placeLabels` (selected, you, then most peers; under/over/right/left,
-  clear of the panels, else hidden): text in a Canvas is software and overlapped. Land dots fade as you zoom
-  (they grow with the transform). Shapes are Natural Earth 1:50m in Equal Earth, simplified at 1.2 units (2.5 was
+  clear of the panels, other countries' dots and ±14 px of each other, else hidden): text in a Canvas is software
+  and overlapped. **The land glows** (`landStyle` "glow"): a country with peers
+  is filled with a `RadialGradient` from its place, sized by its biggest ring (`geo._cores`: the whole box of the
+  USA spans Alaska and Hawaii, Russia's the world). The land dots looked grainy; they stay as `landStyle` dots /
+  focus, with zoom levels (`geo.dot_size` / `world_dots`, `backend.worldDots`, swapped 160 ms after the zoom
+  settles) because one size grew into big squares, and are not built at all in glow. **Flags** (`Flag.qml`, `qml/flags/<CODE>.png`
+  from flag-icons via `tools/make_flags.py`): Windows draws no flag emoji, so they are PNGs; `PeersPage.countryName`
+  (`backend.countryNames`) names them in the list and the search. Shapes are Natural Earth 1:50m in Equal Earth, simplified at 1.2 units (2.5 was
   jagged zoomed in); places too small to survive simplifying keep a point (`POINTS` for ones NE lacks). The credit
   "DB-IP.com" must stay on the view (CC BY 4.0).
   To try it: `tools/seed_lesson.py` in its own process; a second session inside the app's process never connected.

@@ -1090,17 +1090,17 @@
         <translation>ดูบนแผนที่</translation>
     </message>
     <message>
-        <location filename="../qml/PeerList.qml" line="160" />
+        <location filename="../qml/PeerList.qml" line="167" />
         <source>Whole</source>
         <translation>ครบ</translation>
     </message>
     <message>
-        <location filename="../qml/PeerList.qml" line="199" />
+        <location filename="../qml/PeerList.qml" line="206" />
         <source>got %1</source>
         <translation>รับ %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerList.qml" line="204" />
+        <location filename="../qml/PeerList.qml" line="211" />
         <source>sent %1</source>
         <translation>ส่ง %1</translation>
     </message>
@@ -1108,187 +1108,187 @@
 <context>
     <name>PeersPage</name>
     <message>
-        <location filename="../qml/PeersPage.qml" line="53" />
+        <location filename="../qml/PeersPage.qml" line="59" />
         <source>Tracker</source>
         <translation>Tracker</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="54" />
+        <location filename="../qml/PeersPage.qml" line="60" />
         <source>DHT</source>
         <translation>DHT</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="55" />
+        <location filename="../qml/PeersPage.qml" line="61" />
         <source>Peer exchange</source>
         <translation>แลกรายชื่อจากเครื่องอื่น (PEX)</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="56" />
+        <location filename="../qml/PeersPage.qml" line="62" />
         <source>Local network</source>
         <translation>วง LAN</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="57" />
+        <location filename="../qml/PeersPage.qml" line="63" />
         <source>Link or saved list</source>
         <translation>ลิงก์ หรือรายชื่อที่จำไว้</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="62" />
+        <location filename="../qml/PeersPage.qml" line="68" />
         <source>Web seed · HTTP</source>
         <translation>Web seed · HTTP</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="64" />
+        <location filename="../qml/PeersPage.qml" line="70" />
         <source>Encrypted</source>
         <translation>เข้ารหัส</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="65" />
+        <location filename="../qml/PeersPage.qml" line="71" />
         <source>They connected</source>
         <translation>เขาต่อเข้ามา</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="65" />
+        <location filename="../qml/PeersPage.qml" line="71" />
         <source>We connected</source>
         <translation>เราต่อไปหา</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="66" />
+        <location filename="../qml/PeersPage.qml" line="72" />
         <source>On your network</source>
         <translation>อยู่ในวง LAN เดียวกัน</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="67" />
+        <location filename="../qml/PeersPage.qml" line="73" />
         <source>Found by %1</source>
         <translation>เจอผ่าน %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="95" />
+        <location filename="../qml/PeersPage.qml" line="101" />
         <source>Web seed</source>
         <translation>เว็บซีด</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="97" />
+        <location filename="../qml/PeersPage.qml" line="103" />
         <source>Other programs</source>
         <translation>โปรแกรมอื่น</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="162" />
+        <location filename="../qml/PeersPage.qml" line="169" />
         <source>Back</source>
         <translation>กลับ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="202" />
+        <location filename="../qml/PeersPage.qml" line="209" />
         <source>Peers</source>
         <translation>เครื่องที่เชื่อมต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="215" />
+        <location filename="../qml/PeersPage.qml" line="222" />
         <source>Show every video</source>
         <translation>ดูทุกวิดีโอ</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="235" />
+        <location filename="../qml/PeersPage.qml" line="242" />
         <source>%n tracker(s)</source>
         <translation><numerusform>%n tracker</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="236" />
+        <location filename="../qml/PeersPage.qml" line="243" />
         <source>Working: %1</source>
         <translation>ใช้ได้: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="237" />
+        <location filename="../qml/PeersPage.qml" line="244" />
         <source>With errors: %1</source>
         <translation>มีข้อผิดพลาด: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="238" />
+        <location filename="../qml/PeersPage.qml" line="245" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n เครื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="239" />
+        <location filename="../qml/PeersPage.qml" line="246" />
         <source>Sending to you: %1</source>
         <translation>ส่งให้เรา: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="240" />
+        <location filename="../qml/PeersPage.qml" line="247" />
         <source>Getting from you: %1</source>
         <translation>รับจากเรา: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="252" />
+        <location filename="../qml/PeersPage.qml" line="259" />
         <source>Find an address, program or video</source>
         <translation>ค้นหา address โปรแกรม หรือวิดีโอ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="257" />
+        <location filename="../qml/PeersPage.qml" line="264" />
         <source>Find a peer</source>
         <translation>ค้นหาเครื่อง</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="276" />
+        <location filename="../qml/PeersPage.qml" line="283" />
         <source>Graph</source>
         <translation>กราฟ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="276" />
+        <location filename="../qml/PeersPage.qml" line="283" />
         <source>World</source>
         <translation>แผนที่โลก</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="277" />
+        <location filename="../qml/PeersPage.qml" line="284" />
         <source>List</source>
         <translation>รายการ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="277" />
+        <location filename="../qml/PeersPage.qml" line="284" />
         <source>Trackers</source>
         <translation>Tracker</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="307" />
+        <location filename="../qml/PeersPage.qml" line="314" />
         <source>Exit full screen</source>
         <translation>ออกจากเต็มจอ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="307" />
+        <location filename="../qml/PeersPage.qml" line="314" />
         <source>Full screen</source>
         <translation>เต็มจอ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="362" />
+        <location filename="../qml/PeersPage.qml" line="369" />
         <source>No one is connected yet</source>
         <translation>ยังไม่มีเครื่องไหนเชื่อมต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="370" />
+        <location filename="../qml/PeersPage.qml" line="377" />
         <source>Looking for peers through DHT and peer exchange.</source>
         <translation>กำลังหาเครื่องอื่นผ่าน DHT และการแลกรายชื่อจากเครื่องอื่น</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="371" />
+        <location filename="../qml/PeersPage.qml" line="378" />
         <source>Looking for peers through %n tracker(s).</source>
         <translation><numerusform>กำลังหาเครื่องอื่นผ่าน tracker %n ตัว</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="372" />
+        <location filename="../qml/PeersPage.qml" line="379" />
         <source>Looking for peers through %n tracker(s), DHT and peer exchange.</source>
         <translation><numerusform>กำลังหาเครื่องอื่นผ่าน tracker %n ตัว, DHT และการแลกรายชื่อจากเครื่องอื่น</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="379" />
+        <location filename="../qml/PeersPage.qml" line="386" />
         <source>Peers show up here as they connect.</source>
         <translation>เครื่องที่ต่อเข้ามาจะขึ้นที่นี่ทันที</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="404" />
+        <location filename="../qml/PeersPage.qml" line="411" />
         <source>Trackers: %1 of %2 answering</source>
         <translation>Tracker: ตอบ %1 จาก %2</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="405" />
+        <location filename="../qml/PeersPage.qml" line="412" />
         <source>See the trackers</source>
         <translation>ดู tracker</translation>
     </message>
@@ -3542,107 +3542,107 @@
 <context>
     <name>WorldMap</name>
     <message>
-        <location filename="../qml/WorldMap.qml" line="532" />
+        <location filename="../qml/WorldMap.qml" line="575" />
         <source>You</source>
         <translation>เรา</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="635" />
-        <location filename="../qml/WorldMap.qml" line="892" />
+        <location filename="../qml/WorldMap.qml" line="678" />
+        <location filename="../qml/WorldMap.qml" line="942" />
         <source>You are here</source>
         <translation>คุณอยู่ที่นี่</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="636" />
-        <location filename="../qml/WorldMap.qml" line="893" />
+        <location filename="../qml/WorldMap.qml" line="679" />
+        <location filename="../qml/WorldMap.qml" line="943" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n เครื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="658" />
-        <location filename="../qml/WorldMap.qml" line="770" />
+        <location filename="../qml/WorldMap.qml" line="701" />
+        <location filename="../qml/WorldMap.qml" line="817" />
         <source>Countries</source>
         <translation>ประเทศ</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="828" />
+        <location filename="../qml/WorldMap.qml" line="876" />
         <source>Peers out on the internet show up here, by country.</source>
         <translation>เครื่องที่อยู่บนอินเทอร์เน็ตจะขึ้นที่นี่ แยกตามประเทศ</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="837" />
+        <location filename="../qml/WorldMap.qml" line="885" />
         <source>On your network</source>
         <translation>อยู่ในวง LAN เดียวกัน</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="122" />
-        <location filename="../qml/WorldMap.qml" line="129" />
-        <location filename="../qml/WorldMap.qml" line="845" />
+        <location filename="../qml/WorldMap.qml" line="145" />
+        <location filename="../qml/WorldMap.qml" line="152" />
+        <location filename="../qml/WorldMap.qml" line="893" />
         <source>Place not known</source>
         <translation>ไม่รู้ว่าอยู่ที่ไหน</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="659" />
+        <location filename="../qml/WorldMap.qml" line="702" />
         <source>Peers</source>
         <translation>เครื่องที่เชื่อมต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="660" />
+        <location filename="../qml/WorldMap.qml" line="703" />
         <source>To you</source>
         <translation>เข้าหาเรา</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="661" />
+        <location filename="../qml/WorldMap.qml" line="704" />
         <source>From you</source>
         <translation>ออกจากเรา</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="711" />
+        <location filename="../qml/WorldMap.qml" line="754" />
         <source>Live</source>
         <translation>สด</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="737" />
+        <location filename="../qml/WorldMap.qml" line="784" />
         <source>Joined</source>
         <translation>เข้ามา</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="738" />
+        <location filename="../qml/WorldMap.qml" line="785" />
         <source>Left</source>
         <translation>ออกไป</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="852" />
+        <location filename="../qml/WorldMap.qml" line="900" />
         <source>A line's colour is the peer's program, as on the graph · Scroll to zoom · Drag to move · Click a country · Double-click to fit</source>
         <translation>สีเส้น = โปรแกรมของเครื่องนั้น (เหมือนบนกราฟ) · scroll = ซูม · ลาก = เลื่อน · คลิก = ดูประเทศ · ดับเบิลคลิก = พอดีจอ</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="887" />
+        <location filename="../qml/WorldMap.qml" line="937" />
         <source>Close</source>
         <translation>ปิด</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="892" />
+        <location filename="../qml/WorldMap.qml" line="942" />
         <source>You are here (your system's region)</source>
         <translation>คุณอยู่ที่นี่ (ตามภูมิภาคของระบบ)</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="927" />
+        <location filename="../qml/WorldMap.qml" line="977" />
         <source>Show on the graph</source>
         <translation>ดูบนกราฟ</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="947" />
+        <location filename="../qml/WorldMap.qml" line="997" />
         <source>and %n more</source>
         <translation><numerusform>และอีก %n เครื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="963" />
+        <location filename="../qml/WorldMap.qml" line="1013" />
         <source>IP locations: DB-IP.com · Map: Natural Earth</source>
         <translation>ตำแหน่ง IP: DB-IP.com · แผนที่: Natural Earth</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="976" />
+        <location filename="../qml/WorldMap.qml" line="1026" />
         <source>Fit to the window</source>
         <translation>พอดีหน้าต่าง</translation>
     </message>

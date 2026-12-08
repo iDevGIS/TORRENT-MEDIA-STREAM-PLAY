@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Flags on the Peers page.** Each peer in the list shows its country's flag, with the country's name on the line
+  under the address; the World map's countries, the selected country and the LIVE feed show them too. Search
+  finds peers by country ("japan", "jp"). Like the map, the country is worked out on your computer.
+
+### Changed
+- **The World map's countries glow.** A country with peers lights up from its middle, brighter with more peers,
+  over calm dark land; the grid of land dots looked grainy, and zoomed in it grew into big squares.
+
 ## [1.14.0] - 2026-12-08
 
 ### Changed

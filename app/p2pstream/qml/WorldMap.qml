@@ -22,6 +22,13 @@ Item {
     property var map: null               // backend.worldMap(): bounds, shapes, boxes, points, names, outlines, dots, grid
     property var outlines: []            // [{ code, d }] SVG paths
     property var dotPaths: []            // [{ code, d }]
+    property var dotSet: ({})            // { code: path } of the dot size for the zoom (backend.worldDots)
+    property int dotLevel: 0
+    // the land: glow (countries with peers light up from the middle; the land dots looked grainy), or the earlier
+    // dots (a grid of LED dots), focus (dots only where peers are) or solid (a flat tint by peers)
+    property string landStyle: "glow"
+    readonly property bool dotted: landStyle === "dots" || landStyle === "focus"
+    function lit(code) { return !!byCode[code] || code === selectedCode }
     property var countries: []           // the panel's rows, most peers first: { code, name, n, down, up, fams, peers }
     property var byCode: ({})
     property int maxN: 1
@@ -67,13 +74,29 @@ Item {
         map = m
         outlines = Object.keys(m.outlines).map((c) => ({ code: c, d: m.outlines[c] }))
         dotPaths = Object.keys(m.dots).map((c) => ({ code: c, d: m.dots[c] }))
+        dotSet = m.dots; dotLevel = 0
+        dotTimer.restart()
         rebuild()
+    }
+    // the dots are drawn under the zoom: smaller ones for a deeper zoom keep them dots on screen, not big squares.
+    // Swapped once the zoom settles (the paths are parsed again then, not every frame)
+    onZoomChanged: dotTimer.restart()
+    Timer {
+        id: dotTimer
+        interval: 160
+        onTriggered: {
+            if (!w.map || !w.dotted) return
+            const k = Math.max(0, Math.min(7, Math.round(Math.log(Math.max(1, w.zoom)) / Math.log(1.6))))
+            if (k === w.dotLevel) return
+            w.dotLevel = k
+            w.dotSet = JSON.parse(backend.worldDots(k))
+        }
     }
     onVisibleChanged: if (visible && !map) loadMap()
     Component.onCompleted: if (visible) loadMap()
     Connections {
         target: backend
-        function onLangChanged() { w.map = null; w.outlines = []; w.dotPaths = []; if (w.visible) w.loadMap() }
+        function onLangChanged() { w.map = null; w.outlines = []; w.dotPaths = []; w.dotSet = {}; if (w.visible) w.loadMap() }
     }
     Connections {
         target: w.page
@@ -118,14 +141,14 @@ Item {
             p.born = was[key] ? was[key].born : (first ? -99 : t)
             now[key] = { born: p.born, p: p }
             if (!first && !was[key] && !p.r.lan)
-                ev.unshift({ k: "j" + key + t, kind: "joined", time: clock(), fam: p.fam, color: p.color,
+                ev.unshift({ k: "j" + key + t, kind: "joined", time: clock(), fam: p.fam, color: p.color, code: p.code,
                              place: nameOf(p.code) || qsTr("Place not known"), addr: p.r.web ? p.r.address : page.host(p.r.address) })
         }
         for (const key in was) {
             if (now[key]) continue
             const p = was[key].p
             if (p.r.lan) continue
-            ev.unshift({ k: "l" + key + t, kind: "left", time: clock(), fam: p.fam, color: p.color,
+            ev.unshift({ k: "l" + key + t, kind: "left", time: clock(), fam: p.fam, color: p.color, code: p.code,
                          place: nameOf(p.code) || qsTr("Place not known"), addr: p.r.web ? p.r.address : page.host(p.r.address) })
         }
         seen = now
@@ -169,7 +192,7 @@ Item {
         if (hoverCode) tip = tipOf(hoverCode)
         // the feed: who joined or left, then the busiest flows
         const flows = list.filter((p) => p.down + p.up > 0).sort((x, y) => (y.down + y.up) - (x.down + x.up))
-                          .slice(0, 7).map((p) => ({ k: "f" + p.key, kind: "flow", time: "", fam: p.fam, color: p.color,
+                          .slice(0, 7).map((p) => ({ k: "f" + p.key, kind: "flow", time: "", fam: p.fam, color: p.color, code: p.code,
                                                      place: nameOf(p.code), addr: p.r.web ? p.r.address : page.host(p.r.address),
                                                      down: p.down, up: p.up }))
         feed = events.concat(flows).slice(0, 7)
@@ -186,6 +209,12 @@ Item {
         return code === hoverCode ? Qt.lighter(col, 1.45) : col
     }
     function fillColor(code) {
+        if (landStyle !== "dots") {
+            if (code === selectedCode) return "#26338A"
+            if (byCode[code]) return landStyle === "solid" ? Qt.tint("#141C4A", Qt.rgba(80 / 255, 200 / 255, 1, 0.12 + 0.45 * heat(code)))
+                                                             : Qt.tint("#10173A", Qt.rgba(90 / 255, 110 / 255, 1, 0.12 + 0.25 * heat(code)))
+            return code === hoverCode ? "#151D46" : code === home ? "#112040" : "#0D1330"
+        }
         if (code === selectedCode) return "#18214F"
         if (byCode[code]) return Qt.tint("#0B1024", Qt.rgba(90 / 255, 110 / 255, 1, 0.08 + 0.22 * heat(code)))
         return code === hoverCode ? "#10173A" : "#0A0E20"
@@ -333,9 +362,22 @@ Item {
                     strokeWidth: 3.5
                     strokeColor: Qt.alpha(w.coastColor(modelData.code), w.byCode[modelData.code] || modelData.code === w.selectedCode ? 0.22 : 0.07)
                     fillColor: w.fillColor(modelData.code)
+                    fillGradient: w.landStyle === "glow" && w.lit(modelData.code) ? glowFill : null
                     fillRule: ShapePath.OddEvenFill
                     joinStyle: ShapePath.RoundJoin
                     PathSvg { path: modelData.d }
+                }
+                // glow: the country lights up from its middle, brighter with more peers
+                RadialGradient {
+                    id: glowFill
+                    readonly property var pt: w.map ? w.map.points[modelData.code] || [0, 0] : [0, 0]
+                    readonly property var box: w.map ? w.map.cores[modelData.code] || [0, 0, 1, 1] : [0, 0, 1, 1]
+                    readonly property real h: modelData.code === w.selectedCode ? 1 : w.heat(modelData.code)
+                    centerX: pt[0]; centerY: pt[1]; focalX: pt[0]; focalY: pt[1]
+                    centerRadius: Math.max(30, 0.55 * Math.max(box[2] - box[0], box[3] - box[1])); focalRadius: 0
+                    GradientStop { position: 0; color: Qt.rgba(120 / 255, 235 / 255, 1, 0.38 + 0.45 * glowFill.h) }
+                    GradientStop { position: 0.4; color: Qt.rgba(70 / 255, 110 / 255, 1, 0.22 + 0.22 * glowFill.h) }
+                    GradientStop { position: 1; color: Qt.rgba(28 / 255, 36 / 255, 100 / 255, 0.6) }
                 }
                 ShapePath {
                     cosmeticStroke: true
@@ -347,16 +389,17 @@ Item {
                 }
             }
         }
-        // the dots grow with the zoom: fade them as you zoom in, so the coasts lead
+        // the dots get smaller as you zoom in (dotSet), and a little fainter, so the coasts lead
         Repeater {
-            model: w.dotPaths
+            model: w.dotted ? w.dotPaths : []
             Shape {
-                opacity: Math.max(0.45, Math.min(1, 1 - (w.zoom - 1.5) * 0.16))
+                visible: w.landStyle === "dots" || w.landStyle === "focus" && (w.lit(modelData.code) || modelData.code === w.home)
+                opacity: Math.max(0.6, Math.min(1, 1 - (w.zoom - 2) * 0.06))
                 required property var modelData
                 ShapePath {
                     strokeWidth: -1
                     fillColor: w.dotColor(modelData.code)
-                    PathSvg { path: modelData.d }
+                    PathSvg { path: w.dotSet[modelData.code] || modelData.d }
                 }
             }
         }
@@ -613,7 +656,7 @@ Item {
 
     // the hovered country's short card
     Rectangle {
-        visible: w.tip !== null && !mouse.pressed
+        visible: !!w.tip && !mouse.pressed
         z: 5
         x: Math.min(w.width - width - 8, w.tipX + 14)
         y: Math.max(8, w.tipY - height - 10)
@@ -726,6 +769,10 @@ Item {
                         font.family: Theme.mono; font.pixelSize: 10; color: "#5C6684"
                     }
                     ClientBadge { size: 12; family: parent.modelData.fam; tint: parent.modelData.color }
+                    Item {                                   // a fixed slot: rows without a flag stay in line
+                        implicitWidth: 15; implicitHeight: 11
+                        Flag { anchors.centerIn: parent; code: parent.parent.modelData.code || ""; h: 11 }
+                    }
                     Text {
                         Layout.fillWidth: true
                         textFormat: Text.StyledText
@@ -806,6 +853,7 @@ Item {
                     RowLayout {
                         anchors { fill: parent; leftMargin: 6; rightMargin: 6 }
                         spacing: 8
+                        Flag { code: crow.modelData.code; h: 12 }
                         Text {
                             Layout.fillWidth: true
                             text: crow.modelData.name
@@ -875,6 +923,8 @@ Item {
             spacing: 6
             RowLayout {
                 Layout.fillWidth: true
+                spacing: 8
+                Flag { code: w.selectedCode; h: 15 }
                 Text {
                     Layout.fillWidth: true
                     text: w.nameOf(w.selectedCode)

@@ -566,6 +566,16 @@ class Backend(QObject):
         return geo.world(self._lang)
 
     @Slot(result=str)
+    def countryNames(self):
+        """Country names in the app's language as JSON {code: name} (see geo.names)."""
+        return geo.names(self._lang)
+
+    @Slot(int, result=str)
+    def worldDots(self, level: int):
+        """The World view's land dots, smaller for a deeper zoom level (see geo.dot_size), as JSON."""
+        return geo.world_dots(level)
+
+    @Slot(result=str)
     def homeCountry(self):
         """Our country, from our public address as libtorrent heard it ("" until then). Looked up here, not online."""
         return geo.country(self.lib.external_ip) if self.lib.external_ip else ""

@@ -64,7 +64,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **See your peers**: click the Online card (or the Peers tile in a video's details) for the Peers page: a 3D graph
   (or flat, 2D) of you, your videos and every peer linked to them, coloured and badged by program, with the traffic flowing
   along the links; a live world map with a curved line from you to every peer's country, comets running with
-  the traffic and a feed of who joins and leaves (countries are worked out on your computer, nothing is sent); or a list with address, program, how much of the video it has, the speed both ways, and how you
+  the traffic and a feed of who joins and leaves (countries are worked out on your computer, nothing is sent); or a list with each peer's flag and country, address, program, how much of the video it has, the speed both ways, and how you
   are connected; or its trackers: which work, how many peers each gave, seeds and downloaders, the next ask
   (passkeys hidden). The app introduces itself as **BudToZai-P2P Stream Play** (peer ID `-BZ…`), so other programs
   can tell it apart.
