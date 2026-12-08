@@ -198,115 +198,119 @@ Item {
                 function openLimits() { limitMenu.popup(onlineCard, 0, -limitMenu.implicitHeight - 8) }
                 function openPeers() { page.openPeers() }
                 Layout.fillWidth: true
-                implicitHeight: onlineCol.implicitHeight + 28
+                implicitHeight: onlineCol.implicitHeight + 24
                 radius: 14
                 color: Theme.card
                 border.color: Theme.line
                 AppButton {
                     id: speedBtn
                     objectName: "speedLimitsButton"
-                    anchors { right: parent.right; top: parent.top; margins: 6 }
-                    kind: "ghost"; compact: true; implicitWidth: 30; implicitHeight: 30
+                    anchors { right: parent.right; top: parent.top; topMargin: 7; rightMargin: 8 }
+                    kind: "ghost"; compact: true; implicitWidth: 28; implicitHeight: 28
                     iconName: "speed"; iconSize: 15
                     ink: (backend.totals.downLimit || backend.totals.upLimit) ? Theme.accent : Theme.faint
                     Accessible.name: qsTr("Speed limits")
                     onClicked: onlineCard.openLimits()
                 }
+                // header / the peers (a full-width row: opens the Peers page) / the two speeds (equal tiles, each with
+                // its limit: open the speed limits) / the reach warning. The card itself opens nothing.
                 Column {
                     id: onlineCol
-                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14 }
-                    spacing: 10
-                    Row {
-                        spacing: 8
-                        Rectangle {
-                            width: 8; height: 8; radius: 4
-                            anchors.verticalCenter: parent.verticalCenter
-                            color: backend.totals.paused ? Theme.amberDot : Theme.green
-                        }
-                        Text {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: backend.totals.paused ? qsTr("Sharing paused") : qsTr("Online")
-                            font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
+                    spacing: 8
+                    Item {
+                        width: parent.width; height: 18
+                        Row {
+                            anchors { left: parent.left; leftMargin: 2; verticalCenter: parent.verticalCenter }
+                            spacing: 8
+                            Rectangle {
+                                width: 8; height: 8; radius: 4
+                                anchors.verticalCenter: parent.verticalCenter
+                                color: backend.totals.paused ? Theme.amberDot : Theme.green
+                                Rectangle {     // a soft halo
+                                    anchors.centerIn: parent; width: 16; height: 16; radius: 8; z: -1
+                                    color: Qt.alpha(parent.color, 0.18)
+                                }
+                            }
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: backend.totals.paused ? qsTr("Sharing paused") : qsTr("Online")
+                                font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                            }
                         }
                     }
-                    // the peers: a chip that opens the Peers page, with who the traffic is with under it
                     AbstractButton {
                         id: peersChip
                         objectName: "onlinePeersChip"
+                        width: parent.width
+                        implicitHeight: 48
                         hoverEnabled: true
-                        implicitHeight: 28
-                        leftPadding: 9; rightPadding: 7
-                        implicitWidth: Math.min(onlineCol.width, leftPadding + chipRow.implicitWidth + rightPadding)
+                        padding: 0
                         Accessible.name: qsTr("See the peers")
                         onClicked: onlineCard.openPeers()
                         HoverHandler { cursorShape: Qt.PointingHandCursor }
                         background: Rectangle {
-                            radius: height / 2
-                            color: Qt.alpha(Theme.accent, peersChip.pressed ? 0.30 : peersChip.hovered ? 0.22 : 0.12)
+                            radius: 11
+                            color: Qt.alpha(Theme.accent, peersChip.pressed ? 0.22 : peersChip.hovered ? 0.16 : 0.09)
                             border.width: 1
-                            border.color: Qt.alpha(Theme.accent, peersChip.hovered ? 0.55 : 0.28)
+                            border.color: Qt.alpha(Theme.accent, peersChip.hovered ? 0.5 : 0.22)
                             Behavior on color { ColorAnimation { duration: 120 } }
                         }
-                        contentItem: Row {
-                            id: chipRow
-                            spacing: 6
-                            Icon { anchors.verticalCenter: parent.verticalCenter; name: "users"; size: 14; stroke: 2; color: Theme.link }
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: qsTr("%n peer(s)", "", backend.totals.peers || 0)
-                                font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.link
-                                font.features: { "tnum": 1 }
+                        contentItem: Item {
+                            Rectangle {
+                                id: peersIcon
+                                anchors { left: parent.left; leftMargin: 9; verticalCenter: parent.verticalCenter }
+                                width: 30; height: 30; radius: 15
+                                color: Qt.alpha(Theme.accent, 0.18)
+                                Icon { anchors.centerIn: parent; name: "users"; size: 15; stroke: 2; color: Theme.link }
+                            }
+                            Column {
+                                anchors { left: peersIcon.right; leftMargin: 10; right: peersArrow.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                                spacing: 1
+                                Text {
+                                    width: parent.width
+                                    text: qsTr("%n peer(s)", "", backend.totals.peers || 0)
+                                    font.family: Theme.font; font.pixelSize: 14; font.weight: Font.DemiBold; color: Theme.link
+                                    font.features: { "tnum": 1 }
+                                    elide: Text.ElideRight
+                                }
+                                Text {
+                                    width: parent.width
+                                    visible: (backend.totals.peers || 0) > 0
+                                    text: qsTr("%1 sending · %2 getting").arg(backend.totals.sending || 0).arg(backend.totals.receiving || 0)
+                                    font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
+                                    elide: Text.ElideRight
+                                }
                             }
                             Icon {
-                                anchors.verticalCenter: parent.verticalCenter
-                                name: "chevron"; size: 12; stroke: 2.2; color: Theme.link
-                                opacity: peersChip.hovered ? 1 : 0.6
+                                id: peersArrow
+                                anchors { right: parent.right; rightMargin: 10 + (peersChip.hovered ? -2 : 0); verticalCenter: parent.verticalCenter }
+                                name: "chevron"; size: 14; stroke: 2.2; color: Theme.link
+                                opacity: peersChip.hovered ? 1 : 0.55
+                                Behavior on anchors.rightMargin { NumberAnimation { duration: 120 } }
                             }
                         }
                     }
-                    Text {
-                        visible: (backend.totals.peers || 0) > 0
-                        width: parent.width
-                        text: qsTr("%1 sending · %2 getting").arg(backend.totals.sending || 0).arg(backend.totals.receiving || 0)
-                        font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
-                        elide: Text.ElideRight
-                        topPadding: -4
-                    }
-                    // the speeds and limits: click for the speed limits (like the gauge in the corner)
-                    Rectangle {
+                    Row {
                         id: speedZone
                         objectName: "onlineSpeedZone"
-                        x: -6
-                        width: parent.width + 12
-                        implicitHeight: speedCol.implicitHeight + 10
-                        radius: 9
-                        color: speedHover.hovered ? Theme.hover : "transparent"
-                        Behavior on color { ColorAnimation { duration: 120 } }
-                        HoverHandler { id: speedHover; cursorShape: Qt.PointingHandCursor }
-                        TapHandler { onTapped: onlineCard.openLimits() }
-                        Column {
-                            id: speedCol
-                            anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 6; rightMargin: 6 }
-                            spacing: 6
-                            Row {
-                                spacing: 14
-                                Row { spacing: 4
-                                    Icon { name: "down"; size: 14; color: Theme.dim; anchors.verticalCenter: parent.verticalCenter }
-                                    Text { text: Theme.rate(backend.totals.down || 0); font.family: Theme.mono; font.pixelSize: 12; color: Theme.text }
-                                }
-                                Row { spacing: 4
-                                    Icon { name: "up"; size: 14; color: Theme.dim; anchors.verticalCenter: parent.verticalCenter }
-                                    Text { text: Theme.rate(backend.totals.up || 0); font.family: Theme.mono; font.pixelSize: 12; color: Theme.text }
-                                }
-                            }
-                            Text {
-                                visible: (backend.totals.downLimit || 0) > 0 || (backend.totals.upLimit || 0) !== 0
-                                width: parent.width
-                                text: qsTr("Limit") + "  ↓ " + page.limitName(backend.totals.downLimit || 0)
-                                      + "  ↑ " + (page.uploadOff ? Theme.rate(0) : page.limitName(backend.totals.upLimit || 0))
-                                font.family: Theme.font; font.pixelSize: 11; color: Theme.accent
-                                elide: Text.ElideRight
-                            }
+                        width: parent.width
+                        spacing: 8
+                        SpeedTile {
+                            width: (parent.width - parent.spacing) / 2
+                            onClicked: onlineCard.openLimits()
+                            icon: "down"; ink: Theme.link; wash: Theme.accentSoft
+                            rate: backend.totals.down || 0
+                            limit: (backend.totals.downLimit || 0) > 0 ? qsTr("Limit") + " " + Theme.rate(backend.totals.downLimit) : qsTr("No limit")
+                            limited: (backend.totals.downLimit || 0) > 0
+                        }
+                        SpeedTile {
+                            width: (parent.width - parent.spacing) / 2
+                            onClicked: onlineCard.openLimits()
+                            icon: "up"; ink: Theme.greenInk; wash: Theme.greenSoft
+                            rate: backend.totals.up || 0
+                            limit: page.uploadOff ? qsTr("Off") : (backend.totals.upLimit || 0) > 0 ? qsTr("Limit") + " " + Theme.rate(backend.totals.upLimit) : qsTr("No limit")
+                            limited: (backend.totals.upLimit || 0) !== 0
                         }
                     }
                     // nobody on the internet can connect to us (engine/reach.py): say so, click for why and what to do
@@ -451,6 +455,45 @@ Item {
     readonly property bool uploadOff: (backend.totals.upLimit || 0) < 0
     function limitName(v) { return limitMenu.limitName(v) }
     LimitMenu { id: limitMenu; popupType: page.popupKind }
+
+    // One speed on the Online card: icon on its colour, the speed, its limit under it; click: the speed limits
+    component SpeedTile: Rectangle {
+        id: tile
+        property string icon
+        property color ink
+        property color wash
+        property real rate
+        property string limit
+        property bool limited
+        signal clicked()
+        implicitHeight: 52
+        radius: 11
+        color: tileHover.hovered ? Theme.hover : "transparent"
+        border.width: 1
+        border.color: tileHover.hovered ? Qt.alpha(tile.ink, 0.45) : Theme.line
+        Behavior on color { ColorAnimation { duration: 120 } }
+        HoverHandler { id: tileHover; cursorShape: Qt.PointingHandCursor }
+        TapHandler { onTapped: tile.clicked() }
+        Rectangle {
+            id: tileIcon
+            anchors { left: parent.left; leftMargin: 7; top: parent.top; topMargin: 9 }
+            width: 17; height: 17; radius: 5
+            color: tile.wash
+            Icon { anchors.centerIn: parent; name: tile.icon; size: 11; stroke: 2.4; color: tile.ink }
+        }
+        Text {
+            anchors { left: tileIcon.right; leftMargin: 5; right: parent.right; rightMargin: 4; verticalCenter: tileIcon.verticalCenter }
+            text: Theme.rate(tile.rate)
+            font.family: Theme.mono; font.pixelSize: 12; font.weight: Font.Medium; color: Theme.text
+            elide: Text.ElideRight
+        }
+        Text {
+            anchors { left: parent.left; leftMargin: 8; right: parent.right; rightMargin: 4; bottom: parent.bottom; bottomMargin: 8 }
+            text: tile.limit
+            font.family: Theme.font; font.pixelSize: 11; color: tile.limited ? Theme.link : Theme.faint
+            elide: Text.ElideRight
+        }
+    }
 
     component SectionLabel: Text {
         font.family: Theme.font

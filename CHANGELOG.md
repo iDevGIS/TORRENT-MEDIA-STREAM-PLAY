@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **A new look for the Online card**: a full-width peers row (how many, who is sending and getting) that opens the
+  Peers page, then two equal tiles for the download and upload speeds, each with its own limit under it; click one
+  for the speed limits.
+
 ## [1.17.0] - 2026-12-08
 
 ### Changed
