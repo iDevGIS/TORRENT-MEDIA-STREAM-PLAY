@@ -1,4 +1,4 @@
-# TORRENT-MEDIA-STREAM-PLAY app (v1.15.0)
+# TORRENT-MEDIA-STREAM-PLAY app (v1.16.0)
 
 The **P2P Stream Play** desktop app for Windows (macOS coming soon). Open a video with a magnet link or a
 `.torrent` file, watch it while it downloads, and keep sharing it with other peers from the tray.
@@ -87,7 +87,7 @@ Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.re
 Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Stream Play`. `P2PSTREAM_PROFILE=<dir>` runs with a throwaway profile;
 `P2PSTREAM_SCREENSHOT=<png>` saves the window after `P2PSTREAM_SCREENSHOT_DELAY` ms and quits.
 
-## What the app does (1.15.0)
+## What the app does (1.16.0)
 
 - Library: paste a magnet (Enter, or "Open" pastes from the clipboard), open or drop a `.torrent`,
   cards with live status, filters, "Continue watching", right-click menu
@@ -142,6 +142,8 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   the map is `geo.world()` (Natural Earth shapes, CLDR names), made by `tools/make_geo.py`. The list, the map's
   panels and the LIVE feed show the country's flag (`Flag.qml`, PNGs made by `tools/make_flags.py`). Each program has its mark
   (`ClientBadge.qml`: the open-source programs' own icons, `tools/make_client_logos.py`, `qml/clients/README.md`).
+- The Online card warns **"Others can't connect to you"** when no peer from the internet ever connects in
+  (`engine/reach.py`), and says why (the provider's shared address / CGNAT, the router, or a firewall) and what to do.
 - Cast to TV (`C`): DLNA, Chromecast and AirPlay (one-time PIN pairing). The player is the remote; "Stop casting
   and play here" carries on locally from the TV's position. Subtitles: a picked external SRT/VTT goes along to
   Chromecast (as WebVTT) and DLNA (SRT, `sec:CaptionInfoEx` for Samsung); none over AirPlay.

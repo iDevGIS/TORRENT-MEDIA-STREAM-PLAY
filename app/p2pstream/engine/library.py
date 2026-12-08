@@ -27,6 +27,7 @@ from dataclasses import asdict, dataclass, field
 
 import libtorrent as lt
 
+from .reach import Reach
 from .session import CLIENT_NAME, set_upload_off, upload_is_off
 from .. import __version__, geo, tags
 from ..names import pretty_title
@@ -342,6 +343,7 @@ class Library:
         # error / err_at (last failure), warning (the tracker's message)
         self.tracker_log: dict[str, dict[str, dict]] = {}
         self.external_ip = ""               # our public address, from libtorrent (external_ip_alert)
+        self.reach = Reach()                # can others connect to us? (the Online card)
         self.torrent_checks: dict[str, dict] = {}            # lid -> the last check of its torrent_url
         self.xs_fetching: set[str] = set()                   # magnets whose .torrent is being fetched (xs=)
         self._exports: dict[str, str] = {}                   # lid -> where to write its .torrent (resume data)
@@ -821,6 +823,8 @@ class Library:
                 last = self.seed_checks.get(lid, {}).get(a.server_url, {}) if lid else {}
                 if lid and time.monotonic() - last.get("at", -1e9) > 60:
                     self.check_web_seed(lid, a.server_url)
+            elif isinstance(a, (lt.portmap_alert, lt.portmap_error_alert)):
+                self.reach.port_mapped(isinstance(a, lt.portmap_alert))
             elif isinstance(a, lt.external_ip_alert):
                 # our public address, as peers or trackers see it: the World view puts you in its country
                 self.external_ip = str(a.external_address)
@@ -934,6 +938,8 @@ class Library:
         sending, receiving = self.peer_counts()
         return {"down": int(s.payload_download_rate), "up": int(s.payload_upload_rate), "peers": peers,
                 "sending": sending, "receiving": receiving,
+                "reach": "" if self.all_paused else self.reach.state(), "reachWhy": self.reach.why(),
+                "port": self.ses.listen_port(),
                 "paused": self.all_paused, "downLimit": down_limit, "upLimit": up_limit,
                 "used": self.used_bytes(), "storageLimit": self.storage_limit, "full": bool(self.full_paused),
                 "downloadDir": os.path.normpath(self.download_dir), "free": free_space(self.download_dir)}
@@ -1156,6 +1162,10 @@ class Library:
                 for p in h.get_peer_info():
                     sending += p.payload_down_speed > 0
                     receiving += p.payload_up_speed > 0
+                    flags = int(p.flags)
+                    if p.connection_type not in (lt.peer_info.web_seed, lt.peer_info.http_seed) \
+                            and not flags & (lt.peer_info.connecting | lt.peer_info.handshake):
+                        self.reach.observe(p.ip[0], not flags & lt.peer_info.outgoing_connection)
             except Exception:
                 pass
         return sending, receiving

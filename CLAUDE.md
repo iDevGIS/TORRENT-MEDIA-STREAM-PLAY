@@ -12,14 +12,14 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.15.0)
+## The app (`app/`, v1.16.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 61 passed
+python -m pytest -q              # must print 66 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -158,6 +158,13 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   (qBittorrent, Transmission, Deluge, BiglyBT: GPL, from their repositories, `qml/clients/README.md`), marks of our own
   for µTorrent (a closed trademark: never its logo or a lookalike), rTorrent (none) and the rest; `tools/make_client_logos.py`.
 - Run one libtorrent session per app, on port **6881**. The first run triggers a Windows Firewall prompt.
+- **"Others can't connect to you"** (`engine/reach.py`, `tests/test_reach.py`, Online card `reachWarning` in `Sidebar.qml`):
+  libtorrent has no reachable flag, so `peer_counts` feeds `Reach.observe` every peer: one from the internet that
+  connected to us (`outgoing_connection` unset; LAN, CGNAT 100.64/10 and web seeds don't count) = reachable; 30
+  distinct public peers over 10 min and none came in = blocked. Only then (once) `router_wan_kind` asks the router
+  over UPnP (SSDP from every local IPv4, then `GetExternalIPAddress`): a private/CGNAT WAN address = "cgnat" (the ISP
+  shares the address: upload sits at 0 in a swarm of seeders, nothing on this PC fixes it); else no `portmap_alert`
+  (`port_mapping_notification` in the mask) = "router"; else "blocked" (firewall / double NAT). PRIVACY says so.
 - **Destroying the player page does not stop mpv**: Python still holds the `MpvVideo` (render callbacks), so the
   sound played on. `PlayerPage.leave()` calls `video.shutdown()` before the Loader drops the page.
 - **Sound panel** (`audio.py`, `AudioMeter.qml`): levels come from an `astats` filter on mpv's `af`

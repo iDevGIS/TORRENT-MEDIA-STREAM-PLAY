@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-08
+
+### Added
+- **"Others can't connect to you"** on the Online card. When many peers connect and none of them can reach you, the
+  card says so; click it for why (your internet provider shares one address between many homes, your router didn't
+  open the port, or a firewall) and what to do. That is why upload can sit at 0: you share only with peers you
+  reach yourself, and in a swarm of seeders none of them needs anything.
+
 ### Changed
 - **Each peer's program shows its own icon** on the Peers page: qBittorrent, Transmission, Deluge and BiglyBT
   have their real icons (open source, from their own projects), the others a mark of their own, all in tiles of
@@ -639,7 +647,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.15.0...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.16.0...HEAD
+[1.16.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.14.0...v1.15.0
 [1.14.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.12.0...v1.13.0

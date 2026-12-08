@@ -59,8 +59,8 @@ being shared (until you pause or remove it, or quit the app):
 
 - **Peers** (other computers in the same swarm) connect to you directly. They see your IP address, the video
   you are downloading or sharing, which parts of it you have, and the app's name and version
-  (for example `BudToZai-P2P Stream Play/1.15.0`). Your peer ID, which peers and trackers also see, starts with
-  `-BZ` and the version (for example `-BZ1F00-`); the rest of it is random and new each time the app starts.
+  (for example `BudToZai-P2P Stream Play/1.16.0`). Your peer ID, which peers and trackers also see, starts with
+  `-BZ` and the version (for example `-BZ1G00-`); the rest of it is random and new each time the app starts.
 - **Trackers** named in the torrent or link, if any, receive your IP address, your port and the video's ID (the
   info-hash), plus how much you have downloaded and uploaded. The app asks every one of them, not only the first
   that answers.
@@ -68,6 +68,9 @@ being shared (until you pause or remove it, or quit the app):
 - **Your local network:** Local Service Discovery announces the videos you share to other computers on the same
   LAN or Wi-Fi, so they can share at LAN speed.
 - **Your router:** the app asks it to open port 6881 (UPnP and NAT-PMP), so peers can reach you.
+  If many peers connect and none of them can reach you, the app also asks the router (UPnP, on your own
+  network) which address the internet gives it, to tell you why on the Online card. That answer stays on your
+  computer.
   Windows may ask you to allow the app through the firewall the first time.
 - **Web seeds:** if a torrent or magnet link lists a web address for its file, or you add one to a video, the app
   downloads from that server as well. That server sees your IP address and which parts of the file you ask for.
@@ -99,7 +102,7 @@ one-time address. It cannot be reached from other computers.
 
 - About 20 seconds after the app starts, and then once a day, it asks GitHub for the latest release
   (`https://api.github.com/repos/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/latest`). GitHub sees your IP address
-  and the app's name and version (`TORRENT-MEDIA-STREAM-PLAY/1.15.0`). Nothing about your videos or library is sent.
+  and the app's name and version (`TORRENT-MEDIA-STREAM-PLAY/1.16.0`). Nothing about your videos or library is sent.
 - Only when you choose **Update now** does it download the new Setup file from GitHub. It is checked against the size and
   SHA-256 that GitHub lists for it, then run when you choose **Restart to update**.
   [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to these requests.

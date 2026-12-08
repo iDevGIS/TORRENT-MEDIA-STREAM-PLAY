@@ -2216,7 +2216,7 @@
     </message>
     <message>
         <location filename="../qml/Sidebar.qml" line="115" />
-        <location filename="../qml/Sidebar.qml" line="322" />
+        <location filename="../qml/Sidebar.qml" line="397" />
         <source>Version %1</source>
         <translation>버전 %1</translation>
     </message>
@@ -2277,43 +2277,89 @@
         <translation>%1 보내는 중 · %2 받는 중</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="267" />
+        <location filename="../qml/Sidebar.qml" line="283" />
+        <location filename="../qml/Sidebar.qml" line="303" />
+        <source>Others can't connect to you</source>
+        <translation>다른 사람이 나에게 연결할 수 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="312" />
+        <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
+        <translation>인터넷 제공업체가 하나의 주소를 여러 가정이 함께 쓰게 하고 있어서(CGNAT) 인터넷의 다른 컴퓨터가 나에게 먼저 연결할 수 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="314" />
+        <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
+        <translation>라우터가 앱을 위한 포트를 열지 않아서 인터넷의 다른 컴퓨터가 나에게 먼저 연결할 수 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="315" />
+        <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
+        <translation>나와 인터넷 사이의 무언가(방화벽이나 내 라우터 앞의 다른 라우터)가 나에게 오는 연결을 막고 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="318" />
+        <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
+        <translation>동영상은 계속 받아지지만, 내가 직접 연결한 피어와만 공유합니다. 그 피어들이 이미 동영상을 모두 가지고 있으면 아무것도 올라가지 않습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="325" />
+        <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
+        <translation>해결하려면 인터넷 제공업체에 공인 IP 주소를 요청하세요. 라우터가 허용하면 IPv6 피어는 계속 나에게 연결할 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="327" />
+        <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
+        <translation>해결하려면 라우터 설정에서 UPnP를 켜거나, 포트 %1(TCP와 UDP)을 이 컴퓨터로 포워딩하세요.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="328" />
+        <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
+        <translation>해결하려면 방화벽에서 앱을 허용하거나, 포트 %1(TCP와 UDP)을 이 컴퓨터로 포워딩하세요.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="333" />
+        <source>Got it</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="342" />
         <source>Limit</source>
         <translation>제한</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="283" />
+        <location filename="../qml/Sidebar.qml" line="358" />
         <source>Dark</source>
         <translation>어둡게</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="283" />
+        <location filename="../qml/Sidebar.qml" line="358" />
         <source>Light</source>
         <translation>밝게</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="283" />
+        <location filename="../qml/Sidebar.qml" line="358" />
         <source>Match system</source>
         <translation>시스템 설정</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="285" />
+        <location filename="../qml/Sidebar.qml" line="360" />
         <source>Theme</source>
         <translation>테마</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="293" />
+        <location filename="../qml/Sidebar.qml" line="368" />
         <source>Language</source>
         <translation>언어</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="322" />
-        <location filename="../qml/Sidebar.qml" line="323" />
+        <location filename="../qml/Sidebar.qml" line="397" />
+        <location filename="../qml/Sidebar.qml" line="398" />
         <source>Updates</source>
         <translation>업데이트</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="329" />
+        <location filename="../qml/Sidebar.qml" line="404" />
         <source>About</source>
         <translation>정보</translation>
     </message>

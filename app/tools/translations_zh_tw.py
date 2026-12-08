@@ -581,4 +581,12 @@ ZH_TW = {
     'Show on the graph': '在關係圖中顯示',
     'IP locations: DB-IP.com · Map: Natural Earth': 'IP 位置：DB-IP.com · 地圖：Natural Earth',
     "A line's colour is the peer's program, as on the graph · Scroll to zoom · Drag to move · Click a country · Double-click to fit": '線條顏色 = 節點的程式（與關係圖相同） · 滾輪縮放 · 拖曳可移動 · 點一下看國家/地區 · 點兩下符合視窗',
+    "Others can't connect to you": '其他人無法連線到你',
+    "Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.": '你的網路業者讓多戶人家共用一個位址 (CGNAT)，所以網際網路上的電腦無法主動連線到你。',
+    "Your router didn't open a port for the app, so computers on the internet can't start a connection to you.": '你的路由器沒有為本應用程式開啟連接埠，所以網際網路上的電腦無法主動連線到你。',
+    'Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.': '你和網際網路之間有東西拒絕了連向你的連線：防火牆，或你的路由器前面的另一台路由器。',
+    'Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.': '影片仍能下載，但你只能與自己主動連線的節點分享。如果它們都已經有這部影片，就不會有任何上傳。',
+    'To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.': '解決方法：向網路業者申請固定的公開 IP 位址。如果路由器允許，IPv6 節點仍可連線到你。',
+    "To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.": '解決方法：在路由器設定中開啟 UPnP，或把連接埠 %1（TCP 和 UDP）轉送到這台電腦。',
+    'To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.': '解決方法：在防火牆中允許本應用程式，或把連接埠 %1（TCP 和 UDP）轉送到這台電腦。',
 }

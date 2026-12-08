@@ -44,7 +44,8 @@ def make_session(port: int = DEFAULT_PORT, **overrides) -> lt.session:
         "alert_mask": (lt.alert.category_t.error_notification
                        | lt.alert.category_t.status_notification
                        | lt.alert.category_t.storage_notification
-                       | lt.alert.category_t.tracker_notification),
+                       | lt.alert.category_t.tracker_notification
+                       | lt.alert.category_t.port_mapping_notification),   # UPnP / NAT-PMP: reach.py
     }
     settings.update(overrides)
     return lt.session(settings)

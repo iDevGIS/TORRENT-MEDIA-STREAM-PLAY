@@ -688,6 +688,14 @@
    "h": 800,
    "title": "01k Peers page · world map (W): countries by peers, a curved line from you to each peer",
    "is_interactive": true
+  },
+  "MainReach.dc.html": {
+   "x": 35400,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "01g Online card · others can't connect to you (CGNAT) · why and what to do",
+   "is_interactive": true
   }
  },
  "order": [
@@ -769,7 +777,8 @@
   "Peers.dc.html",
   "PeersWorld.dc.html",
   "PeersTrackers.dc.html",
-  "PeersEmpty.dc.html"
+  "PeersEmpty.dc.html",
+  "MainReach.dc.html"
  ],
  "notes": {
   "rowL": {

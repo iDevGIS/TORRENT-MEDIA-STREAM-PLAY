@@ -205,7 +205,7 @@ Item {
                 color: onlineHover.hovered ? Theme.card2 : Theme.card
                 border.color: onlineHover.hovered ? Theme.accent : Theme.line
                 HoverHandler { id: onlineHover; cursorShape: Qt.PointingHandCursor }
-                TapHandler { onTapped: if (!speedBtn.hovered) onlineCard.openPeers() }   // the speed button has its own
+                TapHandler { onTapped: if (!speedBtn.hovered && !reachHover.hovered) onlineCard.openPeers() }   // these have their own
                 ToolTip.visible: onlineHover.hovered && !speedBtn.hovered
                 ToolTip.delay: 600
                 ToolTip.text: qsTr("See the peers")
@@ -260,6 +260,81 @@ Item {
                         font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
                         elide: Text.ElideRight
                         topPadding: -4
+                    }
+                    // nobody on the internet can connect to us (engine/reach.py): say so, click for why and what to do
+                    Rectangle {
+                        id: reachRow
+                        objectName: "reachWarning"
+                        visible: backend.totals.reach === "blocked"
+                        width: parent.width
+                        implicitHeight: reachText.implicitHeight + 12
+                        radius: 8
+                        color: reachHover.hovered ? Qt.darker(Theme.amberSoft, 1.08) : Theme.amberSoft
+                        HoverHandler { id: reachHover; cursorShape: Qt.PointingHandCursor }
+                        TapHandler { onTapped: reachPop.open() }
+                        Icon {
+                            id: reachIcon
+                            anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
+                            name: "alert"; size: 14; color: Theme.amber
+                        }
+                        Text {
+                            id: reachText
+                            anchors { left: reachIcon.right; leftMargin: 6; right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                            text: qsTr("Others can't connect to you")
+                            font.family: Theme.font; font.pixelSize: 11; font.weight: Font.DemiBold; color: Theme.amber
+                            elide: Text.ElideRight
+                        }
+                        Popup {
+                            id: reachPop
+                            objectName: "reachPopup"
+                            popupType: page.popupKind
+                            x: reachRow.width + 30; y: reachRow.height + 12 - height   // beside the sidebar, over the page
+                            width: 320
+                            padding: 16
+                            background: Rectangle { radius: 14; color: Theme.card; border.color: Theme.line }
+                            readonly property string why: backend.totals.reachWhy || "blocked"
+                            readonly property int port: backend.totals.port || 6881
+                            contentItem: Column {
+                                spacing: 10
+                                Row {
+                                    spacing: 8
+                                    Icon { name: "alert"; size: 16; color: Theme.amber; anchors.verticalCenter: parent.verticalCenter }
+                                    Text {
+                                        text: qsTr("Others can't connect to you")
+                                        font.family: Theme.font; font.pixelSize: 14; font.weight: Font.DemiBold; color: Theme.text
+                                    }
+                                }
+                                Text {
+                                    width: 288
+                                    wrapMode: Text.Wrap
+                                    font.family: Theme.font; font.pixelSize: 12; color: Theme.dim; lineHeight: 1.25
+                                    text: (reachPop.why === "cgnat"
+                                           ? qsTr("Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.")
+                                           : reachPop.why === "router"
+                                           ? qsTr("Your router didn't open a port for the app, so computers on the internet can't start a connection to you.")
+                                           : qsTr("Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours."))
+                                          + "
+
+" + qsTr("Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.")
+                                }
+                                Text {
+                                    width: 288
+                                    wrapMode: Text.Wrap
+                                    font.family: Theme.font; font.pixelSize: 12; color: Theme.text; lineHeight: 1.25
+                                    text: reachPop.why === "cgnat"
+                                          ? qsTr("To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.")
+                                          : reachPop.why === "router"
+                                          ? qsTr("To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.").arg(reachPop.port)
+                                          : qsTr("To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.").arg(reachPop.port)
+                                }
+                                AppButton {
+                                    anchors.right: parent.right
+                                    kind: "soft"; compact: true
+                                    text: qsTr("Got it")
+                                    onClicked: reachPop.close()
+                                }
+                            }
+                        }
                     }
                     Text {
                         visible: (backend.totals.downLimit || 0) > 0 || (backend.totals.upLimit || 0) !== 0
