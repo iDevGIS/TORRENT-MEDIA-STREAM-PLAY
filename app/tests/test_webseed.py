@@ -115,7 +115,9 @@ def test_a_web_seed_alone_streams_the_video(tmp_path, web_server):
         s = lib.status(lesson.id)
         serving |= s["webSeedDown"] > 0
         assert s["webSeeds"] == 1 and s["peers"] >= 0
-    assert serving or h.status().is_seeding, "the status never showed the web seed sending"
+    # the web seed sends in bursts (one request at a time), so its speed reads 0 between them: watch for a while
+    wait(lambda: serving or lib.status(lesson.id)["webSeedDown"] > 0 or h.status().is_seeding, 15,
+         "the status showing the web seed sending")
     lib.stop_stream()
     wait(lambda: (lib.poll(), h.status().is_seeding)[1], 60, "the rest from the web seed")
     assert (tmp_path / "Videos" / "Open Movie.mp4").read_bytes() == data
