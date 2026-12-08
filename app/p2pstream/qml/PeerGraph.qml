@@ -65,6 +65,7 @@ Item {
             const p = around(near ? near.x : 0, near ? near.y : 0, near ? near.z : 0, d)
             n = sim.nodes[key] = { key: key, kind: kind, x: p[0], y: p[1], z: p[2], vx: 0, vy: 0, vz: 0,
                                    fixed: kind === "you", phase: Math.random() * 6.28, r: 6, born: sim.t,
+                                   reach: Math.random(),
                                    sx: 0, sy: 0, sf: 1, depth: 0 }
             sim.changed = true
         }
@@ -110,10 +111,14 @@ Item {
             } else if (n.kind === "video") n.r = 9 + 1.6 * Math.sqrt(n.deg)
             else n.r = 15
         }
-        // keep the links' random phase from one second to the next (else the dots jump)
+        // keep the links' traffic (where the dots are, how fast, how many) from one second to the next, else the dots jump
         const old = {}
-        for (const e of sim.edges) old[e.a.key + ">" + e.b.key] = e.seed
-        for (const e of edges) { const s = old[e.a.key + ">" + e.b.key]; if (s !== undefined) e.seed = s }
+        for (const e of sim.edges) old[e.a.key + ">" + e.b.key] = e
+        for (const e of edges) {
+            const o = old[e.a.key + ">" + e.b.key]
+            if (o) { e.seed = o.seed; e.tr = o.tr }
+            else e.tr = [{ pos: Math.random(), v: 0, n: 0 }, { pos: Math.random(), v: 0, n: 0 }]
+        }
         sim.edges = edges
         if (sim.changed) { sim.alpha = Math.max(sim.alpha, 0.35); sim.changed = false }
         legend = page.families.filter((f) => counts[f]).map((f) => ({ f: f, n: counts[f] }))
@@ -290,7 +295,7 @@ Item {
                 let d2 = dx * dx + dy * dy + dz * dz
                 if (d2 < 1) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; dz = is3d ? Math.random() - 0.5 : 0; d2 = 1 }
                 if (p.kind === "video" && q.kind === "video") {        // two balls must not overlap
-                    const d = Math.sqrt(d2), gap = shell(p.deg) + shell(q.deg) + 50
+                    const d = Math.sqrt(d2), gap = (shell(p.deg) + shell(q.deg)) * 1.3 + 50   // a cloud reaches 1.4 shells
                     if (d < gap) {
                         const f = (gap - d) / d * 0.12
                         p.vx += dx * f; p.vy += dy * f; p.vz += dz * f
@@ -306,7 +311,9 @@ Item {
         }
         for (const e of sim.edges) {
             const s = e.a, t = e.b
-            const len = t.kind === "you" ? 140 + shell(s.deg) : shell(t.deg)
+            // a peer's own distance (reach, kept for its life) and the busy ones drawn in: a cloud, not a shell
+            const len = t.kind === "you" ? 140 + shell(s.deg)
+                      : shell(t.deg) * (0.5 + 0.9 * s.reach) * (e.down + e.up > 0 ? 0.78 : 1)
             const k = t.kind === "you" ? 0.06 : 0.3
             let dx = t.x - s.x, dy = t.y - s.y, dz = t.z - s.z
             const d = Math.max(1, Math.hypot(dx, dy, dz))
@@ -315,6 +322,22 @@ Item {
             const w = t.kind === "you" ? 1 : Math.min(0.85, 1 / Math.max(1, s.deg))   // a hub moves less than a leaf
             t.vx -= dx * (1 - w); t.vy -= dy * (1 - w); t.vz -= dz * (1 - w)
             s.vx += dx * w; s.vy += dy * w; s.vz += dz * w
+        }
+        // peers of one program drift together inside their video's ball, so a big swarm has lobes, not an even
+        // dandelion (that looked made, not grown)
+        const lobes = {}
+        for (const p of L) {
+            if (p.kind !== "peer" || p.deg !== 1) continue
+            const key = p.rows[0].vid + "|" + p.fam
+            const o = lobes[key] || (lobes[key] = { x: 0, y: 0, z: 0, n: 0 })
+            o.x += p.x; o.y += p.y; o.z += p.z; o.n++
+        }
+        for (const p of L) {
+            if (p.kind !== "peer" || p.deg !== 1) continue
+            const o = lobes[p.rows[0].vid + "|" + p.fam]
+            if (o.n < 3) continue
+            const kc = 0.035 * a
+            p.vx += (o.x / o.n - p.x) * kc; p.vy += (o.y / o.n - p.y) * kc; p.vz += (o.z / o.n - p.z) * kc
         }
         const flat = !is3d
         for (const p of L) {
@@ -338,6 +361,19 @@ Item {
             if (sim.list.length < 160) tick()                 // small maps settle twice as fast
         }
         const k = 1 - Math.pow(0.0015, dt)
+        // traffic moves on: each link's dots advance by their own eased speed. Never sim.t * speed: the rates change
+        // every second, and every dot of the map jumped at once (they "blinked in time")
+        const ke = 1 - Math.pow(0.2, dt), motion = c("motion")
+        for (const e of sim.edges) {
+            for (let d = 0; d < 2; d++) {
+                const tr = e.tr, rate = d ? e.up : e.down
+                const speed = rate > 0 ? (0.22 + 0.14 * Math.log10(1 + rate / 1024)) * motion : 0
+                const count = rate > 0 ? Math.max(1, Math.min(5, 1 + Math.log2(rate / 16384))) : 0
+                tr[d].v += (speed - tr[d].v) * ke
+                tr[d].n += (count - tr[d].n) * ke
+                tr[d].pos = (tr[d].pos + dt * tr[d].v) % 1
+            }
+        }
         // the middle of the map (the turning point) follows the nodes slowly
         let mx = 0, my = 0, mz = 0, mn = 0
         for (const n of sim.list) if (shown(n)) { mx += n.x; my += n.y; mz += n.z; mn++ }
@@ -435,23 +471,44 @@ Item {
             for (const e of sim.edges) {
                 if (!shown(e.a)) continue
                 const bright = on(e.a) && on(e.b)
-                for (const dir of [1, -1]) {
-                    const rate = dir > 0 ? e.down : e.up
-                    if (!(rate > 0)) continue
-                    const count = Math.max(1, Math.min(5, Math.round(1 + Math.log2(rate / 16384))))
-                    const speed = (0.22 + 0.14 * Math.log10(1 + rate / 1024)) * motion
-                    const col = dir > 0 ? "170,176,255" : "95,227,161"
-                    for (let i = 0; i < count; i++) {
-                        let f = (sim.t * speed + i / count + e.seed) % 1
-                        if (dir < 0) f = 1 - f
-                        const x = e.a.sx + (e.b.sx - e.a.sx) * f, y = e.a.sy + (e.b.sy - e.a.sy) * f
+                const lx = e.b.sx - e.a.sx, ly = e.b.sy - e.a.sy
+                const len = Math.hypot(lx, ly)
+                if (len < 4) continue
+                const tail = Math.min(0.3, 26 * Math.min(1.4, z) / len)      // a comet's tail, ~26 px
+                const fg = Math.min(fog(e.a), fog(e.b))
+                for (let d = 0; d < 2; d++) {
+                    const tr = e.tr[d]
+                    if (tr.n < 0.02) continue
+                    const dir = d ? -1 : 1
+                    const col = d ? "95,227,161" : "170,176,255"
+                    // five fixed slots, spread by the link's seed; more speed lights more of them, fading in
+                    for (let i = 0; i < 5; i++) {
+                        const w = Math.max(0, Math.min(1, tr.n - i))
+                        if (w <= 0) break
+                        const u = (tr.pos + i / 5 + e.seed * 0.37 + (i * 0.618 % 1) * 0.08) % 1
+                        const ends = Math.min(1, u * 7, (1 - u) * 7)           // born and gone softly at the ends
+                        const f = dir > 0 ? u : 1 - u
+                        const x = e.a.sx + lx * f, y = e.a.sy + ly * f
                         const sf = e.a.sf + (e.b.sf - e.a.sf) * f
                         const r = 2.1 * Math.min(1.6, Math.max(0.7, z * sf)) * size
-                        const al = (bright ? 1 : 0.15) * Math.min(fog(e.a), fog(e.b))
+                        const al = (bright ? 1 : 0.15) * fg * w * ends
+                        if (al < 0.01) continue
+                        // the tail: three strokes, thinner and fainter going back (a gradient per dot was costly)
+                        ctx.lineCap = "round"
+                        for (let s = 0; s < 3; s++) {
+                            const f0 = Math.max(0, Math.min(1, f - dir * tail * (s + 1) / 3))
+                            const f1 = Math.max(0, Math.min(1, f - dir * tail * s / 3))
+                            ctx.strokeStyle = "rgba(" + col + "," + (0.42 * al * (1 - s / 3)).toFixed(3) + ")"
+                            ctx.lineWidth = r * (1.3 - s * 0.35)
+                            ctx.beginPath(); ctx.moveTo(e.a.sx + lx * f0, e.a.sy + ly * f0)
+                            ctx.lineTo(e.a.sx + lx * f1, e.a.sy + ly * f1); ctx.stroke()
+                        }
                         ctx.fillStyle = "rgba(" + col + "," + (0.16 * al * glow).toFixed(3) + ")"
                         ctx.beginPath(); ctx.arc(x, y, r * 3, 0, 6.2832); ctx.fill()
-                        ctx.fillStyle = "rgba(" + col + "," + (0.95 * al).toFixed(3) + ")"
+                        ctx.fillStyle = "rgba(" + col + "," + (0.8 * al).toFixed(3) + ")"
                         ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill()
+                        ctx.fillStyle = "rgba(255,255,255," + (0.85 * al).toFixed(3) + ")"
+                        ctx.beginPath(); ctx.arc(x, y, r * 0.5, 0, 6.2832); ctx.fill()
                     }
                 }
             }

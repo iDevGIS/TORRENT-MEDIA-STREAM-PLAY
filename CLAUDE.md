@@ -107,7 +107,10 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   (grows at once, shrinks slowly, so turning doesn't make it breathe). A peer is one node per address without
   the port (`peerKey`), linked to every video it shares. **Each video's peers make a ball around it** (`shell`):
   only the ball's own video and peers push a peer (`together`); you, other videos and their peers pushing it bent
-  every ball into a fan facing away. Videos keep the balls apart (never closer than both shells + 50). The world
+  every ball into a fan facing away. A perfect shell looked made, not grown: each peer keeps its own distance
+  (`reach`, 0.5–1.4 shells; busy ones drawn in) and peers of one program drift together (lobes). Videos keep the
+  clouds apart (both shells × 1.3 + 50). **Traffic dots advance per frame** (`e.tr`: eased speed and count, kept
+  across refreshes): `sim.t * speed` made every dot jump at once each second as the rates changed. The world
   turns about the smoothed middle of the nodes (`sim.ox/oy/oz`), not about you. **Peers' names are pooled `Text`
   items** over the Canvas, moved every frame (`placeNames`): Canvas text is software, and naming every peer
   there took ~88 fps to ~15. Zoom names every peer only past the fit **you** zoomed to (`sim.fitZ`): with few peers the fit

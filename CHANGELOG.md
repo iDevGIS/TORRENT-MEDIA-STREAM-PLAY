@@ -10,6 +10,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **A new look for the Online card**: a full-width peers row (how many, who is sending and getting) that opens the
   Peers page, then two equal tiles for the download and upload speeds, each with its own limit under it; click one
   for the speed limits.
+- **The peer map looks grown, not drawn**: a video's peers make a cloud with depth instead of a perfect ball, busy
+  peers sit closer, and peers using the same program gather in lobes of their colour.
+
+### Fixed
+- **The traffic dots no longer blink in time.** Every second, when the speeds updated, every dot on the map jumped
+  at once. Now each link's dots glide and change speed smoothly, fade in and out at the ends, and trail a short
+  comet tail.
 
 ## [1.17.0] - 2026-12-08
 
