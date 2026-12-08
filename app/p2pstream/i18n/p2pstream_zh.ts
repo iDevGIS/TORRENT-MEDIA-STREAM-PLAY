@@ -122,6 +122,29 @@
     </message>
 </context>
 <context>
+    <name>AddVideoPanel</name>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="71" />
+        <source>Paste a magnet link</source>
+        <translation>粘贴 magnet 链接</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="77" />
+        <source>Magnet link</source>
+        <translation>magnet 链接</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="88" />
+        <source>Open</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="136" />
+        <source>Open .torrent</source>
+        <translation>打开 .torrent</translation>
+    </message>
+</context>
+<context>
     <name>AudioMeter</name>
     <message>
         <location filename="../qml/AudioMeter.qml" line="297" />
@@ -2094,243 +2117,228 @@
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../qml/Sidebar.qml" line="200" />
+        <location filename="../qml/Sidebar.qml" line="96" />
         <source>My library</source>
         <translation>我的资料库</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="201" />
+        <location filename="../qml/Sidebar.qml" line="133" />
         <source>All videos</source>
         <translation>全部视频</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="202" />
+        <location filename="../qml/Sidebar.qml" line="134" />
         <source>Downloading</source>
         <translation>下载中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="203" />
+        <location filename="../qml/Sidebar.qml" line="135" />
         <source>Sharing</source>
         <translation>分享中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="204" />
+        <location filename="../qml/Sidebar.qml" line="136" />
         <source>Watched</source>
         <translation>已看完</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="206" />
+        <location filename="../qml/Sidebar.qml" line="138" />
         <source>Publish</source>
         <translation>发布</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="207" />
+        <location filename="../qml/Sidebar.qml" line="139" />
         <source>Share a video</source>
         <translation>分享视频</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="207" />
+        <location filename="../qml/Sidebar.qml" line="139" />
         <source>Soon</source>
         <translation>即将推出</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="235" />
+        <location filename="../qml/Sidebar.qml" line="167" />
         <source>Restart to update</source>
         <translation>重启以更新</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="235" />
+        <location filename="../qml/Sidebar.qml" line="167" />
         <source>Update available</source>
         <translation>有可用更新</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="242" />
+        <location filename="../qml/Sidebar.qml" line="174" />
         <source>Downloading %1%</source>
         <translation>下载中 %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="243" />
-        <location filename="../qml/Sidebar.qml" line="602" />
+        <location filename="../qml/Sidebar.qml" line="175" />
+        <location filename="../qml/Sidebar.qml" line="534" />
         <source>Version %1</source>
         <translation>版本 %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="290" />
+        <location filename="../qml/Sidebar.qml" line="222" />
         <source>Storage</source>
         <translation>存储</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="294" />
+        <location filename="../qml/Sidebar.qml" line="226" />
         <source>%1 of %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="310" />
+        <location filename="../qml/Sidebar.qml" line="242" />
         <source>Limit reached · downloads paused</source>
         <translation>已达上限 · 下载已暂停</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="311" />
-        <location filename="../qml/Sidebar.qml" line="467" />
-        <location filename="../qml/Sidebar.qml" line="475" />
+        <location filename="../qml/Sidebar.qml" line="243" />
+        <location filename="../qml/Sidebar.qml" line="399" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>No limit</source>
         <translation>不限制</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="312" />
+        <location filename="../qml/Sidebar.qml" line="244" />
         <source>%1 free on %2</source>
         <translation>%2 可用 %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="396" />
+        <location filename="../qml/Sidebar.qml" line="328" />
         <source>Resume sharing</source>
         <translation>继续分享</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="396" />
+        <location filename="../qml/Sidebar.qml" line="328" />
         <source>Pause sharing</source>
         <translation>暂停分享</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="410" />
+        <location filename="../qml/Sidebar.qml" line="342" />
         <source>See the peers</source>
         <translation>查看节点</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="385" />
+        <location filename="../qml/Sidebar.qml" line="317" />
         <source>Speed limits</source>
         <translation>速度限制</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="115" />
-        <source>Paste a magnet link</source>
-        <translation>粘贴 magnet 链接</translation>
+        <location filename="../qml/Sidebar.qml" line="106" />
+        <source>Add a video</source>
+        <translation>添加视频</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="122" />
-        <source>Magnet link</source>
-        <translation>magnet 链接</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="132" />
-        <source>Open</source>
-        <translation>打开</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="180" />
-        <source>Open .torrent</source>
-        <translation>打开 .torrent</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="360" />
+        <location filename="../qml/Sidebar.qml" line="292" />
         <source>Sharing paused</source>
         <translation>已暂停分享</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="360" />
+        <location filename="../qml/Sidebar.qml" line="292" />
         <source>Online</source>
         <translation>在线</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="369" />
+        <location filename="../qml/Sidebar.qml" line="301" />
         <source>Downloads too</source>
         <translation>下载也一样</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="433" />
+        <location filename="../qml/Sidebar.qml" line="365" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n 个节点</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="441" />
+        <location filename="../qml/Sidebar.qml" line="373" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 在发给你 · %2 在接收</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="475" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>Off</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="498" />
-        <location filename="../qml/Sidebar.qml" line="518" />
+        <location filename="../qml/Sidebar.qml" line="430" />
+        <location filename="../qml/Sidebar.qml" line="450" />
         <source>Others can't connect to you</source>
         <translation>其他人无法连接到你</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="527" />
+        <location filename="../qml/Sidebar.qml" line="459" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>你的网络运营商让多户人家共用一个地址 (CGNAT)，所以互联网上的电脑无法主动连接到你。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="529" />
+        <location filename="../qml/Sidebar.qml" line="461" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>你的路由器没有为本应用打开端口，所以互联网上的电脑无法主动连接到你。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="530" />
+        <location filename="../qml/Sidebar.qml" line="462" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>你和互联网之间有东西拒绝了连向你的连接：防火墙，或你的路由器前面的另一台路由器。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="533" />
+        <location filename="../qml/Sidebar.qml" line="465" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>视频仍能下载，但你只能与自己主动连接的节点分享。如果它们都已拥有该视频，就不会有任何上传。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="540" />
+        <location filename="../qml/Sidebar.qml" line="472" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>解决方法：向网络运营商申请公网 IP 地址。如果路由器允许，IPv6 节点仍可连接到你。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="542" />
+        <location filename="../qml/Sidebar.qml" line="474" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>解决方法：在路由器设置中打开 UPnP，或把端口 %1（TCP 和 UDP）转发到这台电脑。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="543" />
+        <location filename="../qml/Sidebar.qml" line="475" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>解决方法：在防火墙中允许本应用，或把端口 %1（TCP 和 UDP）转发到这台电脑。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="548" />
+        <location filename="../qml/Sidebar.qml" line="480" />
         <source>Got it</source>
         <translation>知道了</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="467" />
-        <location filename="../qml/Sidebar.qml" line="475" />
+        <location filename="../qml/Sidebar.qml" line="399" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>Limit</source>
         <translation>限速</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="565" />
+        <location filename="../qml/Sidebar.qml" line="497" />
         <source>Dark</source>
         <translation>深色</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="565" />
+        <location filename="../qml/Sidebar.qml" line="497" />
         <source>Light</source>
         <translation>浅色</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="565" />
+        <location filename="../qml/Sidebar.qml" line="497" />
         <source>Match system</source>
         <translation>跟随系统</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="573" />
+        <location filename="../qml/Sidebar.qml" line="505" />
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="602" />
-        <location filename="../qml/Sidebar.qml" line="603" />
+        <location filename="../qml/Sidebar.qml" line="534" />
+        <location filename="../qml/Sidebar.qml" line="535" />
         <source>Updates</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="609" />
+        <location filename="../qml/Sidebar.qml" line="541" />
         <source>About</source>
         <translation>关于</translation>
     </message>

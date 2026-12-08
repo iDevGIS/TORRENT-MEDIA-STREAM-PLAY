@@ -122,6 +122,29 @@
     </message>
 </context>
 <context>
+    <name>AddVideoPanel</name>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="71" />
+        <source>Paste a magnet link</source>
+        <translation>Dán liên kết magnet</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="77" />
+        <source>Magnet link</source>
+        <translation>Liên kết magnet</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="88" />
+        <source>Open</source>
+        <translation>Mở</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="136" />
+        <source>Open .torrent</source>
+        <translation>Mở tệp .torrent</translation>
+    </message>
+</context>
+<context>
     <name>AudioMeter</name>
     <message>
         <location filename="../qml/AudioMeter.qml" line="297" />
@@ -2094,243 +2117,228 @@
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../qml/Sidebar.qml" line="200" />
+        <location filename="../qml/Sidebar.qml" line="96" />
         <source>My library</source>
         <translation>Thư viện của tôi</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="201" />
+        <location filename="../qml/Sidebar.qml" line="133" />
         <source>All videos</source>
         <translation>Tất cả video</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="202" />
+        <location filename="../qml/Sidebar.qml" line="134" />
         <source>Downloading</source>
         <translation>Đang tải</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="203" />
+        <location filename="../qml/Sidebar.qml" line="135" />
         <source>Sharing</source>
         <translation>Đang chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="204" />
+        <location filename="../qml/Sidebar.qml" line="136" />
         <source>Watched</source>
         <translation>Đã xem xong</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="206" />
+        <location filename="../qml/Sidebar.qml" line="138" />
         <source>Publish</source>
         <translation>Phát hành</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="207" />
+        <location filename="../qml/Sidebar.qml" line="139" />
         <source>Share a video</source>
         <translation>Chia sẻ video</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="207" />
+        <location filename="../qml/Sidebar.qml" line="139" />
         <source>Soon</source>
         <translation>Sắp có</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="235" />
+        <location filename="../qml/Sidebar.qml" line="167" />
         <source>Restart to update</source>
         <translation>Khởi động lại để cập nhật</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="235" />
+        <location filename="../qml/Sidebar.qml" line="167" />
         <source>Update available</source>
         <translation>Có bản cập nhật</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="242" />
+        <location filename="../qml/Sidebar.qml" line="174" />
         <source>Downloading %1%</source>
         <translation>Đang tải %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="243" />
-        <location filename="../qml/Sidebar.qml" line="602" />
+        <location filename="../qml/Sidebar.qml" line="175" />
+        <location filename="../qml/Sidebar.qml" line="534" />
         <source>Version %1</source>
         <translation>Phiên bản %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="290" />
+        <location filename="../qml/Sidebar.qml" line="222" />
         <source>Storage</source>
         <translation>Lưu trữ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="294" />
+        <location filename="../qml/Sidebar.qml" line="226" />
         <source>%1 of %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="310" />
+        <location filename="../qml/Sidebar.qml" line="242" />
         <source>Limit reached · downloads paused</source>
         <translation>Đã chạm giới hạn · tạm dừng tải</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="311" />
-        <location filename="../qml/Sidebar.qml" line="467" />
-        <location filename="../qml/Sidebar.qml" line="475" />
+        <location filename="../qml/Sidebar.qml" line="243" />
+        <location filename="../qml/Sidebar.qml" line="399" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>No limit</source>
         <translation>Không giới hạn</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="312" />
+        <location filename="../qml/Sidebar.qml" line="244" />
         <source>%1 free on %2</source>
         <translation>Còn trống %1 trên %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="396" />
+        <location filename="../qml/Sidebar.qml" line="328" />
         <source>Resume sharing</source>
         <translation>Tiếp tục chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="396" />
+        <location filename="../qml/Sidebar.qml" line="328" />
         <source>Pause sharing</source>
         <translation>Tạm dừng chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="410" />
+        <location filename="../qml/Sidebar.qml" line="342" />
         <source>See the peers</source>
         <translation>Xem các peer</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="385" />
+        <location filename="../qml/Sidebar.qml" line="317" />
         <source>Speed limits</source>
         <translation>Giới hạn tốc độ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="115" />
-        <source>Paste a magnet link</source>
-        <translation>Dán liên kết magnet</translation>
+        <location filename="../qml/Sidebar.qml" line="106" />
+        <source>Add a video</source>
+        <translation>Thêm video</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="122" />
-        <source>Magnet link</source>
-        <translation>Liên kết magnet</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="132" />
-        <source>Open</source>
-        <translation>Mở</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="180" />
-        <source>Open .torrent</source>
-        <translation>Mở tệp .torrent</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="360" />
+        <location filename="../qml/Sidebar.qml" line="292" />
         <source>Sharing paused</source>
         <translation>Tạm dừng chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="360" />
+        <location filename="../qml/Sidebar.qml" line="292" />
         <source>Online</source>
         <translation>Trực tuyến</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="369" />
+        <location filename="../qml/Sidebar.qml" line="301" />
         <source>Downloads too</source>
         <translation>Cả tải xuống</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="433" />
+        <location filename="../qml/Sidebar.qml" line="365" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="441" />
+        <location filename="../qml/Sidebar.qml" line="373" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 đang gửi · %2 đang nhận</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="475" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>Off</source>
         <translation>Tắt</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="498" />
-        <location filename="../qml/Sidebar.qml" line="518" />
+        <location filename="../qml/Sidebar.qml" line="430" />
+        <location filename="../qml/Sidebar.qml" line="450" />
         <source>Others can't connect to you</source>
         <translation>Người khác không kết nối được tới bạn</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="527" />
+        <location filename="../qml/Sidebar.qml" line="459" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>Nhà mạng của bạn dùng chung một địa chỉ cho nhiều nhà (CGNAT), nên các máy trên internet không thể chủ động kết nối tới bạn.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="529" />
+        <location filename="../qml/Sidebar.qml" line="461" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>Router của bạn chưa mở cổng cho ứng dụng, nên các máy trên internet không thể chủ động kết nối tới bạn.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="530" />
+        <location filename="../qml/Sidebar.qml" line="462" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>Có thứ gì đó giữa bạn và internet đang chặn kết nối tới bạn: tường lửa, hoặc một router khác đặt trước router của bạn.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="533" />
+        <location filename="../qml/Sidebar.qml" line="465" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>Video vẫn tải về được, nhưng bạn chỉ chia sẻ với các peer do bạn tự kết nối. Khi họ đều đã có video, sẽ không có gì được tải lên.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="540" />
+        <location filename="../qml/Sidebar.qml" line="472" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>Cách khắc phục: hãy xin nhà mạng một địa chỉ IP công cộng. Các peer dùng IPv6 vẫn có thể kết nối tới bạn nếu router cho phép.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="542" />
+        <location filename="../qml/Sidebar.qml" line="474" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>Cách khắc phục: bật UPnP trong cài đặt router, hoặc chuyển tiếp cổng %1 (TCP và UDP) tới máy này.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="543" />
+        <location filename="../qml/Sidebar.qml" line="475" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>Cách khắc phục: cho phép ứng dụng trong tường lửa, hoặc chuyển tiếp cổng %1 (TCP và UDP) tới máy này.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="548" />
+        <location filename="../qml/Sidebar.qml" line="480" />
         <source>Got it</source>
         <translation>Đã hiểu</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="467" />
-        <location filename="../qml/Sidebar.qml" line="475" />
+        <location filename="../qml/Sidebar.qml" line="399" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>Limit</source>
         <translation>Giới hạn</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="565" />
+        <location filename="../qml/Sidebar.qml" line="497" />
         <source>Dark</source>
         <translation>Tối</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="565" />
+        <location filename="../qml/Sidebar.qml" line="497" />
         <source>Light</source>
         <translation>Sáng</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="565" />
+        <location filename="../qml/Sidebar.qml" line="497" />
         <source>Match system</source>
         <translation>Theo hệ thống</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="573" />
+        <location filename="../qml/Sidebar.qml" line="505" />
         <source>Language</source>
         <translation>Ngôn ngữ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="602" />
-        <location filename="../qml/Sidebar.qml" line="603" />
+        <location filename="../qml/Sidebar.qml" line="534" />
+        <location filename="../qml/Sidebar.qml" line="535" />
         <source>Updates</source>
         <translation>Cập nhật</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="609" />
+        <location filename="../qml/Sidebar.qml" line="541" />
         <source>About</source>
         <translation>Giới thiệu</translation>
     </message>

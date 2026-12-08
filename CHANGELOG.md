@@ -11,9 +11,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   title. While everything is paused, the play button on a card starts that video only; the others stay paused.
 
 ### Changed
-- **Add a video from the sidebar**: the magnet field and **Open .torrent** moved from the top of the library into
-  the sidebar, under the logo, so the videos get the room. The arrow opens what you typed, or what you copied when
-  the field is empty; Ctrl+V and dropping a .torrent file still work anywhere.
+- **Add a video with the + next to My library**: the magnet field and **Open .torrent** moved from the top of the
+  library into a panel that slides open under the + in the sidebar (the + turns into ×), so the videos get the room.
+  A magnet link you copied is filled in when it opens; the arrow opens what you typed, or what you copied when the
+  field is empty. Ctrl+V and dropping a .torrent file still work anywhere.
 
 ### Fixed
 - **The sidebar scrolls when the window is short.** At the smallest window size its last cards ran off the bottom.

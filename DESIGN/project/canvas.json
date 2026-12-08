@@ -704,6 +704,14 @@
    "h": 800,
    "title": "01g Online card · everything paused (round play button, amber frame) · dark",
    "is_interactive": true
+  },
+  "MainAddDark.dc.html": {
+   "x": 38160,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "01h Add a video · the + by My library slides a panel open (magnet field, Open .torrent) · dark",
+   "is_interactive": true
   }
  },
  "order": [
@@ -787,7 +795,8 @@
   "PeersTrackers.dc.html",
   "PeersEmpty.dc.html",
   "MainReach.dc.html",
-  "MainPausedDark.dc.html"
+  "MainPausedDark.dc.html",
+  "MainAddDark.dc.html"
  ],
  "notes": {
   "rowL": {

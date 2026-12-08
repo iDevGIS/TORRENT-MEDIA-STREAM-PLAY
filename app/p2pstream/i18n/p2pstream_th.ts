@@ -122,6 +122,29 @@
     </message>
 </context>
 <context>
+    <name>AddVideoPanel</name>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="71" />
+        <source>Paste a magnet link</source>
+        <translation>วางลิงก์ magnet</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="77" />
+        <source>Magnet link</source>
+        <translation>ลิงก์ magnet</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="88" />
+        <source>Open</source>
+        <translation>เปิด</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="136" />
+        <source>Open .torrent</source>
+        <translation>เปิดไฟล์ .torrent</translation>
+    </message>
+</context>
+<context>
     <name>AudioMeter</name>
     <message>
         <location filename="../qml/AudioMeter.qml" line="297" />
@@ -2094,243 +2117,228 @@
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../qml/Sidebar.qml" line="200" />
+        <location filename="../qml/Sidebar.qml" line="96" />
         <source>My library</source>
         <translation>คลังของฉัน</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="201" />
+        <location filename="../qml/Sidebar.qml" line="133" />
         <source>All videos</source>
         <translation>วิดีโอทั้งหมด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="202" />
+        <location filename="../qml/Sidebar.qml" line="134" />
         <source>Downloading</source>
         <translation>กำลังโหลด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="203" />
+        <location filename="../qml/Sidebar.qml" line="135" />
         <source>Sharing</source>
         <translation>แชร์อยู่</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="204" />
+        <location filename="../qml/Sidebar.qml" line="136" />
         <source>Watched</source>
         <translation>ดูจบแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="206" />
+        <location filename="../qml/Sidebar.qml" line="138" />
         <source>Publish</source>
         <translation>เผยแพร่</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="207" />
+        <location filename="../qml/Sidebar.qml" line="139" />
         <source>Share a video</source>
         <translation>แชร์วิดีโอ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="207" />
+        <location filename="../qml/Sidebar.qml" line="139" />
         <source>Soon</source>
         <translation>เร็ว ๆ นี้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="235" />
+        <location filename="../qml/Sidebar.qml" line="167" />
         <source>Restart to update</source>
         <translation>รีสตาร์ตเพื่ออัปเดต</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="235" />
+        <location filename="../qml/Sidebar.qml" line="167" />
         <source>Update available</source>
         <translation>มีอัปเดตใหม่</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="242" />
+        <location filename="../qml/Sidebar.qml" line="174" />
         <source>Downloading %1%</source>
         <translation>กำลังโหลด %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="243" />
-        <location filename="../qml/Sidebar.qml" line="602" />
+        <location filename="../qml/Sidebar.qml" line="175" />
+        <location filename="../qml/Sidebar.qml" line="534" />
         <source>Version %1</source>
         <translation>เวอร์ชัน %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="290" />
+        <location filename="../qml/Sidebar.qml" line="222" />
         <source>Storage</source>
         <translation>พื้นที่จัดเก็บ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="294" />
+        <location filename="../qml/Sidebar.qml" line="226" />
         <source>%1 of %2</source>
         <translation>%1 จาก %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="310" />
+        <location filename="../qml/Sidebar.qml" line="242" />
         <source>Limit reached · downloads paused</source>
         <translation>ถึงขีดจำกัด · หยุดดาวน์โหลดชั่วคราว</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="311" />
-        <location filename="../qml/Sidebar.qml" line="467" />
-        <location filename="../qml/Sidebar.qml" line="475" />
+        <location filename="../qml/Sidebar.qml" line="243" />
+        <location filename="../qml/Sidebar.qml" line="399" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>No limit</source>
         <translation>ไม่จำกัด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="312" />
+        <location filename="../qml/Sidebar.qml" line="244" />
         <source>%1 free on %2</source>
         <translation>ว่าง %1 ในไดรฟ์ %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="396" />
+        <location filename="../qml/Sidebar.qml" line="328" />
         <source>Resume sharing</source>
         <translation>แชร์ต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="396" />
+        <location filename="../qml/Sidebar.qml" line="328" />
         <source>Pause sharing</source>
         <translation>หยุดแชร์ชั่วคราว</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="410" />
+        <location filename="../qml/Sidebar.qml" line="342" />
         <source>See the peers</source>
         <translation>ดูเครื่องที่เชื่อมต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="385" />
+        <location filename="../qml/Sidebar.qml" line="317" />
         <source>Speed limits</source>
         <translation>จำกัดความเร็ว</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="115" />
-        <source>Paste a magnet link</source>
-        <translation>วางลิงก์ magnet</translation>
+        <location filename="../qml/Sidebar.qml" line="106" />
+        <source>Add a video</source>
+        <translation>เพิ่มวิดีโอ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="122" />
-        <source>Magnet link</source>
-        <translation>ลิงก์ magnet</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="132" />
-        <source>Open</source>
-        <translation>เปิด</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="180" />
-        <source>Open .torrent</source>
-        <translation>เปิดไฟล์ .torrent</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="360" />
+        <location filename="../qml/Sidebar.qml" line="292" />
         <source>Sharing paused</source>
         <translation>หยุดแชร์ไว้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="360" />
+        <location filename="../qml/Sidebar.qml" line="292" />
         <source>Online</source>
         <translation>ออนไลน์</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="369" />
+        <location filename="../qml/Sidebar.qml" line="301" />
         <source>Downloads too</source>
         <translation>ดาวน์โหลดด้วย</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="433" />
+        <location filename="../qml/Sidebar.qml" line="365" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n เครื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="441" />
+        <location filename="../qml/Sidebar.qml" line="373" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 ส่งให้เรา · %2 รับจากเรา</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="475" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>Off</source>
         <translation>ปิด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="498" />
-        <location filename="../qml/Sidebar.qml" line="518" />
+        <location filename="../qml/Sidebar.qml" line="430" />
+        <location filename="../qml/Sidebar.qml" line="450" />
         <source>Others can't connect to you</source>
         <translation>คนอื่นต่อเข้ามาหาคุณไม่ได้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="527" />
+        <location filename="../qml/Sidebar.qml" line="459" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>ผู้ให้บริการอินเทอร์เน็ตของคุณใช้ IP เดียวร่วมกันหลายบ้าน (CGNAT) เครื่องอื่นบนอินเทอร์เน็ตจึงเริ่มเชื่อมต่อเข้ามาหาคุณไม่ได้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="529" />
+        <location filename="../qml/Sidebar.qml" line="461" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>เราเตอร์ไม่ได้เปิดพอร์ตให้แอป เครื่องอื่นบนอินเทอร์เน็ตจึงเริ่มเชื่อมต่อเข้ามาหาคุณไม่ได้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="530" />
+        <location filename="../qml/Sidebar.qml" line="462" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>มีบางอย่างระหว่างคุณกับอินเทอร์เน็ตปฏิเสธการเชื่อมต่อที่เข้ามา เช่น ไฟร์วอลล์ หรือเราเตอร์อีกตัวที่อยู่หน้าเราเตอร์ของคุณ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="533" />
+        <location filename="../qml/Sidebar.qml" line="465" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>วิดีโอยังโหลดได้ปกติ แต่คุณจะแชร์ได้เฉพาะกับเครื่องที่คุณต่อไปหาเอง ถ้าเครื่องเหล่านั้นมีวิดีโอครบแล้ว ก็จะไม่มีอะไรถูกส่งออกไป</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="540" />
+        <location filename="../qml/Sidebar.qml" line="472" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>วิธีแก้: ขอ public IP จากผู้ให้บริการอินเทอร์เน็ต ส่วนเครื่องที่ใช้ IPv6 ยังต่อเข้ามาหาคุณได้ ถ้าเราเตอร์ยอมให้ผ่าน</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="542" />
+        <location filename="../qml/Sidebar.qml" line="474" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>วิธีแก้: เปิด UPnP ในการตั้งค่าเราเตอร์ หรือ forward พอร์ต %1 (TCP และ UDP) มาที่เครื่องนี้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="543" />
+        <location filename="../qml/Sidebar.qml" line="475" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>วิธีแก้: อนุญาตแอปในไฟร์วอลล์ หรือ forward พอร์ต %1 (TCP และ UDP) มาที่เครื่องนี้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="548" />
+        <location filename="../qml/Sidebar.qml" line="480" />
         <source>Got it</source>
         <translation>เข้าใจแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="467" />
-        <location filename="../qml/Sidebar.qml" line="475" />
+        <location filename="../qml/Sidebar.qml" line="399" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>Limit</source>
         <translation>จำกัด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="565" />
+        <location filename="../qml/Sidebar.qml" line="497" />
         <source>Dark</source>
         <translation>มืด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="565" />
+        <location filename="../qml/Sidebar.qml" line="497" />
         <source>Light</source>
         <translation>สว่าง</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="565" />
+        <location filename="../qml/Sidebar.qml" line="497" />
         <source>Match system</source>
         <translation>ตามเครื่อง</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="573" />
+        <location filename="../qml/Sidebar.qml" line="505" />
         <source>Language</source>
         <translation>ภาษา</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="602" />
-        <location filename="../qml/Sidebar.qml" line="603" />
+        <location filename="../qml/Sidebar.qml" line="534" />
+        <location filename="../qml/Sidebar.qml" line="535" />
         <source>Updates</source>
         <translation>อัปเดต</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="609" />
+        <location filename="../qml/Sidebar.qml" line="541" />
         <source>About</source>
         <translation>เกี่ยวกับ</translation>
     </message>

@@ -122,6 +122,29 @@
     </message>
 </context>
 <context>
+    <name>AddVideoPanel</name>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="71" />
+        <source>Paste a magnet link</source>
+        <translation>magnet リンクを貼り付け</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="77" />
+        <source>Magnet link</source>
+        <translation>magnet リンク</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="88" />
+        <source>Open</source>
+        <translation>開く</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="136" />
+        <source>Open .torrent</source>
+        <translation>.torrent を開く</translation>
+    </message>
+</context>
+<context>
     <name>AudioMeter</name>
     <message>
         <location filename="../qml/AudioMeter.qml" line="297" />
@@ -2094,243 +2117,228 @@
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../qml/Sidebar.qml" line="200" />
+        <location filename="../qml/Sidebar.qml" line="96" />
         <source>My library</source>
         <translation>マイライブラリ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="201" />
+        <location filename="../qml/Sidebar.qml" line="133" />
         <source>All videos</source>
         <translation>すべての動画</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="202" />
+        <location filename="../qml/Sidebar.qml" line="134" />
         <source>Downloading</source>
         <translation>ダウンロード中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="203" />
+        <location filename="../qml/Sidebar.qml" line="135" />
         <source>Sharing</source>
         <translation>共有中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="204" />
+        <location filename="../qml/Sidebar.qml" line="136" />
         <source>Watched</source>
         <translation>視聴済み</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="206" />
+        <location filename="../qml/Sidebar.qml" line="138" />
         <source>Publish</source>
         <translation>公開</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="207" />
+        <location filename="../qml/Sidebar.qml" line="139" />
         <source>Share a video</source>
         <translation>動画を共有</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="207" />
+        <location filename="../qml/Sidebar.qml" line="139" />
         <source>Soon</source>
         <translation>近日公開</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="235" />
+        <location filename="../qml/Sidebar.qml" line="167" />
         <source>Restart to update</source>
         <translation>再起動してアップデート</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="235" />
+        <location filename="../qml/Sidebar.qml" line="167" />
         <source>Update available</source>
         <translation>アップデートがあります</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="242" />
+        <location filename="../qml/Sidebar.qml" line="174" />
         <source>Downloading %1%</source>
         <translation>ダウンロード中 %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="243" />
-        <location filename="../qml/Sidebar.qml" line="602" />
+        <location filename="../qml/Sidebar.qml" line="175" />
+        <location filename="../qml/Sidebar.qml" line="534" />
         <source>Version %1</source>
         <translation>バージョン %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="290" />
+        <location filename="../qml/Sidebar.qml" line="222" />
         <source>Storage</source>
         <translation>保存先</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="294" />
+        <location filename="../qml/Sidebar.qml" line="226" />
         <source>%1 of %2</source>
         <translation>%2 中 %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="310" />
+        <location filename="../qml/Sidebar.qml" line="242" />
         <source>Limit reached · downloads paused</source>
         <translation>上限に達しました · ダウンロード一時停止</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="311" />
-        <location filename="../qml/Sidebar.qml" line="467" />
-        <location filename="../qml/Sidebar.qml" line="475" />
+        <location filename="../qml/Sidebar.qml" line="243" />
+        <location filename="../qml/Sidebar.qml" line="399" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>No limit</source>
         <translation>上限なし</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="312" />
+        <location filename="../qml/Sidebar.qml" line="244" />
         <source>%1 free on %2</source>
         <translation>%2 の空き %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="396" />
+        <location filename="../qml/Sidebar.qml" line="328" />
         <source>Resume sharing</source>
         <translation>共有を再開</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="396" />
+        <location filename="../qml/Sidebar.qml" line="328" />
         <source>Pause sharing</source>
         <translation>共有を一時停止</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="410" />
+        <location filename="../qml/Sidebar.qml" line="342" />
         <source>See the peers</source>
         <translation>ピアを見る</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="385" />
+        <location filename="../qml/Sidebar.qml" line="317" />
         <source>Speed limits</source>
         <translation>速度制限</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="115" />
-        <source>Paste a magnet link</source>
-        <translation>magnet リンクを貼り付け</translation>
+        <location filename="../qml/Sidebar.qml" line="106" />
+        <source>Add a video</source>
+        <translation>動画を追加</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="122" />
-        <source>Magnet link</source>
-        <translation>magnet リンク</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="132" />
-        <source>Open</source>
-        <translation>開く</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="180" />
-        <source>Open .torrent</source>
-        <translation>.torrent を開く</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="360" />
+        <location filename="../qml/Sidebar.qml" line="292" />
         <source>Sharing paused</source>
         <translation>共有を一時停止中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="360" />
+        <location filename="../qml/Sidebar.qml" line="292" />
         <source>Online</source>
         <translation>オンライン</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="369" />
+        <location filename="../qml/Sidebar.qml" line="301" />
         <source>Downloads too</source>
         <translation>ダウンロードも</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="433" />
+        <location filename="../qml/Sidebar.qml" line="365" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n ピア</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="441" />
+        <location filename="../qml/Sidebar.qml" line="373" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 送信中 · %2 受信中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="475" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>Off</source>
         <translation>オフ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="498" />
-        <location filename="../qml/Sidebar.qml" line="518" />
+        <location filename="../qml/Sidebar.qml" line="430" />
+        <location filename="../qml/Sidebar.qml" line="450" />
         <source>Others can't connect to you</source>
         <translation>他の人があなたに接続できません</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="527" />
+        <location filename="../qml/Sidebar.qml" line="459" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>インターネットプロバイダーが 1 つのアドレスを複数の家庭で共有している (CGNAT) ため、インターネット上のコンピューターからあなたへ接続を始められません。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="529" />
+        <location filename="../qml/Sidebar.qml" line="461" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>ルーターがアプリ用のポートを開いていないため、インターネット上のコンピューターからあなたへ接続を始められません。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="530" />
+        <location filename="../qml/Sidebar.qml" line="462" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>あなたとインターネットの間にある何か (ファイアウォールや、手前にあるもう 1 台のルーター) が、あなたへの接続を拒否しています。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="533" />
+        <location filename="../qml/Sidebar.qml" line="465" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>動画のダウンロードはできますが、共有できるのは自分から接続したピアだけです。その全員が動画をすでに持っていると、何も送信されません。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="540" />
+        <location filename="../qml/Sidebar.qml" line="472" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>解決するには、プロバイダーにグローバル (パブリック) IP アドレスを申し込んでください。ルーターが許可していれば、IPv6 のピアは接続できます。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="542" />
+        <location filename="../qml/Sidebar.qml" line="474" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>解決するには、ルーターの設定で UPnP をオンにするか、ポート %1 (TCP と UDP) をこのコンピューターに転送してください。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="543" />
+        <location filename="../qml/Sidebar.qml" line="475" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>解決するには、ファイアウォールでアプリを許可するか、ポート %1 (TCP と UDP) をこのコンピューターに転送してください。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="548" />
+        <location filename="../qml/Sidebar.qml" line="480" />
         <source>Got it</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="467" />
-        <location filename="../qml/Sidebar.qml" line="475" />
+        <location filename="../qml/Sidebar.qml" line="399" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>Limit</source>
         <translation>制限</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="565" />
+        <location filename="../qml/Sidebar.qml" line="497" />
         <source>Dark</source>
         <translation>ダーク</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="565" />
+        <location filename="../qml/Sidebar.qml" line="497" />
         <source>Light</source>
         <translation>ライト</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="565" />
+        <location filename="../qml/Sidebar.qml" line="497" />
         <source>Match system</source>
         <translation>システムに合わせる</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="573" />
+        <location filename="../qml/Sidebar.qml" line="505" />
         <source>Language</source>
         <translation>言語</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="602" />
-        <location filename="../qml/Sidebar.qml" line="603" />
+        <location filename="../qml/Sidebar.qml" line="534" />
+        <location filename="../qml/Sidebar.qml" line="535" />
         <source>Updates</source>
         <translation>アップデート</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="609" />
+        <location filename="../qml/Sidebar.qml" line="541" />
         <source>About</source>
         <translation>このアプリについて</translation>
     </message>

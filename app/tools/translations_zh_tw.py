@@ -46,6 +46,7 @@ ZH_TW = {
     'Light': '淺色',
     'Match system': '跟隨系統',
     'Language': '語言',
+    'Add a video': '新增影片',
     'Paste a magnet link': '貼上 magnet 連結',
     'Magnet link': 'magnet 連結',
     'Open': '開啟',

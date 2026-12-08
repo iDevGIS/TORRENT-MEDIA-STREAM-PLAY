@@ -19,11 +19,7 @@ Item {
     signal openTorrentFile()             // the "Open .torrent" link under the magnet field (Main's file dialog)
     property var errorText: (code) => code   // Main gives the library page's wording for openSource's codes
 
-    function submitMagnet() {
-        const err = backend.openSource(magnetField.text)
-        if (err) addError.text = page.errorText(err)
-        else { magnetField.text = ""; addError.text = ""; magnetField.focus = false }
-    }
+    function openAdd() { addPanel.open = !addPanel.open }
 
     function inFilter(l, f) {
         if (f === "downloading") return ["metadata", "checking", "downloading", "full", "moving"].indexOf(l.state) >= 0
@@ -65,7 +61,7 @@ Item {
                 RowLayout {
                     spacing: 12
                     Layout.fillWidth: true
-                    Layout.bottomMargin: 16
+                    Layout.bottomMargin: 20
                     Layout.leftMargin: 4
                     Image {
                         // the app icon itself (same file as the window / tray / .exe icon)
@@ -90,114 +86,50 @@ Item {
                     }
                 }
 
-                // Add a video (was a bar over the library; here the list gets the room): a magnet field whose arrow
-                // opens what is typed, or what is on the clipboard when it is empty; .torrent files under it, Ctrl+V
-                // works anywhere, and a .torrent can be dropped anywhere in the window (Main)
-                Rectangle {
-                    id: addField
-                    objectName: "addMagnet"
+                // "My library" with its + : add a video (a magnet link or a .torrent file) in a panel that slides open below
+                Item {
                     Layout.fillWidth: true
-                    implicitHeight: 40
-                    radius: 12
-                    color: magnetField.activeFocus ? Theme.card : Qt.alpha(Theme.accent, addHover.hovered ? 0.12 : 0.08)
-                    border.width: magnetField.activeFocus ? 2 : 1
-                    border.color: addError.text ? Theme.err : magnetField.activeFocus ? Theme.accent : Qt.alpha(Theme.accent, 0.35)
-                    Behavior on color { ColorAnimation { duration: 120 } }
-                    HoverHandler { id: addHover; cursorShape: Qt.IBeamCursor }
-                    Icon {
-                        id: linkIcon
-                        anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
-                        name: "link"; size: 15; color: magnetField.activeFocus ? Theme.link : Theme.dim
-                    }
-                    TextField {
-                        id: magnetField
-                        anchors { left: linkIcon.right; leftMargin: 6; right: goBtn.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
-                        placeholderText: qsTr("Paste a magnet link")
-                        placeholderTextColor: Theme.dim
-                        color: Theme.text
-                        font.family: Theme.font; font.pixelSize: 13
-                        background: Item {}
-                        selectByMouse: true
-                        leftPadding: 2; rightPadding: 2
-                        Accessible.name: qsTr("Magnet link")
-                        onAccepted: page.submitMagnet()
-                        onTextChanged: addError.text = ""
+                    Layout.bottomMargin: 4
+                    implicitHeight: 26
+                    Text {
+                        anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
+                        text: qsTr("My library")
+                        font.family: Theme.font; font.pixelSize: 11; font.weight: Font.DemiBold; font.letterSpacing: 0.4
+                        color: Theme.faint
                     }
                     AbstractButton {
-                        id: goBtn
-                        objectName: "addMagnetGo"
-                        anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter }
-                        implicitWidth: 30; implicitHeight: 30
+                        id: addBtn
+                        objectName: "addVideoButton"
+                        anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                        implicitWidth: 26; implicitHeight: 26
                         hoverEnabled: true
-                        Accessible.name: qsTr("Open")
-                        onClicked: {
-                            if (!magnetField.text) magnetField.text = backend.clipboardText().trim()
-                            page.submitMagnet()
-                        }
+                        Accessible.name: qsTr("Add a video")
+                        onClicked: page.openAdd()
                         HoverHandler { cursorShape: Qt.PointingHandCursor }
                         background: Rectangle {
-                            radius: 9
-                            gradient: Gradient {
-                                GradientStop { position: 0; color: goBtn.hovered ? Theme.primaryHover : Theme.primaryTop }
-                                GradientStop { position: 1; color: goBtn.hovered ? Theme.primaryHover : Theme.primaryBottom }
-                            }
-                            scale: goBtn.pressed ? 0.92 : 1
-                            Behavior on scale { NumberAnimation { duration: 90 } }
+                            radius: 8
+                            color: addPanel.open || addBtn.pressed ? Theme.primary
+                                 : addBtn.hovered ? Qt.alpha(Theme.accent, 0.22) : Qt.alpha(Theme.accent, 0.12)
+                            Behavior on color { ColorAnimation { duration: 120 } }
                         }
-                        contentItem: Item { Icon { anchors.centerIn: parent; name: "arrow"; size: 15; stroke: 2.2; color: "white" } }
-                    }
-                }
-                Text {
-                    id: addError
-                    objectName: "addMagnetError"
-                    Layout.fillWidth: true
-                    Layout.leftMargin: 4
-                    visible: text.length > 0
-                    wrapMode: Text.Wrap
-                    font.family: Theme.font; font.pixelSize: 11; color: Theme.err
-                }
-                RowLayout {
-                    Layout.fillWidth: true
-                    Layout.bottomMargin: 14
-                    spacing: 6
-                    AbstractButton {
-                        id: fileBtn
-                        objectName: "addTorrentFile"
-                        implicitHeight: 28
-                        implicitWidth: fileRow.implicitWidth + 16
-                        hoverEnabled: true
-                        onClicked: page.openTorrentFile()
-                        HoverHandler { cursorShape: Qt.PointingHandCursor }
-                        background: Rectangle { radius: 8; color: fileBtn.hovered ? Theme.hover : "transparent" }
                         contentItem: Item {
-                            Row {
-                                id: fileRow
+                            Icon {
                                 anchors.centerIn: parent
-                                spacing: 6
-                                Icon { anchors.verticalCenter: parent.verticalCenter; name: "file"; size: 14; color: fileBtn.hovered ? Theme.link : Theme.dim }
-                                Text {
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: qsTr("Open .torrent")
-                                    font.family: Theme.font; font.pixelSize: 12; font.weight: Font.Medium
-                                    color: fileBtn.hovered ? Theme.link : Theme.dim
-                                }
+                                name: "plus"; size: 15; stroke: 2.4
+                                color: addPanel.open || addBtn.pressed ? "white" : Theme.link
+                                rotation: addPanel.open ? 45 : 0          // + turns into x while the panel is open
+                                Behavior on rotation { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
                             }
                         }
                     }
-                    Item { Layout.fillWidth: true }
-                    Rectangle {           // the shortcut: paste anywhere
-                        implicitWidth: keyText.implicitWidth + 10; implicitHeight: 20; radius: 5
-                        color: "transparent"; border.color: Theme.line
-                        Text {
-                            id: keyText
-                            anchors.centerIn: parent
-                            text: Qt.platform.os === "osx" ? "⌘V" : "Ctrl+V"
-                            font.family: Theme.mono; font.pixelSize: 10; color: Theme.faint
-                        }
-                    }
                 }
-
-                SectionLabel { text: qsTr("My library") }
+                AddVideoPanel {
+                    id: addPanel
+                    objectName: "addVideoPanel"
+                    Layout.fillWidth: true
+                    errorText: page.errorText
+                    onOpenTorrentFile: page.openTorrentFile()
+                }
                 NavItem { iconName: "library"; text: qsTr("All videos"); count: page.count("all"); active: page.current &&  page.filter === "all"; onClicked: page.navigate("all") }
                 NavItem { iconName: "down"; text: qsTr("Downloading"); count: page.count("downloading"); active: page.current &&  page.filter === "downloading"; onClicked: page.navigate("downloading") }
                 NavItem { iconName: "share"; text: qsTr("Sharing"); count: page.count("sharing"); active: page.current &&  page.filter === "sharing"; onClicked: page.navigate("sharing") }

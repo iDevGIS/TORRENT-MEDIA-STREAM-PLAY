@@ -98,8 +98,9 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   count the same peers. Rows sort by "sending or getting" then whole copies, never by speed (they would jump).
   **Stop / start buttons** are `PauseButton.qml` (round; `off` = solid amber play; `pulse` = the ring, Online card
   only): a video card's (`cardPauseButton`) while everything is paused runs that video only (`Library.set_paused`
-  pauses the others one by one and lifts the global pause). **Adding a video** is the sidebar's `addMagnet` field
-  (Sidebar.qml; errors via `errorText` from Main = LibraryPage's wording); the library page has no command bar.
+  pauses the others one by one and lifts the global pause). **Adding a video** is the + by "My library" (`addVideoButton`), which
+  slides `AddVideoPanel.qml` open under it (height animated, `clip`; not a popup: เฮีย chose a collapse over a pop;
+  errors via `errorText` from Main = LibraryPage's wording); the library page has no command bar.
   The sidebar is a `Flickable` (`sideScroll`): at the 620 px minimum it needs ~850 px.
   The Online card has no click of its own: its pause button (`pauseAllButton`, `backend.setAllPaused` = `ses.pause()`,
   as in the tray; per-video pauses are kept; round, 32 px; paused = solid amber play with a pulsing ring, amber
