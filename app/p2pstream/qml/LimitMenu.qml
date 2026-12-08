@@ -5,7 +5,7 @@ import QtQuick.Controls.Basic
 // Opened from the sidebar's Online card and from the player's download drawer.
 StyledMenu {
     id: menu
-    readonly property var limitSteps: [0, 512 * 1024, 1048576, 2 * 1048576, 5 * 1048576, 10 * 1048576, 20 * 1048576]
+    readonly property var limitSteps: [0, 128 * 1024, 256 * 1024, 512 * 1024, 1048576, 2 * 1048576, 5 * 1048576, 10 * 1048576, 20 * 1048576]
     function limitName(v) { return v > 0 ? Theme.rate(v) : v < 0 ? qsTr("Don’t upload (0 B/s)") : qsTr("No limit") }
 
     width: 260
@@ -13,7 +13,7 @@ StyledMenu {
     Repeater {
         model: menu.limitSteps
         StyledMenuItem {
-            implicitHeight: 32
+            implicitHeight: 26
             text: menu.limitName(modelData); tickable: true
             ticked: (backend.totals.downLimit || 0) === modelData
             onTriggered: backend.setRateLimits(modelData, backend.totals.upLimit || 0)
@@ -24,7 +24,7 @@ StyledMenu {
     Repeater {
         model: menu.limitSteps.concat([-1])
         StyledMenuItem {
-            implicitHeight: 32
+            implicitHeight: 26
             text: menu.limitName(modelData); tickable: true
             ticked: (backend.totals.upLimit || 0) === modelData
             onTriggered: backend.setRateLimits(backend.totals.downLimit || 0, modelData)
@@ -32,14 +32,14 @@ StyledMenu {
     }
     Text {
         width: 248
-        leftPadding: 10; rightPadding: 10; topPadding: 6; bottomPadding: 8
+        leftPadding: 10; rightPadding: 10; topPadding: 4; bottomPadding: 6
         wrapMode: Text.Wrap
         text: qsTr("Speed limits don’t apply to computers on the same local network. “Don’t upload” stops sharing with everyone.")
         font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
     }
 
     component LimitHeader: Text {
-        leftPadding: 10; topPadding: 8; bottomPadding: 4
+        leftPadding: 10; topPadding: 6; bottomPadding: 2
         font.family: Theme.font; font.pixelSize: 11; font.weight: Font.DemiBold; font.letterSpacing: 0.4
         color: Theme.faint
     }

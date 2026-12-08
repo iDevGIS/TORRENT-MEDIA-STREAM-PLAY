@@ -75,6 +75,7 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   own file with fixed step lists: a `Repeater` in a `Menu` whose model changes after it is built appends its rows at
   the end (the Upload header landed at the bottom). Each section ends in a Custom row (a `TextField` in KB/s inside the
   menu, ticked when the limit is not a step); keep the steps few, the menu must fit the 620 px minimum window.
+  The global `LimitMenu.qml` (9 steps + "Don't upload", 26 px rows) is exactly 620 px tall: a new row needs room made.
 - **Web seeds** (BEP 19; `Lesson.web_seeds`, `WebSeedPanel.qml`, `tests/test_webseed.py`, which serves files with its own
   Range server: `http.server` has no Range support). libtorrent joins web seed requests into ranges of up to
   `urlseed_max_request_bytes` (16 MB) sent in order on one connection, so the tail the player needs waited for the

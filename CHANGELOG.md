@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **128 KB/s and 256 KB/s** in the speed limits menu, for both download and upload.
+
 ## [1.17.1] - 2026-12-08
 
 ### Changed
