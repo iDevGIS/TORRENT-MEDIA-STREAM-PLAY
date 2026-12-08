@@ -1012,7 +1012,7 @@
         <translation>กำลังเชื่อมต่อ…</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPanel.qml" line="194" />
+        <location filename="../qml/PeersPanel.qml" line="195" />
         <source>Whole</source>
         <translation>ครบ</translation>
     </message>

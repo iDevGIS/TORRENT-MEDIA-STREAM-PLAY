@@ -1012,7 +1012,7 @@
         <translation>正在連線…</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPanel.qml" line="194" />
+        <location filename="../qml/PeersPanel.qml" line="195" />
         <source>Whole</source>
         <translation>完整</translation>
     </message>
