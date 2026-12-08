@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.17.1] - 2026-12-08
+
 ### Changed
 - **A new look for the Online card**: a full-width peers row (how many, who is sending and getting) that opens the
   Peers page, then two equal tiles for the download and upload speeds, each with its own limit under it; click one
@@ -672,7 +674,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.17.0...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.17.1...HEAD
+[1.17.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.17.0...v1.17.1
 [1.17.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.16.1...v1.17.0
 [1.16.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.16.0...v1.16.1
 [1.16.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.15.0...v1.16.0
