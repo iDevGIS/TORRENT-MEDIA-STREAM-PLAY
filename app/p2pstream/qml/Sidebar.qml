@@ -235,9 +235,12 @@ Item {
                             text: backend.totals.paused ? qsTr("Sharing paused") : qsTr("Online")
                             font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
                         }
-                        Text {
+                        Text {      // looks like a link: the whole card opens the Peers page
+                            objectName: "onlinePeersLink"
                             text: qsTr("%n peer(s)", "", backend.totals.peers || 0)
-                            font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
+                            font.family: Theme.font; font.pixelSize: 12
+                            font.underline: onlineHover.hovered && !speedBtn.hovered && !reachHover.hovered
+                            color: onlineHover.hovered && !speedBtn.hovered && !reachHover.hovered ? Theme.accent : Theme.dim
                             anchors.verticalCenter: parent.verticalCenter
                         }
                     }

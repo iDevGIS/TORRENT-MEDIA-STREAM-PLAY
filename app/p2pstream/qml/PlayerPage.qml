@@ -412,22 +412,49 @@ Item {
                         font.features: { "tnum": 1 }
                         TextMetrics { id: rateMetrics; font.family: Theme.font; font.pixelSize: 12; font.weight: Font.Medium; text: "888.8 KB/s" }
                     }
-                    Icon {
-                        Layout.leftMargin: 12
+                    // the peer count is its own button: it opens the Peers page on this video (the rest of the pill:
+                    // the download drawer). A button inside the button takes the click, so the pill doesn't toggle too.
+                    AbstractButton {
+                        id: peersBtn
+                        objectName: "playerPeersButton"
+                        Layout.leftMargin: 6
+                        Layout.rightMargin: -8
                         Layout.alignment: Qt.AlignVCenter
-                        name: "users"; size: 14; stroke: 2; color: Theme.dim
-                    }
-                    Text {
-                        Layout.leftMargin: 4
-                        Layout.alignment: Qt.AlignVCenter
-                        text: player.cur.peers || 0
-                        font.family: Theme.font; font.pixelSize: 12; font.weight: Font.Medium; color: Theme.dim
-                        font.features: { "tnum": 1 }
+                        hoverEnabled: true
+                        implicitHeight: 26
+                        leftPadding: 6; rightPadding: 8
+                        implicitWidth: leftPadding + peersRow.implicitWidth + rightPadding
+                        Accessible.name: qsTr("See the peers")
+                        onClicked: if (player.appWindow) player.appWindow.openPeers(backend.lessonId)
+                        background: Rectangle {
+                            radius: height / 2
+                            color: peersBtn.hovered ? Theme.accentSoft : "transparent"
+                            Behavior on color { ColorAnimation { duration: 120 } }
+                        }
+                        contentItem: Row {
+                            id: peersRow
+                            spacing: 4
+                            Icon {
+                                anchors.verticalCenter: parent.verticalCenter
+                                name: "users"; size: 14; stroke: 2; color: peersBtn.hovered ? Theme.accent : Theme.dim
+                            }
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: player.cur.peers || 0
+                                font.family: Theme.font; font.pixelSize: 12; font.weight: Font.Medium
+                                color: peersBtn.hovered ? Theme.accent : Theme.dim
+                                font.features: { "tnum": 1 }
+                            }
+                        }
+                        HoverHandler { cursorShape: Qt.PointingHandCursor }
+                        ToolTip.visible: hovered
+                        ToolTip.delay: 400
+                        ToolTip.text: qsTr("%n peer(s)", "", player.cur.peers || 0) + " · " + qsTr("See the peers")
                     }
                 }
-                ToolTip.visible: hovered
+                ToolTip.visible: hovered && !peersBtn.hovered
                 ToolTip.delay: 500
-                ToolTip.text: qsTr("%n peer(s)", "", player.cur.peers || 0)
+                ToolTip.text: qsTr("Download details")
             }
         }
     }

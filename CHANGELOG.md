@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **The peer count opens the Peers page**: in the player's status pill (on the video you are watching; the rest of
+  the pill still opens the download details), and on the Online card the count now looks like the link it is.
+
 ## [1.16.0] - 2026-12-08
 
 ### Added
