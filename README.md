@@ -107,9 +107,13 @@ a source, so the more people watch a video, the faster it reaches the next perso
 <td width="50%" valign="top"><img src="docs/screenshots/music.jpg" alt="Music visualizer"><br><b>Music visualizer.</b> Music doesn't play over a black screen: the sound is drawn live as Spectrum, Waveform, Sine wave, Ring or Terrain, in step with what you hear. Pick one at the top; the player remembers it.</td>
 <td width="50%" valign="top"><img src="docs/screenshots/tracks.jpg" alt="Album tracks"><br><b>Albums play as tracks.</b> A torrent of music starts at track 1 and goes straight on to the next one. The Tracks panel (<kbd>E</kbd>) shows each track's cover, title and artist, with a search box for long albums; only the track you play and the next one download.</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/peers.jpg" alt="Peers graph"><br><b>See your peers.</b> Click the Online card: a 3D graph of you, your videos and every peer sharing them, coloured by program, with the traffic flowing along the links. Drag to turn it, or switch to 2D, a list, or the trackers.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/world.jpg" alt="World view"><br><b>World view.</b> A live map of where your peers are (<kbd>W</kbd>): a line from you to every peer's country, comets running with the traffic, and a feed of who joins and leaves. Countries are worked out on your computer; nothing is sent.</td>
+</tr>
 </table>
 
-<sub>Videos in the screenshots: *Tears of Steel* and the *Sintel* and *Big Buck Bunny* trailers, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shared to the app over a local test swarm. The subtitle text is ours.</sub>
+<sub>Videos in the screenshots: *Tears of Steel* and the *Sintel* and *Big Buck Bunny* trailers, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shared to the app over a local test swarm. The subtitle text is ours. The peers on the Peers page are made up for the screenshots.</sub>
 
 ## How it works
 

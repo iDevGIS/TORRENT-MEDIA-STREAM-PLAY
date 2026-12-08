@@ -544,13 +544,18 @@ Item {
         if (!map) return
         const taken = []
         const block = (it) => { if (it && it.visible) { const p = it.mapToItem(w, 0, 0); taken.push([p.x - 6, p.y - 6, p.x + it.width + 6, p.y + it.height + 6]) } }
-        block(panel); block(card); block(hud); block(feedBox)
+        block(panel); block(card); block(hud); block(feedBox); block(credit); block(fitBtn)
         const hits = (r) => taken.some((b) => r[0] < b[2] && r[2] > b[0] && r[1] < b[3] && r[3] > b[1])
         // the selected country first, then you, then by peers
         const order = []
         for (let i = 0; i < labelRep.count; i++) order.push(i)
         const rank = (i) => { const m = labelList[i]; return m.code === selectedCode ? -2 : m.you ? -1 : i }
         order.sort((x, y) => rank(x) - rank(y))
+        // no name over another country's dot
+        for (const m of labelList) {
+            const q = m.you ? homePt : map.points[m.code]
+            if (q) taken.push([ox + q[0] * s - 5, oy + q[1] * s - 5, ox + q[0] * s + 5, oy + q[1] * s + 5])
+        }
         for (const i of order) {
             const it = labelRep.itemAt(i)
             if (!it) continue
@@ -566,7 +571,7 @@ Item {
                 const r = [sp[0], sp[1], sp[0] + lw, sp[1] + lh]
                 if (r[0] < 4 || r[1] < 4 || r[2] > width - 4 || r[3] > height - 4 || hits(r)) continue
                 it.x = sp[0]; it.y = sp[1]; it.visible = true
-                taken.push([r[0] - 3, r[1] - 2, r[2] + 3, r[3] + 2])
+                taken.push([r[0] - 14, r[1] - 3, r[2] + 14, r[3] + 3])      // names side by side read as one
                 placed = true
                 break
             }
@@ -947,11 +952,18 @@ Item {
     }
 
     // -- bottom right: where the places come from, and fit -----------------------------------------------------------
-    Text {
-        anchors { right: fitBtn.left; rightMargin: 12; verticalCenter: fitBtn.verticalCenter }
-        text: qsTr("IP locations: DB-IP.com · Map: Natural Earth")
-        font.family: Theme.font; font.pixelSize: 10; color: creditHover.hovered ? "#AEB5C3" : "#4C5674"
-        font.underline: creditHover.hovered
+    Rectangle {                                   // a backing, so the credit (CC BY) stays readable over the land
+        id: credit
+        anchors { right: fitBtn.left; rightMargin: 10; verticalCenter: fitBtn.verticalCenter }
+        width: creditText.implicitWidth + 16; height: creditText.implicitHeight + 8; radius: 6
+        color: Qt.rgba(0.04, 0.055, 0.11, 0.82)
+        Text {
+            id: creditText
+            anchors.centerIn: parent
+            text: qsTr("IP locations: DB-IP.com · Map: Natural Earth")
+            font.family: Theme.font; font.pixelSize: 10; color: creditHover.hovered ? "#AEB5C3" : "#6A7493"
+            font.underline: creditHover.hovered
+        }
         HoverHandler { id: creditHover; cursorShape: Qt.PointingHandCursor }
         TapHandler { onTapped: Qt.openUrlExternally("https://db-ip.com") }
     }

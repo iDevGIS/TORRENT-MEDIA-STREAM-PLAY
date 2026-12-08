@@ -14,7 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 - **Country names no longer overlap** on the World map: each one goes where it fits (under, over or beside its
-  place, clear of the panels), the countries with the most peers first.
+  place, clear of the panels and of other countries' dots, with room between names side by side), the countries
+  with the most peers first. The map's credit line has a backing, so the land never shows through it.
 
 ## [1.13.0] - 2026-12-08
 
