@@ -648,6 +648,22 @@
    "h": 800,
    "title": "02o Fullscreen with Video info: the panel starts below the title bar",
    "is_interactive": true
+  },
+  "PeersList.dc.html": {
+   "x": 32680,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "01g Peers page · list (Online card / details → Peers)",
+   "is_interactive": true
+  },
+  "Peers.dc.html": {
+   "x": 31320,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "01h Peers page · map in 3D (turn, or 2D) · dark in both themes",
+   "is_interactive": true
   }
  },
  "order": [
@@ -724,7 +740,9 @@
   "PlayerMusicDark.dc.html",
   "PlayerEffects.dc.html",
   "PlayerEffectsDark.dc.html",
-  "PlayerPip.dc.html"
+  "PlayerPip.dc.html",
+  "PeersList.dc.html",
+  "Peers.dc.html"
  ],
  "notes": {
   "rowL": {

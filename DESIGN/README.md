@@ -31,6 +31,7 @@ same file under `DESIGN/icons/`, so the viewer can show it offline. Add a line t
 |---|---|---|
 | 01 My videos | `Main.dc.html` | Sidebar, library cards with status, one field to open a video (magnet or drop a .torrent) |
 | 01b Drop a file | `MainDrop.dc.html` | Whole-window drop overlay (`dropping` prop) |
+| 01g–01h Peers page | `PeersList.dc.html` / `Peers.dc.html` | The Online card or a video's Peers tile opens it, a page like the player. List: every peer under its video. Map: you, your videos and their peers in 3D (turns; drag to turn) or 2D, coloured by program, traffic dots on the links, a legend, the selected peer's card. Generated from a small force layout like the app's |
 | 02 Player | `Player.dc.html` | Video stage + controls: play, ±10 s, next, volume/mute (boost to 200%), speed, subtitles, audio track, picture, PiP, fullscreen. The seek bar shows downloaded ranges |
 | 02b–02d menus | `PlayerSubs` / `PlayerAudio` / `PlayerSettings` | `menu` prop: subtitles (track, add .srt, size, delay, background), audio (track, boost, voice, delay), picture (aspect, snapshot, A–B, VLC) |
 | 02e Download panel | `PlayerInfo.dc.html` | `drawer` prop: %, speeds, peers, piece map, keep sharing, files |

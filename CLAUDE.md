@@ -89,12 +89,23 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   torrent then downloads from a web seed alone. **Save .torrent** (`export_torrent`): `write_torrent_file` refuses a
   hybrid torrent added by magnet ("missing piece layer hashes": its info has none), so it is written from
   `save_resume_data(save_info_dict)` params instead (they have the merkle trees once the data is in).
-- **Peers panel** (`PeersPanel.qml`, `Library.peers` / `peer_row`, `tests/test_peers.py`): `peer_info.client` is
+- **Peers page** (`PeersPage.qml` = `PeerGraph.qml` map + `PeerList.qml`, `Library.peers` / `peer_row`,
+  `tests/test_peers.py`): `peer_info.client` is
   **bytes** (decode it), the bindings leave out the `utp_socket` flag (`1 << 17`), a web seed's `ip` is only
   host:port (the row shows its URL when one seed is on that host), and a magnet's `x.pe` peers come with the
   `resume_data` source ("Link or saved list"). Half-open connections are hidden, so the panel and the Online card
   count the same peers. Rows sort by "sending or getting" then whole copies, never by speed (they would jump).
-  The card's TapHandler opens the panel unless the speed button is hovered (a parent TapHandler fires too).
+  The card's TapHandler opens the page unless the speed button is hovered (a parent TapHandler fires too).
+  The page is a Loader over everything in Main (`peersOpen`); the player keeps playing under it, so `dialogOpen`
+  includes it (HDR mode's native window would cover it) and every player `Shortcut` checks `keysOn` (Shortcuts fire
+  whatever covers them: typing K in the search paused the video, and two Esc shortcuts cancel each other).
+  **The map is 3D without QtQuick3D** (excluded from the build): a force layout in x/y/z, a perspective camera
+  (`view`: rot, yaw, pitch, `eye`), drawn on a Canvas from projected points, far to near, with depth fog. The sky
+  is a Shape under the Canvas (a full-window gradient painted per frame halved the frame rate: the Canvas paints
+  in software) and small halos are solid circles, not gradients (fill rate). The fit uses the projected size
+  (grows at once, shrinks slowly, so turning doesn't make it breathe). A peer is one node per address without
+  the port (`peerKey`), linked to every video it shares. Look sliders live in `Main.peerGraphCfg` (the session).
+  To look at it with many peers, replace `Library.peers` with fake groups in a dev script (not in the app).
   To try it: `tools/seed_lesson.py` in its own process; a second session inside the app's process never connected.
 - **Storage limit** (`Library.storage_limit`, setting `storageLimit`, 0 = no limit) counts `total_done` of every
   torrent. At the limit, downloading torrents are paused and kept in `full_paused` (state "full"); finished ones

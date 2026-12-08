@@ -92,7 +92,19 @@ ApplicationWindow {
     // Menus become windows of their own while it is on (else they open hidden under the video); a dialog as a window
     // gets a system title bar, so while one is open the player leaves HDR mode instead (PlayerPage, nativeOutput)
     readonly property int popupKind: playerLoader.item ? playerLoader.item.popupKind : Popup.Item
-    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible
+    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible || peersOpen
+
+    // Peers: a page of its own over the library or the player (the player keeps playing under it). Opened from the
+    // sidebar's Online card (every video) and the details dialog's Peers tile (that video).
+    property bool peersOpen: false
+    property string peersLesson: ""
+    property string peerView: "graph"                 // graph | list, kept for the session
+    property var peerGraphCfg: ({ mode: "3d", glow: 1, size: 1, motion: 1, spin: 0.25, labels: false })
+    function openPeers(lid) {
+        peersLesson = lid || ""
+        if (peersOpen && peersLoader.item) peersLoader.item.lessonId = peersLesson
+        peersOpen = true
+    }
 
     // The sidebar: always next to the library; next to the player when you turn it on (not in fullscreen).
     Sidebar {
@@ -100,7 +112,7 @@ ApplicationWindow {
         objectName: "sidebar"
         anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
         width: implicitWidth
-        visible: !win.inPlayer || (backend.playerSidebar && !win.isFull && !win.pipMode)
+        visible: !win.peersOpen && (!win.inPlayer || (backend.playerSidebar && !win.isFull && !win.pipMode))
         popupKind: win.popupKind
         current: !win.inPlayer
         filter: library.filter
@@ -111,12 +123,13 @@ ApplicationWindow {
         onOpenStorage: storageDialog.show()
         onOpenUpdates: updateDialog.showUpdates()
         onOpenAbout: aboutDialog.show()
+        onOpenPeers: win.openPeers("")
     }
 
     LibraryPage {
         id: library
         anchors { top: parent.top; bottom: parent.bottom; left: sidebar.right; right: parent.right }
-        visible: backend.page === "library"
+        visible: backend.page === "library" && !win.peersOpen
         onOpenTorrentFile: fileDialog.open()
     }
 
@@ -156,6 +169,19 @@ ApplicationWindow {
         }
     }
 
+    Loader {
+        id: peersLoader
+        anchors.fill: parent
+        z: 5
+        active: win.peersOpen
+        sourceComponent: PeersPage {
+            objectName: "peersPage"
+            appWindow: win
+            lessonId: win.peersLesson
+            onBack: win.peersOpen = false
+        }
+    }
+
     FileDialog {
         id: fileDialog
         title: qsTr("Open a .torrent file")
@@ -170,7 +196,7 @@ ApplicationWindow {
     DropArea {
         id: drop
         anchors.fill: parent
-        enabled: backend.page === "library"
+        enabled: backend.page === "library" && !win.peersOpen
         keys: ["text/uri-list", "text/plain"]
         onDropped: (ev) => {
             let src = ""

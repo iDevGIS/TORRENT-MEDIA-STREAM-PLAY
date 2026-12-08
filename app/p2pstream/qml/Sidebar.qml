@@ -15,6 +15,7 @@ Item {
     property int popupKind: Popup.Item      // Popup.Window while the player shows HDR video (Main.popupKind)
     signal openUpdates()
     signal openAbout()
+    signal openPeers()                   // the Online card: the Peers page (Main)
 
     function inFilter(l, f) {
         if (f === "downloading") return ["metadata", "checking", "downloading", "full", "moving"].indexOf(l.state) >= 0
@@ -197,7 +198,7 @@ Item {
                 id: onlineCard
                 objectName: "onlineCard"
                 function openLimits() { limitMenu.popup(onlineCard, 0, -limitMenu.implicitHeight - 8) }
-                function openPeers() { peersPanel.open() }
+                function openPeers() { page.openPeers() }
                 Layout.fillWidth: true
                 implicitHeight: onlineCol.implicitHeight + 28
                 radius: 14
@@ -218,13 +219,6 @@ Item {
                     Accessible.name: qsTr("Speed limits")
                     ToolTip.visible: hovered; ToolTip.delay: 400; ToolTip.text: qsTr("Speed limits")
                     onClicked: onlineCard.openLimits()
-                }
-                PeersPanel {
-                    id: peersPanel
-                    objectName: "peersPanel"
-                    popupType: page.popupKind
-                    x: onlineCard.width + 12
-                    y: onlineCard.height - height
                 }
                 Column {
                     id: onlineCol

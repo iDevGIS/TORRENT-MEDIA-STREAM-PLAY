@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **A map of your peers.** Peers is now a page of its own, like the player (Back or Esc returns, F for full
+  screen), with two views. **Map**: you in the middle, your videos around you, and every peer linked to the videos
+  it shares with you, in 3D that turns slowly (drag to turn it, right-drag to move it, scroll to zoom) or laid flat
+  in 2D. Colour is the program a peer runs (click one in the legend to hide it), size is its speed, and dots run
+  along the links: violet toward you, green from you. Click a peer for its card: each video it shares with you, how
+  much it has, how you are connected, what went each way. A gear sets the glow, the size, the dots and the turn.
+  **List**: every peer with what it got and sent since connecting; click a row to find it on the map. A search box
+  finds an address, a program or a video in both. The video keeps playing under the page.
+
 ## [1.9.1] - 2026-12-08
 
 ### Added

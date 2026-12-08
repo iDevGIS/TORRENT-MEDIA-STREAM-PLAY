@@ -147,7 +147,7 @@ Dialog {
                 objectName: "peersStat"
                 iconName: "users"; label: qsTr("Peers"); value: dlg.lesson ? dlg.lesson.peers + "" : ""
                 hint: qsTr("See the peers")
-                onTapped: { peerPanel.lessonId = dlg.lessonId; peerPanel.open() }
+                onTapped: { const lid = dlg.lessonId; dlg.close(); ApplicationWindow.window.openPeers(lid) }   // the Peers page
             }
             Stat { iconName: "share"; label: qsTr("Shared with others"); value: dlg.lesson ? Theme.bytes(dlg.lesson.uploaded) : "" }
             Stat { iconName: "file"; label: qsTr("Size"); value: dlg.lesson ? Theme.bytes(dlg.lesson.size) : "" }
@@ -429,15 +429,6 @@ Dialog {
                 }
             }
         }
-    }
-
-    // the peers of this video, from the Peers tile
-    PeersPanel {
-        id: peerPanel
-        objectName: "detailPeers"
-        parent: Overlay.overlay
-        x: (parent.width - width) / 2
-        y: (parent.height - height) / 2
     }
 
     // a number tile; one with a hint opens something when clicked

@@ -10,6 +10,8 @@ Item {
     id: player
     objectName: "player"
     property var appWindow
+    // the keys are the player's only while it is in front (not under the Peers page: Main.peersOpen)
+    readonly property bool keysOn: !(appWindow && appWindow.peersOpen)
 
     // Dev aid for screenshots (P2PSTREAM_DEV_SHOW): open one menu or the info panel.
     function devShow(what) {
@@ -2011,32 +2013,32 @@ Item {
     Timer { interval: 5000; running: player.ready; repeat: true; onTriggered: backend.savePosition(player.pos, player.dur) }
     onFullChanged: poke()
 
-    Shortcut { sequence: "Space"; enabled: !pinField.activeFocus; onActivated: { player.poke(); player.togglePlay() } }
-    Shortcut { sequence: "K"; enabled: !pinField.activeFocus; onActivated: player.togglePlay() }
-    Shortcut { sequence: "Left"; enabled: !pinField.activeFocus; onActivated: { player.poke(); player.seekBy(-10) } }
-    Shortcut { sequence: "Right"; enabled: !pinField.activeFocus; onActivated: { player.poke(); player.seekBy(10) } }
-    Shortcut { sequence: "C"; enabled: !pinField.activeFocus; onActivated: if (player.ready) player.openCast() }
-    Shortcut { sequence: "Up"; onActivated: video.volume = Math.min(200, video.volume + 5) }
-    Shortcut { sequence: "Down"; onActivated: video.volume = Math.max(0, video.volume - 5) }
-    Shortcut { sequence: "M"; onActivated: video.muted = !video.muted }
-    Shortcut { sequence: "F"; onActivated: if (!player.pip) player.toggleFull() }
-    Shortcut { sequence: "Ctrl+P"; enabled: player.ready && !player.casting; onActivated: player.togglePip() }
-    Shortcut { sequence: "Esc"; onActivated: if (player.pip) player.togglePip(); else if (player.full) player.appWindow.showNormal(); else if (player.drawer) player.drawer = false; else if (player.effectsOpen) player.effectsOpen = false; else if (player.tracksOpen) player.tracksOpen = false }
-    Shortcut { sequence: "["; onActivated: video.speed = Math.max(0.25, video.speed - 0.25) }
-    Shortcut { sequence: "]"; onActivated: video.speed = Math.min(4, video.speed + 0.25) }
-    Shortcut { sequence: "S"; onActivated: player.openMenu(subMenu, subBtn) }
-    Shortcut { sequence: "Shift+S"; onActivated: player.snapshot() }
-    Shortcut { sequence: "I"; onActivated: player.drawer = !player.drawer }
-    Shortcut { sequence: "N"; enabled: player.series && !pinField.activeFocus; onActivated: player.playEpisode(player.cur.nextEpisode) }
-    Shortcut { sequence: "P"; enabled: player.series && !pinField.activeFocus; onActivated: player.playEpisode(player.cur.prevEpisode) }
-    Shortcut { sequence: "E"; enabled: player.series && !pinField.activeFocus; onActivated: player.openEpisodes() }
-    Shortcut { sequence: "U"; onActivated: player.openPicture() }
-    Shortcut { sequence: "V"; enabled: !pinField.activeFocus; onActivated: player.videoPanel = !player.videoPanel }
-    Shortcut { sequence: "Z"; enabled: !pinField.activeFocus; onActivated: player.cycleSize() }
-    Shortcut { sequence: "H"; enabled: !pinField.activeFocus; onActivated: backend.hdrOutput = !backend.hdrOutput }
-    Shortcut { sequences: [StandardKey.Back]; onActivated: player.leave() }
-    Shortcut { sequence: "B"; enabled: !pinField.activeFocus; onActivated: backend.playerSidebar = !backend.playerSidebar }
-    Shortcut { sequence: "Ctrl+E"; onActivated: player.openEffects("sound") }
+    Shortcut { sequence: "Space"; enabled: player.keysOn && (!pinField.activeFocus); onActivated: { player.poke(); player.togglePlay() } }
+    Shortcut { sequence: "K"; enabled: player.keysOn && (!pinField.activeFocus); onActivated: player.togglePlay() }
+    Shortcut { sequence: "Left"; enabled: player.keysOn && (!pinField.activeFocus); onActivated: { player.poke(); player.seekBy(-10) } }
+    Shortcut { sequence: "Right"; enabled: player.keysOn && (!pinField.activeFocus); onActivated: { player.poke(); player.seekBy(10) } }
+    Shortcut { sequence: "C"; enabled: player.keysOn && (!pinField.activeFocus); onActivated: if (player.ready) player.openCast() }
+    Shortcut { enabled: player.keysOn; sequence: "Up"; onActivated: video.volume = Math.min(200, video.volume + 5) }
+    Shortcut { enabled: player.keysOn; sequence: "Down"; onActivated: video.volume = Math.max(0, video.volume - 5) }
+    Shortcut { enabled: player.keysOn; sequence: "M"; onActivated: video.muted = !video.muted }
+    Shortcut { enabled: player.keysOn; sequence: "F"; onActivated: if (!player.pip) player.toggleFull() }
+    Shortcut { sequence: "Ctrl+P"; enabled: player.keysOn && (player.ready && !player.casting); onActivated: player.togglePip() }
+    Shortcut { enabled: player.keysOn; sequence: "Esc"; onActivated: if (player.pip) player.togglePip(); else if (player.full) player.appWindow.showNormal(); else if (player.drawer) player.drawer = false; else if (player.effectsOpen) player.effectsOpen = false; else if (player.tracksOpen) player.tracksOpen = false }
+    Shortcut { enabled: player.keysOn; sequence: "["; onActivated: video.speed = Math.max(0.25, video.speed - 0.25) }
+    Shortcut { enabled: player.keysOn; sequence: "]"; onActivated: video.speed = Math.min(4, video.speed + 0.25) }
+    Shortcut { enabled: player.keysOn; sequence: "S"; onActivated: player.openMenu(subMenu, subBtn) }
+    Shortcut { enabled: player.keysOn; sequence: "Shift+S"; onActivated: player.snapshot() }
+    Shortcut { enabled: player.keysOn; sequence: "I"; onActivated: player.drawer = !player.drawer }
+    Shortcut { sequence: "N"; enabled: player.keysOn && (player.series && !pinField.activeFocus); onActivated: player.playEpisode(player.cur.nextEpisode) }
+    Shortcut { sequence: "P"; enabled: player.keysOn && (player.series && !pinField.activeFocus); onActivated: player.playEpisode(player.cur.prevEpisode) }
+    Shortcut { sequence: "E"; enabled: player.keysOn && (player.series && !pinField.activeFocus); onActivated: player.openEpisodes() }
+    Shortcut { enabled: player.keysOn; sequence: "U"; onActivated: player.openPicture() }
+    Shortcut { sequence: "V"; enabled: player.keysOn && (!pinField.activeFocus); onActivated: player.videoPanel = !player.videoPanel }
+    Shortcut { sequence: "Z"; enabled: player.keysOn && (!pinField.activeFocus); onActivated: player.cycleSize() }
+    Shortcut { sequence: "H"; enabled: player.keysOn && (!pinField.activeFocus); onActivated: backend.hdrOutput = !backend.hdrOutput }
+    Shortcut { enabled: player.keysOn; sequences: [StandardKey.Back]; onActivated: player.leave() }
+    Shortcut { sequence: "B"; enabled: player.keysOn && (!pinField.activeFocus); onActivated: backend.playerSidebar = !backend.playerSidebar }
+    Shortcut { enabled: player.keysOn; sequence: "Ctrl+E"; onActivated: player.openEffects("sound") }
 
     // ------------------------------------------------------------------ parts
     component CtrlButton: AbstractButton {

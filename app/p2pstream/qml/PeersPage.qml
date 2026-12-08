@@ -1,0 +1,317 @@
+import QtQuick
+import QtQuick.Controls.Basic
+import QtQuick.Layouts
+
+// Peers, as a page of its own (like the player: the whole window, Back or Esc returns): everyone we are connected
+// to, for every video that has peers or for one video (lessonId). Two views of the same data: a map of who is linked
+// to what (PeerGraph: you in the middle, your videos around you, each peer linked to the videos it shares with you,
+// the traffic flowing along the links) and a list (PeerList). Opened from the sidebar's Online card and from the
+// details dialog's Peers tile (Main.openPeers). Only what libtorrent already knows: nothing is looked up online.
+Rectangle {
+    id: page
+    color: Theme.bg
+    property var appWindow: null
+    property string lessonId: ""          // "" = every video with peers
+    property var groups: []               // backend.peers(lessonId), refreshed every second
+    property string view: appWindow ? appWindow.peerView : "graph"   // graph | list (kept for the session)
+    property string query: search.text.trim().toLowerCase()
+    readonly property int peerCount: groups.reduce((n, g) => n + g.rows.length, 0)
+    readonly property int sendingCount: groups.reduce((n, g) => n + g.sending, 0)
+    readonly property int receivingCount: groups.reduce((n, g) => n + g.receiving, 0)
+    readonly property real downTotal: groups.reduce((n, g) => n + g.rows.reduce((m, r) => m + r.down, 0), 0)
+    readonly property real upTotal: groups.reduce((n, g) => n + g.rows.reduce((m, r) => m + r.up, 0), 0)
+    readonly property string filterTitle: lessonId && groups.length ? groups[0].title : ""
+    signal back()
+
+    function refresh() { groups = backend.peers(lessonId) }
+    function setView(v) { view = v; if (appWindow) appWindow.peerView = v }
+    // a row of the list was clicked: the same peer on the map
+    function showInGraph(key) { setView("graph"); graph.select(key, true) }
+
+    // a peer is one node on the map whatever its port and however many videos it shares: its address without the port
+    function host(address) {
+        if (address.startsWith("[")) return address.slice(1, address.indexOf("]"))
+        const i = address.lastIndexOf(":")
+        return i > 0 && address.indexOf(":") === i ? address.slice(0, i) : address
+    }
+    function peerKey(r) { return r.web ? "w:" + r.address : "p:" + host(r.address) }
+
+    // -- words shared by the map and the list ---------------------------------------------------------------------
+    function sourceName(s) {
+        switch (s) {
+        case "tracker": return qsTr("Tracker")
+        case "dht": return qsTr("DHT")
+        case "pex": return qsTr("Peer exchange")
+        case "lsd": return qsTr("Local network")
+        case "resume": return qsTr("Link or saved list")
+        }
+        return s
+    }
+    function howText(r) {
+        if (r.web) return qsTr("Web seed · HTTP")
+        const parts = [r.transport === "utp" ? "uTP" : "TCP"]
+        if (r.encrypted) parts.push(qsTr("Encrypted"))
+        parts.push(r.incoming ? qsTr("They connected") : qsTr("We connected"))
+        if (r.lan) parts.push(qsTr("On your network"))
+        else if (r.sources.length) parts.push(qsTr("Found by %1").arg(r.sources.map(sourceName).join(", ")))
+        return parts.join(" · ")
+    }
+    // the program a peer runs, in a few families (the map's colours and legend). Product names stay as they are.
+    function family(r) {
+        if (r.web) return "web"
+        const c = r.client || ""
+        const l = c.toLowerCase()
+        if (l.startsWith("p2p stream play")) return "ours"
+        if (l.startsWith("qbittorrent")) return "qbit"
+        if (l.startsWith("µtorrent") || l.startsWith("utorrent") || l.startsWith("bittorrent")) return "utorrent"
+        if (l.startsWith("transmission")) return "transmission"
+        if (c.startsWith("libTorrent") || l.startsWith("rtorrent")) return "rtorrent"
+        if (l.startsWith("deluge")) return "deluge"
+        if (l.startsWith("biglybt") || l.startsWith("vuze") || l.startsWith("azureus")) return "biglybt"
+        return "other"
+    }
+    readonly property var families: ["ours", "qbit", "utorrent", "transmission", "rtorrent", "deluge", "biglybt", "web", "other"]
+    function familyName(f) {
+        switch (f) {
+        case "ours": return "P2P Stream Play"
+        case "qbit": return "qBittorrent"
+        case "utorrent": return "µTorrent / BitTorrent"
+        case "transmission": return "Transmission"
+        case "rtorrent": return "rTorrent"
+        case "deluge": return "Deluge"
+        case "biglybt": return "BiglyBT / Vuze"
+        case "web": return qsTr("Web seed")
+        }
+        return qsTr("Other programs")
+    }
+    // neon on the map's dark sky (the map is dark in both themes, like the player)
+    function familyColor(f) {
+        switch (f) {
+        case "ours": return "#FF5FA2"
+        case "qbit": return "#4FC3F7"
+        case "utorrent": return "#FFC145"
+        case "transmission": return "#FF6B6B"
+        case "rtorrent": return "#5FE3A1"
+        case "deluge": return "#7A9BFF"
+        case "biglybt": return "#C08BFF"
+        case "web": return "#3EF0DC"
+        }
+        return "#C9CED8"
+    }
+    function matches(r, title) {
+        if (!query) return true
+        return (r.address || "").toLowerCase().indexOf(query) >= 0 || (r.client || "").toLowerCase().indexOf(query) >= 0
+            || familyName(family(r)).toLowerCase().indexOf(query) >= 0 || (title || "").toLowerCase().indexOf(query) >= 0
+    }
+
+    Component.onCompleted: refresh()
+    Timer { interval: 1000; repeat: true; running: page.visible; onTriggered: page.refresh() }
+
+    function leave() {
+        if (appWindow && appWindow.isFull) appWindow.showNormal()
+        back()
+    }
+    function toggleFull() {
+        if (!appWindow) return
+        if (appWindow.isFull) appWindow.showNormal(); else appWindow.showFull()
+    }
+    Shortcut { sequence: "Esc"; onActivated: if (search.activeFocus && search.text) search.text = ""; else if (graph.selectedKey) graph.select(""); else page.leave() }
+    Shortcut { sequence: "F"; enabled: !search.activeFocus; onActivated: page.toggleFull() }
+    Shortcut { sequence: "G"; enabled: !search.activeFocus; onActivated: page.setView(page.view === "graph" ? "list" : "graph") }
+    Shortcut { sequence: "Ctrl+F"; onActivated: search.forceActiveFocus() }
+
+    // -- the bar -----------------------------------------------------------------------------------------------------
+    Rectangle {
+        id: bar
+        anchors { left: parent.left; right: parent.right; top: parent.top }
+        height: 64
+        color: Theme.bar
+        z: 2
+        Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: Theme.line }
+        RowLayout {
+            anchors { fill: parent; leftMargin: 16; rightMargin: 16 }
+            spacing: 12
+            // back: the same pill as the player's
+            Button {
+                id: backBtn
+                objectName: "peersBack"
+                implicitHeight: 36
+                leftPadding: 5; rightPadding: 15; topPadding: 0; bottomPadding: 0
+                hoverEnabled: true
+                focusPolicy: Qt.StrongFocus
+                text: qsTr("Back")
+                Accessible.name: text
+                onClicked: page.leave()
+                contentItem: Row {
+                    spacing: 9
+                    Rectangle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 26; height: 26; radius: 13
+                        color: backBtn.hovered ? Theme.accent : Qt.alpha(Theme.accent, 0.16)
+                        Behavior on color { ColorAnimation { duration: 140 } }
+                        Icon {
+                            anchors.centerIn: parent
+                            anchors.horizontalCenterOffset: backBtn.hovered ? -2 : 0
+                            Behavior on anchors.horizontalCenterOffset { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
+                            name: "back"; size: 15; stroke: 2.2
+                            color: backBtn.hovered ? "white" : Theme.accent
+                        }
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: backBtn.text
+                        font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold
+                        color: Theme.text
+                    }
+                }
+                background: Rectangle {
+                    radius: height / 2
+                    color: backBtn.down ? Qt.tint(Theme.card, Qt.alpha(Theme.accent, 0.12))
+                         : backBtn.hovered ? Qt.tint(Theme.card, Theme.hover) : Theme.card
+                    border.width: 1
+                    border.color: backBtn.hovered || backBtn.visualFocus ? Qt.alpha(Theme.accent, 0.55) : Theme.line
+                }
+            }
+            Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 26; color: Theme.line }
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 2
+                RowLayout {
+                    spacing: 10
+                    Text {
+                        text: qsTr("Peers")
+                        font.family: Theme.font; font.pixelSize: 15; font.weight: Font.DemiBold; color: Theme.text
+                    }
+                    // one video only (from its details): a chip that goes back to every video
+                    Rectangle {
+                        visible: page.lessonId !== ""
+                        implicitHeight: 22
+                        implicitWidth: chipRow.implicitWidth + 16
+                        Layout.maximumWidth: 360
+                        radius: 11
+                        color: chipHover.hovered ? Theme.accentSoft : Qt.alpha(Theme.accent, 0.12)
+                        HoverHandler { id: chipHover; cursorShape: Qt.PointingHandCursor }
+                        TapHandler { onTapped: page.lessonId = "" }
+                        ToolTip.visible: chipHover.hovered; ToolTip.delay: 500; ToolTip.text: qsTr("Show every video")
+                        Row {
+                            id: chipRow
+                            anchors.centerIn: parent
+                            spacing: 6
+                            Text {
+                                width: Math.min(implicitWidth, 300)
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: page.filterTitle
+                                font.family: Theme.font; font.pixelSize: 11; font.weight: Font.Medium; color: Theme.accent
+                                elide: Text.ElideRight
+                            }
+                            Icon { anchors.verticalCenter: parent.verticalCenter; name: "close"; size: 11; color: Theme.accent }
+                        }
+                    }
+                }
+                Text {
+                    Layout.fillWidth: true
+                    objectName: "peersSummary"
+                    text: qsTr("%n peer(s)", "", page.peerCount) + "  ·  "
+                          + qsTr("Sending to you: %1").arg(page.sendingCount) + "  ·  "
+                          + qsTr("Getting from you: %1").arg(page.receivingCount) + "  ·  "
+                          + "↓ " + Theme.rate(page.downTotal) + "  ↑ " + Theme.rate(page.upTotal)
+                    font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
+                    elide: Text.ElideRight
+                }
+            }
+            // search: dims everything else on the map, filters the list
+            TextField {
+                id: search
+                objectName: "peerSearch"
+                Layout.preferredWidth: 240
+                implicitHeight: 36
+                placeholderText: qsTr("Find an address, program or video"); placeholderTextColor: Theme.faint
+                selectByMouse: true
+                color: Theme.text
+                font.family: Theme.font; font.pixelSize: 12
+                leftPadding: 32; rightPadding: 10
+                Accessible.name: qsTr("Find a peer")
+                background: Rectangle {
+                    radius: 10; color: Theme.card; border.color: search.activeFocus ? Theme.accent : Theme.line
+                    Icon { anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter } name: "search"; size: 14; color: Theme.faint }
+                }
+                onAccepted: graph.selectFirstMatch()
+            }
+            // Graph | List
+            Rectangle {
+                implicitWidth: seg.implicitWidth + 6
+                implicitHeight: 36
+                radius: 10
+                color: Theme.card
+                border.color: Theme.line
+                Row {
+                    id: seg
+                    anchors.centerIn: parent
+                    spacing: 2
+                    Repeater {
+                        model: [{ v: "graph", icon: "graph", label: qsTr("Map") }, { v: "list", icon: "list", label: qsTr("List") }]
+                        Rectangle {
+                            id: segBtn
+                            required property var modelData
+                            readonly property bool on: page.view === modelData.v
+                            objectName: "peerView_" + modelData.v
+                            width: segRow.implicitWidth + 20; height: 30; radius: 8
+                            color: on ? Theme.accentSoft : segHover.hovered ? Theme.hover : "transparent"
+                            HoverHandler { id: segHover; cursorShape: Qt.PointingHandCursor }
+                            TapHandler { onTapped: page.setView(segBtn.modelData.v) }
+                            Row {
+                                id: segRow
+                                anchors.centerIn: parent
+                                spacing: 6
+                                Icon { anchors.verticalCenter: parent.verticalCenter; name: segBtn.modelData.icon; size: 14; color: segBtn.on ? Theme.accent : Theme.dim }
+                                Text {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: segBtn.modelData.label
+                                    font.family: Theme.font; font.pixelSize: 12; font.weight: Font.Medium
+                                    color: segBtn.on ? Theme.accent : Theme.dim
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            AppButton {
+                kind: "ghost"; compact: true; implicitWidth: 36; implicitHeight: 36
+                iconName: page.appWindow && page.appWindow.isFull ? "exitFull" : "full"; iconSize: 16
+                Accessible.name: page.appWindow && page.appWindow.isFull ? qsTr("Exit full screen") : qsTr("Full screen")
+                ToolTip.visible: hovered; ToolTip.delay: 400; ToolTip.text: Accessible.name + "  (F)"
+                onClicked: page.toggleFull()
+            }
+        }
+    }
+
+    // -- the views ---------------------------------------------------------------------------------------------------
+    PeerGraph {
+        id: graph
+        objectName: "peerGraph"
+        anchors { left: parent.left; right: parent.right; top: bar.bottom; bottom: parent.bottom }
+        visible: page.view === "graph"
+        page: page
+        cfg: page.appWindow ? page.appWindow.peerGraphCfg : null
+    }
+    PeerList {
+        id: list
+        objectName: "peerListView"
+        anchors { left: parent.left; right: parent.right; top: bar.bottom; bottom: parent.bottom }
+        visible: page.view === "list"
+        page: page
+    }
+
+    // nobody yet (both views)
+    Column {
+        anchors.centerIn: graph
+        visible: page.peerCount === 0
+        spacing: 8
+        Icon { anchors.horizontalCenter: parent.horizontalCenter; name: "users"; size: 34; color: page.view === "graph" ? "#5D6477" : Theme.faint }
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: qsTr("No one is connected right now. Peers show up here as they connect.")
+            font.family: Theme.font; font.pixelSize: 13; color: page.view === "graph" ? "#8A93A3" : Theme.faint
+        }
+    }
+}
