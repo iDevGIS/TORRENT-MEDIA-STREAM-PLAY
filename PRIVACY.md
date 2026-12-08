@@ -95,7 +95,7 @@ one-time address. It cannot be reached from other computers.
 
 - About 20 seconds after the app starts, and then once a day, it asks GitHub for the latest release
   (`https://api.github.com/repos/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/latest`). GitHub sees your IP address
-  and the app's name and version (`TORRENT-MEDIA-STREAM-PLAY/1.11.0`). Nothing about your videos or library is sent.
+  and the app's name and version (`TORRENT-MEDIA-STREAM-PLAY/1.12.0`). Nothing about your videos or library is sent.
 - Only when you choose **Update now** does it download the new Setup file from GitHub. It is checked against the size and
   SHA-256 that GitHub lists for it, then run when you choose **Restart to update**.
   [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to these requests.
