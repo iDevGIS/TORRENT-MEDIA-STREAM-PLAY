@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "p2pstream", "geo")
 LANGS = {"en": "en", "th": "th", "ja": "ja", "ko": "ko", "zh": "zh_Hans", "zh_TW": "zh_Hant_TW", "vi": "vi", "id": "id"}
 SCALE = 1000            # projected units (about -2.7..2.7 wide) kept as integers x 1000
+DOT_STEP = 12           # the land's dot grid (the World view draws land as dots), in integer units: ~3.5 px apart
 TOLERANCE = 1.2         # Douglas-Peucker, in those integer units: ~0.35 px with the whole world 1600 px wide
 # places DB-IP names that Natural Earth draws as part of another country, or not at all: a point each (lat, lon)
 POINTS = {"BQ": (12.18, -68.25), "BV": (-54.42, 3.36), "CC": (-12.16, 96.87), "CX": (-10.49, 105.62),
@@ -78,6 +79,53 @@ def simplify(pts: list[tuple[int, int]], tol: float) -> list[tuple[int, int]]:
         if p != dedup[-1]:
             dedup.append(p)
     return dedup
+
+
+def inside(rings: list[list[tuple[int, int]]], x: float, y: float) -> bool:
+    """Even-odd over every ring of a country (holes included)."""
+    hit = False
+    for r in rings:
+        j = len(r) - 1
+        for i in range(len(r)):
+            (xi, yi), (xj, yj) = r[i], r[j]
+            if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+                hit = not hit
+            j = i
+    return hit
+
+
+def land_dots(shapes: dict, boxes: dict, points: dict) -> dict:
+    """The dot grid over the land, per country: rows offset by half a step (a hex-like pattern). A country too
+    small to hold a dot gets one at its place."""
+    out = {}
+    for code, rings in shapes.items():
+        x0, y0, x1, y1 = boxes[code]
+        dots = []
+        row = int(y0 // DOT_STEP)
+        while row * DOT_STEP <= y1:
+            y = row * DOT_STEP
+            shift = DOT_STEP / 2 if row % 2 else 0
+            col = int((x0 - shift) // DOT_STEP)
+            while col * DOT_STEP + shift <= x1:
+                x = col * DOT_STEP + shift
+                if x >= x0 and inside(rings, x, y):
+                    dots += [round(x), y]
+                col += 1
+            row += 1
+        out[code] = dots or list(points[code])
+    for code, xy in points.items():
+        out.setdefault(code, list(xy))
+    return out
+
+
+def graticule() -> list[list[int]]:
+    """Meridians every 30 degrees and parallels every 30 (60 S to 60 N), as polylines."""
+    lines = []
+    for lon in range(-180, 181, 30):
+        lines.append([v for lat in range(-60, 86, 5) for v in equal_earth(lon, lat)])
+    for lat in (-60, -30, 0, 30, 60):
+        lines.append([v for lon in range(-180, 181, 5) for v in equal_earth(lon, lat)])
+    return lines
 
 
 def area(ring: list[tuple[int, int]]) -> float:
@@ -161,6 +209,8 @@ def make_world(src: str, codes: list[str]) -> dict:
     for lang, cldr in LANGS.items():
         terr = Locale.parse(cldr).territories
         names[lang] = {c: terr.get(c, c) for c in everyone}
+    dots = land_dots(shapes, boxes, points)
+    print(f"dots: {sum(len(d) // 2 for d in dots.values())}")
     print(f"world: {len(shapes)} shapes, {sum(len(r) for rs in shapes.values() for r in rs)} points, "
           f"{len(points)} places, bounds {x0},{y0} {x1},{y1}")
     return {"source": "Natural Earth 1:50m (public domain); names: Unicode CLDR",
@@ -168,6 +218,8 @@ def make_world(src: str, codes: list[str]) -> dict:
             "shapes": {c: [[v for xy in r for v in xy] for r in rs] for c, rs in sorted(shapes.items())},
             "boxes": boxes,
             "points": {c: list(xy) for c, xy in sorted(points.items())},
+            "dots": dict(sorted(dots.items())),
+            "grid": graticule(),
             "names": names}
 
 

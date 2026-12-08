@@ -3542,85 +3542,107 @@
 <context>
     <name>WorldMap</name>
     <message>
-        <location filename="../qml/WorldMap.qml" line="371" />
-        <location filename="../qml/WorldMap.qml" line="371" />
+        <location filename="../qml/WorldMap.qml" line="532" />
         <source>You</source>
         <translation>你</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="427" />
-        <location filename="../qml/WorldMap.qml" line="584" />
+        <location filename="../qml/WorldMap.qml" line="630" />
+        <location filename="../qml/WorldMap.qml" line="887" />
         <source>You are here</source>
         <translation>你在這裡</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="428" />
-        <location filename="../qml/WorldMap.qml" line="585" />
+        <location filename="../qml/WorldMap.qml" line="631" />
+        <location filename="../qml/WorldMap.qml" line="888" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n 個節點</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="455" />
+        <location filename="../qml/WorldMap.qml" line="653" />
+        <location filename="../qml/WorldMap.qml" line="765" />
         <source>Countries</source>
         <translation>國家/地區</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="509" />
+        <location filename="../qml/WorldMap.qml" line="823" />
         <source>Peers out on the internet show up here, by country.</source>
         <translation>網際網路上的節點會依國家/地區顯示在這裡。</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="518" />
+        <location filename="../qml/WorldMap.qml" line="832" />
         <source>On your network</source>
         <translation>在你的區域網路內</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="526" />
+        <location filename="../qml/WorldMap.qml" line="122" />
+        <location filename="../qml/WorldMap.qml" line="129" />
+        <location filename="../qml/WorldMap.qml" line="840" />
         <source>Place not known</source>
         <translation>位置不明</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="535" />
+        <location filename="../qml/WorldMap.qml" line="654" />
+        <source>Peers</source>
+        <translation>連線的節點</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="655" />
         <source>To you</source>
         <translation>傳給你</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="540" />
+        <location filename="../qml/WorldMap.qml" line="656" />
         <source>From you</source>
         <translation>從你傳出</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="546" />
+        <location filename="../qml/WorldMap.qml" line="706" />
+        <source>Live</source>
+        <translation>即時</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="732" />
+        <source>Joined</source>
+        <translation>加入</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="733" />
+        <source>Left</source>
+        <translation>離開</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="847" />
         <source>A line's colour is the peer's program, as on the graph · Scroll to zoom · Drag to move · Click a country · Double-click to fit</source>
         <translation>線條顏色 = 節點的程式（與關係圖相同） · 滾輪縮放 · 拖曳可移動 · 點一下看國家/地區 · 點兩下符合視窗</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="579" />
+        <location filename="../qml/WorldMap.qml" line="882" />
         <source>Close</source>
         <translation>關閉</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="584" />
+        <location filename="../qml/WorldMap.qml" line="887" />
         <source>You are here (your system's region)</source>
         <translation>你在這裡（依系統地區）</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="619" />
+        <location filename="../qml/WorldMap.qml" line="922" />
         <source>Show on the graph</source>
         <translation>在關係圖中顯示</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="639" />
+        <location filename="../qml/WorldMap.qml" line="942" />
         <source>and %n more</source>
         <translation><numerusform>還有 %n 個</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="649" />
+        <location filename="../qml/WorldMap.qml" line="952" />
         <source>IP locations: DB-IP.com · Map: Natural Earth</source>
         <translation>IP 位置：DB-IP.com · 地圖：Natural Earth</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="661" />
+        <location filename="../qml/WorldMap.qml" line="964" />
         <source>Fit to the window</source>
         <translation>符合視窗大小</translation>
     </message>

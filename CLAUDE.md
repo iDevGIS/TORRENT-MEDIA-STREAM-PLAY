@@ -117,8 +117,13 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   `country`, from `geo.country` (DB-IP Lite in `geo/ip_country.bin`, bisect on range starts, IPv6 by its top 64 bits;
   private and unknown = ""): **never look an address up online** (PRIVACY says so). You = `backend.homeCountry`
   (the `external_ip_alert` address) or the system region. Countries are one `Shape` each (`PathMultiline`,
-  `cosmeticStroke`, CurveRenderer) under one Item that is moved and scaled (pan/zoom redraw nothing); lines and dots
-  are a Canvas, labels Text items. Shapes are Natural Earth 1:50m in Equal Earth, simplified at 1.2 units (2.5 was
+  `cosmeticStroke`, CurveRenderer; outlines, land dots and the graticule come as **SVG path strings** from
+  `geo._svg`: QML making 100k+ `Qt.point`s was the slow way) under one Item that is moved and scaled (pan/zoom redraw
+  nothing). Two Canvases: `lines` (lines, peers, hotspots; repainted only on camera/data/hover change via
+  `geometry()`) and `fx` (comets, ripples, newborn lines, your pulse; every frame, additive) - ~150 fps with 70
+  peers. Labels are Text items placed by `placeLabels` (selected, you, then most peers; under/over/right/left,
+  clear of the panels, else hidden): text in a Canvas is software and overlapped. Land dots fade as you zoom
+  (they grow with the transform). Shapes are Natural Earth 1:50m in Equal Earth, simplified at 1.2 units (2.5 was
   jagged zoomed in); places too small to survive simplifying keep a point (`POINTS` for ones NE lacks). The credit
   "DB-IP.com" must stay on the view (CC BY 4.0).
   To try it: `tools/seed_lesson.py` in its own process; a second session inside the app's process never connected.

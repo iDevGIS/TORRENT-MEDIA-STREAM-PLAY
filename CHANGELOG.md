@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **The World map looks like a live network map.** The land is a grid of glowing dots with neon coasts over a
+  faint grid of meridians and parallels; comets with glowing tails run along the lines with the traffic, busy
+  peers send out ripples, and a peer that just connected gets its line shot out from you. A HUD sums up the
+  countries, peers and both speeds, and a LIVE feed lists who joins and leaves and the busiest flows.
+
+### Fixed
+- **Country names no longer overlap** on the World map: each one goes where it fits (under, over or beside its
+  place, clear of the panels), the countries with the most peers first.
+
 ## [1.13.0] - 2026-12-08
 
 ### Added

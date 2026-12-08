@@ -91,6 +91,20 @@ def world(lang: str) -> str:
         except (OSError, ValueError):
             _world = {"bounds": [-2700, -1400, 2700, 1400], "shapes": {}, "boxes": {}, "points": {}, "names": {}}
     names = _world["names"].get(lang) or _world["names"].get("en", {})
-    out = {k: v for k, v in _world.items() if k != "names"}
+    out = {k: v for k, v in _world.items() if k not in ("names", "dots", "grid")}
     out["names"] = names
+    out.update(_svg())
     return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+
+
+@functools.lru_cache(maxsize=1)
+def _svg() -> dict:
+    """The drawing as SVG path strings (Qt parses them in C++, far faster than QML making points): each country's
+    outline, its land dots (small squares) and the grid of meridians and parallels."""
+    shapes = {c: "".join("M" + " ".join(f"{r[i]} {r[i + 1]}" for i in range(0, len(r), 2)) + "Z" for r in rings)
+              for c, rings in _world.get("shapes", {}).items()}
+    h = 2                                         # half a dot, in map units (~0.6 px with the whole world in view)
+    dots = {c: "".join(f"M{d[i] - h} {d[i + 1] - h}h{2 * h}v{2 * h}h{-2 * h}z" for i in range(0, len(d), 2))
+            for c, d in _world.get("dots", {}).items()}
+    grid = "".join("M" + " ".join(f"{g[i]} {g[i + 1]}" for i in range(0, len(g), 2)) for g in _world.get("grid", []))
+    return {"outlines": shapes, "dots": dots, "grid": grid}

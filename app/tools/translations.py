@@ -972,6 +972,9 @@ T = {
     'Trackers: %1 of %2 answering': ('Tracker: ตอบ %1 จาก %2', 'トラッカー: %2 件中 %1 件が応答', '트래커: %2개 중 %1개 응답', 'Tracker：%2 个中 %1 个有回应', 'Tracker: %1/%2 phản hồi', 'Tracker: %1 dari %2 menjawab'),
     'See the trackers': ('ดู tracker', 'トラッカーを見る', '트래커 보기', '查看 Tracker', 'Xem tracker', 'Lihat tracker'),
     # --- peers: the World view ---------------------------------------------------
+    'Live': ('สด', 'ライブ', '실시간', '实时', 'Trực tiếp', 'Langsung'),
+    'Joined': ('เข้ามา', '接続', '연결됨', '加入', 'Vào', 'Masuk'),
+    'Left': ('ออกไป', '切断', '나감', '离开', 'Rời', 'Keluar'),
     'World': ('แผนที่โลก', '世界地図', '세계 지도', '世界地图', 'Bản đồ thế giới', 'Peta dunia'),
     'Countries': ('ประเทศ', '国・地域', '국가', '国家/地区', 'Quốc gia', 'Negara'),
     'Place not known': ('ไม่รู้ว่าอยู่ที่ไหน', '場所不明', '위치 알 수 없음', '位置未知', 'Không rõ vị trí', 'Lokasi tidak diketahui'),
