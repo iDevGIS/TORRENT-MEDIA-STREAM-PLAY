@@ -5,15 +5,17 @@ import QtQuick.Layouts
 // Peers, as a page of its own (like the player: the whole window, Back or Esc returns): everyone we are connected
 // to, for every video that has peers or for one video (lessonId). Two views of the same data: a map of who is linked
 // to what (PeerGraph: you in the middle, your videos around you, each peer linked to the videos it shares with you,
-// the traffic flowing along the links) and a list (PeerList). Opened from the sidebar's Online card and from the
-// details dialog's Peers tile (Main.openPeers). Only what libtorrent already knows: nothing is looked up online.
+// the traffic flowing along the links) and a list (PeerList); a third lists the trackers that find them
+// (TrackerList). Opened from the sidebar's Online card and from the details dialog's Peers tile (Main.openPeers).
+// Only what libtorrent already knows: nothing is looked up online.
 Rectangle {
     id: page
     color: Theme.bg
     property var appWindow: null
     property string lessonId: ""          // "" = every video with peers
     property var groups: []               // backend.peers(lessonId), refreshed every second
-    property string view: appWindow ? appWindow.peerView : "graph"   // graph | list (kept for the session)
+    property var trackerGroups: []        // backend.trackers(lessonId): on the Trackers view, and while nobody is here
+    property string view: appWindow ? appWindow.peerView : "graph"   // graph | list | trackers (kept for the session)
     property string query: search.text.trim().toLowerCase()
     readonly property int peerCount: groups.reduce((n, g) => n + g.rows.length, 0)
     readonly property int sendingCount: groups.reduce((n, g) => n + g.sending, 0)
@@ -21,10 +23,18 @@ Rectangle {
     readonly property real downTotal: groups.reduce((n, g) => n + g.rows.reduce((m, r) => m + r.down, 0), 0)
     readonly property real upTotal: groups.reduce((n, g) => n + g.rows.reduce((m, r) => m + r.up, 0), 0)
     readonly property string filterTitle: lessonId && groups.length ? groups[0].title : ""
+    readonly property int trackerCount: trackerGroups.reduce((n, g) => n + g.rows.length, 0)
+    readonly property int trackersWorking: trackerGroups.reduce((n, g) => n + g.rows.filter((r) => r.state === "working").length, 0)
+    readonly property int trackersFailing: trackerGroups.reduce((n, g) => n + g.rows.filter((r) => r.state === "error").length, 0)
+    readonly property bool privateOnly: trackerGroups.length > 0 && trackerGroups.every((g) => g.private)
     signal back()
 
-    function refresh() { groups = backend.peers(lessonId) }
-    function setView(v) { view = v; if (appWindow) appWindow.peerView = v }
+    function refresh() {
+        groups = backend.peers(lessonId)
+        if (view === "trackers" || peerCount === 0) trackerGroups = backend.trackers(lessonId)
+    }
+    onLessonIdChanged: refresh()
+    function setView(v) { view = v; if (appWindow) appWindow.peerView = v; refresh() }
     // a row of the list was clicked: the same peer on the map
     function showInGraph(key) { setView("graph"); graph.select(key, true) }
 
@@ -118,6 +128,7 @@ Rectangle {
     Shortcut { sequence: "Esc"; onActivated: if (search.activeFocus && search.text) search.text = ""; else if (graph.selectedKey) graph.select(""); else page.leave() }
     Shortcut { sequence: "F"; enabled: !search.activeFocus; onActivated: page.toggleFull() }
     Shortcut { sequence: "G"; enabled: !search.activeFocus; onActivated: page.setView(page.view === "graph" ? "list" : "graph") }
+    Shortcut { sequence: "T"; enabled: !search.activeFocus; onActivated: page.setView("trackers") }
     Shortcut { sequence: "Ctrl+F"; onActivated: search.forceActiveFocus() }
 
     // -- the bar -----------------------------------------------------------------------------------------------------
@@ -211,10 +222,14 @@ Rectangle {
                 Text {
                     Layout.fillWidth: true
                     objectName: "peersSummary"
-                    text: qsTr("%n peer(s)", "", page.peerCount) + "  ·  "
-                          + qsTr("Sending to you: %1").arg(page.sendingCount) + "  ·  "
-                          + qsTr("Getting from you: %1").arg(page.receivingCount) + "  ·  "
-                          + "↓ " + Theme.rate(page.downTotal) + "  ↑ " + Theme.rate(page.upTotal)
+                    text: page.view === "trackers"
+                          ? qsTr("%n tracker(s)", "", page.trackerCount) + "  ·  "
+                            + qsTr("Working: %1").arg(page.trackersWorking) + "  ·  "
+                            + qsTr("With errors: %1").arg(page.trackersFailing)
+                          : qsTr("%n peer(s)", "", page.peerCount) + "  ·  "
+                            + qsTr("Sending to you: %1").arg(page.sendingCount) + "  ·  "
+                            + qsTr("Getting from you: %1").arg(page.receivingCount) + "  ·  "
+                            + "↓ " + Theme.rate(page.downTotal) + "  ↑ " + Theme.rate(page.upTotal)
                     font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
                     elide: Text.ElideRight
                 }
@@ -237,7 +252,7 @@ Rectangle {
                 }
                 onAccepted: graph.selectFirstMatch()
             }
-            // Graph | List
+            // Map | List | Trackers
             Rectangle {
                 implicitWidth: seg.implicitWidth + 6
                 implicitHeight: 36
@@ -249,7 +264,8 @@ Rectangle {
                     anchors.centerIn: parent
                     spacing: 2
                     Repeater {
-                        model: [{ v: "graph", icon: "graph", label: qsTr("Map") }, { v: "list", icon: "list", label: qsTr("List") }]
+                        model: [{ v: "graph", icon: "graph", label: qsTr("Map"), key: "G" }, { v: "list", icon: "list", label: qsTr("List"), key: "G" },
+                                { v: "trackers", icon: "tracker", label: qsTr("Trackers"), key: "T" }]
                         Rectangle {
                             id: segBtn
                             required property var modelData
@@ -259,6 +275,7 @@ Rectangle {
                             color: on ? Theme.accentSoft : segHover.hovered ? Theme.hover : "transparent"
                             HoverHandler { id: segHover; cursorShape: Qt.PointingHandCursor }
                             TapHandler { onTapped: page.setView(segBtn.modelData.v) }
+                            ToolTip.visible: segHover.hovered; ToolTip.delay: 600; ToolTip.text: segBtn.modelData.label + "  (" + segBtn.modelData.key + ")"
                             Row {
                                 id: segRow
                                 anchors.centerIn: parent
@@ -301,17 +318,78 @@ Rectangle {
         visible: page.view === "list"
         page: page
     }
+    TrackerList {
+        id: trackerList
+        objectName: "trackerListView"
+        anchors { left: parent.left; right: parent.right; top: bar.bottom; bottom: parent.bottom }
+        visible: page.view === "trackers"
+        page: page
+    }
 
-    // nobody yet (both views)
+    // nobody yet: on the map the words sit under you (the map sends rings out from you, looking), in the list in
+    // the middle; what we are looking through, and the way to the trackers
     Column {
-        anchors.centerIn: graph
-        visible: page.peerCount === 0
-        spacing: 8
-        Icon { anchors.horizontalCenter: parent.horizontalCenter; name: "users"; size: 34; color: page.view === "graph" ? "#5D6477" : Theme.faint }
+        id: lonely
+        objectName: "peersEmpty"
+        readonly property bool onMap: page.view === "graph"
+        visible: page.peerCount === 0 && page.view !== "trackers"
+        width: Math.min(page.width - 80, 520)
+        x: onMap ? Math.max(20, Math.min(page.width - width - 20, graph.youX - width / 2)) : (page.width - width) / 2
+        y: onMap ? graph.y + graph.youY + 52 : list.y + (list.height - height) / 2
+        spacing: 6
+        Icon { visible: !lonely.onMap; anchors.horizontalCenter: parent.horizontalCenter; name: "users"; size: 34; color: Theme.faint }
+        Item { visible: !lonely.onMap; width: 1; height: 4 }
         Text {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            text: qsTr("No one is connected yet")
+            font.family: Theme.font; font.pixelSize: 15; font.weight: Font.DemiBold
+            color: lonely.onMap ? "#E4E7EF" : Theme.text
+        }
+        Text {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            text: page.trackerCount === 0 ? qsTr("Looking for peers through DHT and peer exchange.")
+                  : page.privateOnly ? qsTr("Looking for peers through %n tracker(s).", "", page.trackerCount)
+                  : qsTr("Looking for peers through %n tracker(s), DHT and peer exchange.", "", page.trackerCount)
+            font.family: Theme.font; font.pixelSize: 12; color: lonely.onMap ? "#AEB5C3" : Theme.dim
+        }
+        Text {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            text: qsTr("Peers show up here as they connect.")
+            font.family: Theme.font; font.pixelSize: 12; color: lonely.onMap ? "#7C8494" : Theme.faint
+        }
+        Item { width: 1; height: 6; visible: trackersBtn.visible }
+        // to the trackers: are they answering?
+        Rectangle {
+            id: trackersBtn
+            objectName: "peersSeeTrackers"
+            visible: page.trackerCount > 0
             anchors.horizontalCenter: parent.horizontalCenter
-            text: qsTr("No one is connected right now. Peers show up here as they connect.")
-            font.family: Theme.font; font.pixelSize: 13; color: page.view === "graph" ? "#8A93A3" : Theme.faint
+            implicitWidth: tbRow.implicitWidth + 26; implicitHeight: 32; radius: 16
+            color: tbHover.hovered ? (lonely.onMap ? Qt.rgba(1, 1, 1, 0.1) : Theme.accentSoft) : (lonely.onMap ? Qt.rgba(1, 1, 1, 0.05) : Theme.card)
+            border.color: lonely.onMap ? Qt.rgba(1, 1, 1, 0.14) : Theme.line
+            HoverHandler { id: tbHover; cursorShape: Qt.PointingHandCursor }
+            TapHandler { onTapped: page.setView("trackers") }
+            Accessible.role: Accessible.Button
+            Accessible.name: tbText.text
+            Row {
+                id: tbRow
+                anchors.centerIn: parent
+                spacing: 7
+                Icon { anchors.verticalCenter: parent.verticalCenter; name: "tracker"; size: 14; color: lonely.onMap ? "#AAB0FF" : Theme.accent }
+                Text {
+                    id: tbText
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: page.trackersWorking > 0 ? qsTr("Trackers: %1 of %2 answering").arg(page.trackersWorking).arg(page.trackerCount)
+                                                   : qsTr("See the trackers")
+                    font.family: Theme.font; font.pixelSize: 12; font.weight: Font.Medium
+                    color: lonely.onMap ? "#D5DAE3" : Theme.text
+                }
+            }
         }
     }
 }

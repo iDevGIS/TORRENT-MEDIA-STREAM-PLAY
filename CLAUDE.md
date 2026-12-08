@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 56 passed
+python -m pytest -q              # must print 58 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -113,6 +113,17 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   `Main.peerGraphCfg` holds only what was changed (the session).
   To look at it with many peers, replace `Library.peers` with fake groups in a dev script (not in the app).
   To try it: `tools/seed_lesson.py` in its own process; a second session inside the app's process never connected.
+- **Trackers** (`Library.trackers` / `tracker_row`, `TrackerList.qml`, `tests/test_trackers.py`): `h.trackers()` gives
+  **dicts** here (`t["url"]`, not `t.url`: Save .torrent crashed on any video with trackers), with `endpoints` →
+  `info_hashes` (v1 and v2 slots; a v1 torrent's v2 slot is empty with a garbage `next_announce`, skip unused ones).
+  The state needs the alerts too (`tracker_notification` in the mask; `Library.tracker_log`): `tracker_reply_alert`
+  has `num_peers`, `tracker_error_alert` has `failure_reason()` (the tracker's words) or `error.message()`, and
+  `tracker_warning_alert` has its text only in `message()`. Error 180 "skipping tracker announce (unreachable)" comes
+  many times a second while a failing tracker waits: keep the earlier reason. `make_session` sets
+  `announce_to_all_tiers` / `announce_to_all_trackers` (libtorrent asked only the first that answered).
+  **libtorrent's SSRF mitigation** asks a tracker on localhost only at the path `/announce` (no scrape, no passkey
+  path: error 201): the test turns it off for its fake trackers. A passkey stays out of the UI (`hide_secrets`) and
+  the logs; Save .torrent keeps the URLs whole (the user's own file).
 - **Storage limit** (`Library.storage_limit`, setting `storageLimit`, 0 = no limit) counts `total_done` of every
   torrent. At the limit, downloading torrents are paused and kept in `full_paused` (state "full"); finished ones
   keep seeding. A new folder (`set_download_dir`, setting `downloadDir`) uses `move_storage` and updates

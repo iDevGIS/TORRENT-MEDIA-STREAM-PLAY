@@ -916,138 +916,138 @@
 <context>
     <name>PeerGraph</name>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="179" />
-        <location filename="../qml/PeerGraph.qml" line="491" />
-        <location filename="../qml/PeerGraph.qml" line="800" />
+        <location filename="../qml/PeerGraph.qml" line="184" />
+        <location filename="../qml/PeerGraph.qml" line="511" />
+        <location filename="../qml/PeerGraph.qml" line="820" />
         <source>You</source>
         <translation>你</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="180" />
+        <location filename="../qml/PeerGraph.qml" line="185" />
         <source>Web seed</source>
         <translation>Web 种子</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="181" />
-        <location filename="../qml/PeerGraph.qml" line="821" />
-        <location filename="../qml/PeerGraph.qml" line="823" />
+        <location filename="../qml/PeerGraph.qml" line="186" />
+        <location filename="../qml/PeerGraph.qml" line="841" />
+        <location filename="../qml/PeerGraph.qml" line="843" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n 个节点</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="181" />
-        <location filename="../qml/PeerGraph.qml" line="821" />
+        <location filename="../qml/PeerGraph.qml" line="186" />
+        <location filename="../qml/PeerGraph.qml" line="841" />
         <source>%n video(s)</source>
         <translation><numerusform>%n 个视频</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="656" />
+        <location filename="../qml/PeerGraph.qml" line="676" />
         <source>Programs</source>
         <translation>程序</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="679" />
+        <location filename="../qml/PeerGraph.qml" line="699" />
         <source>Show on the map</source>
         <translation>在图中显示</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="679" />
+        <location filename="../qml/PeerGraph.qml" line="699" />
         <source>Hide from the map</source>
         <translation>在图中隐藏</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="710" />
+        <location filename="../qml/PeerGraph.qml" line="730" />
         <source>To you</source>
         <translation>传给你</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="715" />
+        <location filename="../qml/PeerGraph.qml" line="735" />
         <source>From you</source>
         <translation>从你传出</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="722" />
+        <location filename="../qml/PeerGraph.qml" line="742" />
         <source>Size = speed · Drag to turn · Right-drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>大小 = 速度 · 拖动可旋转 · 右键拖动可移动 · 滚轮缩放 · 点击查看详情 · 双击适应窗口</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="723" />
+        <location filename="../qml/PeerGraph.qml" line="743" />
         <source>Size = speed · Drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>大小 = 速度 · 拖动可移动 · 滚轮缩放 · 点击查看详情 · 双击适应窗口</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="786" />
+        <location filename="../qml/PeerGraph.qml" line="806" />
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="800" />
+        <location filename="../qml/PeerGraph.qml" line="820" />
         <source>Video</source>
         <translation>视频</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="822" />
+        <location filename="../qml/PeerGraph.qml" line="842" />
         <source>Sending to you: %1</source>
         <translation>正在发给你: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="822" />
+        <location filename="../qml/PeerGraph.qml" line="842" />
         <source>Getting from you: %1</source>
         <translation>正在从你接收: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="874" />
+        <location filename="../qml/PeerGraph.qml" line="894" />
         <source>Whole</source>
         <translation>完整</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="880" />
+        <location filename="../qml/PeerGraph.qml" line="900" />
         <source>Got %1 · sent %2 since connecting</source>
         <translation>连接以来 收到 %1 · 发送 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="917" />
+        <location filename="../qml/PeerGraph.qml" line="937" />
         <source>and %n more</source>
         <translation><numerusform>还有 %n 个</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="931" />
-        <location filename="../qml/PeerGraph.qml" line="964" />
+        <location filename="../qml/PeerGraph.qml" line="951" />
+        <location filename="../qml/PeerGraph.qml" line="984" />
         <source>Look of the map</source>
         <translation>图的外观</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="940" />
+        <location filename="../qml/PeerGraph.qml" line="960" />
         <source>Fit to the window</source>
         <translation>适应窗口</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="969" />
+        <location filename="../qml/PeerGraph.qml" line="989" />
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="978" />
+        <location filename="../qml/PeerGraph.qml" line="998" />
         <source>Glow</source>
         <translation>光晕</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="979" />
+        <location filename="../qml/PeerGraph.qml" line="999" />
         <source>Node size</source>
         <translation>节点大小</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="980" />
+        <location filename="../qml/PeerGraph.qml" line="1000" />
         <source>Traffic dots</source>
         <translation>流量光点</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="981" />
+        <location filename="../qml/PeerGraph.qml" line="1001" />
         <source>Turn</source>
         <translation>旋转</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="1025" />
+        <location filename="../qml/PeerGraph.qml" line="1045" />
         <source>Name every peer</source>
         <translation>显示每个节点的名称</translation>
     </message>
@@ -1108,134 +1108,184 @@
 <context>
     <name>PeersPage</name>
     <message>
-        <location filename="../qml/PeersPage.qml" line="42" />
+        <location filename="../qml/PeersPage.qml" line="52" />
         <source>Tracker</source>
         <translation>Tracker</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="43" />
+        <location filename="../qml/PeersPage.qml" line="53" />
         <source>DHT</source>
         <translation>DHT</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="44" />
+        <location filename="../qml/PeersPage.qml" line="54" />
         <source>Peer exchange</source>
         <translation>节点交换 (PEX)</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="45" />
+        <location filename="../qml/PeersPage.qml" line="55" />
         <source>Local network</source>
         <translation>局域网</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="46" />
+        <location filename="../qml/PeersPage.qml" line="56" />
         <source>Link or saved list</source>
         <translation>链接或已保存的列表</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="51" />
+        <location filename="../qml/PeersPage.qml" line="61" />
         <source>Web seed · HTTP</source>
         <translation>Web 种子 · HTTP</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="53" />
+        <location filename="../qml/PeersPage.qml" line="63" />
         <source>Encrypted</source>
         <translation>已加密</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="54" />
+        <location filename="../qml/PeersPage.qml" line="64" />
         <source>They connected</source>
         <translation>对方连入</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="54" />
+        <location filename="../qml/PeersPage.qml" line="64" />
         <source>We connected</source>
         <translation>我方连出</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="55" />
+        <location filename="../qml/PeersPage.qml" line="65" />
         <source>On your network</source>
         <translation>在你的局域网内</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="56" />
+        <location filename="../qml/PeersPage.qml" line="66" />
         <source>Found by %1</source>
         <translation>通过 %1 找到</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="83" />
+        <location filename="../qml/PeersPage.qml" line="93" />
         <source>Web seed</source>
         <translation>Web 种子</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="85" />
+        <location filename="../qml/PeersPage.qml" line="95" />
         <source>Other programs</source>
         <translation>其他程序</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="142" />
+        <location filename="../qml/PeersPage.qml" line="153" />
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="182" />
+        <location filename="../qml/PeersPage.qml" line="193" />
         <source>Peers</source>
         <translation>连接的节点</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="195" />
+        <location filename="../qml/PeersPage.qml" line="206" />
         <source>Show every video</source>
         <translation>显示全部视频</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="214" />
+        <location filename="../qml/PeersPage.qml" line="226" />
+        <source>%n tracker(s)</source>
+        <translation><numerusform>%n 个 Tracker</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="227" />
+        <source>Working: %1</source>
+        <translation>正常：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="228" />
+        <source>With errors: %1</source>
+        <translation>出错：%1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/PeersPage.qml" line="229" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n 个节点</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="215" />
+        <location filename="../qml/PeersPage.qml" line="230" />
         <source>Sending to you: %1</source>
         <translation>正在发给你: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="216" />
+        <location filename="../qml/PeersPage.qml" line="231" />
         <source>Getting from you: %1</source>
         <translation>正在从你接收: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="228" />
+        <location filename="../qml/PeersPage.qml" line="243" />
         <source>Find an address, program or video</source>
         <translation>按地址、程序或视频查找</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="233" />
+        <location filename="../qml/PeersPage.qml" line="248" />
         <source>Find a peer</source>
         <translation>查找节点</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="252" />
+        <location filename="../qml/PeersPage.qml" line="267" />
         <source>Map</source>
         <translation>关系图</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="252" />
+        <location filename="../qml/PeersPage.qml" line="267" />
         <source>List</source>
         <translation>列表</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="281" />
+        <location filename="../qml/PeersPage.qml" line="268" />
+        <source>Trackers</source>
+        <translation>Tracker</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="298" />
         <source>Exit full screen</source>
         <translation>退出全屏</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="281" />
+        <location filename="../qml/PeersPage.qml" line="298" />
         <source>Full screen</source>
         <translation>全屏</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="313" />
-        <source>No one is connected right now. Peers show up here as they connect.</source>
-        <translation>目前没有任何连接。节点连上后会显示在这里。</translation>
+        <location filename="../qml/PeersPage.qml" line="345" />
+        <source>No one is connected yet</source>
+        <translation>还没有人连接</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="353" />
+        <source>Looking for peers through DHT and peer exchange.</source>
+        <translation>正在通过 DHT 和节点交换寻找节点。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/PeersPage.qml" line="354" />
+        <source>Looking for peers through %n tracker(s).</source>
+        <translation><numerusform>正在通过 %n 个 Tracker 寻找节点。</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/PeersPage.qml" line="355" />
+        <source>Looking for peers through %n tracker(s), DHT and peer exchange.</source>
+        <translation><numerusform>正在通过 %n 个 Tracker、DHT 和节点交换寻找节点。</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="362" />
+        <source>Peers show up here as they connect.</source>
+        <translation>节点连上后会显示在这里。</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="387" />
+        <source>Trackers: %1 of %2 answering</source>
+        <translation>Tracker：%2 个中 %1 个有回应</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="388" />
+        <source>See the trackers</source>
+        <translation>查看 Tracker</translation>
     </message>
 </context>
 <context>
@@ -2542,6 +2592,124 @@
         <location filename="../qml/TrackPanel.qml" line="529" />
         <source>Only the track you play and the next one download. Open a track's details to download others too.</source>
         <translation>只下载正在播放的曲目和下一首。其他曲目可打开详情下载。</translation>
+    </message>
+</context>
+<context>
+    <name>TrackerList</name>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="43" />
+        <source>Not working: %1</source>
+        <translation>无法使用：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="43" />
+        <source>Not working</source>
+        <translation>无法使用</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="44" />
+        <source>Asking…</source>
+        <translation>正在询问…</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="45" />
+        <source>Not asked yet</source>
+        <translation>尚未询问</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/TrackerList.qml" line="47" />
+        <source>Working · gave %n peer(s)</source>
+        <translation><numerusform>正常 · 提供了 %n 个节点</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="48" />
+        <source>Working</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="51" />
+        <source>just now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/TrackerList.qml" line="52" />
+        <source>%n min ago</source>
+        <translation><numerusform>%n 分钟前</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/TrackerList.qml" line="53" />
+        <source>%n h ago</source>
+        <translation><numerusform>%n 小时前</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="67" />
+        <source>This video has no trackers.</source>
+        <translation>此视频没有 Tracker。</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="67" />
+        <source>None of your videos has a tracker.</source>
+        <translation>你的视频都没有 Tracker。</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="74" />
+        <source>Peers are found through DHT and peer exchange instead, and through the people you share the link with.</source>
+        <translation>改为通过 DHT、节点交换以及你分享链接的人来寻找节点。</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="81" />
+        <source>No tracker matches “%1”.</source>
+        <translation>没有与“%1”匹配的 Tracker。</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="92" />
+        <source>Tracker</source>
+        <translation>Tracker</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="93" />
+        <source>Seeds · Downloading</source>
+        <translation>做种 · 下载中</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="94" />
+        <source>Next ask</source>
+        <translation>下次询问</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="130" />
+        <source>Private: trackers only</source>
+        <translation>私有：仅用 Tracker</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/TrackerList.qml" line="134" />
+        <source>%n tracker(s)</source>
+        <translation><numerusform>%n 个 Tracker</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="135" />
+        <source>Peers connected through a tracker: %1</source>
+        <translation>通过 Tracker 连接的节点：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="187" />
+        <source>Tier %1</source>
+        <translation>第 %1 层</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="217" />
+        <source>%1 finished</source>
+        <translation>已完成 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="226" />
+        <source>Now</source>
+        <translation>现在</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrackerList.qml" line="226" />
+        <source>in %1</source>
+        <translation>%1 后</translation>
     </message>
 </context>
 <context>

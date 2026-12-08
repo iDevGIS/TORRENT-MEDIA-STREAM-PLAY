@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Trackers on the Peers page.** A third view next to Map and List (or T) lists each video's trackers: whether
+  it works, how many peers its last answer gave and when, what it said, how many seeds and downloaders its last
+  count found, and when it is asked next. A passkey in a tracker's address is hidden (••••). Each video also says
+  how many connected peers came from a tracker, and "Private: trackers only" when it may use nothing else.
+
+### Changed
+- **Every tracker is asked**, not just the first one that answers, as qBittorrent does: more peers, sooner.
+- **No one connected yet:** the map sends slow rings out from you while it looks, and says what it is looking
+  through (how many trackers, DHT, peer exchange) under you instead of on top of you, with a way to the trackers.
+
+### Fixed
+- **Save .torrent** failed for a video with trackers; it now keeps them, in their tiers.
+
 ## [1.10.1] - 2026-12-08
 
 ### Changed

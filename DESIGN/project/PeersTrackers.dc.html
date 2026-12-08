@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Peers · trackers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+.pbtn{cursor:pointer}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;position:relative;overflow:hidden;font-family:Inter, 'Noto Sans Thai', sans-serif;background:#F3F4F7">
+  <div style="position:absolute;left:0;right:0;top:0;height:64px;background:#FFFFFF;border-bottom:1px solid #E4E7ED;display:flex;align-items:center;gap:12px;padding:0 16px;box-sizing:border-box">
+    <button type="button" style="height:36px;padding:0 15px 0 5px;border-radius:18px;border:1px solid #E4E7ED;background:#FFFFFF;display:flex;align-items:center;gap:9px;font:600 13px Inter, sans-serif;color:#0E1116">
+      <span style="width:26px;height:26px;border-radius:13px;background:rgba(79,91,213,.16);color:#4F5BD5;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>Back</button>
+    <span style="width:1px;height:26px;background:#E4E7ED"></span>
+    <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:15px;font-weight:600;color:#0E1116">Peers</span></div>
+      <div style="font-size:12px;color:#5B6372;margin-top:2px">{{summary}}</div></div>
+    <div style="width:240px;height:36px;border-radius:10px;border:1px solid #E4E7ED;background:#FFFFFF;display:flex;align-items:center;gap:8px;padding:0 10px;box-sizing:border-box;color:#6B7383;font-size:12px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Find an address, program or video</div>
+    <div style="height:36px;border-radius:10px;border:1px solid #E4E7ED;background:#FFFFFF;display:flex;align-items:center;padding:0 3px;gap:2px"><span style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:500;background:transparent;color:#5B6372"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18" r="2"/><path d="M6.7 7.2 9.9 10.4M17.3 6.2l-3.2 3.9M7.2 17.3l2.8-3.3M16.7 16.8l-2.8-3"/></svg>Map</span><span style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:500;background:transparent;color:#5B6372"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>List</span><span style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:500;background:#ECEEFC;color:#4F5BD5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="1.6"/><path d="M12 12v9M9 21h6M8.4 6.4a5 5 0 0 0 0 7.2M15.6 6.4a5 5 0 0 1 0 7.2M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"/></svg>Trackers</span></div>
+    <span style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#0E1116"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span>
+  </div>
+  <!-- the trackers (TrackerList.qml): a heading per video (peers found through a tracker; Private), then each tracker:
+       state, what it said, last scrape (seeds · downloading), next ask. A passkey in an address is hidden (••••) -->
+  <div style="position:absolute;left:20px;right:20px;top:64px;bottom:0;overflow:hidden">
+    <div style="display:flex;gap:14px;padding:14px 34px 0 14px;font-size:11px;font-weight:600;color:#6B7383"><span style="flex:1;padding-left:44px">Tracker</span><span style="width:150px;text-align:right">Seeds · Downloading</span><span style="width:96px;text-align:right">Next ask</span></div>
+    <div style="display:flex;align-items:center;gap:8px;height:34px;margin-top:2px;font-size:13px;font-weight:600;color:#0E1116"><span style="flex:1">Big Buck Bunny</span><span style="font-size:11px;font-weight:400;color:#6B7383">5 trackers  ·  Peers connected through a tracker: 4</span></div><div style="display:flex;align-items:center;gap:14px;height:52px;margin:4px 0;padding:0 16px 0 12px;border-radius:12px;background:#fff;border:1px solid #E4E7ED">
+      <span style="width:30px;height:30px;border-radius:9px;background:#E3F5EA;color:#1E9E5A;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="1.6"/><path d="M12 12v9M9 21h6M8.4 6.4a5 5 0 0 0 0 7.2M15.6 6.4a5 5 0 0 1 0 7.2M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"/></svg></span>
+      <div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><span style="font-family:Geist Mono, monospace;font-size:12px;color:#0E1116">udp://tracker.opentrackr.org:1337/announce</span><span style="height:17px;padding:0 5px;border-radius:5px;background:#EDEFF4;color:#5B6372;font-size:10px;font-weight:600;display:inline-flex;align-items:center">UDP</span><span style="font-size:11px;color:#6B7383">Tier 1</span></div>
+        <div style="font-size:11px;color:#146B3B;margin-top:3px">Working · gave 50 peers · 2 min ago</div></div>
+      <div style="width:150px;text-align:right"><div style="font-family:Geist Mono, monospace;font-size:12px;color:#0E1116">312  ·  41</div><div style="font-size:11px;color:#6B7383;margin-top:2px">2184 finished</div></div>
+      <div style="width:96px;text-align:right;font-size:11px;color:#5B6372">in 24:33</div>
+    </div><div style="display:flex;align-items:center;gap:14px;height:52px;margin:4px 0;padding:0 16px 0 12px;border-radius:12px;background:#fff;border:1px solid #E4E7ED">
+      <span style="width:30px;height:30px;border-radius:9px;background:#E3F5EA;color:#1E9E5A;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="1.6"/><path d="M12 12v9M9 21h6M8.4 6.4a5 5 0 0 0 0 7.2M15.6 6.4a5 5 0 0 1 0 7.2M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"/></svg></span>
+      <div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><span style="font-family:Geist Mono, monospace;font-size:12px;color:#0E1116">https://tracker.example.org/announce/••••</span><span style="height:17px;padding:0 5px;border-radius:5px;background:#EDEFF4;color:#5B6372;font-size:10px;font-weight:600;display:inline-flex;align-items:center">HTTPS</span><span style="font-size:11px;color:#6B7383">Tier 2</span></div>
+        <div style="font-size:11px;color:#146B3B;margin-top:3px">Working · gave 37 peers · 2 min ago  ·  “Welcome back”</div></div>
+      <div style="width:150px;text-align:right"><div style="font-family:Geist Mono, monospace;font-size:12px;color:#0E1116">120  ·  9</div><div style="font-size:11px;color:#6B7383;margin-top:2px">840 finished</div></div>
+      <div style="width:96px;text-align:right;font-size:11px;color:#5B6372">in 21:02</div>
+    </div><div style="display:flex;align-items:center;gap:14px;height:52px;margin:4px 0;padding:0 16px 0 12px;border-radius:12px;background:#fff;border:1px solid #E4E7ED">
+      <span style="width:30px;height:30px;border-radius:9px;background:#FDECEA;color:#B42318;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="1.6"/><path d="M12 12v9M9 21h6M8.4 6.4a5 5 0 0 0 0 7.2M15.6 6.4a5 5 0 0 1 0 7.2M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"/></svg></span>
+      <div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><span style="font-family:Geist Mono, monospace;font-size:12px;color:#0E1116">udp://open.demonii.com:1337/announce</span><span style="height:17px;padding:0 5px;border-radius:5px;background:#EDEFF4;color:#5B6372;font-size:10px;font-weight:600;display:inline-flex;align-items:center">UDP</span><span style="font-size:11px;color:#6B7383">Tier 3</span></div>
+        <div style="font-size:11px;color:#B42318;margin-top:3px">Not working: Connection timed out</div></div>
+      <div style="width:150px;text-align:right"><div style="font-family:Geist Mono, monospace;font-size:12px;color:#5B6372">–  ·  –</div><div style="font-size:11px;color:#6B7383;margin-top:2px"></div></div>
+      <div style="width:96px;text-align:right;font-size:11px;color:#5B6372">in 17:31</div>
+    </div><div style="display:flex;align-items:center;gap:14px;height:52px;margin:4px 0;padding:0 16px 0 12px;border-radius:12px;background:#fff;border:1px solid #E4E7ED">
+      <span style="width:30px;height:30px;border-radius:9px;background:#ECEEFC;color:#4F5BD5;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="1.6"/><path d="M12 12v9M9 21h6M8.4 6.4a5 5 0 0 0 0 7.2M15.6 6.4a5 5 0 0 1 0 7.2M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"/></svg></span>
+      <div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><span style="font-family:Geist Mono, monospace;font-size:12px;color:#0E1116">http://tracker.files.example:6969/announce</span><span style="height:17px;padding:0 5px;border-radius:5px;background:#EDEFF4;color:#5B6372;font-size:10px;font-weight:600;display:inline-flex;align-items:center">HTTP</span><span style="font-size:11px;color:#6B7383">Tier 4</span></div>
+        <div style="font-size:11px;color:#6B7383;margin-top:3px">Asking…</div></div>
+      <div style="width:150px;text-align:right"><div style="font-family:Geist Mono, monospace;font-size:12px;color:#5B6372">–  ·  –</div><div style="font-size:11px;color:#6B7383;margin-top:2px"></div></div>
+      <div style="width:96px;text-align:right;font-size:11px;color:#5B6372">Now</div>
+    </div><div style="display:flex;align-items:center;gap:14px;height:52px;margin:4px 0;padding:0 16px 0 12px;border-radius:12px;background:#fff;border:1px solid #E4E7ED">
+      <span style="width:30px;height:30px;border-radius:9px;background:#EDEFF4;color:#6B7383;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="1.6"/><path d="M12 12v9M9 21h6M8.4 6.4a5 5 0 0 0 0 7.2M15.6 6.4a5 5 0 0 1 0 7.2M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"/></svg></span>
+      <div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><span style="font-family:Geist Mono, monospace;font-size:12px;color:#0E1116">wss://tracker.webtorrent.dev</span><span style="height:17px;padding:0 5px;border-radius:5px;background:#EDEFF4;color:#5B6372;font-size:10px;font-weight:600;display:inline-flex;align-items:center">WebSocket</span><span style="font-size:11px;color:#6B7383">Tier 5</span></div>
+        <div style="font-size:11px;color:#6B7383;margin-top:3px">Not asked yet</div></div>
+      <div style="width:150px;text-align:right"><div style="font-family:Geist Mono, monospace;font-size:12px;color:#5B6372">–  ·  –</div><div style="font-size:11px;color:#6B7383;margin-top:2px"></div></div>
+      <div style="width:96px;text-align:right;font-size:11px;color:#5B6372">in 10:29</div>
+    </div><div style="display:flex;align-items:center;gap:8px;height:34px;margin-top:12px;font-size:13px;font-weight:600;color:#0E1116"><span style="flex:1">Spring</span><span style="height:20px;padding:0 7px;border-radius:10px;background:#FFF0D6;color:#8F5400;font-size:11px;font-weight:500;display:inline-flex;align-items:center">Private: trackers only</span><span style="font-size:11px;font-weight:400;color:#6B7383">2 trackers  ·  Peers connected through a tracker: 3</span></div><div style="display:flex;align-items:center;gap:14px;height:52px;margin:4px 0;padding:0 16px 0 12px;border-radius:12px;background:#fff;border:1px solid #E4E7ED">
+      <span style="width:30px;height:30px;border-radius:9px;background:#E3F5EA;color:#1E9E5A;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="1.6"/><path d="M12 12v9M9 21h6M8.4 6.4a5 5 0 0 0 0 7.2M15.6 6.4a5 5 0 0 1 0 7.2M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"/></svg></span>
+      <div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><span style="font-family:Geist Mono, monospace;font-size:12px;color:#0E1116">udp://tracker.opentrackr.org:1337/announce</span><span style="height:17px;padding:0 5px;border-radius:5px;background:#EDEFF4;color:#5B6372;font-size:10px;font-weight:600;display:inline-flex;align-items:center">UDP</span><span style="font-size:11px;color:#6B7383">Tier 1</span></div>
+        <div style="font-size:11px;color:#146B3B;margin-top:3px">Working · gave 50 peers · 2 min ago</div></div>
+      <div style="width:150px;text-align:right"><div style="font-family:Geist Mono, monospace;font-size:12px;color:#0E1116">312  ·  41</div><div style="font-size:11px;color:#6B7383;margin-top:2px">2184 finished</div></div>
+      <div style="width:96px;text-align:right;font-size:11px;color:#5B6372">in 24:33</div>
+    </div><div style="display:flex;align-items:center;gap:14px;height:52px;margin:4px 0;padding:0 16px 0 12px;border-radius:12px;background:#fff;border:1px solid #E4E7ED">
+      <span style="width:30px;height:30px;border-radius:9px;background:#E3F5EA;color:#1E9E5A;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="1.6"/><path d="M12 12v9M9 21h6M8.4 6.4a5 5 0 0 0 0 7.2M15.6 6.4a5 5 0 0 1 0 7.2M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"/></svg></span>
+      <div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><span style="font-family:Geist Mono, monospace;font-size:12px;color:#0E1116">https://tracker.example.org/announce/••••</span><span style="height:17px;padding:0 5px;border-radius:5px;background:#EDEFF4;color:#5B6372;font-size:10px;font-weight:600;display:inline-flex;align-items:center">HTTPS</span><span style="font-size:11px;color:#6B7383">Tier 2</span></div>
+        <div style="font-size:11px;color:#146B3B;margin-top:3px">Working · gave 37 peers · 2 min ago  ·  “Welcome back”</div></div>
+      <div style="width:150px;text-align:right"><div style="font-family:Geist Mono, monospace;font-size:12px;color:#0E1116">120  ·  9</div><div style="font-size:11px;color:#6B7383;margin-top:2px">840 finished</div></div>
+      <div style="width:96px;text-align:right;font-size:11px;color:#5B6372">in 21:02</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return { summary: '7 trackers  ·  Working: 4  ·  With errors: 1' }; }
+}
+</script>
+</body>
+</html>

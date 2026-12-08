@@ -664,6 +664,22 @@
    "h": 800,
    "title": "01h Peers page · map in 3D (turn, or 2D) · dark in both themes",
    "is_interactive": true
+  },
+  "PeersTrackers.dc.html": {
+   "x": 34040,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "01i Peers page · trackers (T): state, peers given, scrape, next ask; passkeys hidden",
+   "is_interactive": true
+  },
+  "PeersEmpty.dc.html": {
+   "x": 32680,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "01j Peers page · nobody yet: rings go out from you, the words under you, a way to the trackers",
+   "is_interactive": true
   }
  },
  "order": [
@@ -742,7 +758,9 @@
   "PlayerEffectsDark.dc.html",
   "PlayerPip.dc.html",
   "PeersList.dc.html",
-  "Peers.dc.html"
+  "Peers.dc.html",
+  "PeersTrackers.dc.html",
+  "PeersEmpty.dc.html"
  ],
  "notes": {
   "rowL": {

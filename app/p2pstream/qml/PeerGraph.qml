@@ -23,6 +23,10 @@ Item {
     property var info: null              // the selected node's card
     property var tip: null               // the hovered node's short card
     property real tipX: 0
+    // where you are on the screen (the Peers page puts its "no one yet" words under you)
+    property real youX: width / 2
+    property real youY: height / 2
+    property bool lonely: true           // no peer on the map (set by rebuild)
     property real tipY: 0
 
     // all the moving parts live in one plain object: no bindings, no signals 60 times a second
@@ -95,6 +99,7 @@ Item {
         // peers seen again this second keep their place; the rest go
         for (const k in sim.nodes) if (!sim.nodes[k].seen) { delete sim.nodes[k]; sim.changed = true }
         sim.list = Object.keys(sim.nodes).map((k) => sim.nodes[k])
+        lonely = !sim.list.some((n) => n.kind === "peer")
         for (const n of sim.list) {
             if (n.kind === "peer") {
                 counts[n.fam] = (counts[n.fam] || 0) + 1
@@ -367,6 +372,11 @@ Item {
             const n = sim.nodes[hoverKey]
             if (n) { tipX = n.sx; tipY = n.sy - rad(n) }
         }
+        const me = sim.nodes["you"]
+        if (me) {
+            if (Math.abs(me.sx - youX) > 0.5) youX = me.sx
+            if (Math.abs(me.sy - youY) > 0.5) youY = me.sy
+        }
         placeNames()
         canvas.requestPaint()
     }
@@ -443,6 +453,16 @@ Item {
                         ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill()
                     }
                 }
+            }
+        }
+        // nobody yet: slow rings go out from you, like a radar looking for peers
+        const me = sim.nodes["you"]
+        if (lonely && me) {
+            ctx.lineWidth = 1.4
+            for (let i = 0; i < 3; i++) {
+                const ph = (sim.t * 0.28 + i / 3) % 1
+                ctx.strokeStyle = "rgba(139,147,255," + (0.5 * (1 - ph) * (1 - ph)).toFixed(3) + ")"
+                ctx.beginPath(); ctx.arc(me.sx, me.sy, rad(me) + 8 + ph * 150, 0, 6.2832); ctx.stroke()
             }
         }
         // nodes, far to near: a halo, a coloured body, a white-hot core; busy ones breathe

@@ -81,6 +81,8 @@ var paths = {
     // the Peers page's views: a map of linked nodes, a list
     graph: O(12, 12, 2.6) + O(5, 6, 2) + O(19, 5, 2) + O(5.5, 18.5, 2) + O(18.5, 18, 2) + "M6.7 7.2 9.9 10.4M17.3 6.2l-3.2 3.9M7.2 17.3l2.8-3.3M16.7 16.8l-2.8-3",
     cube: "M12 3 20 7.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9",
+    // a tracker: a mast sending out waves
+    tracker: O(12, 10, 1.6) + "M12 12v9M9 21h6M8.4 6.4a5 5 0 0 0 0 7.2M15.6 6.4a5 5 0 0 1 0 7.2M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13",
     target: O(12, 12, 7) + O(12, 12, 2) + "M12 2v3M12 19v3M2 12h3M19 12h3",
     list: "M9 6h11M9 12h11M9 18h11" + O(4.5, 6, 1) + O(4.5, 12, 1) + O(4.5, 18, 1),
     // the music visualizer's looks (MusicVisualizer.qml)

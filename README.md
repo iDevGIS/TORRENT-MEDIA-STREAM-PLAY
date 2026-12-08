@@ -64,7 +64,8 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **See your peers**: click the Online card (or the Peers tile in a video's details) for the Peers page: a 3D map
   (or flat, 2D) of you, your videos and every peer linked to them, coloured by program, with the traffic flowing
   along the links; or a list with address, program, how much of the video it has, the speed both ways, and how you
-  are connected.
+  are connected; or its trackers: which work, how many peers each gave, seeds and downloaders, the next ask
+  (passkeys hidden).
 - **Web seeds**: add the address of your own copy on a web or cloud server (details dialog → Web seed), and viewers get the parts no peer has from there. The app checks the address and says what is wrong; **Copy magnet link** takes it along. Give the address of the `.torrent` file too (`xs=`), and a magnet link starts with no peer online at all; **Save .torrent…** writes one with the web seeds in it.
 - **Cast to TV**: DLNA smart TVs, Chromecast and AirPlay on the same Wi-Fi. The TV pulls the video from your computer
   while it downloads, and the player becomes the remote. Picked subtitles go along to DLNA TVs and Chromecast.

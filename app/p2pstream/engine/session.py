@@ -20,9 +20,15 @@ def make_session(port: int = DEFAULT_PORT, **overrides) -> lt.session:
         # them in order, so the tail the player needs first waited behind them (head + tail only at 100 %).
         # 2 MB: head + tail at ~12 % (2 MB/s seed, 24 MB file); 1 MB and less were slower again.
         "urlseed_max_request_bytes": 2 * 1024 * 1024,
+        # Ask every tracker, not just the first that answers (libtorrent's default; qBittorrent turns these on
+        # too): more peers, and the Peers page's Trackers list shows each one's real state.
+        "announce_to_all_tiers": True,
+        "announce_to_all_trackers": True,
+        # tracker_notification: a reply (how many peers it gave) or warning per announce, for the Trackers list
         "alert_mask": (lt.alert.category_t.error_notification
                        | lt.alert.category_t.status_notification
-                       | lt.alert.category_t.storage_notification),
+                       | lt.alert.category_t.storage_notification
+                       | lt.alert.category_t.tracker_notification),
     }
     settings.update(overrides)
     return lt.session(settings)

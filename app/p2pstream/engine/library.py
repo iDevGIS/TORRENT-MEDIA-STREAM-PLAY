@@ -255,6 +255,64 @@ def is_lan(host: str) -> bool:
         return False
 
 
+# A private tracker's URL holds the user's passkey: the Trackers list shows it hidden, and nothing logs it whole
+SECRET_KEYS = {"passkey", "pk", "key", "authkey", "auth", "token", "uid", "pid", "secret", "apikey", "torrent_pass", "sid"}
+HIDDEN = "\u2022\u2022\u2022\u2022"
+
+ANNOUNCE_SKIPPED = 180                   # libtorrent errors::announce_skipped (the bindings don't name it)
+
+
+def _secret_like(s: str) -> bool:
+    return len(s) >= 16 and any(c.isdigit() for c in s) and all(c.isalnum() or c in "-_" for c in s)
+
+
+def hide_secrets(url: str) -> str:
+    """A tracker URL to show: a user:password, a passkey in the path (a long run of letters and digits) and
+    secret query values (passkey=, key=, ...) become ••••."""
+    try:
+        u = urllib.parse.urlsplit(url)
+    except ValueError:
+        return HIDDEN
+    host = u.netloc.rsplit("@", 1)
+    netloc = HIDDEN + "@" + host[1] if len(host) == 2 else u.netloc
+    path = "/".join(HIDDEN if _secret_like(seg) else seg for seg in u.path.split("/"))
+    query = "&".join(
+        k + ("=" + (HIDDEN if k.lower() in SECRET_KEYS or _secret_like(v) else v) if v or "=" in pair else "")
+        for pair in u.query.split("&") if pair
+        for k, _, v in [pair.partition("=")])
+    return f"{u.scheme}://{netloc}{path}" + ("?" + query if query else "")
+
+
+def tracker_row(t: dict, log: dict | None = None, now: float | None = None) -> dict:
+    """One tracker of a video for the Peers page's Trackers list: its address (secrets hidden), state, what its
+    last scrape said, how many peers its last reply gave and when it announces next. `t` is one entry of
+    handle.trackers() (a dict in these bindings); `log` what the tracker alerts said (Library.tracker_log)."""
+    now = time.time() if now is None else now
+    log = log or {}
+    # one entry per (local endpoint, v1/v2 hash): keep the ones in use (a v1 torrent's v2 slot stays empty)
+    ihs = [ih for ep in t.get("endpoints", []) for ih in ep.get("info_hashes", [])
+           if ih.get("start_sent") or ih.get("updating") or ih.get("fails") or (ih.get("scrape_complete") or -1) >= 0
+           or ih.get("message")]
+    updating = any(ih.get("updating") for ih in ihs)
+    fails = max((ih.get("fails") or 0 for ih in ihs), default=0)
+    replied, failed = log.get("at", -1.0), log.get("err_at", -1.0)
+    ok = (t.get("verified") or any(ih.get("start_sent") and not ih.get("fails") for ih in ihs)) and not failed > replied
+    state = ("working" if ok else "error" if fails or failed > replied else "announcing" if updating else "waiting")
+    nxt = [ih["next_announce"] - now for ih in ihs if isinstance(ih.get("next_announce"), int) and ih["next_announce"] > 0]
+    scrape = lambda k: max([ih.get(k, -1) for ih in ihs] + [t.get(k, -1) if ihs else -1])
+    url = t.get("url", "")
+    scheme = urllib.parse.urlsplit(url).scheme.lower()
+    return dict(
+        address=hide_secrets(url), host=urllib.parse.urlsplit(url).hostname or "",
+        kind={"udp": "UDP", "http": "HTTP", "https": "HTTPS", "ws": "WebSocket", "wss": "WebSocket"}.get(scheme, scheme.upper()),
+        tier=t.get("tier", 0), state=state, updating=updating,
+        seeds=scrape("scrape_complete"), leechers=scrape("scrape_incomplete"), done=scrape("scrape_downloaded"),
+        peers=log.get("peers", -1), ago=round(now - log["wall"]) if "wall" in log else -1,
+        nextIn=max(0, round(min(nxt))) if nxt else -1,
+        error=log.get("error", "") if state == "error" else "",
+        message=log.get("warning", "") or next((ih["message"] for ih in ihs if ih.get("message")), ""))
+
+
 def peer_sort_key(r: dict):
     """Peers that send or get something first, then whole copies, then the rest; by address within those.
     Not by speed: that changes every second and the rows would jump around."""
@@ -279,6 +337,9 @@ class Library:
         self.errors: dict[str, str] = {}
         # lid -> web seed URL -> the last check of it: {"code": checking | ok | not_found | ..., "detail", "at"}
         self.seed_checks: dict[str, dict[str, dict]] = {}
+        # what the tracker alerts said, per video and tracker URL: peers (last reply), at / wall (when),
+        # error / err_at (last failure), warning (the tracker's message)
+        self.tracker_log: dict[str, dict[str, dict]] = {}
         self.torrent_checks: dict[str, dict] = {}            # lid -> the last check of its torrent_url
         self.xs_fetching: set[str] = set()                   # magnets whose .torrent is being fetched (xs=)
         self._exports: dict[str, str] = {}                   # lid -> where to write its .torrent (resume data)
@@ -461,6 +522,7 @@ class Library:
         self._tags = {k: v for k, v in self._tags.items() if k[0] != lid}
         self.errors.pop(lid, None)
         self.seed_checks.pop(lid, None)
+        self.tracker_log.pop(lid, None)
         self.torrent_checks.pop(lid, None)
         self._exports.pop(lid, None)
         self._prio_pending.pop(lid, None)
@@ -757,6 +819,21 @@ class Library:
                 last = self.seed_checks.get(lid, {}).get(a.server_url, {}) if lid else {}
                 if lid and time.monotonic() - last.get("at", -1e9) > 60:
                     self.check_web_seed(lid, a.server_url)
+            elif isinstance(a, (lt.tracker_reply_alert, lt.tracker_error_alert, lt.tracker_warning_alert)):
+                lid = self._id_of(a.handle)
+                if lid:
+                    e = self.tracker_log.setdefault(lid, {}).setdefault(a.tracker_url(), {})
+                    if isinstance(a, lt.tracker_reply_alert):
+                        e.update(peers=a.num_peers, at=time.monotonic(), wall=time.time())
+                    elif isinstance(a, lt.tracker_error_alert):
+                        # the tracker's own words ("unregistered torrent"), else the network's ("refused").
+                        # "Skipping tracker announce (unreachable)" comes many times a second while a failing
+                        # tracker waits for its next try: it isn't news, keep the reason it failed for
+                        skipped = a.error.value() == ANNOUNCE_SKIPPED and a.error.category().name() == "libtorrent"
+                        if not (skipped and e.get("error")):
+                            e.update(error=a.failure_reason() or a.error.message(), err_at=time.monotonic())
+                    else:                    # the bindings give the text only inside message()
+                        e["warning"] = a.message().split("warning: ", 1)[-1]
             elif isinstance(a, (lt.torrent_error_alert, lt.file_error_alert)):
                 lid = self._id_of(a.handle)
                 if lid:
@@ -1038,6 +1115,32 @@ class Library:
                                receiving=sum(1 for r in rows if r["up"] > 0)))
         return groups
 
+    def trackers(self, lid: str = "") -> list[dict]:
+        """Each video's trackers (just one video when lid is given; else the videos that have any): id, title,
+        private (no DHT or peer exchange: trackers only), fromTrackers (connected peers a tracker told us of)
+        and rows (tracker_row, in announce order)."""
+        groups = []
+        now = time.time()
+        for l in sorted(self.lessons.values(), key=lambda l: max(l.last_opened, l.added), reverse=True):
+            if lid and l.id != lid:
+                continue
+            h = self.handles.get(l.id)
+            if h is None or not h.is_valid():
+                continue
+            try:
+                entries = h.trackers()
+                ti = h.torrent_file()
+                found = sum(1 for p in h.get_peer_info() if p.source & lt.peer_info.tracker)
+            except Exception:
+                continue
+            log = self.tracker_log.get(l.id, {})
+            rows = [tracker_row(t, log.get(t["url"]), now) for t in entries]
+            if not rows and not lid:
+                continue
+            groups.append(dict(id=l.id, title=pretty_title(l.name) or l.name, rows=rows, fromTrackers=found,
+                               private=bool(ti is not None and ti.priv())))
+        return groups
+
     def peer_counts(self) -> tuple[int, int]:
         """(peers sending to us, peers we send to), over all videos."""
         sending = receiving = 0
@@ -1187,7 +1290,9 @@ class Library:
         p = lt.add_torrent_params()
         p.ti = h.torrent_file()
         p.url_seeds = h.url_seeds()
-        p.trackers = [t.url for t in h.trackers()]
+        trackers = h.trackers()                   # dicts in these bindings
+        p.trackers = [t["url"] for t in trackers]
+        p.tracker_tiers = [t["tier"] for t in trackers]
         try:
             return self._write_torrent(lid, path, p, quiet=True)
         except RuntimeError:                       # missing piece layer hashes

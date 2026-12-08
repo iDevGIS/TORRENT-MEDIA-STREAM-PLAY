@@ -561,6 +561,11 @@ class Backend(QObject):
         return self.lib.peers(lid)
 
     @Slot(str, result="QVariantList")
+    def trackers(self, lid: str):
+        """Each video's trackers ("" = every video that has any), secrets in their URLs hidden; see Library.trackers."""
+        return self.lib.trackers(lid)
+
+    @Slot(str, result="QVariantList")
     def webSeeds(self, lid: str):
         return self.lib.web_seeds(lid)
 

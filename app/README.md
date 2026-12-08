@@ -80,6 +80,7 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | `tests/test_storage.py` | The space limit pauses a download and lets it go on when lifted; moving videos to a new folder |
 | `tests/test_xs.py` | A magnet with `xs=` and a web seed plays with no peer; another video's .torrent is refused; the address goes into the magnet; Save .torrent |
 | `tests/test_peers.py` | The Peers page's rows for a seeder and a web seed; the Online card's counts |
+| `tests/test_trackers.py` | The Trackers list against fake trackers: one hands out the seeder (the only way to it), one fails, one refuses; scrape counts; passkeys hidden; Save .torrent keeps the trackers |
 | `tests/test_webseed.py` | A web seed alone streams a video (head and tail first); adding, keeping and removing one; its check says what is wrong |
 
 Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.resume`).
@@ -133,6 +134,9 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   dialog's Peers tile, `Main.openPeers`): `Library.peers`
   turns `get_peer_info()` into rows (`peer_row`: address, program, speeds, how much it has, TCP/uTP/HTTP,
   encryption, who connected, where it was found); half-open connections are left out, a web seed shows its URL.
+  `TrackerList` shows `Library.trackers`: `tracker_row` per `h.trackers()` entry (state, scrape counts, next
+  announce) plus what the tracker alerts said (`tracker_log`: peers given, error, warning); `hide_secrets` hides
+  passkeys.
   `totals()` adds `sending` / `receiving` for the card. Nothing is looked up online (no GeoIP).
 - Cast to TV (`C`): DLNA, Chromecast and AirPlay (one-time PIN pairing). The player is the remote; "Stop casting
   and play here" carries on locally from the TV's position. Subtitles: a picked external SRT/VTT goes along to
