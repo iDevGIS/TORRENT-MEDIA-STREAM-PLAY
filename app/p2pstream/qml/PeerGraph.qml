@@ -697,8 +697,6 @@ Item {
                             g.hidden = h
                         }
                     }
-                    ToolTip.visible: lhover.hovered; ToolTip.delay: 600
-                    ToolTip.text: lrow.off ? qsTr("Show on the map") : qsTr("Hide from the map")
                     RowLayout {
                         anchors { fill: parent; leftMargin: 4; rightMargin: 4 }
                         spacing: 8
@@ -951,7 +949,6 @@ Item {
         kind: "ghost"; implicitWidth: 40; implicitHeight: 40; pill: true
         iconName: "settings"; iconSize: 18; ink: look.visible ? "#AAB0FF" : "#9CA4B3"
         Accessible.name: qsTr("Look of the map")
-        ToolTip.visible: hovered; ToolTip.delay: 400; ToolTip.text: Accessible.name
         background: Rectangle { radius: 20; color: Qt.rgba(12 / 255, 14 / 255, 26 / 255, 0.82); border.color: Qt.rgba(1, 1, 1, 0.1) }
         onClicked: look.visible = !look.visible
     }
@@ -960,7 +957,6 @@ Item {
         kind: "ghost"; implicitWidth: 40; implicitHeight: 40; pill: true
         iconName: "target"; iconSize: 18; ink: "#9CA4B3"
         Accessible.name: qsTr("Fit to the window")
-        ToolTip.visible: hovered; ToolTip.delay: 400; ToolTip.text: Accessible.name
         background: Rectangle { radius: 20; color: Qt.rgba(12 / 255, 14 / 255, 26 / 255, 0.82); border.color: Qt.rgba(1, 1, 1, 0.1) }
         onClicked: g.fit()
     }

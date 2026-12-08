@@ -312,9 +312,6 @@ Window {
         implicitWidth: 36; implicitHeight: 36
         hoverEnabled: true
         Accessible.name: tip
-        ToolTip.visible: hovered && tip !== ""
-        ToolTip.text: tip
-        ToolTip.delay: 500
         background: Rectangle {
             radius: 10
             color: it.hovered ? Qt.tint(bordered ? Theme.pop : Theme.tile, Theme.hover) : bordered ? Theme.pop : Theme.tile

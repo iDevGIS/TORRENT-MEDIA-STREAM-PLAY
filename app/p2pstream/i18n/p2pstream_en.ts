@@ -124,12 +124,12 @@
 <context>
     <name>AudioMeter</name>
     <message>
-        <location filename="../qml/AudioMeter.qml" line="300" />
+        <location filename="../qml/AudioMeter.qml" line="297" />
         <source>Mono</source>
         <translation>Mono</translation>
     </message>
     <message>
-        <location filename="../qml/AudioMeter.qml" line="301" />
+        <location filename="../qml/AudioMeter.qml" line="298" />
         <source>Stereo</source>
         <translation>Stereo</translation>
     </message>
@@ -305,99 +305,98 @@
 <context>
     <name>LessonCard</name>
     <message>
-        <location filename="../qml/LessonCard.qml" line="67" />
+        <location filename="../qml/LessonCard.qml" line="66" />
         <source>More options</source>
         <translation>More options</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="123" />
+        <location filename="../qml/LessonCard.qml" line="122" />
         <source>Watch</source>
         <translation>Watch</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="125" />
+        <location filename="../qml/LessonCard.qml" line="124" />
         <source>Open folder</source>
         <translation>Open folder</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="126" />
+        <location filename="../qml/LessonCard.qml" line="125" />
         <source>Copy magnet link</source>
         <translation>Copy magnet link</translation>
     </message>
     <message>
         <location filename="../qml/LessonCard.qml" line="58" />
-        <location filename="../qml/LessonCard.qml" line="59" />
-        <location filename="../qml/LessonCard.qml" line="124" />
+        <location filename="../qml/LessonCard.qml" line="123" />
         <source>Details and files</source>
         <translation>Details and files</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="98" />
+        <location filename="../qml/LessonCard.qml" line="97" />
         <source>%1 of %2</source>
         <translation>%1 of %2</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="99" />
+        <location filename="../qml/LessonCard.qml" line="98" />
         <source>%1 left</source>
         <translation>%1 left</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="101" />
+        <location filename="../qml/LessonCard.qml" line="100" />
         <source>Episode %1 of %2</source>
         <translation>Episode %1 of %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LessonCard.qml" line="102" />
+        <location filename="../qml/LessonCard.qml" line="101" />
         <source>%n file(s)</source>
         <translation><numerusform>%n file</numerusform><numerusform>%n files</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="103" />
+        <location filename="../qml/LessonCard.qml" line="102" />
         <source>shared %1</source>
         <translation>shared %1</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="130" />
+        <location filename="../qml/LessonCard.qml" line="129" />
         <source>Pause sharing</source>
         <translation>Pause sharing</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="130" />
+        <location filename="../qml/LessonCard.qml" line="129" />
         <source>Pause download</source>
         <translation>Pause download</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="130" />
+        <location filename="../qml/LessonCard.qml" line="129" />
         <source>Continue</source>
         <translation>Continue</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="134" />
+        <location filename="../qml/LessonCard.qml" line="133" />
         <source>Remove from library</source>
         <translation>Remove from library</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="135" />
+        <location filename="../qml/LessonCard.qml" line="134" />
         <source>Remove and delete files</source>
         <translation>Remove and delete files</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="149" />
+        <location filename="../qml/LessonCard.qml" line="148" />
         <source>Delete this video?</source>
         <translation>Delete this video?</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="153" />
+        <location filename="../qml/LessonCard.qml" line="152" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>“%1” will be deleted from this computer and you stop sharing it.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="160" />
+        <location filename="../qml/LessonCard.qml" line="159" />
         <source>Cancel</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="162" />
+        <location filename="../qml/LessonCard.qml" line="161" />
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
@@ -520,23 +519,17 @@
         <translation>Getting video info…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="295" />
-        <source>The episode you watch is always downloaded.</source>
-        <translation>The episode you watch is always downloaded.</translation>
-    </message>
-    <message>
-        <location filename="../qml/LessonDetails.qml" line="322" />
-        <location filename="../qml/LessonDetails.qml" line="323" />
+        <location filename="../qml/LessonDetails.qml" line="318" />
         <source>Play this episode</source>
         <translation>Play this episode</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="376" />
+        <location filename="../qml/LessonDetails.qml" line="371" />
         <source>Speed limits</source>
         <translation>Speed limits</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="414" />
+        <location filename="../qml/LessonDetails.qml" line="409" />
         <source>Delete this video?</source>
         <translation>Delete this video?</translation>
     </message>
@@ -546,72 +539,57 @@
         <translation>Untick a file to skip it</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="295" />
-        <source>The video is always downloaded.</source>
-        <translation>The video is always downloaded.</translation>
-    </message>
-    <message>
-        <location filename="../qml/LessonDetails.qml" line="296" />
-        <source>Skip this file</source>
-        <translation>Skip this file</translation>
-    </message>
-    <message>
-        <location filename="../qml/LessonDetails.qml" line="296" />
-        <source>Download this file</source>
-        <translation>Download this file</translation>
-    </message>
-    <message>
-        <location filename="../qml/LessonDetails.qml" line="346" />
+        <location filename="../qml/LessonDetails.qml" line="341" />
         <source>Skipped</source>
         <translation>Skipped</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="363" />
+        <location filename="../qml/LessonDetails.qml" line="358" />
         <source>Copy magnet link</source>
         <translation>Copy magnet link</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="369" />
+        <location filename="../qml/LessonDetails.qml" line="364" />
         <source>Continue</source>
         <translation>Continue</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="370" />
+        <location filename="../qml/LessonDetails.qml" line="365" />
         <source>Pause sharing</source>
         <translation>Pause sharing</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="370" />
+        <location filename="../qml/LessonDetails.qml" line="365" />
         <source>Pause download</source>
         <translation>Pause download</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="383" />
+        <location filename="../qml/LessonDetails.qml" line="378" />
         <source>Remove…</source>
         <translation>Remove…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="395" />
+        <location filename="../qml/LessonDetails.qml" line="390" />
         <source>Remove from library</source>
         <translation>Remove from library</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="399" />
+        <location filename="../qml/LessonDetails.qml" line="394" />
         <source>Remove and delete files</source>
         <translation>Remove and delete files</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="418" />
+        <location filename="../qml/LessonDetails.qml" line="413" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>“%1” will be deleted from this computer and you stop sharing it.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="425" />
+        <location filename="../qml/LessonDetails.qml" line="420" />
         <source>Cancel</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="427" />
+        <location filename="../qml/LessonDetails.qml" line="422" />
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
@@ -918,7 +896,7 @@
     <message>
         <location filename="../qml/PeerGraph.qml" line="184" />
         <location filename="../qml/PeerGraph.qml" line="512" />
-        <location filename="../qml/PeerGraph.qml" line="822" />
+        <location filename="../qml/PeerGraph.qml" line="820" />
         <source>You</source>
         <translation>You</translation>
     </message>
@@ -929,14 +907,14 @@
     </message>
     <message numerus="yes">
         <location filename="../qml/PeerGraph.qml" line="186" />
+        <location filename="../qml/PeerGraph.qml" line="841" />
         <location filename="../qml/PeerGraph.qml" line="843" />
-        <location filename="../qml/PeerGraph.qml" line="845" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform><numerusform>%n peers</numerusform></translation>
     </message>
     <message numerus="yes">
         <location filename="../qml/PeerGraph.qml" line="186" />
-        <location filename="../qml/PeerGraph.qml" line="843" />
+        <location filename="../qml/PeerGraph.qml" line="841" />
         <source>%n video(s)</source>
         <translation><numerusform>%n video</numerusform><numerusform>%n videos</numerusform></translation>
     </message>
@@ -946,108 +924,98 @@
         <translation>Programs</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="701" />
-        <source>Show on the map</source>
-        <translation>Show on the map</translation>
-    </message>
-    <message>
-        <location filename="../qml/PeerGraph.qml" line="701" />
-        <source>Hide from the map</source>
-        <translation>Hide from the map</translation>
-    </message>
-    <message>
-        <location filename="../qml/PeerGraph.qml" line="732" />
+        <location filename="../qml/PeerGraph.qml" line="730" />
         <source>To you</source>
         <translation>To you</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="737" />
+        <location filename="../qml/PeerGraph.qml" line="735" />
         <source>From you</source>
         <translation>From you</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="744" />
+        <location filename="../qml/PeerGraph.qml" line="742" />
         <source>Size = speed · Drag to turn · Right-drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>Size = speed · Drag to turn · Right-drag to move · Scroll to zoom · Click for details · Double-click to fit</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="745" />
+        <location filename="../qml/PeerGraph.qml" line="743" />
         <source>Size = speed · Drag to move · Scroll to zoom · Click for details · Double-click to fit</source>
         <translation>Size = speed · Drag to move · Scroll to zoom · Click for details · Double-click to fit</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="808" />
+        <location filename="../qml/PeerGraph.qml" line="806" />
         <source>Close</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="822" />
+        <location filename="../qml/PeerGraph.qml" line="820" />
         <source>Video</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="844" />
+        <location filename="../qml/PeerGraph.qml" line="842" />
         <source>Sending to you: %1</source>
         <translation>Sending to you: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="844" />
+        <location filename="../qml/PeerGraph.qml" line="842" />
         <source>Getting from you: %1</source>
         <translation>Getting from you: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="896" />
+        <location filename="../qml/PeerGraph.qml" line="894" />
         <source>Whole</source>
         <translation>Whole</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="902" />
+        <location filename="../qml/PeerGraph.qml" line="900" />
         <source>Got %1 · sent %2 since connecting</source>
         <translation>Got %1 · sent %2 since connecting</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeerGraph.qml" line="939" />
+        <location filename="../qml/PeerGraph.qml" line="937" />
         <source>and %n more</source>
         <translation><numerusform>and %n more</numerusform><numerusform>and %n more</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="953" />
-        <location filename="../qml/PeerGraph.qml" line="986" />
+        <location filename="../qml/PeerGraph.qml" line="951" />
+        <location filename="../qml/PeerGraph.qml" line="982" />
         <source>Look of the map</source>
         <translation>Look of the map</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="962" />
+        <location filename="../qml/PeerGraph.qml" line="959" />
         <source>Fit to the window</source>
         <translation>Fit to the window</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="991" />
+        <location filename="../qml/PeerGraph.qml" line="987" />
         <source>Reset</source>
         <translation>Reset</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="1000" />
+        <location filename="../qml/PeerGraph.qml" line="996" />
         <source>Glow</source>
         <translation>Glow</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="1001" />
+        <location filename="../qml/PeerGraph.qml" line="997" />
         <source>Node size</source>
         <translation>Node size</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="1002" />
+        <location filename="../qml/PeerGraph.qml" line="998" />
         <source>Traffic dots</source>
         <translation>Traffic dots</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="1003" />
+        <location filename="../qml/PeerGraph.qml" line="999" />
         <source>Turn</source>
         <translation>Turn</translation>
     </message>
     <message>
-        <location filename="../qml/PeerGraph.qml" line="1047" />
+        <location filename="../qml/PeerGraph.qml" line="1043" />
         <source>Name every peer</source>
         <translation>Name every peer</translation>
     </message>
@@ -1085,22 +1053,17 @@
         <translation><numerusform>%n peer</numerusform><numerusform>%n peers</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeerList.qml" line="100" />
-        <source>Show on the map</source>
-        <translation>Show on the map</translation>
-    </message>
-    <message>
-        <location filename="../qml/PeerList.qml" line="167" />
+        <location filename="../qml/PeerList.qml" line="161" />
         <source>Whole</source>
         <translation>Whole</translation>
     </message>
     <message>
-        <location filename="../qml/PeerList.qml" line="206" />
+        <location filename="../qml/PeerList.qml" line="200" />
         <source>got %1</source>
         <translation>got %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeerList.qml" line="211" />
+        <location filename="../qml/PeerList.qml" line="205" />
         <source>sent %1</source>
         <translation>sent %1</translation>
     </message>
@@ -1182,113 +1145,108 @@
         <source>Peers</source>
         <translation>Peers</translation>
     </message>
-    <message>
-        <location filename="../qml/PeersPage.qml" line="222" />
-        <source>Show every video</source>
-        <translation>Show every video</translation>
-    </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="242" />
+        <location filename="../qml/PeersPage.qml" line="241" />
         <source>%n tracker(s)</source>
         <translation><numerusform>%n tracker</numerusform><numerusform>%n trackers</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="243" />
+        <location filename="../qml/PeersPage.qml" line="242" />
         <source>Working: %1</source>
         <translation>Working: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="244" />
+        <location filename="../qml/PeersPage.qml" line="243" />
         <source>With errors: %1</source>
         <translation>With errors: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="245" />
+        <location filename="../qml/PeersPage.qml" line="244" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform><numerusform>%n peers</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="246" />
+        <location filename="../qml/PeersPage.qml" line="245" />
         <source>Sending to you: %1</source>
         <translation>Sending to you: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="247" />
+        <location filename="../qml/PeersPage.qml" line="246" />
         <source>Getting from you: %1</source>
         <translation>Getting from you: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="259" />
+        <location filename="../qml/PeersPage.qml" line="258" />
         <source>Find an address, program or video</source>
         <translation>Find an address, program or video</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="264" />
+        <location filename="../qml/PeersPage.qml" line="263" />
         <source>Find a peer</source>
         <translation>Find a peer</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="283" />
+        <location filename="../qml/PeersPage.qml" line="282" />
         <source>Graph</source>
         <translation>Graph</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="283" />
+        <location filename="../qml/PeersPage.qml" line="282" />
         <source>World</source>
         <translation>World</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="284" />
+        <location filename="../qml/PeersPage.qml" line="283" />
         <source>List</source>
         <translation>List</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="284" />
+        <location filename="../qml/PeersPage.qml" line="283" />
         <source>Trackers</source>
         <translation>Trackers</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="314" />
+        <location filename="../qml/PeersPage.qml" line="312" />
         <source>Exit full screen</source>
         <translation>Exit full screen</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="314" />
+        <location filename="../qml/PeersPage.qml" line="312" />
         <source>Full screen</source>
         <translation>Full screen</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="369" />
+        <location filename="../qml/PeersPage.qml" line="366" />
         <source>No one is connected yet</source>
         <translation>No one is connected yet</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="377" />
+        <location filename="../qml/PeersPage.qml" line="374" />
         <source>Looking for peers through DHT and peer exchange.</source>
         <translation>Looking for peers through DHT and peer exchange.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="378" />
+        <location filename="../qml/PeersPage.qml" line="375" />
         <source>Looking for peers through %n tracker(s).</source>
         <translation><numerusform>Looking for peers through %n tracker.</numerusform><numerusform>Looking for peers through %n trackers.</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="379" />
+        <location filename="../qml/PeersPage.qml" line="376" />
         <source>Looking for peers through %n tracker(s), DHT and peer exchange.</source>
         <translation><numerusform>Looking for peers through %n tracker, DHT and peer exchange.</numerusform><numerusform>Looking for peers through %n trackers, DHT and peer exchange.</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="386" />
+        <location filename="../qml/PeersPage.qml" line="383" />
         <source>Peers show up here as they connect.</source>
         <translation>Peers show up here as they connect.</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="411" />
+        <location filename="../qml/PeersPage.qml" line="408" />
         <source>Trackers: %1 of %2 answering</source>
         <translation>Trackers: %1 of %2 answering</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="412" />
+        <location filename="../qml/PeersPage.qml" line="409" />
         <source>See the trackers</source>
         <translation>See the trackers</translation>
     </message>
@@ -1301,165 +1259,156 @@
         <translation>Track %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="368" />
-        <location filename="../qml/PlayerPage.qml" line="457" />
-        <location filename="../qml/PlayerPage.qml" line="1795" />
+        <location filename="../qml/PlayerPage.qml" line="366" />
+        <location filename="../qml/PlayerPage.qml" line="1782" />
         <source>Download details</source>
         <translation>Download details</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="393" />
+        <location filename="../qml/PlayerPage.qml" line="391" />
         <source>Downloaded · Sharing</source>
         <translation>Downloaded · Sharing</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="393" />
+        <location filename="../qml/PlayerPage.qml" line="391" />
         <source>Downloaded %1%</source>
         <translation>Downloaded %1%</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="452" />
-        <location filename="../qml/PlayerPage.qml" line="658" />
+        <location filename="../qml/PlayerPage.qml" line="650" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform><numerusform>%n peers</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="640" />
+        <location filename="../qml/PlayerPage.qml" line="632" />
         <source>Getting the start of the video…</source>
         <translation>Getting the start of the video…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="652" />
+        <location filename="../qml/PlayerPage.qml" line="644" />
         <source>Playback starts in a moment. The rest keeps downloading while you watch.</source>
         <translation>Playback starts in a moment. The rest keeps downloading while you watch.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="684" />
+        <location filename="../qml/PlayerPage.qml" line="676" />
         <source>Loading this part first…</source>
         <translation>Loading this part first…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="557" />
-        <location filename="../qml/PlayerPage.qml" line="975" />
-        <location filename="../qml/PlayerPage.qml" line="988" />
+        <location filename="../qml/PlayerPage.qml" line="549" />
+        <location filename="../qml/PlayerPage.qml" line="967" />
         <source>Play</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="557" />
-        <location filename="../qml/PlayerPage.qml" line="975" />
-        <location filename="../qml/PlayerPage.qml" line="988" />
+        <location filename="../qml/PlayerPage.qml" line="549" />
+        <location filename="../qml/PlayerPage.qml" line="967" />
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="990" />
+        <location filename="../qml/PlayerPage.qml" line="981" />
         <source>Back 10 seconds</source>
         <translation>Back 10 seconds</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="991" />
+        <location filename="../qml/PlayerPage.qml" line="982" />
         <source>Forward 10 seconds</source>
         <translation>Forward 10 seconds</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1003" />
+        <location filename="../qml/PlayerPage.qml" line="994" />
         <source>Unmute</source>
         <translation>Unmute</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1003" />
+        <location filename="../qml/PlayerPage.qml" line="994" />
         <source>Mute</source>
         <translation>Mute</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1018" />
+        <location filename="../qml/PlayerPage.qml" line="1009" />
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1033" />
-        <source>(boost)</source>
-        <translation>(boost)</translation>
-    </message>
-    <message>
-        <location filename="../qml/PlayerPage.qml" line="1071" />
-        <location filename="../qml/PlayerPage.qml" line="1757" />
+        <location filename="../qml/PlayerPage.qml" line="1060" />
+        <location filename="../qml/PlayerPage.qml" line="1744" />
         <source>Playback speed</source>
         <translation>Playback speed</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1081" />
-        <location filename="../qml/PlayerPage.qml" line="1762" />
+        <location filename="../qml/PlayerPage.qml" line="1070" />
+        <location filename="../qml/PlayerPage.qml" line="1749" />
         <source>Picture quality</source>
         <translation>Picture quality</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1091" />
-        <location filename="../qml/PlayerPage.qml" line="1767" />
+        <location filename="../qml/PlayerPage.qml" line="1080" />
+        <location filename="../qml/PlayerPage.qml" line="1754" />
         <source>Subtitles</source>
         <translation>Subtitles</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1100" />
-        <location filename="../qml/PlayerPage.qml" line="1772" />
+        <location filename="../qml/PlayerPage.qml" line="1089" />
+        <location filename="../qml/PlayerPage.qml" line="1759" />
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1107" />
+        <location filename="../qml/PlayerPage.qml" line="1096" />
         <source>More</source>
         <translation>More</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1129" />
+        <location filename="../qml/PlayerPage.qml" line="1118" />
         <source>Exit fullscreen</source>
         <translation>Exit fullscreen</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1129" />
+        <location filename="../qml/PlayerPage.qml" line="1118" />
         <source>Fullscreen</source>
         <translation>Fullscreen</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="548" />
-        <location filename="../qml/PlayerPage.qml" line="1183" />
+        <location filename="../qml/PlayerPage.qml" line="540" />
+        <location filename="../qml/PlayerPage.qml" line="1172" />
         <source>Close</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1199" />
+        <location filename="../qml/PlayerPage.qml" line="1188" />
         <source>↓ Download speed</source>
         <translation>↓ Download speed</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1202" />
+        <location filename="../qml/PlayerPage.qml" line="1191" />
         <source>Shared in total</source>
         <translation>Shared in total</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1204" />
+        <location filename="../qml/PlayerPage.qml" line="1193" />
         <source>File pieces</source>
         <translation>File pieces</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1221" />
-        <location filename="../qml/PlayerPage.qml" line="2003" />
+        <location filename="../qml/PlayerPage.qml" line="1210" />
+        <location filename="../qml/PlayerPage.qml" line="1990" />
         <source>Downloaded</source>
         <translation>Downloaded</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1222" />
+        <location filename="../qml/PlayerPage.qml" line="1211" />
         <source>Rushing</source>
         <translation>Rushing</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1223" />
+        <location filename="../qml/PlayerPage.qml" line="1212" />
         <source>Not yet</source>
         <translation>Not yet</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="288" />
+        <location filename="../qml/PlayerPage.qml" line="286" />
         <source>My videos</source>
         <translation>My videos</translation>
     </message>
@@ -1515,651 +1464,646 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="276" />
-        <location filename="../qml/PlayerPage.qml" line="278" />
         <source>Hide sidebar</source>
         <translation>Hide sidebar</translation>
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="276" />
-        <location filename="../qml/PlayerPage.qml" line="278" />
         <source>Show sidebar</source>
         <translation>Show sidebar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="392" />
-        <location filename="../qml/PlayerPage.qml" line="727" />
+        <location filename="../qml/PlayerPage.qml" line="390" />
+        <location filename="../qml/PlayerPage.qml" line="719" />
         <source>Playing on %1</source>
         <translation>Playing on %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="393" />
+        <location filename="../qml/PlayerPage.qml" line="391" />
         <source>Downloaded · Not sharing</source>
         <translation>Downloaded · Not sharing</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="427" />
-        <location filename="../qml/PlayerPage.qml" line="452" />
+        <location filename="../qml/PlayerPage.qml" line="425" />
         <source>See the peers</source>
         <translation>See the peers</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="547" />
+        <location filename="../qml/PlayerPage.qml" line="539" />
         <source>Back to the app</source>
         <translation>Back to the app</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="553" />
+        <location filename="../qml/PlayerPage.qml" line="545" />
         <source>Back 10 s</source>
         <translation>Back 10 s</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="560" />
+        <location filename="../qml/PlayerPage.qml" line="552" />
         <source>Forward 10 s</source>
         <translation>Forward 10 s</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="637" />
-        <location filename="../qml/PlayerPage.qml" line="684" />
+        <location filename="../qml/PlayerPage.qml" line="629" />
+        <location filename="../qml/PlayerPage.qml" line="676" />
         <source>Storage limit reached</source>
         <translation>Storage limit reached</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="638" />
+        <location filename="../qml/PlayerPage.qml" line="630" />
         <source>Looking for peers who have this video…</source>
         <translation>Looking for peers who have this video…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="639" />
+        <location filename="../qml/PlayerPage.qml" line="631" />
         <source>This video can’t be played.</source>
         <translation>This video can’t be played.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="649" />
+        <location filename="../qml/PlayerPage.qml" line="641" />
         <source>Downloads are paused. Remove videos you’ve finished, or raise the limit.</source>
         <translation>Downloads are paused. Remove videos you’ve finished, or raise the limit.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="651" />
+        <location filename="../qml/PlayerPage.qml" line="643" />
         <source>Make sure at least one computer that has it is online.</source>
         <translation>Make sure at least one computer that has it is online.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="665" />
+        <location filename="../qml/PlayerPage.qml" line="657" />
         <source>Storage settings</source>
         <translation>Storage settings</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="725" />
+        <location filename="../qml/PlayerPage.qml" line="717" />
         <source>Connecting to %1…</source>
         <translation>Connecting to %1…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="726" />
+        <location filename="../qml/PlayerPage.qml" line="718" />
         <source>Pair with %1</source>
         <translation>Pair with %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="737" />
+        <location filename="../qml/PlayerPage.qml" line="729" />
         <source>That code didn’t match. Type the new code on the TV.</source>
         <translation>That code didn’t match. Type the new code on the TV.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="738" />
+        <location filename="../qml/PlayerPage.qml" line="730" />
         <source>Type the code shown on the TV.</source>
         <translation>Type the code shown on the TV.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="759" />
+        <location filename="../qml/PlayerPage.qml" line="751" />
         <source>Pair</source>
         <translation>Pair</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="771" />
+        <location filename="../qml/PlayerPage.qml" line="763" />
         <source>The TV is loading the video. Parts that aren’t downloaded yet load first.</source>
         <translation>The TV is loading the video. Parts that aren’t downloaded yet load first.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="772" />
+        <location filename="../qml/PlayerPage.qml" line="764" />
         <source>The TV pulls the video straight from this computer over Wi-Fi. Use the controls below as a remote. Keep the app open until you finish.</source>
         <translation>The TV pulls the video straight from this computer over Wi-Fi. Use the controls below as a remote. Keep the app open until you finish.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="784" />
+        <location filename="../qml/PlayerPage.qml" line="776" />
         <source>Subtitles: sent along</source>
         <translation>Subtitles: sent along</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="785" />
+        <location filename="../qml/PlayerPage.qml" line="777" />
         <source>Subtitles: not supported</source>
         <translation>Subtitles: not supported</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="785" />
+        <location filename="../qml/PlayerPage.qml" line="777" />
         <source>Subtitles: off</source>
         <translation>Subtitles: off</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="806" />
-        <location filename="../qml/PlayerPage.qml" line="878" />
+        <location filename="../qml/PlayerPage.qml" line="798" />
+        <location filename="../qml/PlayerPage.qml" line="870" />
         <source>Cancel</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="806" />
+        <location filename="../qml/PlayerPage.qml" line="798" />
         <source>Stop casting and play here</source>
         <translation>Stop casting and play here</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="849" />
+        <location filename="../qml/PlayerPage.qml" line="841" />
         <source>Up next in %n second(s)</source>
         <translation><numerusform>Up next in %n second</numerusform><numerusform>Up next in %n seconds</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="855" />
+        <location filename="../qml/PlayerPage.qml" line="847" />
         <source>Episode %1</source>
         <translation>Episode %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="877" />
+        <location filename="../qml/PlayerPage.qml" line="869" />
         <source>Play now</source>
         <translation>Play now</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="997" />
+        <location filename="../qml/PlayerPage.qml" line="988" />
         <source>Next episode</source>
         <translation>Next episode</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="997" />
+        <location filename="../qml/PlayerPage.qml" line="988" />
         <source>Next track</source>
         <translation>Next track</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1061" />
-        <location filename="../qml/PlayerPage.qml" line="1778" />
-        <location filename="../qml/PlayerPage.qml" line="1936" />
+        <location filename="../qml/PlayerPage.qml" line="1050" />
+        <location filename="../qml/PlayerPage.qml" line="1765" />
+        <location filename="../qml/PlayerPage.qml" line="1923" />
         <source>Episodes</source>
         <translation>Episodes</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1061" />
-        <location filename="../qml/PlayerPage.qml" line="1936" />
+        <location filename="../qml/PlayerPage.qml" line="1050" />
+        <location filename="../qml/PlayerPage.qml" line="1923" />
         <source>Tracks</source>
         <translation>Tracks</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1116" />
-        <location filename="../qml/PlayerPage.qml" line="1782" />
-        <location filename="../qml/PlayerPage.qml" line="1817" />
+        <location filename="../qml/PlayerPage.qml" line="1105" />
+        <location filename="../qml/PlayerPage.qml" line="1769" />
+        <location filename="../qml/PlayerPage.qml" line="1804" />
         <source>Cast to TV</source>
         <translation>Cast to TV</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1124" />
+        <location filename="../qml/PlayerPage.qml" line="1113" />
         <source>Picture in picture</source>
         <translation>Picture in picture</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1182" />
+        <location filename="../qml/PlayerPage.qml" line="1171" />
         <source>Download &amp; sharing</source>
         <translation>Download &amp; sharing</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1200" />
+        <location filename="../qml/PlayerPage.qml" line="1189" />
         <source>↑ Sending to others</source>
         <translation>↑ Sending to others</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1201" />
+        <location filename="../qml/PlayerPage.qml" line="1190" />
         <source>Peers connected</source>
         <translation>Peers connected</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1226" />
+        <location filename="../qml/PlayerPage.qml" line="1215" />
         <source>This video</source>
         <translation>This video</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1232" />
+        <location filename="../qml/PlayerPage.qml" line="1221" />
         <source>Share this video</source>
         <translation>Share this video</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1232" />
+        <location filename="../qml/PlayerPage.qml" line="1221" />
         <source>Download this video</source>
         <translation>Download this video</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1233" />
+        <location filename="../qml/PlayerPage.qml" line="1222" />
         <source>Not sharing. It still plays from your computer.</source>
         <translation>Not sharing. It still plays from your computer.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1234" />
+        <location filename="../qml/PlayerPage.qml" line="1223" />
         <source>Others can get it from you while %1 is open.</source>
         <translation>Others can get it from you while %1 is open.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1235" />
+        <location filename="../qml/PlayerPage.qml" line="1224" />
         <source>Paused. Playback stops at the first part that isn’t here yet.</source>
         <translation>Paused. Playback stops at the first part that isn’t here yet.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1236" />
+        <location filename="../qml/PlayerPage.qml" line="1225" />
         <source>Downloads while you watch, the part you’re at first.</source>
         <translation>Downloads while you watch, the part you’re at first.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1240" />
+        <location filename="../qml/PlayerPage.qml" line="1229" />
         <source>All videos</source>
         <translation>All videos</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1244" />
+        <location filename="../qml/PlayerPage.qml" line="1233" />
         <source>Share with peers</source>
         <translation>Share with peers</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1245" />
+        <location filename="../qml/PlayerPage.qml" line="1234" />
         <source>Paused for every video. Downloads wait too.</source>
         <translation>Paused for every video. Downloads wait too.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1246" />
+        <location filename="../qml/PlayerPage.qml" line="1235" />
         <source>Every finished video is shared while %1 is open.</source>
         <translation>Every finished video is shared while %1 is open.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1271" />
+        <location filename="../qml/PlayerPage.qml" line="1260" />
         <source>Speed limits</source>
         <translation>Speed limits</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1287" />
+        <location filename="../qml/PlayerPage.qml" line="1276" />
         <source>Same as all videos</source>
         <translation>Same as all videos</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1305" />
+        <location filename="../qml/PlayerPage.qml" line="1294" />
         <source>Limits for this video</source>
         <translation>Limits for this video</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1316" />
-        <location filename="../qml/PlayerPage.qml" line="1796" />
+        <location filename="../qml/PlayerPage.qml" line="1305" />
+        <location filename="../qml/PlayerPage.qml" line="1783" />
         <source>Open folder</source>
         <translation>Open folder</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1384" />
+        <location filename="../qml/PlayerPage.qml" line="1373" />
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1406" />
+        <location filename="../qml/PlayerPage.qml" line="1395" />
         <source>Fit to screen</source>
         <translation>Fit to screen</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1407" />
+        <location filename="../qml/PlayerPage.qml" line="1396" />
         <source>Crop black bars</source>
         <translation>Crop black bars</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1408" />
+        <location filename="../qml/PlayerPage.qml" line="1397" />
         <source>Fill screen</source>
         <translation>Fill screen</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1409" />
-        <location filename="../qml/PlayerPage.qml" line="1419" />
+        <location filename="../qml/PlayerPage.qml" line="1398" />
+        <location filename="../qml/PlayerPage.qml" line="1408" />
         <source>Stretch</source>
         <translation>Stretch</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1410" />
+        <location filename="../qml/PlayerPage.qml" line="1399" />
         <source>Original size</source>
         <translation>Original size</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1416" />
+        <location filename="../qml/PlayerPage.qml" line="1405" />
         <source>Fit</source>
         <translation>Fit</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1417" />
+        <location filename="../qml/PlayerPage.qml" line="1406" />
         <source>Crop bars</source>
         <translation>Crop bars</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1418" />
+        <location filename="../qml/PlayerPage.qml" line="1407" />
         <source>Fill</source>
         <translation>Fill</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1433" />
+        <location filename="../qml/PlayerPage.qml" line="1422" />
         <source>Standard</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1434" />
+        <location filename="../qml/PlayerPage.qml" line="1423" />
         <source>Sharp (high-quality scaler)</source>
         <translation>Sharp (high-quality scaler)</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1435" />
+        <location filename="../qml/PlayerPage.qml" line="1424" />
         <source>AMD FSR — crisp, light on the GPU</source>
         <translation>AMD FSR — crisp, light on the GPU</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1436" />
+        <location filename="../qml/PlayerPage.qml" line="1425" />
         <source>NVIDIA Image Scaling</source>
         <translation>NVIDIA Image Scaling</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1437" />
+        <location filename="../qml/PlayerPage.qml" line="1426" />
         <source>AI super resolution — best for slides and text</source>
         <translation>AI super resolution — best for slides and text</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1445" />
+        <location filename="../qml/PlayerPage.qml" line="1434" />
         <source>Picture size</source>
         <translation>Picture size</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1493" />
+        <location filename="../qml/PlayerPage.qml" line="1482" />
         <source>Upscaling</source>
         <translation>Upscaling</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1503" />
+        <location filename="../qml/PlayerPage.qml" line="1492" />
         <source>not installed</source>
         <translation>not installed</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1518" />
+        <location filename="../qml/PlayerPage.qml" line="1507" />
         <source>This video is shown smaller than it is, so upscaling has nothing to do here. It sharpens videos that are enlarged to fill the screen, like 720p or 1080p on a bigger screen.</source>
         <translation>This video is shown smaller than it is, so upscaling has nothing to do here. It sharpens videos that are enlarged to fill the screen, like 720p or 1080p on a bigger screen.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1524" />
+        <location filename="../qml/PlayerPage.qml" line="1513" />
         <source>Video info</source>
         <translation>Video info</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1531" />
+        <location filename="../qml/PlayerPage.qml" line="1520" />
         <source>HDR and RTX</source>
         <translation>HDR and RTX</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1534" />
+        <location filename="../qml/PlayerPage.qml" line="1523" />
         <source>HDR output</source>
         <translation>HDR output</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1542" />
+        <location filename="../qml/PlayerPage.qml" line="1531" />
         <source>RTX Video Super Resolution</source>
         <translation>RTX Video Super Resolution</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1543" />
-        <location filename="../qml/PlayerPage.qml" line="1552" />
+        <location filename="../qml/PlayerPage.qml" line="1532" />
+        <location filename="../qml/PlayerPage.qml" line="1541" />
         <source>needs an RTX card</source>
         <translation>needs an RTX card</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1543" />
-        <location filename="../qml/PlayerPage.qml" line="1552" />
+        <location filename="../qml/PlayerPage.qml" line="1532" />
+        <location filename="../qml/PlayerPage.qml" line="1541" />
         <source>needs HDR</source>
         <translation>needs HDR</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1551" />
+        <location filename="../qml/PlayerPage.qml" line="1540" />
         <source>RTX Video HDR</source>
         <translation>RTX Video HDR</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1552" />
+        <location filename="../qml/PlayerPage.qml" line="1541" />
         <source>SDR to HDR</source>
         <translation>SDR to HDR</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1564" />
+        <location filename="../qml/PlayerPage.qml" line="1553" />
         <source>HDR output sends HDR videos to the screen in HDR. Turn on HDR in Windows display settings first. The RTX options need HDR output and an NVIDIA RTX graphics card.</source>
         <translation>HDR output sends HDR videos to the screen in HDR. Turn on HDR in Windows display settings first. The RTX options need HDR output and an NVIDIA RTX graphics card.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1568" />
+        <location filename="../qml/PlayerPage.qml" line="1557" />
         <source>Adjust picture…</source>
         <translation>Adjust picture…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1569" />
+        <location filename="../qml/PlayerPage.qml" line="1558" />
         <source>Changed</source>
         <translation>Changed</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1573" />
+        <location filename="../qml/PlayerPage.qml" line="1562" />
         <source>Motion</source>
         <translation>Motion</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1576" />
+        <location filename="../qml/PlayerPage.qml" line="1565" />
         <source>Smooth motion</source>
         <translation>Smooth motion</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1588" />
+        <location filename="../qml/PlayerPage.qml" line="1577" />
         <source>Video %1p shown at %2p.</source>
         <translation>Video %1p shown at %2p.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1589" />
+        <location filename="../qml/PlayerPage.qml" line="1578" />
         <source>Smooth motion matches the video to your screen’s refresh rate and blends frames, so pans and scrolling look even. It does not invent new frames.</source>
         <translation>Smooth motion matches the video to your screen’s refresh rate and blends frames, so pans and scrolling look even. It does not invent new frames.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1598" />
-        <location filename="../qml/PlayerPage.qml" line="1659" />
-        <location filename="../qml/PlayerPage.qml" line="1711" />
+        <location filename="../qml/PlayerPage.qml" line="1587" />
+        <location filename="../qml/PlayerPage.qml" line="1648" />
+        <location filename="../qml/PlayerPage.qml" line="1698" />
         <source>Off</source>
         <translation>Off</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1618" />
+        <location filename="../qml/PlayerPage.qml" line="1607" />
         <source>Add subtitle file…</source>
         <translation>Add subtitle file…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1619" />
+        <location filename="../qml/PlayerPage.qml" line="1608" />
         <source>Bigger text</source>
         <translation>Bigger text</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1620" />
+        <location filename="../qml/PlayerPage.qml" line="1609" />
         <source>Smaller text</source>
         <translation>Smaller text</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1621" />
+        <location filename="../qml/PlayerPage.qml" line="1610" />
         <source>Show earlier</source>
         <translation>Show earlier</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1622" />
+        <location filename="../qml/PlayerPage.qml" line="1611" />
         <source>Show later</source>
         <translation>Show later</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1640" />
+        <location filename="../qml/PlayerPage.qml" line="1629" />
         <source>Audio track</source>
         <translation>Audio track</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1656" />
+        <location filename="../qml/PlayerPage.qml" line="1645" />
         <source>Sound</source>
         <translation>Sound</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1677" />
+        <location filename="../qml/PlayerPage.qml" line="1666" />
         <source>Audio sync</source>
         <translation>Audio sync</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1682" />
-        <location filename="../qml/PlayerPage.qml" line="1683" />
+        <location filename="../qml/PlayerPage.qml" line="1671" />
         <source>Audio earlier</source>
         <translation>Audio earlier</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1694" />
-        <location filename="../qml/PlayerPage.qml" line="1695" />
+        <location filename="../qml/PlayerPage.qml" line="1682" />
         <source>Audio later</source>
         <translation>Audio later</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1663" />
+        <location filename="../qml/PlayerPage.qml" line="1652" />
         <source>Reset volume to 100%</source>
         <translation>Reset volume to 100%</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1658" />
+        <location filename="../qml/PlayerPage.qml" line="1647" />
         <source>Equalizer…</source>
         <translation>Equalizer…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1701" />
+        <location filename="../qml/PlayerPage.qml" line="1688" />
         <source>Reset</source>
         <translation>Reset</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1709" />
+        <location filename="../qml/PlayerPage.qml" line="1696" />
         <source>Auto volume</source>
         <translation>Auto volume</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1716" />
+        <location filename="../qml/PlayerPage.qml" line="1703" />
         <source>Same level for every video</source>
         <translation>Same level for every video</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1721" />
+        <location filename="../qml/PlayerPage.qml" line="1708" />
         <source>Night mode: clear speech</source>
         <translation>Night mode: clear speech</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1721" />
+        <location filename="../qml/PlayerPage.qml" line="1708" />
         <source>Booms down</source>
         <translation>Booms down</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1728" />
+        <location filename="../qml/PlayerPage.qml" line="1715" />
         <source>Sound output</source>
         <translation>Sound output</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1736" />
+        <location filename="../qml/PlayerPage.qml" line="1723" />
         <source>System default</source>
         <translation>System default</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1737" />
+        <location filename="../qml/PlayerPage.qml" line="1724" />
         <source>your pick is unplugged</source>
         <translation>your pick is unplugged</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1792" />
+        <location filename="../qml/PlayerPage.qml" line="1779" />
         <source>Take a snapshot</source>
         <translation>Take a snapshot</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1797" />
+        <location filename="../qml/PlayerPage.qml" line="1784" />
         <source>Copy magnet link</source>
         <translation>Copy magnet link</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1829" />
+        <location filename="../qml/PlayerPage.qml" line="1816" />
         <source>Searching this Wi-Fi…</source>
         <translation>Searching this Wi-Fi…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1838" />
+        <location filename="../qml/PlayerPage.qml" line="1825" />
         <source>Search again</source>
         <translation>Search again</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1846" />
+        <location filename="../qml/PlayerPage.qml" line="1833" />
         <source>No TV found on this network.</source>
         <translation>No TV found on this network.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1875" />
-        <location filename="../qml/PlayerPage.qml" line="2001" />
+        <location filename="../qml/PlayerPage.qml" line="1862" />
+        <location filename="../qml/PlayerPage.qml" line="1988" />
         <source>Playing</source>
         <translation>Playing</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1889" />
+        <location filename="../qml/PlayerPage.qml" line="1876" />
         <source>Stop casting · Play here</source>
         <translation>Stop casting · Play here</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1899" />
+        <location filename="../qml/PlayerPage.qml" line="1886" />
         <source>The TV must be on the same Wi-Fi as this computer. Skip anywhere on the TV and that part still loads first.</source>
         <translation>The TV must be on the same Wi-Fi as this computer. Skip anywhere on the TV and that part still loads first.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1907" />
+        <location filename="../qml/PlayerPage.qml" line="1894" />
         <source>No TV found? Mirror your whole screen instead with &lt;b&gt;%1&lt;/b&gt;.</source>
         <translation>No TV found? Mirror your whole screen instead with &lt;b&gt;%1&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1907" />
+        <location filename="../qml/PlayerPage.qml" line="1894" />
         <source>Screen Mirroring</source>
         <translation>Screen Mirroring</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1942" />
+        <location filename="../qml/PlayerPage.qml" line="1929" />
         <source>%1 of %2 watched</source>
         <translation>%1 of %2 watched</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1942" />
+        <location filename="../qml/PlayerPage.qml" line="1929" />
         <source>%1 of %2 played</source>
         <translation>%1 of %2 played</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2002" />
+        <location filename="../qml/PlayerPage.qml" line="1989" />
         <source>Watched</source>
         <translation>Watched</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2002" />
+        <location filename="../qml/PlayerPage.qml" line="1989" />
         <source>Played</source>
         <translation>Played</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2016" />
+        <location filename="../qml/PlayerPage.qml" line="2003" />
         <source>Only the track you play and the next one download. Tick others in Details and files to get them too.</source>
         <translation>Only the track you play and the next one download. Tick others in Details and files to get them too.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2017" />
+        <location filename="../qml/PlayerPage.qml" line="2004" />
         <source>Only the episode you watch and the next one download. Tick others in Details and files to get them too.</source>
         <translation>Only the episode you watch and the next one download. Tick others in Details and files to get them too.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2026" />
+        <location filename="../qml/PlayerPage.qml" line="2013" />
         <source>Snapshot saved to the downloads folder.</source>
         <translation>Snapshot saved to the downloads folder.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2033" />
+        <location filename="../qml/PlayerPage.qml" line="2020" />
         <source>Add subtitle file</source>
         <translation>Add subtitle file</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2034" />
+        <location filename="../qml/PlayerPage.qml" line="2021" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>Subtitles (*.srt *.vtt *.ass *.ssa)</translation>
     </message>
@@ -2223,150 +2167,144 @@
     </message>
     <message>
         <location filename="../qml/Sidebar.qml" line="115" />
-        <location filename="../qml/Sidebar.qml" line="400" />
+        <location filename="../qml/Sidebar.qml" line="435" />
         <source>Version %1</source>
         <translation>Version %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="165" />
+        <location filename="../qml/Sidebar.qml" line="162" />
         <source>Storage</source>
         <translation>Storage</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="169" />
+        <location filename="../qml/Sidebar.qml" line="166" />
         <source>%1 of %2</source>
         <translation>%1 of %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="185" />
+        <location filename="../qml/Sidebar.qml" line="182" />
         <source>Limit reached · downloads paused</source>
         <translation>Limit reached · downloads paused</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="186" />
+        <location filename="../qml/Sidebar.qml" line="183" />
         <source>No limit</source>
         <translation>No limit</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="187" />
+        <location filename="../qml/Sidebar.qml" line="184" />
         <source>%1 free on %2</source>
         <translation>%1 free on %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="211" />
+        <location filename="../qml/Sidebar.qml" line="240" />
         <source>See the peers</source>
         <translation>See the peers</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="219" />
-        <location filename="../qml/Sidebar.qml" line="220" />
+        <location filename="../qml/Sidebar.qml" line="212" />
         <source>Speed limits</source>
         <translation>Speed limits</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="235" />
+        <location filename="../qml/Sidebar.qml" line="228" />
         <source>Sharing paused</source>
         <translation>Sharing paused</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="235" />
+        <location filename="../qml/Sidebar.qml" line="228" />
         <source>Online</source>
         <translation>Online</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="240" />
+        <location filename="../qml/Sidebar.qml" line="256" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform><numerusform>%n peers</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="262" />
+        <location filename="../qml/Sidebar.qml" line="270" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 sending · %2 getting</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="286" />
-        <location filename="../qml/Sidebar.qml" line="306" />
+        <location filename="../qml/Sidebar.qml" line="331" />
+        <location filename="../qml/Sidebar.qml" line="351" />
         <source>Others can't connect to you</source>
         <translation>Others can't connect to you</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="315" />
+        <location filename="../qml/Sidebar.qml" line="360" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="317" />
+        <location filename="../qml/Sidebar.qml" line="362" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="318" />
+        <location filename="../qml/Sidebar.qml" line="363" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="321" />
+        <location filename="../qml/Sidebar.qml" line="366" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="328" />
+        <location filename="../qml/Sidebar.qml" line="373" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="330" />
+        <location filename="../qml/Sidebar.qml" line="375" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="331" />
+        <location filename="../qml/Sidebar.qml" line="376" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="336" />
+        <location filename="../qml/Sidebar.qml" line="381" />
         <source>Got it</source>
         <translation>Got it</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="345" />
+        <location filename="../qml/Sidebar.qml" line="305" />
         <source>Limit</source>
         <translation>Limit</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="361" />
+        <location filename="../qml/Sidebar.qml" line="398" />
         <source>Dark</source>
         <translation>Dark</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="361" />
+        <location filename="../qml/Sidebar.qml" line="398" />
         <source>Light</source>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="361" />
+        <location filename="../qml/Sidebar.qml" line="398" />
         <source>Match system</source>
         <translation>Match system</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="363" />
-        <source>Theme</source>
-        <translation>Theme</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="371" />
+        <location filename="../qml/Sidebar.qml" line="406" />
         <source>Language</source>
         <translation>Language</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="400" />
-        <location filename="../qml/Sidebar.qml" line="401" />
+        <location filename="../qml/Sidebar.qml" line="435" />
+        <location filename="../qml/Sidebar.qml" line="436" />
         <source>Updates</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="407" />
+        <location filename="../qml/Sidebar.qml" line="442" />
         <source>About</source>
         <translation>About</translation>
     </message>
@@ -2559,95 +2497,93 @@
     </message>
     <message>
         <location filename="../qml/TrackPanel.qml" line="357" />
-        <location filename="../qml/TrackPanel.qml" line="359" />
         <source>Hide details</source>
         <translation>Hide details</translation>
     </message>
     <message>
         <location filename="../qml/TrackPanel.qml" line="357" />
-        <location filename="../qml/TrackPanel.qml" line="359" />
         <source>Details</source>
         <translation>Details</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="433" />
+        <location filename="../qml/TrackPanel.qml" line="431" />
         <source>Playing: it downloads first, in the order you hear it.</source>
         <translation>Playing: it downloads first, in the order you hear it.</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="434" />
+        <location filename="../qml/TrackPanel.qml" line="432" />
         <source>You asked for this one: it downloads in the background.</source>
         <translation>You asked for this one: it downloads in the background.</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="435" />
+        <location filename="../qml/TrackPanel.qml" line="433" />
         <source>Plays next, so it is downloading now.</source>
         <translation>Plays next, so it is downloading now.</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="436" />
+        <location filename="../qml/TrackPanel.qml" line="434" />
         <source>Downloads when you play it, or now with Download.</source>
         <translation>Downloads when you play it, or now with Download.</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="451" />
+        <location filename="../qml/TrackPanel.qml" line="449" />
         <source>Format</source>
         <translation>Format</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="451" />
+        <location filename="../qml/TrackPanel.qml" line="449" />
         <source>%1-bit</source>
         <translation>%1-bit</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="453" />
+        <location filename="../qml/TrackPanel.qml" line="451" />
         <source>Length</source>
         <translation>Length</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="454" />
+        <location filename="../qml/TrackPanel.qml" line="452" />
         <source>Bit rate</source>
         <translation>Bit rate</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="455" />
+        <location filename="../qml/TrackPanel.qml" line="453" />
         <source>Size</source>
         <translation>Size</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="456" />
+        <location filename="../qml/TrackPanel.qml" line="454" />
         <source>Album</source>
         <translation>Album</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="457" />
-        <location filename="../qml/TrackPanel.qml" line="475" />
-        <location filename="../qml/TrackPanel.qml" line="476" />
+        <location filename="../qml/TrackPanel.qml" line="455" />
+        <location filename="../qml/TrackPanel.qml" line="473" />
+        <location filename="../qml/TrackPanel.qml" line="474" />
         <source>File</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="491" />
+        <location filename="../qml/TrackPanel.qml" line="489" />
         <source>Play</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="497" />
+        <location filename="../qml/TrackPanel.qml" line="495" />
         <source>Download</source>
         <translation>Download</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="503" />
+        <location filename="../qml/TrackPanel.qml" line="501" />
         <source>Stop downloading</source>
         <translation>Stop downloading</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="519" />
+        <location filename="../qml/TrackPanel.qml" line="517" />
         <source>No track matches “%1”</source>
         <translation>No track matches “%1”</translation>
     </message>
     <message>
-        <location filename="../qml/TrackPanel.qml" line="529" />
+        <location filename="../qml/TrackPanel.qml" line="527" />
         <source>Only the track you play and the next one download. Open a track's details to download others too.</source>
         <translation>Only the track you play and the next one download. Open a track's details to download others too.</translation>
     </message>
@@ -2755,17 +2691,17 @@
         <translation>Tier %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrackerList.qml" line="216" />
+        <location filename="../qml/TrackerList.qml" line="213" />
         <source>%1 finished</source>
         <translation>%1 finished</translation>
     </message>
     <message>
-        <location filename="../qml/TrackerList.qml" line="225" />
+        <location filename="../qml/TrackerList.qml" line="222" />
         <source>Now</source>
         <translation>Now</translation>
     </message>
     <message>
-        <location filename="../qml/TrackerList.qml" line="225" />
+        <location filename="../qml/TrackerList.qml" line="222" />
         <source>in %1</source>
         <translation>in %1</translation>
     </message>
@@ -3207,17 +3143,12 @@
         <translation>Video: %1</translation>
     </message>
     <message>
-        <location filename="../qml/VideoBadge.qml" line="21" />
-        <source>Video info</source>
-        <translation>Video info</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoBadge.qml" line="78" />
+        <location filename="../qml/VideoBadge.qml" line="75" />
         <source>%1-bit</source>
         <translation>%1-bit</translation>
     </message>
     <message>
-        <location filename="../qml/VideoBadge.qml" line="79" />
+        <location filename="../qml/VideoBadge.qml" line="76" />
         <source>%1 fps</source>
         <translation>%1 fps</translation>
     </message>
@@ -3513,81 +3444,78 @@
     </message>
     <message>
         <location filename="../qml/WebSeedPanel.qml" line="136" />
-        <location filename="../qml/WebSeedPanel.qml" line="137" />
-        <location filename="../qml/WebSeedPanel.qml" line="232" />
-        <location filename="../qml/WebSeedPanel.qml" line="233" />
+        <location filename="../qml/WebSeedPanel.qml" line="230" />
         <source>Check again</source>
         <translation>Check again</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="144" />
-        <location filename="../qml/WebSeedPanel.qml" line="145" />
+        <location filename="../qml/WebSeedPanel.qml" line="143" />
         <source>Remove this web seed</source>
         <translation>Remove this web seed</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="165" />
+        <location filename="../qml/WebSeedPanel.qml" line="163" />
         <source>Web seed address</source>
         <translation>Web seed address</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="172" />
+        <location filename="../qml/WebSeedPanel.qml" line="170" />
         <source>Add</source>
         <translation>Add</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="181" />
+        <location filename="../qml/WebSeedPanel.qml" line="179" />
         <source>This video already has that web seed.</source>
         <translation>This video already has that web seed.</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="182" />
-        <location filename="../qml/WebSeedPanel.qml" line="241" />
+        <location filename="../qml/WebSeedPanel.qml" line="180" />
+        <location filename="../qml/WebSeedPanel.qml" line="238" />
         <source>Use a web address that starts with http:// or https://.</source>
         <translation>Use a web address that starts with http:// or https://.</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="188" />
+        <location filename="../qml/WebSeedPanel.qml" line="186" />
         <source>For a torrent with several files, give the folder that holds the torrent’s folder.</source>
         <translation>For a torrent with several files, give the folder that holds the torrent’s folder.</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="195" />
+        <location filename="../qml/WebSeedPanel.qml" line="193" />
         <source>.torrent file on the web</source>
         <translation>.torrent file on the web</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="201" />
+        <location filename="../qml/WebSeedPanel.qml" line="199" />
         <source>A magnet link has no list of what is in the video, and a web seed can’t send one. Upload the .torrent file next to the video and give its address: Copy magnet link takes it along, so a viewer can start with no peer at all.</source>
         <translation>A magnet link has no list of what is in the video, and a web seed can’t send one. Upload the .torrent file next to the video and give its address: Copy magnet link takes it along, so a viewer can start with no peer at all.</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="216" />
+        <location filename="../qml/WebSeedPanel.qml" line="214" />
         <source>Address of the .torrent file</source>
         <translation>Address of the .torrent file</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="223" />
+        <location filename="../qml/WebSeedPanel.qml" line="221" />
         <source>Set</source>
         <translation>Set</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="252" />
+        <location filename="../qml/WebSeedPanel.qml" line="249" />
         <source>Save .torrent…</source>
         <translation>Save .torrent…</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="258" />
+        <location filename="../qml/WebSeedPanel.qml" line="255" />
         <source>With the web seeds above in it</source>
         <translation>With the web seeds above in it</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="267" />
+        <location filename="../qml/WebSeedPanel.qml" line="264" />
         <source>Save the .torrent file</source>
         <translation>Save the .torrent file</translation>
     </message>
     <message>
-        <location filename="../qml/WebSeedPanel.qml" line="269" />
+        <location filename="../qml/WebSeedPanel.qml" line="266" />
         <source>Torrent files (*.torrent)</source>
         <translation>Torrent files (*.torrent)</translation>
     </message>
@@ -3679,23 +3607,18 @@
         <source>You are here (your system's region)</source>
         <translation>You are here (your system's region)</translation>
     </message>
-    <message>
-        <location filename="../qml/WorldMap.qml" line="977" />
-        <source>Show on the graph</source>
-        <translation>Show on the graph</translation>
-    </message>
     <message numerus="yes">
-        <location filename="../qml/WorldMap.qml" line="997" />
+        <location filename="../qml/WorldMap.qml" line="996" />
         <source>and %n more</source>
         <translation><numerusform>and %n more</numerusform><numerusform>and %n more</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="1013" />
+        <location filename="../qml/WorldMap.qml" line="1012" />
         <source>IP locations: DB-IP.com · Map: Natural Earth</source>
         <translation>IP locations: DB-IP.com · Map: Natural Earth</translation>
     </message>
     <message>
-        <location filename="../qml/WorldMap.qml" line="1026" />
+        <location filename="../qml/WorldMap.qml" line="1025" />
         <source>Fit to the window</source>
         <translation>Fit to the window</translation>
     </message>

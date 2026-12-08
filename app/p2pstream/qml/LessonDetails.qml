@@ -290,10 +290,6 @@ Dialog {
                                 enabled: !row.modelData.video
                                 checked: row.modelData.wanted
                                 hoverEnabled: true
-                                ToolTip.visible: hovered
-                                ToolTip.delay: 400
-                                ToolTip.text: row.modelData.video ? (row.modelData.episode ? qsTr("The episode you watch is always downloaded.") : qsTr("The video is always downloaded."))
-                                              : row.modelData.wanted ? qsTr("Skip this file") : qsTr("Download this file")
                                 onClicked: { backend.setFileWanted(dlg.lessonId, row.modelData.index, !row.modelData.wanted); dlg.refreshFiles() }
                                 background: Rectangle {
                                     radius: 6
@@ -320,7 +316,6 @@ Dialog {
                                 kind: "ghost"; compact: true; implicitWidth: 30; implicitHeight: 30
                                 iconName: "play"
                                 Accessible.name: qsTr("Play this episode")
-                                ToolTip.visible: hovered; ToolTip.delay: 400; ToolTip.text: qsTr("Play this episode")
                                 onClicked: { dlg.close(); backend.playEpisode(dlg.lessonId, row.modelData.index, 0, 0) }
                             }
                             Text {
@@ -447,9 +442,6 @@ Dialog {
         border.color: hint && statHover.hovered ? Theme.accent : Theme.line
         HoverHandler { id: statHover; enabled: stat.hint !== ""; cursorShape: Qt.PointingHandCursor }
         TapHandler { enabled: stat.hint !== ""; onTapped: stat.tapped() }
-        ToolTip.visible: hint !== "" && statHover.hovered
-        ToolTip.delay: 600
-        ToolTip.text: hint
         Icon {
             visible: stat.hint !== ""
             anchors { right: parent.right; top: parent.top; margins: 12 }

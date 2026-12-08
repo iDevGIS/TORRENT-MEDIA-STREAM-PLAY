@@ -95,7 +95,8 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   host:port (the row shows its URL when one seed is on that host), and a magnet's `x.pe` peers come with the
   `resume_data` source ("Link or saved list"). Half-open connections are hidden, so the panel and the Online card
   count the same peers. Rows sort by "sending or getting" then whole copies, never by speed (they would jump).
-  The card's TapHandler opens the page unless the speed button is hovered (a parent TapHandler fires too).
+  The Online card has no click of its own: its peers chip (`onlinePeersChip`) opens the page, its speeds and limits
+  (`onlineSpeedZone`) and the gauge open the speed limits; in the player the peer count in the status pill does too.
   The page is a Loader over everything in Main (`peersOpen`); the player keeps playing under it, so `dialogOpen`
   includes it (HDR mode's native window would cover it) and every player `Shortcut` checks `keysOn` (Shortcuts fire
   whatever covers them: typing K in the search paused the video, and two Esc shortcuts cancel each other).
@@ -268,6 +269,9 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   (resolution, source, codec, audio, HDR), keeps the year (the last year-like word: "Blade Runner 2049 2017") and
   SxxEyy, and leaves a name that doesn't look like a release name alone. QML uses `title || name`.
 - **Fullscreen title vs. the Video info panel:** both sit top-left; the panel's `topMargin` is 64 in fullscreen.
+- **No tooltips anywhere** (the owner's call: they got in the way and looked cheap). Not `ToolTip.*`, not a hover
+  hint: a control says what it does with its icon, its text or the place it sits in; icon-only buttons keep
+  `Accessible.name` for screen readers. Hover cards that show data (the maps' peer and country cards) are not tooltips.
 - **Ticks in menus: `tickable` / `ticked`, never `checkable` / `checked`** on `StyledMenuItem`. A checkable MenuItem
   toggles `checked` itself on click, so clicking the row that was already on removed its tick while the setting stayed
   ("I can't switch modes"). `ticked:` only shows the state; `onTriggered` sets it.

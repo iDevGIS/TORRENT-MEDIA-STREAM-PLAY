@@ -274,8 +274,6 @@ Item {
                 iconName: "sidebar"; iconSize: 16
                 ink: backend.playerSidebar ? Theme.accent : Theme.text
                 Accessible.name: backend.playerSidebar ? qsTr("Hide sidebar") : qsTr("Show sidebar")
-                ToolTip.visible: hovered; ToolTip.delay: 400
-                ToolTip.text: (backend.playerSidebar ? qsTr("Hide sidebar") : qsTr("Show sidebar")) + "  (B)"
                 onClicked: backend.playerSidebar = !backend.playerSidebar
             }
             // back to the library: a pill with a round arrow badge (fills with the accent and nudges left on hover)
@@ -447,14 +445,8 @@ Item {
                             }
                         }
                         HoverHandler { cursorShape: Qt.PointingHandCursor }
-                        ToolTip.visible: hovered
-                        ToolTip.delay: 400
-                        ToolTip.text: qsTr("%n peer(s)", "", player.cur.peers || 0) + " · " + qsTr("See the peers")
                     }
                 }
-                ToolTip.visible: hovered && !peersBtn.hovered
-                ToolTip.delay: 500
-                ToolTip.text: qsTr("Download details")
             }
         }
     }
@@ -985,7 +977,6 @@ Item {
                             name: player.isPaused ? "play" : "pauseFill"; filled: true; size: 20; color: "white"
                         }
                     }
-                    ToolTip.visible: hovered; ToolTip.text: (player.isPaused ? qsTr("Play") : qsTr("Pause")) + "  (Space)"
                 }
                 CtrlButton { visible: controls.fitSkips; iconName: "replay"; label: "10"; tip: qsTr("Back 10 seconds") + "  (←)"; onClicked: player.seekBy(-10) }
                 CtrlButton { visible: controls.fitSkips; iconName: "forward"; label: "10"; tip: qsTr("Forward 10 seconds") + "  (→)"; onClicked: player.seekBy(10) }
@@ -1029,8 +1020,6 @@ Item {
                         width: 14; height: 14; radius: 7; color: "white"
                         border.color: vol.value > 100 ? Theme.amberDot : Theme.accent; border.width: 3
                     }
-                    ToolTip.visible: hovered || pressed
-                    ToolTip.text: Math.round(value) + "%" + (value > 100 ? "  " + qsTr("(boost)") : "")
                 }
 
                 Text {
@@ -1680,7 +1669,6 @@ Item {
                 AppButton {
                     kind: "soft"; compact: true; text: "−"; implicitWidth: 32; implicitHeight: 30
                     Accessible.name: qsTr("Audio earlier")
-                    ToolTip.visible: hovered; ToolTip.text: qsTr("Audio earlier")
                     onClicked: video.audioDelay = Math.round((video.audioDelay - 0.1) * 10) / 10
                 }
                 Text {
@@ -1692,7 +1680,6 @@ Item {
                 AppButton {
                     kind: "soft"; compact: true; text: "+"; implicitWidth: 32; implicitHeight: 30
                     Accessible.name: qsTr("Audio later")
-                    ToolTip.visible: hovered; ToolTip.text: qsTr("Audio later")
                     onClicked: video.audioDelay = Math.round((video.audioDelay + 0.1) * 10) / 10
                 }
                 AppButton {
@@ -2104,9 +2091,6 @@ Item {
                 color: controls.ink
             }
         }
-        ToolTip.visible: hovered && tip !== ""
-        ToolTip.text: tip
-        ToolTip.delay: 400
     }
 
     // a round button over the video in picture in picture
@@ -2119,7 +2103,6 @@ Item {
         hoverEnabled: true
         opacity: enabled ? 1 : 0.4
         Accessible.name: tip
-        ToolTip.visible: hovered && tip !== ""; ToolTip.text: tip; ToolTip.delay: 500
         background: Rectangle { radius: width / 2; color: pb.big ? Qt.rgba(1, 1, 1, pb.hovered ? 0.3 : 0.2) : (pb.hovered ? Qt.rgba(1, 1, 1, 0.18) : "transparent") }
         contentItem: Item { Icon { anchors.centerIn: parent; name: pb.iconName; size: pb.big ? 22 : 17; color: "white"; filled: pb.iconName === "play" || pb.iconName === "pauseFill" } }
     }

@@ -974,7 +974,6 @@ Item {
                     color: phover.hovered ? Qt.rgba(1, 1, 1, 0.06) : "transparent"
                     HoverHandler { id: phover; cursorShape: Qt.PointingHandCursor }
                     TapHandler { onTapped: w.page.showInGraph(prow.modelData.key) }
-                    ToolTip.visible: phover.hovered; ToolTip.delay: 600; ToolTip.text: qsTr("Show on the graph")
                     RowLayout {
                         anchors { fill: parent; leftMargin: 6; rightMargin: 6 }
                         spacing: 8
@@ -1024,7 +1023,6 @@ Item {
         kind: "ghost"; implicitWidth: 40; implicitHeight: 40; pill: true
         iconName: "target"; iconSize: 18; ink: "#9CA4B3"
         Accessible.name: qsTr("Fit to the window")
-        ToolTip.visible: hovered; ToolTip.delay: 400; ToolTip.text: Accessible.name
         background: Rectangle { radius: 20; color: Qt.rgba(8 / 255, 10 / 255, 24 / 255, 0.82); border.color: Qt.rgba(125 / 255, 240 / 255, 1, 0.16) }
         onClicked: { w.selectedCode = ""; w.fit() }
     }

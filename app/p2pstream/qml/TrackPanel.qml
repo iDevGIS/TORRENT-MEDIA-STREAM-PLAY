@@ -355,8 +355,6 @@ Rectangle {
                                     rotation: item.open ? 270 : 90
                                     Behavior on rotation { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
                                     Accessible.name: item.open ? qsTr("Hide details") : qsTr("Details")
-                                    ToolTip.visible: hovered; ToolTip.delay: 600
-                                    ToolTip.text: item.open ? qsTr("Hide details") : qsTr("Details")
                                     onClicked: panel.openFile = item.open ? -1 : item.t.index
                                 }
                             }

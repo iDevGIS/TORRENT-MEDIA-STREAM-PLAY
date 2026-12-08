@@ -495,9 +495,6 @@ Item {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: viz.picked(chip.modelData.id)
                     }
-                    ToolTip.visible: chipMouse.containsMouse && !chip.on
-                    ToolTip.text: modelData.name
-                    ToolTip.delay: 400
                 }
             }
         }

@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **No more tooltips.** The small hover labels are gone everywhere; they got in the way.
+- **The Online card has clear parts**: the peers chip opens the Peers page, the speeds and limits open the speed
+  limits. The card itself no longer opens anything.
+
 ## [1.16.1] - 2026-12-08
 
 ### Changed

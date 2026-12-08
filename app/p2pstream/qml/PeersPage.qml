@@ -219,7 +219,6 @@ Rectangle {
                         color: chipHover.hovered ? Theme.accentSoft : Qt.alpha(Theme.accent, 0.12)
                         HoverHandler { id: chipHover; cursorShape: Qt.PointingHandCursor }
                         TapHandler { onTapped: page.lessonId = "" }
-                        ToolTip.visible: chipHover.hovered; ToolTip.delay: 500; ToolTip.text: qsTr("Show every video")
                         Row {
                             id: chipRow
                             anchors.centerIn: parent
@@ -291,7 +290,6 @@ Rectangle {
                             color: on ? Theme.accentSoft : segHover.hovered ? Theme.hover : "transparent"
                             HoverHandler { id: segHover; cursorShape: Qt.PointingHandCursor }
                             TapHandler { onTapped: page.setView(segBtn.modelData.v) }
-                            ToolTip.visible: segHover.hovered; ToolTip.delay: 600; ToolTip.text: segBtn.modelData.label + "  (" + segBtn.modelData.key + ")"
                             Row {
                                 id: segRow
                                 anchors.centerIn: parent
@@ -312,7 +310,6 @@ Rectangle {
                 kind: "ghost"; compact: true; implicitWidth: 36; implicitHeight: 36
                 iconName: page.appWindow && page.appWindow.isFull ? "exitFull" : "full"; iconSize: 16
                 Accessible.name: page.appWindow && page.appWindow.isFull ? qsTr("Exit full screen") : qsTr("Full screen")
-                ToolTip.visible: hovered; ToolTip.delay: 400; ToolTip.text: Accessible.name + "  (F)"
                 onClicked: page.toggleFull()
             }
         }

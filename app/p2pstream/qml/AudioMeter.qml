@@ -243,9 +243,6 @@ Item {
                 }
             }
             HoverHandler { id: scopeHover }
-            ToolTip.visible: scopeHover.hovered
-            ToolTip.delay: 300
-            ToolTip.text: (meter.info.labels || []).join("  ")
         }
 
         // ---- the audio system, then the layout as a tag and the rate · bitrate

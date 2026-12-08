@@ -195,9 +195,6 @@ Item {
                             color: row.r.state === "error" ? Theme.err : row.r.state === "working" ? Theme.greenInk : Theme.faint
                             elide: Text.ElideRight
                             HoverHandler { id: msgHover }
-                            ToolTip.visible: msgHover.hovered && truncated
-                            ToolTip.delay: 500
-                            ToolTip.text: text
                         }
                     }
                     // what the last scrape counted

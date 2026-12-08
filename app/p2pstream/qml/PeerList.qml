@@ -95,9 +95,6 @@ Item {
                 border.color: peerHover.hovered ? Qt.alpha(Theme.accent, 0.45) : Theme.line
                 HoverHandler { id: peerHover; cursorShape: Qt.PointingHandCursor }
                 TapHandler { onTapped: lst.page.showInGraph(lst.page.peerKey(row.r)) }
-                ToolTip.visible: peerHover.hovered && !row.r.group
-                ToolTip.delay: 700
-                ToolTip.text: qsTr("Show on the map")
                 RowLayout {
                     anchors { fill: parent; leftMargin: 12; rightMargin: 16 }
                     spacing: 14
@@ -131,9 +128,6 @@ Item {
                             spacing: 10
                             Flag {
                                 code: row.r.group === false ? row.r.country || "" : ""
-                                ToolTip.visible: flagHover.hovered && ok
-                                ToolTip.text: lst.page.countryName(code)
-                                ToolTip.delay: 300
                                 HoverHandler { id: flagHover }
                             }
                             Text {

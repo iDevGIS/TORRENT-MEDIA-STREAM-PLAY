@@ -56,7 +56,6 @@ Rectangle {
                 implicitWidth: 28; implicitHeight: 28
                 iconName: "info"
                 Accessible.name: qsTr("Details and files")
-                ToolTip.visible: hovered; ToolTip.delay: 500; ToolTip.text: qsTr("Details and files")
                 onClicked: card.detailsRequested()
             }
             AppButton {

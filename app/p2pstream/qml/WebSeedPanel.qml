@@ -134,7 +134,6 @@ Popup {
                             iconName: "replay"; iconSize: 14
                             enabled: seedRow.modelData.check !== "checking"
                             Accessible.name: qsTr("Check again")
-                            ToolTip.visible: hovered; ToolTip.delay: 400; ToolTip.text: qsTr("Check again")
                             onClicked: { backend.checkWebSeed(panel.lessonId, seedRow.modelData.url); panel.refresh() }
                         }
                         AppButton {
@@ -142,7 +141,6 @@ Popup {
                             kind: "ghost"; compact: true; implicitWidth: 30; implicitHeight: 30
                             iconName: "close"; iconSize: 14
                             Accessible.name: qsTr("Remove this web seed")
-                            ToolTip.visible: hovered; ToolTip.delay: 400; ToolTip.text: qsTr("Remove this web seed")
                             onClicked: { backend.removeWebSeed(panel.lessonId, seedRow.modelData.url); panel.refresh() }
                         }
                     }
@@ -230,7 +228,6 @@ Popup {
                     iconName: "replay"; iconSize: 14
                     enabled: panel.torrent.code !== "checking"
                     Accessible.name: qsTr("Check again")
-                    ToolTip.visible: hovered; ToolTip.delay: 400; ToolTip.text: qsTr("Check again")
                     onClicked: { backend.checkTorrentUrl(panel.lessonId); panel.refresh() }
                 }
             }

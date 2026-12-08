@@ -16,9 +16,6 @@ AbstractButton {
     implicitHeight: 48
     hoverEnabled: true
     Accessible.name: qsTr("Video: %1").arg([info.label, info.hdr, info.codec].filter(x => !!x).join(" "))
-    ToolTip.visible: hovered
-    ToolTip.delay: 400
-    ToolTip.text: qsTr("Video info") + "  (V)"
 
     // chip colours by HDR family: gold for HDR10, white-to-lilac for Dolby Vision, mint for HLG
     readonly property var chip: info.family === "dv" ? ["#FFFFFF", "#C4B5FD"]
