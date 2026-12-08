@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **A world map of your peers.** The Peers page has a World view (or W) next to the graph: every country is drawn,
+  tinted by how many of your peers are in it, with a curved line from you to each peer in the colour of its program
+  and dots moving along it for the traffic. The list of countries shows how many peers and how fast; click a country
+  to zoom to it and see its peers (click one to find it on the graph). Countries are worked out on your computer
+  from a table that comes with the app (IP geolocation by DB-IP): no address is sent anywhere.
+
+### Changed
+- The Peers page's **Map** view is now called **Graph**, so it isn't mixed up with the World map.
+
 ## [1.12.0] - 2026-12-08
 
 ### Added

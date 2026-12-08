@@ -3,11 +3,12 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Peers, as a page of its own (like the player: the whole window, Back or Esc returns): everyone we are connected
-// to, for every video that has peers or for one video (lessonId). Two views of the same data: a map of who is linked
-// to what (PeerGraph: you in the middle, your videos around you, each peer linked to the videos it shares with you,
-// the traffic flowing along the links) and a list (PeerList); a third lists the trackers that find them
-// (TrackerList). Opened from the sidebar's Online card and from the details dialog's Peers tile (Main.openPeers).
-// Only what libtorrent already knows: nothing is looked up online.
+// to, for every video that has peers or for one video (lessonId). Three views of the same data: a graph of who is
+// linked to what (PeerGraph: you in the middle, your videos around you, each peer linked to the videos it shares with
+// you, the traffic flowing along the links), a world map of where they are (WorldMap: a line from you to each peer's
+// country) and a list (PeerList); a fourth lists the trackers that find them (TrackerList). Opened from the sidebar's
+// Online card and from the details dialog's Peers tile (Main.openPeers). Only what libtorrent already knows, and each
+// address's country from a table in the app: nothing is looked up online.
 Rectangle {
     id: page
     color: Theme.bg
@@ -15,7 +16,7 @@ Rectangle {
     property string lessonId: ""          // "" = every video with peers
     property var groups: []               // backend.peers(lessonId), refreshed every second
     property var trackerGroups: []        // backend.trackers(lessonId): on the Trackers view, and while nobody is here
-    property string view: appWindow ? appWindow.peerView : "graph"   // graph | list | trackers (kept for the session)
+    property string view: appWindow ? appWindow.peerView : "graph"   // graph | world | list | trackers (kept for the session)
     property string query: search.text.trim().toLowerCase()
     readonly property int peerCount: groups.reduce((n, g) => n + g.rows.length, 0)
     readonly property int sendingCount: groups.reduce((n, g) => n + g.sending, 0)
@@ -126,10 +127,17 @@ Rectangle {
         if (!appWindow) return
         if (appWindow.isFull) appWindow.showNormal(); else appWindow.showFull()
     }
-    Shortcut { sequence: "Esc"; onActivated: if (search.activeFocus && search.text) search.text = ""; else if (graph.selectedKey) graph.select(""); else page.leave() }
+    Shortcut {
+        sequence: "Esc"
+        onActivated: if (search.activeFocus && search.text) search.text = ""
+                     else if (page.view === "world" && world.selectedCode) world.select("")
+                     else if (page.view === "graph" && graph.selectedKey) graph.select("")
+                     else page.leave()
+    }
     Shortcut { sequence: "F"; enabled: !search.activeFocus; onActivated: page.toggleFull() }
     Shortcut { sequence: "G"; enabled: !search.activeFocus; onActivated: page.setView(page.view === "graph" ? "list" : "graph") }
     Shortcut { sequence: "T"; enabled: !search.activeFocus; onActivated: page.setView("trackers") }
+    Shortcut { sequence: "W"; enabled: !search.activeFocus; onActivated: page.setView("world") }
     Shortcut { sequence: "Ctrl+F"; onActivated: search.forceActiveFocus() }
 
     // -- the bar -----------------------------------------------------------------------------------------------------
@@ -253,7 +261,7 @@ Rectangle {
                 }
                 onAccepted: graph.selectFirstMatch()
             }
-            // Map | List | Trackers
+            // Graph | World | List | Trackers
             Rectangle {
                 implicitWidth: seg.implicitWidth + 6
                 implicitHeight: 36
@@ -265,8 +273,8 @@ Rectangle {
                     anchors.centerIn: parent
                     spacing: 2
                     Repeater {
-                        model: [{ v: "graph", icon: "graph", label: qsTr("Map"), key: "G" }, { v: "list", icon: "list", label: qsTr("List"), key: "G" },
-                                { v: "trackers", icon: "tracker", label: qsTr("Trackers"), key: "T" }]
+                        model: [{ v: "graph", icon: "graph", label: qsTr("Graph"), key: "G" }, { v: "world", icon: "globe", label: qsTr("World"), key: "W" },
+                                { v: "list", icon: "list", label: qsTr("List"), key: "G" }, { v: "trackers", icon: "tracker", label: qsTr("Trackers"), key: "T" }]
                         Rectangle {
                             id: segBtn
                             required property var modelData
@@ -312,6 +320,13 @@ Rectangle {
         page: page
         cfg: page.appWindow ? page.appWindow.peerGraphCfg : null
     }
+    WorldMap {
+        id: world
+        objectName: "peerWorld"
+        anchors { left: parent.left; right: parent.right; top: bar.bottom; bottom: parent.bottom }
+        visible: page.view === "world"
+        page: page
+    }
     PeerList {
         id: list
         objectName: "peerListView"
@@ -332,11 +347,12 @@ Rectangle {
     Column {
         id: lonely
         objectName: "peersEmpty"
-        readonly property bool onMap: page.view === "graph"
+        readonly property bool onMap: page.view === "graph" || page.view === "world"
+        readonly property var mapView: page.view === "world" ? world : graph
         visible: page.peerCount === 0 && page.view !== "trackers"
         width: Math.min(page.width - 80, 520)
-        x: onMap ? Math.max(20, Math.min(page.width - width - 20, graph.youX - width / 2)) : (page.width - width) / 2
-        y: onMap ? graph.y + graph.youY + 52 : list.y + (list.height - height) / 2
+        x: onMap ? Math.max(20, Math.min(page.width - width - 20, mapView.youX - width / 2)) : (page.width - width) / 2
+        y: onMap ? Math.min(mapView.y + mapView.youY + 52, page.height - height - 70) : list.y + (list.height - height) / 2
         spacing: 6
         Icon { visible: !lonely.onMap; anchors.horizontalCenter: parent.horizontalCenter; name: "users"; size: 34; color: Theme.faint }
         Item { visible: !lonely.onMap; width: 1; height: 4 }

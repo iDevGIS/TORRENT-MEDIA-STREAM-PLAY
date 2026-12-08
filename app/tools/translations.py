@@ -924,7 +924,7 @@ T = {
     'Since connecting': ('ตั้งแต่เชื่อมต่อ', '接続してから', '연결 이후', '连接以来', 'Từ khi kết nối', 'Sejak tersambung'),
     'Hide from the map': ('ซ่อนจากแผนที่', 'マップで非表示', '지도에서 숨기기', '在图中隐藏', 'Ẩn khỏi bản đồ', 'Sembunyikan dari peta'),
     'Show on the map': ('ดูบนแผนที่', 'マップで表示', '지도에서 보기', '在图中显示', 'Xem trên bản đồ', 'Tampilkan di peta'),
-    'Map': ('แผนที่', 'マップ', '지도', '关系图', 'Bản đồ', 'Peta'),
+    'Graph': ('กราฟ', 'グラフ', '그래프', '关系图', 'Đồ thị', 'Grafik'),
     'List': ('รายการ', 'リスト', '목록', '列表', 'Danh sách', 'Daftar'),
     'Look of the map': ('ปรับแต่งการแสดงผล', 'マップの表示', '지도 표시 설정', '图的外观', 'Giao diện bản đồ', 'Tampilan peta'),
     'Name every peer': ('แสดงชื่อทุกเครื่อง', 'すべてのピアに名前を表示', '모든 피어 이름 표시', '显示每个节点的名称', 'Hiện tên mọi peer', 'Tampilkan nama semua peer'),
@@ -971,4 +971,14 @@ T = {
     'Peers show up here as they connect.': ('เครื่องที่ต่อเข้ามาจะขึ้นที่นี่ทันที', '接続したピアはここに表示されます。', '연결되면 여기에 표시됩니다.', '节点连上后会显示在这里。', 'Peer sẽ hiện ở đây khi kết nối.', 'Peer muncul di sini saat tersambung.'),
     'Trackers: %1 of %2 answering': ('Tracker: ตอบ %1 จาก %2', 'トラッカー: %2 件中 %1 件が応答', '트래커: %2개 중 %1개 응답', 'Tracker：%2 个中 %1 个有回应', 'Tracker: %1/%2 phản hồi', 'Tracker: %1 dari %2 menjawab'),
     'See the trackers': ('ดู tracker', 'トラッカーを見る', '트래커 보기', '查看 Tracker', 'Xem tracker', 'Lihat tracker'),
+    # --- peers: the World view ---------------------------------------------------
+    'World': ('แผนที่โลก', '世界地図', '세계 지도', '世界地图', 'Bản đồ thế giới', 'Peta dunia'),
+    'Countries': ('ประเทศ', '国・地域', '국가', '国家/地区', 'Quốc gia', 'Negara'),
+    'Place not known': ('ไม่รู้ว่าอยู่ที่ไหน', '場所不明', '위치 알 수 없음', '位置未知', 'Không rõ vị trí', 'Lokasi tidak diketahui'),
+    'Peers out on the internet show up here, by country.': ('เครื่องที่อยู่บนอินเทอร์เน็ตจะขึ้นที่นี่ แยกตามประเทศ', 'インターネット上のピアが国・地域ごとにここに表示されます。', '인터넷에 있는 피어가 여기에 국가별로 표시됩니다.', '互联网上的节点会按国家/地区显示在这里。', 'Các peer trên internet sẽ hiện ở đây, theo quốc gia.', 'Peer di internet muncul di sini, per negara.'),
+    'You are here': ('คุณอยู่ที่นี่', '現在地', '현재 위치', '你在这里', 'Bạn ở đây', 'Anda di sini'),
+    "You are here (your system's region)": ('คุณอยู่ที่นี่ (ตามภูมิภาคของระบบ)', '現在地（システムの地域設定から）', '현재 위치 (시스템 지역 기준)', '你在这里（按系统地区）', 'Bạn ở đây (theo vùng của hệ thống)', 'Anda di sini (menurut wilayah sistem)'),
+    'Show on the graph': ('ดูบนกราฟ', 'グラフで表示', '그래프에서 보기', '在关系图中显示', 'Xem trên đồ thị', 'Tampilkan di grafik'),
+    'IP locations: DB-IP.com · Map: Natural Earth': ('ตำแหน่ง IP: DB-IP.com · แผนที่: Natural Earth', 'IP の位置: DB-IP.com · 地図: Natural Earth', 'IP 위치: DB-IP.com · 지도: Natural Earth', 'IP 位置：DB-IP.com · 地图：Natural Earth', 'Vị trí IP: DB-IP.com · Bản đồ: Natural Earth', 'Lokasi IP: DB-IP.com · Peta: Natural Earth'),
+    "A line's colour is the peer's program, as on the graph · Scroll to zoom · Drag to move · Click a country · Double-click to fit": ('สีเส้น = โปรแกรมของเครื่องนั้น (เหมือนบนกราฟ) · scroll = ซูม · ลาก = เลื่อน · คลิก = ดูประเทศ · ดับเบิลคลิก = พอดีจอ', '線の色 = ピアのプログラム（グラフと同じ） · スクロールでズーム · ドラッグで移動 · クリックで国・地域 · ダブルクリックで全体表示', '선 색 = 피어의 프로그램 (그래프와 같음) · 스크롤로 확대/축소 · 끌어서 이동 · 클릭하면 국가 · 두 번 클릭하면 맞추기', '线条颜色 = 节点的程序（与关系图相同） · 滚轮缩放 · 拖动可移动 · 点击查看国家/地区 · 双击适应窗口', 'Màu đường = chương trình của peer (như trên đồ thị) · Cuộn để phóng to · Kéo để di chuyển · Bấm vào một quốc gia · Bấm đúp để vừa màn hình', 'Warna garis = program peer (seperti di grafik) · Gulir untuk zoom · Seret untuk geser · Klik sebuah negara · Klik ganda untuk menyesuaikan'),
 }

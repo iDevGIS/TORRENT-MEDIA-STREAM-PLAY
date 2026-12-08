@@ -61,9 +61,10 @@ a source, so the more people watch a video, the faster it reaches the next perso
   - Skip the files you don't need, then pause, continue or remove a video (keeping or deleting its files).
 - **Storage**: choose the drive and folder for your videos, move the ones you have, and set a space limit (default: no limit).
 - **Speed limits** for download and upload, set separately. Computers on the same LAN are never limited. **Don’t upload (0 B/s)** turns sharing off for everyone, LAN included. A single video can have limits of its own (details dialog → Speed limits), which hold back LAN peers too.
-- **See your peers**: click the Online card (or the Peers tile in a video's details) for the Peers page: a 3D map
+- **See your peers**: click the Online card (or the Peers tile in a video's details) for the Peers page: a 3D graph
   (or flat, 2D) of you, your videos and every peer linked to them, coloured and badged by program, with the traffic flowing
-  along the links; or a list with address, program, how much of the video it has, the speed both ways, and how you
+  along the links; a world map with a curved line from you to every peer's country (worked out on your computer,
+  nothing is sent); or a list with address, program, how much of the video it has, the speed both ways, and how you
   are connected; or its trackers: which work, how many peers each gave, seeds and downloaders, the next ask
   (passkeys hidden). The app introduces itself as **BudToZai-P2P Stream Play** (peer ID `-BZ…`), so other programs
   can tell it apart.

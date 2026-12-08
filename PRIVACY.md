@@ -45,6 +45,10 @@ Uninstalling or deleting the app folder alone does not remove them, so a reinsta
 - **Windows media controls:** while something plays, its title (and for music the artist, album and cover) is
   handed to Windows, which shows it in the media flyout and **on the lock screen**, and lets the media keys control
   it. It stays on this computer, but anyone who looks at the locked screen sees what is playing.
+- **Peers' countries (the Peers page's World view):** the app finds which country each connected peer's IP
+  address belongs to in a table that comes with the app (DB-IP's IP to Country Lite). The lookup happens on your
+  computer: no address is sent anywhere for it. You are shown in the country of your public IP address, as
+  peers and trackers report it to the app, or else in your system's region setting. Nothing of this is stored.
 - The app does **not** use your camera, microphone, location or contacts, does not start with Windows,
   and does not run in the background after you choose **Quit**.
 
@@ -108,7 +112,7 @@ If you do not want your IP address to be seen by others, use a VPN, or do not us
 ## 5. Third parties
 
 The trackers, peers, DHT nodes and web seeds above are run by other people, not by us. GitHub (updates) is run by GitHub, Inc. They have their own
-practices, and we cannot control what they log. The app's components (libtorrent, libmpv, Qt, pychromecast, pyatv) run on your
+practices, and we cannot control what they log. The app's components (libtorrent, libmpv, Qt, pychromecast, pyatv) and its country table run on your
 computer and do not send data anywhere other than what is described above.
 
 ## 6. Children

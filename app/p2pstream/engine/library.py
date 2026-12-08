@@ -28,7 +28,7 @@ from dataclasses import asdict, dataclass, field
 import libtorrent as lt
 
 from .session import CLIENT_NAME, set_upload_off, upload_is_off
-from .. import __version__, tags
+from .. import __version__, geo, tags
 from ..names import pretty_title
 from .streamer import AUDIO_EXT, SUB_EXT, Streamer, pick_video, plan_priorities, video_files
 
@@ -244,7 +244,8 @@ def peer_row(p) -> dict:
         incoming=not web and not flags & lt.peer_info.outgoing_connection,
         connecting=bool(flags & (lt.peer_info.connecting | lt.peer_info.handshake)),
         sources=[n for n, bit in PEER_SOURCES if src & bit],
-        lan=not web and is_lan(host))
+        lan=not web and is_lan(host),
+        country=geo.country(host))          # looked up on this computer (geo: a table, no request)
 
 
 def is_lan(host: str) -> bool:
@@ -340,6 +341,7 @@ class Library:
         # what the tracker alerts said, per video and tracker URL: peers (last reply), at / wall (when),
         # error / err_at (last failure), warning (the tracker's message)
         self.tracker_log: dict[str, dict[str, dict]] = {}
+        self.external_ip = ""               # our public address, from libtorrent (external_ip_alert)
         self.torrent_checks: dict[str, dict] = {}            # lid -> the last check of its torrent_url
         self.xs_fetching: set[str] = set()                   # magnets whose .torrent is being fetched (xs=)
         self._exports: dict[str, str] = {}                   # lid -> where to write its .torrent (resume data)
@@ -819,6 +821,9 @@ class Library:
                 last = self.seed_checks.get(lid, {}).get(a.server_url, {}) if lid else {}
                 if lid and time.monotonic() - last.get("at", -1e9) > 60:
                     self.check_web_seed(lid, a.server_url)
+            elif isinstance(a, lt.external_ip_alert):
+                # our public address, as peers or trackers see it: the World view puts you in its country
+                self.external_ip = str(a.external_address)
             elif isinstance(a, (lt.tracker_reply_alert, lt.tracker_error_alert, lt.tracker_warning_alert)):
                 lid = self._id_of(a.handle)
                 if lid:

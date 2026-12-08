@@ -1108,182 +1108,187 @@
 <context>
     <name>PeersPage</name>
     <message>
-        <location filename="../qml/PeersPage.qml" line="52" />
+        <location filename="../qml/PeersPage.qml" line="53" />
         <source>Tracker</source>
         <translation>トラッカー</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="53" />
+        <location filename="../qml/PeersPage.qml" line="54" />
         <source>DHT</source>
         <translation>DHT</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="54" />
+        <location filename="../qml/PeersPage.qml" line="55" />
         <source>Peer exchange</source>
         <translation>ピア交換 (PEX)</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="55" />
+        <location filename="../qml/PeersPage.qml" line="56" />
         <source>Local network</source>
         <translation>ローカルネットワーク</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="56" />
+        <location filename="../qml/PeersPage.qml" line="57" />
         <source>Link or saved list</source>
         <translation>リンクか保存済みリスト</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="61" />
+        <location filename="../qml/PeersPage.qml" line="62" />
         <source>Web seed · HTTP</source>
         <translation>Web シード · HTTP</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="63" />
+        <location filename="../qml/PeersPage.qml" line="64" />
         <source>Encrypted</source>
         <translation>暗号化</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="64" />
+        <location filename="../qml/PeersPage.qml" line="65" />
         <source>They connected</source>
         <translation>相手から接続</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="64" />
+        <location filename="../qml/PeersPage.qml" line="65" />
         <source>We connected</source>
         <translation>こちらから接続</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="65" />
+        <location filename="../qml/PeersPage.qml" line="66" />
         <source>On your network</source>
         <translation>同じネットワーク内</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="66" />
+        <location filename="../qml/PeersPage.qml" line="67" />
         <source>Found by %1</source>
         <translation>%1 で発見</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="94" />
+        <location filename="../qml/PeersPage.qml" line="95" />
         <source>Web seed</source>
         <translation>Web シード</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="96" />
+        <location filename="../qml/PeersPage.qml" line="97" />
         <source>Other programs</source>
         <translation>その他のプログラム</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="154" />
+        <location filename="../qml/PeersPage.qml" line="162" />
         <source>Back</source>
         <translation>戻る</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="194" />
+        <location filename="../qml/PeersPage.qml" line="202" />
         <source>Peers</source>
         <translation>接続中のピア</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="207" />
+        <location filename="../qml/PeersPage.qml" line="215" />
         <source>Show every video</source>
         <translation>すべての動画を表示</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="227" />
+        <location filename="../qml/PeersPage.qml" line="235" />
         <source>%n tracker(s)</source>
         <translation><numerusform>トラッカー %n 件</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="228" />
+        <location filename="../qml/PeersPage.qml" line="236" />
         <source>Working: %1</source>
         <translation>応答あり: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="229" />
+        <location filename="../qml/PeersPage.qml" line="237" />
         <source>With errors: %1</source>
         <translation>エラー: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="230" />
+        <location filename="../qml/PeersPage.qml" line="238" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n ピア</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="231" />
+        <location filename="../qml/PeersPage.qml" line="239" />
         <source>Sending to you: %1</source>
         <translation>あなたへ送信中: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="232" />
+        <location filename="../qml/PeersPage.qml" line="240" />
         <source>Getting from you: %1</source>
         <translation>あなたから受信中: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="244" />
+        <location filename="../qml/PeersPage.qml" line="252" />
         <source>Find an address, program or video</source>
         <translation>アドレス・プログラム・動画で検索</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="249" />
+        <location filename="../qml/PeersPage.qml" line="257" />
         <source>Find a peer</source>
         <translation>ピアを検索</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="268" />
-        <source>Map</source>
-        <translation>マップ</translation>
+        <location filename="../qml/PeersPage.qml" line="276" />
+        <source>Graph</source>
+        <translation>グラフ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="268" />
+        <location filename="../qml/PeersPage.qml" line="276" />
+        <source>World</source>
+        <translation>世界地図</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="277" />
         <source>List</source>
         <translation>リスト</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="269" />
+        <location filename="../qml/PeersPage.qml" line="277" />
         <source>Trackers</source>
         <translation>トラッカー</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="299" />
+        <location filename="../qml/PeersPage.qml" line="307" />
         <source>Exit full screen</source>
         <translation>全画面を終了</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="299" />
+        <location filename="../qml/PeersPage.qml" line="307" />
         <source>Full screen</source>
         <translation>全画面</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="346" />
+        <location filename="../qml/PeersPage.qml" line="362" />
         <source>No one is connected yet</source>
         <translation>まだ誰も接続していません</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="354" />
+        <location filename="../qml/PeersPage.qml" line="370" />
         <source>Looking for peers through DHT and peer exchange.</source>
         <translation>DHT とピア交換でピアを探しています。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="355" />
+        <location filename="../qml/PeersPage.qml" line="371" />
         <source>Looking for peers through %n tracker(s).</source>
         <translation><numerusform>トラッカー %n 件でピアを探しています。</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="356" />
+        <location filename="../qml/PeersPage.qml" line="372" />
         <source>Looking for peers through %n tracker(s), DHT and peer exchange.</source>
         <translation><numerusform>トラッカー %n 件、DHT、ピア交換でピアを探しています。</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="363" />
+        <location filename="../qml/PeersPage.qml" line="379" />
         <source>Peers show up here as they connect.</source>
         <translation>接続したピアはここに表示されます。</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="388" />
+        <location filename="../qml/PeersPage.qml" line="404" />
         <source>Trackers: %1 of %2 answering</source>
         <translation>トラッカー: %2 件中 %1 件が応答</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="389" />
+        <location filename="../qml/PeersPage.qml" line="405" />
         <source>See the trackers</source>
         <translation>トラッカーを見る</translation>
     </message>
@@ -3532,6 +3537,92 @@
         <location filename="../qml/WebSeedPanel.qml" line="269" />
         <source>Torrent files (*.torrent)</source>
         <translation>Torrent ファイル (*.torrent)</translation>
+    </message>
+</context>
+<context>
+    <name>WorldMap</name>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="371" />
+        <location filename="../qml/WorldMap.qml" line="371" />
+        <source>You</source>
+        <translation>あなた</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="427" />
+        <location filename="../qml/WorldMap.qml" line="584" />
+        <source>You are here</source>
+        <translation>現在地</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/WorldMap.qml" line="428" />
+        <location filename="../qml/WorldMap.qml" line="585" />
+        <source>%n peer(s)</source>
+        <translation><numerusform>%n ピア</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="455" />
+        <source>Countries</source>
+        <translation>国・地域</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="509" />
+        <source>Peers out on the internet show up here, by country.</source>
+        <translation>インターネット上のピアが国・地域ごとにここに表示されます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="518" />
+        <source>On your network</source>
+        <translation>同じネットワーク内</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="526" />
+        <source>Place not known</source>
+        <translation>場所不明</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="535" />
+        <source>To you</source>
+        <translation>あなたへ</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="540" />
+        <source>From you</source>
+        <translation>あなたから</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="546" />
+        <source>A line's colour is the peer's program, as on the graph · Scroll to zoom · Drag to move · Click a country · Double-click to fit</source>
+        <translation>線の色 = ピアのプログラム（グラフと同じ） · スクロールでズーム · ドラッグで移動 · クリックで国・地域 · ダブルクリックで全体表示</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="579" />
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="584" />
+        <source>You are here (your system's region)</source>
+        <translation>現在地（システムの地域設定から）</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="619" />
+        <source>Show on the graph</source>
+        <translation>グラフで表示</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/WorldMap.qml" line="639" />
+        <source>and %n more</source>
+        <translation><numerusform>ほか %n 件</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="649" />
+        <source>IP locations: DB-IP.com · Map: Natural Earth</source>
+        <translation>IP の位置: DB-IP.com · 地図: Natural Earth</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="661" />
+        <source>Fit to the window</source>
+        <translation>ウィンドウに合わせる</translation>
     </message>
 </context>
 </TS>

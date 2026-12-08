@@ -130,14 +130,16 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   on load), `same_torrent` checks the hash, then `set_metadata(info_section())`. `Lesson.torrent_url` +
   `set_torrent_url` / `check_torrent_url` for the creator (`magnet_link` adds it); `export_torrent` writes a
   .torrent with the web seeds (from resume data when v2 piece layers are missing).
-- Peers (`PeersPage`: `PeerGraph` map in 3D/2D + `PeerList`; from the sidebar's Online card and the details
+- Peers (`PeersPage`: `PeerGraph` in 3D/2D + `WorldMap` + `PeerList`; from the sidebar's Online card and the details
   dialog's Peers tile, `Main.openPeers`): `Library.peers`
   turns `get_peer_info()` into rows (`peer_row`: address, program, speeds, how much it has, TCP/uTP/HTTP,
   encryption, who connected, where it was found); half-open connections are left out, a web seed shows its URL.
   `TrackerList` shows `Library.trackers`: `tracker_row` per `h.trackers()` entry (state, scrape counts, next
   announce) plus what the tracker alerts said (`tracker_log`: peers given, error, warning); `hide_secrets` hides
   passkeys.
-  `totals()` adds `sending` / `receiving` for the card. Nothing is looked up online (no GeoIP).
+  `totals()` adds `sending` / `receiving` for the card. `WorldMap` (World view, W) puts each peer in its country:
+  `peer_row`'s `country` comes from `p2pstream/geo` (a DB-IP table in the app, looked up locally: nothing online),
+  the map is `geo.world()` (Natural Earth shapes, CLDR names), made by `tools/make_geo.py`.
 - Cast to TV (`C`): DLNA, Chromecast and AirPlay (one-time PIN pairing). The player is the remote; "Stop casting
   and play here" carries on locally from the TV's position. Subtitles: a picked external SRT/VTT goes along to
   Chromecast (as WebVTT) and DLNA (SRT, `sec:CaptionInfoEx` for Samsung); none over AirPlay.

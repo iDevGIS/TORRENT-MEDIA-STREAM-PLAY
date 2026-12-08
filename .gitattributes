@@ -1,3 +1,4 @@
 app/vendor/mpv/*.dll filter=lfs diff=lfs merge=lfs -text
 app/vendor/mpv/*.dylib filter=lfs diff=lfs merge=lfs -text
 app/vendor/shaders/*.glsl -text
+app/p2pstream/geo/*.bin binary

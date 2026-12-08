@@ -1108,182 +1108,187 @@
 <context>
     <name>PeersPage</name>
     <message>
-        <location filename="../qml/PeersPage.qml" line="52" />
+        <location filename="../qml/PeersPage.qml" line="53" />
         <source>Tracker</source>
         <translation>Tracker</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="53" />
+        <location filename="../qml/PeersPage.qml" line="54" />
         <source>DHT</source>
         <translation>DHT</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="54" />
+        <location filename="../qml/PeersPage.qml" line="55" />
         <source>Peer exchange</source>
         <translation>節點交換 (PEX)</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="55" />
+        <location filename="../qml/PeersPage.qml" line="56" />
         <source>Local network</source>
         <translation>區域網路</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="56" />
+        <location filename="../qml/PeersPage.qml" line="57" />
         <source>Link or saved list</source>
         <translation>連結或已儲存的清單</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="61" />
+        <location filename="../qml/PeersPage.qml" line="62" />
         <source>Web seed · HTTP</source>
         <translation>Web 種子 · HTTP</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="63" />
+        <location filename="../qml/PeersPage.qml" line="64" />
         <source>Encrypted</source>
         <translation>已加密</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="64" />
+        <location filename="../qml/PeersPage.qml" line="65" />
         <source>They connected</source>
         <translation>對方連入</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="64" />
+        <location filename="../qml/PeersPage.qml" line="65" />
         <source>We connected</source>
         <translation>我方連出</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="65" />
+        <location filename="../qml/PeersPage.qml" line="66" />
         <source>On your network</source>
         <translation>在你的區域網路內</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="66" />
+        <location filename="../qml/PeersPage.qml" line="67" />
         <source>Found by %1</source>
         <translation>透過 %1 找到</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="94" />
+        <location filename="../qml/PeersPage.qml" line="95" />
         <source>Web seed</source>
         <translation>Web 種子</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="96" />
+        <location filename="../qml/PeersPage.qml" line="97" />
         <source>Other programs</source>
         <translation>其他程式</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="154" />
+        <location filename="../qml/PeersPage.qml" line="162" />
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="194" />
+        <location filename="../qml/PeersPage.qml" line="202" />
         <source>Peers</source>
         <translation>連線的節點</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="207" />
+        <location filename="../qml/PeersPage.qml" line="215" />
         <source>Show every video</source>
         <translation>顯示全部影片</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="227" />
+        <location filename="../qml/PeersPage.qml" line="235" />
         <source>%n tracker(s)</source>
         <translation><numerusform>%n 個 Tracker</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="228" />
+        <location filename="../qml/PeersPage.qml" line="236" />
         <source>Working: %1</source>
         <translation>正常：%1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="229" />
+        <location filename="../qml/PeersPage.qml" line="237" />
         <source>With errors: %1</source>
         <translation>出錯：%1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="230" />
+        <location filename="../qml/PeersPage.qml" line="238" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n 個節點</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="231" />
+        <location filename="../qml/PeersPage.qml" line="239" />
         <source>Sending to you: %1</source>
         <translation>正在傳給你：%1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="232" />
+        <location filename="../qml/PeersPage.qml" line="240" />
         <source>Getting from you: %1</source>
         <translation>正在從你接收：%1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="244" />
+        <location filename="../qml/PeersPage.qml" line="252" />
         <source>Find an address, program or video</source>
         <translation>依位址、程式或影片尋找</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="249" />
+        <location filename="../qml/PeersPage.qml" line="257" />
         <source>Find a peer</source>
         <translation>尋找節點</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="268" />
-        <source>Map</source>
+        <location filename="../qml/PeersPage.qml" line="276" />
+        <source>Graph</source>
         <translation>關係圖</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="268" />
+        <location filename="../qml/PeersPage.qml" line="276" />
+        <source>World</source>
+        <translation>世界地圖</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="277" />
         <source>List</source>
         <translation>清單</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="269" />
+        <location filename="../qml/PeersPage.qml" line="277" />
         <source>Trackers</source>
         <translation>Tracker</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="299" />
+        <location filename="../qml/PeersPage.qml" line="307" />
         <source>Exit full screen</source>
         <translation>結束全螢幕</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="299" />
+        <location filename="../qml/PeersPage.qml" line="307" />
         <source>Full screen</source>
         <translation>全螢幕</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="346" />
+        <location filename="../qml/PeersPage.qml" line="362" />
         <source>No one is connected yet</source>
         <translation>還沒有人連線</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="354" />
+        <location filename="../qml/PeersPage.qml" line="370" />
         <source>Looking for peers through DHT and peer exchange.</source>
         <translation>正在透過 DHT 和節點交換尋找節點。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="355" />
+        <location filename="../qml/PeersPage.qml" line="371" />
         <source>Looking for peers through %n tracker(s).</source>
         <translation><numerusform>正在透過 %n 個 Tracker 尋找節點。</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="356" />
+        <location filename="../qml/PeersPage.qml" line="372" />
         <source>Looking for peers through %n tracker(s), DHT and peer exchange.</source>
         <translation><numerusform>正在透過 %n 個 Tracker、DHT 和節點交換尋找節點。</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="363" />
+        <location filename="../qml/PeersPage.qml" line="379" />
         <source>Peers show up here as they connect.</source>
         <translation>節點連上後會顯示在這裡。</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="388" />
+        <location filename="../qml/PeersPage.qml" line="404" />
         <source>Trackers: %1 of %2 answering</source>
         <translation>Tracker：%2 個中 %1 個有回應</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="389" />
+        <location filename="../qml/PeersPage.qml" line="405" />
         <source>See the trackers</source>
         <translation>查看 Tracker</translation>
     </message>
@@ -3532,6 +3537,92 @@
         <location filename="../qml/WebSeedPanel.qml" line="269" />
         <source>Torrent files (*.torrent)</source>
         <translation>種子檔 (*.torrent)</translation>
+    </message>
+</context>
+<context>
+    <name>WorldMap</name>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="371" />
+        <location filename="../qml/WorldMap.qml" line="371" />
+        <source>You</source>
+        <translation>你</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="427" />
+        <location filename="../qml/WorldMap.qml" line="584" />
+        <source>You are here</source>
+        <translation>你在這裡</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/WorldMap.qml" line="428" />
+        <location filename="../qml/WorldMap.qml" line="585" />
+        <source>%n peer(s)</source>
+        <translation><numerusform>%n 個節點</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="455" />
+        <source>Countries</source>
+        <translation>國家/地區</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="509" />
+        <source>Peers out on the internet show up here, by country.</source>
+        <translation>網際網路上的節點會依國家/地區顯示在這裡。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="518" />
+        <source>On your network</source>
+        <translation>在你的區域網路內</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="526" />
+        <source>Place not known</source>
+        <translation>位置不明</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="535" />
+        <source>To you</source>
+        <translation>傳給你</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="540" />
+        <source>From you</source>
+        <translation>從你傳出</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="546" />
+        <source>A line's colour is the peer's program, as on the graph · Scroll to zoom · Drag to move · Click a country · Double-click to fit</source>
+        <translation>線條顏色 = 節點的程式（與關係圖相同） · 滾輪縮放 · 拖曳可移動 · 點一下看國家/地區 · 點兩下符合視窗</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="579" />
+        <source>Close</source>
+        <translation>關閉</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="584" />
+        <source>You are here (your system's region)</source>
+        <translation>你在這裡（依系統地區）</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="619" />
+        <source>Show on the graph</source>
+        <translation>在關係圖中顯示</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/WorldMap.qml" line="639" />
+        <source>and %n more</source>
+        <translation><numerusform>還有 %n 個</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="649" />
+        <source>IP locations: DB-IP.com · Map: Natural Earth</source>
+        <translation>IP 位置：DB-IP.com · 地圖：Natural Earth</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="661" />
+        <source>Fit to the window</source>
+        <translation>符合視窗大小</translation>
     </message>
 </context>
 </TS>

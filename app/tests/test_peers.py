@@ -47,7 +47,7 @@ def test_peers_of_a_video(tmp_path, teacher, web_server):
     assert [g["id"] for g in groups] == [lid] and groups[0]["title"] == "Open Movie"
     peer = next(r for r in rows if not r["web"])
     assert peer["address"] == f"127.0.0.1:{TEACHER_PORT}"
-    assert peer["seed"] and peer["progress"] == 1.0 and peer["lan"]
+    assert peer["seed"] and peer["progress"] == 1.0 and peer["lan"] and peer["country"] == ""          # no country for a local address
     assert peer["transport"] in ("tcp", "utp") and not peer["incoming"]       # we connected to it
     assert peer["client"].startswith(f"{CLIENT_NAME}/{__version__} ")      # the name in our handshake
     assert seen["ids"] and all(i.startswith(peer_fingerprint().encode()) and len(i) == 20 for i in seen["ids"])

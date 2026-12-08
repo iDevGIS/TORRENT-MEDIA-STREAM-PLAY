@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 58 passed
+python -m pytest -q              # must print 60 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -113,6 +113,14 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   itself zooms in far, and a fixed threshold made **Name every peer** off do nothing. Look defaults are `PeerGraph.defaults` (Reset goes back to them);
   `Main.peerGraphCfg` holds only what was changed (the session).
   To look at it with many peers, replace `Library.peers` with fake groups in a dev script (not in the app).
+  **World view** (`WorldMap.qml`, key W; `geo/`, `tools/make_geo.py`, `tests/test_geo.py`): `peer_row` has
+  `country`, from `geo.country` (DB-IP Lite in `geo/ip_country.bin`, bisect on range starts, IPv6 by its top 64 bits;
+  private and unknown = ""): **never look an address up online** (PRIVACY says so). You = `backend.homeCountry`
+  (the `external_ip_alert` address) or the system region. Countries are one `Shape` each (`PathMultiline`,
+  `cosmeticStroke`, CurveRenderer) under one Item that is moved and scaled (pan/zoom redraw nothing); lines and dots
+  are a Canvas, labels Text items. Shapes are Natural Earth 1:50m in Equal Earth, simplified at 1.2 units (2.5 was
+  jagged zoomed in); places too small to survive simplifying keep a point (`POINTS` for ones NE lacks). The credit
+  "DB-IP.com" must stay on the view (CC BY 4.0).
   To try it: `tools/seed_lesson.py` in its own process; a second session inside the app's process never connected.
 - **Trackers** (`Library.trackers` / `tracker_row`, `TrackerList.qml`, `tests/test_trackers.py`): `h.trackers()` gives
   **dicts** here (`t["url"]`, not `t.url`: Save .torrent crashed on any video with trackers), with `endpoints` →

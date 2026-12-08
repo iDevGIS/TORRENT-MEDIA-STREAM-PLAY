@@ -12,6 +12,9 @@ datas = [
     (os.path.join(APP, "p2pstream", "qml"), os.path.join("p2pstream", "qml")),
     (os.path.join(APP, "p2pstream", "i18n", "*.qm"), os.path.join("p2pstream", "i18n")),
     (os.path.join(APP, "vendor", "shaders"), os.path.join("vendor", "shaders")),
+    # the Peers page's World view: IP -> country table and the world's shapes (tools/make_geo.py)
+    (os.path.join(APP, "p2pstream", "geo", "ip_country.bin"), os.path.join("p2pstream", "geo")),
+    (os.path.join(APP, "p2pstream", "geo", "world.json"), os.path.join("p2pstream", "geo")),
     # "What's new" after an update reads the changelog (updater.notes_since)
     (os.path.join(os.path.dirname(APP), "CHANGELOG.md"), "p2pstream"),
 ]

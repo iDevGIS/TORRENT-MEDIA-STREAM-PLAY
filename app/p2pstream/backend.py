@@ -9,7 +9,7 @@ import os
 from PySide6.QtCore import (Property, QObject, QSettings, Qt, QTimer, QUrl, Signal, Slot)
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 
-from . import __version__, audio, video
+from . import __version__, audio, geo, video
 from .engine import Library, SourceError
 from .names import pretty_title
 from .mpvitem import upscalers_available
@@ -559,6 +559,16 @@ class Backend(QObject):
     def peers(self, lid: str):
         """Connected peers grouped by video ("" = every video with peers); see Library.peers."""
         return self.lib.peers(lid)
+
+    @Slot(result=str)
+    def worldMap(self):
+        """The World view's map (shapes, places, country names in the app's language) as JSON: see geo.world."""
+        return geo.world(self._lang)
+
+    @Slot(result=str)
+    def homeCountry(self):
+        """Our country, from our public address as libtorrent heard it ("" until then). Looked up here, not online."""
+        return geo.country(self.lib.external_ip) if self.lib.external_ip else ""
 
     @Slot(str, result="QVariantList")
     def trackers(self, lid: str):

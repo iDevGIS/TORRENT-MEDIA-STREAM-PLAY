@@ -1108,182 +1108,187 @@
 <context>
     <name>PeersPage</name>
     <message>
-        <location filename="../qml/PeersPage.qml" line="52" />
+        <location filename="../qml/PeersPage.qml" line="53" />
         <source>Tracker</source>
         <translation>트래커</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="53" />
+        <location filename="../qml/PeersPage.qml" line="54" />
         <source>DHT</source>
         <translation>DHT</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="54" />
+        <location filename="../qml/PeersPage.qml" line="55" />
         <source>Peer exchange</source>
         <translation>피어 교환(PEX)</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="55" />
+        <location filename="../qml/PeersPage.qml" line="56" />
         <source>Local network</source>
         <translation>로컬 네트워크</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="56" />
+        <location filename="../qml/PeersPage.qml" line="57" />
         <source>Link or saved list</source>
         <translation>링크 또는 저장된 목록</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="61" />
+        <location filename="../qml/PeersPage.qml" line="62" />
         <source>Web seed · HTTP</source>
         <translation>웹 시드 · HTTP</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="63" />
+        <location filename="../qml/PeersPage.qml" line="64" />
         <source>Encrypted</source>
         <translation>암호화됨</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="64" />
+        <location filename="../qml/PeersPage.qml" line="65" />
         <source>They connected</source>
         <translation>상대가 연결함</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="64" />
+        <location filename="../qml/PeersPage.qml" line="65" />
         <source>We connected</source>
         <translation>내가 연결함</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="65" />
+        <location filename="../qml/PeersPage.qml" line="66" />
         <source>On your network</source>
         <translation>같은 네트워크</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="66" />
+        <location filename="../qml/PeersPage.qml" line="67" />
         <source>Found by %1</source>
         <translation>%1(으)로 찾음</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="94" />
+        <location filename="../qml/PeersPage.qml" line="95" />
         <source>Web seed</source>
         <translation>웹 시드</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="96" />
+        <location filename="../qml/PeersPage.qml" line="97" />
         <source>Other programs</source>
         <translation>기타 프로그램</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="154" />
+        <location filename="../qml/PeersPage.qml" line="162" />
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="194" />
+        <location filename="../qml/PeersPage.qml" line="202" />
         <source>Peers</source>
         <translation>연결된 피어</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="207" />
+        <location filename="../qml/PeersPage.qml" line="215" />
         <source>Show every video</source>
         <translation>모든 동영상 보기</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="227" />
+        <location filename="../qml/PeersPage.qml" line="235" />
         <source>%n tracker(s)</source>
         <translation><numerusform>트래커 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="228" />
+        <location filename="../qml/PeersPage.qml" line="236" />
         <source>Working: %1</source>
         <translation>작동 중: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="229" />
+        <location filename="../qml/PeersPage.qml" line="237" />
         <source>With errors: %1</source>
         <translation>오류: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="230" />
+        <location filename="../qml/PeersPage.qml" line="238" />
         <source>%n peer(s)</source>
         <translation><numerusform>피어 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="231" />
+        <location filename="../qml/PeersPage.qml" line="239" />
         <source>Sending to you: %1</source>
         <translation>나에게 보내는 중: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="232" />
+        <location filename="../qml/PeersPage.qml" line="240" />
         <source>Getting from you: %1</source>
         <translation>나에게서 받는 중: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="244" />
+        <location filename="../qml/PeersPage.qml" line="252" />
         <source>Find an address, program or video</source>
         <translation>주소, 프로그램, 동영상 찾기</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="249" />
+        <location filename="../qml/PeersPage.qml" line="257" />
         <source>Find a peer</source>
         <translation>피어 찾기</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="268" />
-        <source>Map</source>
-        <translation>지도</translation>
+        <location filename="../qml/PeersPage.qml" line="276" />
+        <source>Graph</source>
+        <translation>그래프</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="268" />
+        <location filename="../qml/PeersPage.qml" line="276" />
+        <source>World</source>
+        <translation>세계 지도</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="277" />
         <source>List</source>
         <translation>목록</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="269" />
+        <location filename="../qml/PeersPage.qml" line="277" />
         <source>Trackers</source>
         <translation>트래커</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="299" />
+        <location filename="../qml/PeersPage.qml" line="307" />
         <source>Exit full screen</source>
         <translation>전체 화면 종료</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="299" />
+        <location filename="../qml/PeersPage.qml" line="307" />
         <source>Full screen</source>
         <translation>전체 화면</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="346" />
+        <location filename="../qml/PeersPage.qml" line="362" />
         <source>No one is connected yet</source>
         <translation>아직 연결된 피어가 없습니다</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="354" />
+        <location filename="../qml/PeersPage.qml" line="370" />
         <source>Looking for peers through DHT and peer exchange.</source>
         <translation>DHT와 피어 교환으로 피어를 찾는 중입니다.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="355" />
+        <location filename="../qml/PeersPage.qml" line="371" />
         <source>Looking for peers through %n tracker(s).</source>
         <translation><numerusform>트래커 %n개로 피어를 찾는 중입니다.</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="356" />
+        <location filename="../qml/PeersPage.qml" line="372" />
         <source>Looking for peers through %n tracker(s), DHT and peer exchange.</source>
         <translation><numerusform>트래커 %n개, DHT, 피어 교환으로 피어를 찾는 중입니다.</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="363" />
+        <location filename="../qml/PeersPage.qml" line="379" />
         <source>Peers show up here as they connect.</source>
         <translation>연결되면 여기에 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="388" />
+        <location filename="../qml/PeersPage.qml" line="404" />
         <source>Trackers: %1 of %2 answering</source>
         <translation>트래커: %2개 중 %1개 응답</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="389" />
+        <location filename="../qml/PeersPage.qml" line="405" />
         <source>See the trackers</source>
         <translation>트래커 보기</translation>
     </message>
@@ -3532,6 +3537,92 @@
         <location filename="../qml/WebSeedPanel.qml" line="269" />
         <source>Torrent files (*.torrent)</source>
         <translation>토렌트 파일 (*.torrent)</translation>
+    </message>
+</context>
+<context>
+    <name>WorldMap</name>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="371" />
+        <location filename="../qml/WorldMap.qml" line="371" />
+        <source>You</source>
+        <translation>나</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="427" />
+        <location filename="../qml/WorldMap.qml" line="584" />
+        <source>You are here</source>
+        <translation>현재 위치</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/WorldMap.qml" line="428" />
+        <location filename="../qml/WorldMap.qml" line="585" />
+        <source>%n peer(s)</source>
+        <translation><numerusform>피어 %n개</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="455" />
+        <source>Countries</source>
+        <translation>국가</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="509" />
+        <source>Peers out on the internet show up here, by country.</source>
+        <translation>인터넷에 있는 피어가 여기에 국가별로 표시됩니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="518" />
+        <source>On your network</source>
+        <translation>같은 네트워크</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="526" />
+        <source>Place not known</source>
+        <translation>위치 알 수 없음</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="535" />
+        <source>To you</source>
+        <translation>나에게</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="540" />
+        <source>From you</source>
+        <translation>나에게서</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="546" />
+        <source>A line's colour is the peer's program, as on the graph · Scroll to zoom · Drag to move · Click a country · Double-click to fit</source>
+        <translation>선 색 = 피어의 프로그램 (그래프와 같음) · 스크롤로 확대/축소 · 끌어서 이동 · 클릭하면 국가 · 두 번 클릭하면 맞추기</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="579" />
+        <source>Close</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="584" />
+        <source>You are here (your system's region)</source>
+        <translation>현재 위치 (시스템 지역 기준)</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="619" />
+        <source>Show on the graph</source>
+        <translation>그래프에서 보기</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/WorldMap.qml" line="639" />
+        <source>and %n more</source>
+        <translation><numerusform>외 %n개</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="649" />
+        <source>IP locations: DB-IP.com · Map: Natural Earth</source>
+        <translation>IP 위치: DB-IP.com · 지도: Natural Earth</translation>
+    </message>
+    <message>
+        <location filename="../qml/WorldMap.qml" line="661" />
+        <source>Fit to the window</source>
+        <translation>창에 맞추기</translation>
     </message>
 </context>
 </TS>

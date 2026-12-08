@@ -662,7 +662,7 @@
    "y": 1200,
    "w": 1280,
    "h": 800,
-   "title": "01h Peers page · map in 3D (turn, or 2D) · dark in both themes",
+   "title": "01h Peers page · graph in 3D (turn, or 2D) · dark in both themes",
    "is_interactive": true
   },
   "PeersTrackers.dc.html": {
@@ -679,6 +679,14 @@
    "w": 1280,
    "h": 800,
    "title": "01j Peers page · nobody yet: rings go out from you, the words under you, a way to the trackers",
+   "is_interactive": true
+  },
+  "PeersWorld.dc.html": {
+   "x": 34040,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "01k Peers page · world map (W): countries by peers, a curved line from you to each peer",
    "is_interactive": true
   }
  },
@@ -759,6 +767,7 @@
   "PlayerPip.dc.html",
   "PeersList.dc.html",
   "Peers.dc.html",
+  "PeersWorld.dc.html",
   "PeersTrackers.dc.html",
   "PeersEmpty.dc.html"
  ],

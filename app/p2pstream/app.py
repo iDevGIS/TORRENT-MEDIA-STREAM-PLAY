@@ -15,7 +15,7 @@ from PySide6.QtQuick import QQuickWindow, QSGRendererInterface  # noqa: E402
 from PySide6.QtQuickControls2 import QQuickStyle  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from . import APP_NAME, DISPLAY_NAME, ORG_NAME, TAGLINE, __version__  # noqa: E402
+from . import APP_NAME, DISPLAY_NAME, ORG_NAME, TAGLINE, __version__, geo  # noqa: E402
 from .backend import Backend  # noqa: E402
 from .caster import Caster  # noqa: E402
 from .smtc import MediaControls  # noqa: E402
@@ -136,6 +136,7 @@ def main(argv: list[str] | None = None) -> int:
         engine.retranslate()
 
     backend = Backend(library, settings, set_language)
+    geo.warm()                          # the World view's IP table, loaded off the GUI thread
     set_language(backend.lang)
 
     caster = Caster(library, settings)
