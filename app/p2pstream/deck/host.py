@@ -1,0 +1,334 @@
+"""TMSP Deck commands on top of the Library: what a phone may see and do (deck.server.DeckHost).
+
+Runs in the deck server's worker threads; everything that touches the Library goes through `gui(fn)`, which runs fn
+on the GUI thread and returns its result (the app passes a Qt bridge; tests pass a plain call).
+
+Viewer vs Remote (docs/tmsp-deck-concept.md): a Viewer sees each video's state as "ready" or "downloading xx %", never
+peers, speeds or limits; a Remote phone also gets those and may pause, limit and watch the swarm. **A Viewer may open a
+video that is paused on the PC**: the PC resumes it for that viewing and pauses it again when the phone stops, unless
+everything is paused or the disk is full, which still win (the phone then watches what is already there).
+"""
+from __future__ import annotations
+
+import collections
+import json
+import logging
+import os
+import threading
+import urllib.parse
+import urllib.request
+import time
+
+from ..engine.streamer import Streamer
+from ..names import pretty_title
+from . import crypto
+from .bands import Bands
+from .phones import REMOTE, PhoneBook
+from .server import DeckHost
+from .session import Refused
+
+log = logging.getLogger("p2pstream.deck")
+
+READY_WAIT = 25.0          # play waits this long for the head and tail pieces, then says not_ready (the phone retries)
+RATE_WINDOW = 5.0          # the "now" rate to a phone is averaged over this long: players read in bursts
+
+
+class _PhoneStream:
+    def __init__(self, lid: str, streamer: Streamer, repause: bool):
+        self.lid = lid
+        self.streamer = streamer
+        self.repause = repause          # the video was paused on the PC: pause it again when the phone stops
+        self.samples: collections.deque[tuple[float, int]] = collections.deque()   # (monotonic, bytes sent)
+
+
+PAGE_BYTES = crypto.MAX_INNER_BYTES - 1024        # room for the ack around the result
+
+
+def _size(o) -> int:
+    return len(json.dumps(o, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
+
+
+def _page(rows: list, start: int, budget: int) -> tuple[list, int]:
+    """The rows from `start` that fit in `budget` bytes (at least one), and where the next page starts (-1: done)."""
+    if start < 0:
+        raise ValueError("from")
+    out, used = [], 2
+    for i in range(start, len(rows)):
+        n = _size(rows[i]) + 1
+        if out and used + n > budget:
+            return out, i
+        out.append(rows[i])
+        used += n
+    return out, -1
+
+
+class LibraryHost(DeckHost):
+    def __init__(self, library, book: PhoneBook, gui=lambda fn: fn()):
+        self.lib = library
+        self.book = book
+        self.gui = gui
+        self._streams: dict[str, _PhoneStream] = {}
+        self._lock = threading.Lock()
+        self._art: dict[str, str] = {}      # "<lid>:<file index>" -> an album track's cover on disk (from `video`)
+        self._src: dict[str, str] = {}      # "<lid>:<file index>" -> a downloaded album track (from `video`), for its bands
+        self._bands = Bands()
+
+    # -- state --------------------------------------------------------------------------------------------------------
+    def state_for(self, device: str, role: str) -> dict:
+        def get():
+            t = self.lib.totals()
+            d = {"videos": len(self.lib.lessons), "allPaused": bool(t["paused"]), "full": bool(t["full"])}
+            if role == REMOTE:
+                d["online"] = self._online(t)
+            return d
+        return self.gui(get)
+
+    @staticmethod
+    def _online(t: dict) -> dict:
+        return {k: t[k] for k in ("down", "up", "peers", "sending", "receiving", "reach", "paused", "downLimit",
+                                  "upLimit", "used", "storageLimit", "full", "free")}
+
+    def cover(self, lid: str) -> str | None:
+        if ":" in lid:                     # an album track's own cover, known once `video` listed the album
+            p = self._art.get(lid)
+            return p if p and p.lower().endswith((".jpg", ".jpeg", ".png")) and os.path.isfile(p) else None
+        if lid not in self.lib.lessons:
+            return None
+        p = self.lib.thumb_path(lid)
+        return p if os.path.isfile(p) else None
+
+    def bands(self, key: str) -> str | None:
+        """An album track's sound bands for the phone's visualizer (deck/bands.py): known once `video` listed it whole;
+        None while the PC is still working them out (the phone asks again)."""
+        lid, _, idx = key.partition(":")
+        if not idx.isdigit() or key not in self._src:
+            return None
+        return self._bands.get(self._src[key], os.path.join(self.lib.cover_dir, lid, f"{int(idx)}.bands"))
+
+    # -- rows ---------------------------------------------------------------------------------------------------------
+    # A frame holds 11 KB of JSON (crypto.MAX_INNER_BYTES), so `library` and `video` (an album's 100 tracks) come in
+    # pages: the phone asks again `from` the answer's `next` until it is -1.
+    def _row(self, device: str, role: str, s: dict) -> dict:
+        state = s["state"]
+        ready = s["progress"] >= 1.0 or state == "seeding"
+        row = {"id": s["id"], "title": s.get("title") or s["name"], "name": s["name"],
+               "state": "ready" if ready else ("waiting" if state in ("metadata", "checking", "moving") else
+                                                "paused" if state in ("paused", "full") else
+                                                "error" if state == "error" else "downloading"),
+               "progress": round(float(s["progress"]), 4), "size": int(s["size"]), "added": s["added"],
+               "opened": s["last_opened"], "episodes": int(s["episodes"]), "episodeNo": int(s["episodeNo"]),
+               "cover": bool(self.cover(s["id"])), "music": self.lib.is_music(s["id"]),
+               "pc": {"p": s["position"], "d": s["duration"], "w": bool(s["watched"])},
+               "me": self.book.position(device, s["id"])}
+        if role == REMOTE:
+            row["pcState"] = state
+            row.update({k: s[k] for k in ("down", "up", "peers", "seeds", "done", "eta", "error")})
+        return row
+
+    def _video(self, device: str, role: str, lid: str) -> dict:
+        if lid not in self.lib.lessons:
+            raise Refused("not_found")
+        row = self._row(device, role, self.lib.status(lid))
+        eps = []
+        for e in self.lib.episodes(lid):
+            eps.append({"index": e["index"], "no": e["no"], "name": e["name"], "size": e["size"],
+                        "progress": round(e["progress"], 4), "current": e["current"],
+                        "pc": {"p": e["position"], "d": e["duration"], "w": e["watched"]},
+                        "me": self.book.position(device, f"{lid}:{e['index']}"),
+                        **(self._track(lid, e) if e.get("music") else {})})
+        row["list"] = eps
+        return row
+
+    def _track(self, lid: str, e: dict) -> dict:
+        """An album track's own fields: tags, cover, and what the sound is (tags.py reads it from the file)."""
+        if e["progress"] >= 1.0 and e.get("file") and lid in self.lib.lessons:
+            self._src[f"{lid}:{e['index']}"] = os.path.join(self.lib.lessons[lid].save_path, e["file"])
+        return {"title": e["title"], "artist": e["artist"], "art": self._track_art(lid, e),
+                "sound": {"codec": e.get("codec") or "", "rate": int(e.get("rate") or 0), "bits": int(e.get("bits") or 0),
+                          "channels": int(e.get("channels") or 0), "bitrate": int(e.get("bitrate") or 0),
+                          "length": round(float(e.get("length") or 0), 1)}}
+
+    def _track_art(self, lid: str, e: dict) -> bool:
+        """Remember an album track's cover (its tags' picture, or the folder's cover.jpg) for the cover server."""
+        uri = e.get("cover") or ""
+        path = urllib.request.url2pathname(urllib.parse.urlparse(uri).path) if uri.startswith("file:") else ""
+        if path and os.path.isfile(path):
+            self._art[f"{lid}:{e['index']}"] = path
+            return True
+        return False
+
+    # -- commands -----------------------------------------------------------------------------------------------------
+    def run(self, device: str, role: str, action: str, v: dict, session) -> dict:
+        if action == "library":
+            rows = self.gui(lambda: [self._row(device, role, s) for s in self.lib.snapshot()])
+            page, nxt = _page(rows, int(v.get("from", 0)), PAGE_BYTES)
+            return {"videos": page, "next": nxt}
+        if action == "video":
+            lid = str(v["id"])
+            row = self.gui(lambda: self._video(device, role, lid))
+            eps = row.pop("list")
+            row["list"], row["next"] = _page(eps, int(v.get("from", 0)), PAGE_BYTES - _size(row))
+            return row
+        if action == "play":
+            return self._play(device, str(v["id"]), int(v.get("episode", -1)), session.local_ip)
+        if action == "stop":
+            self._stop(device)
+            return {}
+        if action == "position":
+            lid, ep = str(v["id"]), int(v.get("episode", -1))
+            pos, dur = float(v["position"]), float(v["duration"])
+            if pos < 0 or dur < 0:
+                raise ValueError
+            # per episode only for a series: a single video's file index (0) must land on the video itself
+            multi = ep >= 0 and lid in self.lib.lessons and len(self.gui(lambda: self.lib._videos(lid))) >= 2
+            self.book.set_position(device, f"{lid}:{ep}" if multi else lid, pos, dur)
+            return {}
+        if action == "phones":
+            return {"phones": self._phones(device, role, session)}
+        if role != REMOTE:              # the session checked already; this is the second lock on the door
+            raise Refused("not_allowed")
+        if action == "pause":
+            lid, paused = str(v["id"]), bool(v["paused"])
+
+            def go():
+                if lid not in self.lib.lessons:
+                    raise Refused("not_found")
+                self.lib.set_paused(lid, paused)
+            self.gui(go)
+            return {}
+        if action == "pauseAll":
+            paused = bool(v["paused"])
+            self.gui(lambda: self.lib.set_all_paused(paused))
+            return {}
+        if action == "limits":
+            down, up = int(v["down"]), int(v["up"])
+            if down < 0 or up < -1:          # up -1 = don't upload (Library.set_rate_limits)
+                raise ValueError
+            self.gui(lambda: self.lib.set_rate_limits(down, up))
+            return {}
+        if action == "online":
+            return self.gui(lambda: self._online(self.lib.totals()))
+        if action == "peers":
+            lid = str(v["id"])
+
+            def get():
+                if lid not in self.lib.lessons:
+                    raise Refused("not_found")
+                groups = self.lib.peers(lid)
+                return groups[0]["rows"] if groups else []
+            rows = self.gui(get)
+            # one frame holds ~11 KB: the busiest 40, with only what the phone's list shows
+            keep = ("address", "client", "web", "down", "up", "progress", "seed", "transport", "lan", "country")
+            return {"peers": [{k: r[k] for k in keep} for r in rows[:40]], "total": len(rows)}
+        raise Refused("unknown_action")
+
+    def _phones(self, device: str, role: str, session) -> list[dict]:
+        """The Phones on this PC screen. A Viewer sees its own phone only; a Remote every phone (never a token)."""
+        online = session.online() if hasattr(session, "online") else set()
+        watching = self.watching()
+        out = []
+        for p in self.book.phones():
+            if role != REMOTE and p["id"] != device:
+                continue
+            out.append({"you": p["id"] == device, "name": p["name"], "kind": p["kind"], "model": p["model"],
+                        "os": p["os"], "app": p["app"], "build": p["build"], "role": p["role"],
+                        "online": p["id"] in online or p["id"] == device, "watching": watching.get(p["id"], ""),
+                        "paired": p["paired"], "seen": p["seen"], "blocked": bool(p.get("block"))})
+        return out
+
+    def _play(self, device: str, lid: str, episode: int, ip: str) -> dict:
+        self._stop(device)
+
+        def start():
+            lesson = self.lib.lessons.get(lid)
+            h = self.lib.handles.get(lid)
+            if lesson is None or h is None or not h.is_valid():
+                raise Refused("not_found")
+            repause = False
+            if lesson.paused and not self.lib.all_paused and lid not in self.lib.full_paused:
+                self.lib.set_paused(lid, False)          # a Viewer may watch a paused video (rule 5)
+                repause = True
+            st = Streamer(h, lesson.save_path, host=ip, file_index=episode if episode >= 0 else lesson.episode)
+            return lesson, st, repause
+
+        lesson, st, repause = self.gui(start)
+        ps = _PhoneStream(lid, st, repause)
+        with self._lock:
+            self._streams[device] = ps
+        until = time.monotonic() + READY_WAIT
+        while not st.ready:
+            if st.has_metadata():
+                st.setup()
+                self.gui(lambda: self.lib.note_priorities(lid, st.priorities))
+                st.serve_lan(ip)
+                break
+            if time.monotonic() > until or st.stopped:
+                raise Refused("not_ready")
+            time.sleep(0.25)
+        while not st.head_ready():
+            if time.monotonic() > until or st.stopped:
+                raise Refused("not_ready")
+            time.sleep(0.25)
+        multi = len(self.gui(lambda: self.lib._videos(lid))) >= 2      # a series: positions per episode
+        me = self.book.position(device, f"{lid}:{st.file_index}" if multi else lid)
+        return {"url": st.lan_url, "mime": st.mime, "name": st.name, "size": st.size, "episode": st.file_index,
+                "resume": me.get("p", 0.0) if not me.get("w") else 0.0,
+                "pc": self.gui(lambda: self.lib.episode_resume(lid))}
+
+    def _stop(self, device: str) -> None:
+        with self._lock:
+            ps = self._streams.pop(device, None)
+        if ps is None:
+            return
+        ps.streamer.stop()
+        if ps.repause:
+            still = any(o.lid == ps.lid for o in self._streams.values())
+
+            def back():
+                if not still and ps.lid in self.lib.lessons and self.lib.streaming_id != ps.lid:
+                    self.lib.set_paused(ps.lid, True)
+            self.gui(back)
+
+    def watching(self) -> dict[str, str]:
+        """device -> the title it is watching now (the Phones page)."""
+        with self._lock:
+            streams = dict(self._streams)
+        out = {}
+        for d, ps in streams.items():
+            lesson = self.lib.lessons.get(ps.lid)
+            if lesson is not None:
+                out[d] = pretty_title(getattr(ps.streamer, "name", "") or lesson.name)
+        return out
+
+    def traffic(self) -> dict[str, dict]:
+        """device -> what its viewing costs now, for the Phones page (GUI thread, once a second):
+        rate = bytes/s this PC sends to the phone (over RATE_WINDOW), sent = bytes this viewing,
+        progress / down = how much of the video this PC has, and how fast it is still getting it from peers."""
+        with self._lock:
+            streams = dict(self._streams)
+        now = time.monotonic()
+        out = {}
+        for d, ps in streams.items():
+            sent = ps.streamer.lan_sent
+            ps.samples.append((now, sent))
+            while len(ps.samples) > 2 and now - ps.samples[0][0] > RATE_WINDOW:
+                ps.samples.popleft()
+            t0, b0 = ps.samples[0]
+            rate = (sent - b0) / (now - t0) if now - t0 >= 0.5 else 0.0
+            row = {"rate": int(rate), "sent": int(sent), "progress": 0.0, "down": 0}
+            if ps.lid in self.lib.lessons:
+                try:
+                    st = self.lib.status(ps.lid)
+                    row["progress"] = float(st["progress"])
+                    row["down"] = int(st["down"])
+                except Exception:
+                    pass
+            out[d] = row
+        return out
+
+    def phone_gone(self, device: str) -> None:
+        self._stop(device)
+
+    def stop_all(self) -> None:
+        for d in list(self._streams):
+            self._stop(d)

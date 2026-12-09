@@ -22,13 +22,14 @@ It does not report crashes or count usage. From version 1.4.0 it checks GitHub f
 | Log | `…\P2P Stream Play\p2pstream.log` | When the app starts, its version, and warnings and errors. These can include file paths and video names |
 | Settings | Registry: `HKEY_CURRENT_USER\Software\P2P Stream Play\P2P Stream Play` | Theme, language, picture modes, the equalizer and picture adjustments, speed limits, the downloads folder and its space limit, whether closing the window keeps the app in the tray, whether to check for updates (with when it last checked, the last version it told you about and the version that ran last, for "What's new"), and the pairing keys of AirPlay TVs you paired with (so they don't ask for a code again) |
 | Updates | `…\P2P Stream Play\updates\` and `…\P2P Stream Play\update-setup.log` | The Setup file of a new version while it downloads and until it is installed (deleted at the next start), and the log Setup wrote during the last update (file paths and what it installed) |
+| Phones (TMSP Deck) | `…\P2P Stream Play\deck\phones.json` | Only once you pair a phone: an id for this PC and its home, and for each paired phone its name, model, system, TMSP Deck version, role (Viewer or Remote), when it was paired and last seen, its key (encrypted for your Windows account) and how far it watched each video. Unpairing a phone deletes its row |
 | Shader cache | `%LOCALAPPDATA%\P2P Stream Play\P2P Stream Play\cache\shaders\` | Graphics shaders the video player compiled for your graphics card, so the next video starts sooner. Nothing about your videos. Safe to delete |
 | Videos | `Videos\P2P Stream Play\` by default, or the folder you choose | The downloaded files, and any snapshots you take (`snapshot-<time>.png`) |
 | Installed app (Setup only) | `%LOCALAPPDATA%\Programs\TORRENT-MEDIA-STREAM-PLAY\` (or `Program Files` when installed for all users), a Start menu shortcut, and, if you keep that option, registry keys under `HKEY_CURRENT_USER\Software\Classes` that open `.torrent` files and magnet links with the app | The app itself. Uninstalling removes these, and only these |
 
 macOS is coming soon. On macOS the same files will be in the standard Application Support folder and preferences.
 
-Nothing is encrypted by the app; anyone with access to your user account can read these files.
+Nothing is encrypted by the app except the paired phones' keys; anyone with access to your user account can read these files.
 **To delete everything:** remove each video in the app (choose to delete its files), then delete the folder
 `%APPDATA%\P2P Stream Play`, the shader cache `%LOCALAPPDATA%\P2P Stream Play`, and the registry key `HKEY_CURRENT_USER\Software\P2P Stream Play`.
 Uninstalling or deleting the app folder alone does not remove them, so a reinstall finds your library again.
@@ -97,6 +98,21 @@ one-time address. It cannot be reached from other computers.
 - **AirPlay pairing:** the first time, the TV shows a code that you type into the app. The pairing key the TV
   returns is stored in the settings (see section 2).
 - Nothing is sent to Google, Apple or any other service by the app; the TV talks to its maker as it always does.
+
+**Phones (TMSP Deck)** (only after you pair a phone; nothing listens before that):
+
+- **Pairing:** **Phones › Pair a phone** shows a QR code (and a 6-digit code) that works once, for 5 minutes. It holds
+  this PC's addresses on your local network, a port, this computer's name and a one-time key. Anyone who sees the code
+  in that time could pair; the phone then appears on the Phones page, where you can unpair it.
+- **While a phone is paired:** the app listens on your local network (port 47295, or another free one) for your
+  phones only. The connection is encrypted (ChaCha20-Poly1305) and each phone proves itself with its own key.
+  A phone tells the PC its name, model, system and TMSP Deck version; the PC tells it this computer's name, the
+  videos in your library and their progress. A Remote phone also gets speeds, peers and storage, as on the Online card.
+- **Watching on a phone:** the app opens a server on this computer's address on your local network, under a random,
+  one-time address, and the phone's player reads the video from it, as a TV does when casting. The video itself is
+  not encrypted on your network. Anyone on your network who has that address could play the video while the phone
+  watches.
+- Nothing goes through our servers or anyone else's: the phone and the PC talk directly on your network.
 
 **Updates** (on by default; turn off **Check for updates automatically** under **Version · Updates** in the sidebar):
 

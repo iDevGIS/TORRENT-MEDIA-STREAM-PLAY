@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phones · TMSP Deck phones paired with this PC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+.btn{cursor:pointer;transition:filter .14s,transform .14s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+.row{cursor:pointer;transition:background .14s}
+@keyframes phfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes phpop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes phspin{to{transform:rotate(360deg)}}
+@keyframes phpulse{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(2.2);opacity:0}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, 'Noto Sans Thai', sans-serif">
+  <dc-import name="WindowBar" theme="{{theme}}" os="windows" lang="en" label="TORRENT-MEDIA-STREAM-PLAY" hint-size="1280px,40px"></dc-import>
+
+  <!-- header: the same bar as the Peers page -->
+  <div style="height: 64px; flex-shrink: 0; background: {{c.side}}; border-bottom: 1px solid {{c.line}}; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-sizing: border-box">
+    <a class="btn" href="{{backHref}}" style="height: 36px; padding: 0 15px 0 5px; border-radius: 18px; border: 1px solid {{c.line}}; background: {{c.card}}; display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: {{c.text}}; text-decoration: none">
+      <span style="width: 26px; height: 26px; border-radius: 13px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>Back</a>
+    <span style="width: 1px; height: 26px; background: {{c.line}}"></span>
+    <div style="flex: 1; min-width: 0">
+      <div style="font-size: 15px; font-weight: 600">Phones</div>
+      <div style="font-size: 12px; color: {{c.dim}}; margin-top: 2px">{{summary}}</div>
+    </div>
+    <label style="width: 220px; height: 36px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; display: flex; align-items: center; gap: 8px; padding: 0 10px; box-sizing: border-box; color: {{c.faint}}">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="{{I.search}}"></path></svg>
+      <input type="text" value="{{q}}" onChange="{{onQ}}" placeholder="Find a phone or a model" aria-label="Find a phone" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: {{c.text}}; font: inherit; font-size: 12.5px">
+    </label>
+    <div role="tablist" aria-label="Show" style="height: 36px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; display: flex; align-items: center; padding: 0 3px; gap: 2px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+        <button type="button" class="btn" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="height: 30px; padding: 0 11px; border: 0; border-radius: 8px; background: {{t.bg}}; color: {{t.ink}}; font: inherit; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px">{{t.label}}<span style="font-size: 11px; opacity: .7">{{t.n}}</span></button>
+      </sc-for>
+    </div>
+    <button type="button" class="btn" onClick="{{openPair}}" style="height: 36px; padding: 0 14px 0 11px; border: 0; border-radius: 10px; background: {{c.primary}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.qr}}"></path></svg>Pair a phone</button>
+  </div>
+
+  <div style="flex: 1; min-height: 0; display: flex">
+    <!-- the list -->
+    <main style="flex: 1; min-width: 0; padding: 20px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+          <div style="padding: 12px 14px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadowSm}}">
+            <div style="font-size: 11.5px; color: {{c.dim}}; font-weight: 500; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{s.dot}}"></span>{{s.k}}</div>
+            <div style="margin-top: 4px; display: flex; align-items: baseline; gap: 8px"><span style="font-size: 24px; font-weight: 700; letter-spacing: -.5px">{{s.v}}</span><span style="font-size: 11.5px; color: {{c.faint}}">{{s.sub}}</span></div>
+            <sc-if value="{{s.split}}" hint-placeholder-val="{{ false }}">
+              <span style="display: flex; margin-top: 7px; height: 5px; border-radius: 3px; overflow: hidden; gap: 2px"><span style="flex: {{s.a}}; background: {{c.accentBright}}"></span><span style="flex: {{s.b}}; background: {{c.green}}"></span></span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{hasOld}}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 10px 14px; border-radius: 12px; background: {{c.amberSoft}}; color: {{c.text}}; display: flex; align-items: center; gap: 10px; font-size: 12.5px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.amber}}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.alert}}"></path></svg>
+          <span style="flex: 1"><b>Ken's Galaxy has TMSP Deck 0.9.4.</b> <span style="color: {{c.dim}}">It plays videos, but can't join a Live room until it updates from its app store.</span></span>
+        </div>
+      </sc-if>
+
+      <div style="flex: 1; min-height: 0; border-radius: 16px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadow}}; display: flex; flex-direction: column; overflow: hidden">
+        <div style="display: grid; grid-template-columns: {{cols}}; gap: 12px; align-items: center; height: 38px; padding: 0 16px; border-bottom: 1px solid {{c.line}}; font-size: 11px; font-weight: 600; letter-spacing: .3px; color: {{c.faint}}">
+          <span>PHONE</span><span>NOW</span><span>CONNECTION</span><span>TMSP DECK</span><span>ROLE</span><span></span>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin">
+          <sc-for list="{{rows}}" as="d" hint-placeholder-count="5">
+            <div class="row" onClick="{{d.select}}" aria-selected="{{d.sel}}" style="display: grid; grid-template-columns: {{cols}}; gap: 12px; align-items: center; min-height: 62px; padding: 0 16px; border-bottom: 1px solid {{c.line}}; background: {{d.bg}}; box-shadow: {{d.mark}}; animation: {{d.anim}}">
+              <span style="display: flex; align-items: center; gap: 11px; min-width: 0">
+                <span style="position: relative; width: 36px; height: 36px; border-radius: 10px; background: {{d.tileBg}}; color: {{d.tileInk}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{d.icon}}"></path></svg>
+                  <span style="position: absolute; right: -3px; bottom: -3px; width: 12px; height: 12px; border-radius: 6px; background: {{d.dot}}; border: 2px solid {{c.card}}; box-sizing: border-box"></span>
+                </span>
+                <span style="min-width: 0">
+                  <span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.name}}</span><sc-if value="{{d.isNew}}" hint-placeholder-val="{{ false }}"><span style="height: 17px; padding: 0 6px; border-radius: 9px; background: {{c.accentSoft}}; color: {{c.accent}}; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center">NEW</span></sc-if></span>
+                  <span style="display: block; font-size: 11.5px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.model}} · {{d.os}}</span>
+                </span>
+              </span>
+              <span style="font-size: 12.5px; color: {{d.nowInk}}; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.now}}</span>
+              <span style="font-size: 12px; color: {{c.dim}}; white-space: nowrap">{{d.link}}</span>
+              <span style="font-family: 'Geist Mono', monospace; font-size: 11.5px; color: {{d.verInk}}; white-space: nowrap">{{d.ver}}</span>
+              <span role="radiogroup" aria-label="Role of {{d.name}}" style="display: inline-flex; padding: 2px; border-radius: 9px; background: {{c.tile}}; justify-self: start">
+                <sc-for list="{{d.roles}}" as="r" hint-placeholder-count="2">
+                  <button type="button" class="btn" role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="height: 26px; padding: 0 10px; border: 0; border-radius: 7px; background: {{r.bg}}; color: {{r.ink}}; box-shadow: {{r.shadow}}; font: inherit; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>{{r.label}}</button>
+                </sc-for>
+              </span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{c.faint}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            </div>
+          </sc-for>
+          <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 48px 20px; text-align: center; color: {{c.dim}}; font-size: 13px">No phone matches "{{q}}".</div>
+          </sc-if>
+        </div>
+      </div>
+    </main>
+
+    <!-- the selected phone -->
+    <aside style="width: 340px; flex-shrink: 0; box-sizing: border-box; border-left: 1px solid {{c.line}}; background: {{c.side}}; padding: 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; scrollbar-width: none" aria-label="Selected phone">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="position: relative; width: 52px; height: 52px; border-radius: 15px; background: {{sel.tileBg}}; color: {{sel.tileInk}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sel.icon}}"></path></svg>
+        </span>
+        <span style="flex: 1; min-width: 0">
+          <span style="display: block; font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sel.name}}</span>
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{sel.stateInk}}; font-weight: 600"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{sel.dot}}"></span>{{sel.state}}</span>
+        </span>
+        <button type="button" class="btn" aria-label="Rename {{sel.name}}" style="width: 32px; height: 32px; border-radius: 9px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.dim}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.edit}}"></path></svg></button>
+      </div>
+
+      <div style="border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; padding: 4px 14px">
+        <sc-for list="{{sel.facts}}" as="f" hint-placeholder-count="7">
+          <div style="display: flex; align-items: center; gap: 10px; min-height: 36px; border-top: {{f.sep}}; font-size: 12.5px">
+            <span style="color: {{c.dim}}; width: 112px; flex-shrink: 0; white-space: nowrap">{{f.k}}</span><span style="flex: 1; text-align: right; font-weight: 600; color: {{f.ink}}; font-family: {{f.font}}; font-size: {{f.size}}">{{f.v}}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div>
+        <div style="font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{c.faint}}; margin: 0 2px 8px">ROLE</div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{sel.roleCards}}" as="r" hint-placeholder-count="2">
+            <button type="button" class="btn" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="padding: 10px 11px; border-radius: 12px; border: {{r.line}}; background: {{r.bg}}; color: {{c.text}}; text-align: left; font: inherit">
+              <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: {{r.ink}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>{{r.label}}</span>
+              <span style="display: block; margin-top: 4px; font-size: 11px; line-height: 1.4; color: {{c.dim}}">{{r.text}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="margin-top: 8px; font-size: 11px; line-height: 1.45; color: {{c.faint}}">A phone can never change a role, its own included. Changes reach it at once, without pairing again.</div>
+      </div>
+
+      <span style="flex: 1"></span>
+      <div style="display: flex; gap: 8px">
+        <button type="button" class="btn" style="flex: 1; height: 36px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 12.5px; font-weight: 600" aria-disabled="{{sel.offline}}">{{sel.kick}}</button>
+        <button type="button" class="btn" onClick="{{askUnpair}}" style="flex: 1; height: 36px; border-radius: 10px; border: 1px solid {{c.errLine}}; background: transparent; color: {{c.err}}; font: inherit; font-size: 12.5px; font-weight: 600">Unpair</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- toast -->
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 11px 16px; border-radius: 12px; background: {{c.toast}}; color: {{c.toastInk}}; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 9px; box-shadow: 0 12px 30px rgba(0,0,0,.25); animation: phfade .25s; z-index: 30; white-space: nowrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{c.green}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>{{toast}}
+    </div>
+  </sc-if>
+
+  <!-- dialogs -->
+  <sc-if value="{{dlgOn}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{closeDlg}}" style="position: absolute; inset: 40px 0 0; background: {{c.scrim}}; z-index: 40; animation: phfade .2s"></div>
+
+    <!-- pair a phone -->
+    <sc-if value="{{isPair}}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-label="Pair a phone" style="position: absolute; left: 50%; top: 84px; width: 760px; margin-left: -380px; z-index: 41; border-radius: 20px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: 0 30px 80px rgba(0,0,0,.35); overflow: hidden; animation: phpop .22s">
+        <div style="display: flex; align-items: center; padding: 18px 20px 0">
+          <span style="flex: 1"><span style="display: block; font-size: 18px; font-weight: 700">Pair a phone</span><span style="display: block; font-size: 12.5px; color: {{c.dim}}; margin-top: 2px">It can watch everything on this PC, from home or anywhere.</span></span>
+          <button type="button" class="btn" onClick="{{closeDlg}}" aria-label="Close" style="width: 32px; height: 32px; border-radius: 9px; border: 0; background: {{c.tile}}; color: {{c.dim}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div style="display: flex; gap: 24px; padding: 18px 20px 20px">
+          <div style="width: 300px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center">
+            <div style="position: relative; width: 260px; height: 260px; padding: 16px; box-sizing: border-box; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px {{c.line}}">
+              <svg width="228" height="228" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="Pairing code" role="img" style="display: block; opacity: {{qrOp}}"><path d="{{qrPath}}" fill="#10131A"></path></svg>
+              <span style="position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 12px; background: linear-gradient(135deg,#6C77F0,#5FD39A); border: 4px solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg></span>
+            </div>
+            <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: {{c.dim}}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.clock}}"></path></svg>A new code in <b style="font-family: 'Geist Mono', monospace; color: {{c.text}}">{{left}}</b> · one phone per code
+            </div>
+          </div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+            <sc-if value="{{waiting}}" hint-placeholder-val="{{ true }}">
+              <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+                <sc-for list="{{steps}}" as="st" hint-placeholder-count="3">
+                  <li style="display: flex; gap: 10px; font-size: 13px; line-height: 1.45"><span style="width: 22px; height: 22px; border-radius: 11px; background: {{c.accentSoft}}; color: {{c.accent}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{st.n}}</span><span>{{st.text}}</span></li>
+                </sc-for>
+              </ol>
+              <div style="padding: 12px; border-radius: 12px; background: {{c.tile}}">
+                <div style="font-size: 12px; font-weight: 600">Not next to the PC? Send a pairing link</div>
+                <div style="margin-top: 8px; display: flex; gap: 6px">
+                  <span style="flex: 1; min-width: 0; height: 34px; padding: 0 10px; border-radius: 9px; background: {{c.card}}; border: 1px solid {{c.line}}; display: flex; align-items: center; font-family: 'Geist Mono', monospace; font-size: 11.5px; color: {{c.dim}}; white-space: nowrap; overflow: hidden">tmsp://pair/7Q4K-XM2R-•••</span>
+                  <button type="button" class="btn" onClick="{{copyLink}}" style="height: 34px; padding: 0 12px; border-radius: 9px; border: 0; background: {{c.primary}}; color: #fff; font: inherit; font-size: 12.5px; font-weight: 600; white-space: nowrap">{{copyLabel}}</button>
+                </div>
+                <div style="margin-top: 6px; font-size: 11px; color: {{c.faint}}">Works once, for 5 minutes. Send it only to someone you'd let watch your videos.</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: {{c.dim}}">
+                <span style="position: relative; width: 10px; height: 10px"><span style="position: absolute; inset: 0; border-radius: 5px; background: {{c.accent}}"></span><span style="position: absolute; inset: 0; border-radius: 5px; background: {{c.accent}}; animation: phpulse 1.6s infinite"></span></span>
+                Waiting for a phone…
+                <span style="flex: 1"></span>
+                <button type="button" class="btn" onClick="{{simulate}}" style="height: 28px; padding: 0 10px; border-radius: 8px; border: 1px dashed {{c.line}}; background: transparent; color: {{c.faint}}; font: inherit; font-size: 11.5px">Try: a phone scans</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{asking}}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 16px; border-radius: 14px; border: 1px solid {{c.accentLine}}; background: {{c.accentSoft}}; animation: phfade .25s">
+                <div style="font-size: 11px; font-weight: 700; letter-spacing: .4px; color: {{c.accent}}">A PHONE WANTS TO JOIN</div>
+                <div style="margin-top: 10px; display: flex; align-items: center; gap: 12px">
+                  <span style="width: 44px; height: 44px; border-radius: 12px; background: {{c.greenSoft}}; color: {{c.greenInk}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.phone}}"></path></svg></span>
+                  <span><span style="display: block; font-size: 15px; font-weight: 700">Nok's Pixel</span><span style="display: block; font-size: 12px; color: {{c.dim}}">Pixel 9 · Android 15 · TMSP Deck 1.0.0 (100)</span></span>
+                </div>
+                <div style="margin-top: 12px; font-size: 12.5px">Check the phone shows the same words:</div><div style="margin-top: 6px; display: inline-flex; font-family: 'Geist Mono', monospace; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: {{c.card}}; white-space: nowrap">river · lamp · seven</div>
+                <div style="margin-top: 10px; font-size: 12px; color: {{c.dim}}">It joins as a <b style="color: {{c.text}}">Viewer</b>. You can make it a Remote later.</div>
+              </div>
+              <div style="display: flex; gap: 8px; justify-content: flex-end">
+                <button type="button" class="btn" onClick="{{refuse}}" style="height: 38px; padding: 0 16px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600">Refuse</button>
+                <button type="button" class="btn" onClick="{{allow}}" style="height: 38px; padding: 0 18px; border-radius: 10px; border: 0; background: {{c.primary}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600">Allow as Viewer</button>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- confirm: make a phone Remote -->
+    <sc-if value="{{isRemote}}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-label="Make a Remote" style="position: absolute; left: 50%; top: 180px; width: 460px; margin-left: -230px; z-index: 41; padding: 22px; box-sizing: border-box; border-radius: 20px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: 0 30px 80px rgba(0,0,0,.35); animation: phpop .22s">
+        <span style="width: 44px; height: 44px; border-radius: 12px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.remote}}"></path></svg></span>
+        <div style="margin-top: 14px; font-size: 18px; font-weight: 700">Make {{pendName}} a Remote?</div>
+        <div style="margin-top: 6px; font-size: 13px; color: {{c.dim}}">A Remote can control this PC from anywhere:</div>
+        <ul style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+          <sc-for list="{{canDo}}" as="x" hint-placeholder-count="4">
+            <li style="display: flex; gap: 9px; align-items: flex-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{x.ink}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px" aria-hidden="true"><path d="{{x.icon}}"></path></svg><span style="color: {{x.textInk}}">{{x.text}}</span></li>
+          </sc-for>
+        </ul>
+        <div style="margin-top: 18px; display: flex; gap: 8px; justify-content: flex-end">
+          <button type="button" class="btn" onClick="{{closeDlg}}" style="height: 38px; padding: 0 16px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600">Cancel</button>
+          <button type="button" class="btn" onClick="{{confirmRemote}}" style="height: 38px; padding: 0 18px; border-radius: 10px; border: 0; background: {{c.primary}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600">Make Remote</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- confirm: unpair -->
+    <sc-if value="{{isUnpair}}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-label="Unpair" style="position: absolute; left: 50%; top: 220px; width: 440px; margin-left: -220px; z-index: 41; padding: 22px; box-sizing: border-box; border-radius: 20px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: 0 30px 80px rgba(0,0,0,.35); animation: phpop .22s">
+        <div style="font-size: 18px; font-weight: 700">Unpair {{sel.name}}?</div>
+        <div style="margin-top: 8px; font-size: 13px; line-height: 1.5; color: {{c.dim}}">It stops at once and can't reach this PC again until it is paired anew. Its watch positions are deleted from this PC.</div>
+        <div style="margin-top: 18px; display: flex; gap: 8px; justify-content: flex-end">
+          <button type="button" class="btn" onClick="{{closeDlg}}" style="height: 38px; padding: 0 16px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600">Cancel</button>
+          <button type="button" class="btn" onClick="{{unpair}}" style="height: 38px; padding: 0 18px; border-radius: 10px; border: 0; background: {{c.errBtn}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600">Unpair</button>
+        </div>
+      </div>
+    </sc-if>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"view":{"editor":"enum","options":["list","pair","ask","remote"],"default":"list"},"$preview":{"width":1280,"height":800}}'>
+const I = {
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
+  phone: 'M7 2.5h10a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V4A1.5 1.5 0 0 1 7 2.5zM10.5 18.5h3',
+  tablet: 'M5 2.5h14a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 20V4A1.5 1.5 0 0 1 5 2.5zM10.5 18.5h3',
+  eye: 'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  remote: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5',
+  qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z',
+  alert: 'M12 3l10 18H2zM12 10v5M12 18v.5',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+  check: 'M5 12.5l4.5 4.5L19 7',
+  no: 'M6 6l12 12M18 6L6 18'
+};
+function qr() {
+  let d = '';
+  const box = (x, y) => { d += `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`; };
+  box(0, 0); box(22, 0); box(0, 22);
+  let s = 11;
+  for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) {
+    if ((x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20) || (x > 10 && x < 18 && y > 10 && y < 18)) continue;
+    s = (s * 1103515245 + 12345) & 0x7fffffff;
+    if ((s >> 16) % 100 < 46) d += `M${x} ${y}h1v1h-1z`;
+  }
+  return d;
+}
+const QR = qr();
+// documentation data only: names are made up, no real addresses
+const DEV = [
+  { id: 'me', name: 'My iPhone', model: 'iPhone 15 Pro', os: 'iOS 18.2', apple: true, ver: '1.0.0 (100)', on: true, role: 'remote',
+    now: 'Watching Tears of Steel · 720p', link: 'Direct · 18 ms', paired: '3 Dec 2026 · QR', seen: 'Now', watched: '14 videos' },
+  { id: 'pixel', name: "Mai's Pixel", model: 'Pixel 8', os: 'Android 15', ver: '1.0.0 (100)', on: true, role: 'viewer',
+    now: 'Watching Sintel · 480p', link: 'Relay · 64 ms', paired: '4 Dec 2026 · link', seen: 'Now', watched: '3 videos' },
+  { id: 'ipad', name: 'Living-room iPad', model: 'iPad Air (M2)', os: 'iPadOS 18.1', apple: true, tablet: true, ver: '1.0.0 (100)', on: true, role: 'remote',
+    now: 'Idle', link: 'Same Wi-Fi · 3 ms', paired: '1 Dec 2026 · QR', seen: 'Now', watched: '9 videos' },
+  { id: 'galaxy', name: "Ken's Galaxy", model: 'Galaxy S24', os: 'Android 14', ver: '0.9.4 (94)', old: true, on: false, role: 'viewer',
+    now: 'Last seen 2 h ago', link: 'Direct (last)', paired: '28 Nov 2026 · link', seen: 'Today 14:12', watched: '2 videos' },
+  { id: 'office', name: 'Office iPhone', model: 'iPhone 13', os: 'iOS 17.6', apple: true, ver: '1.0.0 (100)', on: false, role: 'viewer',
+    now: 'Last seen yesterday', link: 'Relay (last)', paired: '30 Nov 2026 · QR', seen: 'Yesterday 22:10', watched: '1 video' }
+];
+const NEW = { id: 'nok', name: "Nok's Pixel", model: 'Pixel 9', os: 'Android 15', ver: '1.0.0 (100)', on: true, role: 'viewer', isNew: true,
+  now: 'Online · idle', link: 'Same Wi-Fi · 4 ms', paired: 'Just now · QR', seen: 'Now', watched: '0 videos' };
+
+class Component extends DCLogic {
+  componentDidMount() { this.tick = setInterval(() => { const s = this.state || {}; this.setState({ secs: ((s.secs === undefined ? 292 : s.secs) + 299) % 300 }); }, 1000); }
+  componentWillUnmount() { clearInterval(this.tick); clearTimeout(this.tt); }
+  say(text) { clearTimeout(this.tt); this.setState({ toast: text }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  renderVals() {
+    const p = this.props, s = this.state || {};
+    const theme = p.theme === 'dark' ? 'dark' : 'light';
+    const T = {
+      light: { bg: '#F3F4F7', side: '#FAFAFC', card: '#FFFFFF', tile: '#EDEFF4', line: '#E4E7ED', text: '#0E1116', dim: '#5B6372', faint: '#6B7383',
+        accent: '#4F5BD5', accentBright: '#6C77F0', accentSoft: '#ECEEFC', accentLine: 'rgba(79,91,213,.35)', primary: '#4F5BD5',
+        shadow: '0 1px 2px rgba(14,17,22,.04), 0 12px 32px rgba(14,17,22,.07)', shadowSm: '0 1px 2px rgba(14,17,22,.05), 0 3px 10px rgba(14,17,22,.04)',
+        green: '#1E9E5A', greenSoft: '#E3F5EA', greenInk: '#146B3B', amber: '#8F5400', amberSoft: '#FFF0D6', err: '#B42318', errLine: 'rgba(180,35,24,.35)', errBtn: '#C8342A',
+        off: '#B9BFCB', rowOn: '#F4F5FD', toast: '#1B2029', toastInk: '#F1F3F7', scrim: 'rgba(14,17,22,.35)', appleBg: '#ECEEFC', appleInk: '#3B47C2', droidBg: '#E3F5EA', droidInk: '#146B3B' },
+      dark: { bg: '#0B0D12', side: '#0F1218', card: '#151922', tile: '#1E232D', line: 'rgba(255,255,255,.07)', text: '#F1F3F7', dim: '#9CA4B3', faint: '#8A93A3',
+        accent: '#8B93FF', accentBright: '#9EA5FF', accentSoft: '#232853', accentLine: 'rgba(139,147,255,.35)', primary: '#5A63E6',
+        shadow: '0 1px 0 rgba(255,255,255,.04) inset, 0 16px 40px rgba(0,0,0,.35)', shadowSm: '0 1px 0 rgba(255,255,255,.04) inset, 0 4px 14px rgba(0,0,0,.25)',
+        green: '#5FD39A', greenSoft: '#173326', greenInk: '#7EE2AE', amber: '#F5B64A', amberSoft: '#33270F', err: '#FFB4A8', errLine: 'rgba(255,180,168,.35)', errBtn: '#C8342A',
+        off: '#4A5060', rowOn: '#1A1F2B', toast: '#F1F3F7', toastInk: '#0E1116', scrim: 'rgba(0,0,0,.55)', appleBg: '#232853', appleInk: '#B4B9FF', droidBg: '#173326', droidInk: '#7EE2AE' }
+    };
+    const c = T[theme];
+
+    const gone = s.gone || {};
+    const roles = s.roles || {};
+    const all = [...DEV, ...(s.joined ? [NEW] : [])].filter(d => !gone[d.id]).map(d => ({ ...d, role: roles[d.id] || d.role }));
+    const tab = s.tab || 'all';
+    const q = s.q || '';
+    const ql = q.trim().toLowerCase();
+    const shown = all.filter(d => (tab === 'all' || (tab === 'on' ? d.on : !d.on)) && (!ql || (d.name + ' ' + d.model + ' ' + d.os).toLowerCase().includes(ql)));
+    const selId = s.sel || (s.joined ? 'nok' : 'pixel');
+    const sd = all.find(d => d.id === selId) || all[0];
+    const view = s.view || p.view || 'list';
+    const pendId = s.pend || (p.view === 'remote' ? 'pixel' : '');
+    const pend = all.find(d => d.id === pendId);
+
+    const setRole = (d, r) => {
+      if (r === d.role) return;
+      if (r === 'remote') { this.setState({ view: 'remote', pend: d.id, sel: d.id }); return; }
+      this.setState({ roles: { ...roles, [d.id]: 'viewer' }, sel: d.id });
+      this.say(d.name + ' is a Viewer now · its controls stopped at once');
+    };
+    const roleBtn = (d) => [['viewer', 'Viewer', I.eye], ['remote', 'Remote', I.remote]].map(([id, label, icon]) => {
+      const on = d.role === id;
+      return { label, icon, on, bg: on ? c.card : 'transparent', ink: on ? (id === 'remote' ? c.accent : c.text) : c.faint,
+        shadow: on ? c.shadowSm : 'none', pick: (e) => { if (e && e.stopPropagation) e.stopPropagation(); setRole(d, id); } };
+    });
+    const tile = (d) => ({ tileBg: d.apple ? c.appleBg : c.droidBg, tileInk: d.apple ? c.appleInk : c.droidInk, icon: d.tablet ? I.tablet : I.phone });
+    const rows = shown.map(d => ({
+      ...d, ...tile(d), isNew: !!d.isNew,
+      dot: d.on ? c.green : c.off, nowInk: d.now.startsWith('Watching') ? c.accent : d.on ? c.green : c.faint,
+      ver: (d.old ? '⚠ ' : '') + d.ver, verInk: d.old ? c.amber : c.dim,
+      sel: d.id === sd.id, bg: d.id === sd.id ? c.rowOn : 'transparent', mark: d.id === sd.id ? 'inset 3px 0 0 ' + c.accent : 'none',
+      anim: d.isNew ? 'phfade .4s' : 'none',
+      roles: roleBtn(d), select: () => this.setState({ sel: d.id })
+    }));
+
+    const nOn = all.filter(d => d.on).length;
+    const nApple = all.filter(d => d.apple).length;
+    const watching = all.filter(d => d.now.startsWith('Watching')).length;
+    const remotes = all.filter(d => d.role === 'remote').length;
+    const stats = [
+      { k: 'Paired', v: all.length, sub: nApple + ' iOS · ' + (all.length - nApple) + ' Android', dot: c.accent, split: true, a: nApple, b: all.length - nApple },
+      { k: 'Online', v: nOn, sub: (all.length - nOn) + ' offline', dot: c.green, split: false },
+      { k: 'Watching now', v: watching, sub: 'up to 4 at full quality', dot: c.accentBright, split: false },
+      { k: 'Remotes', v: remotes, sub: 'can control this PC', dot: c.amber, split: false }
+    ];
+    const tabs = [['all', 'All', all.length], ['on', 'Online', nOn], ['off', 'Offline', all.length - nOn]].map(([id, label, n]) => {
+      const on = id === tab;
+      return { label, n, on, bg: on ? c.accentSoft : 'transparent', ink: on ? c.accent : c.dim, pick: () => this.setState({ tab: id }) };
+    });
+
+    const sel = {
+      ...tile(sd), name: sd.name, dot: sd.on ? c.green : c.off, state: sd.on ? (sd.now.startsWith('Watching') ? sd.now : 'Online') : sd.now,
+      stateInk: sd.on ? c.green : c.faint, offline: String(!sd.on), kick: sd.on ? 'Disconnect now' : 'Offline',
+      facts: [
+        ['TMSP Deck', sd.ver + (sd.old ? ' · old' : ''), sd.old ? c.amber : c.text, "'Geist Mono', monospace", '12px'],
+        ['System', sd.os, c.text, 'inherit', '12.5px'],
+        ['Model', sd.model, c.text, 'inherit', '12.5px'],
+        ['Connection', sd.link, c.text, 'inherit', '12.5px'],
+        ['Paired', sd.paired, c.text, 'inherit', '12.5px'],
+        ['Last seen', sd.seen, c.text, 'inherit', '12.5px'],
+        ['Watch positions', sd.watched, c.text, 'inherit', '12.5px']
+      ].map(([k, v, ink, font, size], i) => ({ k, v, ink, font, size, sep: i ? '1px solid ' + c.line : '0' })),
+      roleCards: [['viewer', 'Viewer', I.eye, 'Watches every video. Sees this PC, but changes nothing.'], ['remote', 'Remote', I.remote, 'Also stops and starts videos, sets speed limits, sees every phone.']].map(([id, label, icon, text]) => {
+        const on = sd.role === id;
+        return { label, icon, text, on, bg: on ? c.accentSoft : c.card, line: on ? '1.5px solid ' + c.accent : '1px solid ' + c.line, ink: on ? c.accent : c.text, pick: () => setRole(sd, id) };
+      })
+    };
+
+    const secs = s.secs === undefined ? 292 : s.secs;
+    const askStep = s.ask !== undefined ? s.ask : p.view === 'ask';
+    const dlg = view === 'pair' || view === 'ask' ? 'pair' : view;
+    return {
+      c, I, theme, q, onQ: (e) => this.setState({ q: e.target.value }),
+      backHref: theme === 'dark' ? 'MainDark.dc.html' : 'Main.dc.html',
+      summary: all.length + ' paired · ' + nOn + ' online · roles are set here, never on a phone',
+      cols: '1.5fr 1.35fr 1fr .9fr 150px 16px',
+      stats, tabs, rows, empty: rows.length === 0, sel,
+      hasOld: all.some(d => d.old),
+      openPair: () => this.setState({ view: 'pair', ask: false, copied: false }),
+      closeDlg: () => this.setState({ view: 'list', pend: '', ask: false }),
+      dlgOn: dlg !== 'list', isPair: dlg === 'pair', isRemote: dlg === 'remote' && !!pend, isUnpair: dlg === 'unpair',
+      qrPath: QR, qrOp: askStep ? 0.15 : 1, left: Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0'),
+      waiting: !askStep, asking: askStep,
+      steps: [{ n: 1, text: 'Install TMSP Deck on the phone (App Store or Google Play).' }, { n: 2, text: 'Open it and tap Scan to pair.' }, { n: 3, text: 'Point the camera at this code.' }],
+      copyLabel: s.copied ? 'Copied' : 'Copy link', copyLink: () => this.setState({ copied: true }),
+      simulate: () => this.setState({ ask: true }),
+      refuse: () => { this.setState({ view: 'list', ask: false }); this.say("Refused · Nok's Pixel was not paired"); },
+      allow: () => { this.setState({ view: 'list', ask: false, joined: true, sel: 'nok', tab: 'all' }); this.say("Nok's Pixel is paired as a Viewer"); },
+      pendName: pend ? pend.name : '',
+      canDo: [
+        [I.check, 'Stop and start any video, or everything', true],
+        [I.check, 'Change the speed limits of this PC', true],
+        [I.check, 'See every paired phone and what it watches', true],
+        [I.no, "Change roles or pair phones: that stays on this PC", false]
+      ].map(([icon, text, ok]) => ({ icon, text, ink: ok ? c.green : c.err, textInk: ok ? c.text : c.dim })),
+      confirmRemote: () => { this.setState({ view: 'list', pend: '', roles: { ...roles, [pend.id]: 'remote' } }); this.say(pend.name + ' is a Remote now'); },
+      askUnpair: () => this.setState({ view: 'unpair' }),
+      unpair: () => { this.setState({ view: 'list', gone: { ...gone, [sd.id]: true }, sel: '' }); this.say(sd.name + ' is unpaired'); },
+      toastOn: !!s.toast, toast: s.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

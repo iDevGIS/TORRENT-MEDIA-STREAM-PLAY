@@ -40,6 +40,11 @@ def main() -> None:
     exe = os.path.join(folder, NAME + ".exe")
     if not os.path.isfile(exe):
         sys.exit(f"build first: python -m PyInstaller p2pstream.spec --noconfirm  ({exe} is missing)")
+    # one version for Windows, Android and iOS: the exe's version resource and the phone app must match __version__
+    sys.path.insert(0, os.path.join(APP, "tools"))
+    import version
+    if version.stale():
+        sys.exit("versions out of step: python tools/version.py --sync, then build again")
 
     iss = os.path.join(APP, "installer.iss")
     with open(iss, "rb") as f:

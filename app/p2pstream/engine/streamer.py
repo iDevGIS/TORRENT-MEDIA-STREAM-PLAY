@@ -175,6 +175,7 @@ class Streamer:
         self.lan_httpd: ThreadingHTTPServer | None = None
         self.lan_url: str | None = None
         self.lan_seen = 0.0           # time of the last request on the LAN server (the TV is pulling)
+        self.lan_sent = 0             # bytes the LAN server sent (a phone's "now" rate on the Phones page)
         self.cast_sub: str | None = None
         self.rush_piece = -1          # piece the player is currently waiting for
         self._cache: OrderedDict[int, bytes] = OrderedDict()
@@ -480,6 +481,9 @@ class Streamer:
                 try:
                     for chunk in st.read(start, end):
                         self.wfile.write(chunk)
+                        if lan:
+                            with st._lock:
+                                st.lan_sent += len(chunk)
                 except (ConnectionError, OSError):
                     pass  # player seeked or closed
 

@@ -25,6 +25,11 @@ QtObject {
     readonly property color primaryBottom: dark ? "#6E77EE" : "#4A55CF"
     readonly property color glow: dark ? Qt.rgba(124/255, 132/255, 245/255, 0.40) : Qt.rgba(79/255, 91/255, 213/255, 0.38)
     readonly property color shadow: dark ? Qt.rgba(0, 0, 0, 0.35) : Qt.rgba(14/255, 17/255, 22/255, 0.08)
+    // phone tiles (Phones card and page): the accent's indigo for Android, lavender for iPhone/iPad
+    readonly property color phoneAndroid: accent
+    readonly property color phoneApple: dark ? "#B79CFF" : "#7A4FD6"
+    function phoneHue(apple) { return apple ? phoneApple : phoneAndroid }
+    function phoneInk(c) { return dark ? Qt.lighter(c, 1.12) : c }
     readonly property color green: dark ? "#5FD39A" : "#1E9E5A"
     readonly property color greenSoft: dark ? "#173326" : "#E3F5EA"
     readonly property color greenInk: dark ? "#7EE2AE" : "#146B3B"

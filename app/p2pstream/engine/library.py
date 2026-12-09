@@ -626,6 +626,14 @@ class Library:
         except Exception:
             return []
 
+    def is_music(self, lid: str) -> bool:
+        """The torrent has no video, only sound files (an album): `video_files` fell back to AUDIO_EXT."""
+        videos = self._videos(lid)
+        try:
+            return bool(videos) and self.handles[lid].torrent_file().layout().file_path(videos[0]).lower().endswith(AUDIO_EXT)
+        except Exception:
+            return False
+
     def current_video(self, lid: str) -> int:
         """File index of the video that plays for this lesson (-1 before the metadata arrives)."""
         if self.streaming_id == lid and self.streamer is not None and self.streamer.ready:

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poster artwork</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; height: 100%; overflow: hidden; background: {{a.s2}}">
+  <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="position: absolute; inset: 0; display: block">
+    <defs>
+      <linearGradient id="{{sky}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{a.s1}}"></stop><stop offset="1" stop-color="{{a.s2}}"></stop></linearGradient>
+      <radialGradient id="{{halo}}"><stop offset="0" stop-color="{{a.sun}}" stop-opacity=".85"></stop><stop offset=".45" stop-color="{{a.sun}}" stop-opacity=".22"></stop><stop offset="1" stop-color="{{a.sun}}" stop-opacity="0"></stop></radialGradient>
+    </defs>
+    <rect width="200" height="300" fill="{{skyFill}}"></rect>
+    <path d="{{stars}}" fill="#fff" opacity="{{a.stars}}"></path>
+    <circle cx="{{a.cx}}" cy="{{a.cy}}" r="{{a.glow}}" fill="{{haloFill}}"></circle>
+    <circle cx="{{a.cx}}" cy="{{a.cy}}" r="{{a.r}}" fill="{{a.sun}}"></circle>
+    <path d="{{a.ring}}" fill="none" stroke="{{a.sun}}" stroke-width="2" opacity=".7"></path>
+    <path d="{{a.back}}" fill="{{a.bf}}"></path>
+    <path d="{{a.front}}" fill="{{a.ff}}"></path>
+  </svg>
+  <div style="position: absolute; inset: 0; background: radial-gradient(130% 90% at 50% 28%, transparent 55%, rgba(0,0,0,.22)), linear-gradient(rgba(255,255,255,.04), rgba(255,255,255,.04))"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"art":{"editor":null},"uid":{"editor":null},"$preview":{"width":200,"height":300}}'>
+const DEF = { s1: '#04121F', s2: '#2B7A9B', sun: '#E8F8FF', cx: 60, cy: 80, r: 16, glow: 95, stars: 0.8, ring: '',
+  back: 'M0 220L40 150 70 190 110 118 150 185 175 158 200 190V300H0z', bf: '#14425A',
+  front: 'M0 262L50 214 90 246 140 200 200 250V300H0z', ff: '#06202F' };
+const STARS = 'M18 30h1.2v1.2H18zM44 58h1v1h-1zM80 22h1.4v1.4H80zM120 44h1v1h-1zM160 18h1.2v1.2H160zM182 60h1v1h-1zM30 96h1v1h-1zM96 76h1.2v1.2H96zM140 92h1v1h-1zM172 120h1.2v1.2H172zM12 140h1v1h-1zM64 120h1v1h-1z';
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.art || DEF;
+    const uid = this.props.uid || 'poster';
+    return { a, sky: uid + '-sky', halo: uid + '-halo', skyFill: 'url(#' + uid + '-sky)', haloFill: 'url(#' + uid + '-halo)', stars: STARS };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TMSP Deck — phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+button{font:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #A99BFF;outline-offset:2px}
+.tap{cursor:pointer;transition:transform .14s cubic-bezier(.33,1,.68,1),filter .14s}
+.tap:active{transform:scale(.95)}
+.tap:hover{filter:brightness(1.08)}
+.glass{backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
+.rows{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:0 20px}
+input::placeholder{color:rgba(150,152,170,.9)}
+input:focus{outline:none}
+.sora{font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:-.4px}
+@keyframes tmscan{0%{top:8%}50%{top:88%}100%{top:8%}}
+@keyframes tmpulse{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.1);opacity:0}}
+@keyframes tmblink{50%{opacity:.35}}
+@keyframes tmup{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tmfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes tmspin{to{transform:rotate(360deg)}}
+@keyframes tmflow{to{stroke-dashoffset:-24}}
+@keyframes tmfloat{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:1;transform:translateY(-20px) scale(1)}100%{transform:translateY(-260px) scale(1.15) rotate(-12deg);opacity:0}}
+@keyframes tmdrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-14px) scale(1.08)}}
+@keyframes tmeq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, system-ui, sans-serif; font-size: 14px">
+
+  <!-- aurora behind every screen -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
+    <div style="position: absolute; left: -120px; top: 360px; width: 380px; height: 380px; border-radius: 50%; background: {{c.blobA}}; filter: blur(70px); animation: tmdrift 14s ease-in-out infinite"></div>
+    <div style="position: absolute; right: -140px; top: 520px; width: 360px; height: 360px; border-radius: 50%; background: {{c.blobB}}; filter: blur(80px); animation: tmdrift 18s ease-in-out infinite reverse"></div>
+    <div style="position: absolute; left: 80px; bottom: -160px; width: 340px; height: 300px; border-radius: 50%; background: {{c.blobC}}; filter: blur(80px)"></div>
+  </div>
+
+  <!-- status bar -->
+  <div style="position: absolute; left: 0; right: 0; top: 0; height: 47px; z-index: 70; display: flex; align-items: center; justify-content: space-between; padding: 0 28px 0 34px; box-sizing: border-box; color: {{barInk}}; font-weight: 600; font-size: 15px; pointer-events: none">
+    <span>9:41</span>
+    <span style="display: flex; gap: 6px; align-items: center">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect><rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .7 10.4 10.4 0 0 0 .8 3.6L2 4.9a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.3a6.7 6.7 0 0 0-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.7l1.9-2A2.8 2.8 0 0 0 8 7a2.8 2.8 0 0 0-1.9.7z"></path></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"></rect><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"></rect><path d="M24 4v4c.8-.3 1.4-1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" opacity=".45"></path></svg>
+    </span>
+  </div>
+
+  <!-- ================= 03a PAIR ================= -->
+  <sc-if value="{{isPair}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: #05060B; color: #F5F6FA; overflow: hidden">
+      <div style="position: absolute; left: -100px; top: 120px; width: 360px; height: 360px; border-radius: 50%; background: rgba(155,140,242,.32); filter: blur(90px); animation: tmdrift 12s ease-in-out infinite"></div>
+      <div style="position: absolute; right: -120px; top: 300px; width: 320px; height: 320px; border-radius: 50%; background: rgba(143,214,227,.22); filter: blur(90px); animation: tmdrift 16s ease-in-out infinite reverse"></div>
+
+      <div style="position: absolute; top: 58px; left: 18px; right: 18px; display: flex; align-items: center; justify-content: space-between">
+        <button type="button" class="tap glass" aria-label="Close" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.08); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{I.close}}"></path></svg></button>
+        <span class="glass" style="height: 32px; padding: 0 12px; border-radius: 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.lock}}"></path></svg>End-to-end encrypted</span>
+        <button type="button" class="tap glass" aria-label="Torch" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.08); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.torch}}"></path></svg></button>
+      </div>
+
+      <div style="position: absolute; top: 124px; left: 28px; right: 28px; text-align: center">
+        <div class="sora" style="font-size: 30px; font-weight: 700; line-height: 1.1">Pair with <span style="background: linear-gradient(90deg,#C4B9FA,#A9DCE8); -webkit-background-clip: text; background-clip: text; color: transparent">your PC</span></div>
+        <div style="margin-top: 10px; font-size: 14px; line-height: 1.5; color: rgba(245,246,250,.72)">On the PC, open <b style="color: #fff">Phones ▸ Pair a phone</b><br>and point the camera at the code.</div>
+      </div>
+
+      <button type="button" onClick="{{scanDone}}" aria-label="Scan the pairing code" style="position: absolute; left: 60px; top: 236px; width: 270px; height: 270px; padding: 0; border: 0; background: transparent; cursor: pointer">
+        <span style="position: absolute; inset: -18px; border-radius: 44px; background: conic-gradient(from 0deg, #9B8CF2, #8FD6E3, #E7A3C4, #9B8CF2); filter: blur(32px); opacity: .32; animation: tmspin 16s linear infinite; display: block"></span>
+        <span style="position: absolute; inset: 0; border-radius: 34px; background: rgba(10,12,20,.55); border: 1px solid rgba(255,255,255,.16); display: block"></span>
+        <span style="position: absolute; inset: 26px; border-radius: 18px; background: #fff; display: block; box-shadow: 0 20px 50px rgba(0,0,0,.45)">
+          <svg viewBox="0 0 29 29" width="100%" height="100%" shape-rendering="crispEdges" aria-hidden="true" style="display: block; padding: 14px; box-sizing: border-box"><path fill="#0B0D12" d="{{qrPath}}"></path></svg>
+          <img src="{{logoSrc}}" width="40" height="40" alt="" style="position: absolute; left: 50%; top: 50%; margin: -20px 0 0 -20px; border-radius: 11px; border: 3px solid #fff; display: block">
+        </span>
+        <span style="position: absolute; left: 18px; right: 18px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, transparent, #C4B9FA, #A9DCE8, transparent); box-shadow: 0 0 18px 4px rgba(155,140,242,.4); animation: tmscan 2.6s ease-in-out infinite; display: block"></span>
+      </button>
+      <div style="position: absolute; top: 528px; left: 0; right: 0; text-align: center; font-size: 12.5px; color: rgba(245,246,250,.55)">Tap the code to try it</div>
+
+      <div class="glass" style="position: absolute; left: 14px; right: 14px; bottom: 28px; padding: 18px; border-radius: 30px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12)">
+        <div style="display: flex; gap: 12px; align-items: center">
+          <span style="width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, rgba(124,110,230,.2), rgba(34,211,238,.3)); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.link}}"></path></svg></span>
+          <span style="flex: 1">
+            <span style="display: block; font-weight: 700; font-size: 15px">Got a link from a friend?</span>
+            <span style="display: block; margin-top: 2px; font-size: 12.5px; color: rgba(245,246,250,.62)">It works once, for 5 minutes.</span>
+          </span>
+        </div>
+        <button type="button" class="tap" onClick="{{scanDone}}" style="margin-top: 14px; width: 100%; height: 52px; border: 0; border-radius: 26px; background: {{grad}}; color: #1E1B33; font-weight: 700; font-size: 15px; box-shadow: 0 10px 30px rgba(124,110,230,.22)">Paste pairing link</button>
+        <div style="margin-top: 12px; text-align: center; font-size: 12px; color: rgba(245,246,250,.62)">New phones join as <b style="color: #fff">Viewer</b> · only the PC can make a Remote</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= 03b LIBRARY (compact: built for big libraries) ================= -->
+  <sc-if value="{{isLib}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; overflow: hidden">
+      <div style="position: absolute; left: 0; right: 0; top: 0; height: 300px; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%)">
+        <dc-import name="Poster" art="{{slide.art}}" uid="hero" hint-size="100%,100%"></dc-import>
+        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, transparent 30%, transparent 45%, {{c.heroShade}} 100%)"></div>
+      </div>
+
+      <div style="position: absolute; top: 52px; left: 14px; right: 14px; display: flex; align-items: center; gap: 6px">
+        <button type="button" class="tap glass" style="height: 38px; padding: 0 12px 0 5px; border-radius: 19px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; display: inline-flex; align-items: center; gap: 8px">
+          <img src="{{logoSrc}}" width="28" height="28" alt="" style="border-radius: 9px; display: block">
+          <span style="text-align: left">
+            <span style="display: block; font-weight: 700; font-size: 12.5px; line-height: 1.15">Living-room PC</span>
+            <span style="display: flex; align-items: center; gap: 4px; font-size: 10px; opacity: .85"><span style="width: 5px; height: 5px; border-radius: 3px; background: #9BE3BE; display: inline-block"></span>Direct · 18 ms</span>
+          </span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <span style="flex: 1"></span>
+        <button type="button" class="tap glass" aria-label="Search your library" style="width: 38px; height: 38px; border-radius: 19px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{I.search}}"></path></svg></button>
+        <span class="glass" style="height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{roleIcon}}"></path></svg>{{roleName}}</span>
+      </div>
+
+      <div style="position: absolute; left: 16px; right: 16px; top: 146px; animation: tmfade .45s">
+        <span class="glass" style="height: 20px; padding: 0 8px; border-radius: 10px; background: {{slide.tagBg}}; border: 1px solid rgba(255,255,255,.2); color: {{slide.tagInk}}; font-size: 9.5px; font-weight: 800; letter-spacing: .8px; display: inline-flex; align-items: center">{{slide.tag}}</span>
+        <div class="sora" style="margin-top: 6px; font-size: 26px; font-weight: 700; line-height: 1.05; color: {{heroInk}}">{{slide.title}}</div>
+        <div style="margin-top: 4px; font-size: 11.5px; color: {{c.dim}}; font-weight: 500">{{slide.meta}}</div>
+        <div style="margin-top: 10px; display: flex; gap: 8px; align-items: center">
+          <button type="button" class="tap" onClick="{{slide.go}}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: {{slide.ctaBg}}; color: {{slide.ctaInk}}; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; justify-content: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{slide.icon}}"></path></svg>{{slide.cta}}</button>
+          <button type="button" class="tap glass" onClick="{{slide.info}}" aria-label="Details" style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.info}}"></path></svg></button>
+          <span style="flex: 1"></span>
+          <sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+            <button type="button" onClick="{{d.pick}}" aria-label="{{d.label}}" aria-current="{{d.cur}}" style="width: {{d.w}}px; height: 6px; margin-left: 5px; padding: 0; border: 0; border-radius: 3px; background: {{d.bg}}; cursor: pointer; transition: width .3s, background .3s"></button>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- filters -->
+      <div class="rows" style="position: absolute; left: 0; right: 0; top: 290px; gap: 6px; padding: 0 16px">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+          <button type="button" class="tap" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="flex-shrink: 0; height: 30px; padding: 0 12px; border-radius: 15px; border: {{f.line}}; background: {{f.bg}}; color: {{f.ink}}; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px">{{f.label}}<span style="font-size: 11px; opacity: .65">{{f.n}}</span></button>
+        </sc-for>
+      </div>
+
+      <!-- live -->
+      <button type="button" class="tap" onClick="{{goLive}}" style="position: absolute; left: 16px; right: 16px; top: 332px; height: 54px; padding: 0; border: 0; border-radius: 18px; background: transparent; overflow: hidden; color: {{c.text}}; text-align: left">
+        <span style="position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; background: conic-gradient(from 0deg, #F2A0AE, #F5C3A8, #B8ACF5, #A9DCE8, #F2A0AE); animation: tmspin 14s linear infinite; display: block"></span>
+        <span class="glass" style="position: absolute; inset: 1.5px; border-radius: 17px; background: {{c.card}}; display: flex; align-items: center; gap: 10px; padding: 0 10px">
+          <span style="position: relative; width: 34px; height: 34px; flex-shrink: 0">
+            <span style="position: absolute; inset: 0; border-radius: 10px; overflow: hidden; display: block"><dc-import name="Poster" art="{{liveArt}}" uid="livecard" hint-size="100%,100%"></dc-import></span>
+            <span style="position: absolute; right: -3px; top: -3px; width: 11px; height: 11px; border-radius: 6px; background: #EE7B8C; border: 2px solid {{c.cardSolid}}; display: block"></span>
+          </span>
+          <span style="flex: 1; min-width: 0">
+            <span style="display: block; font-size: 9.5px; font-weight: 800; letter-spacing: 1px; color: #EE8696">LIVE NOW</span>
+            <span style="display: block; font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Movie night · Sintel <span style="font-weight: 500; color: {{c.dim}}">· 12 watching</span></span>
+          </span>
+          <span style="height: 28px; padding: 0 12px; border-radius: 14px; background: linear-gradient(135deg,#F2788C,#F5A98A); color: #1E1B33; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center">Join</span>
+        </span>
+      </button>
+
+      <!-- continue watching -->
+      <div style="position: absolute; left: 16px; right: 16px; top: 400px; display: flex; align-items: baseline; justify-content: space-between">
+        <span class="sora" style="font-size: 15px; font-weight: 700">Continue watching</span>
+        <span style="font-size: 11.5px; color: {{c.dim}}; font-weight: 600">3</span>
+      </div>
+      <div class="rows" style="position: absolute; left: 0; right: 0; top: 426px; gap: 10px; padding: 0 16px">
+        <sc-for list="{{contRows}}" as="v" hint-placeholder-count="3">
+          <button type="button" class="tap" onClick="{{v.open}}" style="width: 150px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: {{c.text}}; text-align: left">
+            <span style="position: relative; display: block; width: 150px; height: 84px; border-radius: 12px; overflow: hidden; box-shadow: {{c.posterShadow}}">
+              <dc-import name="Poster" art="{{v.art}}" uid="{{v.uid}}" hint-size="100%,100%"></dc-import>
+              <span style="position: absolute; right: 6px; bottom: 8px; font-size: 10px; font-weight: 700; color: #fff; font-family: 'Geist Mono', monospace">{{v.left}}</span>
+              <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.25); display: block"><span style="display: block; height: 100%; width: {{v.pct}}%; background: {{grad}}"></span></span>
+            </span>
+            <span style="display: block; margin-top: 6px; font-weight: 700; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.title}}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <!-- on your PC -->
+      <div style="position: absolute; left: 16px; right: 16px; top: 548px; display: flex; align-items: baseline; justify-content: space-between">
+        <span class="sora" style="font-size: 15px; font-weight: 700">On your PC</span>
+        <button type="button" class="tap" onClick="{{goAll}}" style="height: 24px; padding: 0 2px; border: 0; background: transparent; color: {{c.accentInk}}; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 3px">See all {{libCount}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+      </div>
+      <div class="rows" style="position: absolute; left: 0; right: 0; top: 574px; gap: 9px; padding: 0 16px">
+        <sc-for list="{{libRows}}" as="v" hint-placeholder-count="5">
+          <button type="button" class="tap" onClick="{{v.open}}" style="width: 84px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: {{c.text}}; text-align: left">
+            <span style="position: relative; display: block; width: 84px; height: 120px; border-radius: 12px; overflow: hidden; box-shadow: {{c.posterShadow}}">
+              <dc-import name="Poster" art="{{v.art}}" uid="{{v.uid}}" hint-size="100%,100%"></dc-import>
+              <span class="glass" style="position: absolute; left: 5px; top: 5px; height: 17px; padding: 0 6px; border-radius: 9px; background: rgba(8,10,18,.5); color: #fff; font-size: 9px; font-weight: 800; display: inline-flex; align-items: center; gap: 3px"><span style="width: 5px; height: 5px; border-radius: 3px; background: {{v.dot}}; display: inline-block"></span>{{v.badge}}</span>
+              <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.25); display: block"><span style="display: block; height: 100%; width: {{v.pct}}%; background: {{v.bar}}"></span></span>
+            </span>
+            <span style="display: block; margin-top: 6px; font-weight: 700; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.title}}</span>
+            <span style="display: block; font-size: 10.5px; color: {{v.ink}}; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.status}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= 03d ALL VIDEOS (See all) ================= -->
+  <sc-if value="{{isAll}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; padding-top: 50px; box-sizing: border-box; overflow: hidden">
+      <div style="padding: 2px 12px 0 6px; display: flex; align-items: center; gap: 4px">
+        <button type="button" class="tap" onClick="{{goLib}}" aria-label="Back to the library" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <span style="flex: 1; min-width: 0">
+          <span class="sora" style="display: block; font-size: 19px; font-weight: 700; line-height: 1.15">On your PC</span>
+          <span style="display: block; font-size: 11px; color: {{c.dim}}">{{allCount}} · 186 GB on Living-room PC</span>
+        </span>
+        <span style="display: flex; padding: 3px; border-radius: 17px; background: {{c.tile}}; gap: 2px">
+          <sc-for list="{{views}}" as="v" hint-placeholder-count="2">
+            <button type="button" class="tap" onClick="{{v.pick}}" aria-label="{{v.label}}" aria-pressed="{{v.on}}" style="width: 34px; height: 28px; border: 0; border-radius: 14px; background: {{v.bg}}; color: {{v.ink}}; box-shadow: {{v.shadow}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{v.icon}}"></path></svg></button>
+          </sc-for>
+        </span>
+      </div>
+
+      <!-- search + sort -->
+      <div style="margin: 8px 16px 0; display: flex; gap: 8px">
+        <label class="glass" style="flex: 1; min-width: 0; height: 38px; padding: 0 12px; border-radius: 19px; background: {{c.glass}}; border: 1px solid {{c.line}}; display: flex; align-items: center; gap: 8px; color: {{c.dim}}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{I.search}}"></path></svg>
+          <input type="text" placeholder="Search your library" aria-label="Search your library" value="{{q}}" onChange="{{onQ}}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: {{c.text}}; font: inherit; font-size: 13.5px">
+          <sc-if value="{{hasQ}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{clearQ}}" aria-label="Clear search" style="width: 20px; height: 20px; padding: 0; border: 0; border-radius: 10px; background: {{c.track}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="{{I.close}}"></path></svg></button></sc-if>
+        </label>
+        <button type="button" class="tap glass" onClick="{{nextSort}}" style="height: 38px; padding: 0 12px; border-radius: 19px; background: {{c.glass}}; border: 1px solid {{c.line}}; color: {{c.text}}; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.sort}}"></path></svg>{{sortName}}</button>
+      </div>
+
+      <div class="rows" style="margin-top: 10px; gap: 6px; padding: 0 16px">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+          <button type="button" class="tap" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="flex-shrink: 0; height: 30px; padding: 0 12px; border-radius: 15px; border: {{f.line}}; background: {{f.bg}}; color: {{f.ink}}; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px">{{f.label}}<span style="font-size: 11px; opacity: .65">{{f.n}}</span></button>
+        </sc-for>
+      </div>
+
+      <div style="position: absolute; left: 0; right: 0; top: 188px; bottom: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 16px 100px; box-sizing: border-box">
+        <sc-if value="{{isGrid}}" hint-placeholder-val="{{ true }}">
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px">
+            <sc-for list="{{allRows}}" as="v" hint-placeholder-count="12">
+              <button type="button" class="tap" onClick="{{v.open}}" style="padding: 0; border: 0; background: transparent; color: {{c.text}}; text-align: left; min-width: 0; animation: tmfade .35s both; animation-delay: {{v.delay}}">
+                <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; box-shadow: {{c.posterShadow}}">
+                  <dc-import name="Poster" art="{{v.art}}" uid="{{v.uid}}" hint-size="100%,100%"></dc-import>
+                  <span class="glass" style="position: absolute; left: 5px; top: 5px; height: 17px; padding: 0 6px; border-radius: 9px; background: rgba(8,10,18,.5); color: #fff; font-size: 9px; font-weight: 800; display: inline-flex; align-items: center; gap: 3px"><span style="width: 5px; height: 5px; border-radius: 3px; background: {{v.dot}}; display: inline-block"></span>{{v.badge}}</span>
+                  <sc-if value="{{v.isSeries}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 5px; top: 5px; height: 17px; padding: 0 6px; border-radius: 9px; background: rgba(255,255,255,.88); color: #1E1B33; font-size: 9px; font-weight: 800; display: inline-flex; align-items: center">{{v.eps}}</span></sc-if>
+                  <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.25); display: block"><span style="display: block; height: 100%; width: {{v.pct}}%; background: {{v.bar}}"></span></span>
+                </span>
+                <span style="display: block; margin-top: 6px; font-weight: 700; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.title}}</span>
+                <span style="display: block; font-size: 10.5px; color: {{v.ink}}; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.status}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
+          <div class="glass" style="padding: 2px 10px; border-radius: 18px; background: {{c.glass}}; border: 1px solid {{c.line}}">
+            <sc-for list="{{allRows}}" as="v" hint-placeholder-count="12">
+              <button type="button" class="tap" onClick="{{v.open}}" style="width: 100%; padding: 8px 0; border: 0; border-top: {{v.sep}}; background: transparent; color: {{c.text}}; display: flex; align-items: center; gap: 11px; text-align: left">
+                <span style="position: relative; width: 40px; height: 58px; border-radius: 8px; overflow: hidden; flex-shrink: 0; display: block; box-shadow: {{c.posterShadow}}"><dc-import name="Poster" art="{{v.art}}" uid="{{v.uidList}}" hint-size="100%,100%"></dc-import></span>
+                <span style="flex: 1; min-width: 0">
+                  <span style="display: block; font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.title}}</span>
+                  <span style="display: block; font-size: 11px; color: {{c.dim}}">{{v.meta}}</span>
+                  <span style="display: flex; align-items: center; gap: 7px; margin-top: 5px"><span style="flex: 1; height: 3px; border-radius: 2px; background: {{c.track}}; overflow: hidden; display: block"><span style="display: block; height: 100%; width: {{v.pct}}%; background: {{v.bar}}"></span></span><span style="font-size: 10.5px; font-weight: 700; color: {{v.ink}}; white-space: nowrap">{{v.status}}</span></span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{allEmpty}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 40px 20px 0; text-align: center">
+            <span style="width: 56px; height: 56px; margin: 0 auto; border-radius: 28px; background: {{c.tile}}; color: {{c.dim}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{I.search}}"></path></svg></span>
+            <span style="display: block; margin-top: 12px; font-weight: 700; font-size: 15px">Nothing called "{{q}}" here</span>
+            <span style="display: block; margin-top: 4px; font-size: 12px; line-height: 1.45; color: {{c.dim}}">This searches the videos already on your PC. Add new ones in the app on the PC.</span>
+            <button type="button" class="tap" onClick="{{clearQ}}" style="margin-top: 14px; height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; font-size: 12.5px; font-weight: 700">Clear search</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{showDisk}}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top: 18px; padding: 12px 14px; border-radius: 16px; background: {{c.tile}}">
+            <div style="display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700"><span>Space on the PC</span><span style="color: {{c.dim}}; font-weight: 600">186 of 500 GB</span></div>
+            <span style="display: block; margin-top: 7px; height: 5px; border-radius: 3px; background: {{c.track}}; overflow: hidden"><span style="display: block; width: 37%; height: 100%; background: {{grad}}"></span></span>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= 03e DETAILS ================= -->
+  <sc-if value="{{isDetails}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none">
+      <div style="position: relative; height: 330px; -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%); mask-image: linear-gradient(180deg, #000 50%, transparent 100%)">
+        <dc-import name="Poster" art="{{film.art}}" uid="detail-back" hint-size="100%,100%"></dc-import>
+        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.4), transparent 35%, {{c.heroShade}} 100%)"></div>
+      </div>
+      <div style="position: relative; margin-top: -150px; padding: 0 16px; display: flex; gap: 14px; align-items: flex-end">
+        <span style="position: relative; width: 98px; height: 147px; border-radius: 14px; overflow: hidden; flex-shrink: 0; display: block; box-shadow: 0 16px 34px rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.18)">
+          <dc-import name="Poster" art="{{film.art}}" uid="detail-poster" hint-size="100%,100%"></dc-import>
+        </span>
+        <span style="flex: 1; min-width: 0; padding-bottom: 2px">
+          <span class="glass" style="height: 20px; padding: 0 8px; border-radius: 10px; background: {{film.tagBg}}; color: {{film.tagInk}}; font-size: 9.5px; font-weight: 800; letter-spacing: .6px; display: inline-flex; align-items: center; gap: 4px"><span style="width: 5px; height: 5px; border-radius: 3px; background: {{film.dot}}; display: inline-block"></span>{{film.tag}}</span>
+          <span class="sora" style="display: block; margin-top: 6px; font-size: 23px; font-weight: 700; line-height: 1.08">{{film.title}}</span>
+          <span style="display: block; margin-top: 4px; font-size: 11.5px; color: {{c.dim}}; font-weight: 500">{{film.meta}}</span>
+        </span>
+      </div>
+
+      <div style="padding: 14px 16px 110px">
+        <div style="display: flex; flex-wrap: wrap; gap: 5px">
+          <sc-for list="{{film.chips}}" as="k" hint-placeholder-count="5"><span style="height: 22px; padding: 0 8px; border-radius: 7px; border: 1px solid {{c.line}}; background: {{c.glass}}; font-size: 10.5px; font-weight: 700; color: {{c.dim}}; display: inline-flex; align-items: center">{{k}}</span></sc-for>
+        </div>
+
+        <sc-if value="{{film.hasProgress}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 14px; display: flex; align-items: center; gap: 8px; font-size: 11px; color: {{c.dim}}; font-weight: 600">
+            <span style="flex: 1; height: 4px; border-radius: 2px; background: {{c.track}}; overflow: hidden; display: block"><span style="display: block; width: {{film.watched}}%; height: 100%; background: {{grad}}"></span></span>{{film.watchedText}}
+          </div>
+        </sc-if>
+        <div style="margin-top: 12px; display: flex; gap: 8px">
+          <button type="button" class="tap" onClick="{{film.play}}" style="flex: 1; height: 46px; border: 0; border-radius: 23px; background: {{film.ctaBg}}; color: {{film.ctaInk}}; font-weight: 800; font-size: 14.5px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 10px 26px rgba(124,110,230,.18)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{I.play}}"></path></svg>{{film.cta}}</button>
+          <sc-if value="{{film.hasProgress}}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="tap glass" onClick="{{goPlayer}}" aria-label="Start over" style="width: 46px; height: 46px; border-radius: 23px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.restart}}"></path></svg></button>
+          </sc-if>
+        </div>
+
+        <div style="margin-top: 14px; font-size: 13px; line-height: 1.55">{{film.line}}</div>
+
+        <!-- what the PC has -->
+        <div class="glass" style="margin-top: 14px; padding: 12px; border-radius: 18px; background: {{c.glass}}; border: 1px solid {{c.line}}">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{c.accentInk}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.pc}}"></path></svg>
+            <span style="flex: 1; font-size: 12.5px; font-weight: 700">On Living-room PC</span>
+            <span style="font-size: 11.5px; font-weight: 800; color: {{film.ink}}">{{film.state}}</span>
+          </div>
+          <span style="position: relative; display: block; margin-top: 10px; height: 8px; border-radius: 4px; background: {{c.track}}; overflow: hidden">
+            <sc-for list="{{film.pieces}}" as="b" hint-placeholder-count="3"><span style="position: absolute; top: 0; bottom: 0; left: {{b.l}}%; width: {{b.w}}%; background: {{film.bar}}; display: block"></span></sc-for>
+          </span>
+          <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+            <sc-for list="{{film.stats}}" as="x" hint-placeholder-count="3">
+              <span style="padding: 7px 8px; border-radius: 11px; background: {{c.tile}}; display: block"><span style="display: block; font-size: 10px; color: {{c.dim}}; font-weight: 600">{{x.k}}</span><span style="display: block; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{x.v}}</span></span>
+            </sc-for>
+          </div>
+          <sc-if value="{{film.canControl}}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="tap" onClick="{{film.toggle}}" style="margin-top: 10px; width: 100%; height: 36px; border-radius: 18px; border: {{film.btnLine}}; background: {{film.btnBg}}; color: {{film.btnInk}}; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{film.btnIcon}}"></path></svg>{{film.btnLabel}}</button>
+          </sc-if>
+          <sc-if value="{{film.readOnly}}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top: 8px; font-size: 10.5px; color: {{c.dim}}">You're a Viewer: only a Remote can stop or start it on the PC.</div>
+          </sc-if>
+        </div>
+
+        <!-- file -->
+        <div class="glass" style="margin-top: 10px; padding: 2px 12px; border-radius: 18px; background: {{c.glass}}; border: 1px solid {{c.line}}">
+          <sc-for list="{{film.facts}}" as="f" hint-placeholder-count="4">
+            <div style="display: flex; align-items: center; gap: 10px; min-height: 38px; border-top: {{f.sep}}; font-size: 12px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.icon}}"></path></svg>
+              <span style="color: {{c.dim}}; width: 70px; flex-shrink: 0">{{f.k}}</span><span style="flex: 1; font-weight: 600; text-align: right">{{f.v}}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin: 18px 0 8px; display: flex; justify-content: space-between; align-items: baseline"><span class="sora" style="font-size: 15px; font-weight: 700">More on your PC</span></div>
+        <div class="rows" style="gap: 9px; padding: 0; margin: 0 -16px; padding: 0 16px">
+          <sc-for list="{{film.more}}" as="v" hint-placeholder-count="4">
+            <button type="button" class="tap" onClick="{{v.open}}" style="width: 84px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: {{c.text}}; text-align: left">
+              <span style="position: relative; display: block; width: 84px; height: 120px; border-radius: 12px; overflow: hidden; box-shadow: {{c.posterShadow}}"><dc-import name="Poster" art="{{v.art}}" uid="{{v.uid}}" hint-size="100%,100%"></dc-import></span>
+              <span style="display: block; margin-top: 6px; font-weight: 700; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.title}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="margin-top: 16px; font-size: 10.5px; color: {{c.dim}}; line-height: 1.5">{{film.credit}}</div>
+      </div>
+    </div>
+    <div style="position: absolute; top: 52px; left: 14px; right: 14px; display: flex; justify-content: space-between; z-index: 5">
+      <button type="button" class="tap glass" onClick="{{film.back}}" aria-label="Back" style="width: 38px; height: 38px; border-radius: 19px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+      <span class="glass" style="height: 28px; align-self: center; padding: 0 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{roleIcon}}"></path></svg>{{roleName}}</span>
+    </div>
+  </sc-if>
+
+  <!-- ================= 05a REMOTE ================= -->
+  <sc-if value="{{isRemote}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; padding-top: 52px; box-sizing: border-box; overflow: hidden">
+      <div style="padding: 4px 20px 0; display: flex; align-items: center; gap: 10px">
+        <span style="flex: 1">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{c.dim}}; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{c.green}}; box-shadow: none; display: inline-block"></span>Living-room PC · live</span>
+          <span class="sora" style="display: block; font-weight: 700; font-size: 22px">Control room</span>
+        </span>
+        <span class="glass" style="height: 32px; padding: 0 12px; border-radius: 16px; background: {{c.glass}}; border: 1px solid {{c.line}}; color: {{c.accentInk}}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="{{I.remote}}"></path></svg>Remote</span>
+      </div>
+
+      <div class="glass" style="margin: 10px 14px 0; padding: 12px; border-radius: 24px; background: {{onlineBg}}; border: 1px solid {{onlineLine}}; box-shadow: {{c.cardShadow}}">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <span style="position: relative; width: 112px; height: 112px; flex-shrink: 0; opacity: {{onlineDim}}">
+            <svg viewBox="0 0 150 150" width="112" height="112" aria-hidden="true" style="display: block; transform: rotate(135deg)">
+              <defs><linearGradient id="dial" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9B8CF2"></stop><stop offset=".55" stop-color="#8AA6F2"></stop><stop offset="1" stop-color="#8FD6E3"></stop></linearGradient></defs>
+              <circle cx="75" cy="75" r="62" fill="none" stroke="{{c.track}}" stroke-width="12" stroke-linecap="round" stroke-dasharray="292 390"></circle>
+              <circle cx="75" cy="75" r="62" fill="none" stroke="url(#dial)" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{dialDash}}" style="filter: drop-shadow(0 0 6px rgba(120,140,230,.3))"></circle>
+            </svg>
+            <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+              <span class="sora" style="font-size: 26px; font-weight: 700; line-height: 1">{{downNow}}</span>
+              <span style="margin-top: 3px; font-size: 10px; font-weight: 700; color: {{c.dim}}">MB/s down</span>
+            </span>
+          </span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 8px; opacity: {{onlineDim}}">
+            <span style="padding: 7px 10px; border-radius: 13px; background: {{c.tile}}; display: block"><span style="display: block; font-size: 10px; color: {{c.dim}}; font-weight: 700">↑ Sending</span><span class="sora" style="display: block; font-size: 16px; font-weight: 700">{{upNow}} <span style="font-size: 11px; color: {{c.dim}}">MB/s</span></span></span>
+            <span style="padding: 7px 10px; border-radius: 13px; background: {{c.tile}}; display: block"><span style="display: block; font-size: 10px; color: {{c.dim}}; font-weight: 700">Peers · seeds</span><span class="sora" style="display: block; font-size: 16px; font-weight: 700">37 <span style="font-size: 13px; color: {{c.dim}}">· 12</span></span></span>
+          </span>
+        </div>
+        <div style="margin-top: 10px; display: flex; gap: 8px">
+          <button type="button" class="tap" onClick="{{togglePauseAll}}" style="position: relative; flex: 1; height: 40px; border: 0; border-radius: 25px; background: {{pauseAllBg}}; color: #1E1B33; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: {{pauseAllShadow}}">
+            <sc-if value="{{allPaused}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: -3px; border-radius: 28px; border: 2px solid #FBBF24; animation: tmblink 1.4s infinite; display: block"></span></sc-if>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{pauseAllIcon}}"></path></svg>{{pauseAllLabel}}
+          </button>
+          <button type="button" class="tap glass" onClick="{{goLimits}}" style="height: 40px; padding: 0 14px; border-radius: 20px; font-size: 13px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; font-weight: 700; display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{I.gauge}}"></path></svg>Limits</button>
+        </div>
+        <div style="margin-top: 12px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: {{c.dim}}; font-weight: 600">
+          <span style="flex: 1; height: 6px; border-radius: 3px; background: {{c.track}}; display: block"><span style="display: block; width: 41%; height: 100%; border-radius: 3px; background: {{grad}}"></span></span>
+          412 GB of 1 TB · {{limitsLine}}
+        </div>
+      </div>
+
+      <div style="margin: 14px 16px 6px; display: flex; align-items: baseline; justify-content: space-between">
+        <span class="sora" style="font-size: 15px; font-weight: 700">Videos <span style="font-size: 12px; color: {{c.dim}}">· 12</span></span>
+        <span style="font-size: 12px; color: {{c.dim}}">tap one for its swarm</span>
+      </div>
+      <div style="padding: 0 14px; display: flex; flex-direction: column; gap: 6px">
+        <sc-for list="{{remoteRows}}" as="v" hint-placeholder-count="4">
+          <div class="glass" style="padding: 6px 8px 6px 6px; border-radius: 16px; background: {{c.glass}}; border: 1px solid {{c.line}}; display: flex; align-items: center; gap: 10px">
+            <button type="button" onClick="{{v.open}}" class="tap" style="flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; color: {{c.text}}; text-align: left; display: flex; align-items: center; gap: 12px">
+              <span style="width: 30px; height: 42px; border-radius: 7px; overflow: hidden; flex-shrink: 0; display: block; opacity: {{v.artOp}}"><dc-import name="Poster" art="{{v.art}}" uid="{{v.uid}}" hint-size="100%,100%"></dc-import></span>
+              <span style="flex: 1; min-width: 0">
+                <span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.title}}</span><span style="font-size: 11px; font-weight: 700; color: {{v.ink}}; white-space: nowrap">{{v.state}}</span></span>
+                <span style="display: block; margin-top: 5px; height: 4px; border-radius: 2px; background: {{c.track}}"><span style="display: block; width: {{v.pct}}%; height: 100%; border-radius: 3px; background: {{v.bar}}"></span></span>
+                <span style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 10.5px; color: {{c.dim}}"><span>{{v.peers}}</span><span style="font-family: 'Geist Mono', monospace">{{v.rates}}</span></span>
+              </span>
+            </button>
+            <button type="button" onClick="{{v.toggle}}" aria-label="{{v.toggleLabel}}" class="tap" style="width: 34px; height: 34px; border-radius: 17px; border: {{v.btnLine}}; background: {{v.btnBg}}; color: {{v.btnInk}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{v.btnIcon}}"></path></svg></button>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= 05b PEERS ================= -->
+  <sc-if value="{{isPeers}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; overflow: hidden">
+      <div style="position: absolute; left: 0; right: 0; top: 0; height: 330px; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%)">
+        <dc-import name="Poster" art="{{peersArt}}" uid="peershero" hint-size="100%,100%"></dc-import>
+        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.15) 40%, {{c.heroShade}} 100%)"></div>
+      </div>
+      <svg viewBox="0 0 390 230" width="390" height="230" aria-hidden="true" style="position: absolute; left: 0; top: 52px; display: block">
+        <path d="{{swarmIdle}}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"></path>
+        <path d="{{swarmGet}}" fill="none" stroke="#A9DCE8" stroke-width="1.6" stroke-dasharray="3 9" stroke-linecap="round" style="animation: tmflow .8s linear infinite"></path>
+        <path d="{{swarmSend}}" fill="none" stroke="#9BE3BE" stroke-width="1.6" stroke-dasharray="3 9" stroke-linecap="round" style="animation: tmflow .8s linear infinite reverse"></path>
+        <path d="{{swarmDots}}" fill="#fff"></path>
+        <circle cx="195" cy="118" r="26" fill="rgba(155,140,242,.25)" style="transform-origin: 195px 118px; animation: tmpulse 2.2s ease-out infinite"></circle>
+        <circle cx="195" cy="118" r="18" fill="#9B8CF2" stroke="#fff" stroke-width="2"></circle>
+        <path d="M187 112h16v9h-16zM192 125h6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path>
+      </svg>
+      <div style="position: absolute; top: 54px; left: 16px; right: 16px; display: flex; align-items: center; gap: 10px">
+        <button type="button" class="tap glass" onClick="{{goRemote}}" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <span style="flex: 1"></span>
+        <span class="glass" style="height: 30px; padding: 0 11px; border-radius: 15px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .6px; display: inline-flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 4px; background: #4ADE80; animation: tmblink 1.2s infinite; display: inline-block"></span>LIVE SWARM</span>
+      </div>
+      <div style="position: absolute; left: 16px; right: 16px; top: 256px">
+        <div class="sora" style="font-size: 22px; font-weight: 700; color: {{heroInk}}">Sintel</div>
+        <div style="margin-top: 2px; font-size: 13px; color: {{c.dim}}; font-weight: 600">42% on the PC · start and end first, then in order</div>
+        <div style="margin-top: 10px; height: 10px; border-radius: 5px; background: {{c.track}}; position: relative; overflow: hidden">
+          <sc-for list="{{pieces}}" as="p" hint-placeholder-count="3"><span style="position: absolute; top: 0; bottom: 0; left: {{p.l}}%; width: {{p.w}}%; background: {{grad}}; display: block"></span></sc-for>
+        </div>
+      </div>
+      <div style="position: absolute; left: 14px; right: 14px; top: 340px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{peerStats}}" as="s" hint-placeholder-count="4">
+          <span class="glass" style="padding: 7px 4px; border-radius: 14px; background: {{c.glass}}; border: 1px solid {{c.line}}; display: block; text-align: center"><span class="sora" style="display: block; font-size: 15px; font-weight: 700">{{s.v}}</span><span style="display: block; font-size: 11px; color: {{c.dim}}; font-weight: 700">{{s.k}}</span></span>
+        </sc-for>
+      </div>
+      <div style="position: absolute; left: 14px; right: 14px; top: 404px; display: flex; flex-direction: column; gap: 0">
+        <sc-for list="{{peerRows}}" as="p" hint-placeholder-count="5">
+          <div style="padding: 5px 4px; border-radius: 12px; display: flex; align-items: center; gap: 10px">
+            <span style="width: 30px; height: 30px; border-radius: 9px; background: {{p.tile}}; color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{p.badge}}</span>
+            <span style="flex: 1; min-width: 0">
+              <span style="display: flex; justify-content: space-between; gap: 6px"><span style="font-weight: 700; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.client}}</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 600; color: {{p.rateInk}}">{{p.rate}}</span></span>
+              <span style="display: flex; justify-content: space-between; margin-top: 1px; font-size: 10.5px; color: {{c.dim}}"><span>{{p.addr}}</span><span>{{p.have}}</span></span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="position: absolute; left: 14px; right: 14px; bottom: 26px; display: flex; gap: 8px">
+        <button type="button" class="tap glass" onClick="{{goLimits}}" style="flex: 1; height: 44px; border-radius: 22px; font-size: 13px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; font-weight: 700">Limits for this video</button>
+        <button type="button" class="tap" onClick="{{goRemote}}" style="flex: 1; height: 44px; border-radius: 22px; font-size: 13px; border: 0; background: linear-gradient(135deg,#F3C27A,#EFA07A); color: #1E1B33; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 10px 26px rgba(230,150,110,.2)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{I.pause}}"></path></svg>Stop this video</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= 04a PLAYER ================= -->
+  <sc-if value="{{isPlayer}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; overflow: hidden">
+      <div style="position: absolute; left: -60px; right: -60px; top: -40px; height: 520px; filter: blur(60px) saturate(1.5); opacity: {{c.ambient}}">
+        <dc-import name="Poster" art="{{hero.art}}" uid="ambient" hint-size="100%,100%"></dc-import>
+      </div>
+      <div style="position: absolute; left: 0; right: 0; top: 0; height: 47px; background: #000"></div>
+      <div style="position: absolute; left: 0; right: 0; top: 47px; height: 222px; background: #000; overflow: hidden">
+        <dc-import name="Poster" art="{{hero.art}}" uid="video" hint-size="100%,100%"></dc-import>
+        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55), transparent 30%, transparent 58%, rgba(0,0,0,.75))"></div>
+        <button type="button" class="tap" onClick="{{goLib}}" aria-label="Back" style="position: absolute; left: 8px; top: 6px; width: 44px; height: 44px; border: 0; border-radius: 22px; background: transparent; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+        <button type="button" class="tap glass" onClick="{{goQuality}}" style="position: absolute; right: 12px; top: 12px; height: 30px; padding: 0 11px; border: 1px solid rgba(255,255,255,.2); border-radius: 15px; background: rgba(0,0,0,.35); color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{I.tune}}"></path></svg>{{qualityChip}}</button>
+        <div style="position: absolute; left: 50%; top: 50%; margin: -32px 0 0 -112px; width: 224px; display: flex; align-items: center; justify-content: space-between">
+          <button type="button" class="tap" aria-label="Back 10 seconds" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: transparent; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.back10}}"></path></svg></button>
+          <button type="button" class="tap glass" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="width: 64px; height: 64px; border: 1px solid rgba(255,255,255,.25); border-radius: 32px; background: rgba(255,255,255,.16); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{playIcon}}"></path></svg></button>
+          <button type="button" class="tap" aria-label="Forward 10 seconds" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: transparent; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.fwd10}}"></path></svg></button>
+        </div>
+        <div style="position: absolute; left: 14px; right: 14px; bottom: 10px; color: #fff">
+          <div style="position: relative; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22)">
+            <sc-for list="{{buffered}}" as="b" hint-placeholder-count="3"><span style="position: absolute; top: 0; bottom: 0; left: {{b.l}}%; width: {{b.w}}%; border-radius: 2px; background: rgba(255,255,255,.42); display: block"></span></sc-for>
+            <span style="position: absolute; left: 0; top: 0; bottom: 0; width: 49%; border-radius: 2px; background: {{grad}}; display: block"></span>
+            <span style="position: absolute; left: 49%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(155,140,242,.25); display: block"></span>
+          </div>
+          <div style="margin-top: 7px; display: flex; justify-content: space-between; font-size: 11.5px; font-family: 'Geist Mono', monospace; opacity: .9"><span>05:58</span><span>12:14</span></div>
+        </div>
+      </div>
+
+      <div style="position: absolute; left: 0; right: 0; top: 285px; padding: 0 20px">
+        <div class="sora" style="font-size: 22px; font-weight: 700; line-height: 1.1">Tears of Steel</div>
+        <div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap">
+          <sc-for list="{{chips}}" as="ch" hint-placeholder-count="4"><span class="glass" style="height: 22px; padding: 0 8px; border-radius: 11px; background: {{c.glass}}; border: 1px solid {{c.line}}; font-size: 10.5px; font-weight: 700; color: {{c.dim}}; display: inline-flex; align-items: center">{{ch}}</span></sc-for>
+        </div>
+
+        <div class="glass" style="margin-top: 12px; padding: 12px; border-radius: 20px; background: {{c.glass}}; border: 1px solid {{c.line}}; box-shadow: {{c.cardShadow}}">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 36px; height: 36px; border-radius: 12px; background: {{grad}}; color: #1E1B33; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 6px 18px rgba(120,140,230,.2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.pc}}"></path></svg></span>
+            <svg viewBox="0 0 120 20" width="100%" height="20" preserveAspectRatio="none" aria-hidden="true" style="flex: 1; display: block"><path d="M2 10H118" fill="none" stroke="{{c.track}}" stroke-width="3" stroke-linecap="round"></path><path d="M2 10H118" fill="none" stroke="{{c.accentInk}}" stroke-width="3" stroke-dasharray="4 8" stroke-linecap="round" style="animation: tmflow .6s linear infinite"></path></svg>
+            <span style="width: 36px; height: 36px; border-radius: 12px; background: {{c.tile}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.phone}}"></path></svg></span>
+          </div>
+          <div style="margin-top: 8px; display: flex; align-items: flex-end; justify-content: space-between">
+            <span><span style="display: block; font-weight: 700; font-size: 13px">Direct from your PC</span><span style="display: block; font-size: 11px; color: {{c.dim}}">Peer-to-peer · encrypted · 18 ms</span></span>
+            <span style="text-align: right"><span class="sora" style="display: block; font-size: 16px; font-weight: 700">{{qualityRate}}</span><span style="display: block; font-size: 11px; color: {{c.dim}}; font-weight: 700">{{qualityChip}}</span></span>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; display: flex; align-items: baseline; justify-content: space-between">
+          <span class="sora" style="font-size: 15px; font-weight: 700">Up next</span>
+          <span style="font-size: 12px; color: {{c.dim}}">on the PC · sharing with 18 peers</span>
+        </div>
+      </div>
+      <div class="rows" style="position: absolute; left: 0; right: 0; top: 498px; gap: 10px">
+        <sc-for list="{{nextRows}}" as="v" hint-placeholder-count="3">
+          <span style="width: 120px; flex-shrink: 0; display: block">
+            <span style="position: relative; display: block; width: 120px; height: 68px; border-radius: 11px; overflow: hidden"><dc-import name="Poster" art="{{v.art}}" uid="{{v.uid}}" hint-size="100%,100%"></dc-import></span>
+            <span style="display: block; margin-top: 5px; font-weight: 700; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.title}}</span>
+            <span style="display: block; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{v.ink}}; font-weight: 600">{{v.status}}</span>
+          </span>
+        </sc-for>
+      </div>
+      <div style="position: absolute; left: 20px; right: 20px; top: 614px; display: flex; align-items: baseline; justify-content: space-between">
+        <span class="sora" style="font-size: 15px; font-weight: 700">More on your PC</span>
+        <span style="font-size: 11.5px; color: {{c.dim}}; font-weight: 600">{{libCount}} videos</span>
+      </div>
+      <div class="rows" style="position: absolute; left: 0; right: 0; top: 640px; gap: 9px">
+        <sc-for list="{{libRows}}" as="v" hint-placeholder-count="5">
+          <button type="button" class="tap" onClick="{{v.open}}" style="width: 84px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: {{c.text}}; text-align: left">
+            <span style="position: relative; display: block; width: 84px; height: 120px; border-radius: 12px; overflow: hidden; box-shadow: {{c.posterShadow}}"><dc-import name="Poster" art="{{v.art}}" uid="{{v.uid}}" hint-size="100%,100%"></dc-import></span>
+            <span style="display: block; margin-top: 6px; font-weight: 700; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.title}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= 06 LIVE ROOM ================= -->
+  <sc-if value="{{isLive}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; overflow: hidden">
+      <div style="position: absolute; left: 0; right: 0; top: 0; height: 360px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%)">
+        <dc-import name="Poster" art="{{liveArt}}" uid="livevideo" hint-size="100%,100%"></dc-import>
+        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5), transparent 30%, transparent 55%, {{c.heroShade}} 100%)"></div>
+      </div>
+      <div style="position: absolute; top: 54px; left: 14px; right: 14px; display: flex; align-items: center; gap: 8px">
+        <button type="button" class="tap glass" onClick="{{goLib}}" aria-label="Leave the room" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+        <span style="height: 28px; padding: 0 10px; border-radius: 14px; background: linear-gradient(135deg,#F2788C,#F5A98A); color: #1E1B33; font-size: 11px; font-weight: 800; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 6px 18px rgba(240,120,140,.25)"><span style="width: 6px; height: 6px; border-radius: 3px; background: #1E1B33; animation: tmblink 1.6s infinite; display: inline-block"></span>LIVE</span>
+        <span class="glass" style="height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.eye}}"></path></svg>12</span>
+        <span style="flex: 1"></span>
+        <span class="glass" style="height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{I.duck}}"></path></svg>Film ducked</span>
+      </div>
+      <div style="position: absolute; left: 20px; right: 20px; top: 236px">
+        <div class="sora" style="font-size: 22px; font-weight: 700; color: {{heroInk}}">Movie night</div>
+        <div style="font-size: 13px; color: {{c.dim}}; font-weight: 600">Sintel · hosted by Living-room PC</div>
+      </div>
+
+      <div style="position: absolute; left: 16px; right: 16px; top: 318px; display: flex; justify-content: space-between">
+        <sc-for list="{{seats}}" as="s" hint-placeholder-count="4">
+          <span style="width: 72px; display: flex; flex-direction: column; align-items: center; gap: 5px">
+            <span style="position: relative; width: 56px; height: 56px; display: block">
+              <span style="position: absolute; inset: -4px; border-radius: 50%; background: {{s.ring}}; opacity: {{s.ringOp}}; animation: {{s.anim}}; display: block"></span>
+              <span class="sora" style="position: absolute; inset: 0; border-radius: 50%; background: {{s.bg}}; border: {{s.line}}; color: {{s.ink}}; font-size: 19px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-sizing: border-box">{{s.face}}</span>
+              <span style="position: absolute; right: -3px; bottom: -3px; width: 20px; height: 20px; border-radius: 10px; background: {{s.micBg}}; border: 2px solid {{c.cardSolid}}; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.mic}}"></path></svg></span>
+            </span>
+            <span style="font-size: 11px; font-weight: 700; color: {{s.nameInk}}">{{s.name}}</span>
+          </span>
+        </sc-for>
+      </div>
+
+      <div style="position: absolute; left: 14px; right: 14px; top: 410px; display: flex; flex-direction: column; gap: 6px">
+        <sc-for list="{{chat}}" as="m" hint-placeholder-count="4">
+          <div style="display: flex; gap: 9px; align-items: flex-end; animation: tmfade .3s">
+            <span style="width: 30px; height: 30px; border-radius: 15px; background: {{m.tone}}; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{m.i}}</span>
+            <span class="glass" style="max-width: 280px; padding: 6px 11px; border-radius: 15px 15px 15px 5px; background: {{c.glass}}; border: 1px solid {{c.line}}; font-size: 12.5px; line-height: 1.35"><b style="display: block; font-size: 11.5px; color: {{m.tone}}">{{m.name}}</b>{{m.text}}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div aria-hidden="true" style="position: absolute; right: 30px; bottom: 110px; width: 40px; height: 10px; pointer-events: none">
+        <sc-for list="{{hearts}}" as="h" hint-placeholder-count="0">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="{{h.fill}}" style="position: absolute; left: {{h.x}}px; bottom: 0; animation: tmfloat 2.4s ease-out forwards; filter: drop-shadow(0 4px 10px rgba(240,120,140,.3))"><path d="{{I.heart}}"></path></svg>
+        </sc-for>
+      </div>
+
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px 32px; display: flex; flex-direction: column; gap: 10px">
+        <sc-if value="{{onStage}}" hint-placeholder-val="{{ false }}">
+          <div class="glass" style="padding: 10px 14px; border-radius: 18px; background: rgba(74,222,128,.14); border: 1px solid rgba(74,222,128,.35); color: {{c.greenInk}}; font-size: 12.5px; font-weight: 700; display: flex; gap: 8px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.mic}}"></path></svg>You're on stage · the film ducks while you talk</div>
+          <div class="glass" style="padding: 8px; border-radius: 32px; background: {{c.glass}}; border: 1px solid {{c.line}}; display: flex; gap: 8px; align-items: center">
+            <button type="button" class="tap" onClick="{{toggleMic}}" aria-label="Microphone" aria-pressed="{{micOn}}" style="width: 52px; height: 52px; border-radius: 26px; border: 0; background: {{micBg}}; color: {{micInk}}; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{micIcon}}"></path></svg></button>
+            <button type="button" class="tap" onClick="{{toggleCam}}" aria-label="Camera" aria-pressed="{{camOn}}" style="width: 52px; height: 52px; border-radius: 26px; border: 0; background: {{camBg}}; color: {{camInk}}; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{camIcon}}"></path></svg></button>
+            <button type="button" class="tap" aria-label="Flip camera" style="width: 52px; height: 52px; border-radius: 26px; border: 0; background: {{c.tile}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.flip}}"></path></svg></button>
+            <button type="button" class="tap" onClick="{{leaveStage}}" style="flex: 1; height: 52px; border-radius: 26px; border: 0; background: linear-gradient(135deg,#EE7B8C,#E0607A); color: #1E1B33; font-weight: 800; box-shadow: 0 8px 22px rgba(240,120,140,.22)">Leave stage</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{inAudience}}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{handUp}}" hint-placeholder-val="{{ false }}">
+            <div class="glass" style="padding: 10px 14px; border-radius: 18px; background: rgba(251,191,36,.14); border: 1px solid rgba(251,191,36,.4); color: {{c.amberInk}}; font-size: 12.5px; font-weight: 700; display: flex; gap: 8px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.hand}}"></path></svg><span style="flex: 1">Hand raised · the host sees it on the PC</span><button type="button" onClick="{{acceptSeat}}" style="border: 0; background: transparent; color: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; padding: 0">Host says yes</button></div>
+          </sc-if>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <span class="glass" style="flex: 1; min-width: 0; height: 50px; border-radius: 25px; background: {{c.glass}}; border: 1px solid {{c.line}}; display: flex; align-items: center; padding: 0 5px 0 18px; gap: 6px">
+              <input type="text" placeholder="Say something…" aria-label="Chat message" value="{{draft}}" onChange="{{onDraft}}" style="flex: 1; min-width: 0; border: 0; background: transparent; color: {{c.text}}; font: inherit; font-size: 14px">
+              <button type="button" class="tap" onClick="{{send}}" aria-label="Send" style="width: 40px; height: 40px; border-radius: 20px; border: 0; background: {{grad}}; color: #1E1B33; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.send}}"></path></svg></button>
+            </span>
+            <button type="button" class="tap glass" onClick="{{react}}" aria-label="Send a heart" style="width: 50px; height: 50px; border-radius: 25px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: #EE7B8C; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{I.heart}}"></path></svg></button>
+            <button type="button" class="tap" onClick="{{toggleHand}}" aria-label="Raise hand for a stage seat" aria-pressed="{{handUp}}" style="width: 50px; height: 50px; border-radius: 25px; border: {{handLine}}; background: {{handBg}}; color: {{handInk}}; display: flex; align-items: center; justify-content: center; box-shadow: {{handShadow}}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.hand}}"></path></svg></button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= 07 SETTINGS ================= -->
+  <sc-if value="{{isSettings}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; padding-top: 50px; box-sizing: border-box; overflow: hidden">
+      <div style="padding: 4px 16px 8px; display: flex; align-items: center; justify-content: space-between">
+        <span class="sora" style="font-size: 22px; font-weight: 700">Settings</span>
+        <span style="font-size: 11px; color: {{c.dim}}; font-weight: 600">TMSP Deck 1.0.0</span>
+      </div>
+      <div style="position: absolute; left: 0; right: 0; top: 92px; bottom: 0; overflow-y: auto; scrollbar-width: none; padding: 0 14px 96px; box-sizing: border-box">
+
+        <!-- the PC this phone is paired with -->
+        <div class="glass" style="padding: 12px; border-radius: 18px; background: {{c.glass}}; border: 1px solid {{c.line}}; box-shadow: {{c.cardShadow}}">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <img src="{{logoSrc}}" width="38" height="38" alt="" style="border-radius: 11px; display: block">
+            <span style="flex: 1; min-width: 0">
+              <span style="display: block; font-weight: 700; font-size: 14px">Living-room PC</span>
+              <span style="display: flex; align-items: center; gap: 5px; font-size: 11px; color: {{c.dim}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{c.green}}; display: inline-block"></span>Online · direct · paired 3 Dec</span>
+            </span>
+            <span style="height: 24px; padding: 0 9px; border-radius: 12px; background: {{c.tile}}; color: {{c.accentInk}}; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{roleIcon}}"></path></svg>{{roleName}}</span>
+          </div>
+          <div style="margin-top: 10px; padding: 8px 10px; border-radius: 12px; background: {{c.tile}}; display: flex; gap: 8px; align-items: flex-start; font-size: 11px; line-height: 1.4; color: {{c.dim}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px" aria-hidden="true"><path d="{{I.lock}}"></path></svg><span>Your role is set on the PC. Ask its owner to switch you between Viewer and Remote.</span></div>
+          <button type="button" class="tap" onClick="{{goPhones}}" style="margin-top: 8px; width: 100%; height: 44px; padding: 0 4px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; gap: 10px; text-align: left">
+            <span style="width: 30px; height: 30px; border-radius: 9px; background: {{c.tile}}; color: {{c.accentInk}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.phone}}"></path></svg></span>
+            <span style="flex: 1; font-size: 13.5px; font-weight: 600">Phones on this PC</span>
+            <span style="font-size: 12px; color: {{c.dim}}; display: inline-flex; align-items: center; gap: 5px"><span style="width: 6px; height: 6px; border-radius: 3px; background: #9BE3BE; display: inline-block"></span>{{ph.on}} of {{ph.total}} online</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+          </button>
+          <div style="margin-top: 10px; display: flex; gap: 8px">
+            <button type="button" class="tap" style="flex: 1; height: 36px; border-radius: 18px; border: 1px solid {{c.line}}; background: {{c.tile}}; color: {{c.text}}; font-size: 12.5px; font-weight: 700">Switch PC</button>
+            <button type="button" class="tap" onClick="{{goPair}}" style="flex: 1; height: 36px; border-radius: 18px; border: 0; background: {{grad}}; color: #1E1B33; font-size: 12.5px; font-weight: 700">Pair another PC</button>
+          </div>
+        </div>
+
+        <!-- appearance -->
+        <div style="margin: 16px 4px 6px; font-size: 11px; font-weight: 800; letter-spacing: .8px; color: {{c.dim}}">APPEARANCE</div>
+        <div class="glass" style="padding: 10px; border-radius: 18px; background: {{c.glass}}; border: 1px solid {{c.line}}">
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 14px; background: {{c.tile}}">
+            <sc-for list="{{themes}}" as="t" hint-placeholder-count="3">
+              <button type="button" class="tap" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 54px; border-radius: 11px; border: 0; background: {{t.bg}}; color: {{t.ink}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11.5px; font-weight: 700">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>{{t.label}}
+              </button>
+            </sc-for>
+          </div>
+          <button type="button" class="tap" onClick="{{goLang}}" style="margin-top: 8px; width: 100%; height: 44px; padding: 0 4px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; gap: 10px; text-align: left">
+            <span style="width: 30px; height: 30px; border-radius: 9px; background: {{c.tile}}; color: {{c.accentInk}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.globe}}"></path></svg></span>
+            <span style="flex: 1; font-size: 13.5px; font-weight: 600">Language</span>
+            <span style="font-size: 12.5px; color: {{c.dim}}">{{langName}}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+          </button>
+        </div>
+
+        <!-- the other groups -->
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+          <div style="margin: 16px 4px 6px; font-size: 11px; font-weight: 800; letter-spacing: .8px; color: {{c.dim}}">{{g.title}}</div>
+          <div class="glass" style="padding: 4px 10px; border-radius: 18px; background: {{c.glass}}; border: 1px solid {{c.line}}">
+            <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+              <button type="button" class="tap" onClick="{{r.go}}" aria-pressed="{{r.pressed}}" style="width: 100%; min-height: 46px; padding: 6px 4px; border: 0; border-top: {{r.sep}}; background: transparent; color: {{r.ink}}; display: flex; align-items: center; gap: 10px; text-align: left">
+                <span style="width: 30px; height: 30px; border-radius: 9px; background: {{r.iconBg}}; color: {{r.iconInk}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg></span>
+                <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13.5px; font-weight: 600">{{r.label}}</span><sc-if value="{{r.hasSub}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 11px; color: {{c.dim}}">{{r.sub}}</span></sc-if></span>
+                <sc-if value="{{r.isToggle}}" hint-placeholder-val="{{ false }}">
+                  <span style="position: relative; width: 40px; height: 24px; border-radius: 12px; background: {{r.track}}; flex-shrink: 0; transition: background .2s; display: block"><span style="position: absolute; top: 3px; left: {{r.knob}}px; width: 18px; height: 18px; border-radius: 9px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .2s cubic-bezier(.33,1,.68,1); display: block"></span></span>
+                </sc-if>
+                <sc-if value="{{r.isValue}}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size: 12.5px; color: {{c.dim}}; white-space: nowrap">{{r.value}}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                </sc-if>
+              </button>
+            </sc-for>
+          </div>
+        </sc-for>
+        <div style="margin-top: 18px; text-align: center; font-size: 11px; line-height: 1.5; color: {{c.dim}}">TMSP Deck 1.0.0 (100) · for videos you own or have the rights to share</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= 07c ABOUT ================= -->
+  <sc-if value="{{isAbout}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; padding-top: 50px; box-sizing: border-box; overflow: hidden">
+      <div style="padding: 2px 10px 0; display: flex; align-items: center; gap: 4px">
+        <button type="button" class="tap" onClick="{{goSettings}}" aria-label="Back" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <span style="font-weight: 700; font-size: 15px">About</span>
+      </div>
+      <div style="padding: 10px 16px 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+        <span style="position: relative; width: 84px; height: 84px; display: block">
+          <span style="position: absolute; inset: -14px; border-radius: 40px; background: conic-gradient(from 0deg, #B8ACF5, #A9DCE8, #F0A6C8, #B8ACF5); filter: blur(22px); opacity: .45; animation: tmspin 16s linear infinite; display: block"></span>
+          <img src="{{logoSrc}}" width="84" height="84" alt="" style="position: relative; border-radius: 24px; display: block">
+        </span>
+        <span class="sora" style="margin-top: 14px; font-size: 22px; font-weight: 700">TMSP Deck</span>
+        <span style="margin-top: 2px; font-size: 12px; color: {{c.dim}}">Watch your PC's videos anywhere</span>
+        <span style="margin-top: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; color: {{c.dim}}">Version 1.0.0 (100) · iOS</span>
+        <span style="margin-top: 10px; height: 26px; padding: 0 11px; border-radius: 13px; background: {{updBg}}; color: {{updInk}}; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="animation: {{updSpin}}"><path d="{{updIcon}}"></path></svg>{{updText}}</span>
+        <button type="button" class="tap" onClick="{{checkUpdates}}" style="margin-top: 10px; height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; font-size: 12.5px; font-weight: 700">Check for updates</button>
+      </div>
+      <div style="margin: 18px 14px 0">
+        <div class="glass" style="padding: 10px 12px; border-radius: 16px; background: {{c.glass}}; border: 1px solid {{c.line}}; display: flex; align-items: center; gap: 10px">
+          <span style="width: 30px; height: 30px; border-radius: 9px; background: {{grad}}; color: #1E1B33; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.pc}}"></path></svg></span>
+          <span style="flex: 1"><span style="display: block; font-size: 13px; font-weight: 700">Living-room PC</span><span style="display: block; font-size: 11px; color: {{c.dim}}">TORRENT-MEDIA-STREAM-PLAY 1.19.0 · works with this app</span></span>
+        </div>
+        <div class="glass" style="margin-top: 10px; padding: 4px 10px; border-radius: 16px; background: {{c.glass}}; border: 1px solid {{c.line}}">
+          <sc-for list="{{aboutRows}}" as="r" hint-placeholder-count="4">
+            <button type="button" class="tap" style="width: 100%; height: 42px; padding: 0 4px; border: 0; border-top: {{r.sep}}; background: transparent; color: {{c.text}}; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 13px; font-weight: 600">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.accentInk}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>
+              <span style="flex: 1">{{r.label}}</span><span style="font-size: 11.5px; color: {{c.dim}}">{{r.value}}</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            </button>
+          </sc-for>
+        </div>
+        <div style="margin-top: 14px; font-size: 10.5px; line-height: 1.55; color: {{c.dim}}; text-align: center">Uses libtorrent, FFmpeg and WebRTC (open source, see licenses).<br>Sample films: Blender Foundation open movies, CC BY 4.0.<br>© 2026 P2P Stream Play</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= 08 BANNERS (in-app notices) ================= -->
+  <sc-if value="{{isBanners}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; padding-top: 52px; box-sizing: border-box; overflow: hidden">
+      <div style="padding: 0 16px 4px"><span class="sora" style="font-size: 20px; font-weight: 700">In-app banners</span><span style="display: block; font-size: 11.5px; color: {{c.dim}}">Slide down from the top · tap the action · swipe up to close</span></div>
+      <div style="padding: 10px 12px 0; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{banners}}" as="b" hint-placeholder-count="6">
+          <div class="glass" style="padding: 10px 10px 10px 12px; border-radius: 20px; background: {{c.toastBg}}; border: 1px solid {{b.line}}; box-shadow: 0 10px 28px rgba(20,20,50,.14); display: flex; align-items: center; gap: 10px; animation: tmup .4s cubic-bezier(.33,1,.68,1) both; animation-delay: {{b.delay}}">
+            <span style="width: 34px; height: 34px; border-radius: 11px; background: {{b.iconBg}}; color: #1E1B33; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="animation: {{b.spin}}"><path d="{{b.icon}}"></path></svg></span>
+            <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; font-weight: 700">{{b.title}}</span><span style="display: block; font-size: 11px; color: {{c.dim}}">{{b.sub}}</span></span>
+            <sc-if value="{{b.hasAction}}" hint-placeholder-val="{{ false }}"><button type="button" class="tap" style="height: 30px; padding: 0 12px; border-radius: 15px; border: 0; background: {{b.iconBg}}; color: #1E1B33; font-size: 12px; font-weight: 700; flex-shrink: 0">{{b.action}}</button></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= 07d PHONES ON THIS PC ================= -->
+  <sc-if value="{{isPhones}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; padding-top: 50px; box-sizing: border-box; overflow: hidden">
+      <div style="padding: 2px 12px 0 6px; display: flex; align-items: center; gap: 4px">
+        <button type="button" class="tap" onClick="{{goSettings}}" aria-label="Back" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <span style="flex: 1; min-width: 0">
+          <span class="sora" style="display: block; font-size: 19px; font-weight: 700; line-height: 1.15">Phones on this PC</span>
+          <span style="display: block; font-size: 11px; color: {{c.dim}}">Living-room PC · {{ph.total}} paired</span>
+        </span>
+      </div>
+      <div style="position: absolute; left: 0; right: 0; top: 96px; bottom: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 14px 100px; box-sizing: border-box">
+
+        <!-- summary -->
+        <div class="glass" style="padding: 12px; border-radius: 18px; background: {{c.glass}}; border: 1px solid {{c.line}}; box-shadow: {{c.cardShadow}}">
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
+            <span style="display: block"><span class="sora" style="display: block; font-size: 26px; font-weight: 700">{{ph.total}}</span><span style="font-size: 10.5px; color: {{c.dim}}; font-weight: 600">Paired</span></span>
+            <span style="display: block"><span class="sora" style="display: block; font-size: 26px; font-weight: 700; color: {{c.green}}">{{ph.on}}</span><span style="font-size: 10.5px; color: {{c.dim}}; font-weight: 600; display: inline-flex; align-items: center; gap: 4px"><span style="width: 6px; height: 6px; border-radius: 3px; background: #9BE3BE; display: inline-block"></span>Online</span></span>
+            <span style="display: block"><span class="sora" style="display: block; font-size: 26px; font-weight: 700; color: {{c.dim}}">{{ph.off}}</span><span style="font-size: 10.5px; color: {{c.dim}}; font-weight: 600; display: inline-flex; align-items: center; gap: 4px"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{c.track}}; border: 1px solid {{c.dim}}; box-sizing: border-box; display: inline-block"></span>Offline</span></span>
+          </div>
+          <span style="display: flex; margin-top: 12px; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px">
+            <span style="flex: {{ph.ios}}; background: linear-gradient(90deg,#B8ACF5,#A9DCE8); display: block"></span>
+            <span style="flex: {{ph.android}}; background: linear-gradient(90deg,#9BE3BE,#6CCFC0); display: block"></span>
+          </span>
+          <div style="margin-top: 6px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 600">
+            <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #B8ACF5; display: inline-block"></span>iOS / iPadOS · {{ph.ios}}</span>
+            <span style="display: inline-flex; align-items: center; gap: 5px">Android · {{ph.android}}<span style="width: 8px; height: 8px; border-radius: 2px; background: #9BE3BE; display: inline-block"></span></span>
+          </div>
+          <div style="margin-top: 8px; font-size: 11px; color: {{c.dim}}">Watching now: {{ph.watching}} · the PC serves up to 4 at full quality</div>
+        </div>
+
+        <sc-if value="{{ph.hasOld}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 10px; padding: 10px 12px; border-radius: 16px; background: {{ph.oldBg}}; border: 1px solid rgba(243,194,122,.4); display: flex; gap: 10px; align-items: flex-start; font-size: 11.5px; line-height: 1.45">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.amber}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px" aria-hidden="true"><path d="{{I.alert}}"></path></svg>
+            <span><b>{{ph.oldText}}</b> <span style="color: {{c.dim}}">It still plays videos; Live rooms need TMSP Deck 1.0 or later.</span></span>
+          </div>
+        </sc-if>
+
+        <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: {{c.tile}}">
+          <sc-for list="{{ph.tabs}}" as="t" hint-placeholder-count="3">
+            <button type="button" class="tap" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 30px; border: 0; border-radius: 10px; background: {{t.bg}}; color: {{t.ink}}; box-shadow: {{t.shadow}}; font-size: 12px; font-weight: 700">{{t.label}} <span style="opacity: .6">{{t.n}}</span></button>
+          </sc-for>
+        </div>
+
+        <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{ph.rows}}" as="d" hint-placeholder-count="5">
+            <div class="glass" style="border-radius: 18px; background: {{c.glass}}; border: 1px solid {{d.line}}; overflow: hidden; opacity: {{d.op}}">
+              <button type="button" class="tap" onClick="{{d.toggle}}" aria-expanded="{{d.open}}" style="width: 100%; padding: 10px 12px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; gap: 10px; text-align: left">
+                <span style="position: relative; width: 40px; height: 40px; border-radius: 12px; background: {{d.tile}}; color: #1E1B33; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{d.icon}}"></path></svg>
+                  <span style="position: absolute; right: -2px; bottom: -2px; width: 11px; height: 11px; border-radius: 6px; background: {{d.dot}}; border: 2px solid {{c.cardSolid}}; box-sizing: border-box; display: block"></span>
+                </span>
+                <span style="flex: 1; min-width: 0">
+                  <span style="display: flex; align-items: center; gap: 6px"><span style="font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.name}}</span><sc-if value="{{d.you}}" hint-placeholder-val="{{ false }}"><span style="height: 16px; padding: 0 6px; border-radius: 8px; background: {{grad}}; color: #1E1B33; font-size: 9px; font-weight: 800; display: inline-flex; align-items: center; flex-shrink: 0">THIS PHONE</span></sc-if></span>
+                  <span style="display: block; font-size: 11px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.model}} · {{d.os}}</span>
+                  <span style="display: block; font-size: 11px; font-weight: 600; color: {{d.statusInk}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.status}}</span>
+                </span>
+                <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0">
+                  <span style="height: 20px; padding: 0 7px; border-radius: 10px; background: {{c.tile}}; color: {{c.accentInk}}; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{d.roleIcon}}"></path></svg>{{d.role}}</span>
+                  <span style="font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 600; color: {{d.verInk}}">{{d.ver}}</span>
+                </span>
+              </button>
+              <sc-if value="{{d.open}}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 0 12px 12px; animation: tmfade .25s">
+                  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+                    <sc-for list="{{d.facts}}" as="f" hint-placeholder-count="6">
+                      <span style="padding: 7px 9px; border-radius: 11px; background: {{c.tile}}; display: block; min-width: 0"><span style="display: block; font-size: 10px; color: {{c.dim}}; font-weight: 600">{{f.k}}</span><span style="display: block; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.v}}</span></span>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ph.hidden}}" hint-placeholder-val="{{ false }}">
+          <div class="glass" style="margin-top: 8px; padding: 12px; border-radius: 18px; background: {{c.glass}}; border: 1px dashed {{c.line}}; display: flex; gap: 10px; align-items: center">
+            <span style="width: 40px; height: 40px; border-radius: 12px; background: {{c.tile}}; color: {{c.dim}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.lock}}"></path></svg></span>
+            <span style="flex: 1; font-size: 12px; line-height: 1.4"><b>{{ph.hiddenText}}</b><span style="display: block; color: {{c.dim}}; font-size: 11px">Only a Remote sees the other phones' names and models.</span></span>
+          </div>
+        </sc-if>
+
+        <div style="margin-top: 14px; padding: 10px 12px; border-radius: 14px; background: {{c.tile}}; display: flex; gap: 8px; font-size: 11px; line-height: 1.45; color: {{c.dim}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px" aria-hidden="true"><path d="{{I.info}}"></path></svg><span>Roles and unpairing are done on the PC: Phones in the app's sidebar.</span></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= floating tab bar ================= -->
+  <sc-if value="{{showTabs}}" hint-placeholder-val="{{ false }}">
+    <div class="glass" style="position: absolute; left: 20px; right: 20px; bottom: 18px; height: 56px; padding: 6px; box-sizing: border-box; border-radius: 28px; background: {{c.tabBg}}; border: 1px solid {{c.line}}; box-shadow: 0 14px 34px rgba(20,20,50,.16); display: flex; gap: 4px; z-index: 20">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button type="button" class="tap" onClick="{{t.go}}" aria-current="{{t.cur}}" aria-label="{{t.label}}" style="flex: {{t.flex}}; position: relative; border: 0; border-radius: 22px; background: {{t.bg}}; color: {{t.ink}}; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0; font-size: 12px; font-weight: 700; box-shadow: {{t.shadow}}; transition: flex .25s cubic-bezier(.33,1,.68,1)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+          <sc-if value="{{t.on}}" hint-placeholder-val="{{ false }}"><span>{{t.label}}</span></sc-if>
+          <sc-if value="{{t.dot}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 9px; left: calc(50% + 5px); width: 7px; height: 7px; border-radius: 4px; background: #EE7B8C; box-shadow: none; display: block"></span></sc-if>
+        </button>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <!-- ================= sheets ================= -->
+  <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{closeSheet}}" style="position: absolute; inset: 0; z-index: 40; background: rgba(4,5,10,.55); backdrop-filter: blur(4px); animation: tmfade .2s"></div>
+    <div class="glass" style="position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 41; padding: 10px 20px 26px; border-radius: 36px; background: {{c.sheet}}; border: 1px solid {{c.line}}; box-shadow: 0 -10px 50px rgba(0,0,0,.35); animation: tmup .3s cubic-bezier(.33,1,.68,1)">
+      <span style="display: block; width: 40px; height: 5px; border-radius: 3px; background: {{c.track}}; margin: 0 auto 16px"></span>
+
+      <sc-if value="{{isPausedSheet}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; gap: 14px; align-items: center">
+          <span style="width: 70px; height: 100px; border-radius: 14px; overflow: hidden; flex-shrink: 0; display: block; box-shadow: 0 10px 24px rgba(0,0,0,.3)"><dc-import name="Poster" art="{{bbbArt}}" uid="pausedthumb" hint-size="100%,100%"></dc-import></span>
+          <span>
+            <span class="sora" style="display: block; font-size: 22px; font-weight: 700">Big Buck Bunny</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; height: 26px; padding: 0 10px; border-radius: 13px; background: rgba(251,191,36,.16); color: {{c.amberInk}}; font-size: 12px; font-weight: 800"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{I.pause}}"></path></svg>Paused on the PC · 18%</span>
+          </span>
+        </div>
+        <div style="margin-top: 18px; font-size: 15px; line-height: 1.5">You can still watch it. The PC downloads <b>only the parts you play</b>, then pauses it again when you stop.</div>
+        <div style="margin-top: 12px; padding: 12px 14px; border-radius: 18px; background: {{c.tile}}; display: flex; gap: 10px; font-size: 12.5px; line-height: 1.45; color: {{c.dim}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px" aria-hidden="true"><path d="{{I.info}}"></path></svg><span>If the PC has <b style="color: {{c.text}}">everything paused</b> or its disk is full, it can't play until that changes.</span></div>
+        <button type="button" class="tap" onClick="{{goPlayer}}" style="margin-top: 18px; width: 100%; height: 54px; border: 0; border-radius: 27px; background: {{grad}}; color: #1E1B33; font-weight: 800; font-size: 15.5px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 10px 30px rgba(124,110,230,.2)"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{I.play}}"></path></svg>Watch anyway</button>
+        <button type="button" class="tap" onClick="{{closeSheet}}" style="margin-top: 6px; width: 100%; height: 46px; border: 0; border-radius: 23px; background: transparent; color: {{c.dim}}; font-weight: 700">Not now</button>
+      </sc-if>
+
+      <sc-if value="{{isQuality}}" hint-placeholder-val="{{ false }}">
+        <div class="sora" style="font-size: 22px; font-weight: 700">Quality</div>
+        <div style="margin-top: 2px; font-size: 12.5px; color: {{c.dim}}">Your PC makes these sizes only around where you watch.</div>
+        <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{qualities}}" as="q" hint-placeholder-count="5">
+            <button type="button" class="tap" onClick="{{q.pick}}" style="grid-column: {{q.span}}; padding: 12px 14px; border-radius: 20px; border: {{q.line}}; background: {{q.bg}}; color: {{q.ink}}; text-align: left; display: flex; align-items: center; gap: 10px; box-shadow: {{q.shadow}}">
+              <span style="flex: 1"><span class="sora" style="display: block; font-weight: 700; font-size: 16px">{{q.name}}</span><span style="display: block; font-size: 11.5px; opacity: .78">{{q.sub}}</span></span>
+              <span style="font-family: 'Geist Mono', monospace; font-size: 11.5px; font-weight: 600; opacity: .8">{{q.rate}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="margin: 18px 0 8px; font-size: 13px; font-weight: 800; color: {{c.dim}}">Route · picked for you</div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{routes}}" as="r" hint-placeholder-count="3">
+            <span style="padding: 11px 6px; border-radius: 18px; border: {{r.line}}; background: {{r.bg}}; text-align: center; display: block"><span style="display: block; font-weight: 800; font-size: 13px; color: {{r.ink}}">{{r.name}}</span><span style="display: block; margin-top: 2px; font-size: 11px; color: {{c.dim}}">{{r.sub}}</span></span>
+          </sc-for>
+        </div>
+        <div style="margin-top: 12px; font-size: 11.5px; line-height: 1.45; color: {{c.dim}}">Encrypted end to end. A relay is used only when no direct path works; it passes data along and keeps nothing.</div>
+      </sc-if>
+
+      <sc-if value="{{isLang}}" hint-placeholder-val="{{ false }}">
+        <div class="sora" style="font-size: 20px; font-weight: 700">Language</div>
+        <div style="margin-top: 2px; font-size: 12px; color: {{c.dim}}">The same languages as the desktop app.</div>
+        <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 2px">
+          <sc-for list="{{langs}}" as="l" hint-placeholder-count="8">
+            <button type="button" class="tap" onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="height: 42px; padding: 0 12px; border-radius: 12px; border: 0; background: {{l.bg}}; color: {{c.text}}; display: flex; align-items: center; gap: 10px; text-align: left">
+              <span style="flex: 1; font-size: 14px; font-weight: 600">{{l.native}}</span>
+              <span style="font-size: 11.5px; color: {{c.dim}}">{{l.en}}</span>
+              <span style="width: 20px; display: flex; justify-content: center; color: {{c.accentInk}}"><sc-if value="{{l.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if></span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isLimits}}" hint-placeholder-val="{{ false }}">
+        <div class="sora" style="font-size: 22px; font-weight: 700">Speed limits</div>
+        <div style="margin-top: 2px; font-size: 12.5px; color: {{c.dim}}">For every video on the PC · applied at once</div>
+        <div style="margin: 18px 0 8px; font-size: 13px; font-weight: 800; color: {{c.dim}}">↓ Download</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{downSteps}}" as="s" hint-placeholder-count="5"><button type="button" class="tap" onClick="{{s.pick}}" style="height: 40px; padding: 0 16px; border-radius: 20px; border: {{s.line}}; background: {{s.bg}}; color: {{s.ink}}; font-weight: 800; font-size: 13px; box-shadow: {{s.shadow}}">{{s.label}}</button></sc-for>
+        </div>
+        <div style="margin: 18px 0 8px; font-size: 13px; font-weight: 800; color: {{c.dim}}">↑ Upload</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{upSteps}}" as="s" hint-placeholder-count="5"><button type="button" class="tap" onClick="{{s.pick}}" style="height: 40px; padding: 0 16px; border-radius: 20px; border: {{s.line}}; background: {{s.bg}}; color: {{s.ink}}; font-weight: 800; font-size: 13px; box-shadow: {{s.shadow}}">{{s.label}}</button></sc-for>
+        </div>
+        <div style="margin-top: 16px; padding: 12px 14px; border-radius: 18px; background: {{c.tile}}; display: flex; gap: 10px; font-size: 12.5px; line-height: 1.45; color: {{c.dim}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px" aria-hidden="true"><path d="{{I.info}}"></path></svg><span>"Don't upload" stops sharing with everyone. The swarm works best when you share.</span></div>
+        <button type="button" class="tap" onClick="{{closeSheet}}" style="margin-top: 16px; width: 100%; height: 54px; border: 0; border-radius: 27px; background: {{grad}}; color: #1E1B33; font-weight: 800; font-size: 15.5px; box-shadow: 0 10px 30px rgba(124,110,230,.2)">Done</button>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="glass" style="position: absolute; left: 16px; right: 16px; top: 108px; z-index: 50; padding: 12px 14px; border-radius: 22px; background: {{c.toastBg}}; color: {{c.text}}; border: 1px solid {{c.line}}; box-shadow: 0 16px 40px rgba(0,0,0,.3); display: flex; gap: 10px; align-items: center; font-size: 13.5px; font-weight: 700; animation: tmup .35s cubic-bezier(.33,1,.68,1)">
+      <span style="width: 30px; height: 30px; border-radius: 15px; background: linear-gradient(135deg,#7FD6A8,#6CCFC0); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>
+      <span>{{toast}}</span>
+    </div>
+  </sc-if>
+
+  <span style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: {{homeBar}}; z-index: 80; display: block"></span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"dark"},"screen":{"editor":"enum","options":["pair","library","paused","player","quality","remote","peers","limits","all","details","live","stage","settings","lang","about","phones","banners"],"default":"library"},"role":{"editor":"enum","options":["viewer","remote"],"default":"viewer"},"$preview":{"width":390,"height":844}}'>
+const LOGO_SRC = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MUEzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwRiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjJEM0VFIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNDcyQjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDNEI1RkQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QjVDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJodWIiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQTc4QkZBIiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBNzhCRkEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0E1RjNGQyIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzIyRDNFRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4OTFCMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMjUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMC40OCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjEiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2wiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2IiIHgxPSIwIiB5MT0iMCIgeDI9IjAuMyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0Y1RjNGRiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDNEI1RkQiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JpbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC4yIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC40NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnc2giIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2NvcmUiIGN4PSIwLjQiIGN5PSIwLjUiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNndykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDgiIHN0cm9rZS13aWR0aD0iNC41Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3JpbmcpIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAwIDIwMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDMyIDMyKSIvPjxjaXJjbGUgY3g9IjMyLjUzIiBjeT0iMzIiIHI9IjE3LjY1IiBmaWxsPSJ1cmwoI2h1YikiLz48cGF0aCBkPSJNMjcuNDAgMjQuMjBMNDMuNDAgMzMuODBMMjcuNDAgNDMuNDBaIiBmaWxsPSIjMDIwNjE3IiBmaWxsLW9wYWNpdHk9Ii41IiBzdHJva2U9IiMwMjA2MTciIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnY29yZSkiIHN0cm9rZT0idXJsKCNnY29yZSkiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnYikiIHN0cm9rZT0idXJsKCNnYikiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIzLjU1TDI4LjE2IDIyLjk4TDM4LjcyIDI5LjMxTDI3LjIwIDMyLjAwWiIgZmlsbD0idXJsKCNnc2gpIiBzdHJva2U9InVybCgjZ3NoKSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjcuMjAgMjIuNDBMNDMuMjAgMzIuMDBMMjcuMjAgNDEuNjBaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ3JpbSkiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSIyMi40MCIgcj0iNC4zMCIgZmlsbD0iI0E3OEJGQSIgZmlsbC1vcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSIyNy4yMCIgY3k9IjIyLjQwIiByPSIzLjQwIiBmaWxsPSJ1cmwoI25kKSIvPjxjaXJjbGUgY3g9IjI2LjE4IiBjeT0iMjEuMjEiIHI9IjEuMDkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0My4yMCIgY3k9IjMyLjAwIiByPSI0LjMwIiBmaWxsPSIjQTc4QkZBIiBmaWxsLW9wYWNpdHk9Ii4yNSIvPjxjaXJjbGUgY3g9IjQzLjIwIiBjeT0iMzIuMDAiIHI9IjMuNDAiIGZpbGw9InVybCgjbmQpIi8+PGNpcmNsZSBjeD0iNDIuMTgiIGN5PSIzMC44MSIgcj0iMS4wOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI3LjIwIiBjeT0iNDEuNjAiIHI9IjQuMzAiIGZpbGw9IiNBNzhCRkEiIGZpbGwtb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSI0MS42MCIgcj0iMy40MCIgZmlsbD0idXJsKCNuZCkiLz48Y2lyY2xlIGN4PSIyNi4xOCIgY3k9IjQwLjQxIiByPSIxLjA5IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZ2wpIi8+PHJlY3QgeD0iLjc1IiB5PSIuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+';
+const GRAD = 'linear-gradient(135deg, #9B8CF2 0%, #8AA6F2 52%, #8FD6E3 100%)';
+const I = {
+  play: 'M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z',
+  pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',
+  close: 'M6 6l12 12M18 6L6 18',
+  torch: 'M9 2h6l-1 6h-4zM10 8h4v12a2 2 0 0 1-4 0zM12 12v2',
+  link: 'M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1',
+  lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+  eye: 'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  live: 'M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14M12 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z',
+  home: 'M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z',
+  remote: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5',
+  gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7.6 7.6 0 0 1-2.2 1.3L14.5 21h-4l-.4-2.3a7.6 7.6 0 0 1-2.2-1.3l-1.9.7-2-3.4 1.6-1.2a7.7 7.7 0 0 1 0-3l-1.6-1.2 2-3.4 1.9.7a7.6 7.6 0 0 1 2.2-1.3L10.5 3h4l.4 2.3a7.6 7.6 0 0 1 2.2 1.3l1.9-.7 2 3.4-1.6 1.2a7.7 7.7 0 0 1 0 3z',
+  gauge: 'M4.5 17a8 8 0 1 1 15 0M12 13l4-4',
+  tune: 'M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4',
+  pc: 'M3 5h18v11H3zM8 20h8M12 16v4',
+  phone: 'M7 2.5h10a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V4A1.5 1.5 0 0 1 7 2.5zM10.5 18.5h3',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.5',
+  back10: 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4h4M10 10v5M13 10h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2z',
+  fwd10: 'M20 12a8 8 0 1 1-2.6-5.9M20 4v4h-4M9 10v5M12 10h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2z',
+  mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3',
+  micOff: 'M4 4l16 16M9 9v3a3 3 0 0 0 5.1 2.1M15 9.5V6a3 3 0 0 0-5.8-1M5.5 11.5a6.5 6.5 0 0 0 10.6 5M18.5 11.5a6.4 6.4 0 0 1-.6 2.7M12 18v3',
+  cam: 'M3 7h12v10H3zM15 10.5l6-3.5v10l-6-3.5',
+  camOff: 'M4 4l16 16M15 10.5l6-3.5v10l-3-1.7M3 7h3M10 7h5v5M15 15v2H3V7',
+  flip: 'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4',
+  hand: 'M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7 6 6 0 0 1-5-2.7L2.6 14.6a1.6 1.6 0 0 1 2.6-1.8L8 15.5',
+  send: 'M4 12l16-8-6 16-2.5-6.5z',
+  heart: 'M12 20.5s-8-4.6-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 6-8 10.6-8 10.6z',
+  duck: 'M4 9v6h4l5 4V5L8 9zM17 10l4 4M21 10l-4 4',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.5 9h17M3.5 15h17M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9z',
+  sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4',
+  moon: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',
+  auto: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 3v18',
+  bell: 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0',
+  film: 'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4',
+  cc: 'M3 6h18v12H3zM10 10.5a2 2 0 1 0 0 3M16 10.5a2 2 0 1 0 0 3',
+  next: 'M5 5.5v13l9-6.5zM17 5v14',
+  cell: 'M5 18v-3M9.5 18v-6M14 18v-9M18.5 18V6',
+  trash: 'M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13',
+  shield: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z',
+  unlink: 'M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4M3 3l18 18',
+  star: 'M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z',
+  doc: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5',
+  check: 'M5 12.5l4.5 4.5L19 7',
+  sync: 'M20 11a8 8 0 0 0-14.5-4.5M4 13a8 8 0 0 0 14.5 4.5M5 3v4h4M19 21v-4h-4',
+  alert: 'M12 3l10 18H2zM12 10v5M12 18v.5',
+  wifiOff: 'M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M19 13a10 10 0 0 0-2.6-1.8M2 9.5a15 15 0 0 1 4.3-2.6M22 9.5A15 15 0 0 0 11 5.6M12 20h.01',
+  down: 'M12 4v12M7 11l5 5 5-5M5 20h14',
+  grid: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z',
+  list: 'M4 6h2M10 6h10M4 12h2M10 12h10M4 18h2M10 18h10',
+  sort: 'M7 4v16M3.5 16.5L7 20l3.5-3.5M14 6h7M14 12h5M14 18h3',
+  restart: 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4h4',
+  tablet: 'M5 2.5h14a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 20V4A1.5 1.5 0 0 1 5 2.5zM10.5 18.5h3',
+  audio: 'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'
+};
+const T = {
+  dark: { bg: '#0E0F17', text: '#EEEEF6', dim: 'rgba(245,246,250,.64)', glass: 'rgba(255,255,255,.06)', card: 'rgba(16,18,28,.9)', cardSolid: '#10121C',
+    tile: 'rgba(255,255,255,.07)', line: 'rgba(255,255,255,.10)', track: 'rgba(255,255,255,.12)', sheet: 'rgba(18,20,30,.9)', tabBg: 'rgba(18,20,30,.72)',
+    toastBg: 'rgba(24,26,38,.88)', chipOn: '#ECEAF6', chipOnInk: '#1B1D2A', cta: '#ECEAF6', ctaInk: '#1B1D2A', fade: '#0E0F17', heroShade: 'rgba(14,15,23,.5)', ambient: 0.34,
+    blobA: 'rgba(155,140,242,.18)', blobB: 'rgba(143,214,227,.12)', blobC: 'rgba(231,163,196,.1)',
+    accentInk: '#C1B8F5', green: '#9BE3BE', greenInk: '#A8E6C6', amber: '#F3C98A', amberInk: '#F3D29E',
+    cardShadow: '0 1px 0 rgba(255,255,255,.05) inset, 0 16px 40px rgba(0,0,0,.22)', posterShadow: '0 10px 24px rgba(0,0,0,.32)' },
+  light: { bg: '#F7F6FA', text: '#1B1D2A', dim: 'rgba(13,15,26,.62)', glass: 'rgba(255,255,255,.72)', card: 'rgba(255,255,255,.94)', cardSolid: '#FFFFFF',
+    tile: 'rgba(13,15,26,.05)', line: 'rgba(13,15,26,.08)', track: 'rgba(13,15,26,.09)', sheet: 'rgba(255,255,255,.94)', tabBg: 'rgba(255,255,255,.78)',
+    toastBg: 'rgba(255,255,255,.92)', chipOn: '#2A2C3D', chipOnInk: '#F7F6FA', cta: '#2A2C3D', ctaInk: '#F7F6FA', fade: '#F7F6FA', heroShade: 'rgba(244,243,250,.6)', ambient: 0.22,
+    blobA: 'rgba(155,140,242,.16)', blobB: 'rgba(143,214,227,.16)', blobC: 'rgba(231,163,196,.12)',
+    accentInk: '#5E50B8', green: '#2F8A5E', greenInk: '#2A7652', amber: '#9A5B1E', amberInk: '#8A531F',
+    cardShadow: '0 1px 2px rgba(13,15,26,.04), 0 18px 40px rgba(60,50,140,.12)', posterShadow: '0 12px 26px rgba(40,30,90,.22)' }
+};
+// artwork per film (drawn, not stills): sky, a sun/moon/planet, two layers of land
+const ART = {
+  tos: { s1: '#1A0B2E', s2: '#C96A8C', sun: '#F7C59A', cx: 140, cy: 108, r: 28, glow: 120, stars: 0.7, ring: '',
+    back: 'M0 232V196h14v-28h12v18h10v-44h16v34h10v-22h14v38h12v-58h18v48h10v-28h14v32h12v-18h14v30h12v-10h12V300H0z', bf: '#5A2A4C',
+    front: 'M0 262v-22h20v-16h18v26h22v-34h16v30h28v-20h20v24h24v-14h18v18h34V300H0z', ff: '#14051C' },
+  sintel: { s1: '#03101C', s2: '#2B7A9B', sun: '#E8F8FF', cx: 58, cy: 78, r: 15, glow: 100, stars: 0.9, ring: '',
+    back: 'M0 220L40 150 70 190 110 116 150 185 175 156 200 190V300H0z', bf: '#174A63',
+    front: 'M0 262L50 212 90 244 140 198 200 250V300H0z', ff: '#06202F' },
+  bbb: { s1: '#9FD3EE', s2: '#F6E7B0', sun: '#FFF7D6', cx: 150, cy: 70, r: 22, glow: 110, stars: 0, ring: '',
+    back: 'M0 212Q50 168 100 198T200 188V300H0z', bf: '#8DB86A',
+    front: 'M0 252Q60 214 120 244T200 232V300H0z', ff: '#4E7A3A' },
+  cosmos: { s1: '#0E0424', s2: '#7A4C93', sun: '#F4C59C', cx: 108, cy: 118, r: 40, glow: 150, stars: 1,
+    ring: 'M44 128c20 18 110 16 128-6', back: 'M0 238Q100 198 200 238V300H0z', bf: '#3B0D4F',
+    front: 'M0 270Q100 244 200 270V300H0z', ff: '#160420' },
+  spring: { s1: '#FFE4F1', s2: '#EFA0AE', sun: '#FFFFFF', cx: 68, cy: 98, r: 20, glow: 100, stars: 0, ring: '',
+    back: 'M0 214Q40 178 90 204T200 194V300H0z', bf: '#EBA8C8',
+    front: 'M0 254Q70 218 130 248T200 238V300H0z', ff: '#A2557A' },
+  ed: { s1: '#0B1220', s2: '#475569', sun: '#CBD5E1', cx: 100, cy: 106, r: 30, glow: 110, stars: 0.5, ring: '',
+    back: 'M0 230h30v-40h20v25h30v-55h25v45h20v-30h25v40h30v-20h20V300H0z', bf: '#1E293B',
+    front: 'M0 266Q100 240 200 266V300H0z', ff: '#020617' }
+};
+const tint = (base, o) => ({ ...ART[base], ...o });
+Object.assign(ART, {
+  agent: tint('tos', { s1: '#101A2E', s2: '#5B7BA6', sun: '#E9D8A6', bf: '#2A3B57', ff: '#0B1322', cx: 60, cy: 96 }),
+  sprite: tint('sintel', { s1: '#0E1F17', s2: '#5E9A78', sun: '#F3E6B4', bf: '#2E5A44', ff: '#0F2A1F', stars: 0.3 }),
+  coffee: tint('cosmos', { s1: '#2A1810', s2: '#A9765A', sun: '#F4D3A8', bf: '#5A3A2A', ff: '#22140D', stars: 0.2, ring: '' }),
+  charge: tint('ed', { s1: '#1E0E12', s2: '#9C5A63', sun: '#F2B8A8', bf: '#4A2329', ff: '#160709' }),
+  camin: tint('bbb', { s1: '#F2C9A0', s2: '#F7E4C2', sun: '#FFF4DE', bf: '#C99A6B', ff: '#8C6440' }),
+  wing: tint('spring', { s1: '#CFE3FF', s2: '#9BB8F0', sun: '#FFF3C4', bf: '#7E9BD6', ff: '#3E5A99', cx: 140 })
+});
+function qr() {
+  let d = '';
+  const box = (x, y) => { d += `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`; };
+  box(0, 0); box(22, 0); box(0, 22);
+  let s = 7;
+  for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) {
+    if ((x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20) || (x > 10 && x < 18 && y > 10 && y < 18)) continue;
+    s = (s * 1103515245 + 12345) & 0x7fffffff;
+    if ((s >> 16) % 100 < 46) d += `M${x} ${y}h1v1h-1z`;
+  }
+  return d;
+}
+const QR = qr();
+// the swarm around your PC (centre 195,118): [x, y, r, kind] g = sending to you, s = you send, i = idle
+const SWARM = [[60, 40, 6, 'g'], [110, 190, 5, 'g'], [330, 52, 7, 'g'], [300, 196, 5, 's'], [40, 150, 4, 's'], [250, 24, 4, 'i'], [350, 150, 5, 'i'], [150, 30, 3, 'i'], [80, 100, 3, 'i'], [365, 100, 3, 'g']];
+const circ = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+const lines = (k) => SWARM.filter(n => n[3] === k).map(n => k === 's' ? `M195 118L${n[0]} ${n[1]}` : `M${n[0]} ${n[1]}L195 118`).join('');
+const SW = { idle: lines('i'), get: lines('g'), send: lines('s'), dots: SWARM.map(n => circ(n[0], n[1], n[2])).join('') };
+
+class Component extends DCLogic {
+  componentDidMount() { this.bt = setInterval(() => { if (this.held) { this.held = false; return; } const s = this.state || {}; if ((s.screen || this.props.screen || 'library') === 'library') this.setState({ slide: ((s.slide || 0) + 1) % 3 }); }, 5000); }
+  componentWillUnmount() { clearInterval(this.bt); clearTimeout(this.updT); }
+  renderVals() {
+    const s = this.state || {};
+    const p = this.props;
+    const themePref = s.themePref || 'system';
+    const theme = themePref !== 'system' ? themePref : (p.theme === 'light' ? 'light' : 'dark');
+    const c = T[theme];
+    const dark = theme === 'dark';
+    const scr = s.screen || p.screen || 'library';
+    const role = (['remote', 'peers', 'limits'].includes(p.screen) ? 'remote' : p.role) || 'viewer';
+    const remote = role === 'remote';
+    const go = (screen, extra) => () => this.setState({ screen, toast: '', back: '', ...(extra || {}) });
+    const quality = s.quality || 'auto';
+    const playing = s.playing !== false;
+    const paused = s.paused || { bbb: true };
+    const allPaused = !!s.allPaused;
+    const down = s.down || 'none', up = s.up || '2M';
+    const stage = scr === 'stage' || (scr === 'live' && s.onStage);
+    const mic = s.mic !== false, cam = s.cam !== false;
+    const hand = !!s.hand;
+    const chat = s.chat || [
+      { i: 'K', name: 'Ken', text: 'the dragon scene is coming', tone: '#7FB8E6' },
+      { i: 'P', name: 'Ploy', text: 'sound is perfect on my side', tone: '#E79BC0' },
+      { i: 'M', name: 'Mai', text: 'wait, rewind that part?', tone: '#7CCFA2' },
+      { i: 'A', name: 'Alex', text: 'joined from the office wifi', tone: '#E8BE72' }
+    ];
+    const base = { all: 'library', details: 'library', phones: 'settings', paused: 'library', quality: 'player', limits: 'remote', lang: 'settings', about: 'settings' }[scr] || scr;
+
+    const filt = s.filter || 'all';
+    const kinds = {
+      ready: { ink: c.green, dot: '#9BE3BE', bar: '#9BE3BE', badge: 'Ready' },
+      loading: { ink: c.accentInk, dot: '#A9DCE8', bar: GRAD, badge: '42%' },
+      paused: { ink: c.amber, dot: '#F3C27A', bar: '#F3C27A', badge: 'Paused' }
+    };
+    const LIB = [
+      ['sintel', 'Sintel', 'loading', 'Downloading 42%', 42],
+      ['bbb', 'Big Buck Bunny', 'paused', 'Paused on PC', 18],
+      ['cosmos', 'Cosmos Laundromat', 'ready', 'Ready', 100],
+      ['spring', 'Spring', 'ready', 'Ready · new', 100],
+      ['agent', 'Agent 327', 'ready', 'Ready', 100],
+      ['sprite', 'Sprite Fright', 'loading', 'Downloading 8%', 8],
+      ['coffee', 'Coffee Run', 'ready', 'Ready', 100],
+      ['ed', 'Elephants Dream', 'ready', 'Ready', 100],
+      ['charge', 'Charge', 'ready', 'Ready', 100],
+      ['camin', 'Caminandes', 'ready', 'Series · 3 eps', 100]
+    ];
+    const MORE = { tos: [2012, 12, 2.1, 3], sintel: [2010, 15, 4.8, 1], bbb: [2008, 10, 3.2, 9], cosmos: [2015, 12, 2.6, 6], spring: [2019, 8, 1.4, 0],
+      agent: [2017, 4, 0.9, 7], sprite: [2021, 10, 3.9, 2], coffee: [2022, 3, 0.6, 5], ed: [2006, 11, 1.1, 11], charge: [2022, 4, 1.2, 4], camin: [2016, 7, 0.8, 8], wing: [2021, 4, 0.7, 10] };
+    const ALL = [['tos', 'Tears of Steel', 'ready', 'Ready', 100], ...LIB, ['wing', 'Wing It!', 'ready', 'Ready', 100]];
+    const sort = s.sort || 'recent';
+    const view = s.view || 'grid';
+    const q = s.q || '';
+    const ql = q.trim().toLowerCase();
+    const keep = (r) => (filt === 'all' || (filt === 'series' ? r[0] === 'camin' : r[2] === filt)) && (!ql || r[1].toLowerCase().includes(ql));
+    const order = { recent: (a, b) => MORE[a[0]][3] - MORE[b[0]][3], az: (a, b) => a[1].localeCompare(b[1]), size: (a, b) => MORE[b[0]][2] - MORE[a[0]][2] }[sort];
+    const shown = ALL.filter(keep).sort(order);
+    const allRows = shown.map(([id, title, kind, st, pct], i) => {
+      const [year, min, gb] = MORE[id];
+      const series = id === 'camin';
+      return { title, status: st, pct, art: ART[id], uid: 'all-' + id, uidList: 'allL-' + id, ...kinds[kind],
+        isSeries: series, eps: '3 eps', meta: (series ? '3 episodes' : year + ' · ' + min + ' min') + ' · ' + gb.toFixed(1) + ' GB',
+        sep: i ? '1px solid ' + c.line : '0', delay: (i * 0.03).toFixed(2) + 's',
+        open: go('details', { film: id, from: 'all' }) };
+    });
+    const views = [['grid', 'Grid', I.grid], ['list', 'List', I.list]].map(([id, label, icon]) => {
+      const on = id === view;
+      return { label, icon, on, bg: on ? c.cardSolid : 'transparent', ink: on ? c.text : c.dim, shadow: on ? '0 2px 8px rgba(20,20,50,.14)' : 'none', pick: () => this.setState({ view: id }) };
+    });
+    const libRows = LIB.map(([id, title, kind, st, pct]) => ({
+      title, status: st, pct, art: ART[id], uid: 'lib-' + id, ...kinds[kind],
+      open: go('details', { film: id, from: 'library' })
+    }));
+    const contRows = [['tos', 'Tears of Steel', 58, '7m left'], ['cosmos', 'Cosmos Laundromat', 30, '8m left'], ['camin', 'Caminandes · Ep 2', 72, '1m left']]
+      .map(([id, title, pct, left]) => ({ title, pct, left, art: ART[id], uid: 'cont-' + id, open: go('player') }));
+    const filters = [['all', 'All', 12], ['loading', 'Downloading', 2], ['ready', 'Ready', 9], ['series', 'Series', 1], ['paused', 'Paused', 1]].map(([id, label, n]) => {
+      const on = id === filt;
+      return { label, n, on, bg: on ? c.chipOn : c.glass, ink: on ? c.chipOnInk : c.text, line: on ? '0' : '1px solid ' + c.line, pick: () => this.setState({ filter: id }) };
+    });
+
+    const REM = [
+      ['sintel', 'Sintel', 42, '24 peers · 9 seeds', '↓3.1M ↑640K'],
+      ['bbb', 'Big Buck Bunny', 18, '0 peers', '—'],
+      ['tos', 'Tears of Steel', 100, '18 peers · sharing', '↑1.2M'],
+      ['sprite', 'Sprite Fright', 8, '11 peers · 2 seeds', '↓890K'],
+      ['cosmos', 'Cosmos Laundromat', 100, '6 peers · sharing', '↑210K'],
+      ['agent', 'Agent 327', 100, '4 peers · sharing', '↑96K']
+    ];
+    const remoteRows = REM.map(([id, title, pct, peers, rates]) => {
+      const off = !!paused[id];
+      const done = pct >= 100;
+      return {
+        title, pct, art: ART[id], uid: 'rem-' + id, artOp: off ? 0.5 : 1,
+        peers: off ? 'stopped' : peers, rates: off || allPaused ? '—' : rates,
+        state: off ? 'Stopped' : done ? 'Sharing' : pct + '%',
+        ink: off ? c.amber : done ? c.green : c.accentInk,
+        bar: off ? '#F3C27A' : done ? '#9BE3BE' : GRAD,
+        btnBg: off ? 'linear-gradient(135deg,#F3C27A,#EFA07A)' : c.tile, btnInk: off ? '#1E1B33' : c.text,
+        btnLine: off ? '0' : '1px solid ' + c.line, btnIcon: off ? I.play : I.pause,
+        toggleLabel: off ? 'Start ' + title : 'Stop ' + title,
+        toggle: () => this.setState({ paused: { ...paused, [id]: !off } }),
+        open: go('peers')
+      };
+    });
+
+    const tabs = [
+      ['library', 'Library', I.home],
+      ['live', 'Live', I.live],
+      ...(remote ? [['remote', 'Remote', I.remote]] : []),
+      ['settings', 'Settings', I.gear]
+    ].map(([id, label, icon]) => {
+      const on = base === id;
+      return { label, icon, on, flex: on ? 2.2 : 1, cur: on ? 'page' : 'false', ink: on ? '#1E1B33' : c.dim,
+        bg: on ? GRAD : 'transparent', shadow: on ? '0 6px 18px rgba(120,140,230,.22)' : 'none',
+        dot: id === 'live' && !on, go: go(id) };
+    });
+
+    const Q = [
+      ['auto', 'Auto', 'now 720p · follows you', '0.8–8 Mb/s', '1 / 3'],
+      ['1080', '1080p', 'Full HD', '8 Mb/s', 'auto'],
+      ['720', '720p', 'HD', '4 Mb/s', 'auto'],
+      ['480', '480p', 'saves data', '1.5 Mb/s', 'auto'],
+      ['audio', 'Audio', 'screen off', '128 kb/s', 'auto']
+    ];
+    const qualities = Q.map(([id, name, sub, rate, span]) => {
+      const on = id === quality;
+      return { name, sub, rate, span, bg: on ? GRAD : c.tile, ink: on ? '#1E1B33' : c.text, line: on ? '0' : '1px solid ' + c.line,
+        shadow: on ? '0 10px 24px rgba(120,140,230,.2)' : 'none', pick: () => this.setState({ quality: id }) };
+    });
+    const qChip = { auto: 'Auto · 720p', 1080: '1080p', 720: '720p', 480: '480p', audio: 'Audio only' }[quality];
+    const qRate = { auto: '4.1 Mb/s', 1080: '8.0 Mb/s', 720: '4.0 Mb/s', 480: '1.5 Mb/s', audio: '128 kb/s' }[quality];
+    const routes = [['Same Wi-Fi', 'LAN'], ['Direct', 'P2P · now'], ['Relay', 'TURN']].map(([name, sub], i) => ({
+      name, sub, line: i === 1 ? '2px solid ' + c.accentInk : '1px solid ' + c.line, bg: i === 1 ? (dark ? 'rgba(124,92,255,.16)' : 'rgba(124,92,255,.08)') : 'transparent', ink: i === 1 ? c.accentInk : c.text
+    }));
+
+    const steps = (list, cur, key) => list.map(([id, label]) => {
+      const on = id === cur;
+      const warn = id === 'off';
+      return { label, bg: on ? (warn ? 'linear-gradient(135deg,#F3C27A,#EFA07A)' : GRAD) : c.tile, ink: on ? '#1E1B33' : c.text,
+        line: on ? '0' : '1px solid ' + c.line, shadow: on ? '0 8px 20px rgba(120,140,230,.18)' : 'none', pick: () => this.setState({ [key]: id }) };
+    });
+    const downSteps = steps([['none', 'No limit'], ['10M', '10 MB/s'], ['5M', '5 MB/s'], ['2M', '2 MB/s'], ['1M', '1 MB/s']], down, 'down');
+    const upSteps = steps([['none', 'No limit'], ['2M', '2 MB/s'], ['1M', '1 MB/s'], ['512K', '512 KB/s'], ['off', "Don't upload"]], up, 'up');
+    const limText = (v) => ({ none: 'no limit', '10M': '10 MB/s', '5M': '5 MB/s', '2M': '2 MB/s', '1M': '1 MB/s', '512K': '512 KB/s', off: 'off' }[v]);
+
+    const seatBase = [
+      { face: 'H', name: 'Host', bg: 'linear-gradient(160deg,#A79AF0,#6F62C4)', mic: I.mic, talk: false },
+      { face: 'M', name: 'Mai', bg: 'linear-gradient(160deg,#84D6AA,#4E9E7C)', mic: I.mic, talk: true },
+      { face: 'K', name: 'Ken', bg: 'linear-gradient(160deg,#8CC7EE,#5A8FBE)', mic: I.micOff, talk: false }
+    ];
+    const you = stage ? { face: 'Y', name: 'You', bg: cam ? 'linear-gradient(160deg,#F0A6C8,#C2779C)' : (dark ? '#1C1E2A' : '#D9D7E6'), mic: mic ? I.mic : I.micOff, talk: mic, you: true } : null;
+    const seats = [...seatBase, you || { face: '+', name: 'Free seat', empty: true }].map(x => ({
+      face: x.face, name: x.name, mic: x.empty ? I.hand : x.mic,
+      micBg: x.empty ? '#6B7280' : x.mic === I.micOff ? '#E58A8A' : '#6CC79B',
+      bg: x.empty ? 'transparent' : x.bg,
+      line: x.empty ? '2px dashed ' + (dark ? 'rgba(255,255,255,.28)' : 'rgba(13,15,26,.25)') : '2px solid ' + c.cardSolid,
+      ink: x.empty ? c.dim : '#fff', nameInk: x.empty ? c.dim : c.text,
+      ring: x.you ? GRAD : 'conic-gradient(#9BE3BE, #A9DCE8, #9BE3BE)',
+      ringOp: x.talk || x.you ? 1 : 0,
+      anim: x.talk ? 'tmspin 5s linear infinite' : 'none'
+    }));
+
+    // banners on the library hero
+    const SLIDES = [
+      { art: ART.tos, info: go('details', { film: 'tos', from: 'library' }), tag: 'CONTINUE · 58%', title: 'Tears of Steel', meta: 'Sci-fi · 2012 · 7 min left · ready on the PC', cta: 'Resume 05:58', icon: I.play, go: go('player'), tagBg: 'rgba(255,255,255,.16)', tagInk: '#fff', ctaBg: c.cta, ctaInk: c.ctaInk },
+      { art: ART.sintel, info: go('details', { film: 'sintel', from: 'library' }), tag: '● LIVE TONIGHT · 20:30', title: 'Movie night: Sintel', meta: 'Hosted on Living-room PC · 4 seats · 12 going', cta: 'Join the room', icon: I.live, go: go('live'), tagBg: 'rgba(238,123,140,.85)', tagInk: '#fff', ctaBg: 'linear-gradient(135deg,#F0A6C8,#EE9A9A)', ctaInk: '#1E1B33' },
+      { art: ART.spring, info: go('details', { film: 'spring', from: 'library' }), tag: 'NEW ON YOUR PC', title: 'Spring', meta: 'Animation · 2019 · 8 min · just finished downloading', cta: 'Play', icon: I.play, go: go('player'), tagBg: 'rgba(124,110,230,.75)', tagInk: '#fff', ctaBg: GRAD, ctaInk: '#1E1B33' }
+    ];
+    const si = (s.slide || 0) % SLIDES.length;
+    const slide = SLIDES[si];
+    const dots = SLIDES.map((x, i) => ({ w: i === si ? 18 : 6, bg: i === si ? c.text : c.track, cur: i === si ? 'true' : 'false', label: 'Banner ' + (i + 1) + ': ' + x.title, pick: () => { this.held = true; this.setState({ slide: i }); } }));
+
+    // settings
+    const flags = { nextEp: true, bgAudio: true, liveNote: true, doneNote: false, cellHd: false, ...(s.flags || {}) };
+    const flip = (k) => () => this.setState({ flags: { ...flags, [k]: !flags[k] } });
+    const LANGS = [['system', 'Same as phone', 'English'], ['en', 'English', 'English'], ['th', 'ไทย', 'Thai'], ['ja', '日本語', 'Japanese'], ['ko', '한국어', 'Korean'], ['zh', '简体中文', 'Chinese, Simplified'], ['zh_TW', '繁體中文', 'Chinese, Traditional'], ['vi', 'Tiếng Việt', 'Vietnamese'], ['id', 'Bahasa Indonesia', 'Indonesian']];
+    const lang = s.lang || 'system';
+    const langs = LANGS.map(([id, nat, en]) => ({ native: nat, en: id === 'system' ? 'English' : en, on: id === lang, bg: id === lang ? c.tile : 'transparent', pick: () => this.setState({ lang: id, screen: 'settings' }) }));
+    const langName = LANGS.find(l => l[0] === lang)[1];
+    const themes = [['system', 'System', I.auto], ['light', 'Light', I.sun], ['dark', 'Dark', I.moon]].map(([id, label, icon]) => {
+      const on = id === themePref;
+      return { label, icon, on, bg: on ? c.cardSolid : 'transparent', ink: on ? c.text : c.dim, shadow: on ? '0 2px 10px rgba(20,20,50,.14)' : 'none', pick: () => this.setState({ themePref: id }) };
+    });
+    const row = (o, i) => {
+      const tog = o.flag !== undefined;
+      const on = tog && flags[o.flag];
+      const red = o.tone === 'red';
+      return { label: o.label, sub: o.sub || '', hasSub: !!o.sub, icon: o.icon,
+        isToggle: tog, isValue: !tog, value: o.value || '', pressed: tog ? String(on) : 'false',
+        track: on ? 'linear-gradient(135deg,#9BE3BE,#6CCFC0)' : c.track, knob: on ? 19 : 3,
+        ink: red ? '#E0707A' : c.text, iconBg: red ? 'rgba(224,112,122,.14)' : c.tile, iconInk: red ? '#E0707A' : c.accentInk,
+        sep: i ? '1px solid ' + c.line : '0', go: tog ? flip(o.flag) : (o.go || (() => {})) };
+    };
+    const groups = [
+      ['PLAYBACK', [
+        { label: 'Default quality', icon: I.film, value: 'Auto' },
+        { label: 'On mobile data', sub: 'Keeps your data plan safe', icon: I.cell, value: 'Up to 480p' },
+        { label: 'Subtitles', icon: I.cc, value: 'Medium · auto' },
+        { label: 'Play the next episode', sub: 'Starts after a 5 s countdown', icon: I.next, flag: 'nextEp' },
+        { label: 'Keep sound with the screen off', icon: I.duck, flag: 'bgAudio' }
+      ]],
+      ['NOTIFICATIONS', [
+        { label: 'A live room starts', sub: 'Rooms on your paired PCs only', icon: I.live, flag: 'liveNote' },
+        { label: 'A video is ready to watch', icon: I.down, flag: 'doneNote' }
+      ]],
+      ['STORAGE & PRIVACY', [
+        { label: 'Clear picture cache', sub: 'Posters and thumbnails', icon: I.trash, value: '312 MB' },
+        { label: 'Privacy', sub: 'Nothing leaves your PC and phone', icon: I.shield, value: '' },
+        { label: 'Unpair this phone', icon: I.unlink, value: '', tone: 'red' }
+      ]],
+      ['ABOUT', [
+        { label: 'About TMSP Deck', sub: 'Version 1.0.0 (100) · up to date', icon: I.info, value: '', go: go('about') },
+        { label: 'Rate the app', icon: I.star, value: '' }
+      ]]
+    ].map(([title, rows]) => ({ title, rows: rows.map(row) }));
+    const upd = s.upd || 'ok';
+    const aboutRows = [['What\'s new', I.star, '1.0.0'], ['Open-source licenses', I.doc, ''], ['Privacy', I.shield, ''], ['Help & feedback', I.help, '']]
+      .map(([label, icon, value], i) => ({ label, icon, value, sep: i ? '1px solid ' + c.line : '0' }));
+    const bannerOne = (icon, iconBg, title, sub, action, extra) => ({ icon, iconBg, title, sub, action: action || '', hasAction: !!action, line: c.line, spin: 'none', ...(extra || {}) });
+    const banners = [
+      bannerOne(I.down, 'linear-gradient(135deg,#B8ACF5,#A9DCE8)', 'Update available', 'TMSP Deck 1.1 · what\'s new inside', 'Update'),
+      bannerOne(I.wifiOff, 'linear-gradient(135deg,#F3C27A,#EFA07A)', 'Living-room PC is offline', 'Trying again · keeps your place', '', { spin: 'none' }),
+      bannerOne(I.sync, 'linear-gradient(135deg,#A9DCE8,#9BE3BE)', 'Direct path lost', 'Switched to the relay · 480p for now', 'Details', { spin: 'tmspin 2.4s linear infinite' }),
+      bannerOne(I.check, 'linear-gradient(135deg,#9BE3BE,#6CCFC0)', 'Spring is ready', 'Downloaded on your PC · 8 min', 'Play'),
+      bannerOne(I.live, 'linear-gradient(135deg,#F0A6C8,#EE9A9A)', 'Movie night has started', 'Sintel · 12 watching · 1 seat free', 'Join'),
+      bannerOne(I.remote, 'linear-gradient(135deg,#B8ACF5,#F0A6C8)', 'You are now a Remote', 'The PC owner changed your role', 'OK')
+    ].map((b, i) => ({ ...b, delay: (i * 0.08).toFixed(2) + 's' }));
+
+    // film details
+    const LINES = {
+      tos: 'In a ruined Amsterdam, a team of scientists replays one memory again and again, hoping it can stop a war against machines.',
+      sintel: 'A young woman crosses a harsh land to find the baby dragon she raised, and learns what the search has cost her.',
+      bbb: 'A big, gentle rabbit is pushed too far by three forest bullies, and plans a very elaborate answer.',
+      cosmos: 'A sheep ready to give up meets a fast-talking salesman who offers him one new life after another.',
+      spring: 'A shepherd girl and her dog face the old spirits of the mountain to bring the season back.',
+      agent: 'Britain\'s most unlucky secret agent goes undercover in a barbershop that hides far more than haircuts.',
+      sprite: 'A weekend hike goes badly wrong when a group of friends upsets what lives in the forest.',
+      coffee: 'A sleepless student races through one long night on far too much coffee.',
+      ed: 'Two men wander a strange machine that never ends, and do not agree on what it is.',
+      charge: 'In a future that has run short of power, an old man guards the last charge he has left.',
+      camin: 'A llama in the mountains of Patagonia keeps trying to reach the grass on the other side of the road.',
+      wing: 'A cat with big dreams and a robot with spare parts build a rocket out of farm junk.'
+    };
+    const GENRE = { tos: 'Sci-fi', sintel: 'Fantasy', bbb: 'Comedy', cosmos: 'Drama', spring: 'Fantasy', agent: 'Action comedy', sprite: 'Horror comedy', coffee: 'Comedy', ed: 'Surreal', charge: 'Action', camin: 'Comedy · series', wing: 'Comedy' };
+    const fid = s.film || 'tos';
+    const fRow = ALL.find(r => r[0] === fid) || ALL[0];
+    const [, fTitle, fKind, , fPct] = fRow;
+    const [fYear, fMin, fGb] = MORE[fid];
+    const fOff = fKind === 'paused' || !!paused[fid];
+    const RESUME = { tos: [58, '05:58', '7 min left'], cosmos: [30, '03:36', '8 min left'], camin: [72, 'Ep 2 · 05:02', '1 min left in Ep 2'] }[fid];
+    const watched = RESUME ? RESUME[0] : 0;
+    const fk = kinds[fOff ? 'paused' : fKind];
+    const film = {
+      title: fTitle, art: ART[fid], line: LINES[fid],
+      meta: fYear + ' · ' + (fid === 'camin' ? '3 episodes · 7 min' : fMin + ' min') + ' · ' + GENRE[fid],
+      tag: fOff ? 'PAUSED ON THE PC' : fKind === 'loading' ? 'DOWNLOADING · ' + fPct + '%' : 'READY TO WATCH', dot: fk.dot,
+      tagBg: 'rgba(10,12,20,.45)', tagInk: '#fff',
+      chips: [fGb > 3 ? '4K' : '1080p', fGb > 3 ? 'HDR10' : 'SDR', fid === 'tos' || fid === 'sintel' ? '5.1' : 'Stereo', 'CC', 'CC BY'],
+      hasProgress: watched > 0, watched, watchedText: RESUME ? watched + '% · ' + RESUME[2] : '',
+      cta: fOff ? 'Watch anyway' : RESUME ? 'Resume ' + RESUME[1] : fKind === 'loading' ? 'Play while it downloads' : 'Play',
+      ctaBg: fOff ? 'linear-gradient(135deg,#F3C27A,#EFA07A)' : GRAD, ctaInk: '#1E1B33',
+      play: fOff ? go('paused', { back: 'details' }) : go('player'),
+      state: fOff ? 'Paused · ' + fPct + '%' : fKind === 'loading' ? 'Downloading ' + fPct + '%' : 'All here · sharing', ink: fk.ink, bar: fk.bar,
+      pieces: fPct >= 100 ? [{ l: 0, w: 100 }] : [{ l: 0, w: fPct }, { l: fPct + 6, w: 3 }, { l: 97, w: 3 }],
+      stats: [{ k: 'Size', v: fGb.toFixed(1) + ' GB' }, { k: 'Peers', v: fOff ? '0' : fKind === 'loading' ? '24' : '18' }, { k: fKind === 'loading' && !fOff ? '↓ now' : '↑ now', v: fOff ? '—' : fKind === 'loading' ? '3.1 MB/s' : '1.2 MB/s' }],
+      canControl: remote, readOnly: !remote,
+      btnLabel: fOff ? 'Start on the PC' : 'Stop on the PC', btnIcon: fOff ? I.play : I.pause,
+      btnBg: fOff ? 'linear-gradient(135deg,#F3C27A,#EFA07A)' : c.tile, btnInk: fOff ? '#1E1B33' : c.text, btnLine: fOff ? '0' : '1px solid ' + c.line,
+      toggle: () => this.setState({ paused: { ...paused, [fid]: !fOff } }),
+      facts: [[I.film, 'Video', fGb > 3 ? '3840×1716 · HEVC 10-bit' : '1920×800 · H.264'], [I.audio, 'Audio', (fid === 'tos' || fid === 'sintel' ? '5.1 · ' : 'Stereo · ') + 'English'], [I.cc, 'Subtitles', '11 languages'], [I.clock, 'Added', MORE[fid][3] < 3 ? 'This week' : 'Nov 2026']]
+        .map(([icon, k, v], i) => ({ icon, k, v, sep: i ? '1px solid ' + c.line : '0' })),
+      more: ALL.filter(r => r[0] !== fid).slice(0, 6).map(r => ({ title: r[1], art: ART[r[0]], uid: 'more-' + r[0], open: go('details', { film: r[0], from: s.from || 'library' }) })),
+      credit: '© Blender Foundation · released under Creative Commons Attribution 4.0. Shared from your PC; nothing here comes from the internet.',
+      back: go(s.from || 'library')
+    };
+
+    // phones paired with this PC
+    const DEV = [
+      { id: 'me', name: 'This iPhone', model: 'iPhone 15 Pro', os: 'iOS 18.2', apple: true, ver: '1.0.0 (100)', on: true, role: remote ? 'remote' : 'viewer', you: true,
+        status: 'Watching Tears of Steel · 720p', link: 'Direct · 18 ms', paired: '3 Dec 2026', seen: 'Now' },
+      { id: 'pixel', name: "Mai's Pixel", model: 'Pixel 8', os: 'Android 15', ver: '1.0.0 (100)', on: true, role: 'viewer',
+        status: 'Watching Sintel · 480p', link: 'Relay · 64 ms', paired: '4 Dec 2026', seen: 'Now' },
+      { id: 'ipad', name: 'Living-room iPad', model: 'iPad Air (M2)', os: 'iPadOS 18.1', apple: true, tablet: true, ver: '1.0.0 (100)', on: true, role: 'remote',
+        status: 'Online · idle', link: 'Same Wi-Fi · 3 ms', paired: '1 Dec 2026', seen: 'Now' },
+      { id: 'galaxy', name: "Ken's Galaxy", model: 'Galaxy S24', os: 'Android 14', ver: '0.9.4 (94)', old: true, on: false, role: 'viewer',
+        status: 'Last seen 2 h ago', link: 'Last: Direct', paired: '28 Nov 2026', seen: 'Today 14:12' },
+      { id: 'office', name: 'Office iPhone', model: 'iPhone 13', os: 'iOS 17.6', apple: true, ver: '1.0.0 (100)', on: false, role: 'viewer',
+        status: 'Last seen yesterday 22:10', link: 'Last: Relay', paired: '30 Nov 2026', seen: 'Yesterday 22:10' }
+    ];
+    const devTab = s.devTab || 'all';
+    const openDev = s.openDev === undefined ? 'me' : s.openDev;
+    const visible = remote ? DEV : DEV.filter(d => d.you);
+    const nOn = DEV.filter(d => d.on).length;
+    const ph = {
+      total: DEV.length, on: nOn, off: DEV.length - nOn,
+      ios: DEV.filter(d => d.apple).length, android: DEV.filter(d => !d.apple).length,
+      watching: DEV.filter(d => d.status.startsWith('Watching')).length + ' phones',
+      hasOld: remote && DEV.some(d => d.old), oldText: "Ken's Galaxy runs an old TMSP Deck (0.9.4).", oldBg: dark ? 'rgba(243,194,122,.08)' : 'rgba(243,194,122,.14)',
+      tabs: [['all', 'All', DEV.length], ['on', 'Online', nOn], ['off', 'Offline', DEV.length - nOn]].map(([id, label, n]) => {
+        const on = id === devTab;
+        return { label, n, on, bg: on ? c.cardSolid : 'transparent', ink: on ? c.text : c.dim, shadow: on ? '0 2px 8px rgba(20,20,50,.12)' : 'none', pick: () => this.setState({ devTab: id }) };
+      }),
+      rows: visible.filter(d => devTab === 'all' || (devTab === 'on' ? d.on : !d.on)).map(d => ({
+        name: d.name, model: d.model, os: d.os, you: !!d.you, status: d.status,
+        statusInk: d.on ? (d.status.startsWith('Watching') ? c.accentInk : c.green) : c.dim,
+        icon: d.tablet ? I.tablet : I.phone,
+        tile: d.apple ? 'linear-gradient(135deg,#B8ACF5,#A9DCE8)' : 'linear-gradient(135deg,#9BE3BE,#6CCFC0)',
+        dot: d.on ? '#7FD6A8' : (dark ? '#4A4D5E' : '#C4C2D2'), op: d.on ? 1 : 0.78,
+        line: d.you ? c.accentInk : c.line,
+        role: d.role === 'remote' ? 'Remote' : 'Viewer', roleIcon: d.role === 'remote' ? I.remote : I.eye,
+        ver: (d.old ? '⚠ ' : '') + 'Deck ' + d.ver.split(' ')[0], verInk: d.old ? c.amber : c.dim,
+        open: openDev === d.id,
+        toggle: () => this.setState({ openDev: openDev === d.id ? '' : d.id }),
+        facts: [['TMSP Deck', d.ver + (d.old ? ' · update' : '')], ['System', (d.apple ? '' : '') + d.os], ['Model', d.model], ['Connection', d.link], ['Paired', d.paired], ['Last seen', d.seen]].map(([k, v]) => ({ k, v }))
+      })),
+      hidden: !remote, hiddenText: (DEV.length - 1) + ' other phones · ' + (nOn - 1) + ' online'
+    };
+
+    const hearts = (s.hearts || []).slice(-8).map((n) => ({ x: (n * 13) % 22 - 10, fill: ['#F2788C', '#F0A6C8', '#F5B48F', '#B8ACF5'][n % 4] }));
+    const toast = s.toast || '';
+    const dialFrac = allPaused ? 0.02 : 0.62;
+    return {
+      c, I, grad: GRAD, logoSrc: LOGO_SRC, qrPath: QR,
+      isPair: scr === 'pair',
+      isLib: base === 'library' && scr !== 'all' && scr !== 'details' && !(scr === 'paused' && s.back), isAll: scr === 'all' || (scr === 'paused' && s.back === 'all'), isDetails: scr === 'details' || (scr === 'paused' && s.back === 'details'), isPhones: scr === 'phones', film, ph, goPhones: go('phones'),
+      allRows, views, isGrid: view === 'grid' && shown.length > 0, isList: view === 'list' && shown.length > 0, allEmpty: shown.length === 0, showDisk: shown.length > 0 && !ql,
+      allCount: shown.length === ALL.length ? ALL.length + ' videos' : shown.length + ' of ' + ALL.length + ' videos',
+      q, hasQ: !!q, onQ: (e) => this.setState({ q: e.target.value }), clearQ: () => this.setState({ q: '' }),
+      sortName: { recent: 'Recent', az: 'A–Z', size: 'Size' }[sort], nextSort: () => this.setState({ sort: { recent: 'az', az: 'size', size: 'recent' }[sort] }),
+      goAll: go('all'), isRemote: base === 'remote', isPeers: scr === 'peers',
+      isPlayer: base === 'player', isLive: base === 'live' || scr === 'stage',
+      sheetOpen: scr === 'paused' || scr === 'quality' || scr === 'limits' || scr === 'lang',
+      isLang: scr === 'lang', isSettings: base === 'settings' && scr !== 'about' && scr !== 'phones', isAbout: scr === 'about', isBanners: scr === 'banners',
+      isPausedSheet: scr === 'paused', isQuality: scr === 'quality', isLimits: scr === 'limits',
+      showTabs: (base === 'library' || base === 'remote' || base === 'settings') && scr !== 'details' && !(scr === 'paused' && s.back === 'details'),
+      barInk: (dark || ['pair', 'library', 'peers', 'live', 'stage', 'paused', 'player', 'quality', 'details'].includes(scr)) ? '#fff' : c.text,
+      homeBar: dark || scr === 'pair' ? 'rgba(255,255,255,.6)' : 'rgba(13,15,26,.7)',
+      heroInk: c.text,
+      slide, dots, langs, langName, themes, groups, aboutRows, banners,
+      goSettings: go('settings'), goLang: go('lang'), goPair: go('pair'),
+      checkUpdates: () => { this.setState({ upd: 'checking' }); clearTimeout(this.updT); this.updT = setTimeout(() => this.setState({ upd: 'ok' }), 1400); },
+      updText: upd === 'checking' ? 'Checking…' : 'Up to date', updIcon: upd === 'checking' ? I.sync : I.check, updSpin: upd === 'checking' ? 'tmspin 1s linear infinite' : 'none',
+      updBg: dark ? 'rgba(155,227,190,.14)' : 'rgba(47,138,94,.1)', updInk: c.green,
+      hero: { art: ART.tos }, liveArt: ART.sintel, peersArt: ART.sintel, bbbArt: ART.bbb,
+      roleName: remote ? 'Remote' : 'Viewer', roleIcon: remote ? I.remote : I.eye,
+      libRows, contRows, filters, libCount: 12,
+      goLive: go('live'), goPlayer: go('player'), goLib: go('library'), goQuality: go('quality'),
+      goRemote: go('remote'), goLimits: go('limits'),
+      closeSheet: s.back && scr === 'paused' ? go(s.back) : go(base),
+      scanDone: go('library', { toast: 'Paired with Living-room PC · you are a Viewer' }),
+      toastOn: !!toast, toast,
+      tabs,
+      remoteRows, allPaused,
+      togglePauseAll: () => this.setState({ allPaused: !allPaused }),
+      pauseAllLabel: allPaused ? 'Start everything' : 'Stop everything',
+      pauseAllBg: allPaused ? 'linear-gradient(135deg,#F3C27A,#EFA07A)' : 'linear-gradient(135deg,#7FD6A8,#6CCFC0)',
+      pauseAllShadow: allPaused ? '0 10px 26px rgba(230,150,110,.22)' : '0 10px 26px rgba(110,200,170,.22)',
+      pauseAllIcon: allPaused ? I.play : I.pause,
+      onlineBg: allPaused ? (dark ? 'rgba(251,191,36,.08)' : 'rgba(251,191,36,.12)') : c.glass,
+      onlineLine: allPaused ? 'rgba(251,191,36,.5)' : c.line,
+      onlineDim: allPaused ? 0.4 : 1,
+      dialDash: Math.round(292 * dialFrac) + ' 390',
+      downNow: allPaused ? '0.0' : '3.1', upNow: allPaused || up === 'off' ? '0.0' : '2.1',
+      limitsLine: '↓ ' + limText(down) + ' · ↑ ' + limText(up),
+      swarmIdle: SW.idle, swarmGet: SW.get, swarmSend: SW.send, swarmDots: SW.dots,
+      peerStats: [{ k: 'Peers', v: '24' }, { k: 'Seeds', v: '9' }, { k: '↓ MB/s', v: '3.1' }, { k: '↑ KB/s', v: '640' }],
+      pieces: [{ l: 0, w: 42 }, { l: 47, w: 3 }, { l: 58, w: 2 }, { l: 97, w: 3 }],
+      peerRows: [
+        { badge: 'JP', client: 'P2P Stream Play 1.19', addr: '203.0.113.24 · direct', have: 'whole copy', rate: '↓ 1.2 MB/s', rateInk: c.accentInk, tile: 'linear-gradient(135deg,#A79AF0,#8FA8EE)' },
+        { badge: 'DE', client: 'qBittorrent 5.0', addr: '198.51.100.7 · uTP', have: 'whole copy', rate: '↓ 840 KB/s', rateInk: c.accentInk, tile: 'linear-gradient(135deg,#8DB2EE,#6F93D9)' },
+        { badge: 'WEB', client: 'Web seed', addr: 'files.example.org', have: 'whole file', rate: '↓ 610 KB/s', rateInk: c.accentInk, tile: 'linear-gradient(135deg,#7CCFC2,#5FB3A8)' },
+        { badge: 'TH', client: 'P2P Stream Play 1.18', addr: '192.0.2.88 · LAN', have: '61%', rate: '↑ 420 KB/s', rateInk: c.green, tile: 'linear-gradient(135deg,#A79AF0,#8FA8EE)' },
+        { badge: 'KR', client: 'BiglyBT 3.6', addr: '198.51.100.140', have: '47%', rate: '↓ 310 KB/s', rateInk: c.accentInk, tile: 'linear-gradient(135deg,#8DB2EE,#6F93D9)' },
+        { badge: 'FR', client: 'Deluge 2.1', addr: '203.0.113.77', have: '88%', rate: '↑ 150 KB/s', rateInk: c.green, tile: 'linear-gradient(135deg,#B8ACF5,#9488D6)' },
+        { badge: 'US', client: 'P2P Stream Play 1.19', addr: '192.0.2.31', have: '3%', rate: 'idle', rateInk: c.dim, tile: 'linear-gradient(135deg,#A79AF0,#8FA8EE)' },
+        { badge: 'BR', client: 'Transmission 4.0', addr: '203.0.113.150', have: '12%', rate: '↑ 220 KB/s', rateInk: c.green, tile: 'linear-gradient(135deg,#EE9A9A,#D97C7C)' }
+      ],
+      qualityChip: qChip, qualityRate: qRate, qualities, routes,
+      chips: ['Sci-fi', '2012', '12 min', 'Stereo', 'CC BY'],
+      playIcon: playing ? I.pause : I.play, playLabel: playing ? 'Pause' : 'Play',
+      togglePlay: () => this.setState({ playing: !playing }),
+      buffered: [{ l: 0, w: 63 }, { l: 70, w: 5 }, { l: 96, w: 4 }],
+      nextRows: [
+        { title: 'Sintel', status: 'Downloading 42% · watch now', ink: c.accentInk, art: ART.sintel, uid: 'next-sintel' },
+        { title: 'Big Buck Bunny', status: 'Paused on the PC', ink: c.amber, art: ART.bbb, uid: 'next-bbb' },
+        { title: 'Spring', status: 'Ready', ink: c.green, art: ART.spring, uid: 'next-spring' }
+      ],
+      downSteps, upSteps,
+      seats, hearts,
+      onStage: stage, inAudience: !stage, handUp: hand && !stage,
+      handBg: hand ? 'linear-gradient(135deg,#F3C27A,#EFA07A)' : c.glass, handInk: hand ? '#1E1B33' : c.text,
+      handLine: hand ? '0' : '1px solid ' + c.line, handShadow: hand ? '0 8px 22px rgba(230,150,110,.22)' : 'none',
+      toggleHand: () => this.setState({ hand: !hand }),
+      acceptSeat: () => this.setState({ screen: 'stage', hand: false, onStage: true }),
+      leaveStage: () => this.setState({ screen: 'live', onStage: false }),
+      micOn: mic, camOn: cam,
+      micBg: mic ? c.tile : '#E58A8A', micInk: mic ? c.text : '#fff', micIcon: mic ? I.mic : I.micOff,
+      camBg: cam ? c.tile : '#E58A8A', camInk: cam ? c.text : '#fff', camIcon: cam ? I.cam : I.camOff,
+      toggleMic: () => this.setState({ mic: !mic }), toggleCam: () => this.setState({ cam: !cam }),
+      chat,
+      draft: s.draft || '',
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      send: () => { const t = (s.draft || '').trim(); if (t) this.setState({ draft: '', chat: [...chat.slice(-3), { i: 'Y', name: 'You', text: t, tone: '#A78BFA' }] }); },
+      react: () => { const h = s.hearts || []; this.setState({ hearts: [...h, h.length + 1] }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

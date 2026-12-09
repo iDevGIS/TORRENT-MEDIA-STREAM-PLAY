@@ -1,0 +1,405 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-09T12:00:00Z"
+ },
+ "title": "TMSP Deck — Mobile UX/UI (Phase 1)",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Pair.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "03a Pair · scan the QR on your PC (tap the code)",
+   "is_interactive": true
+  },
+  "PairDark.dc.html": {
+   "x": 0,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "03a Pair · scan the QR on your PC (tap the code) · dark",
+   "is_interactive": true
+  },
+  "Library.dc.html": {
+   "x": 480,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "03b Library · Viewer · banner carousel (continue / live tonight / new), continue, on this PC",
+   "is_interactive": true
+  },
+  "LibraryDark.dc.html": {
+   "x": 480,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "03b Library · Viewer · banner carousel (continue / live tonight / new), continue, on this PC · dark",
+   "is_interactive": true
+  },
+  "All.dc.html": {
+   "x": 960,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "03d See all · every video on the PC: grid / list, search, filter, sort",
+   "is_interactive": true
+  },
+  "AllDark.dc.html": {
+   "x": 960,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "03d See all · every video on the PC: grid / list, search, filter, sort · dark",
+   "is_interactive": true
+  },
+  "Details.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "03e Film details · play / resume, what the PC has, file, more",
+   "is_interactive": true
+  },
+  "DetailsDark.dc.html": {
+   "x": 1440,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "03e Film details · play / resume, what the PC has, file, more · dark",
+   "is_interactive": true
+  },
+  "Paused.dc.html": {
+   "x": 1920,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "03c Open a video that is paused on the PC",
+   "is_interactive": true
+  },
+  "PausedDark.dc.html": {
+   "x": 1920,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "03c Open a video that is paused on the PC · dark",
+   "is_interactive": true
+  },
+  "Player.dc.html": {
+   "x": 2480,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "04a Player · watch while the PC downloads",
+   "is_interactive": true
+  },
+  "PlayerDark.dc.html": {
+   "x": 2480,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "04a Player · watch while the PC downloads · dark",
+   "is_interactive": true
+  },
+  "Quality.dc.html": {
+   "x": 2960,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "04b Quality (ABR) and route",
+   "is_interactive": true
+  },
+  "QualityDark.dc.html": {
+   "x": 2960,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "04b Quality (ABR) and route · dark",
+   "is_interactive": true
+  },
+  "Remote.dc.html": {
+   "x": 3520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "05a Remote · Online card, stop/start, every video",
+   "is_interactive": true
+  },
+  "RemoteDark.dc.html": {
+   "x": 3520,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "05a Remote · Online card, stop/start, every video · dark",
+   "is_interactive": true
+  },
+  "Peers.dc.html": {
+   "x": 4000,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "05b Remote · one video's peers, live",
+   "is_interactive": true
+  },
+  "PeersDark.dc.html": {
+   "x": 4000,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "05b Remote · one video's peers, live · dark",
+   "is_interactive": true
+  },
+  "Limits.dc.html": {
+   "x": 4480,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "05c Remote · speed limits on the PC",
+   "is_interactive": true
+  },
+  "LimitsDark.dc.html": {
+   "x": 4480,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "05c Remote · speed limits on the PC · dark",
+   "is_interactive": true
+  },
+  "Live.dc.html": {
+   "x": 5040,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "06a Live room · audience: chat, heart, raise hand",
+   "is_interactive": true
+  },
+  "LiveDark.dc.html": {
+   "x": 5040,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "06a Live room · audience: chat, heart, raise hand · dark",
+   "is_interactive": true
+  },
+  "Stage.dc.html": {
+   "x": 5520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "06b Live room · on stage: mic, camera, leave",
+   "is_interactive": true
+  },
+  "StageDark.dc.html": {
+   "x": 5520,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "06b Live room · on stage: mic, camera, leave · dark",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "07a Settings · PC + role, theme, language, playback, notifications, privacy",
+   "is_interactive": true
+  },
+  "SettingsDark.dc.html": {
+   "x": 6080,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "07a Settings · PC + role, theme, language, playback, notifications, privacy · dark",
+   "is_interactive": true
+  },
+  "Language.dc.html": {
+   "x": 6560,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "07b Language · the desktop app's languages",
+   "is_interactive": true
+  },
+  "LanguageDark.dc.html": {
+   "x": 6560,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "07b Language · the desktop app's languages · dark",
+   "is_interactive": true
+  },
+  "About.dc.html": {
+   "x": 7040,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "07c About · version, updates, the PC's version, licenses",
+   "is_interactive": true
+  },
+  "AboutDark.dc.html": {
+   "x": 7040,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "07c About · version, updates, the PC's version, licenses · dark",
+   "is_interactive": true
+  },
+  "Phones.dc.html": {
+   "x": 7520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "07d Phones on this PC · Remote: every phone, online / offline, OS, model, Deck build",
+   "is_interactive": true
+  },
+  "PhonesDark.dc.html": {
+   "x": 7520,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "07d Phones on this PC · Remote: every phone, online / offline, OS, model, Deck build · dark",
+   "is_interactive": true
+  },
+  "PhonesViewer.dc.html": {
+   "x": 8000,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "07e Phones on this PC · what a Viewer sees (its own phone only)",
+   "is_interactive": true
+  },
+  "PhonesViewerDark.dc.html": {
+   "x": 8000,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "07e Phones on this PC · what a Viewer sees (its own phone only) · dark",
+   "is_interactive": true
+  },
+  "Banners.dc.html": {
+   "x": 8480,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "08 In-app banners · update, offline, relay, ready, live, role",
+   "is_interactive": true
+  },
+  "BannersDark.dc.html": {
+   "x": 8480,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "08 In-app banners · update, offline, relay, ready, live, role · dark",
+   "is_interactive": true
+  },
+  "Phone.dc.html": {
+   "x": 0,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Component · Phone (Tweaks: theme, screen, role)",
+   "is_interactive": true
+  },
+  "Poster.dc.html": {
+   "x": 480,
+   "y": 2408,
+   "w": 200,
+   "h": 300,
+   "title": "Component · Poster artwork (drawn per film)"
+  }
+ },
+ "order": [
+  "Pair.dc.html",
+  "PairDark.dc.html",
+  "Library.dc.html",
+  "LibraryDark.dc.html",
+  "All.dc.html",
+  "AllDark.dc.html",
+  "Details.dc.html",
+  "DetailsDark.dc.html",
+  "Paused.dc.html",
+  "PausedDark.dc.html",
+  "Player.dc.html",
+  "PlayerDark.dc.html",
+  "Quality.dc.html",
+  "QualityDark.dc.html",
+  "Remote.dc.html",
+  "RemoteDark.dc.html",
+  "Peers.dc.html",
+  "PeersDark.dc.html",
+  "Limits.dc.html",
+  "LimitsDark.dc.html",
+  "Live.dc.html",
+  "LiveDark.dc.html",
+  "Stage.dc.html",
+  "StageDark.dc.html",
+  "Settings.dc.html",
+  "SettingsDark.dc.html",
+  "Language.dc.html",
+  "LanguageDark.dc.html",
+  "About.dc.html",
+  "AboutDark.dc.html",
+  "Phones.dc.html",
+  "PhonesDark.dc.html",
+  "PhonesViewer.dc.html",
+  "PhonesViewerDark.dc.html",
+  "Banners.dc.html",
+  "BannersDark.dc.html",
+  "Phone.dc.html",
+  "Poster.dc.html"
+ ],
+ "designSystems": [],
+ "notes": {
+  "rowC": {
+   "x": 0,
+   "y": 2158,
+   "text": "Component",
+   "kind": "title1",
+   "maxW": 1200
+  },
+  "rowL": {
+   "x": 0,
+   "y": -250,
+   "text": "LIGHT — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)",
+   "kind": "title1",
+   "maxW": 8870
+  },
+  "rowD": {
+   "x": 0,
+   "y": 954,
+   "text": "DARK — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)",
+   "kind": "title1",
+   "maxW": 8870
+  },
+  "assume": {
+   "x": -560,
+   "y": 0,
+   "w": 460,
+   "size": "m",
+   "fill": "blue",
+   "text": "Draft 1 — assumptions\n\n• One app for iOS + Android, 390×844 shown. It watches, controls and broadcasts the library that is already on your own PC: no search, no way to fetch torrents\n• Pairing as in the other Decks: scan the QR on the PC (Phones ▸ Pair a phone) or a one-time link (5 min). Relay for signaling only; LAN → direct P2P → TURN\n• Roles are set and changed only on the PC. New phones join as Viewer. A Remote can't change anyone's role, its own included\n• Viewer: watch only, the PC's state is read-only. It may open a video paused on the PC: only the parts played download, then it pauses again (pause-all and a full disk still win)\n• Remote adds the Remote tab: the desktop's Online card, stop/start per video, live peers, the PC's speed limits\n• Watch = HLS with ABR (Auto/1080/720/480/audio), made on the PC only around the playhead; never stored on our servers\n• Live room: 4 stage seats (camera, voice, chat) + everyone else watches; raised hands go to the host on the PC; the film gets quieter while someone talks\n• Titles are Blender open movies (CC BY); peers use documentation addresses (203.0.113.x etc.)"
+  },
+  "play": {
+   "x": -560,
+   "y": 1204,
+   "w": 460,
+   "size": "m",
+   "fill": "green",
+   "text": "Play — what works (every board is the same prototype)\n\n• 03a: tap the code or Paste pairing link → Library with a \"Paired\" toast\n• 03b: the hero banner turns every 5 s (dots are tappable): Resume → player, Join the room → live · LIVE card → room · the big card → player · Big Buck Bunny (paused on the PC) → 03c sheet → Watch anyway → player · tabs\n• 03d: See all (from 03b) · Grid / List · type to search (empty state when nothing matches) · sort cycles Recent → A–Z → Size · chips filter\n• 03e: tap any poster (or ⓘ on the banner) → details · Play / Resume / Watch anyway · Remote gets Stop/Start on the PC · More on your PC → another film · back\n• 07d: Settings → Phones on this PC · All / Online / Offline · tap a phone to open its build, OS, model, connection · a Viewer sees only its own phone (07e)\n• 04: play/pause · the quality chip → sheet, pick a quality (the chip and rate follow) · ⌄ back\n• 05a: big button stops/starts everything (amber + pulsing ring, numbers dimmed) · each video's round button · Limits → 05c, steps are tappable · a row → 05b peers\n• 06a: type and send, ♥, Raise → \"Try: host says yes\" → on stage (06b) · mic / camera toggle · Leave stage\n• 07a: System / Light / Dark switches the whole prototype · toggles flip · Language → 07b, pick one (the row shows it) · About → 07c, Check for updates\n\nStill static: value rows in Settings, PC switcher (▾), seek, flip camera"
+  },
+  "todo": {
+   "x": -1080,
+   "y": 0,
+   "w": 460,
+   "size": "m",
+   "fill": "yellow",
+   "text": "Next boards (desktop side, on the P2P Stream Play canvas)\n\n✓ 01 Phones: done, board 07 Phones on the desktop canvas (list, roles, pair, unpair)\n✓ 02 Go live: done, board 08 Go live on the desktop canvas (setup, on air, end)\n• 07 Partners (later): PCs in one home, load, who has which video"
+  }
+ }
+}

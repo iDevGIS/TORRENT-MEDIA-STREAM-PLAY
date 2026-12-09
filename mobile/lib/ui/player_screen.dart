@@ -1,0 +1,1048 @@
+// Watching a video from the PC (design 04a). `play` answers with a URL on the PC's LAN address (a random one-time
+// path); the PC rushes the pieces the player asks for, so the video plays while it downloads. libmpv (media_kit)
+// plays MKV, HEVC and the rest on both Android and iOS. The phone's own watch position goes back to the PC every
+// 10 s and when it leaves. Above: the picture with its controls (tap to show or hide; ⤢ for full screen); below:
+// the title, how it gets here, Up next (the next episodes of a series, else other videos) and more from the PC.
+import 'dart:async';
+import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:media_kit/media_kit.dart';
+import 'package:media_kit_video/media_kit_video.dart';
+
+import '../deck/deck.dart';
+import '../deck/playback.dart';
+import '../deck/spectrum.dart';
+import 'cards.dart';
+import 'details_screen.dart';
+import 'kit.dart';
+
+class PlayerScreen extends StatefulWidget {
+  const PlayerScreen({super.key, required this.deck, required this.id, this.episode = -1, this.fromStart = false, this.start = true});
+  final Deck deck;
+  final String id;
+  final int episode;
+  final bool fromStart;
+
+  /// false: an album opened from the library: its page shows, and nothing plays until a track or Play is tapped.
+  final bool start;
+
+  @override
+  State<PlayerScreen> createState() => _PlayerScreenState();
+}
+
+class _PlayerScreenState extends State<PlayerScreen> {
+  late final player = Player();
+  late final controller = VideoController(player);
+  late final spectrum = Spectrum(player);
+  String phase = 'asking'; // idle | asking | waiting | playing | error
+  String error = '';
+  int episode = -1;
+  late String id = widget.id;
+  bool fromStart = false;
+  List<Map<String, dynamic>> eps = const [];
+  Timer? _save;
+  Timer? _hide;
+  int _tries = 0;
+  bool controls = true;
+  bool full = false;
+  bool _seeking = false;
+  double _seekTo = 0;
+  Duration pos = Duration.zero, dur = Duration.zero, buf = Duration.zero;
+  bool playing = false, buffering = false;
+  int height = 0;
+  final _subs = <StreamSubscription<Object?>>[];
+
+  Deck get deck => widget.deck;
+
+  @override
+  void initState() {
+    super.initState();
+    episode = widget.episode;
+    fromStart = widget.fromStart;
+    _subs.addAll([
+      player.stream.position.listen((p) {
+        if (p.inMilliseconds ~/ 250 != pos.inMilliseconds ~/ 250) setState(() => pos = p);
+      }),
+      player.stream.duration.listen((d) {
+        setState(() => dur = d);
+        _nowPlaying();
+      }),
+      player.stream.buffer.listen((b) => setState(() => buf = b)),
+      player.stream.playing.listen((p) {
+        setState(() => playing = p);
+        _arm();
+      }),
+      player.stream.buffering.listen((b) => setState(() => buffering = b)),
+      player.stream.height.listen((h) => setState(() => height = h ?? 0)),
+      player.stream.completed.listen((c) {
+        if (c) _ended();
+      }),
+    ]);
+    if (widget.start) {
+      _start();
+    } else {
+      phase = 'idle';
+      _loadEpisodes();
+    }
+  }
+
+  /// The next or the previous episode (or track), from the notification, the lock screen or a headset.
+  void _step(int by) {
+    if (!mounted) return;
+    final i = eps.indexWhere((e) => e['index'] == episode);
+    if (i < 0 || i + by < 0 || i + by >= eps.length) {
+      if (by < 0) player.seek(Duration.zero);
+      return;
+    }
+    _switch(id, (eps[i + by]['index'] as num).toInt());
+  }
+
+  /// Tell the system what plays (its notification and lock screen): an album track's title and artist, else the video.
+  void _nowPlaying() {
+    if (!mounted) return;
+    final v = deck.video(id) ?? const <String, dynamic>{};
+    final ep = eps.where((e) => e['index'] == episode).firstOrNull;
+    final track = v['music'] == true && ep != null && ((ep['title'] as String?) ?? '').isNotEmpty;
+    Playback.it?.show(
+      id: '$id:$episode',
+      title: track ? ep['title'] as String : ep != null && eps.length > 1 ? '${titleOf(v)} · ${ep['no']}' : titleOf(v),
+      artist: track ? ep['artist'] as String? ?? '' : deck.pcName,
+      album: titleOf(v),
+      cover: coverOf(deck, v),
+      length: dur,
+    );
+  }
+
+  Future<void> _loadEpisodes() async {
+    final r = await deck.paged('video', 'list', {'id': id});
+    if (mounted && r.ok) setState(() => eps = ((r.r['list'] as List?) ?? const []).cast<Map<String, dynamic>>());
+    _nowPlaying();
+  }
+
+  Future<void> _start() async {
+    Playback.it?.attach(player, next: () => _step(1), previous: () => _step(-1));
+    setState(() => phase = 'asking');
+    unawaited(_loadEpisodes());
+    final r = await deck.cmd('play', {'id': id, if (episode >= 0) 'episode': episode});
+    if (!mounted) return;
+    if (!r.ok) {
+      if (r.err == 'not_ready' && _tries++ < 6) {
+        // the PC is still getting the start and the end of the file from peers
+        setState(() => phase = 'waiting');
+        Timer(const Duration(seconds: 2), () {
+          if (mounted) _start();
+        });
+        return;
+      }
+      setState(() {
+        phase = 'error';
+        error = errorText(r.err ?? '');
+      });
+      return;
+    }
+    episode = (r.r['episode'] as int?) ?? episode;
+    final resume = (r.r['resume'] as num?)?.toDouble() ?? 0;
+    await player.open(Media(r.r['url'] as String), play: true);
+    _nowPlaying();
+    if (deck.video(id)?['music'] == true) spectrum.load(deck.bandsUrl('$id:$episode'), onMissing: _loadEpisodes);
+    if (resume > 5 && deck.resumePlayback && !fromStart) {
+      // seek once the file is open
+      late StreamSubscription<Duration> sub;
+      sub = player.stream.duration.listen((d) {
+        if (d > Duration.zero) {
+          player.seek(Duration(milliseconds: (resume * 1000).round()));
+          sub.cancel();
+        }
+      });
+    }
+    setState(() => phase = 'playing');
+    _save?.cancel();
+    _save = Timer.periodic(const Duration(seconds: 10), (_) => _report());
+  }
+
+  Future<void> _report() async {
+    final p = player.state.position.inMilliseconds / 1000;
+    final d = player.state.duration.inMilliseconds / 1000;
+    if (d <= 0) return;
+    await deck.cmd('position', {'id': id, if (episode >= 0) 'episode': episode, 'position': p, 'duration': d});
+  }
+
+  /// Another episode or video in this same player.
+  Future<void> _switch(String newId, int newEpisode) async {
+    await _report();
+    await player.stop();
+    spectrum.stop();
+    setState(() {
+      id = newId;
+      episode = newEpisode;
+      fromStart = false;
+      _tries = 0;
+      pos = dur = buf = Duration.zero;
+      if (newId != widget.id) eps = const [];
+    });
+    await _start();
+  }
+
+  void _ended() {
+    unawaited(_report());
+    if (!deck.autoNext) return;
+    final i = eps.indexWhere((e) => e['index'] == episode);
+    if (i >= 0 && i + 1 < eps.length) _switch(id, (eps[i + 1]['index'] as num).toInt());
+  }
+
+  /// Hide the controls 3 s after the last touch while playing.
+  void _arm() {
+    _hide?.cancel();
+    if (!playing) return;
+    _hide = Timer(const Duration(seconds: 3), () {
+      if (mounted && playing && !_seeking) setState(() => controls = false);
+    });
+  }
+
+  void _poke() {
+    setState(() => controls = true);
+    _arm();
+  }
+
+  Future<void> _full(bool on) async {
+    setState(() => full = on);
+    if (on) {
+      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+      await SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
+    } else {
+      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+      await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+      await SystemChrome.setPreferredOrientations([]);
+    }
+  }
+
+  @override
+  void dispose() {
+    _save?.cancel();
+    _hide?.cancel();
+    for (final s in _subs) {
+      s.cancel();
+    }
+    final p = player.state.position.inMilliseconds / 1000;
+    final d = player.state.duration.inMilliseconds / 1000;
+    if (d > 0) deck.cmd('position', {'id': id, if (episode >= 0) 'episode': episode, 'position': p, 'duration': d});
+    if (phase != 'idle') deck.cmd('stop', {'id': id}); // the PC closes the stream (and pauses the video again if it was)
+    Playback.it?.detach(player);
+    spectrum.dispose();
+    player.dispose();
+    if (full) {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+      SystemChrome.setPreferredOrientations([]);
+    }
+    super.dispose();
+  }
+
+  String get _quality => height >= 2000 ? '4K' : height > 0 ? '${height}p' : 'Original';
+
+  Widget _stage({required bool fullScreen}) {
+    final total = dur.inMilliseconds / 1000;
+    final now = _seeking ? _seekTo : pos.inMilliseconds / 1000;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => controls ? setState(() => controls = false) : _poke(),
+      onDoubleTapDown: (d) {
+        final w = context.size?.width ?? 1;
+        player.seek(pos + Duration(seconds: d.localPosition.dx < w / 2 ? -10 : 10));
+        _poke();
+      },
+      child: ColoredBox(
+        color: Colors.black,
+        child: Stack(fit: StackFit.expand, children: [
+          // an album has no picture: its art stays on the stage while the sound plays
+          if (deck.video(id)?['music'] == true) Poster(id: id, cover: coverOf(deck, deck.video(id)!), music: true),
+          if (phase == 'playing')
+            Video(
+                controller: controller,
+                controls: NoVideoControls,
+                // play on with the screen off or in another app (Playback keeps the service up): media_kit pauses by default
+                pauseUponEnteringBackgroundMode: false,
+                fill: deck.video(id)?['music'] == true ? Colors.transparent : Colors.black)
+          else if (deck.video(id)?['music'] != true)
+            Opacity(opacity: .55, child: Poster(id: id, cover: coverOf(deck, deck.video(id) ?? const {}))),
+          if (phase != 'playing' || buffering)
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  if (phase != 'error') const SizedBox(width: 30, height: 30, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white)),
+                  if (phase != 'playing') ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      phase == 'error'
+                          ? error
+                          : phase == 'waiting'
+                              ? 'Getting the start of the video from peers…'
+                              : 'Asking ${deck.pcName}…',
+                      textAlign: TextAlign.center,
+                      style: tx(13, w: 600, color: Colors.white, height: 1.4),
+                    ),
+                  ],
+                  if (phase == 'error') ...[
+                    const SizedBox(height: 12),
+                    Btn('Try again', kind: 'grad', height: 38, size: 13, onTap: () {
+                      _tries = 0;
+                      _start();
+                    }),
+                  ],
+                ]),
+              ),
+            ),
+          IgnorePointer(
+            ignoring: !controls,
+            child: AnimatedOpacity(
+              opacity: controls || phase != 'playing' ? 1 : 0,
+              duration: const Duration(milliseconds: 220),
+              child: Stack(fit: StackFit.expand, children: [
+                const DecoratedBox(
+                    decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Color(0x8C000000), Colors.transparent, Colors.transparent, Color(0xBF000000)],
+                            stops: [0, .3, .58, 1]))),
+                Positioned(
+                  left: 8,
+                  top: 6,
+                  child: Tap(
+                    onTap: () => fullScreen ? _full(false) : Navigator.of(context).pop(),
+                    label: fullScreen ? 'Leave full screen' : 'Back',
+                    child: const SizedBox(width: 44, height: 44, child: Center(child: Ico('chevD', size: 22, color: Colors.white, stroke: 2.2))),
+                  ),
+                ),
+                Positioned(
+                  right: 12,
+                  top: 12,
+                  child: Pill(_quality, icon: 'tune', bg: const Color(0x59000000), border: const Color(0x33FFFFFF), ink: Colors.white, height: 30, size: 12, w: 800),
+                ),
+                if (phase == 'playing')
+                  Center(
+                    child: SizedBox(
+                      width: 224,
+                      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        Tap(
+                            onTap: () {
+                              player.seek(pos - const Duration(seconds: 10));
+                              _poke();
+                            },
+                            label: 'Back 10 seconds',
+                            child: const SizedBox(width: 48, height: 48, child: Center(child: Ico('back10', size: 26, color: Colors.white)))),
+                        Tap(
+                          onTap: () {
+                            player.playOrPause();
+                            _poke();
+                          },
+                          label: playing ? 'Pause' : 'Play',
+                          child: Container(
+                            width: 64,
+                            height: 64,
+                            decoration: BoxDecoration(
+                                color: const Color(0x29FFFFFF), shape: BoxShape.circle, border: Border.all(color: const Color(0x40FFFFFF))),
+                            child: Center(child: Ico(playing ? 'pause' : 'play', size: 26, color: Colors.white)),
+                          ),
+                        ),
+                        Tap(
+                            onTap: () {
+                              player.seek(pos + const Duration(seconds: 10));
+                              _poke();
+                            },
+                            label: 'Forward 10 seconds',
+                            child: const SizedBox(width: 48, height: 48, child: Center(child: Ico('fwd10', size: 26, color: Colors.white)))),
+                      ]),
+                    ),
+                  ),
+                if (phase == 'playing')
+                  Positioned(
+                    left: 14,
+                    right: 6,
+                    bottom: fullScreen ? 18 : 6,
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                      Expanded(
+                        child: Column(mainAxisSize: MainAxisSize.min, children: [
+                          _Scrub(
+                            value: total > 0 ? now / total : 0,
+                            buffered: total > 0 ? buf.inMilliseconds / 1000 / total : 0,
+                            onStart: (f) => setState(() {
+                              _seeking = true;
+                              _seekTo = f * total;
+                            }),
+                            onMove: (f) => setState(() => _seekTo = f * total),
+                            onEnd: (f) {
+                              player.seek(Duration(milliseconds: (f * total * 1000).round()));
+                              setState(() => _seeking = false);
+                              _arm();
+                            },
+                          ),
+                          const SizedBox(height: 4),
+                          Row(children: [
+                            Text(clock(now), style: mono(11.5, color: const Color(0xE6FFFFFF))),
+                            const Spacer(),
+                            Text(clock(total), style: mono(11.5, color: const Color(0xE6FFFFFF))),
+                          ]),
+                        ]),
+                      ),
+                      Tap(
+                          onTap: () => _full(!fullScreen),
+                          label: fullScreen ? 'Leave full screen' : 'Full screen',
+                          child: const SizedBox(width: 38, height: 38, child: Center(child: Ico('full', size: 18, color: Colors.white)))),
+                    ]),
+                  ),
+              ]),
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  /// An album: no picture to show, so a compact head (the track's cover, its title, the controls) stays put and the
+  /// album's tracks scroll under it; a tap on one plays it.
+  Widget _musicPage(BuildContext context, Map<String, dynamic> v, Map<String, dynamic>? ep, String title, String sub) {
+    final t = Tok.of(context);
+    final top = MediaQuery.paddingOf(context).top;
+    final total = dur.inMilliseconds / 1000;
+    final now = _seeking ? _seekTo : pos.inMilliseconds / 1000;
+    final cover = ep != null && ep['art'] == true ? trackCoverOf(deck, id, ep) : coverOf(deck, v);
+    final i = eps.indexWhere((e) => e['index'] == episode);
+    Widget round(String icon, String label, VoidCallback? onTap, {double size = 44, double iconSize = 22}) => Tap(
+        onTap: onTap,
+        label: label,
+        child: SizedBox(
+            width: size, height: size, child: Center(child: Ico(icon, size: iconSize, color: onTap == null ? t.dim.withValues(alpha: .4) : t.text))));
+    return Scaffold(
+      body: Stack(children: [
+        const Positioned.fill(child: Aurora()),
+        Column(children: [
+          Stack(children: [
+            Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: top + 400,
+                child: FadeHero(height: top + 400, fadeFrom: .45, child: Poster(id: id, cover: cover, music: true, blur: 10))),
+            Padding(
+              padding: EdgeInsets.fromLTRB(16, top + 4, 16, 0),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Row(children: [
+                  RoundBtn('chevD', overPicture: true, label: 'Back', onTap: () => Navigator.of(context).pop()),
+                  const Spacer(),
+                  // the album on the PC (size, peers; a Remote stops or starts it there)
+                  RoundBtn('info', overPicture: true, label: 'Details',
+                      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DetailsScreen(deck: deck, id: id)))),
+                  const SizedBox(width: 8),
+                  Pill(phase == 'idle' ? 'On ${deck.pcName}' : phase == 'playing' ? (buffering ? 'Loading…' : 'Original') : phase == 'error' ? 'Problem' : 'Asking the PC…',
+                      icon: 'audio', bg: const Color(0x59000000), border: const Color(0x33FFFFFF), ink: Colors.white, height: 30, size: 12, w: 700),
+                ]),
+                const SizedBox(height: 10),
+                Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                  Container(
+                    width: 104,
+                    height: 104,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: const Color(0x2EFFFFFF)),
+                      boxShadow: const [BoxShadow(color: Color(0x59000000), blurRadius: 24, offset: Offset(0, 10))],
+                    ),
+                    child: Poster(id: id, cover: cover, music: true, radius: 15),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      if (ep != null) Text('Track ${ep['no']} of ${eps.length}', style: tx(10.5, w: 800, color: t.accentInk)),
+                      const SizedBox(height: 4),
+                      Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: sora(16, color: t.text, height: 1.15)),
+                      const SizedBox(height: 4),
+                      Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: tx(11, color: t.dim, height: 1.3)),
+                      if (ep?['sound'] is Map) ...[const SizedBox(height: 8), _SoundTags((ep!['sound'] as Map).cast<String, dynamic>())],
+                    ]),
+                  ),
+                ]),
+                const SizedBox(height: 14),
+                if (phase == 'error')
+                  Row(children: [
+                    Expanded(child: Text(error, style: tx(12.5, w: 600, color: t.text))),
+                    Btn('Try again', kind: 'grad', height: 34, size: 12.5, onTap: () {
+                      _tries = 0;
+                      _start();
+                    }),
+                  ])
+                else
+                  // the sound's spectrum behind the line and the buttons
+                  Stack(children: [
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: ListenableBuilder(
+                          listenable: spectrum,
+                          builder: (_, _) => CustomPaint(painter: _SpectrumPainter(spectrum.levels, playing)),
+                        ),
+                      ),
+                    ),
+                    Column(children: [
+                  _Scrub(
+                    value: total > 0 ? now / total : 0,
+                    buffered: total > 0 ? buf.inMilliseconds / 1000 / total : 0,
+                    onStart: (f) => setState(() {
+                      _seeking = true;
+                      _seekTo = f * total;
+                    }),
+                    onMove: (f) => setState(() => _seekTo = f * total),
+                    onEnd: (f) {
+                      player.seek(Duration(milliseconds: (f * total * 1000).round()));
+                      setState(() => _seeking = false);
+                    },
+                  ),
+                  Row(children: [
+                    Text(clock(now), style: mono(11, color: t.dim)),
+                    const Spacer(),
+                    Text(clock(total), style: mono(11, color: t.dim)),
+                  ]),
+                  const SizedBox(height: 2),
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                    round('prev', 'Previous track', i > 0 ? () => _step(-1) : null),
+                    round('back10', 'Back 10 seconds', phase == 'playing' ? () => player.seek(pos - const Duration(seconds: 10)) : null),
+                    Tap(
+                      onTap: phase == 'idle' ? _start : phase == 'playing' ? player.playOrPause : null,
+                      label: playing ? 'Pause' : 'Play',
+                      child: Container(
+                        width: 60,
+                        height: 60,
+                        decoration: const BoxDecoration(gradient: kGrad, shape: BoxShape.circle,
+                            boxShadow: [BoxShadow(color: Color(0x40788CE6), blurRadius: 18, offset: Offset(0, 6))]),
+                        child: Center(
+                            child: phase == 'idle' || (phase == 'playing' && !buffering)
+                                ? Ico(playing ? 'pause' : 'play', size: 24, color: kInk)
+                                : const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: kInk))),
+                      ),
+                    ),
+                    round('fwd10', 'Forward 10 seconds', phase == 'playing' ? () => player.seek(pos + const Duration(seconds: 10)) : null),
+                    round('next', 'Next track', i >= 0 && i + 1 < eps.length ? () => _step(1) : null),
+                  ]),
+                    ]),
+                  ]),
+                const SizedBox(height: 12),
+                Row(children: [
+                  Text('Tracks', style: sora(16, color: t.text)),
+                  const Spacer(),
+                  _RouteMini(deck: deck),
+                ]),
+                const SizedBox(height: 6),
+              ]),
+            ),
+          ]),
+          Expanded(
+            child: ShaderMask(
+              shaderCallback: (r) => const LinearGradient(
+                  begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Colors.black], stops: [0, .03])
+                  .createShader(r),
+              blendMode: BlendMode.dstIn,
+              child: ListView.builder(
+                padding: const EdgeInsets.fromLTRB(12, 6, 12, 40),
+                itemCount: eps.length,
+                itemBuilder: (_, k) => _TrackRow(
+                  deck: deck,
+                  id: id,
+                  e: eps[k],
+                  album: titleOf(v),
+                  now: eps[k]['index'] == episode,
+                  playing: playing,
+                  onTap: () => eps[k]['index'] == episode && phase == 'playing'
+                      ? player.playOrPause()
+                      : _switch(id, (eps[k]['index'] as num).toInt()),
+                ),
+              ),
+            ),
+          ),
+        ]),
+      ]),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (full) {
+      // Back leaves full screen first, not the video
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (popped, _) {
+          if (!popped) _full(false);
+        },
+        child: Scaffold(backgroundColor: Colors.black, body: _stage(fullScreen: true)),
+      );
+    }
+    final t = Tok.of(context);
+    final top = MediaQuery.paddingOf(context).top;
+    final width = MediaQuery.sizeOf(context).width;
+    return ListenableBuilder(
+      listenable: deck,
+      builder: (context, _) {
+        final v = deck.video(id) ?? const <String, dynamic>{};
+        final ep = eps.where((e) => e['index'] == episode).firstOrNull;
+        final music = v['music'] == true;
+        final track = music && ep != null && ((ep['title'] as String?) ?? '').isNotEmpty;
+        // an album track: its own title, then the artist and the album; else the video (and the episode's number)
+        final title = track ? ep['title'] as String : ep != null && eps.length > 1 ? '${titleOf(v)} · ${ep['no']}' : titleOf(v);
+        final sub = track ? [ep['artist'] as String? ?? '', titleOf(v)].where((s) => s.isNotEmpty).join(' · ') : ep?['name'] as String? ?? '';
+        final i = eps.indexWhere((e) => e['index'] == episode);
+        final nextEps = i >= 0 ? eps.skip(i + 1).take(6).toList() : const <Map<String, dynamic>>[];
+        final nextVideos = deck.videos.where((o) => o['id'] != id && o['state'] == 'ready').take(6).toList();
+        if (music) return _musicPage(context, v, ep, title, sub);
+        return Scaffold(
+          body: Stack(children: [
+            // the picture's colours behind the page
+            Positioned(
+              left: -60,
+              right: -60,
+              top: -40,
+              height: 520,
+              child: Opacity(
+                opacity: t.ambient,
+                child: ImageFiltered(
+                  imageFilter: ImageFilter.blur(sigmaX: 50, sigmaY: 50),
+                  child: Poster(id: id, cover: coverOf(deck, v), music: v['music'] == true),
+                ),
+              ),
+            ),
+            ListView(padding: EdgeInsets.zero, children: [
+              Container(height: top, color: Colors.black),
+              SizedBox(height: width * 9 / 16, child: _stage(fullScreen: false)),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(title, style: sora(22, color: t.text, height: 1.1)),
+                  if (ep != null && (eps.length > 1 || track)) ...[
+                    const SizedBox(height: 3),
+                    Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(12, color: t.dim)),
+                  ],
+                  const SizedBox(height: 10),
+                  Wrap(spacing: 6, runSpacing: 6, children: [
+                    for (final c in chipsOf(v)) Pill(c, height: 22, size: 10.5, ink: t.dim, bg: t.glass, border: t.line),
+                  ]),
+                  const SizedBox(height: 12),
+                  _RouteCard(deck: deck, quality: _quality),
+                ]),
+              ),
+              if (nextEps.isNotEmpty || nextVideos.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                SectionHead('Up next', trailing: nextEps.isNotEmpty ? (music ? 'tracks on the PC' : 'episodes on the PC') : 'ready on the PC', pad: 20),
+                const SizedBox(height: 10),
+                TileRow(gap: 10, pad: 20, children: [
+                  if (nextEps.isNotEmpty)
+                    for (final e in nextEps)
+                      _NextTile(
+                        deck: deck,
+                        id: id,
+                        cover: coverOf(deck, v), music: v['music'] == true,
+                        title: epName(e),
+                        status: ((e['progress'] as num?) ?? 0) >= 1 ? 'Ready' : '${(((e['progress'] as num?) ?? 0) * 100).floor()}% on the PC',
+                        ready: ((e['progress'] as num?) ?? 0) >= 1,
+                        onTap: () => _switch(id, (e['index'] as num).toInt()),
+                      )
+                  else
+                    for (final o in nextVideos)
+                      _NextTile(
+                        deck: deck,
+                        id: o['id'] as String,
+                        cover: coverOf(deck, o),
+                        title: titleOf(o),
+                        status: VState.of(context, o).label,
+                        ready: true,
+                        onTap: () => _switch(o['id'] as String, -1),
+                      ),
+                ]),
+              ],
+              const SizedBox(height: 40),
+            ]),
+          ]),
+        );
+      },
+    );
+  }
+}
+
+/// One row of the album on the player: its cover, title and artist; the one playing is lit, a tap plays another.
+class _TrackRow extends StatelessWidget {
+  const _TrackRow({required this.deck, required this.id, required this.e, required this.album, required this.now, required this.playing, required this.onTap});
+  final Deck deck;
+  final String id, album;
+  final Map<String, dynamic> e;
+  final bool now, playing;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    final p = ((e['progress'] as num?) ?? 0).toDouble();
+    final title = ((e['title'] as String?) ?? '').isNotEmpty ? e['title'] as String : e['name'] as String? ?? '';
+    final artist = (e['artist'] as String?) ?? '';
+    return Tap(
+      onTap: onTap,
+      label: title,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 4),
+        padding: const EdgeInsets.fromLTRB(8, 7, 10, 7),
+        decoration: BoxDecoration(
+          color: now ? t.tile : Colors.transparent,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: now ? t.line : Colors.transparent),
+        ),
+        child: Row(children: [
+          SizedBox(
+            width: 44,
+            height: 44,
+            child: Stack(fit: StackFit.expand, children: [
+              Poster(id: id, cover: trackCoverOf(deck, id, e), music: true, radius: 9),
+              if (now)
+                DecoratedBox(
+                  decoration: BoxDecoration(color: const Color(0x47000000), borderRadius: BorderRadius.circular(9)),
+                  child: Center(child: playing ? const _NowBars() : const Ico('play', size: 16, color: Color(0xD9FFFFFF))),
+                ),
+            ]),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(13.5, w: 700, color: now ? t.accentInk : t.text)),
+              const SizedBox(height: 2),
+              Text(artist.isNotEmpty ? artist : album, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11.5, color: t.dim)),
+            ]),
+          ),
+          const SizedBox(width: 8),
+          if (p < 1)
+            Text('${(p * 100).floor()}%', style: mono(11, color: t.dim))
+          else
+            Text('${e['no']}', style: mono(11, color: t.dim)),
+        ]),
+      ),
+    );
+  }
+}
+
+/// What the sound is, as small tags under the track's title: codec, bit rate, rate, depth, channels; lossless and
+/// hi-res ones get a lit tag first.
+class _SoundTags extends StatelessWidget {
+  const _SoundTags(this.s);
+  final Map<String, dynamic> s;
+
+  @override
+  Widget build(BuildContext context) {
+    final codec = (s['codec'] as String? ?? '').toUpperCase();
+    final rate = (s['rate'] as num?)?.toInt() ?? 0, bits = (s['bits'] as num?)?.toInt() ?? 0;
+    final ch = (s['channels'] as num?)?.toInt() ?? 0, kbps = (s['bitrate'] as num?)?.toInt() ?? 0;
+    final lossless = const {'FLAC', 'WAV', 'ALAC', 'APE', 'AIFF', 'WV', 'DSF', 'DFF'}.contains(codec);
+    final hiRes = lossless && (bits > 16 || rate > 48000);
+    String khz(int r) => r % 1000 == 0 ? '${r ~/ 1000} kHz' : '${(r / 1000).toStringAsFixed(1)} kHz';
+    final tags = [
+      if (codec.isNotEmpty) codec,
+      if (kbps > 0) '$kbps kb/s',
+      if (rate > 0) khz(rate),
+      if (bits > 0) '$bits-bit',
+      if (ch == 1) 'Mono' else if (ch == 2) 'Stereo' else if (ch > 2) '$ch ch',
+    ];
+    Widget tag(String text, {bool lit = false}) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+          decoration: BoxDecoration(
+            gradient: lit ? kGrad : null,
+            color: lit ? null : const Color(0x33000000),
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: lit ? const Color(0x40FFFFFF) : const Color(0x26FFFFFF)),
+          ),
+          child: Text(text, style: mono(9.5, w: lit ? 800 : 600, color: lit ? kInk : const Color(0xD9FFFFFF))),
+        );
+    return Wrap(spacing: 4, runSpacing: 4, children: [
+      if (hiRes) tag('Hi-Res', lit: true) else if (lossless) tag('Lossless', lit: true),
+      for (final s in tags) tag(s),
+    ]);
+  }
+}
+
+/// Three bars that bounce on the playing track's cover.
+class _NowBars extends StatefulWidget {
+  const _NowBars();
+
+  @override
+  State<_NowBars> createState() => _NowBarsState();
+}
+
+class _NowBarsState extends State<_NowBars> with SingleTickerProviderStateMixin {
+  late final a = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))..repeat();
+
+  @override
+  void dispose() {
+    a.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: 16,
+        height: 14,
+        child: AnimatedBuilder(animation: a, builder: (_, _) => CustomPaint(painter: _NowBarsPainter(a.value))),
+      );
+}
+
+class _NowBarsPainter extends CustomPainter {
+  _NowBarsPainter(this.t);
+  final double t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = const Color(0xD9FFFFFF)
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < 3; i++) {
+      final h = .3 + .7 * (.5 + .5 * math.sin((t + i * .29) * 2 * math.pi * (i == 1 ? 2 : 1)));
+      final x = 2.5 + i * 5.5;
+      canvas.drawLine(Offset(x, size.height - 1.5), Offset(x, size.height - 1.5 - (size.height - 3) * h), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_NowBarsPainter old) => old.t != t;
+}
+
+/// The spectrum: 16 bands mirrored from the middle (bass in the centre), soft bars in the brand's colours that rise
+/// from the bottom of the controls; dimmer while paused.
+class _SpectrumPainter extends CustomPainter {
+  _SpectrumPainter(this.levels, this.playing);
+  final List<double> levels;
+  final bool playing;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final n = levels.length;
+    final bars = n * 2;
+    final gap = 3.0;
+    final w = (size.width - gap * (bars - 1)) / bars;
+    final shader = const LinearGradient(begin: Alignment.bottomCenter, end: Alignment.topCenter,
+            colors: [Color(0x009B8CF2), Color(0x669B8CF2), Color(0x808FD6E3)], stops: [0, .45, 1])
+        .createShader(Offset.zero & size);
+    final paint = Paint()..shader = shader;
+    final a = playing ? 1.0 : .45;
+    for (var k = 0; k < bars; k++) {
+      final band = k < n ? n - 1 - k : k - n; // bass in the middle, treble at the edges
+      final h = math.max(2.0, levels[band] * a * size.height * .95);
+      final x = k * (w + gap);
+      canvas.drawRRect(
+          RRect.fromRectAndCorners(Rect.fromLTWH(x, size.height - h, w, h), topLeft: Radius.circular(w / 2), topRight: Radius.circular(w / 2)),
+          paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SpectrumPainter old) => true;
+}
+
+/// The progress line: played (the gradient), buffered (light), and a knob you drag.
+class _Scrub extends StatelessWidget {
+  const _Scrub({required this.value, required this.buffered, required this.onStart, required this.onMove, required this.onEnd});
+  final double value, buffered;
+  final ValueChanged<double> onStart, onMove, onEnd;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
+        final w = c.maxWidth;
+        double f(Offset o) => (o.dx / w).clamp(0.0, 1.0);
+        final v = value.clamp(0.0, 1.0);
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onHorizontalDragStart: (d) => onStart(f(d.localPosition)),
+          onHorizontalDragUpdate: (d) => onMove(f(d.localPosition)),
+          onHorizontalDragEnd: (_) => onEnd(v),
+          onTapUp: (d) => onEnd(f(d.localPosition)),
+          child: SizedBox(
+            height: 22,
+            child: Stack(alignment: Alignment.centerLeft, clipBehavior: Clip.none, children: [
+              Container(height: 4, decoration: BoxDecoration(color: const Color(0x38FFFFFF), borderRadius: BorderRadius.circular(2))),
+              FractionallySizedBox(
+                  widthFactor: buffered.clamp(0.0, 1.0),
+                  child: Container(height: 4, decoration: BoxDecoration(color: const Color(0x6BFFFFFF), borderRadius: BorderRadius.circular(2)))),
+              FractionallySizedBox(
+                  widthFactor: v,
+                  child: Container(height: 4, decoration: BoxDecoration(gradient: kGrad, borderRadius: BorderRadius.circular(2)))),
+              Positioned(
+                left: v * w - 7,
+                child: Container(
+                  width: 14,
+                  height: 14,
+                  decoration: const BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle, boxShadow: [BoxShadow(color: Color(0x409B8CF2), spreadRadius: 5)]),
+                ),
+              ),
+            ]),
+          ),
+        );
+      });
+}
+
+/// How the video gets here: the PC, a moving line, this phone; on your Wi-Fi, how long a ping takes.
+class _RouteCard extends StatefulWidget {
+  const _RouteCard({required this.deck, required this.quality});
+  final Deck deck;
+  final String quality;
+
+  @override
+  State<_RouteCard> createState() => _RouteCardState();
+}
+
+class _RouteCardState extends State<_RouteCard> with SingleTickerProviderStateMixin {
+  late final a = AnimationController(vsync: this, duration: const Duration(milliseconds: 600))..repeat();
+
+  @override
+  void dispose() {
+    a.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    final ms = widget.deck.rtt?.inMilliseconds;
+    return Glass(
+      radius: 20,
+      shadow: true,
+      padding: const EdgeInsets.all(12),
+      child: Column(children: [
+        Row(children: [
+          Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(gradient: kGrad, borderRadius: BorderRadius.circular(12)),
+              child: const Center(child: Ico('pc', size: 20, color: kInk))),
+          Expanded(
+            child: SizedBox(
+              height: 20,
+              child: AnimatedBuilder(animation: a, builder: (_, _) => CustomPaint(painter: _Flow(a.value, t.track, t.accentInk))),
+            ),
+          ),
+          Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(color: t.tile, borderRadius: BorderRadius.circular(12)),
+              child: Center(child: Ico('phone', size: 20, color: t.text))),
+        ]),
+        const SizedBox(height: 8),
+        Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Direct from your PC', style: tx(13, w: 700, color: t.text)),
+              Text('On your Wi-Fi${ms == null ? '' : ' · $ms ms'}', style: tx(11, color: t.dim)),
+            ]),
+          ),
+          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Text(widget.quality, style: sora(16, color: t.text)),
+            Text('Original file', style: tx(11, w: 700, color: t.dim)),
+          ]),
+        ]),
+      ]),
+    );
+  }
+}
+
+/// The route card made small, for the album's head: the PC, the moving line, this phone, and how it gets here.
+class _RouteMini extends StatefulWidget {
+  const _RouteMini({required this.deck});
+  final Deck deck;
+
+  @override
+  State<_RouteMini> createState() => _RouteMiniState();
+}
+
+class _RouteMiniState extends State<_RouteMini> with SingleTickerProviderStateMixin {
+  late final a = AnimationController(vsync: this, duration: const Duration(milliseconds: 600))..repeat();
+
+  @override
+  void dispose() {
+    a.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    final ms = widget.deck.rtt?.inMilliseconds;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(6, 5, 10, 5),
+      decoration: BoxDecoration(color: t.glass, borderRadius: BorderRadius.circular(14), border: Border.all(color: t.line)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(gradient: kGrad, borderRadius: BorderRadius.circular(8)),
+            child: const Center(child: Ico('pc', size: 13, color: kInk))),
+        SizedBox(
+            width: 44,
+            height: 12,
+            child: AnimatedBuilder(animation: a, builder: (_, _) => CustomPaint(painter: _Flow(a.value, t.track, t.accentInk, thin: true)))),
+        Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(color: t.tile, borderRadius: BorderRadius.circular(8)),
+            child: Center(child: Ico('phone', size: 13, color: t.text))),
+        const SizedBox(width: 8),
+        Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          Text('Direct${ms == null ? '' : ' · $ms ms'}', style: tx(11, w: 700, color: t.text, height: 1.15)),
+          Text('Wi-Fi · original', style: tx(9.5, color: t.dim, height: 1.15)),
+        ]),
+      ]),
+    );
+  }
+}
+
+class _Flow extends CustomPainter {
+  _Flow(this.t, this.track, this.ink, {this.thin = false});
+  final double t;
+  final Color track, ink;
+  final bool thin;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final y = size.height / 2;
+    final p = Paint()
+      ..strokeWidth = thin ? 2 : 3
+      ..strokeCap = StrokeCap.round;
+    final pad = thin ? 4.0 : 6.0, step = thin ? 8.0 : 12.0, dash = thin ? 3.0 : 4.0;
+    canvas.drawLine(Offset(pad, y), Offset(size.width - pad, y), p..color = track);
+    p.color = ink;
+    for (var x = pad + step * t; x < size.width - pad - 2; x += step) {
+      canvas.drawLine(Offset(x, y), Offset(x + dash, y), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Flow o) => o.t != t;
+}
+
+class _NextTile extends StatelessWidget {
+  const _NextTile(
+      {required this.deck, required this.id, required this.cover, required this.title, required this.status, required this.ready, required this.onTap, this.music = false});
+  final Deck deck;
+  final String id, cover, title, status;
+  final bool ready, music;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    return Tap(
+      onTap: onTap,
+      label: title,
+      child: SizedBox(
+        width: 120,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(width: 120, height: 68, child: Poster(id: id, cover: cover, music: music, radius: 11)),
+          const SizedBox(height: 5),
+          Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(12, w: 700, color: t.text)),
+          Text(status, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(10.5, w: 600, color: ready ? t.green : t.accentInk)),
+        ]),
+      ),
+    );
+  }
+}

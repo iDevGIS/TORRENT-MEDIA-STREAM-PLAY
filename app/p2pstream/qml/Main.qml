@@ -92,11 +92,12 @@ ApplicationWindow {
     // Menus become windows of their own while it is on (else they open hidden under the video); a dialog as a window
     // gets a system title bar, so while one is open the player leaves HDR mode instead (PlayerPage, nativeOutput)
     readonly property int popupKind: playerLoader.item ? playerLoader.item.popupKind : Popup.Item
-    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible || peersOpen
+    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible || peersOpen || phonesOpen
 
     // Peers: a page of its own over the library or the player (the player keeps playing under it). Opened from the
     // sidebar's Online card (every video) and the details dialog's Peers tile (that video).
     property bool peersOpen: false
+    property bool phonesOpen: false                   // TMSP Deck's Phones page (sidebar), over everything like Peers
     property string peersLesson: ""
     property string peerView: "graph"                 // graph | list, kept for the session
     property var peerGraphCfg: ({})                  // what was changed from PeerGraph.defaults
@@ -112,7 +113,7 @@ ApplicationWindow {
         objectName: "sidebar"
         anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
         width: implicitWidth
-        visible: !win.peersOpen && (!win.inPlayer || (backend.playerSidebar && !win.isFull && !win.pipMode))
+        visible: !win.peersOpen && !win.phonesOpen && (!win.inPlayer || (backend.playerSidebar && !win.isFull && !win.pipMode))
         popupKind: win.popupKind
         current: !win.inPlayer
         filter: library.filter
@@ -124,6 +125,10 @@ ApplicationWindow {
         onOpenUpdates: updateDialog.showUpdates()
         onOpenAbout: aboutDialog.show()
         onOpenPeers: win.openPeers("")
+        onOpenPhones: (pair) => {
+            win.phonesOpen = true
+            if (pair) Qt.callLater(() => { if (phonesLoader.item) phonesLoader.item.openPair() })
+        }
         onOpenTorrentFile: fileDialog.open()
         errorText: (code) => library.errorText(code)
     }
@@ -131,7 +136,7 @@ ApplicationWindow {
     LibraryPage {
         id: library
         anchors { top: parent.top; bottom: parent.bottom; left: sidebar.right; right: parent.right }
-        visible: backend.page === "library" && !win.peersOpen
+        visible: backend.page === "library" && !win.peersOpen && !win.phonesOpen
     }
 
     // Storage: drive, folder and space limit (sidebar card, or the player when the limit is reached)
@@ -183,6 +188,18 @@ ApplicationWindow {
         }
     }
 
+    Loader {
+        id: phonesLoader
+        anchors.fill: parent
+        z: 5
+        active: win.phonesOpen
+        sourceComponent: PhonesPage {
+            objectName: "phonesPage"
+            appWindow: win
+            onBack: win.phonesOpen = false
+        }
+    }
+
     FileDialog {
         id: fileDialog
         title: qsTr("Open a .torrent file")
@@ -197,7 +214,7 @@ ApplicationWindow {
     DropArea {
         id: drop
         anchors.fill: parent
-        enabled: backend.page === "library" && !win.peersOpen
+        enabled: backend.page === "library" && !win.peersOpen && !win.phonesOpen
         keys: ["text/uri-list", "text/plain"]
         onDropped: (ev) => {
             let src = ""

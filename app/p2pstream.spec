@@ -28,7 +28,7 @@ a = Analysis(
     binaries=binaries,
     datas=datas,
     # cast/: pyatv and pychromecast import their protocol modules by name
-    hiddenimports=["p2pstream.mpvitem", "PySide6.QtSvg", "PySide6.QtQuickControls2", "PySide6.QtOpenGL"]
+    hiddenimports=["p2pstream.mpvitem", "websockets.asyncio.server", "segno", "PySide6.QtSvg", "PySide6.QtQuickControls2", "PySide6.QtOpenGL"]
     + collect_submodules("pyatv") + collect_submodules("pychromecast")
     # smtc.py: the Windows media controls (WinRT)
     + (["winrt.runtime", "winrt.system", "winrt.windows.foundation", "winrt.windows.media",

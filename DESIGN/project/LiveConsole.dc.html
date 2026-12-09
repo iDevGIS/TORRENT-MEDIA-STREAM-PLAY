@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Go live · the Live room console on the PC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+.btn{cursor:pointer;transition:filter .14s,transform .14s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+@keyframes lvfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes lvpop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes lvpulse{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.4);opacity:0}}
+@keyframes lvspin{to{transform:rotate(360deg)}}
+@keyframes lvbar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, 'Noto Sans Thai', sans-serif">
+  <dc-import name="WindowBar" theme="{{theme}}" os="windows" lang="en" label="TORRENT-MEDIA-STREAM-PLAY" hint-size="1280px,40px"></dc-import>
+
+  <!-- header -->
+  <div style="height: 64px; flex-shrink: 0; background: {{c.side}}; border-bottom: 1px solid {{c.line}}; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-sizing: border-box">
+    <a class="btn" href="{{backHref}}" style="height: 36px; padding: 0 15px 0 5px; border-radius: 18px; border: 1px solid {{c.line}}; background: {{c.card}}; display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: {{c.text}}; text-decoration: none">
+      <span style="width: 26px; height: 26px; border-radius: 13px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>Back</a>
+    <span style="width: 1px; height: 26px; background: {{c.line}}"></span>
+    <sc-if value="{{onAir}}" hint-placeholder-val="{{ false }}">
+      <span style="height: 26px; padding: 0 10px 0 8px; border-radius: 13px; background: {{c.live}}; color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .6px; display: inline-flex; align-items: center; gap: 7px">
+        <span style="position: relative; width: 8px; height: 8px"><span style="position: absolute; inset: 0; border-radius: 4px; background: #fff"></span><span style="position: absolute; inset: 0; border-radius: 4px; background: #fff; animation: lvpulse 1.4s infinite"></span></span>LIVE
+      </span>
+    </sc-if>
+    <div style="flex: 1; min-width: 0">
+      <div style="font-size: 15px; font-weight: 600">{{headTitle}}</div>
+      <div style="font-size: 12px; color: {{c.dim}}; margin-top: 2px">{{headSub}}</div>
+    </div>
+    <sc-if value="{{onAir}}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{health}}" as="h" hint-placeholder-count="4">
+        <span style="height: 30px; padding: 0 10px; border-radius: 9px; border: 1px solid {{c.line}}; background: {{c.card}}; display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: {{c.dim}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{h.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.icon}}"></path></svg><b style="color: {{c.text}}; font-weight: 600; font-family: {{h.font}}">{{h.v}}</b>{{h.k}}</span>
+      </sc-for>
+      <button type="button" class="btn" onClick="{{askEnd}}" style="height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid {{c.liveLine}}; background: transparent; color: {{c.liveInk}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><span style="width: 10px; height: 10px; border-radius: 2px; background: currentColor"></span>End live</button>
+    </sc-if>
+  </div>
+
+  <!-- ============ SETUP ============ -->
+  <sc-if value="{{isSetup}}" hint-placeholder-val="{{ true }}">
+    <div style="flex: 1; min-height: 0; display: flex">
+      <main style="flex: 1; min-width: 0; padding: 22px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+        <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 430px; border-radius: 18px; overflow: hidden; background: #000; box-shadow: {{c.shadow}}">
+          <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><use href="#lvart-{{film.id}}"></use></svg>
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45), transparent 30%, transparent 60%, rgba(0,0,0,.6))"></div>
+          <span style="position: absolute; left: 16px; top: 14px; height: 24px; padding: 0 10px; border-radius: 12px; background: rgba(0,0,0,.45); color: #fff; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px">Preview · what every phone will see</span>
+          <div style="position: absolute; left: 18px; bottom: 16px; color: #fff">
+            <div style="font-size: 24px; font-weight: 700; letter-spacing: -.3px">{{film.title}}</div>
+            <div style="font-size: 12.5px; opacity: .85">{{film.meta}}</div>
+          </div>
+          <div style="position: absolute; right: 14px; bottom: 14px; display: flex; gap: 6px">
+            <sc-for list="{{previewSeats}}" as="p" hint-placeholder-count="4">
+              <span style="width: 74px; height: 46px; border-radius: 9px; background: {{p.bg}}; border: {{p.line}}; color: #fff; font-size: 10.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-sizing: border-box">{{p.label}}</span>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <span style="font-size: 13px; font-weight: 600">What to show</span>
+          <span style="display: inline-flex; padding: 3px; border-radius: 10px; background: {{c.tile}}; gap: 2px">
+            <sc-for list="{{sources}}" as="o" hint-placeholder-count="2">
+              <button type="button" class="btn" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="height: 28px; padding: 0 12px; border: 0; border-radius: 8px; background: {{o.bg}}; color: {{o.ink}}; box-shadow: {{o.shadow}}; font: inherit; font-size: 12px; font-weight: 600">{{o.label}}</button>
+            </sc-for>
+          </span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; opacity: {{filmsOp}}">
+          <sc-for list="{{films}}" as="f" hint-placeholder-count="5">
+            <button type="button" class="btn" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="padding: 0; border: 0; background: transparent; color: {{c.text}}; text-align: left; font: inherit">
+              <span style="position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; box-shadow: {{f.ring}}">
+                <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><use href="#lvart-{{f.id}}"></use></svg>
+              </span>
+              <span style="display: block; margin-top: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.title}}</span>
+              <span style="display: block; font-size: 11px; color: {{f.stInk}}">{{f.st}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </main>
+
+      <aside style="width: 420px; flex-shrink: 0; box-sizing: border-box; border-left: 1px solid {{c.line}}; background: {{c.side}}; padding: 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; scrollbar-width: none">
+        <label style="display: block">
+          <span style="display: block; font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{c.faint}}; margin-bottom: 6px">ROOM NAME</span>
+          <input type="text" value="{{room}}" onChange="{{onRoom}}" style="width: 100%; box-sizing: border-box; height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 14px; font-weight: 600; outline: 0">
+        </label>
+
+        <div>
+          <span style="display: block; font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{c.faint}}; margin-bottom: 6px">WHO CAN WATCH</span>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{who}}" as="w" hint-placeholder-count="2">
+              <button type="button" class="btn" onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="padding: 9px 11px; border-radius: 11px; border: {{w.line}}; background: {{w.bg}}; color: {{c.text}}; text-align: left; font: inherit"><span style="display: block; font-size: 12.5px; font-weight: 700; color: {{w.ink}}">{{w.label}}</span><span style="display: block; font-size: 11px; color: {{c.dim}}; margin-top: 2px">{{w.sub}}</span></button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; padding: 4px 14px">
+          <sc-for list="{{opts}}" as="o" hint-placeholder-count="5">
+            <button type="button" class="btn" onClick="{{o.flip}}" aria-pressed="{{o.on}}" style="width: 100%; min-height: 46px; padding: 7px 0; border: 0; border-top: {{o.sep}}; background: transparent; color: {{c.text}}; display: flex; align-items: center; gap: 10px; text-align: left; font: inherit">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg>
+              <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; font-weight: 600">{{o.label}}</span><span style="display: block; font-size: 11px; color: {{c.dim}}">{{o.sub}}</span></span>
+              <span style="position: relative; width: 36px; height: 21px; border-radius: 11px; background: {{o.track}}; flex-shrink: 0; transition: background .2s"><span style="position: absolute; top: 2.5px; left: {{o.knob}}px; width: 16px; height: 16px; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .2s"></span></span>
+            </button>
+          </sc-for>
+        </div>
+
+        <div style="padding: 12px 14px; border-radius: 14px; background: {{c.tile}}; font-size: 12px; line-height: 1.5">
+          <div style="display: flex; align-items: center; gap: 8px; font-weight: 700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{c.green}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.up}}"></path></svg>Your upload: about 6 Mb/s, however many watch</div>
+          <div style="color: {{c.dim}}; margin-top: 4px">The 4 seats connect to this PC directly. Everyone else gets the room through the broadcast relay: this PC sends it once, the relay passes it on and keeps nothing.</div>
+        </div>
+
+        <span style="flex: 1"></span>
+        <div style="display: flex; gap: 8px">
+          <button type="button" class="btn" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.clock}}"></path></svg>Start at 20:30</button>
+          <button type="button" class="btn" onClick="{{goLive}}" style="flex: 1; height: 44px; border: 0; border-radius: 12px; background: {{c.live}}; color: #fff; font: inherit; font-size: 14.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 8px 22px rgba(220,60,80,.25)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.live}}"></path></svg>Go live</button>
+        </div>
+      </aside>
+    </div>
+  </sc-if>
+
+  <!-- ============ ON AIR ============ -->
+  <sc-if value="{{onAir}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; min-height: 0; display: flex">
+      <main style="flex: 1; min-width: 0; padding: 18px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+        <div style="position: relative; height: 392px; border-radius: 16px; overflow: hidden; background: #000; box-shadow: {{c.shadow}}">
+          <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{stageOp}}" aria-hidden="true"><use href="#lvart-{{film.id}}"></use></svg>
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.4), transparent 26%, transparent 70%, rgba(0,0,0,.55))"></div>
+          <span style="position: absolute; left: 14px; top: 12px; height: 24px; padding: 0 10px; border-radius: 12px; background: rgba(0,0,0,.45); color: #fff; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px">{{film.title}} · what everyone sees now</span>
+          <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); height: 40px; padding: 0 16px; border-radius: 20px; background: rgba(0,0,0,.55); color: #fff; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; animation: lvfade .2s"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{I.pause}}"></path></svg>Paused for everyone</span>
+          </sc-if>
+          <sc-if value="{{ducking}}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; right: 14px; top: 12px; height: 24px; padding: 0 10px; border-radius: 12px; background: rgba(0,0,0,.45); color: #fff; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: flex-end; gap: 2px; height: 10px"><span style="width: 2px; height: 10px; background: #7FE3B0; transform-origin: bottom; animation: lvbar .7s infinite"></span><span style="width: 2px; height: 10px; background: #7FE3B0; transform-origin: bottom; animation: lvbar .7s .2s infinite"></span><span style="width: 2px; height: 10px; background: #7FE3B0; transform-origin: bottom; animation: lvbar .7s .4s infinite"></span></span>{{duckText}}</span>
+          </sc-if>
+          <!-- transport: one clock for the whole room -->
+          <div style="position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; align-items: center; gap: 10px; color: #fff">
+            <button type="button" class="btn" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="width: 38px; height: 38px; border-radius: 19px; border: 0; background: rgba(255,255,255,.92); color: #10131A; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{playIcon}}"></path></svg></button>
+            <span style="font-family: 'Geist Mono', monospace; font-size: 12px">08:12</span>
+            <span style="position: relative; flex: 1; height: 5px; border-radius: 3px; background: rgba(255,255,255,.25)"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 55%; border-radius: 3px; background: #fff"></span><span style="position: absolute; left: 55%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 7px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4)"></span></span>
+            <span style="font-family: 'Geist Mono', monospace; font-size: 12px; opacity: .8">14:48</span>
+            <span style="height: 24px; padding: 0 9px; border-radius: 12px; background: rgba(0,0,0,.45); font-size: 11px; font-weight: 600; display: inline-flex; align-items: center">Everyone in step · 0.4 s</span>
+          </div>
+        </div>
+
+        <!-- the stage: 4 seats -->
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <span style="font-size: 13px; font-weight: 600">Stage <span style="color: {{c.faint}}; font-weight: 500">· {{seatsUsed}} of 4 seats · camera and voice, straight to this PC</span></span>
+          <span style="font-size: 12px; color: {{c.dim}}">Film sound <b style="color: {{c.text}}">80%</b> · lowered while someone talks</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{seats}}" as="s" hint-placeholder-count="4">
+            <div style="position: relative; height: 172px; border-radius: 14px; overflow: hidden; background: {{s.bg}}; border: {{s.line}}; box-sizing: border-box; box-shadow: {{s.ring}}; animation: {{s.anim}}">
+              <sc-if value="{{s.taken}}" hint-placeholder-val="{{ true }}">
+                <span style="position: absolute; left: 50%; top: 44%; transform: translate(-50%,-50%); width: 64px; height: 64px; border-radius: 32px; background: rgba(255,255,255,.18); color: #fff; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{s.face}}</span>
+                <span style="position: absolute; left: 10px; bottom: 10px; right: 10px; display: flex; align-items: center; gap: 6px; color: #fff">
+                  <span style="width: 24px; height: 24px; border-radius: 12px; background: {{s.micBg}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.micIcon}}"></path></svg></span>
+                  <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.name}}</span><span style="display: block; font-size: 10.5px; opacity: .8">{{s.sub}}</span></span>
+                </span>
+                <sc-if value="{{s.canManage}}" hint-placeholder-val="{{ false }}">
+                  <span style="position: absolute; right: 8px; top: 8px; display: flex; gap: 4px">
+                    <button type="button" class="btn" onClick="{{s.mute}}" aria-label="{{s.muteLabel}}" style="width: 28px; height: 28px; border-radius: 14px; border: 0; background: rgba(0,0,0,.4); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.muteIcon}}"></path></svg></button>
+                    <button type="button" class="btn" onClick="{{s.down}}" aria-label="Move {{s.name}} to the audience" style="width: 28px; height: 28px; border-radius: 14px; border: 0; background: rgba(0,0,0,.4); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.downSeat}}"></path></svg></button>
+                  </span>
+                </sc-if>
+              </sc-if>
+              <sc-if value="{{s.free}}" hint-placeholder-val="{{ false }}">
+                <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: {{c.dim}}; font-size: 12px; text-align: center; padding: 0 12px">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.hand}}"></path></svg>
+                  <b style="color: {{c.text}}; font-size: 13px">Free seat</b>{{freeSub}}
+                </span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </main>
+
+      <aside style="width: 360px; flex-shrink: 0; box-sizing: border-box; border-left: 1px solid {{c.line}}; background: {{c.side}}; display: flex; flex-direction: column; min-height: 0">
+        <sc-if value="{{hasHands}}" hint-placeholder-val="{{ false }}">
+          <div style="margin: 14px 14px 0; padding: 10px 12px; border-radius: 14px; background: {{c.amberSoft}}; border: 1px solid {{c.amberLine}}">
+            <div style="font-size: 11px; font-weight: 700; letter-spacing: .4px; color: {{c.amber}}; display: flex; align-items: center; gap: 6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.hand}}"></path></svg>{{handsTitle}}</div>
+            <sc-for list="{{hands}}" as="h" hint-placeholder-count="2">
+              <div style="margin-top: 8px; display: flex; align-items: center; gap: 9px; animation: lvfade .25s">
+                <span style="width: 30px; height: 30px; border-radius: 15px; background: {{h.tone}}; color: #fff; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{h.i}}</span>
+                <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12.5px; font-weight: 700">{{h.name}}</span><span style="display: block; font-size: 11px; color: {{c.dim}}">{{h.sub}}</span></span>
+                <button type="button" class="btn" onClick="{{h.no}}" style="height: 28px; padding: 0 9px; border-radius: 8px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.dim}}; font: inherit; font-size: 11.5px; font-weight: 600">Not now</button>
+                <button type="button" class="btn" onClick="{{h.yes}}" style="height: 28px; padding: 0 10px; border-radius: 8px; border: 0; background: {{c.primary}}; color: #fff; font: inherit; font-size: 11.5px; font-weight: 600">Bring up</button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <div role="tablist" style="margin: 14px 14px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 3px; border-radius: 10px; background: {{c.tile}}">
+          <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+            <button type="button" class="btn" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="height: 28px; border: 0; border-radius: 8px; background: {{t.bg}}; color: {{t.ink}}; box-shadow: {{t.shadow}}; font: inherit; font-size: 12px; font-weight: 600">{{t.label}} <span style="opacity: .6">{{t.n}}</span></button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{isChat}}" hint-placeholder-val="{{ true }}">
+          <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; justify-content: flex-end">
+            <sc-for list="{{chat}}" as="m" hint-placeholder-count="6">
+              <div style="display: flex; gap: 9px; animation: lvfade .2s">
+                <span style="width: 26px; height: 26px; border-radius: 13px; background: {{m.tone}}; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{m.i}}</span>
+                <span style="min-width: 0; font-size: 12.5px; line-height: 1.4"><b style="color: {{m.nameInk}}">{{m.name}}</b> <span style="color: {{c.text}}">{{m.text}}</span></span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="padding: 10px 14px 14px; border-top: 1px solid {{c.line}}">
+            <div style="display: flex; gap: 6px">
+              <input type="text" value="{{draft}}" onChange="{{onDraft}}" placeholder="Say something to the room" aria-label="Chat message" style="flex: 1; min-width: 0; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 12.5px; outline: 0">
+              <button type="button" class="btn" onClick="{{send}}" aria-label="Send" style="width: 36px; height: 36px; border-radius: 10px; border: 0; background: {{c.primary}}; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"></path></svg></button>
+            </div>
+            <div style="margin-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: {{c.faint}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#EE7B8C" aria-hidden="true"><path d="{{I.heart}}"></path></svg>{{hearts}} hearts · chat isn't saved after the room ends</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{isAudience}}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 8px 14px 14px">
+            <sc-for list="{{audience}}" as="a" hint-placeholder-count="8">
+              <div style="display: flex; align-items: center; gap: 9px; min-height: 42px; border-bottom: 1px solid {{c.line}}">
+                <span style="width: 26px; height: 26px; border-radius: 13px; background: {{a.tone}}; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{a.i}}</span>
+                <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12.5px; font-weight: 600">{{a.name}}</span><span style="display: block; font-size: 11px; color: {{c.dim}}">{{a.dev}}</span></span>
+                <span style="font-size: 11px; color: {{a.viaInk}}; font-weight: 600">{{a.via}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </aside>
+    </div>
+  </sc-if>
+
+  <!-- ============ ENDED ============ -->
+  <sc-if value="{{isEnded}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center">
+      <div style="width: 560px; padding: 28px; border-radius: 22px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadow}}; text-align: center; animation: lvpop .25s">
+        <span style="width: 56px; height: 56px; margin: 0 auto; border-radius: 16px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.live}}"></path></svg></span>
+        <div style="margin-top: 14px; font-size: 22px; font-weight: 700">{{room}} has ended</div>
+        <div style="margin-top: 4px; font-size: 13px; color: {{c.dim}}">{{film.title}} stays on this PC. The phones went back to their libraries.</div>
+        <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{summary}}" as="x" hint-placeholder-count="4">
+            <span style="padding: 12px 6px; border-radius: 12px; background: {{c.tile}}; display: block"><span style="display: block; font-size: 20px; font-weight: 700">{{x.v}}</span><span style="display: block; font-size: 11px; color: {{c.dim}}; margin-top: 2px">{{x.k}}</span></span>
+          </sc-for>
+        </div>
+        <div style="margin-top: 22px; display: flex; gap: 8px; justify-content: center">
+          <a class="btn" href="{{backHref}}" style="height: 40px; padding: 0 16px; border-radius: 11px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center">Back to my videos</a>
+          <button type="button" class="btn" onClick="{{again}}" style="height: 40px; padding: 0 18px; border-radius: 11px; border: 0; background: {{c.live}}; color: #fff; font: inherit; font-size: 13px; font-weight: 700">Go live again</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- end live? -->
+  <sc-if value="{{isConfirm}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{keepGoing}}" style="position: absolute; inset: 40px 0 0; background: {{c.scrim}}; z-index: 40; animation: lvfade .2s"></div>
+    <div role="dialog" aria-label="End live" style="position: absolute; left: 50%; top: 230px; width: 440px; margin-left: -220px; z-index: 41; padding: 22px; box-sizing: border-box; border-radius: 20px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: 0 30px 80px rgba(0,0,0,.35); animation: lvpop .22s">
+      <div style="font-size: 18px; font-weight: 700">End the live room?</div>
+      <div style="margin-top: 8px; font-size: 13px; line-height: 1.5; color: {{c.dim}}">{{audienceN}} people are watching and {{seatsUsed}} are on stage. The film stops for everyone; it stays on this PC.</div>
+      <div style="margin-top: 18px; display: flex; gap: 8px; justify-content: flex-end">
+        <button type="button" class="btn" onClick="{{keepGoing}}" style="height: 38px; padding: 0 16px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600">Keep going</button>
+        <button type="button" class="btn" onClick="{{endLive}}" style="height: 38px; padding: 0 18px; border-radius: 10px; border: 0; background: {{c.live}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600">End live</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 11px 16px; border-radius: 12px; background: {{c.toast}}; color: {{c.toastInk}}; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 9px; box-shadow: 0 12px 30px rgba(0,0,0,.25); animation: lvfade .25s; z-index: 30; white-space: nowrap">{{toast}}</div>
+  </sc-if>
+
+  <!-- film artwork (drawn, not stills) -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="lvsky-sintel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03101C"></stop><stop offset="1" stop-color="#2B7A9B"></stop></linearGradient>
+      <linearGradient id="lvsky-tos" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A0B2E"></stop><stop offset="1" stop-color="#C96A8C"></stop></linearGradient>
+      <linearGradient id="lvsky-spring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE4F1"></stop><stop offset="1" stop-color="#EFA0AE"></stop></linearGradient>
+      <linearGradient id="lvsky-cosmos" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E0424"></stop><stop offset="1" stop-color="#7A4C93"></stop></linearGradient>
+      <linearGradient id="lvsky-bbb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD3EE"></stop><stop offset="1" stop-color="#F6E7B0"></stop></linearGradient>
+      <radialGradient id="lvglow"><stop offset="0" stop-color="#fff" stop-opacity=".55"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></radialGradient>
+      <g id="lvart-sintel"><rect width="1600" height="900" fill="url(#lvsky-sintel)"></rect><circle cx="420" cy="230" r="260" fill="url(#lvglow)"></circle><circle cx="420" cy="230" r="70" fill="#E8F8FF"></circle><path d="M0 640L280 380 480 560 800 300 1100 600 1300 450 1600 620V900H0z" fill="#174A63"></path><path d="M0 800L380 620 640 740 1000 580 1600 780V900H0z" fill="#06202F"></path></g>
+      <g id="lvart-tos"><rect width="1600" height="900" fill="url(#lvsky-tos)"></rect><circle cx="1100" cy="300" r="300" fill="url(#lvglow)"></circle><circle cx="1100" cy="300" r="120" fill="#F7C59A"></circle><path d="M0 700V560h110V420h90v140h80V300h120v220h80V380h110v240h90V260h140v320h80V440h110v200h90V520h110v200h90V600h100V900H0z" fill="#5A2A4C"></path><path d="M0 800v-80h160v-60h140v100h170v-130h120v110h220v-80h150v90h180v-50h140v60h220V900H0z" fill="#14051C"></path></g>
+      <g id="lvart-spring"><rect width="1600" height="900" fill="url(#lvsky-spring)"></rect><circle cx="380" cy="280" r="240" fill="url(#lvglow)"></circle><circle cx="380" cy="280" r="80" fill="#fff"></circle><path d="M0 620Q320 470 720 590T1600 560V900H0z" fill="#EBA8C8"></path><path d="M0 780Q560 640 1040 750T1600 720V900H0z" fill="#A2557A"></path></g>
+      <g id="lvart-cosmos"><rect width="1600" height="900" fill="url(#lvsky-cosmos)"></rect><circle cx="800" cy="360" r="320" fill="url(#lvglow)"></circle><circle cx="800" cy="360" r="150" fill="#F4C59C"></circle><path d="M420 380c160 120 640 110 760-30" stroke="#F4C59C" stroke-width="10" fill="none" opacity=".7"></path><path d="M0 720Q800 590 1600 720V900H0z" fill="#3B0D4F"></path><path d="M0 830Q800 760 1600 830V900H0z" fill="#160420"></path></g>
+      <g id="lvart-bbb"><rect width="1600" height="900" fill="url(#lvsky-bbb)"></rect><circle cx="1200" cy="220" r="240" fill="url(#lvglow)"></circle><circle cx="1200" cy="220" r="90" fill="#FFF7D6"></circle><path d="M0 640Q400 500 800 600T1600 570V900H0z" fill="#8DB86A"></path><path d="M0 780Q480 660 960 750T1600 720V900H0z" fill="#4E7A3A"></path></g>
+    </defs>
+  </svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"view":{"editor":"enum","options":["setup","live","confirm","ended"],"default":"setup"},"$preview":{"width":1280,"height":800}}'>
+const I = {
+  up: 'M12 20V6M6 11l6-6 6 6',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  live: 'M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14M12 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z',
+  play: 'M7 4.5v15l12-7.5z',
+  pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',
+  mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3',
+  micOff: 'M4 4l16 16M9 9v3a3 3 0 0 0 5.1 2.1M15 9.5V6a3 3 0 0 0-5.8-1M5.5 11.5a6.5 6.5 0 0 0 10.6 5M18.5 11.5a6.4 6.4 0 0 1-.6 2.7M12 18v3',
+  hand: 'M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7 6 6 0 0 1-5-2.7L2.6 14.6a1.6 1.6 0 0 1 2.6-1.8L8 15.5',
+  heart: 'M12 20.5s-8-4.6-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 6-8 10.6-8 10.6z',
+  eye: 'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  chat: 'M4 5h16v11H9l-5 4z',
+  duck: 'M4 9v6h4l5 4V5L8 9zM17 10l4 4M21 10l-4 4',
+  bell: 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0',
+  downSeat: 'M12 5v12M6 12l6 6 6-6'
+};
+const FILMS = [
+  ['sintel', 'Sintel', '2010 · 15 min · Fantasy · 5.1', 'Ready'],
+  ['tos', 'Tears of Steel', '2012 · 12 min · Sci-fi', 'Ready'],
+  ['cosmos', 'Cosmos Laundromat', '2015 · 12 min · Drama', 'Ready'],
+  ['spring', 'Spring', '2019 · 8 min · Fantasy', 'Ready'],
+  ['bbb', 'Big Buck Bunny', '2008 · 10 min · Comedy', 'Paused · 18%']
+];
+// documentation data only: names are made up
+const PEOPLE = [
+  ['Mai', 'M', '#4E9E7C', "Mai's Pixel · Android 15"], ['Ken', 'K', '#5A8FBE', "Ken's Galaxy · Android 14"], ['Ploy', 'P', '#C2779C', "Ploy's iPhone · iOS 18.2"],
+  ['Alex', 'A', '#B8892F', 'Office iPhone · iOS 17.6'], ['Nok', 'N', '#7C6CD6', "Nok's Pixel · Android 15"], ['Bee', 'B', '#3E8F9A', 'Living-room iPad · iPadOS 18.1'],
+  ['Joe', 'J', '#8A6A4E', "Joe's iPhone · iOS 18.1"], ['Fah', 'F', '#9C5A8A', "Fah's Galaxy · Android 15"], ['Tan', 'T', '#5B7BA6', "Tan's Pixel · Android 14"],
+  ['Om', 'O', '#6F8F3E', "Om's iPhone · iOS 18.2"]
+];
+
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this.tt); }
+  say(text) { clearTimeout(this.tt); this.setState({ toast: text }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  renderVals() {
+    const p = this.props, s = this.state || {};
+    const theme = p.theme === 'dark' ? 'dark' : 'light';
+    const T = {
+      light: { bg: '#F3F4F7', side: '#FAFAFC', card: '#FFFFFF', tile: '#EDEFF4', line: '#E4E7ED', text: '#0E1116', dim: '#5B6372', faint: '#6B7383',
+        accent: '#4F5BD5', accentSoft: '#ECEEFC', primary: '#4F5BD5', green: '#1E9E5A', amber: '#8F5400', amberSoft: '#FFF0D6', amberLine: 'rgba(143,84,0,.2)',
+        live: '#D93B52', liveInk: '#B4233A', liveLine: 'rgba(180,35,58,.4)', track: '#D5D9E2', toast: '#1B2029', toastInk: '#F1F3F7', scrim: 'rgba(14,17,22,.35)',
+        shadow: '0 1px 2px rgba(14,17,22,.04), 0 12px 32px rgba(14,17,22,.07)', shadowSm: '0 1px 2px rgba(14,17,22,.05), 0 3px 10px rgba(14,17,22,.04)', freeBg: '#F7F8FB', freeLine: '#C9CED8' },
+      dark: { bg: '#0B0D12', side: '#0F1218', card: '#151922', tile: '#1E232D', line: 'rgba(255,255,255,.07)', text: '#F1F3F7', dim: '#9CA4B3', faint: '#8A93A3',
+        accent: '#8B93FF', accentSoft: '#232853', primary: '#5A63E6', green: '#5FD39A', amber: '#F5B64A', amberSoft: '#33270F', amberLine: 'rgba(245,182,74,.25)',
+        live: '#E0475E', liveInk: '#FF9AA8', liveLine: 'rgba(255,154,168,.4)', track: '#2E3442', toast: '#F1F3F7', toastInk: '#0E1116', scrim: 'rgba(0,0,0,.55)',
+        shadow: '0 1px 0 rgba(255,255,255,.04) inset, 0 16px 40px rgba(0,0,0,.35)', shadowSm: '0 1px 0 rgba(255,255,255,.04) inset, 0 4px 14px rgba(0,0,0,.25)', freeBg: '#12161E', freeLine: 'rgba(255,255,255,.16)' }
+    };
+    const c = T[theme];
+    const view = s.view || p.view || 'setup';
+    const onAir = view === 'live' || view === 'confirm';
+    const fid = s.film || 'sintel';
+    const F = FILMS.find(f => f[0] === fid);
+    const film = { id: fid, title: F[1], meta: F[2] };
+    const room = s.room === undefined ? 'Movie night' : s.room;
+    const src = s.src || 'film';
+    const flags = { hands: true, chat: true, hearts: true, duck: true, alert: true, ...(s.flags || {}) };
+    const who = s.who || 'all';
+
+    // stage: seat 0 is the host (this PC's camera)
+    const stage = s.stage || ['host', 'Mai', 'Ken', ''];
+    const muted = s.muted || { Ken: true };
+    const talking = 'Mai';
+    const handsQ = (s.hands || ['Ploy', 'Alex']).filter(n => !stage.includes(n));
+    const person = (n) => PEOPLE.find(x => x[0] === n);
+    const seatsUsed = stage.filter(Boolean).length;
+    const freeIdx = stage.indexOf('');
+    const seats = stage.map((n, i) => {
+      if (!n) return { taken: false, free: true, bg: c.freeBg, line: '2px dashed ' + c.freeLine, ring: 'none', anim: 'none' };
+      const host = n === 'host';
+      const pr = host ? null : person(n);
+      const m = !host && !!muted[n];
+      const talk = !m && n === talking;
+      return { taken: true, free: false, face: host ? 'You' : pr[1], name: host ? 'You · host' : n, sub: host ? 'This PC · camera' : pr[3].split(' · ')[0],
+        bg: host ? 'linear-gradient(160deg,#6C77F0,#3B47C2)' : 'linear-gradient(160deg,' + pr[2] + ',#1C2230)',
+        line: '0', ring: talk ? '0 0 0 3px #5FD39A' : 'none', anim: s.raised === n ? 'lvpop .3s' : 'none',
+        micBg: m ? '#E0475E' : talk ? '#1E9E5A' : 'rgba(0,0,0,.45)', micIcon: m ? I.micOff : I.mic,
+        canManage: !host, muteLabel: m ? 'Let ' + n + ' talk' : 'Mute ' + n, muteIcon: m ? I.mic : I.micOff,
+        mute: () => this.setState({ muted: { ...muted, [n]: !m } }),
+        down: () => { const st = [...stage]; st[i] = ''; this.setState({ stage: st }); this.say(n + ' is back in the audience'); } };
+    });
+    const bringUp = (n) => {
+      if (freeIdx < 0) { this.say('The stage is full · move someone to the audience first'); return; }
+      const st = [...stage]; st[freeIdx] = n;
+      this.setState({ stage: st, raised: n, hands: handsQ.filter(x => x !== n) });
+      this.say(n + ' is on stage · their phone now connects straight to this PC');
+    };
+    const hands = handsQ.map(n => { const pr = person(n); return { name: n, i: pr[1], tone: pr[2], sub: pr[3].split(' · ')[0] + ' · 1 min ago',
+      yes: () => bringUp(n), no: () => this.setState({ hands: handsQ.filter(x => x !== n) }) }; });
+
+    const audienceList = PEOPLE.filter(x => !stage.includes(x[0]));
+    const audienceN = audienceList.length + 2;
+    const tab = s.tab || 'chat';
+    const chat = s.chat || [
+      ['Ken', 'the dragon scene is coming'], ['Ploy', 'sound is perfect on my side'], ['Mai', 'wait, can we rewind that part?'],
+      ['Alex', 'joined from the office wifi'], ['Nok', 'first time here, hi all'], ['Bee', 'the music in this one ♥']
+    ];
+    const paused = !!s.paused;
+    const send = () => { const t = (s.draft || '').trim(); if (t) this.setState({ draft: '', chat: [...chat.slice(-6), ['You', t]] }); };
+
+    const sel = (on) => ({ bg: on ? c.card : 'transparent', ink: on ? c.text : c.dim, shadow: on ? c.shadowSm : 'none' });
+    const opt = (k, icon, label, sub) => ({ icon, label, sub, on: flags[k], track: flags[k] ? c.green : c.track, knob: flags[k] ? 17.5 : 2.5,
+      flip: () => this.setState({ flags: { ...flags, [k]: !flags[k] } }) });
+    const opts = [
+      opt('hands', I.hand, 'Raised hands come to you', 'You bring people up to a free seat'),
+      opt('chat', I.chat, 'Chat', 'Shown on every phone; not kept after the room'),
+      opt('hearts', I.heart, 'Hearts', 'A tap sends a heart across the picture'),
+      opt('duck', I.duck, 'Lower the film when someone talks', 'About 12 dB down, back up after 1 s'),
+      opt('alert', I.bell, 'Tell paired phones', '3 phones have live alerts on')
+    ].map((o, i) => ({ ...o, sep: i ? '1px solid ' + c.line : '0' }));
+
+    return {
+      c, I, theme, film, room, onAir, isSetup: view === 'setup', isEnded: view === 'ended', isConfirm: view === 'confirm',
+      backHref: onAir ? (theme === 'dark' ? 'MainLiveDark.dc.html' : 'MainLive.dc.html') : (theme === 'dark' ? 'MainDark.dc.html' : 'Main.dc.html'),
+      headTitle: view === 'setup' ? 'Go live' : view === 'ended' ? 'Live room ended' : room,
+      headSub: view === 'setup' ? 'Watch one video together, at the same second on every phone' : view === 'ended' ? 'Movie night · 42 min' : 'On air 42:18 · ' + film.title + ' · Back keeps the room on air',
+      health: [
+        { icon: I.eye, ink: c.accent, v: String(audienceN), k: 'watching', font: 'inherit' },
+        { icon: I.up, ink: c.green, v: '6.1 Mb/s', k: 'out', font: "'Geist Mono', monospace" },
+        { icon: I.clock, ink: c.green, v: '0.4 s', k: 'behind', font: "'Geist Mono', monospace" }
+      ],
+      // setup
+      onRoom: (e) => this.setState({ room: e.target.value }),
+      sources: [['film', 'A video + your camera'], ['cam', 'Camera only']].map(([id, label]) => ({ label, on: src === id, ...sel(src === id), pick: () => this.setState({ src: id }) })),
+      filmsOp: src === 'film' ? 1 : 0.4,
+      films: FILMS.map(([id, title, , st]) => ({ id, title, st, on: id === fid, stInk: st.startsWith('Paused') ? c.amber : c.green,
+        ring: id === fid ? '0 0 0 3px ' + c.accent : c.shadowSm, pick: () => this.setState({ film: id, src: 'film' }) })),
+      previewSeats: [{ label: 'You', bg: 'linear-gradient(160deg,#6C77F0,#3B47C2)', line: '0' }, ...[1, 2, 3].map(() => ({ label: 'Free seat', bg: 'rgba(0,0,0,.35)', line: '1.5px dashed rgba(255,255,255,.5)' }))],
+      who: [['all', 'Every paired phone', '5 phones · Viewers too'], ['pick', 'Choose phones', 'Only the ones you tick']].map(([id, label, sub]) => {
+        const on = who === id;
+        return { label, sub, on, bg: on ? c.accentSoft : c.card, line: on ? '1.5px solid ' + c.accent : '1px solid ' + c.line, ink: on ? c.accent : c.text, pick: () => this.setState({ who: id }) };
+      }),
+      opts,
+      goLive: () => { this.setState({ view: 'live' }); this.say((room || 'The room') + ' is live · phones are told'); },
+      // on air
+      stageOp: src === 'cam' ? 0.25 : 1,
+      paused, playIcon: paused ? I.play : I.pause, playLabel: paused ? 'Play for everyone' : 'Pause for everyone',
+      togglePlay: () => this.setState({ paused: !paused }),
+      ducking: flags.duck && !paused && !muted[talking] && stage.includes(talking), duckText: talking + ' is talking · film lowered',
+      seats, seatsUsed, freeSub: handsQ.length ? handsQ.length + ' hands up' : 'Nobody waiting',
+      hasHands: flags.hands && hands.length > 0, hands, handsTitle: hands.length + (hands.length === 1 ? ' HAND UP' : ' HANDS UP'),
+      tabs: [['chat', 'Chat', chat.length], ['aud', 'Audience', audienceN]].map(([id, label, n]) => ({ label, n, on: tab === id, ...sel(tab === id), pick: () => this.setState({ tab: id }) })),
+      isChat: tab === 'chat', isAudience: tab === 'aud',
+      chat: chat.map(([n, text]) => { const pr = person(n); return { name: n === 'You' ? 'You' : n, text, i: pr ? pr[1] : 'Y', tone: pr ? pr[2] : '#4F5BD5', nameInk: n === 'You' ? c.accent : c.text }; }),
+      draft: s.draft || '', onDraft: (e) => this.setState({ draft: e.target.value }), send,
+      hearts: 128,
+      audience: [...audienceList.map(x => ({ name: x[0], i: x[1], tone: x[2], dev: x[3], via: 'Broadcast', viaInk: c.dim })),
+        { name: 'Guest phone', i: 'G', tone: '#6B7383', dev: 'iPhone 14 · iOS 18.0', via: 'Broadcast', viaInk: c.dim },
+        { name: 'Guest phone', i: 'G', tone: '#6B7383', dev: 'Galaxy A55 · Android 14', via: 'Broadcast · low', viaInk: c.amber }],
+      audienceN,
+      askEnd: () => this.setState({ view: 'confirm' }),
+      keepGoing: () => this.setState({ view: 'live' }),
+      endLive: () => this.setState({ view: 'ended' }),
+      summary: [['42 min', 'on air'], ['14', 'watched at most'], ['3', 'came on stage'], ['63', 'messages']].map(([v, k]) => ({ v, k })),
+      again: () => this.setState({ view: 'setup' }),
+      toastOn: !!s.toast, toast: s.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

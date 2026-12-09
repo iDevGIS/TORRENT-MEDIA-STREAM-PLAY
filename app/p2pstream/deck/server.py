@@ -1,0 +1,308 @@
+"""TMSP Deck's server on the PC: phones connect here over the LAN (a WebSocket speaking tmsp/1, deck.session).
+
+Runs an asyncio loop on its own thread. Everything the GUI calls (new_offer, set_role, unpair, push_state, ...) is
+thread-safe. The commands themselves run in worker threads through a DeckHost, which the app implements on top of
+the Library (deck.host.LibraryHost) and tests fake.
+
+Videos do not go through the WebSocket: `play` answers with a URL on the PC's LAN address with a random token
+(a Streamer per phone, the same server that feeds a TV when casting), so the phone's own player reads it with Range
+requests and the PC rushes the pieces it asks for. Covers go through a small HTTP server here, under a key made
+for each connection.
+"""
+from __future__ import annotations
+
+import asyncio
+import logging
+import os
+import secrets
+import socket
+import threading
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from . import crypto
+from .phones import ROLES, PhoneBook
+from .session import HostSession, Info, PairOffer
+
+log = logging.getLogger("p2pstream.deck")
+
+DEFAULT_PORT = 47295          # Desktop Deck uses 47291, PC-WRAP Deck 47290
+PAIR_SCHEME = "tmsp"
+PAIR_VERSION = "1"
+
+
+class DeckHost:
+    """What the server needs from the app. Called from worker threads."""
+
+    def state_for(self, device: str, role: str) -> dict:
+        return {}
+
+    def run(self, device: str, role: str, action: str, v: dict, session: HostSession) -> dict:
+        raise NotImplementedError
+
+    def cover(self, lid: str) -> str | None:
+        """Path of a video's cover image, or None."""
+        return None
+
+    def bands(self, key: str) -> str | None:
+        """Path of an album track's sound bands (deck/bands.py), or None (not yet / not known)."""
+        return None
+
+    def phone_gone(self, device: str) -> None:
+        """The phone disconnected or was unpaired: stop what it was watching."""
+
+    def role_changed(self, device: str, role: str) -> None:
+        pass
+
+
+def pair_uri(hosts: list[str], port: int, code: str, name: str, agent: str, home: str, k: bytes) -> str:
+    """tmsp://pair?v=1&h=<ip,ip>&p=<port>&c=<6 digits>&n=<PC name>&s=<agent>&m=<home>&k=<16 B>"""
+    q = {"v": PAIR_VERSION, "h": ",".join(hosts), "p": str(port), "c": code, "n": name, "s": agent, "m": home,
+         "k": crypto.b64e(k)}
+    return f"{PAIR_SCHEME}://pair?" + urllib.parse.urlencode(q, quote_via=urllib.parse.quote)
+
+
+class _Covers(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        pass
+
+
+class DeckServer:
+    def __init__(self, book: PhoneBook, info: Info, host: DeckHost, *, port: int = DEFAULT_PORT,
+                 bind: str = "0.0.0.0", on_change=lambda: None):
+        self.book = book
+        self.info = info
+        self.host = host
+        self.want_port = port
+        self.bind = bind
+        self.on_change = on_change          # phones list / who is online changed (called from the server thread)
+        self.port = 0
+        self.cover_port = 0
+        self.offer: PairOffer | None = None
+        self._loop: asyncio.AbstractEventLoop | None = None
+        self._thread: threading.Thread | None = None
+        self._server = None
+        self._covers: _Covers | None = None
+        self._sessions: set[HostSession] = set()
+        self._keys: dict[str, HostSession] = {}     # cover key -> session
+        self._started = threading.Event()
+        self.error = ""
+
+    # -- life -----------------------------------------------------------------------------------------------------------
+    def start(self) -> bool:
+        self._thread = threading.Thread(target=self._run, name="deck-server", daemon=True)
+        self._thread.start()
+        self._started.wait(10)
+        return self.port > 0
+
+    def _run(self) -> None:
+        loop = asyncio.new_event_loop()
+        self._loop = loop
+        asyncio.set_event_loop(loop)
+        try:
+            loop.run_until_complete(self._listen())
+        except Exception as e:     # port taken twice, no network...
+            self.error = str(e)
+            log.warning("deck: server did not start: %s", e)
+            self._started.set()
+            return
+        self._started.set()
+        loop.run_forever()
+        loop.close()
+
+    async def _listen(self) -> None:
+        from websockets.asyncio.server import serve
+        for port in (self.want_port, 0):
+            try:
+                self._server = await serve(self._handle, self.bind, port, max_size=crypto.MAX_FRAME_BYTES,
+                                           ping_interval=20, ping_timeout=20, compression=None)
+                break
+            except OSError:
+                if port == 0:
+                    raise
+        self.port = self._server.sockets[0].getsockname()[1]
+        self._covers = _Covers((self.bind, 0), self._cover_handler())
+        self.cover_port = self._covers.server_address[1]
+        threading.Thread(target=self._covers.serve_forever, kwargs={"poll_interval": 0.2},
+                         name="deck-covers", daemon=True).start()
+        log.info("deck: listening on port %d", self.port)
+
+    def stop(self) -> None:
+        loop = self._loop
+        if loop is None:
+            return
+
+        async def down():
+            for s in list(self._sessions):
+                await s.close()
+            if self._server is not None:
+                self._server.close()
+                await self._server.wait_closed()
+        try:
+            asyncio.run_coroutine_threadsafe(down(), loop).result(5)
+        except Exception:
+            pass
+        loop.call_soon_threadsafe(loop.stop)
+        if self._covers is not None:
+            self._covers.shutdown()
+            self._covers.server_close()
+        if self._thread is not None:
+            self._thread.join(5)
+        self._loop = None
+
+    def _call(self, coro_fn, *a):
+        """Runs a coroutine on the server loop from any thread (fire and forget)."""
+        if self._loop is not None and self._loop.is_running():
+            asyncio.run_coroutine_threadsafe(coro_fn(*a), self._loop)
+
+    # -- connections ----------------------------------------------------------------------------------------------------
+    async def _handle(self, ws) -> None:
+        async def send(text: str):
+            await ws.send(text)
+
+        async def close():
+            await ws.close()
+
+        local = ws.local_address[0] if ws.local_address else ""
+        s = HostSession(self.book, self.info, self.host, send, close, via="lan", offer=lambda: self.offer,
+                        on_paired=lambda d: self.on_change(), local_ip=local)
+        s.online = self.online          # who else is connected (the phones command)
+        s.cover_key = secrets.token_urlsafe(16)
+        s.cover_base = f"http://{local}:{self.cover_port}/c/{s.cover_key}/"
+        s.info = Info(self.info.name, self.info.version, self.info.build,
+                      {"covers": s.cover_base, "bands": s.cover_base.replace("/c/", "/b/", 1)})
+        self._sessions.add(s)
+        self._keys[s.cover_key] = s
+        watchdog = asyncio.ensure_future(s.handshake_watchdog())
+        try:
+            await s.start()
+            async for raw in ws:
+                await s.on_frame(raw)
+                if s.closed:
+                    break
+        except Exception:
+            pass
+        finally:
+            watchdog.cancel()
+            await s.close()
+            self._sessions.discard(s)
+            self._keys.pop(s.cover_key, None)
+            if s.device:
+                if s.ready:
+                    self.book.seen(s.device)
+                if not any(o.device == s.device for o in self._sessions):
+                    await asyncio.to_thread(self.host.phone_gone, s.device)
+                self.on_change()
+
+    def _cover_handler(self):
+        srv = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                parts = self.path.split("?")[0].split("/")       # "", "c" (cover) or "b" (bands), key, lid
+                kind = parts[1] if len(parts) == 4 else ""
+                s = srv._keys.get(parts[2]) if kind in ("c", "b") else None
+                path = None
+                if s is not None and s.ready:
+                    name = urllib.parse.unquote(parts[3])
+                    path = srv.host.cover(name) if kind == "c" else srv.host.bands(name)
+                if not path or not os.path.isfile(path):
+                    self.send_error(404)
+                    return
+                with open(path, "rb") as f:
+                    body = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/octet-stream" if kind == "b" else
+                                 "image/png" if path.lower().endswith(".png") else "image/jpeg")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "private, max-age=300")
+                self.end_headers()
+                self.wfile.write(body)
+
+        return Handler
+
+    # -- what the GUI calls ---------------------------------------------------------------------------------------------
+    def online(self) -> set[str]:
+        return {s.device for s in list(self._sessions) if s.ready and s.device}
+
+    def new_offer(self) -> PairOffer:
+        self.offer = PairOffer.new()
+        return self.offer
+
+    def cancel_offer(self) -> None:
+        self.offer = None
+
+    def pair_uri(self, offer: PairOffer, hosts: list[str]) -> str:
+        return pair_uri(hosts, self.port, offer.code, self.info.name, self.book.agent_id, self.book.home_id, offer.k)
+
+    def push_state(self, device: str | None = None) -> None:
+        async def go():
+            for s in list(self._sessions):
+                if s.ready and (device is None or s.device == device):
+                    await s.push_state()
+        self._call(go)
+
+    def event(self, e: str, device: str | None = None, **data) -> None:
+        async def go():
+            for s in list(self._sessions):
+                if s.ready and (device is None or s.device == device):
+                    await s.event(e, **data)
+        self._call(go)
+
+    def set_role(self, device: str, role: str) -> bool:
+        if role not in ROLES or not self.book.set_role(device, role):
+            return False
+        self.host.role_changed(device, role)
+        self.push_state(device)          # the phone redraws at once; the PC checks the role on every command anyway
+        self.on_change()
+        return True
+
+    def disconnect(self, device: str) -> None:
+        """Drops the phone's connection now; it may come back (it is still paired)."""
+        async def go():
+            for s in list(self._sessions):
+                if s.device == device:
+                    await s.close()
+        self._call(go)
+
+    def block(self, device: str, seconds: float | None) -> bool:
+        """Turns the phone away for `seconds` (None = until unblock): drops it now and stops what it watches."""
+        if not self.book.block(device, seconds):
+            return False
+
+        async def go():
+            for s in list(self._sessions):
+                if s.device == device:
+                    await s.close()
+        self._call(go)
+        self.host.phone_gone(device)
+        self.on_change()
+        return True
+
+    def unblock(self, device: str) -> bool:
+        ok = self.book.unblock(device)      # it comes back on its own: the phone retries
+        self.on_change()
+        return ok
+
+    def unpair(self, device: str) -> None:
+        self.book.remove(device)
+
+        async def go():
+            for s in list(self._sessions):
+                if s.device == device:
+                    await s.close()
+        self._call(go)
+        self.host.phone_gone(device)
+        self.on_change()
+
+
+def local_name() -> str:
+    try:
+        return socket.gethostname()[:64]
+    except OSError:
+        return "PC"
