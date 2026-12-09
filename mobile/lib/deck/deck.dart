@@ -32,11 +32,30 @@ class Deck extends ChangeNotifier {
   int _tries = 0;
   bool _disposed = false;
   final _events = StreamController<Map<String, dynamic>>.broadcast();
+  final _notices = StreamController<String>.broadcast();
+
+  /// The PC's videos (the `library` command), fetched every few seconds while connected; every screen reads these.
+  List<Map<String, dynamic>> videos = const [];
+  bool loaded = false;
+
+  /// How long a ping to the PC takes (the "Direct · 18 ms" in the top bar); null until measured.
+  Duration? rtt;
+  DateTime? connectedAt;
+  Timer? _poll;
+  int _polls = 0;
+
+  /// The phone's own choices.
+  ThemeMode themeMode = ThemeMode.system;
+  bool resumePlayback = true;
+  bool autoNext = true;
 
   bool get isRemote => state['role'] == 'remote';
   String get pcName => (state['name'] as String?) ?? pc?.name ?? '';
   String get pcVersion => state['version'] is String ? '${state['version']} (${state['build']})' : '';
   Stream<Map<String, dynamic>> get events => _events.stream;
+
+  /// Short notices for a toast: "role:remote", "role:viewer".
+  Stream<String> get notices => _notices.stream;
 
   /// Covers come from a small HTTP server on the PC, under a key made for this connection.
   String coverUrl(String id) => '${state['covers'] ?? ''}${Uri.encodeComponent(id)}';
@@ -44,6 +63,10 @@ class Deck extends ChangeNotifier {
   Future<void> start() async {
     _device = await store.deviceId();
     _intro = await _makeIntro();
+    themeMode = switch (await store.pref('theme')) { 'light' => ThemeMode.light, 'dark' => ThemeMode.dark, _ => ThemeMode.system };
+    resumePlayback = await store.pref('resume') != '0';
+    autoNext = await store.pref('next') != '0';
+    _poll = Timer.periodic(const Duration(seconds: 3), (_) => _tick());
     pc = await store.pc();
     if (pc == null) {
       _set(DeckStatus.unpaired);
@@ -143,7 +166,9 @@ class Deck extends ChangeNotifier {
     state = s.state;
     error = '';
     s.states.listen((st) {
+      final was = state['role'];
       state = st;
+      if (was != null && st['role'] != null && was != st['role']) _notices.add('role:${st['role']}');
       if (pc != null && st['name'] is String && st['name'] != pc!.name) {
         pc = pc!.copyWith(name: st['name'] as String);
         unawaited(store.savePc(pc!));
@@ -157,7 +182,62 @@ class Deck extends ChangeNotifier {
         if (pc != null && !_disposed) _offline();
       }
     });
+    connectedAt = DateTime.now();
     _set(DeckStatus.online);
+    unawaited(refresh());
+    unawaited(_ping());
+  }
+
+  Future<void> _tick() async {
+    if (status != DeckStatus.online) return;
+    await refresh();
+    if (_polls++ % 4 == 0) await _ping();
+  }
+
+  Future<void> _ping() async {
+    final s = session;
+    if (s == null || !s.isOpen) return;
+    try {
+      rtt = await s.ping();
+      notifyListeners();
+    } on Object {
+      // a slow ping only leaves the old number
+    }
+  }
+
+  /// Fetches the PC's videos again (screens call it after a command, the timer every 3 s).
+  Future<void> refresh() async {
+    if (status != DeckStatus.online) return;
+    final r = await cmd('library');
+    if (!r.ok || _disposed) return;
+    videos = (r.r['videos'] as List? ?? []).cast<Map<String, dynamic>>();
+    loaded = true;
+    notifyListeners();
+  }
+
+  Map<String, dynamic>? video(String id) {
+    for (final v in videos) {
+      if (v['id'] == id) return v;
+    }
+    return null;
+  }
+
+  Future<void> setTheme(ThemeMode m) async {
+    themeMode = m;
+    notifyListeners();
+    await store.setPref('theme', switch (m) { ThemeMode.light => 'light', ThemeMode.dark => 'dark', _ => 'system' });
+  }
+
+  Future<void> setResume(bool on) async {
+    resumePlayback = on;
+    notifyListeners();
+    await store.setPref('resume', on ? '1' : '0');
+  }
+
+  Future<void> setAutoNext(bool on) async {
+    autoNext = on;
+    notifyListeners();
+    await store.setPref('next', on ? '1' : '0');
   }
 
   Future<CmdResult> cmd(String action, [Map<String, dynamic> args = const {}]) async {
@@ -175,6 +255,8 @@ class Deck extends ChangeNotifier {
     await store.forgetPc();
     pc = null;
     state = const {};
+    videos = const [];
+    loaded = false;
     _set(DeckStatus.unpaired);
   }
 
@@ -187,8 +269,10 @@ class Deck extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _retry?.cancel();
+    _poll?.cancel();
     session?.close();
     _events.close();
+    _notices.close();
     super.dispose();
   }
 }

@@ -325,6 +325,19 @@ def test_a_viewer_plays_a_paused_video_and_it_is_paused_again_after(tmp_path):
             urllib.request.urlopen(url, timeout=3)
         assert ph.cmd("video", id=lesson.id)["r"]["me"]["p"] == 42.0
         assert ph.cmd("video", id="nope")["err"] == "not_found"
+        mine = ph.cmd("phones")["r"]["phones"]                                 # a Viewer sees its own phone only
+        assert len(mine) == 1 and mine[0]["you"] and mine[0]["online"] and mine[0]["role"] == "viewer"
+        assert "token" not in mine[0]
+        assert ph.cmd("peers", id=lesson.id)["err"] == "not_allowed"
+        assert srv.set_role("phone-a", REMOTE)
+        ph.wait("state")
+        swarm = ph.cmd("peers", id=lesson.id)["r"]                            # the Peers screen: slim rows
+        assert swarm["total"] >= len(swarm["peers"]) and all(set(r) >= {"address", "client", "down", "up"} for r in swarm["peers"])
+        assert ph.cmd("peers", id="nope")["err"] == "not_found"
+        assert ph.cmd("limits", down=0, up=-1)["ok"]                         # -1 = don't upload
+        assert lib.rate_limits() == (0, -1)
+        assert ph.cmd("limits", down=0, up=-2)["ok"] is False
+        assert ph.cmd("limits", down=0, up=0)["ok"] and lib.rate_limits() == (0, 0)
         ph.close()
     finally:
         srv.stop()

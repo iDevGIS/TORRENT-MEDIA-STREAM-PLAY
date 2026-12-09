@@ -164,6 +164,7 @@ class DeckServer:
         local = ws.local_address[0] if ws.local_address else ""
         s = HostSession(self.book, self.info, self.host, send, close, via="lan", offer=lambda: self.offer,
                         on_paired=lambda d: self.on_change(), local_ip=local)
+        s.online = self.online          # who else is connected (the phones command)
         s.cover_key = secrets.token_urlsafe(16)
         s.cover_base = f"http://{local}:{self.cover_port}/c/{s.cover_key}/"
         s.info = Info(self.info.name, self.info.version, self.info.build, {"covers": s.cover_base})

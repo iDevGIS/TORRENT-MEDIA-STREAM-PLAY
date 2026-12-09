@@ -115,6 +115,8 @@ class LibraryHost(DeckHost):
                 raise ValueError
             self.book.set_position(device, f"{lid}:{ep}" if ep >= 0 else lid, pos, dur)
             return {}
+        if action == "phones":
+            return {"phones": self._phones(device, role, session)}
         if role != REMOTE:              # the session checked already; this is the second lock on the door
             raise Refused("not_allowed")
         if action == "pause":
@@ -132,17 +134,39 @@ class LibraryHost(DeckHost):
             return {}
         if action == "limits":
             down, up = int(v["down"]), int(v["up"])
-            if down < 0 or up < 0:
+            if down < 0 or up < -1:          # up -1 = don't upload (Library.set_rate_limits)
                 raise ValueError
             self.gui(lambda: self.lib.set_rate_limits(down, up))
             return {}
         if action == "online":
             return self.gui(lambda: self._online(self.lib.totals()))
         if action == "peers":
-            lid = str(v.get("id", ""))
-            rows = self.gui(lambda: self.lib.peers(lid))
-            return {"peers": rows[:60]}
+            lid = str(v["id"])
+
+            def get():
+                if lid not in self.lib.lessons:
+                    raise Refused("not_found")
+                groups = self.lib.peers(lid)
+                return groups[0]["rows"] if groups else []
+            rows = self.gui(get)
+            # one frame holds ~11 KB: the busiest 40, with only what the phone's list shows
+            keep = ("address", "client", "web", "down", "up", "progress", "seed", "transport", "lan", "country")
+            return {"peers": [{k: r[k] for k in keep} for r in rows[:40]], "total": len(rows)}
         raise Refused("unknown_action")
+
+    def _phones(self, device: str, role: str, session) -> list[dict]:
+        """The Phones on this PC screen. A Viewer sees its own phone only; a Remote every phone (never a token)."""
+        online = session.online() if hasattr(session, "online") else set()
+        watching = self.watching()
+        out = []
+        for p in self.book.phones():
+            if role != REMOTE and p["id"] != device:
+                continue
+            out.append({"you": p["id"] == device, "name": p["name"], "kind": p["kind"], "model": p["model"],
+                        "os": p["os"], "app": p["app"], "build": p["build"], "role": p["role"],
+                        "online": p["id"] in online or p["id"] == device, "watching": watching.get(p["id"], ""),
+                        "paired": p["paired"], "seen": p["seen"], "blocked": bool(p.get("block"))})
+        return out
 
     def _play(self, device: str, lid: str, episode: int, ip: str) -> dict:
         self._stop(device)

@@ -338,9 +338,16 @@ P2P (WebRTC) path from outside the home, HLS transcoding (ABR), the pairing link
   whole card opens the page) shows the total.
 - **PhoneBook** (`<data>/deck/phones.json`): `home` (homeId, for partners later), `agent`, phones with role and
   intro (name, kind, app, build, model, os); tokens DPAPI-encrypted on Windows. Unpair deletes the row and its positions.
-- **The phone app** (`mobile/`, Flutter 3.50, `com.idevgis.tmspdeck`): `lib/core/` is the protocol without Flutter,
-  `lib/deck/` the connection (reconnects with backoff; `auth_failed` = unpaired on the PC: forget), `lib/ui/` the
-  screens. media_kit (libmpv) plays; Android needs `usesCleartextTraffic` and iOS `NSAllowsLocalNetworking` for the
+- **The phone app** (`mobile/`, Flutter 3.50 with Material from the `material_ui` package, `com.idevgis.tmspdeck`):
+  `lib/core/` is the protocol without Flutter, `lib/deck/` the connection (reconnects with backoff; `auth_failed` =
+  unpaired on the PC: forget; `Deck.videos` is the library, fetched every 3 s, and a ping every 12 s for "Direct · ms";
+  theme and playback choices in `store.pref`), `lib/ui/` the screens, **built to `DESIGN/tmsp-deck/project/Phone.dc.html`**:
+  `kit.dart` holds its tokens (`Tok` = const T, dark/light), the gradient, the fonts (Sora / Inter / Geist Mono, bundled
+  under OFL in `assets/fonts/`, registered with `LicenseRegistry`), its icon paths (`kIcons` = const I) and the drawn
+  posters (`Poster`: the PC's cover over art picked by a hash of the id); `cards.dart` the shared tiles; one file per
+  screen (library + All, details + the paused sheet, player, remote + Limits + Peers, settings + About + Phones, pair);
+  `shell.dart` the floating tab bar (Remote only for a Remote; no Live tab until Live exists). The `phones` command gives
+  the Phones screen (a Viewer gets its own row only); `limits` takes up -1 = don't upload. media_kit (libmpv) plays; Android needs `usesCleartextTraffic` and iOS `NSAllowsLocalNetworking` for the
   LAN HTTP. `flutter test` / `flutter analyze` must pass. `pubspec.yaml`'s version is written by `tools/version.py`.
 - Tests: `tests/test_deck.py` (ports: random; the video test uses 46896/46897 like test_cast), `tests/test_version.py`.
 

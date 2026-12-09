@@ -62,4 +62,8 @@ class DeckStore {
   Future<void> savePc(SavedPc pc) => _s.write(key: _kPc, value: jsonEncode(pc.toJson()));
 
   Future<void> forgetPc() => _s.delete(key: _kPc);
+
+  /// The phone's own choices (theme, playback): plain values, kept with the rest.
+  Future<String?> pref(String key) => _s.read(key: 'tmsp.pref.$key');
+  Future<void> setPref(String key, String value) => _s.write(key: 'tmsp.pref.$key', value: value);
 }

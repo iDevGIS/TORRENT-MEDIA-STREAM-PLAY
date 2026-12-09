@@ -46,12 +46,13 @@ ACTIONS = {
     "play": VIEWER,         # {"id","episode"?} -> {"url","mime","name","size","resume","pc"}
     "stop": VIEWER,         # {"id","position"?,"duration"?}
     "position": VIEWER,     # {"id","episode"?,"position","duration"}
+    "phones": VIEWER,       # {} -> {"phones":[...]}: a Viewer gets its own phone only, a Remote every phone
     # running the PC: Remote phones only
     "pause": REMOTE,        # {"id","paused"}
     "pauseAll": REMOTE,     # {"paused"}
-    "limits": REMOTE,       # {"down","up"} bytes/s, 0 = none
+    "limits": REMOTE,       # {"down","up"} bytes/s, 0 = none, up -1 = don't upload
     "online": REMOTE,       # {} -> speeds, peers, limits, storage
-    "peers": REMOTE,        # {"id"?} -> peer rows
+    "peers": REMOTE,        # {"id"} -> {"peers":[up to 40 slim rows], "total"}
 }
 _RANK = {VIEWER: 0, REMOTE: 1}
 

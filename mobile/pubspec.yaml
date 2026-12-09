@@ -43,6 +43,7 @@ dependencies:
   media_kit_video: ^2.0.1
   media_kit_libs_video: ^1.0.7
   device_info_plus: ^13.3.0
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:
@@ -96,3 +97,20 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+  # The design's fonts (DESIGN/tmsp-deck): bundled, never fetched at run time. OFL licences in assets/fonts.
+  fonts:
+    - family: Sora
+      fonts:
+        - asset: assets/fonts/Sora.ttf
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
+    - family: GeistMono
+      fonts:
+        - asset: assets/fonts/GeistMono.ttf
+  assets:
+    - assets/fonts/OFL-Sora.txt
+    - assets/fonts/OFL-Inter.txt
+    - assets/fonts/OFL-GeistMono.txt
+    - assets/logo.png
