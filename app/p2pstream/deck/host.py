@@ -10,6 +10,7 @@ everything is paused or the disk is full, which still win (the phone then watche
 """
 from __future__ import annotations
 
+import collections
 import logging
 import os
 import threading
@@ -24,6 +25,7 @@ from .session import Refused
 log = logging.getLogger("p2pstream.deck")
 
 READY_WAIT = 25.0          # play waits this long for the head and tail pieces, then says not_ready (the phone retries)
+RATE_WINDOW = 5.0          # the "now" rate to a phone is averaged over this long: players read in bursts
 
 
 class _PhoneStream:
@@ -31,6 +33,7 @@ class _PhoneStream:
         self.lid = lid
         self.streamer = streamer
         self.repause = repause          # the video was paused on the PC: pause it again when the phone stops
+        self.samples: collections.deque[tuple[float, int]] = collections.deque()   # (monotonic, bytes sent)
 
 
 class LibraryHost(DeckHost):
@@ -203,6 +206,32 @@ class LibraryHost(DeckHost):
             lesson = self.lib.lessons.get(ps.lid)
             if lesson is not None:
                 out[d] = pretty_title(getattr(ps.streamer, "name", "") or lesson.name)
+        return out
+
+    def traffic(self) -> dict[str, dict]:
+        """device -> what its viewing costs now, for the Phones page (GUI thread, once a second):
+        rate = bytes/s this PC sends to the phone (over RATE_WINDOW), sent = bytes this viewing,
+        progress / down = how much of the video this PC has, and how fast it is still getting it from peers."""
+        with self._lock:
+            streams = dict(self._streams)
+        now = time.monotonic()
+        out = {}
+        for d, ps in streams.items():
+            sent = ps.streamer.lan_sent
+            ps.samples.append((now, sent))
+            while len(ps.samples) > 2 and now - ps.samples[0][0] > RATE_WINDOW:
+                ps.samples.popleft()
+            t0, b0 = ps.samples[0]
+            rate = (sent - b0) / (now - t0) if now - t0 >= 0.5 else 0.0
+            row = {"rate": int(rate), "sent": int(sent), "progress": 0.0, "down": 0}
+            if ps.lid in self.lib.lessons:
+                try:
+                    st = self.lib.status(ps.lid)
+                    row["progress"] = float(st["progress"])
+                    row["down"] = int(st["down"])
+                except Exception:
+                    pass
+            out[d] = row
         return out
 
     def phone_gone(self, device: str) -> None:

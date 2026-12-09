@@ -125,7 +125,10 @@ ApplicationWindow {
         onOpenUpdates: updateDialog.showUpdates()
         onOpenAbout: aboutDialog.show()
         onOpenPeers: win.openPeers("")
-        onOpenPhones: win.phonesOpen = true
+        onOpenPhones: (pair) => {
+            win.phonesOpen = true
+            if (pair) Qt.callLater(() => { if (phonesLoader.item) phonesLoader.item.openPair() })
+        }
         onOpenTorrentFile: fileDialog.open()
         errorText: (code) => library.errorText(code)
     }

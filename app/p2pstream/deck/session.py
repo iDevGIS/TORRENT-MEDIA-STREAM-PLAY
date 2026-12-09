@@ -5,6 +5,8 @@ Handshake (plain JSON; a relay could see it, so no secrets):
     phone -> {"t":"pair","code","device","cnonce"[,"manual":true]}  -> {"t":"paired","tokenx","smac"}
     phone -> {"t":"auth","device","cnonce","mac"}                     -> {"t":"authed","smac"}
     errors: {"t":"error","code": bad_code | expired | scan_required | auth_failed | auth_required | self}
+            {"t":"error","code":"blocked","until":<epoch s, 0 = until the PC unblocks it>}: still paired, keep the
+            token and try again later. Sent only after the phone's MAC checked out, so nobody else learns of a block.
 Then every frame is sealed (crypto.Channel). The phone's first sealed frame is
     {"t":"intro","name","kind":"android"|"ios","app":"1.19.0","build":11900,"model","os"}
 and the PC answers with {"t":"state",...} (again whenever it changes). Commands:
@@ -218,6 +220,10 @@ class HostSession:
         token = self.book.token(device)
         if token is None or not crypto.mac_equals(crypto.auth_mac(token, self.nonce, cnonce), mac):
             return await self._error("auth_failed")
+        until = self.book.blocked(device)
+        if until is not None:
+            await self._plain({"t": "error", "code": "blocked", "until": 0 if until < 0 else int(until)})
+            return await self.close()
         await self._plain({"t": "authed", "smac": crypto.server_mac(token, self.nonce, cnonce)})
         self._open(device, token, cnonce)
 
@@ -233,8 +239,8 @@ class HostSession:
                 raise ValueError
         except (crypto.SealError, ValueError):
             return await self.close()      # no reply
-        if self.book.role(self.device) is None:   # unpaired on the PC meanwhile
-            return await self.close()
+        if self.book.role(self.device) is None or self.book.blocked(self.device) is not None:
+            return await self.close()           # unpaired or blocked on the PC meanwhile
         t = m.get("t")
         if not self.ready:
             if t != "intro":

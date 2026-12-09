@@ -10,8 +10,11 @@ import 'tmsp_crypto.dart';
 
 /// Why a connection could not be opened: a code from the PC (bad_code, expired, auth_failed, …) or a local one.
 class TmspError implements Exception {
-  const TmspError(this.code);
+  const TmspError(this.code, {this.until = 0});
   final String code;
+
+  /// For `blocked`: when the PC lets this phone back in (epoch seconds); 0 = when the PC unblocks it.
+  final int until;
 
   /// The PC could not prove it knows our token. Keep the token: this may be another machine at that address.
   static const untrusted = 'untrusted';
@@ -93,7 +96,7 @@ class TmspSession {
       if (raw.length > kMaxFrameBytes) throw const TmspError(TmspError.protocol);
       final j = jsonDecode(raw);
       if (j is! Map<String, dynamic>) throw const TmspError(TmspError.protocol);
-      if (j['t'] == 'error') throw TmspError('${j['code']}');
+      if (j['t'] == 'error') throw TmspError('${j['code']}', until: j['until'] is int ? j['until'] as int : 0);
       return j;
     }
 

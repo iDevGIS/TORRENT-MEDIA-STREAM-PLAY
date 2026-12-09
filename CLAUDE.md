@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 77 passed
+python -m pytest -q              # must print 78 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
@@ -324,6 +324,17 @@ P2P (WebRTC) path from outside the home, HLS transcoding (ABR), the pairing link
   phone connected to>)`, the TV path, so piece rushing works; it waits up to 25 s for `head_ready` else `not_ready`
   (the phone retries). Plain HTTP on the LAN with a random path (PRIVACY says so). Positions are per phone
   (`PhoneBook`, `<lid>` or `<lid>:<file index>` for a series).
+- **Block** (`PhoneBook.block` / `blocked`, `DeckServer.block` / `unblock`, the Phones page's Block menu: 15 min, an
+  hour, a day, or until unblocked): the phone stays paired (role, positions, token kept) but `_auth` answers
+  `{"t":"error","code":"blocked","until":<epoch, 0 = no end>}`, only after its MAC checked out (nobody else learns of
+  it), and the PC drops it at once and stops its stream. The phone keeps the PC and retries (`DeckStatus.blocked`).
+  Pairing it again with a code shown on the PC starts it over unblocked.
+- **Traffic** (`LibraryHost.traffic`, once a second from `DeckBridge._tick`): `Streamer.lan_sent` counts what the LAN
+  server sent; the rate is averaged over 5 s (players read in bursts). The page shows it per phone ("x to this
+  phone", Streaming now / Sent this viewing / how much of the video the PC has); the sidebar's **Phones card** (its own
+  section; เฮีย wanted it short and pretty: one row of stacked phone tiles with a state dot each, "0/4 online" over
+  role counts as icons, the pair QR; a slim strip with the title and the total rate only while one watches; the
+  whole card opens the page) shows the total.
 - **PhoneBook** (`<data>/deck/phones.json`): `home` (homeId, for partners later), `agent`, phones with role and
   intro (name, kind, app, build, model, os); tokens DPAPI-encrypted on Windows. Unpair deletes the row and its positions.
 - **The phone app** (`mobile/`, Flutter 3.50, `com.idevgis.tmspdeck`): `lib/core/` is the protocol without Flutter,

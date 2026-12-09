@@ -12,7 +12,7 @@ import '../core/session.dart';
 import '../version.dart';
 import 'store.dart';
 
-enum DeckStatus { starting, unpaired, connecting, online, offline }
+enum DeckStatus { starting, unpaired, connecting, online, offline, blocked }
 
 class Deck extends ChangeNotifier {
   Deck({DeckStore? store}) : store = store ?? DeckStore();
@@ -22,6 +22,9 @@ class Deck extends ChangeNotifier {
   SavedPc? pc;
   TmspSession? session;
   String error = '';
+
+  /// Blocked by the PC: still paired, it turns this phone away until then (null = until the PC unblocks it).
+  DateTime? blockedUntil;
   Map<String, dynamic> state = const {};
   String _device = '';
   Intro? _intro;
@@ -98,13 +101,23 @@ class Deck extends ChangeNotifier {
     final p = pc;
     if (p == null || _disposed) return;
     _retry?.cancel();
-    if (status != DeckStatus.online) _set(DeckStatus.connecting);
+    if (status != DeckStatus.online && status != DeckStatus.blocked) _set(DeckStatus.connecting);
     try {
       final link = await WebSocketLink.connectFirst(_uris(p.hosts, p.port));
       final s = await TmspSession.auth(link, agentId: p.agentId, deviceId: _device, token: p.token, intro: _intro!);
       _tries = 0;
+      blockedUntil = null;
       _attach(s);
     } on TmspError catch (e) {
+      if (e.code == 'blocked') {
+        // still paired: keep the token and try again when the block ends (or now and then, for one with no end)
+        blockedUntil = e.until > 0 ? DateTime.fromMillisecondsSinceEpoch(e.until * 1000) : null;
+        _set(DeckStatus.blocked);
+        final left = blockedUntil?.difference(DateTime.now());
+        _retry = Timer(left == null || left > const Duration(minutes: 2) ? const Duration(minutes: 2)
+            : left + const Duration(seconds: 2), connect);
+        return;
+      }
       if (e.code == 'auth_failed') {
         // the PC unpaired this phone: forget it (pairing again is the only way back)
         await forget(local: true);
@@ -193,5 +206,6 @@ String errorText(String code) => switch (code) {
       'timeout' => 'The PC took too long to answer.',
       'closed' => 'Not connected to the PC.',
       'unpaired' => 'The PC unpaired this phone. Pair again to watch.',
+      'blocked' => 'The PC has blocked this phone for now.',
       _ => 'Something went wrong ($code).',
     };

@@ -809,47 +809,47 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="202" />
+        <location filename="../qml/Main.qml" line="205" />
         <source>Open a .torrent file</source>
         <translation>打开 .torrent 文件</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="203" />
+        <location filename="../qml/Main.qml" line="206" />
         <source>Torrent files (*.torrent)</source>
         <translation>种子文件 (*.torrent)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="247" />
+        <location filename="../qml/Main.qml" line="250" />
         <source>Drop to open</source>
         <translation>松开即可打开</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="266" />
+        <location filename="../qml/Main.qml" line="269" />
         <source>Link copied. Anyone with it can watch.</source>
         <translation>链接已复制，拿到链接的人都能观看。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="267" />
+        <location filename="../qml/Main.qml" line="270" />
         <source>Your videos are in the new folder.</source>
         <translation>视频已移到新文件夹。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="268" />
+        <location filename="../qml/Main.qml" line="271" />
         <source>The .torrent file is saved.</source>
         <translation>.torrent 文件已保存。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="269" />
+        <location filename="../qml/Main.qml" line="272" />
         <source>The .torrent file couldn’t be saved.</source>
         <translation>无法保存 .torrent 文件。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="270" />
+        <location filename="../qml/Main.qml" line="273" />
         <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
         <translation>视频信息尚未到达，所以还没有可保存的 .torrent 文件。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="253" />
+        <location filename="../qml/Main.qml" line="256" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>支持 .torrent 文件 · 开头下载完即可播放</translation>
     </message>
@@ -1261,371 +1261,471 @@
     <name>PhonesPage</name>
     <message>
         <location filename="../qml/PhonesPage.qml" line="33" />
-        <location filename="../qml/PhonesPage.qml" line="60" />
+        <location filename="../qml/PhonesPage.qml" line="80" />
         <source>A phone</source>
         <translation>一台手机</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="37" />
+        <location filename="../qml/PhonesPage.qml" line="42" />
+        <source>Blocked until you unblock it</source>
+        <translation>屏蔽直到你解除</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="42" />
+        <source>Blocked until %1</source>
+        <translation>屏蔽至 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="45" />
+        <source>%1 to this phone</source>
+        <translation>发往这台手机 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="47" />
+        <source>All on this PC</source>
+        <translation>已全部在这台电脑上</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="48" />
+        <source>%1 % · getting %2</source>
+        <translation>%1 % · 正在获取 %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="52" />
+        <source>%1 is blocked for a while · it stays paired</source>
+        <translation>已暂时屏蔽 %1 · 仍保持配对</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="53" />
+        <source>%1 is blocked until you unblock it</source>
+        <translation>已屏蔽 %1，直到你解除</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="57" />
         <source>Watching %1</source>
         <translation>正在看 %1</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="38" />
+        <location filename="../qml/PhonesPage.qml" line="58" />
         <source>Online · idle</source>
         <translation>在线 · 空闲</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="39" />
+        <location filename="../qml/PhonesPage.qml" line="59" />
         <source>Last seen %1</source>
         <translation>上次在线 %1</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="50" />
+        <location filename="../qml/PhonesPage.qml" line="70" />
         <source>%1 is a Viewer now · its controls stopped at once</source>
         <translation>%1 现在是观众 · 控制立即停止</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="60" />
+        <location filename="../qml/PhonesPage.qml" line="80" />
         <source>%1 is paired as a Viewer</source>
         <translation>%1 已作为观众配对</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="90" />
+        <location filename="../qml/PhonesPage.qml" line="110" />
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="118" />
+        <location filename="../qml/PhonesPage.qml" line="138" />
         <source>Phones</source>
         <translation>手机</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="121" />
+        <location filename="../qml/PhonesPage.qml" line="141" />
         <source>%1 paired</source>
         <translation>已配对 %1 台</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="121" />
+        <location filename="../qml/PhonesPage.qml" line="141" />
         <source>%1 online</source>
         <translation>在线 %1</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="122" />
+        <location filename="../qml/PhonesPage.qml" line="142" />
         <source>roles are set here, never on a phone</source>
         <translation>角色只在这里设置，手机上不能改</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="132" />
+        <location filename="../qml/PhonesPage.qml" line="152" />
         <source>Find a phone or a model</source>
         <translation>查找手机或型号</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="137" />
+        <location filename="../qml/PhonesPage.qml" line="157" />
         <source>Find a phone</source>
         <translation>查找手机</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="154" />
+        <location filename="../qml/PhonesPage.qml" line="174" />
         <source>All</source>
         <translation>全部</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="154" />
-        <location filename="../qml/PhonesPage.qml" line="241" />
-        <location filename="../qml/PhonesPage.qml" line="451" />
+        <location filename="../qml/PhonesPage.qml" line="174" />
+        <location filename="../qml/PhonesPage.qml" line="261" />
+        <location filename="../qml/PhonesPage.qml" line="483" />
         <source>Online</source>
         <translation>在线</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="155" />
-        <location filename="../qml/PhonesPage.qml" line="451" />
-        <location filename="../qml/PhonesPage.qml" line="553" />
+        <location filename="../qml/PhonesPage.qml" line="175" />
+        <location filename="../qml/PhonesPage.qml" line="483" />
+        <location filename="../qml/PhonesPage.qml" line="620" />
         <source>Offline</source>
         <translation>离线</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="181" />
-        <location filename="../qml/PhonesPage.qml" line="218" />
-        <location filename="../qml/PhonesPage.qml" line="618" />
+        <location filename="../qml/PhonesPage.qml" line="201" />
+        <location filename="../qml/PhonesPage.qml" line="238" />
+        <location filename="../qml/PhonesPage.qml" line="706" />
         <source>Pair a phone</source>
         <translation>配对手机</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="202" />
+        <location filename="../qml/PhonesPage.qml" line="222" />
         <source>Watch this PC's videos on your phone</source>
         <translation>在手机上看这台电脑的视频</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="209" />
+        <location filename="../qml/PhonesPage.qml" line="229" />
         <source>Install TMSP Deck on a phone and pair it with this PC. It watches videos while they download, and every phone joins as a Viewer: you choose here which ones may also control this PC.</source>
         <translation>在手机上安装 TMSP Deck 并与这台电脑配对。视频边下边看。每台手机都以观众 (Viewer) 身份加入，哪台还能控制这台电脑由你在这里决定。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="240" />
-        <location filename="../qml/PhonesPage.qml" line="473" />
+        <location filename="../qml/PhonesPage.qml" line="260" />
+        <location filename="../qml/PhonesPage.qml" line="508" />
         <source>Paired</source>
         <translation>已配对</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="240" />
+        <location filename="../qml/PhonesPage.qml" line="260" />
         <source>%1 iOS · %2 Android</source>
         <translation>iOS %1 · Android %2</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="241" />
+        <location filename="../qml/PhonesPage.qml" line="261" />
         <source>%1 offline</source>
         <translation>离线 %1</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="242" />
+        <location filename="../qml/PhonesPage.qml" line="262" />
         <source>Watching now</source>
         <translation>正在观看</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="242" />
+        <location filename="../qml/PhonesPage.qml" line="262" />
         <source>on this PC's videos</source>
         <translation>这台电脑的视频</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="243" />
+        <location filename="../qml/PhonesPage.qml" line="263" />
         <source>Remotes</source>
         <translation>遥控</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="243" />
+        <location filename="../qml/PhonesPage.qml" line="263" />
         <source>can control this PC</source>
         <translation>可以控制这台电脑</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="292" />
+        <location filename="../qml/PhonesPage.qml" line="312" />
         <source>%1 has TMSP Deck %2 and this PC %3. Update the older one so they keep working together.</source>
         <translation>%1 的 TMSP Deck 是 %2，这台电脑是 %3。请更新较旧的一方，以便继续配合使用。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="315" />
+        <location filename="../qml/PhonesPage.qml" line="335" />
         <source>PHONE</source>
         <translation>手机</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="315" />
+        <location filename="../qml/PhonesPage.qml" line="335" />
         <source>NOW</source>
         <translation>当前</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="315" />
+        <location filename="../qml/PhonesPage.qml" line="335" />
         <source>TMSP DECK</source>
         <translation>TMSP DECK</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="315" />
-        <location filename="../qml/PhonesPage.qml" line="497" />
+        <location filename="../qml/PhonesPage.qml" line="335" />
+        <location filename="../qml/PhonesPage.qml" line="564" />
         <source>ROLE</source>
         <translation>角色</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="372" />
+        <location filename="../qml/PhonesPage.qml" line="392" />
         <source>NEW</source>
         <translation>新</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="409" />
+        <location filename="../qml/PhonesPage.qml" line="441" />
         <source>No phone matches "%1".</source>
         <translation>没有与“%1”匹配的手机。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="409" />
+        <location filename="../qml/PhonesPage.qml" line="441" />
         <source>No phone here.</source>
         <translation>这里没有手机。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="469" />
+        <location filename="../qml/PhonesPage.qml" line="483" />
+        <source>Blocked</source>
+        <translation>已屏蔽</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="501" />
         <source>TMSP Deck</source>
         <translation>TMSP Deck</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="470" />
+        <location filename="../qml/PhonesPage.qml" line="502" />
         <source>System</source>
         <translation>系统</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="471" />
+        <location filename="../qml/PhonesPage.qml" line="503" />
         <source>Model</source>
         <translation>型号</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="472" />
+        <location filename="../qml/PhonesPage.qml" line="504" />
         <source>Connection</source>
         <translation>连接</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="472" />
+        <location filename="../qml/PhonesPage.qml" line="504" />
         <source>Same Wi-Fi</source>
         <translation>同一 Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="474" />
+        <location filename="../qml/PhonesPage.qml" line="505" />
+        <source>Streaming now</source>
+        <translation>当前串流</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="506" />
+        <source>Sent this viewing</source>
+        <translation>本次已发送</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="507" />
+        <source>The video</source>
+        <translation>视频</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="509" />
         <source>Last seen</source>
         <translation>上次在线</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="474" />
+        <location filename="../qml/PhonesPage.qml" line="509" />
         <source>Now</source>
         <translation>现在</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="503" />
+        <location filename="../qml/PhonesPage.qml" line="551" />
+        <source>It stays paired but this PC turns it away. It keeps its role and watch positions.</source>
+        <translation>仍保持配对，但这台电脑会拒绝它连接。它的角色和观看进度都会保留。</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="559" />
+        <source>Unblock</source>
+        <translation>解除屏蔽</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="560" />
+        <source>%1 can connect again</source>
+        <translation>%1 可以再次连接了</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="570" />
         <source>Viewer</source>
         <translation>观众</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="503" />
+        <location filename="../qml/PhonesPage.qml" line="570" />
         <source>Watches every video. Sees this PC, but changes nothing.</source>
         <translation>可以看所有视频。能看到这台电脑，但不能改动任何东西。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="504" />
+        <location filename="../qml/PhonesPage.qml" line="571" />
         <source>Remote</source>
         <translation>遥控</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="504" />
+        <location filename="../qml/PhonesPage.qml" line="571" />
         <source>Also stops and starts videos and sets speed limits.</source>
         <translation>还能停止和开始视频，并设置限速。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="541" />
+        <location filename="../qml/PhonesPage.qml" line="608" />
         <source>A phone can never change a role, its own included. Changes reach it at once, without pairing again.</source>
         <translation>手机永远不能更改角色，包括它自己的。这里的更改会立即生效，无需重新配对。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="553" />
+        <location filename="../qml/PhonesPage.qml" line="620" />
         <source>Disconnect now</source>
         <translation>立即断开</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="554" />
+        <location filename="../qml/PhonesPage.qml" line="621" />
         <source>%1 was disconnected · it can come back</source>
         <translation>已断开 %1 · 它还能重新连接</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="559" />
-        <location filename="../qml/PhonesPage.qml" line="795" />
+        <location filename="../qml/PhonesPage.qml" line="630" />
+        <source>Block</source>
+        <translation>屏蔽</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="636" />
+        <source>Turn this phone away</source>
+        <translation>拒绝这台手机连接</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="637" />
+        <source>For 15 minutes</source>
+        <translation>15 分钟</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="638" />
+        <source>For an hour</source>
+        <translation>一小时</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="639" />
+        <source>For a day</source>
+        <translation>一天</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="641" />
+        <source>Until I unblock it</source>
+        <translation>直到我解除</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="647" />
+        <location filename="../qml/PhonesPage.qml" line="883" />
         <source>Unpair</source>
         <translation>取消配对</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="619" />
+        <location filename="../qml/PhonesPage.qml" line="707" />
         <source>It can watch every video on this PC.</source>
         <translation>它可以看这台电脑上的所有视频。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="622" />
+        <location filename="../qml/PhonesPage.qml" line="710" />
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="640" />
+        <location filename="../qml/PhonesPage.qml" line="728" />
         <source>Pairing code</source>
         <translation>配对码</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="648" />
+        <location filename="../qml/PhonesPage.qml" line="736" />
         <source>This PC could not open its port for phones. Close other copies of the app and try again.</source>
         <translation>这台电脑无法打开手机用的端口。请关闭本应用的其他副本后重试。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="659" />
+        <location filename="../qml/PhonesPage.qml" line="747" />
         <source>A new code in %1 · one phone per code</source>
         <translation>%1 后换新码 · 一个码只配一台手机</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="669" />
+        <location filename="../qml/PhonesPage.qml" line="757" />
         <source>Install TMSP Deck on the phone.</source>
         <translation>在手机上安装 TMSP Deck。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="669" />
+        <location filename="../qml/PhonesPage.qml" line="757" />
         <source>Open it and tap Scan to pair.</source>
         <translation>打开应用，点“Scan to pair”。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="670" />
+        <location filename="../qml/PhonesPage.qml" line="758" />
         <source>Point the camera at this code. The phone must be on the same Wi-Fi as this PC.</source>
         <translation>用相机对准这个码。手机必须和这台电脑连同一个 Wi-Fi。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="697" />
+        <location filename="../qml/PhonesPage.qml" line="785" />
         <source>No camera? Type this code on the phone</source>
         <translation>没有相机？在手机上输入这个码</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="727" />
+        <location filename="../qml/PhonesPage.qml" line="815" />
         <source>Waiting for a phone…</source>
         <translation>正在等待手机…</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="731" />
+        <location filename="../qml/PhonesPage.qml" line="819" />
         <source>It joins as a Viewer. You can make it a Remote later, here.</source>
         <translation>它以观众身份加入。之后可以在这里改为遥控。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="760" />
+        <location filename="../qml/PhonesPage.qml" line="848" />
         <source>Make %1 a Remote?</source>
         <translation>把 %1 设为遥控？</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="761" />
+        <location filename="../qml/PhonesPage.qml" line="849" />
         <source>Unpair %1?</source>
         <translation>取消与 %1 的配对？</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="767" />
+        <location filename="../qml/PhonesPage.qml" line="855" />
         <source>A Remote can control this PC:</source>
         <translation>遥控可以控制这台电脑：</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="768" />
+        <location filename="../qml/PhonesPage.qml" line="856" />
         <source>It stops at once and can't reach this PC again until it is paired anew. Its watch positions are deleted from this PC.</source>
         <translation>它会立即停止，在重新配对前无法再连接这台电脑。它的观看进度会从这台电脑删除。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="772" />
+        <location filename="../qml/PhonesPage.qml" line="860" />
         <source>Stop and start any video, or everything</source>
         <translation>停止和开始任意视频，或全部</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="773" />
+        <location filename="../qml/PhonesPage.qml" line="861" />
         <source>Change the speed limits of this PC</source>
         <translation>更改这台电脑的限速</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="774" />
+        <location filename="../qml/PhonesPage.qml" line="862" />
         <source>See the peers, speeds and storage of this PC</source>
         <translation>查看这台电脑的节点、速度和存储</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="775" />
+        <location filename="../qml/PhonesPage.qml" line="863" />
         <source>Change roles or pair phones: that stays on this PC</source>
         <translation>更改角色或配对手机：只能在这台电脑上做</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="789" />
+        <location filename="../qml/PhonesPage.qml" line="877" />
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="795" />
+        <location filename="../qml/PhonesPage.qml" line="883" />
         <source>Make Remote</source>
         <translation>设为遥控</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="801" />
+        <location filename="../qml/PhonesPage.qml" line="889" />
         <source>%1 is a Remote now</source>
         <translation>%1 现在是遥控</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="804" />
+        <location filename="../qml/PhonesPage.qml" line="892" />
         <source>%1 is unpaired</source>
         <translation>已取消与 %1 的配对</translation>
     </message>
@@ -2528,90 +2628,112 @@
         <translation>已看完</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="144" />
+        <location filename="../qml/Sidebar.qml" line="143" />
         <source>Phones</source>
         <translation>手机</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="150" />
+        <location filename="../qml/Sidebar.qml" line="159" />
+        <location filename="../qml/Sidebar.qml" line="247" />
+        <location filename="../qml/Sidebar.qml" line="289" />
+        <source>Pair a phone</source>
+        <translation>配对手机</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="159" />
+        <source>See the phones</source>
+        <translation>查看手机</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="307" />
+        <source>%1 phones watching</source>
+        <translation>%1 台手机在观看</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="276" />
+        <source>Watch this PC's videos on it</source>
+        <translation>在手机上看这台电脑的视频</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="322" />
         <source>Publish</source>
         <translation>发布</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="151" />
+        <location filename="../qml/Sidebar.qml" line="323" />
         <source>Share a video</source>
         <translation>分享视频</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="151" />
+        <location filename="../qml/Sidebar.qml" line="323" />
         <source>Soon</source>
         <translation>即将推出</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="179" />
+        <location filename="../qml/Sidebar.qml" line="351" />
         <source>Restart to update</source>
         <translation>重启以更新</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="179" />
+        <location filename="../qml/Sidebar.qml" line="351" />
         <source>Update available</source>
         <translation>有可用更新</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="186" />
+        <location filename="../qml/Sidebar.qml" line="358" />
         <source>Downloading %1%</source>
         <translation>下载中 %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="187" />
-        <location filename="../qml/Sidebar.qml" line="546" />
+        <location filename="../qml/Sidebar.qml" line="359" />
+        <location filename="../qml/Sidebar.qml" line="718" />
         <source>Version %1</source>
         <translation>版本 %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="234" />
+        <location filename="../qml/Sidebar.qml" line="406" />
         <source>Storage</source>
         <translation>存储</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="238" />
+        <location filename="../qml/Sidebar.qml" line="410" />
         <source>%1 of %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="254" />
+        <location filename="../qml/Sidebar.qml" line="426" />
         <source>Limit reached · downloads paused</source>
         <translation>已达上限 · 下载已暂停</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="255" />
-        <location filename="../qml/Sidebar.qml" line="411" />
-        <location filename="../qml/Sidebar.qml" line="419" />
+        <location filename="../qml/Sidebar.qml" line="427" />
+        <location filename="../qml/Sidebar.qml" line="583" />
+        <location filename="../qml/Sidebar.qml" line="591" />
         <source>No limit</source>
         <translation>不限制</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="256" />
+        <location filename="../qml/Sidebar.qml" line="428" />
         <source>%1 free on %2</source>
         <translation>%2 可用 %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="340" />
+        <location filename="../qml/Sidebar.qml" line="512" />
         <source>Resume sharing</source>
         <translation>继续分享</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="340" />
+        <location filename="../qml/Sidebar.qml" line="512" />
         <source>Pause sharing</source>
         <translation>暂停分享</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="354" />
+        <location filename="../qml/Sidebar.qml" line="526" />
         <source>See the peers</source>
         <translation>查看节点</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="329" />
+        <location filename="../qml/Sidebar.qml" line="501" />
         <source>Speed limits</source>
         <translation>速度限制</translation>
     </message>
@@ -2621,115 +2743,120 @@
         <translation>添加视频</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="304" />
+        <location filename="../qml/Sidebar.qml" line="240" />
+        <source>online</source>
+        <translation>在线</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="476" />
         <source>Sharing paused</source>
         <translation>已暂停分享</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="304" />
+        <location filename="../qml/Sidebar.qml" line="476" />
         <source>Online</source>
         <translation>在线</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="313" />
+        <location filename="../qml/Sidebar.qml" line="485" />
         <source>Downloads too</source>
         <translation>下载也一样</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="377" />
+        <location filename="../qml/Sidebar.qml" line="549" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n 个节点</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="385" />
+        <location filename="../qml/Sidebar.qml" line="557" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 在发给你 · %2 在接收</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="419" />
+        <location filename="../qml/Sidebar.qml" line="591" />
         <source>Off</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="442" />
-        <location filename="../qml/Sidebar.qml" line="462" />
+        <location filename="../qml/Sidebar.qml" line="614" />
+        <location filename="../qml/Sidebar.qml" line="634" />
         <source>Others can't connect to you</source>
         <translation>其他人无法连接到你</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="471" />
+        <location filename="../qml/Sidebar.qml" line="643" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>你的网络运营商让多户人家共用一个地址 (CGNAT)，所以互联网上的电脑无法主动连接到你。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="473" />
+        <location filename="../qml/Sidebar.qml" line="645" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>你的路由器没有为本应用打开端口，所以互联网上的电脑无法主动连接到你。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="474" />
+        <location filename="../qml/Sidebar.qml" line="646" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>你和互联网之间有东西拒绝了连向你的连接：防火墙，或你的路由器前面的另一台路由器。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="477" />
+        <location filename="../qml/Sidebar.qml" line="649" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>视频仍能下载，但你只能与自己主动连接的节点分享。如果它们都已拥有该视频，就不会有任何上传。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="484" />
+        <location filename="../qml/Sidebar.qml" line="656" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>解决方法：向网络运营商申请公网 IP 地址。如果路由器允许，IPv6 节点仍可连接到你。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="486" />
+        <location filename="../qml/Sidebar.qml" line="658" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>解决方法：在路由器设置中打开 UPnP，或把端口 %1（TCP 和 UDP）转发到这台电脑。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="487" />
+        <location filename="../qml/Sidebar.qml" line="659" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>解决方法：在防火墙中允许本应用，或把端口 %1（TCP 和 UDP）转发到这台电脑。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="492" />
+        <location filename="../qml/Sidebar.qml" line="664" />
         <source>Got it</source>
         <translation>知道了</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="411" />
-        <location filename="../qml/Sidebar.qml" line="419" />
+        <location filename="../qml/Sidebar.qml" line="583" />
+        <location filename="../qml/Sidebar.qml" line="591" />
         <source>Limit</source>
         <translation>限速</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="509" />
+        <location filename="../qml/Sidebar.qml" line="681" />
         <source>Dark</source>
         <translation>深色</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="509" />
+        <location filename="../qml/Sidebar.qml" line="681" />
         <source>Light</source>
         <translation>浅色</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="509" />
+        <location filename="../qml/Sidebar.qml" line="681" />
         <source>Match system</source>
         <translation>跟随系统</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="517" />
+        <location filename="../qml/Sidebar.qml" line="689" />
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="546" />
-        <location filename="../qml/Sidebar.qml" line="547" />
+        <location filename="../qml/Sidebar.qml" line="718" />
+        <location filename="../qml/Sidebar.qml" line="719" />
         <source>Updates</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="553" />
+        <location filename="../qml/Sidebar.qml" line="725" />
         <source>About</source>
         <translation>关于</translation>
     </message>

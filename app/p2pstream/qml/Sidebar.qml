@@ -16,7 +16,7 @@ Item {
     signal openUpdates()
     signal openAbout()
     signal openPeers()                   // the Online card: the Peers page (Main)
-    signal openPhones()                  // the Phones row: TMSP Deck's phones (Main)
+    signal openPhones(bool pair)         // the Phones card: TMSP Deck's phones (Main); pair = open the Pair dialog too
     property bool phonesActive: false
     signal openTorrentFile()             // the "Open .torrent" link under the magnet field (Main's file dialog)
     property var errorText: (code) => code   // Main gives the library page's wording for openSource's codes
@@ -93,11 +93,9 @@ Item {
                     Layout.fillWidth: true
                     Layout.bottomMargin: 4
                     implicitHeight: 26
-                    Text {
-                        anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
+                    SectionHead {
+                        anchors { left: parent.left; leftMargin: 8; right: addBtn.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
                         text: qsTr("My library")
-                        font.family: Theme.font; font.pixelSize: 11; font.weight: Font.DemiBold; font.letterSpacing: 0.4
-                        color: Theme.faint
                     }
                     AbstractButton {
                         id: addBtn
@@ -136,15 +134,187 @@ Item {
                 NavItem { iconName: "down"; text: qsTr("Downloading"); count: page.count("downloading"); active: page.current &&  page.filter === "downloading"; onClicked: page.navigate("downloading") }
                 NavItem { iconName: "share"; text: qsTr("Sharing"); count: page.count("sharing"); active: page.current &&  page.filter === "sharing"; onClicked: page.navigate("sharing") }
                 NavItem { iconName: "done"; text: qsTr("Watched"); count: page.count("watched"); active: page.current &&  page.filter === "watched"; onClicked: page.navigate("watched") }
-                // TMSP Deck: online / paired phones
-                NavItem {
-                    objectName: "phonesNav"
-                    Layout.topMargin: 6
-                    iconName: "phone"
-                    text: qsTr("Phones")
-                    active: page.phonesActive
-                    badge: deck.phones.length ? deck.phones.filter((p) => p.online).length + " / " + deck.phones.length : ""
-                    onClicked: page.openPhones()
+                // TMSP Deck: a compact card of its own (the Online card's look). One row: the phones as small stacked tiles
+                // (a dot each: green online, accent watching, red blocked), "x of y online" over the members by role, and
+                // the pair QR. While a phone watches, a slim strip under it: the title and what this PC sends the phones.
+                // The card opens the Phones page; no phone yet: it opens Pair.
+                SectionLabel { text: qsTr("Phones"); Layout.topMargin: 18 }
+                AbstractButton {
+                    id: phonesCard
+                    objectName: "phonesCard"
+                    readonly property var phones: deck.phones
+                    readonly property var watching: phones.filter((p) => p.watching)
+                    readonly property int nOnline: phones.filter((p) => p.online).length
+                    readonly property int nRemote: phones.filter((p) => p.role === "remote").length
+                    readonly property int nBlocked: phones.filter((p) => p.block).length
+                    readonly property real rate: watching.reduce((a, p) => a + (p.rate || 0), 0)
+                    function dotOf(p) { return p.block ? Theme.err : p.watching ? Theme.accent : p.online ? Theme.green : Theme.faint }
+                    Layout.fillWidth: true
+                    Layout.topMargin: 4
+                    implicitHeight: phonesCol.implicitHeight + 20
+                    hoverEnabled: true
+                    padding: 0
+                    Accessible.name: phones.length ? qsTr("See the phones") : qsTr("Pair a phone")
+                    onClicked: page.openPhones(!phones.length)
+                    HoverHandler { cursorShape: Qt.PointingHandCursor }
+                    background: Rectangle {
+                        radius: 14
+                        color: phonesCard.hovered ? Qt.tint(Theme.card, Theme.hover) : Theme.card
+                        border.width: 1
+                        border.color: phonesCard.hovered ? Qt.alpha(Theme.accent, 0.45) : Theme.line
+                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                    }
+                    contentItem: Item {
+                        Column {
+                            id: phonesCol
+                            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 10; leftMargin: 12; rightMargin: 8 }
+                            spacing: 8
+                            Item {
+                                width: parent.width; height: 34
+                                // the members: one round tile per phone, stacked
+                                Row {
+                                    id: faces
+                                    anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                                    spacing: -11
+                                    Repeater {
+                                        model: phonesCard.phones.length ? phonesCard.phones.slice(0, 4) : [null]
+                                        delegate: Rectangle {
+                                            required property var modelData
+                                            required property int index
+                                            z: 10 - index
+                                            width: 30; height: 30; radius: 15
+                                            color: Theme.card
+                                            Rectangle {
+                                                anchors { fill: parent; margins: 2 }
+                                                radius: width / 2
+                                                color: modelData && modelData.watching ? Qt.alpha(Theme.accent, 0.22)
+                                                       : Qt.alpha(modelData && modelData.online ? Theme.green : Theme.accent, modelData && modelData.online ? 0.16 : 0.10)
+                                                Icon {
+                                                    anchors.centerIn: parent
+                                                    name: !modelData ? "qr" : modelData.kind === "ios" && /ipad/i.test(modelData.model) ? "tablet" : "phone"
+                                                    size: 14; stroke: 2
+                                                    color: !modelData ? Theme.link : modelData.block ? Theme.err : modelData.online ? Theme.text : Theme.dim
+                                                }
+                                            }
+                                            Rectangle {      // its state
+                                                visible: !!modelData
+                                                anchors { right: parent.right; bottom: parent.bottom; rightMargin: 1; bottomMargin: 1 }
+                                                width: 9; height: 9; radius: 5
+                                                color: modelData ? phonesCard.dotOf(modelData) : "transparent"
+                                                border.width: 2; border.color: Theme.card
+                                            }
+                                        }
+                                    }
+                                    Rectangle {
+                                        visible: phonesCard.phones.length > 4
+                                        width: 30; height: 30; radius: 15
+                                        color: Theme.card
+                                        Rectangle {
+                                            anchors { fill: parent; margins: 2 }
+                                            radius: width / 2
+                                            color: Qt.alpha(Theme.accent, 0.12)
+                                            Text {
+                                                anchors.centerIn: parent
+                                                text: "+" + (phonesCard.phones.length - 4)
+                                                font.family: Theme.font; font.pixelSize: 11; font.weight: Font.Bold; color: Theme.link
+                                            }
+                                        }
+                                    }
+                                }
+                                Column {
+                                    anchors { left: faces.right; leftMargin: 10; right: pairBtn.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                                    spacing: 2
+                                    Row {
+                                        visible: phonesCard.phones.length > 0
+                                        spacing: 5
+                                        Text {
+                                            anchors.baseline: onlineWord.baseline
+                                            text: phonesCard.nOnline + "/" + phonesCard.phones.length
+                                            font.family: Theme.font; font.pixelSize: 15; font.weight: Font.Bold; color: Theme.text
+                                            font.features: { "tnum": 1 }
+                                        }
+                                        Text {
+                                            id: onlineWord
+                                            text: qsTr("online")
+                                            font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
+                                        }
+                                    }
+                                    Text {
+                                        width: parent.width
+                                        visible: !phonesCard.phones.length
+                                        text: qsTr("Pair a phone")
+                                        font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.link
+                                        elide: Text.ElideRight
+                                    }
+                                    // members by role: icons and numbers only
+                                    Row {
+                                        visible: phonesCard.phones.length > 0
+                                        spacing: 10
+                                        Repeater {
+                                            model: [["eye", phonesCard.phones.length - phonesCard.nRemote, Theme.dim],
+                                                    ["remote", phonesCard.nRemote, phonesCard.nRemote ? Theme.amber : Theme.dim],
+                                                    ["block", phonesCard.nBlocked, Theme.err]]
+                                            delegate: Row {
+                                                required property var modelData
+                                                required property int index
+                                                visible: index < 2 || modelData[1] > 0
+                                                spacing: 3
+                                                Icon { anchors.verticalCenter: parent.verticalCenter; name: modelData[0]; size: 11; stroke: 2.2; color: modelData[2] }
+                                                Text {
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    text: modelData[1]
+                                                    font.family: Theme.mono; font.pixelSize: 11; color: modelData[2]
+                                                }
+                                            }
+                                        }
+                                    }
+                                    Text {
+                                        width: parent.width
+                                        visible: !phonesCard.phones.length
+                                        text: qsTr("Watch this PC's videos on it")
+                                        font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
+                                        elide: Text.ElideRight
+                                    }
+                                }
+                                AppButton {
+                                    id: pairBtn
+                                    objectName: "pairPhoneButton"
+                                    visible: phonesCard.phones.length > 0
+                                    anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                    kind: "ghost"; compact: true; implicitWidth: 30; implicitHeight: 30
+                                    iconName: "qr"; iconSize: 15
+                                    ink: Theme.accent
+                                    Accessible.name: qsTr("Pair a phone")
+                                    onClicked: page.openPhones(true)
+                                }
+                            }
+                            // now watching: only while a phone plays something
+                            Rectangle {
+                                visible: phonesCard.watching.length > 0
+                                width: parent.width - 4
+                                height: 28; radius: 8
+                                color: Qt.alpha(Theme.accent, 0.10)
+                                Icon {
+                                    id: nowIcon
+                                    anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
+                                    name: "play"; size: 11; stroke: 2.2; color: Theme.link
+                                }
+                                Text {
+                                    anchors { left: nowIcon.right; leftMargin: 6; right: nowRate.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                                    text: phonesCard.watching.length === 1 ? phonesCard.watching[0].watching
+                                          : qsTr("%1 phones watching").arg(phonesCard.watching.length)
+                                    font.family: Theme.font; font.pixelSize: 12; font.weight: Font.Medium; color: Theme.link
+                                    elide: Text.ElideRight
+                                }
+                                Text {
+                                    id: nowRate
+                                    anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                                    text: Theme.rate(phonesCard.rate)
+                                    font.family: Theme.mono; font.pixelSize: 11; color: Theme.dim
+                                }
+                            }
+                        }
+                    }
                 }
 
                 SectionLabel { text: qsTr("Publish"); Layout.topMargin: 18 }
@@ -603,14 +773,40 @@ Item {
         }
     }
 
-    component SectionLabel: Text {
-        font.family: Theme.font
-        font.pixelSize: 11
-        font.weight: Font.DemiBold
-        font.letterSpacing: 0.4
-        color: Theme.faint
+    // A group header: an accent bar, the name in small capitals, and a hairline that fades out to the right.
+    component SectionHead: RowLayout {
+        id: head
+        property string text
+        spacing: 8
+        Rectangle {
+            implicitWidth: 3; implicitHeight: 12; radius: 1.5
+            gradient: Gradient {
+                GradientStop { position: 0; color: Theme.primaryTop }
+                GradientStop { position: 1; color: Theme.primaryBottom }
+            }
+        }
+        Text {
+            text: head.text
+            font.family: Theme.font; font.pixelSize: 11; font.weight: Font.Bold
+            font.letterSpacing: 1.3; font.capitalization: Font.AllUppercase
+            color: Theme.dim
+        }
+        Rectangle {
+            Layout.fillWidth: true
+            implicitHeight: 1
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0; color: Qt.alpha(Theme.accent, 0.35) }
+                GradientStop { position: 1; color: Qt.alpha(Theme.accent, 0) }
+            }
+        }
+    }
+
+    component SectionLabel: SectionHead {
+        Layout.fillWidth: true
         Layout.leftMargin: 8
-        Layout.bottomMargin: 4
+        Layout.rightMargin: 4
+        Layout.bottomMargin: 6
     }
 
     component NavItem: AbstractButton {

@@ -65,6 +65,7 @@ class DeckBridge(QObject):
         self._pair_until = 0.0
         self._pair_err = ""
         self._just_paired = ""
+        self._traffic: dict[str, dict] = {}
         self._changed = False
         self._timer = QTimer(self)        # online / now-watching and the code's countdown; cheap
         self._timer.setInterval(1000)
@@ -104,6 +105,7 @@ class DeckBridge(QObject):
         if self._pair_uri:
             self.pairingChanged.emit()        # the countdown
         self._changed = False
+        self._traffic = self.host.traffic()
         self.phonesChanged.emit()
 
     def stop(self) -> None:
@@ -123,6 +125,11 @@ class DeckBridge(QObject):
             p = dict(p)
             p["online"] = p["id"] in online
             p["watching"] = watching.get(p["id"], "")
+            tr = self._traffic.get(p["id"]) if p["watching"] else None
+            p["rate"] = tr["rate"] if tr else 0           # bytes/s to the phone now
+            p["sent"] = tr["sent"] if tr else 0
+            p["videoDone"] = tr["progress"] if tr else 0.0
+            p["videoDown"] = tr["down"] if tr else 0
             p["isNew"] = p["id"] == self._just_paired
             out.append(p)
         return out
@@ -191,6 +198,24 @@ class DeckBridge(QObject):
     def disconnect(self, device: str):
         if self.server is not None:
             self.server.disconnect(device)
+
+    @Slot(str, int)
+    def block(self, device: str, minutes: int):
+        """Turns the phone away for `minutes`, or until unblocked when 0 (the Phones page's Block menu)."""
+        seconds = minutes * 60 if minutes > 0 else None
+        if self.server is not None:
+            self.server.block(device, seconds)
+        else:
+            self.book.block(device, seconds)
+        self.phonesChanged.emit()
+
+    @Slot(str)
+    def unblock(self, device: str):
+        if self.server is not None:
+            self.server.unblock(device)
+        else:
+            self.book.unblock(device)
+        self.phonesChanged.emit()
 
     @Slot(str)
     def unpair(self, device: str):

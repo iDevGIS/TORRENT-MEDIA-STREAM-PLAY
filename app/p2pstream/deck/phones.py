@@ -5,6 +5,10 @@ encrypted for this Windows user (DPAPI), elsewhere as is. Never log a token.
 
 Roles (docs/tmsp-deck-concept.md): every new phone pairs as **viewer**; only the PC makes one **remote**, and a phone
 can never change a role, its own included.
+
+**Blocking** keeps a phone paired but turns it away: for a while (a soft ban, `block` = the time it ends) or until the
+PC lifts it (`block` = FOREVER). Its role, positions and token stay, so lifting it needs no pairing again. Pairing it
+anew with a code shown on the PC starts it over unblocked (only the PC's owner can show a code).
 """
 from __future__ import annotations
 
@@ -21,6 +25,7 @@ VIEWER = "viewer"
 REMOTE = "remote"
 ROLES = (VIEWER, REMOTE)
 FILE = "phones.json"
+FOREVER = -1.0          # blocked until the PC unblocks it
 
 
 # -- DPAPI (Windows): the token file is useless on another account or PC ------------------------------------------------
@@ -170,6 +175,39 @@ class PhoneBook:
             self._save()
             return True
 
+    # -- blocking: only the PC calls block / unblock -------------------------------------------------------------------
+    def blocked(self, device: str) -> float | None:
+        """None = not blocked; FOREVER; else the time (epoch) the block ends. An ended block is cleared here."""
+        with self._lock:
+            p = self._data["phones"].get(device)
+            b = p.get("block", 0.0) if p else 0.0
+            if not b:
+                return None
+            if b != FOREVER and b <= time.time():
+                p["block"] = 0.0
+                self._save()
+                return None
+            return b
+
+    def block(self, device: str, seconds: float | None) -> bool:
+        """Blocks for `seconds`, or until unblocked when None."""
+        with self._lock:
+            p = self._data["phones"].get(device)
+            if not p:
+                return False
+            p["block"] = FOREVER if seconds is None else time.time() + max(1.0, float(seconds))
+            self._save()
+            return True
+
+    def unblock(self, device: str) -> bool:
+        with self._lock:
+            p = self._data["phones"].get(device)
+            if not p or not p.get("block"):
+                return False
+            p["block"] = 0.0
+            self._save()
+            return True
+
     # -- watch positions, per phone -------------------------------------------------------------------------------------
     def position(self, device: str, key: str) -> dict:
         with self._lock:
@@ -195,5 +233,7 @@ class PhoneBook:
             for dev, p in self._data["phones"].items():
                 row = {k: v for k, v in p.items() if k not in ("token", "pos")}
                 row["id"] = dev
+                b = p.get("block", 0.0)
+                row["block"] = b if b == FOREVER or b > time.time() else 0.0
                 out.append(row)
             return sorted(out, key=lambda r: r["paired"])

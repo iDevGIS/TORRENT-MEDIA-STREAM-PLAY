@@ -215,6 +215,37 @@ def test_pair_then_only_the_pc_makes_a_phone_remote(deck):
     assert late.auth() == {"t": "error", "code": "auth_failed"}
 
 
+def test_a_blocked_phone_stays_paired_but_is_turned_away(deck, monkeypatch):
+    srv, host = deck
+    offer = srv.new_offer()
+    p = Phone(srv.port)
+    p.pair(offer.code, offer.k)
+    p.wait("state")
+    srv.set_role("phone-a", REMOTE)
+    assert srv.block("phone-a", 3600)                                   # a soft ban: an hour
+    with pytest.raises(Exception):
+        p.cmd("library", timeout=3)                                     # dropped at once
+    _until(lambda: "phone-a" in host.gone)                              # and what it watched stops
+    r = Phone(srv.port, token=p.token).auth()
+    assert r["code"] == "blocked" and time.time() + 3500 < r["until"] <= time.time() + 3601
+    stranger = Phone(srv.port, device="phone-a", token="A" * 43)       # only the phone itself learns of the block
+    assert stranger.auth() == {"t": "error", "code": "auth_failed"}
+
+    row = srv.book.phones()[0]
+    assert row["role"] == REMOTE and row["block"] > time.time()          # still paired, role kept
+    real = time.time
+    monkeypatch.setattr(time, "time", lambda: real() + 3700)            # the hour is over
+    assert Phone(srv.port, token=p.token).auth()["t"] == "authed"
+    monkeypatch.setattr(time, "time", real)
+
+    srv.block("phone-a", None)                                          # until the PC lifts it
+    assert Phone(srv.port, token=p.token).auth() == {"t": "error", "code": "blocked", "until": 0}
+    assert srv.book.phones()[0]["block"] == -1
+    assert srv.unblock("phone-a")
+    back = Phone(srv.port, token=p.token)
+    assert back.auth()["t"] == "authed" and back.wait("state")["role"] == REMOTE
+
+
 def test_codes_are_one_use_and_die_after_three_wrong_tries(deck):
     srv, _ = deck
     offer = srv.new_offer()
@@ -285,6 +316,8 @@ def test_a_viewer_plays_a_paused_video_and_it_is_paused_again_after(tmp_path):
         req = urllib.request.Request(url, headers={"Range": "bytes=1000000-1065535"})
         with urllib.request.urlopen(req, timeout=60) as f:
             assert f.status == 206 and f.read() == data[1000000:1065536]
+        tr = host.traffic()                                                    # the Phones page's "now" numbers
+        assert tr["phone-a"]["sent"] == 65536 and tr["phone-a"]["progress"] == 1.0
         assert ph.cmd("position", id=lesson.id, position=42.0, duration=600.0)["ok"]
         assert ph.cmd("stop", id=lesson.id)["ok"]
         assert lib.lessons[lesson.id].paused                                  # and paused again

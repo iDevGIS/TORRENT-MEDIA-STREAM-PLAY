@@ -33,7 +33,27 @@ Rectangle {
     function phoneName(p) { return p.name || p.model || qsTr("A phone") }
     function version(p) { return p.app ? p.app + " (" + p.build + ")" : "–" }
     function stamp(t) { return t ? Qt.formatDateTime(new Date(t * 1000), "d MMM yyyy · HH:mm") : "–" }
+    function untilText(t) {
+        const d = new Date(t * 1000)
+        return Qt.formatDateTime(d, d.toDateString() === new Date().toDateString() ? "HH:mm" : "d MMM · HH:mm")
+    }
+    function blockText(p) {
+        if (!p || !p.block) return ""
+        return p.block < 0 ? qsTr("Blocked until you unblock it") : qsTr("Blocked until %1").arg(untilText(p.block))
+    }
+    // a viewing's traffic: what this PC sends the phone now, and whether it is still getting the video from peers
+    function rateText(p) { return qsTr("%1 to this phone").arg(Theme.rate(p.rate)) }
+    function videoText(p) {
+        if (p.videoDone >= 1) return qsTr("All on this PC")
+        return qsTr("%1 % · getting %2").arg(Math.floor(p.videoDone * 100)).arg(Theme.rate(p.videoDown))
+    }
+    function blockFor(p, minutes) {
+        deck.block(p.id, minutes)
+        say(minutes > 0 ? qsTr("%1 is blocked for a while · it stays paired").arg(phoneName(p))
+                        : qsTr("%1 is blocked until you unblock it").arg(phoneName(p)))
+    }
     function nowText(p) {
+        if (p.block) return blockText(p)
         if (p.watching) return qsTr("Watching %1").arg(p.watching)
         if (p.online) return qsTr("Online · idle")
         return qsTr("Last seen %1").arg(stamp(p.seen))
@@ -380,13 +400,25 @@ Rectangle {
                                         }
                                     }
                                 }
-                                Text {
+                                ColumnLayout {
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 2.4
-                                    text: page.nowText(row.p)
-                                    font.family: Theme.font; font.pixelSize: 13; font.weight: Font.Medium
-                                    color: row.p.watching ? Theme.accent : row.p.online ? Theme.green : Theme.faint
-                                    elide: Text.ElideRight
+                                    spacing: 1
+                                    Text {
+                                        Layout.fillWidth: true
+                                        text: page.nowText(row.p)
+                                        font.family: Theme.font; font.pixelSize: 13; font.weight: Font.Medium
+                                        color: row.p.block ? Theme.err : row.p.watching ? Theme.accent : row.p.online ? Theme.green : Theme.faint
+                                        elide: Text.ElideRight
+                                    }
+                                    Text {
+                                        objectName: "phoneRate"
+                                        visible: !!row.p.watching
+                                        Layout.fillWidth: true
+                                        text: row.p.watching ? page.rateText(row.p) : ""
+                                        font.family: Theme.mono; font.pixelSize: 12; color: Theme.dim
+                                        elide: Text.ElideRight
+                                    }
                                 }
                                 Text {
                                     Layout.fillWidth: true
@@ -445,12 +477,12 @@ Rectangle {
                             }
                             Row {
                                 spacing: 6
-                                Rectangle { anchors.verticalCenter: parent.verticalCenter; width: 7; height: 7; radius: 4; color: page.sel && page.sel.online ? Theme.green : Theme.faint }
+                                Rectangle { anchors.verticalCenter: parent.verticalCenter; width: 7; height: 7; radius: 4; color: page.sel && page.sel.block ? Theme.err : page.sel && page.sel.online ? Theme.green : Theme.faint }
                                 Text {
                                     width: 200
-                                    text: !page.sel ? "" : page.sel.watching ? page.nowText(page.sel) : page.sel.online ? qsTr("Online") : qsTr("Offline")
+                                    text: !page.sel ? "" : page.sel.block ? qsTr("Blocked") : page.sel.watching ? page.nowText(page.sel) : page.sel.online ? qsTr("Online") : qsTr("Offline")
                                     font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold
-                                    color: page.sel && page.sel.online ? Theme.green : Theme.faint
+                                    color: page.sel && page.sel.block ? Theme.err : page.sel && page.sel.online ? Theme.green : Theme.faint
                                     elide: Text.ElideRight
                                 }
                             }
@@ -469,9 +501,12 @@ Rectangle {
                                     [qsTr("TMSP Deck"), page.version(page.sel), true],
                                     [qsTr("System"), page.sel.os || "–", false],
                                     [qsTr("Model"), page.sel.model || "–", false],
-                                    [qsTr("Connection"), page.sel.online ? qsTr("Same Wi-Fi") : "–", false],
+                                    [qsTr("Connection"), page.sel.online ? qsTr("Same Wi-Fi") : "–", false]].concat(page.sel.watching ? [
+                                    [qsTr("Streaming now"), Theme.rate(page.sel.rate), true],
+                                    [qsTr("Sent this viewing"), Theme.bytes(page.sel.sent), true],
+                                    [qsTr("The video"), page.videoText(page.sel), false]] : []).concat([
                                     [qsTr("Paired"), page.stamp(page.sel.paired), false],
-                                    [qsTr("Last seen"), page.sel.online ? qsTr("Now") : page.stamp(page.sel.seen), false]] : []
+                                    [qsTr("Last seen"), page.sel.online ? qsTr("Now") : page.stamp(page.sel.seen), false]]) : []
                                 delegate: Item {
                                     required property var modelData
                                     required property int index
@@ -491,6 +526,38 @@ Rectangle {
                                         elide: Text.ElideRight
                                     }
                                 }
+                            }
+                        }
+                    }
+                    Rectangle {
+                        objectName: "blockedBanner"
+                        visible: !!(page.sel && page.sel.block)
+                        Layout.fillWidth: true
+                        implicitHeight: blockedCol.implicitHeight + 24
+                        radius: 14
+                        color: Qt.alpha(Theme.err, Theme.dark ? 0.12 : 0.07)
+                        border.width: 1; border.color: Qt.alpha(Theme.err, 0.45)
+                        ColumnLayout {
+                            id: blockedCol
+                            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12; leftMargin: 14; rightMargin: 14 }
+                            spacing: 6
+                            Row {
+                                spacing: 7
+                                Icon { anchors.verticalCenter: parent.verticalCenter; name: "block"; size: 15; stroke: 2.2; color: Theme.err }
+                                Text { text: page.blockText(page.sel); font.family: Theme.font; font.pixelSize: 13; font.weight: Font.Bold; color: Theme.err }
+                            }
+                            Text {
+                                Layout.fillWidth: true
+                                text: qsTr("It stays paired but this PC turns it away. It keeps its role and watch positions.")
+                                wrapMode: Text.Wrap
+                                font.family: Theme.font; font.pixelSize: 11; color: Theme.dim; lineHeight: 1.25
+                            }
+                            AppButton {
+                                objectName: "unblockButton"
+                                Layout.topMargin: 2
+                                compact: true
+                                text: qsTr("Unblock")
+                                onClicked: { deck.unblock(page.sel.id); page.say(qsTr("%1 can connect again").arg(page.phoneName(page.sel))) }
                             }
                         }
                     }
@@ -552,6 +619,27 @@ Rectangle {
                             enabled: page.sel && page.sel.online
                             text: page.sel && page.sel.online ? qsTr("Disconnect now") : qsTr("Offline")
                             onClicked: { deck.disconnect(page.sel.id); page.say(qsTr("%1 was disconnected · it can come back").arg(page.phoneName(page.sel))) }
+                        }
+                        AppButton {
+                            id: blockBtn
+                            objectName: "blockButton"
+                            visible: !!(page.sel && !page.sel.block)
+                            compact: true
+                            iconName: "block"
+                            iconSize: 15
+                            text: qsTr("Block")
+                            ink: Theme.err
+                            onClicked: blockMenu.popup(blockBtn, 0, blockBtn.height + 4)
+                            StyledMenu {
+                                id: blockMenu
+                                popupType: page.appWindow ? page.appWindow.popupKind : Popup.Item
+                                StyledMenuItem { enabled: false; text: qsTr("Turn this phone away") }
+                                StyledMenuItem { text: qsTr("For 15 minutes"); onTriggered: page.blockFor(page.sel, 15) }
+                                StyledMenuItem { text: qsTr("For an hour"); onTriggered: page.blockFor(page.sel, 60) }
+                                StyledMenuItem { text: qsTr("For a day"); onTriggered: page.blockFor(page.sel, 24 * 60) }
+                                MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
+                                StyledMenuItem { objectName: "blockForever"; text: qsTr("Until I unblock it"); danger: true; onTriggered: page.blockFor(page.sel, 0) }
+                            }
                         }
                         AppButton {
                             Layout.fillWidth: true

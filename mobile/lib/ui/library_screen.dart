@@ -44,6 +44,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   void _onDeck() {
     if (deck.status == DeckStatus.online && _was != DeckStatus.online) _refresh();
+    if (deck.status == DeckStatus.blocked) {
+      videos = [];          // blocked: the PC's library is not shown
+      online = {};
+    }
     _was = deck.status;
     if (mounted) setState(() {});
   }
@@ -96,12 +100,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
                             height: 8,
                             decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: status == DeckStatus.online ? t.green : status == DeckStatus.connecting ? t.amber : t.dim)),
+                                color: status == DeckStatus.online ? t.green : status == DeckStatus.blocked ? const Color(0xFFE5484D)
+                                    : status == DeckStatus.connecting ? t.amber : t.dim)),
                         const SizedBox(width: 6),
                         Text(
                             switch (status) {
                               DeckStatus.online => deck.isRemote ? 'Connected · Remote' : 'Connected · Viewer',
                               DeckStatus.connecting => 'Connecting…',
+                              DeckStatus.blocked => 'Blocked by the PC',
                               _ => 'Offline · trying again',
                             },
                             style: TextStyle(fontSize: 13, color: t.dim)),
@@ -116,7 +122,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
               ),
             ),
             if (deck.isRemote && online.isNotEmpty) SliverToBoxAdapter(child: _OnlineCard(deck: deck, online: online, onChanged: _refresh)),
-            if (status != DeckStatus.online && videos.isEmpty)
+            if (status == DeckStatus.blocked)
+              SliverFillRemaining(hasScrollBody: false, child: _Blocked(until: deck.blockedUntil))
+            else if (status != DeckStatus.online && videos.isEmpty)
               SliverFillRemaining(
                 hasScrollBody: false,
                 child: Center(
@@ -339,6 +347,41 @@ class _VideoSheetState extends State<_VideoSheet> {
             ),
         ],
       ]),
+    );
+  }
+}
+
+
+/// The PC turned this phone away (it stays paired): say until when; the app tries again by itself.
+class _Blocked extends StatelessWidget {
+  const _Blocked({required this.until});
+  final DateTime? until;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    String two(int n) => n.toString().padLeft(2, '0');
+    final u = until;
+    final when = u == null
+        ? 'until the PC unblocks it'
+        : 'until ${DateUtils.isSameDay(u, DateTime.now()) ? '' : '${u.day}/${u.month} '}${two(u.hour)}:${two(u.minute)}';
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xFFE5484D).withValues(alpha: 0.14)),
+            child: const Icon(Icons.block, size: 30, color: Color(0xFFE5484D)),
+          ),
+          const SizedBox(height: 16),
+          Text('This phone is blocked', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: t.text)),
+          const SizedBox(height: 8),
+          Text('The PC turns it away $when. It is still paired: it comes back on its own when the block ends.',
+              textAlign: TextAlign.center, style: TextStyle(color: t.dim, fontSize: 14, height: 1.4)),
+        ]),
+      ),
     );
   }
 }

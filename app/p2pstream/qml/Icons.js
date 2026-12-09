@@ -10,6 +10,7 @@ var paths = {
     tablet: "M5 2.5h14a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 20V4A1.5 1.5 0 0 1 5 2.5zM10.5 18.5h3",
     eye: "M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
     remote: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
+    block: O(12, 12, 9) + "M5.6 5.6l12.8 12.8",
     qr: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z",
     // line version of the app icon's centre (qml/logo.svg): three peers around a play button
     logo: "M7.6 4.6 20.2 12 7.6 19.4Z" + O(7.6, 4.6, 1.6) + O(20.2, 12, 1.6) + O(7.6, 19.4, 1.6) + "M10.6 9.4 14.6 12 10.6 14.6Z",

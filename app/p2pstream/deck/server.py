@@ -259,6 +259,25 @@ class DeckServer:
                     await s.close()
         self._call(go)
 
+    def block(self, device: str, seconds: float | None) -> bool:
+        """Turns the phone away for `seconds` (None = until unblock): drops it now and stops what it watches."""
+        if not self.book.block(device, seconds):
+            return False
+
+        async def go():
+            for s in list(self._sessions):
+                if s.device == device:
+                    await s.close()
+        self._call(go)
+        self.host.phone_gone(device)
+        self.on_change()
+        return True
+
+    def unblock(self, device: str) -> bool:
+        ok = self.book.unblock(device)      # it comes back on its own: the phone retries
+        self.on_change()
+        return ok
+
     def unpair(self, device: str) -> None:
         self.book.remove(device)
 
