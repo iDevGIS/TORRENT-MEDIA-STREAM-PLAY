@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.20.0 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.21.0 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -21,13 +21,14 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
   This makes it a good fit for offices, schools and events.
 
-## Features (1.20.0)
+## Features (1.21.0)
 
 - **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
 - **Watch on your phone (TMSP Deck, Android).** Pair a phone on your home Wi-Fi with a QR code from **Phones** in the
   sidebar; it shows the PC's library and plays videos and albums straight from the PC, even mid-download. Each phone
   is a Viewer (watch only) or a Remote (also speeds, peers, pause and limits), set on the PC; block or unpair any time.
   Albums play with their covers, a live spectrum and the sound's details, and keep playing with the screen off.
+  A phone can be paired with several PCs and switch between them.
 - **VLC-style player**, built on libmpv:
   - subtitles (found in the torrent or added from `.srt`) and audio tracks, each with its own delay
   - volume boost up to 200 %, playback speed, screenshots, fullscreen
@@ -141,12 +142,12 @@ a source, so the more people watch a video, the faster it reaches the next perso
 ## Download
 
 - **Windows 10/11 (64-bit):** from the [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page get
-  - `TORRENT-MEDIA-STREAM-PLAY-1.20.0-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
+  - `TORRENT-MEDIA-STREAM-PLAY-1.21.0-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
     prompt), adds a Start menu shortcut and can open `.torrent` files and magnet links. Updating keeps your library,
     and uninstalling (Settings → Apps) keeps your library and downloaded videos.
-  - or `TORRENT-MEDIA-STREAM-PLAY-1.20.0-windows-x64.zip`, the portable version: unzip it anywhere and run
+  - or `TORRENT-MEDIA-STREAM-PLAY-1.21.0-windows-x64.zip`, the portable version: unzip it anywhere and run
     `TORRENT-MEDIA-STREAM-PLAY.exe`, keeping it next to its `_internal` folder.
-- **Android phone (TMSP Deck):** `TMSP-Deck-1.20.0-android.apk` from the same release. Allow installing from your
+- **Android phone (TMSP Deck):** `TMSP-Deck-1.21.0-android.apk` from the same release. Allow installing from your
   browser or file manager when Android asks, then pair it from **Phones › Pair a phone** on the PC.
 
   The build is not code-signed yet, so Windows SmartScreen may ask you to confirm (More info → Run anyway). Allow it
