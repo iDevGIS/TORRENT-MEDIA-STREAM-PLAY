@@ -6,7 +6,10 @@ pairs a phone never has the port open. Roles are set here only (PhonesPage.qml),
 from __future__ import annotations
 
 import concurrent.futures
+import hashlib
 import logging
+import os
+import tempfile
 import time
 
 from PySide6.QtCore import Property, QObject, Qt, QThread, QTimer, Signal, Slot
@@ -57,7 +60,10 @@ class DeckBridge(QObject):
         self.lib = library
         self.book = PhoneBook(f"{data_dir}/deck")
         self._gui = _Gui()
-        self.host = LibraryHost(library, self.book, self._gui)
+        # a phone's transcoded segments (deck/hls.py): a temp folder per data folder (a demo profile beside the app)
+        work = os.path.join(tempfile.gettempdir(),
+                            "p2pstream-hls-" + hashlib.sha1(os.path.abspath(data_dir).encode()).hexdigest()[:8])
+        self.host = LibraryHost(library, self.book, self._gui, work_dir=work)
         self.server: DeckServer | None = None
         self._pair_uri = ""
         self._pair_qr = ""

@@ -2,8 +2,8 @@
 
 Status: **concept agreed 2026-12-09; phase 1 started the same day** (LAN only): pairing by QR, Viewer / Remote roles
 checked on the PC, the library and direct play on the phone, one version and build for Windows, Android and iOS.
-Code: `app/p2pstream/deck/` (PC), `mobile/` (phone). Not built yet: from outside the home (relay + WebRTC), HLS / ABR,
-pairing links, Live, partners.
+Code: `app/p2pstream/deck/` (PC), `mobile/` (phone). HLS / ABR built 2026-12-10. Not built yet: from outside the home
+(relay + WebRTC), pairing links, Live, partners.
 
 > **Scope stays the same as the app's:** only content you own or are licensed to share. TMSP Deck watches,
 > controls and broadcasts the library that is already on your own PC. It has no search and no way to fetch
@@ -59,9 +59,10 @@ Rules:
 ### Watch (VOD): each phone on its own
 - **Direct play** when the phone can decode the original file and the connection is fast enough: the original
   bytes over Range, the same `Streamer` that rushes pieces for the player and for TVs.
-- **Transcode** otherwise: ffmpeg on the PC (NVENC on RTX) makes **HLS (fMP4)** at Auto / 1080p / 720p / 480p /
-  audio only, **only around what is being watched**, not the whole film. The phone picks the level from the
-  throughput it measures (adaptive bitrate).
+- **Transcode** otherwise: the PC's libmpv (NVENC on RTX, else x264) makes **HLS (MPEG-TS, 4 s segments)** at
+  Auto / 1080p / 720p / 480p / audio only, **only around what is being watched**, not the whole film. The phone picks
+  the level for each segment from the throughput it measures (adaptive bitrate), in a proxy between its player and
+  the PC. The phone picks the quality (Original = direct play); Auto is the default.
 - Seeking past what is downloaded waits for pieces: the phone shows "getting it from peers", not a spinner.
 - Text subtitles go as WebVTT; ASS / PGS are burned in when transcoding.
 - **VOD never goes through our servers**: LAN or P2P only. A phone that only gets through TURN is held to a low level.

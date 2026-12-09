@@ -43,7 +43,7 @@ ACTIONS = {
     # watching: every phone
     "library": VIEWER,      # {} -> {"videos":[...]}
     "video": VIEWER,        # {"id"} -> one video with its episodes
-    "play": VIEWER,         # {"id","episode"?} -> {"url","mime","name","size","resume","pc"}
+    "play": VIEWER,         # {"id","episode"?,"quality"?} -> {"url","mime","name","size","resume","pc","hls"?}
     "stop": VIEWER,         # {"id","position"?,"duration"?}
     "position": VIEWER,     # {"id","episode"?,"position","duration"}
     "phones": VIEWER,       # {} -> {"phones":[...]}: a Viewer gets its own phone only, a Remote every phone

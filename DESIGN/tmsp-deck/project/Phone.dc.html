@@ -882,6 +882,7 @@ input:focus{outline:none}
             </button>
           </sc-for>
         </div>
+        <div style="margin-top: 12px; font-size: 11.5px; line-height: 1.45; color: {{c.dim}}">Auto and the sizes are made on your PC for this phone. Original sends the file as it is: the best picture, if the Wi-Fi and the phone keep up.</div>
         <div style="margin: 18px 0 8px; font-size: 13px; font-weight: 800; color: {{c.dim}}">Route · picked for you</div>
         <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
           <sc-for list="{{routes}}" as="r" hint-placeholder-count="3">
@@ -1196,19 +1197,20 @@ class Component extends DCLogic {
     });
 
     const Q = [
-      ['auto', 'Auto', 'now 720p · follows you', '0.8–8 Mb/s', '1 / 3'],
-      ['1080', '1080p', 'Full HD', '8 Mb/s', 'auto'],
-      ['720', '720p', 'HD', '4 Mb/s', 'auto'],
-      ['480', '480p', 'saves data', '1.5 Mb/s', 'auto'],
-      ['audio', 'Audio', 'screen off', '128 kb/s', 'auto']
+      ['auto', 'Auto', 'now 720p · follows your Wi-Fi', '0.9–8.1 Mb/s', '1 / 3'],
+      ['1080', '1080p', 'Full HD', '8.1 Mb/s', 'auto'],
+      ['720', '720p', 'HD', '4.1 Mb/s', 'auto'],
+      ['480', '480p', 'saves data', '1.6 Mb/s', 'auto'],
+      ['audio', 'Audio', 'screen off', '128 kb/s', 'auto'],
+      ['original', 'Original', 'the file as it is · 4K', 'no change', '1 / 3']
     ];
     const qualities = Q.map(([id, name, sub, rate, span]) => {
       const on = id === quality;
       return { name, sub, rate, span, bg: on ? GRAD : c.tile, ink: on ? '#1E1B33' : c.text, line: on ? '0' : '1px solid ' + c.line,
         shadow: on ? '0 10px 24px rgba(120,140,230,.2)' : 'none', pick: () => this.setState({ quality: id }) };
     });
-    const qChip = { auto: 'Auto · 720p', 1080: '1080p', 720: '720p', 480: '480p', audio: 'Audio only' }[quality];
-    const qRate = { auto: '4.1 Mb/s', 1080: '8.0 Mb/s', 720: '4.0 Mb/s', 480: '1.5 Mb/s', audio: '128 kb/s' }[quality];
+    const qChip = { auto: 'Auto · 720p', 1080: '1080p', 720: '720p', 480: '480p', audio: 'Audio only', original: '4K' }[quality];
+    const qRate = { auto: '4.1 Mb/s', 1080: '8.1 Mb/s', 720: '4.1 Mb/s', 480: '1.6 Mb/s', audio: '128 kb/s', original: 'Original' }[quality];
     const routes = [['Same Wi-Fi', 'LAN'], ['Direct', 'P2P · now'], ['Relay', 'TURN']].map(([name, sub], i) => ({
       name, sub, line: i === 1 ? '2px solid ' + c.accentInk : '1px solid ' + c.line, bg: i === 1 ? (dark ? 'rgba(124,92,255,.16)' : 'rgba(124,92,255,.08)') : 'transparent', ink: i === 1 ? c.accentInk : c.text
     }));
@@ -1273,7 +1275,7 @@ class Component extends DCLogic {
     };
     const groups = [
       ['PLAYBACK', [
-        { label: 'Default quality', icon: I.film, value: 'Auto' },
+        { label: 'Default quality', sub: 'For every video you open', icon: I.tune, value: 'Auto' },
         { label: 'On mobile data', sub: 'Keeps your data plan safe', icon: I.cell, value: 'Up to 480p' },
         { label: 'Subtitles', icon: I.cc, value: 'Medium · auto' },
         { label: 'Play the next episode', sub: 'Starts after a 5 s countdown', icon: I.next, flag: 'nextEp' },

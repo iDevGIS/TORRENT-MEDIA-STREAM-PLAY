@@ -14,6 +14,8 @@ import collections
 import json
 import logging
 import os
+import shutil
+import tempfile
 import threading
 import urllib.parse
 import urllib.request
@@ -21,7 +23,7 @@ import time
 
 from ..engine.streamer import Streamer
 from ..names import pretty_title
-from . import crypto
+from . import crypto, hls
 from .bands import Bands
 from .phones import REMOTE, PhoneBook
 from .server import DeckHost
@@ -38,6 +40,7 @@ class _PhoneStream:
         self.lid = lid
         self.streamer = streamer
         self.repause = repause          # the video was paused on the PC: pause it again when the phone stops
+        self.hls: hls.HlsServer | None = None     # the transcoded segments, when the phone asked for a quality
         self.samples: collections.deque[tuple[float, int]] = collections.deque()   # (monotonic, bytes sent)
 
 
@@ -63,8 +66,11 @@ def _page(rows: list, start: int, budget: int) -> tuple[list, int]:
 
 
 class LibraryHost(DeckHost):
-    def __init__(self, library, book: PhoneBook, gui=lambda fn: fn()):
+    def __init__(self, library, book: PhoneBook, gui=lambda fn: fn(), work_dir: str = ""):
         self.lib = library
+        # transcoded segments live here while a phone watches (deck/hls.py); whatever a crash left is cleared now
+        self.work_dir = work_dir or os.path.join(tempfile.gettempdir(), "p2pstream-hls")
+        shutil.rmtree(self.work_dir, ignore_errors=True)
         self.book = book
         self.gui = gui
         self._streams: dict[str, _PhoneStream] = {}
@@ -170,7 +176,8 @@ class LibraryHost(DeckHost):
             row["list"], row["next"] = _page(eps, int(v.get("from", 0)), PAGE_BYTES - _size(row))
             return row
         if action == "play":
-            return self._play(device, str(v["id"]), int(v.get("episode", -1)), session.local_ip)
+            return self._play(device, str(v["id"]), int(v.get("episode", -1)), session.local_ip,
+                              str(v.get("quality") or "original"))
         if action == "stop":
             self._stop(device)
             return {}
@@ -236,7 +243,7 @@ class LibraryHost(DeckHost):
                         "paired": p["paired"], "seen": p["seen"], "blocked": bool(p.get("block"))})
         return out
 
-    def _play(self, device: str, lid: str, episode: int, ip: str) -> dict:
+    def _play(self, device: str, lid: str, episode: int, ip: str, quality: str = "original") -> dict:
         self._stop(device)
 
         def start():
@@ -248,7 +255,8 @@ class LibraryHost(DeckHost):
             if lesson.paused and not self.lib.all_paused and lid not in self.lib.full_paused:
                 self.lib.set_paused(lid, False)          # a Viewer may watch a paused video (rule 5)
                 repause = True
-            st = Streamer(h, lesson.save_path, host=ip, file_index=episode if episode >= 0 else lesson.episode)
+            # host: the localhost server is the transcoder's (serve() below); the phone gets serve_lan's
+            st = Streamer(h, lesson.save_path, host="127.0.0.1", file_index=episode if episode >= 0 else lesson.episode)
             return lesson, st, repause
 
         lesson, st, repause = self.gui(start)
@@ -271,15 +279,39 @@ class LibraryHost(DeckHost):
             time.sleep(0.25)
         multi = len(self.gui(lambda: self.lib._videos(lid))) >= 2      # a series: positions per episode
         me = self.book.position(device, f"{lid}:{st.file_index}" if multi else lid)
-        return {"url": st.lan_url, "mime": st.mime, "name": st.name, "size": st.size, "episode": st.file_index,
-                "resume": me.get("p", 0.0) if not me.get("w") else 0.0,
-                "pc": self.gui(lambda: self.lib.episode_resume(lid))}
+        out = {"url": st.lan_url, "mime": st.mime, "name": st.name, "size": st.size, "episode": st.file_index,
+               "resume": me.get("p", 0.0) if not me.get("w") else 0.0,
+               "pc": self.gui(lambda: self.lib.episode_resume(lid))}
+        if quality != "original" and not self.lib.is_music(lid):
+            hs = self._transcode(st, ip)
+            if hs is not None and not st.stopped:
+                ps.hls = hs
+                out["hls"] = hs.hls.describe(hs.base)
+                if self._streams.get(device) is not ps:            # stopped while it was starting
+                    hs.stop()
+                    raise Refused("not_ready")
+        return out
+
+    def _transcode(self, st: Streamer, ip: str) -> hls.HlsServer | None:
+        """Segments of this video for the phone (deck/hls.py), read from the Streamer's localhost server.
+        None: it isn't a video libmpv could open (the phone then plays the original)."""
+        try:
+            url = st.url or st.serve()
+            info = hls.probe(url)
+            if not info or not info["video"] or info["duration"] <= 0:
+                return None
+            return hls.HlsServer(hls.Hls(url, info, self.work_dir), ip)
+        except Exception:
+            log.exception("deck: transcode")
+            return None
 
     def _stop(self, device: str) -> None:
         with self._lock:
             ps = self._streams.pop(device, None)
         if ps is None:
             return
+        if ps.hls is not None:
+            ps.hls.stop()
         ps.streamer.stop()
         if ps.repause:
             still = any(o.lid == ps.lid for o in self._streams.values())
@@ -309,13 +341,14 @@ class LibraryHost(DeckHost):
         now = time.monotonic()
         out = {}
         for d, ps in streams.items():
-            sent = ps.streamer.lan_sent
+            sent = ps.streamer.lan_sent + (ps.hls.hls.sent if ps.hls else 0)
             ps.samples.append((now, sent))
             while len(ps.samples) > 2 and now - ps.samples[0][0] > RATE_WINDOW:
                 ps.samples.popleft()
             t0, b0 = ps.samples[0]
             rate = (sent - b0) / (now - t0) if now - t0 >= 0.5 else 0.0
-            row = {"rate": int(rate), "sent": int(sent), "progress": 0.0, "down": 0}
+            row = {"rate": int(rate), "sent": int(sent), "progress": 0.0, "down": 0,
+                   "level": ps.hls.hls.level_now if ps.hls else ""}    # "720", "audio"; "" = the original
             if ps.lid in self.lib.lessons:
                 try:
                     st = self.lib.status(ps.lid)

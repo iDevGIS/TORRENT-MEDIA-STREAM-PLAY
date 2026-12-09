@@ -114,7 +114,8 @@ one-time address. It cannot be reached from other computers.
 - **Watching on a phone:** the app opens a server on this computer's address on your local network, under a random,
   one-time address, and the phone's player reads the video from it, as a TV does when casting. The video itself is
   not encrypted on your network. Anyone on your network who has that address could play the video while the phone
-  watches.
+  watches. With a quality other than Original, the app also makes smaller copies of the part being watched on this
+  computer (a temporary folder, deleted when the phone stops) and serves them the same way.
 - Nothing goes through our servers or anyone else's: the phone and the PC talk directly on your network.
 
 **Updates** (on by default; turn off **Check for updates automatically** under **Version · Updates** in the sidebar):

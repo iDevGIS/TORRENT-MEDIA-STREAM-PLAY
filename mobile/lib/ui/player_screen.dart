@@ -3,6 +3,8 @@
 // plays MKV, HEVC and the rest on both Android and iOS. The phone's own watch position goes back to the PC every
 // 10 s and when it leaves. Above: the picture with its controls (tap to show or hide; ⤢ for full screen); below:
 // the title, how it gets here, Up next (the next episodes of a series, else other videos) and more from the PC.
+// Quality (the chip on the picture): Auto and the sizes come through deck/hls_proxy.dart, made by the PC around where
+// the phone watches; Original is the file as it is, as before.
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
@@ -13,11 +15,13 @@ import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
 import '../deck/deck.dart';
+import '../deck/hls_proxy.dart';
 import '../deck/playback.dart';
 import '../deck/spectrum.dart';
 import 'cards.dart';
 import 'details_screen.dart';
 import 'kit.dart';
+import 'quality_sheet.dart';
 
 class PlayerScreen extends StatefulWidget {
   const PlayerScreen({super.key, required this.deck, required this.id, this.episode = -1, this.fromStart = false, this.start = true});
@@ -54,6 +58,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
   bool playing = false, buffering = false;
   int height = 0;
   final _subs = <StreamSubscription<Object?>>[];
+  late String quality = widget.deck.quality; // what this viewing asks for (the Quality sheet)
+  HlsProxy? hls; // the transcoded segments, when the PC made them
+  double? _startAt; // open again here (a quality that needs a new stream)
+  String _original = ''; // "4K", "1080p": the original file, once it played
 
   Deck get deck => widget.deck;
 
@@ -76,7 +84,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
         _arm();
       }),
       player.stream.buffering.listen((b) => setState(() => buffering = b)),
-      player.stream.height.listen((h) => setState(() => height = h ?? 0)),
+      player.stream.height.listen((h) => setState(() {
+            height = h ?? 0;
+            if (hls == null && height > 0) _original = _quality;
+          })),
       player.stream.completed.listen((c) {
         if (c) _ended();
       }),
@@ -126,7 +137,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
     Playback.it?.attach(player, next: () => _step(1), previous: () => _step(-1));
     setState(() => phase = 'asking');
     unawaited(_loadEpisodes());
-    final r = await deck.cmd('play', {'id': id, if (episode >= 0) 'episode': episode});
+    final q = quality;
+    final r = await deck.cmd('play', {'id': id, if (episode >= 0) 'episode': episode, if (q != 'original') 'quality': q});
     if (!mounted) return;
     if (!r.ok) {
       if (r.err == 'not_ready' && _tries++ < 6) {
@@ -144,11 +156,29 @@ class _PlayerScreenState extends State<PlayerScreen> {
       return;
     }
     episode = (r.r['episode'] as int?) ?? episode;
-    final resume = (r.r['resume'] as num?)?.toDouble() ?? 0;
-    await player.open(Media(r.r['url'] as String), play: true);
+    final at = _startAt;
+    _startAt = null;
+    final resume = at ?? (r.r['resume'] as num?)?.toDouble() ?? 0;
+    await _closeHls();
+    var url = r.r['url'] as String;
+    final info = r.r['hls'] as Map<String, dynamic>?;
+    if (info != null && q != 'original') {
+      final px = await HlsProxy.start(info, q);
+      if (!mounted) {
+        await px.close();
+        return;
+      }
+      px.playerBuffer = () => (player.state.buffer - player.state.position).inMilliseconds / 1000;
+      px.level.addListener(_onLevel);
+      hls = px;
+      url = px.url;
+      // keep the player's own cache short: the PC makes each second it reads ahead, and a seek throws it away
+      await (player.platform as NativePlayer).setProperty('cache-secs', '30');
+    }
+    await player.open(Media(url), play: true);
     _nowPlaying();
     if (deck.video(id)?['music'] == true) spectrum.load(deck.bandsUrl('$id:$episode'), onMissing: _loadEpisodes);
-    if (resume > 5 && deck.resumePlayback && !fromStart) {
+    if (at != null ? at > 1 : resume > 5 && deck.resumePlayback && !fromStart) {
       // seek once the file is open
       late StreamSubscription<Duration> sub;
       sub = player.stream.duration.listen((d) {
@@ -168,6 +198,50 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final d = player.state.duration.inMilliseconds / 1000;
     if (d <= 0) return;
     await deck.cmd('position', {'id': id, if (episode >= 0) 'episode': episode, 'position': p, 'duration': d});
+  }
+
+  void _onLevel() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _closeHls() async {
+    final px = hls;
+    hls = null;
+    px?.level.removeListener(_onLevel);
+    await px?.close();
+  }
+
+  /// The Quality sheet. Between Auto and the sizes the proxy switches from the next segment on; the original file
+  /// or the sound alone need a new stream from the PC, opened again where the video is.
+  Future<void> _pickQuality() async {
+    final q = await showQualitySheet(context, current: quality, levels: hls?.levels, now: _playing, original: _original);
+    if (q == null || q == quality || !mounted) return;
+    final was = quality;
+    setState(() => quality = q);
+    unawaited(deck.setQuality(q));
+    final px = hls;
+    if (px != null && q != 'original' && q != 'audio' && was != 'audio' && px.levels.any((l) => l.id == q || q == 'auto')) {
+      px.quality = q;
+      return;
+    }
+    if (phase != 'playing') return;
+    _startAt = player.state.position.inMilliseconds / 1000;
+    await player.stop();
+    _tries = 0;
+    await _start();
+  }
+
+  /// The level on screen now: the player reads ~30 s ahead, so not the last segment fetched.
+  HlsLevel? get _playing => hls?.levelAt(pos.inMilliseconds / 1000);
+
+  /// The chip on the picture: "Auto · 720p" (what is on screen), the size picked ("480p", from the next segment on),
+  /// "Audio only", or what the original file is.
+  String get _chip {
+    final px = hls;
+    if (px == null) return _quality;
+    final l = _playing;
+    if (quality == 'auto') return l == null ? 'Auto' : 'Auto · ${l.name}';
+    return px.levels.where((x) => x.id == quality).firstOrNull?.name ?? l?.name ?? quality;
   }
 
   /// Another episode or video in this same player.
@@ -231,6 +305,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     if (d > 0) deck.cmd('position', {'id': id, if (episode >= 0) 'episode': episode, 'position': p, 'duration': d});
     if (phase != 'idle') deck.cmd('stop', {'id': id}); // the PC closes the stream (and pauses the video again if it was)
     Playback.it?.detach(player);
+    unawaited(_closeHls());
     spectrum.dispose();
     player.dispose();
     if (full) {
@@ -241,6 +316,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   String get _quality => height >= 2000 ? '4K' : height > 0 ? '${height}p' : 'Original';
+
+  /// The sound alone (an album, or Audio only): the poster stays on the stage.
+  bool get _soundOnly => deck.video(id)?['music'] == true || (hls != null && quality == 'audio');
 
   Widget _stage({required bool fullScreen}) {
     final total = dur.inMilliseconds / 1000;
@@ -257,14 +335,14 @@ class _PlayerScreenState extends State<PlayerScreen> {
         color: Colors.black,
         child: Stack(fit: StackFit.expand, children: [
           // an album has no picture: its art stays on the stage while the sound plays
-          if (deck.video(id)?['music'] == true) Poster(id: id, cover: coverOf(deck, deck.video(id)!), music: true),
+          if (_soundOnly) Poster(id: id, cover: coverOf(deck, deck.video(id) ?? const {}), music: deck.video(id)?['music'] == true),
           if (phase == 'playing')
             Video(
                 controller: controller,
                 controls: NoVideoControls,
                 // play on with the screen off or in another app (Playback keeps the service up): media_kit pauses by default
                 pauseUponEnteringBackgroundMode: false,
-                fill: deck.video(id)?['music'] == true ? Colors.transparent : Colors.black)
+                fill: _soundOnly ? Colors.transparent : Colors.black)
           else if (deck.video(id)?['music'] != true)
             Opacity(opacity: .55, child: Poster(id: id, cover: coverOf(deck, deck.video(id) ?? const {}))),
           if (phase != 'playing' || buffering)
@@ -320,7 +398,11 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 Positioned(
                   right: 12,
                   top: 12,
-                  child: Pill(_quality, icon: 'tune', bg: const Color(0x59000000), border: const Color(0x33FFFFFF), ink: Colors.white, height: 30, size: 12, w: 800),
+                  child: Tap(
+                    onTap: _pickQuality,
+                    label: 'Quality',
+                    child: Pill(_chip, icon: 'tune', bg: const Color(0x59000000), border: const Color(0x33FFFFFF), ink: Colors.white, height: 30, size: 12, w: 800),
+                  ),
                 ),
                 if (phase == 'playing')
                   Center(
@@ -625,7 +707,11 @@ class _PlayerScreenState extends State<PlayerScreen> {
                     for (final c in chipsOf(v)) Pill(c, height: 22, size: 10.5, ink: t.dim, bg: t.glass, border: t.line),
                   ]),
                   const SizedBox(height: 12),
-                  _RouteCard(deck: deck, quality: _quality),
+                  _RouteCard(
+                    deck: deck,
+                    big: hls == null ? _quality : mbps((_playing ?? hls!.levels.first).bps),
+                    small: hls == null ? 'Original file' : _chip,
+                  ),
                 ]),
               ),
               if (nextEps.isNotEmpty || nextVideos.isNotEmpty) ...[
@@ -884,9 +970,10 @@ class _Scrub extends StatelessWidget {
 
 /// How the video gets here: the PC, a moving line, this phone; on your Wi-Fi, how long a ping takes.
 class _RouteCard extends StatefulWidget {
-  const _RouteCard({required this.deck, required this.quality});
+  const _RouteCard({required this.deck, required this.big, required this.small});
   final Deck deck;
-  final String quality;
+  final String big; // "4.1 Mb/s", or what the original is ("4K")
+  final String small; // "Auto · 720p", "Original file"
 
   @override
   State<_RouteCard> createState() => _RouteCardState();
@@ -937,8 +1024,8 @@ class _RouteCardState extends State<_RouteCard> with SingleTickerProviderStateMi
             ]),
           ),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text(widget.quality, style: sora(16, color: t.text)),
-            Text('Original file', style: tx(11, w: 700, color: t.dim)),
+            Text(widget.big, style: sora(16, color: t.text)),
+            Text(widget.small, style: tx(11, w: 700, color: t.dim)),
           ]),
         ]),
       ]),

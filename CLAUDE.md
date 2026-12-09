@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 82 passed
+python -m pytest -q              # must print 87 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
@@ -311,8 +311,8 @@ python tools/version.py --set 1.21.0   # a new version: writes it for Windows, A
 
 ## TMSP Deck: phones (`app/p2pstream/deck/`, `deckbridge.py`, `PhonesPage.qml`, `mobile/`)
 Phones watch the PC's videos (concept: `docs/tmsp-deck-concept.md`; design: `DESIGN/project/Phones*.dc.html`, the
-phone app `DESIGN/tmsp-deck/`). Phase 1 is built: LAN pairing, roles, the library, direct play. Not yet: the relay /
-P2P (WebRTC) path from outside the home, HLS transcoding (ABR), the pairing link for friends, Live.
+phone app `DESIGN/tmsp-deck/`). Phase 1 is built: LAN pairing, roles, the library, direct play, and HLS with ABR.
+Not yet: the relay / P2P (WebRTC) path from outside the home, the pairing link for friends, Live.
 - **Protocol tmsp/1** = Desktop Deck's wrapdesk/1 (its ADR-0002) with the label swapped: QR pairing with a one-use
   6-digit code + 16-byte key (5 min, 3 wrong tries), a 32-byte token per phone, then every frame ChaCha20-Poly1305.
   `deck/crypto.py` and `mobile/lib/core/tmsp_crypto.dart` are checked against wrapdesk/1's vectors
@@ -345,6 +345,30 @@ P2P (WebRTC) path from outside the home, HLS transcoding (ABR), the pairing link
   phone connected to>)`, the TV path, so piece rushing works; it waits up to 25 s for `head_ready` else `not_ready`
   (the phone retries). Plain HTTP on the LAN with a random path (PRIVACY says so). Positions are per phone
   (`PhoneBook`, `<lid>` or `<lid>:<file index>` for a series).
+- **Quality / HLS with ABR** (`deck/hls.py`, `tests/test_hls.py`; phone `lib/deck/hls_proxy.dart`, `ui/quality_sheet.dart`,
+  `test/hls_proxy_test.dart`; design 04b): `play` with `quality` (auto / 1080 / 720 / 480 / audio; "original" or none =
+  the file as before) also answers `hls` (base, levels, seg, count). **No ffmpeg.exe**: a second libmpv in encoding
+  mode (`o=`, `of=segment`, vo/ao=lavc; h264_nvenc, else libx264; ~40x real time at 720p, ~6x for 4K HDR) reads the
+  Streamer's own localhost server (`Streamer(host="127.0.0.1").serve()`), so pieces are rushed for it. **Segments line
+  up across levels and runs**: `fps=` makes it CFR, `g` = one GOP per segment, no scene-cut keyframes (`no-scenecut`,
+  `sc_threshold=0`), a run from segment n uses `start=n*seg` + `output_ts_offset`; so the phone may mix levels freely
+  (the decoder re-inits on the size change). A request the running encode won't reach within REACH starts a new run
+  there; a run pauses AHEAD segments past the last request. Gotchas found: **mpv adds its streams in the order their
+  encoders open** (a run that seeks has the sound first: PID 0x100 was audio in one run and video in the next, "No
+  start code is found"), so `fix_pids` rewrites every segment to video 0x100 / audio 0x101 (PMT + CRC) when served;
+  `mpegts_flags=+initial_discontinuity` stops "Packet corrupt" between files; **the last segment is only closed when
+  the encoder quits** (`end-file` comes first: terminate, then `ended`); `container-fps` is an average (24.0094), so
+  `frame_rate` snaps to the standard rates; ofopts paths need `%len%` quoting (`C:`). HDR10/HLG: libplacebo tone
+  mapping, zscale+tonemap if it won't start. **ABR is on the phone**: the proxy (loopback HTTP for media_kit) fetches
+  whole segments one at a time, AHEAD ahead. Each sample is the lower of **the PC** (the level's rate x segment
+  seconds / whole request: how much faster than real time it came, so a slow encode counts) and **the network**
+  (bytes / transfer after the headers, only from segments ≥ 1 MiB). Plain bytes / time dropped 1080p to 720p on a
+  fast Wi-Fi at the end credits (257 KB, 13x real time, "10 Mb/s"): VBR makes dark segments tiny, and a small body is
+  latency and TCP ramp. Estimate = min(fast, slow average, last), 720p first, up one step only with ≥ 2 segments in
+  hand (player cache counted), down at once. Measuring at the player would lie: mpv stops reading when its cache is
+  full. `cache-secs` 30 for HLS, so the level last fetched is ~30 s ahead of the picture: the chip and route card show
+  `HlsProxy.levelAt(position)` (Auto), or the size picked. Switching Auto ↔ a size is seamless from the next segment
+  not yet fetched; Original / Audio open again at the position.
 - **Block** (`PhoneBook.block` / `blocked`, `DeckServer.block` / `unblock`, the Phones page's Block menu: 15 min, an
   hour, a day, or until unblocked): the phone stays paired (role, positions, token kept) but `_auth` answers
   `{"t":"error","code":"blocked","until":<epoch, 0 = no end>}`, only after its MAC checked out (nobody else learns of
@@ -414,7 +438,8 @@ copy ideas across instead. `cd POC && python test_stream.py` must print `ALL TES
 
 ## Roadmap ideas
 - **TMSP Deck**, beyond phase 1 (see its section above): watching from outside the home (relay + WebRTC, reusing
-  Desktop Deck's desk_rtc), HLS with ABR, pairing links, a Live room (4 seats + broadcast), engine partners.
+  Desktop Deck's desk_rtc; it plugs in under the HLS proxy), pairing links, a Live room (4 seats + broadcast), engine
+  partners. Text subtitles as WebVTT and burned-in ASS / PGS when transcoding.
 - Publish from the app
 - A signed catalog (a JSON list of magnets)
 - Code signing

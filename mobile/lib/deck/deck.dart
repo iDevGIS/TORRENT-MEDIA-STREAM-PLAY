@@ -57,6 +57,10 @@ class Deck extends ChangeNotifier {
   bool resumePlayback = true;
   bool autoNext = true;
 
+  /// What the phone asks the PC for (the Quality sheet): "auto" (the PC transcodes, the phone follows its Wi-Fi),
+  /// "original" (the file as it is), "1080" / "720" / "480", or "audio" (the sound alone).
+  String quality = 'auto';
+
   bool get isRemote => state['role'] == 'remote';
   String get pcName => (state['name'] as String?) ?? pc?.name ?? '';
   String get pcVersion => state['version'] is String ? '${state['version']} (${state['build']})' : '';
@@ -76,6 +80,7 @@ class Deck extends ChangeNotifier {
     themeMode = switch (await store.pref('theme')) { 'light' => ThemeMode.light, 'dark' => ThemeMode.dark, _ => ThemeMode.system };
     resumePlayback = await store.pref('resume') != '0';
     autoNext = await store.pref('next') != '0';
+    quality = await store.pref('quality') ?? 'auto';
     _poll = Timer.periodic(const Duration(seconds: 3), (_) => _tick());
     pcs = await store.pcs();
     final cur = await store.current();
@@ -363,6 +368,12 @@ class Deck extends ChangeNotifier {
     resumePlayback = on;
     notifyListeners();
     await store.setPref('resume', on ? '1' : '0');
+  }
+
+  Future<void> setQuality(String q) async {
+    quality = q;
+    notifyListeners();
+    await store.setPref('quality', q);
   }
 
   Future<void> setAutoNext(bool on) async {

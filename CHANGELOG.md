@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **TMSP Deck: Quality on the phone.** Tap the quality on the picture (or Settings ▸ Default quality): **Auto**,
+  1080p, 720p, 480p, 360p, the sound alone, or the original file. Anything but Original is made on your PC just for that
+  phone and only around where it watches (on an NVIDIA card with its video encoder), so a 4K HDR film plays smoothly
+  on a weak Wi-Fi, and HDR becomes normal colours on a phone screen. Auto starts at 720p and follows how fast your
+  Wi-Fi brings each 4-second piece, up when it can and down at once when it slows. Auto is the new default.
+
 ## [1.21.0] - 2026-12-09
 
 ### Added

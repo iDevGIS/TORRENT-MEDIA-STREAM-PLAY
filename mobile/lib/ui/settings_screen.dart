@@ -12,6 +12,7 @@ import 'cards.dart';
 import 'kit.dart';
 import 'pair_screen.dart';
 import 'pcs_sheet.dart';
+import 'quality_sheet.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, required this.deck});
@@ -173,11 +174,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             child: Column(children: [
               _Row(
+                  icon: 'tune',
+                  label: 'Default quality',
+                  sub: 'For every video you open',
+                  value: switch (deck.quality) { 'auto' => 'Auto', 'original' => 'Original', 'audio' => 'Audio only', final q => '${q}p' },
+                  onTap: () async {
+                    final q = await showQualitySheet(context, current: deck.quality, setting: true);
+                    if (q != null) await deck.setQuality(q);
+                  }),
+              _Row(
                   icon: 'restart',
                   label: 'Resume where I stopped',
                   sub: 'Each phone keeps its own place',
                   toggle: deck.resumePlayback,
-                  onToggle: deck.setResume),
+                  onToggle: deck.setResume,
+                  sep: true),
               _Row(
                   icon: 'next',
                   label: 'Play the next episode',
