@@ -90,6 +90,9 @@ a source, so the more people watch a video, the faster it reaches the next perso
 <td colspan="2" valign="top"><img src="docs/screenshots/phones.jpg" alt="Phones page"><br><b>Watch on your phones (TMSP Deck).</b> Pair a phone with the QR code under <b>Phones</b> in the sidebar and it plays this PC's videos and albums over your Wi-Fi. The Phones page lists every paired phone and sets each one's role here, never on the phone: a <b>Viewer</b> watches, a <b>Remote</b> also stops and starts videos and sets speed limits. Block a phone for a while, or unpair it.</td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><img src="docs/screenshots/deck.jpg" alt="TMSP Deck on a phone"><br><b>The phone app.</b> TMSP Deck shows what is on your PC and how much of it is there, plays a video or a whole album straight from the PC, and keeps watch positions per phone. Albums get their tags, the sound quality (Hi-Res, FLAC, 24-bit and so on) and a spectrum the PC works out, since the phone can't. Android for now.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="docs/screenshots/stream.jpg" alt="Stream while downloading"><br><b>Stream while downloading.</b> Playing at 4 % downloaded. The panel shows the speed, the peers and the file pieces (the piece the player needs next is rushed, in orange), and switches to pause this download or sharing, or to set speed limits, without leaving the video.</td>
 <td width="50%" valign="top"><img src="docs/screenshots/subs.jpg" alt="Subtitles"><br><b>Subtitles.</b> Found in the torrent, or added from your own <code>.srt</code>. Change the size, and show them earlier or later.</td>
 </tr>
@@ -123,7 +126,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 </tr>
 </table>
 
-<sub>Videos in the screenshots: *Tears of Steel* and the *Sintel* and *Big Buck Bunny* trailers, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shared to the app over a local test swarm. The subtitle text is ours. The peers on the Peers page and the phones on the Phones page are made up for the screenshots.</sub>
+<sub>Videos in the screenshots: *Tears of Steel* and the *Sintel* and *Big Buck Bunny* trailers, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shared to the app over a local test swarm. The subtitle text is ours. The album *Night Signals* is synthesized by us for the screenshots. The peers on the Peers page and the phones on the Phones page are made up.</sub>
 
 ## How it works
 
