@@ -27,6 +27,7 @@ from .session import HostSession, Info, PairOffer
 log = logging.getLogger("p2pstream.deck")
 
 DEFAULT_PORT = 47295          # Desktop Deck uses 47291, PC-WRAP Deck 47290
+PORT_SPAN = 10                # 47295-47304: the ports a phone searches when its saved one doesn't answer (link.dart)
 PAIR_SCHEME = "tmsp"
 PAIR_VERSION = "1"
 
@@ -114,7 +115,7 @@ class DeckServer:
 
     async def _listen(self) -> None:
         from websockets.asyncio.server import serve
-        for port in (self.want_port, 0):
+        for port in self.ports():
             try:
                 self._server = await serve(self._handle, self.bind, port, max_size=crypto.MAX_FRAME_BYTES,
                                            ping_interval=20, ping_timeout=20, compression=None)
@@ -123,11 +124,25 @@ class DeckServer:
                 if port == 0:
                     raise
         self.port = self._server.sockets[0].getsockname()[1]
+        if self.want_port:
+            self.book.port = self.port      # paired phones look here first next time
         self._covers = _Covers((self.bind, 0), self._cover_handler())
         self.cover_port = self._covers.server_address[1]
         threading.Thread(target=self._covers.serve_forever, kwargs={"poll_interval": 0.2},
                          name="deck-covers", daemon=True).start()
         log.info("deck: listening on port %d", self.port)
+
+    def ports(self) -> list[int]:
+        """Ports to try in order. The one used last comes first, because paired phones saved it. Then the
+        default and the few after it, which a phone searches when its saved port doesn't answer (another app
+        took it); a random port only when all of them are taken. want_port 0 (tests) = random only."""
+        if not self.want_port:
+            return [0]
+        out: list[int] = []
+        for p in (self.book.port, self.want_port, *range(DEFAULT_PORT, DEFAULT_PORT + PORT_SPAN)):
+            if p and p not in out:
+                out.append(p)
+        return out + [0]
 
     def stop(self) -> None:
         loop = self._loop

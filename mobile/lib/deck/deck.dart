@@ -129,8 +129,16 @@ class Deck extends ChangeNotifier {
     _retry?.cancel();
     if (status != DeckStatus.online && status != DeckStatus.blocked) _set(DeckStatus.connecting);
     try {
-      final link = await WebSocketLink.connectFirst(_uris(p.hosts, p.port));
-      final s = await TmspSession.auth(link, agentId: p.agentId, deviceId: _device, token: p.token, intro: _intro!);
+      TmspSession s;
+      try {
+        s = await _authAt(p, p.port);
+      } on TmspError catch (e) {
+        // `untrusted`: another PC (or another copy of the app) answers on that port now
+        if (e.code != TmspError.untrusted) rethrow;
+        s = await _search(p, e);
+      } on Object catch (e) {
+        s = await _search(p, e);
+      }
       _tries = 0;
       blockedUntil = null;
       _attach(s);
@@ -155,6 +163,41 @@ class Deck extends ChangeNotifier {
     } on Object {
       _offline();
     }
+  }
+
+  Future<TmspSession> _authAt(SavedPc p, int port) async {
+    final link = await WebSocketLink.connectFirst(_uris(p.hosts, port));
+    return TmspSession.auth(link, agentId: p.agentId, deviceId: _device, token: p.token, intro: _intro!);
+  }
+
+  /// The saved port didn't answer: the PC may have moved to another port of its range because another app took
+  /// its own. Tries them all at once; only this PC (its agent id and the token) is accepted, and the port it is
+  /// found on is saved. Fails with [first] when it is nowhere.
+  Future<TmspSession> _search(SavedPc p, Object first) async {
+    final ports = [for (var i = 0; i < kPortSpan; i++) if (kDefaultPort + i != p.port) kDefaultPort + i];
+    final found = Completer<(TmspSession, int)>();
+    var left = ports.length;
+    for (final port in ports) {
+      _authAt(p, port).then((s) {
+        if (found.isCompleted) {
+          unawaited(s.close());
+        } else {
+          found.complete((s, port));
+        }
+      }, onError: (Object e) {
+        // this PC answered (its agent id matched) but turns us away: blocked, or unpaired. That ends the search
+        // as the same reply on the saved port would.
+        if (e is TmspError && (e.code == 'blocked' || e.code == 'auth_failed') && !found.isCompleted) {
+          found.completeError(e);
+        } else if (--left == 0 && !found.isCompleted) {
+          found.completeError(first);
+        }
+      });
+    }
+    final (s, port) = await found.future;
+    pc = p.copyWith(port: port);
+    await store.savePc(pc!);
+    return s;
   }
 
   void _offline() {

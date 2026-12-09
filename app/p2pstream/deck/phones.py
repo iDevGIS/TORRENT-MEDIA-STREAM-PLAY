@@ -109,6 +109,19 @@ class PhoneBook:
     def agent_id(self) -> str:
         return self._data["agent"]
 
+    @property
+    def port(self) -> int:
+        """The port the deck server last listened on (0 = none yet): paired phones know this one."""
+        p = self._data.get("port")
+        return p if isinstance(p, int) and 0 < p < 65536 else 0
+
+    @port.setter
+    def port(self, value: int) -> None:
+        with self._lock:
+            if value != self._data.get("port"):
+                self._data["port"] = value
+                self._save()
+
     # -- pairing --------------------------------------------------------------------------------------------------------
     def add(self, device: str, token: str) -> None:
         with self._lock:

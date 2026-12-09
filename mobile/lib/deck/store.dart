@@ -17,8 +17,9 @@ class SavedPc {
   final int port;
   final String token;
 
-  SavedPc copyWith({String? name, List<String>? hosts}) =>
-      SavedPc(agentId: agentId, homeId: homeId, name: name ?? this.name, hosts: hosts ?? this.hosts, port: port, token: token);
+  SavedPc copyWith({String? name, List<String>? hosts, int? port}) => SavedPc(
+      agentId: agentId, homeId: homeId, name: name ?? this.name, hosts: hosts ?? this.hosts, port: port ?? this.port,
+      token: token);
 
   Map<String, dynamic> toJson() =>
       {'agent': agentId, 'home': homeId, 'name': name, 'hosts': hosts, 'port': port, 'token': token};

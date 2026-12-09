@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 81 passed
+python -m pytest -q              # must print 82 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
@@ -323,7 +323,7 @@ P2P (WebRTC) path from outside the home, HLS transcoding (ABR), the pairing link
   the role on every command and `LibraryHost.run` checks again. A Viewer sees "ready / downloading xx %", never peers,
   speeds or limits. A Viewer **may play a video paused on the PC**: it is resumed for that viewing and paused again on
   `stop` (unless Pause all or a full disk: those win).
-- **Server** (`deck/server.py`): websockets on its own asyncio thread, port **47295** (else a free one), plus a small
+- **Server** (`deck/server.py`): websockets on its own asyncio thread, port **47295**, plus a small
   HTTP server for covers under a per-connection key. It listens only while a phone is paired or the Pair dialog is
   open (`DeckBridge._ensure_server`). Commands run in worker threads and reach the Library through `DeckBridge._Gui`
   (a queued signal + Future; on the GUI thread it calls directly, or quitting deadlocked).
@@ -335,6 +335,12 @@ P2P (WebRTC) path from outside the home, HLS transcoding (ABR), the pairing link
   straight on its player page (`PlayerScreen(start: false)`: idle until a track or Play; head + track list, no More on
   your PC). **Visualizer on the phone**: its libmpv's ffmpeg is stripped (no astats, bandpass, pan, asplit, amerge, aformat: probed), so the PC works each finished track out (`deck/bands.py`: a second libmpv, ao=null untimed, the 16 bands into `ametadata=mode=print:file='C\:/...'`, ~5 s for 4 min) into 20 frames/s x 16 bytes, cached as `<covers>/<lid>/<index>.bands` and served at `/b/<key>/<lid>:<index>` (Info `bands`); `deck/spectrum.dart` plays it along with the position. Track rows carry `sound` (codec, rate, bits, channels, kb/s) for the tags. **Background play**: `deck/playback.dart` (audio_service: Android mediaPlayback service + notification, iOS
   UIBackgroundModes audio); media_kit's `Video` pauses in the background unless `pauseUponEnteringBackgroundMode: false`.
+- **Its port** (`DeckServer.ports`, `PhoneBook.port` in phones.json, `test_deck_port_is_kept_and_moves_on_when_taken`):
+  the port used last first (paired phones saved it), then 47295-47304 (`PORT_SPAN`), a random one only when all
+  are taken; the one it got is saved. Another app on 47295 (a second copy of this app, as when a demo profile
+  runs beside the installed one) used to give a random port each start and paired phones never found the PC again.
+  The phone (`Deck._search`) tries its saved port, then the whole range at once; only its own PC (agent id in the
+  hello, then the token) is taken, and the new port is saved. Keep `kPortSpan` (pair_uri.dart) = `PORT_SPAN`.
 - **Video** does not go through the WebSocket: `play` makes a `Streamer` per phone and `serve_lan(<the address the
   phone connected to>)`, the TV path, so piece rushing works; it waits up to 25 s for `head_ready` else `not_ready`
   (the phone retries). Plain HTTP on the LAN with a random path (PRIVACY says so). Positions are per phone

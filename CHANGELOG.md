@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- **Phones lost the PC when another app held its port.** If something else was on port 47295 when the app started
+  (another copy of the app, say), TMSP Deck took a random port each time, and paired phones kept saying "Can't
+  reach". The PC now keeps the port it used and otherwise takes the next free one up to 47304, and the phone app
+  looks through those ports for its own PC when the saved one doesn't answer.
+
 ## [1.20.0] - 2026-12-09
 
 ### Added

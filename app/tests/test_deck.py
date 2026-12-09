@@ -408,3 +408,31 @@ def test_a_viewer_plays_a_paused_video_and_it_is_paused_again_after(tmp_path):
         srv.stop()
         host.stop_all()
         seeder.remove_torrent(sh)
+
+
+def test_deck_port_is_kept_and_moves_on_when_taken(tmp_path, monkeypatch):
+    """Another app on the deck port: the server takes the next one in the range the phone searches (not a random
+    one) and remembers it, so it comes back there and paired phones find it."""
+    import socket
+    from p2pstream.deck import server as deck_server
+    blocker = socket.socket()
+    blocker.bind(("127.0.0.1", 0))
+    blocker.listen(1)
+    taken = blocker.getsockname()[1]
+    monkeypatch.setattr(deck_server, "DEFAULT_PORT", taken)
+    monkeypatch.setattr(deck_server, "PORT_SPAN", 3)
+    book = PhoneBook(str(tmp_path))
+    assert book.port == 0
+    srv = DeckServer(book, Info("Test PC", "1.19.0", 11900), DeckHost(), port=taken, bind="127.0.0.1")
+    assert srv.ports() == [taken, taken + 1, taken + 2, 0]
+    try:
+        assert srv.start()
+        assert srv.port != taken
+        assert book.port == srv.port
+    finally:
+        srv.stop()
+        blocker.close()
+    again = DeckServer(PhoneBook(str(tmp_path)), Info("Test PC", "1.19.0", 11900), DeckHost(), port=taken,
+                       bind="127.0.0.1")
+    assert again.ports()[0] == book.port            # the saved port first, before the default
+    assert DeckServer(book, Info("T", "1", 1), DeckHost(), port=0).ports() == [0]   # tests: random only

@@ -10,6 +10,10 @@ const String kPairScheme = 'tmsp';
 const String kPairVersion = '1';
 const int kDefaultPort = 47295;
 
+/// The PC moves to one of 47295-47304 when another app holds its port; a phone searches them when its saved port
+/// doesn't answer (deck/server.py PORT_SPAN).
+const int kPortSpan = 10;
+
 class PairInfo {
   const PairInfo({required this.hosts, required this.port, required this.code, this.name, this.agentId, this.homeId, this.pairKey});
 

@@ -104,7 +104,7 @@ one-time address. It cannot be reached from other computers.
 - **Pairing:** **Phones › Pair a phone** shows a QR code (and a 6-digit code) that works once, for 5 minutes. It holds
   this PC's addresses on your local network, a port, this computer's name and a one-time key. Anyone who sees the code
   in that time could pair; the phone then appears on the Phones page, where you can unpair it.
-- **While a phone is paired:** the app listens on your local network (port 47295, or another free one) for your
+- **While a phone is paired:** the app listens on your local network (port 47295, or the next free one up to 47304) for your
   phones only. The connection is encrypted (ChaCha20-Poly1305) and each phone proves itself with its own key.
   A phone tells the PC its name, model, system and TMSP Deck version; the PC tells it this computer's name, the
   videos in your library and their progress. A Remote phone also gets speeds, peers and storage, as on the Online card.
