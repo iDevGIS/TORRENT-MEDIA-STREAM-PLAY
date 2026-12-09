@@ -102,7 +102,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 600),
                     child: FadeHero(
-                        key: ValueKey(cur.$1['id']), height: heroH, child: Poster(id: cur.$1['id'] as String, cover: coverOf(deck, cur.$1))),
+                        key: ValueKey(cur.$1['id']), height: heroH, child: Poster(id: cur.$1['id'] as String, cover: coverOf(deck, cur.$1), music: cur.$1['music'] == true, blur: 7)),
                   ),
                 ),
                 Positioned(
@@ -110,9 +110,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   left: 14,
                   right: 14,
                   child: Row(children: [
-                    Flexible(child: PcChip(deck: deck)),
+                    Expanded(child: Align(alignment: Alignment.centerLeft, child: PcChip(deck: deck))),
                     const SizedBox(width: 6),
-                    const Spacer(),
                     RoundBtn('search', overPicture: true, label: 'Search your library', onTap: () => _all(context, search: true)),
                     const SizedBox(width: 6),
                     RoleChip(remote: deck.isRemote, overPicture: true),
@@ -121,7 +120,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 Positioned(
                   left: 16,
                   right: 16,
-                  top: top + 99,
+                  bottom: 44, // long titles grow upwards, never into the filters
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 450),
                     child: _Slide(
@@ -212,14 +211,13 @@ class _Slide extends StatelessWidget {
       Container(
         height: 20,
         padding: const EdgeInsets.symmetric(horizontal: 8),
-        alignment: Alignment.center,
         decoration: BoxDecoration(
           gradient: lit ? kGrad : null,
           color: lit ? null : s.kind == 'paused' ? const Color(0x52F3C27A) : const Color(0x590A0C14),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: const Color(0x33FFFFFF)),
         ),
-        child: Text(tag, style: tx(9.5, w: 800, spacing: .8, color: lit ? kInk : Colors.white)),
+        child: Center(widthFactor: 1, child: Text(tag, style: tx(9.5, w: 800, spacing: .8, color: lit ? kInk : Colors.white))),
       ),
       const SizedBox(height: 6),
       Text(titleOf(v), maxLines: 2, overflow: TextOverflow.ellipsis, style: sora(26, color: t.text, height: 1.05)),
@@ -567,7 +565,7 @@ class _ListRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(border: first ? null : Border(top: BorderSide(color: t.line))),
         child: Row(children: [
-          SizedBox(width: 40, height: 58, child: Poster(id: v['id'] as String, cover: coverOf(deck, v), radius: 8)),
+          SizedBox(width: 40, height: 58, child: Poster(id: v['id'] as String, cover: coverOf(deck, v), music: v['music'] == true, radius: 8)),
           const SizedBox(width: 11),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

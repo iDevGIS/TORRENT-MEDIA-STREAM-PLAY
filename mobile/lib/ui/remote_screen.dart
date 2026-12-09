@@ -332,14 +332,14 @@ class _VideoRow extends StatelessWidget {
             onTap: onOpen,
             label: titleOf(v),
             child: Row(children: [
-              Opacity(opacity: pcPaused ? .55 : 1, child: SizedBox(width: 30, height: 42, child: Poster(id: v['id'] as String, cover: coverOf(deck, v), radius: 7))),
+              Opacity(opacity: pcPaused ? .55 : 1, child: SizedBox(width: 30, height: 42, child: Poster(id: v['id'] as String, cover: coverOf(deck, v), music: v['music'] == true, radius: 7))),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(children: [
                     Expanded(child: Text(titleOf(v), maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(13, w: 700, color: t.text))),
                     const SizedBox(width: 8),
-                    Text(s.kind == 'ready' ? 'Sharing' : s.label, style: tx(11, w: 700, color: s.ink)),
+                    Text(s.kind == 'ready' ? (pcPaused ? 'Ready' : 'Sharing') : s.label, style: tx(11, w: 700, color: s.ink)),
                   ]),
                   const SizedBox(height: 5),
                   Bar(s.pct, height: 4, color: s.bar),
@@ -547,7 +547,7 @@ class _PeersScreenState extends State<PeersScreen> with SingleTickerProviderStat
               SizedBox(
                 height: 330 + top - 47,
                 child: Stack(children: [
-                  FadeHero(height: 330 + top - 47, fadeFrom: .58, child: Poster(id: widget.id, cover: coverOf(deck, v))),
+                  FadeHero(height: 330 + top - 47, fadeFrom: .58, child: Poster(id: widget.id, cover: coverOf(deck, v), music: v['music'] == true)),
                   Positioned(
                     left: 0,
                     right: 0,
@@ -636,6 +636,18 @@ class _PeersScreenState extends State<PeersScreen> with SingleTickerProviderStat
               ]),
             ),
             Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 110 + MediaQuery.paddingOf(context).bottom,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                    decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                            begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [t.bg.withValues(alpha: 0), t.bg], stops: const [0, .55]))),
+              ),
+            ),
+            Positioned(
               left: 14,
               right: 14,
               bottom: 18 + MediaQuery.paddingOf(context).bottom,
@@ -675,7 +687,7 @@ Color _tone(String s) {
 /// Two letters for a program: "qBittorrent" -> "qB", "Transmission" -> "Tr", ours -> "PS".
 String _badge(String client) {
   if (client.contains('P2P Stream Play') || client.startsWith('BZ ')) return 'PS';
-  final c = client.replaceAll(RegExp(r'[^A-Za-zµ]'), '');
+  final c = client.replaceAll(RegExp(r'[^\p{L}]', unicode: true), '');
   return c.isEmpty ? '?' : c.substring(0, math.min(2, c.length));
 }
 

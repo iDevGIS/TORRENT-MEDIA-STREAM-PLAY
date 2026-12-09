@@ -81,6 +81,10 @@ class _ShellState extends State<Shell> {
   }
 }
 
+/// The tab you are on: a deeper take on the brand gradient, so white ink reads on it (the pastel kGrad looked white).
+const _active = LinearGradient(
+    begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF7A66EE), Color(0xFF5A7FEA), Color(0xFF3FA3D0)], stops: [0, .55, 1]);
+
 class _TabBar extends StatelessWidget {
   const _TabBar({required this.tabs, required this.current, required this.onPick});
   final List<(String, String, String)> tabs;
@@ -98,12 +102,12 @@ class _TabBar extends StatelessWidget {
       padding: const EdgeInsets.all(6),
       child: SizedBox(
         height: 44,
-        child: Row(children: [
+        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           for (final (k, icon, label) in tabs)
             Expanded(
               flex: k == current ? 22 : 10,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 2), // the design's 4 px gap
                 child: Tap(
                   onTap: () => onPick(k),
                   label: label,
@@ -111,15 +115,16 @@ class _TabBar extends StatelessWidget {
                     duration: const Duration(milliseconds: 250),
                     curve: Curves.easeOutCubic,
                     decoration: BoxDecoration(
-                      gradient: k == current ? kGrad : null,
+                      gradient: k == current ? _active : null,
+                      border: k == current ? Border.all(color: const Color(0x40FFFFFF)) : null,
                       borderRadius: BorderRadius.circular(22),
-                      boxShadow: k == current ? const [BoxShadow(color: Color(0x337C6EE6), blurRadius: 16, offset: Offset(0, 6))] : null,
+                      boxShadow: k == current ? const [BoxShadow(color: Color(0x596A5CE0), blurRadius: 18, offset: Offset(0, 6))] : null,
                     ),
                     child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Ico(icon, size: 18, color: k == current ? kInk : t.dim),
+                      Ico(icon, size: 18, color: k == current ? Colors.white : t.dim),
                       if (k == current) ...[
                         const SizedBox(width: 6),
-                        Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.clip, style: tx(12, w: 700, color: kInk))),
+                        Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.clip, style: tx(12.5, w: 700, color: Colors.white))),
                       ],
                     ]),
                   ),

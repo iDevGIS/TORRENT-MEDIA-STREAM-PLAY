@@ -72,13 +72,13 @@ class PosterTile extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(12),
           child: Stack(fit: StackFit.expand, children: [
-            Poster(id: v['id'] as String, cover: coverOf(deck, v)),
+            Poster(id: v['id'] as String, cover: coverOf(deck, v), music: v['music'] == true),
             if (badge)
               Positioned(left: 5, top: 5, child: _Badge(text: s.badge, dot: s.dot)),
             if (badge && eps > 1)
               Positioned(
                 right: 5,
-                top: 5,
+                bottom: 8,
                 child: Container(
                   height: 17,
                   padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -150,7 +150,7 @@ class ContinueTile extends StatelessWidget {
               width: width,
               height: height,
               child: Stack(fit: StackFit.expand, children: [
-                Poster(id: v['id'] as String, cover: coverOf(deck, v)),
+                Poster(id: v['id'] as String, cover: coverOf(deck, v), music: v['music'] == true),
                 const DecoratedBox(
                     decoration: BoxDecoration(
                         gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Color(0x8C000000)], stops: [.45, 1]))),
@@ -254,12 +254,13 @@ class PcChip extends StatelessWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           const Logo(),
           const SizedBox(width: 8),
-          ConstrainedBox(
+          Flexible(
+              child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 150),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(deck.pcName.isEmpty ? 'Your PC' : deck.pcName,
                   maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(12.5, w: 700, color: ink, height: 1.15)),
-              Row(children: [
+              Row(mainAxisSize: MainAxisSize.min, children: [
                 Container(width: 5, height: 5, decoration: BoxDecoration(color: linkDot(deck), shape: BoxShape.circle)),
                 const SizedBox(width: 4),
                 Flexible(
@@ -267,7 +268,7 @@ class PcChip extends StatelessWidget {
                         style: tx(10, w: 500, color: ink.withValues(alpha: .85)))),
               ]),
             ]),
-          ),
+          )),
         ]),
       ),
     );
@@ -299,7 +300,7 @@ class FadeHero extends StatelessWidget {
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [const Color(0x6B000000), Colors.transparent, Colors.transparent, t.heroShade],
-                      stops: const [0, .3, .45, 1]))),
+                      stops: t.dark ? const [0, .3, .45, 1] : const [0, .22, .32, .8]))),
         ]),
       ),
     );

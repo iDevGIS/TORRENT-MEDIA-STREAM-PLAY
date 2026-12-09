@@ -95,7 +95,7 @@ class Tok {
     chipOnInk: Color(0xFFF7F6FA),
     cta: Color(0xFF2A2C3D),
     ctaInk: Color(0xFFF7F6FA),
-    heroShade: Color(0x99F4F3FA),
+    heroShade: Color(0xD9F4F3FA),
     ambient: 0.22,
     blobA: Color(0x299B8CF2),
     blobB: Color(0x298FD6E3),
@@ -293,6 +293,38 @@ String _posterSvg(int i) => _artSvg.putIfAbsent(i, () {
           '<path d="${a.back}" fill="${a.bf}"/><path d="${a.front}" fill="${a.ff}"/></svg>';
     });
 
+/// Album art: a record in a soft glow over sound bars, in one of a few palettes picked from the id.
+const _musicArts = [
+  ('#1B1036', '#6A3FA0', '#F5B8D8'), ('#0B1A2E', '#2F6FA8', '#9EE6F0'), ('#2A0F1A', '#A3405E', '#FFD29A'),
+  ('#0F2420', '#2F8A74', '#C8F5D8'), ('#16132A', '#4B4F9C', '#F3E39A'), ('#2B1A0E', '#B4683A', '#FFE1B8'),
+];
+const _bars = [34, 58, 44, 76, 52, 90, 66, 48, 82, 60, 40, 70, 50, 32, 62, 42];
+final Map<int, String> _musicSvgs = {};
+
+int musicIndex(String id) => artIndex(id) % _musicArts.length;
+
+String _musicSvg(int i) => _musicSvgs.putIfAbsent(i, () {
+      final (s1, s2, ac) = _musicArts[i];
+      final bars = StringBuffer();
+      for (var k = 0; k < _bars.length; k++) {
+        bars.write('<rect x="${6 + k * 12.25}" y="${300 - _bars[k]}" width="8" height="${_bars[k] + 6}" rx="4"/>');
+      }
+      final grooves = [56, 50, 44, 38, 32].map((r) => '<circle cx="100" cy="122" r="$r" fill="none" stroke="#fff" stroke-opacity=".07"/>').join();
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice">'
+          '<defs><linearGradient id="s" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="$s1"/><stop offset="1" stop-color="$s2"/></linearGradient>'
+          '<radialGradient id="g"><stop offset="0" stop-color="$ac" stop-opacity=".55"/><stop offset="1" stop-color="$ac" stop-opacity="0"/></radialGradient>'
+          '<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="$ac" stop-opacity=".55"/><stop offset="1" stop-color="$ac" stop-opacity=".05"/></linearGradient>'
+          '<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2638"/><stop offset=".5" stop-color="#0C0B12"/><stop offset="1" stop-color="#1E1B29"/></linearGradient></defs>'
+          '<rect width="200" height="300" fill="url(#s)"/>'
+          '<path d="$_stars" fill="#fff" opacity=".35"/>'
+          '<circle cx="100" cy="122" r="110" fill="url(#g)"/>'
+          '<g fill="url(#b)">$bars</g>'
+          '<circle cx="100" cy="122" r="64" fill="url(#v)"/>$grooves'
+          '<path d="M58 92a52 52 0 0 1 40-24" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>'
+          '<circle cx="100" cy="122" r="21" fill="$ac"/><circle cx="100" cy="122" r="13" fill="none" stroke="$s1" stroke-opacity=".25"/>'
+          '<circle cx="100" cy="122" r="3.2" fill="$s1"/></svg>';
+    });
+
 Color artColor(String id) {
   final s = _arts[artIndex(id)].s2;
   return Color(int.parse('FF${s.substring(1)}', radix: 16));
@@ -300,22 +332,30 @@ Color artColor(String id) {
 
 /// A video's picture: the cover from the PC when it has one, over the drawn artwork (seen while it loads, or for good).
 class Poster extends StatelessWidget {
-  const Poster({super.key, required this.id, this.cover = '', this.radius = 0});
+  const Poster({super.key, required this.id, this.cover = '', this.radius = 0, this.music = false, this.blur = 0});
   final String id;
   final String cover;
   final double radius;
+  /// An album (only sound files): a record and sound bars instead of a landscape.
+  final bool music;
+  /// Soften the picture behind text (the library's hero), in logical pixels.
+  final double blur;
 
   @override
   Widget build(BuildContext context) {
-    final art = Stack(fit: StackFit.expand, children: [
-      SvgPicture.string(_posterSvg(artIndex(id)), fit: BoxFit.cover),
+    Widget art = Stack(fit: StackFit.expand, children: [
+      SvgPicture.string(music ? _musicSvg(musicIndex(id)) : _posterSvg(artIndex(id)), fit: BoxFit.cover),
       if (cover.isNotEmpty)
         Image.network(cover, fit: BoxFit.cover, gaplessPlayback: true, errorBuilder: (_, _, _) => const SizedBox()),
       const DecoratedBox(
           decoration: BoxDecoration(
               gradient: RadialGradient(
                   center: Alignment(0, -.44), radius: 1.1, colors: [Colors.transparent, Color(0x38000000)], stops: [.55, 1]))),
+      if (blur > 0) const ColoredBox(color: Color(0x2E000000)), // and a little darker, so the text over it leads
     ]);
+    if (blur > 0) {
+      art = ImageFiltered(imageFilter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur, tileMode: TileMode.clamp), child: art);
+    }
     return radius > 0 ? ClipRRect(borderRadius: BorderRadius.circular(radius), child: art) : ClipRect(child: art);
   }
 }
@@ -634,9 +674,10 @@ class Bar extends StatelessWidget {
       borderRadius: BorderRadius.circular(height / 2),
       child: SizedBox(
         height: height,
-        child: Stack(children: [
-          Positioned.fill(child: ColoredBox(color: track ?? t.track)),
+        child: Stack(fit: StackFit.expand, children: [
+          ColoredBox(color: track ?? t.track),
           FractionallySizedBox(
+              alignment: Alignment.centerLeft,
               widthFactor: value.clamp(0, 1).toDouble(),
               child: DecoratedBox(decoration: BoxDecoration(color: color, gradient: color == null ? gradient : null))),
         ]),
@@ -706,7 +747,7 @@ class VState {
       case 'waiting':
         return VState('loading', 'Starting', 'Finding peers', t.accentInk, kDotLoading, p);
       default:
-        return VState('loading', '$pc%', 'Downloading $pc%', t.accentInk, kDotLoading, p);
+        return VState('loading', '$pc%', '$pc% on the PC', t.accentInk, kDotLoading, p);
     }
   }
 

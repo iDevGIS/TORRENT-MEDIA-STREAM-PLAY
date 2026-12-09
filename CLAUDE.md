@@ -344,7 +344,8 @@ P2P (WebRTC) path from outside the home, HLS transcoding (ABR), the pairing link
   theme and playback choices in `store.pref`), `lib/ui/` the screens, **built to `DESIGN/tmsp-deck/project/Phone.dc.html`**:
   `kit.dart` holds its tokens (`Tok` = const T, dark/light), the gradient, the fonts (Sora / Inter / Geist Mono, bundled
   under OFL in `assets/fonts/`, registered with `LicenseRegistry`), its icon paths (`kIcons` = const I) and the drawn
-  posters (`Poster`: the PC's cover over art picked by a hash of the id); `cards.dart` the shared tiles; one file per
+  posters (`Poster`: the PC's cover over art picked by a hash of the id; an album, the row's `music` = `Library.is_music`,
+  gets a record over sound bars instead; the library's hero is blurred with `blur`); `cards.dart` the shared tiles; one file per
   screen (library + All, details + the paused sheet, player, remote + Limits + Peers, settings + About + Phones, pair);
   `shell.dart` the floating tab bar (Remote only for a Remote; no Live tab until Live exists). The `phones` command gives
   the Phones screen (a Viewer gets its own row only); `limits` takes up -1 = don't upload. media_kit (libmpv) plays; Android needs `usesCleartextTraffic` and iOS `NSAllowsLocalNetworking` for the

@@ -95,7 +95,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
         const Positioned.fill(child: Aurora()),
         ListView(padding: EdgeInsets.zero, children: [
           Stack(children: [
-            FadeHero(height: 330 + top - 47, fadeFrom: .5, child: Poster(id: v['id'] as String, cover: coverOf(deck, v))),
+            FadeHero(height: 330 + top - 47, fadeFrom: .5, child: Poster(id: v['id'] as String, cover: coverOf(deck, v), music: v['music'] == true)),
             Padding(
               padding: EdgeInsets.fromLTRB(16, 180 + top - 47, 16, 0),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -108,7 +108,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                       border: Border.all(color: const Color(0x2EFFFFFF)),
                       boxShadow: const [BoxShadow(color: Color(0x59000000), blurRadius: 34, offset: Offset(0, 16))],
                     ),
-                    child: Poster(id: v['id'] as String, cover: coverOf(deck, v), radius: 13),
+                    child: Poster(id: v['id'] as String, cover: coverOf(deck, v), music: v['music'] == true, radius: 13),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -361,7 +361,7 @@ class _PausedSheet extends StatelessWidget {
           width: 70,
           height: 100,
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(14), boxShadow: const [BoxShadow(color: Color(0x4D000000), blurRadius: 24, offset: Offset(0, 10))]),
-          child: Poster(id: v['id'] as String, cover: coverOf(deck, v), radius: 14),
+          child: Poster(id: v['id'] as String, cover: coverOf(deck, v), music: v['music'] == true, radius: 14),
         ),
         const SizedBox(width: 14),
         Expanded(

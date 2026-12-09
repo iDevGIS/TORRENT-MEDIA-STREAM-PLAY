@@ -209,7 +209,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
           if (phase == 'playing')
             Video(controller: controller, controls: NoVideoControls, fill: Colors.black)
           else
-            Opacity(opacity: .55, child: Poster(id: id, cover: coverOf(deck, deck.video(id) ?? const {}))),
+            Opacity(opacity: .55, child: Poster(id: id, cover: coverOf(deck, deck.video(id) ?? const {}), music: deck.video(id)?['music'] == true)),
           if (phase != 'playing' || buffering)
             Center(
               child: Padding(
@@ -347,7 +347,16 @@ class _PlayerScreenState extends State<PlayerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (full) return Scaffold(backgroundColor: Colors.black, body: _stage(fullScreen: true));
+    if (full) {
+      // Back leaves full screen first, not the video
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (popped, _) {
+          if (!popped) _full(false);
+        },
+        child: Scaffold(backgroundColor: Colors.black, body: _stage(fullScreen: true)),
+      );
+    }
     final t = Tok.of(context);
     final top = MediaQuery.paddingOf(context).top;
     final width = MediaQuery.sizeOf(context).width;
@@ -373,7 +382,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 opacity: t.ambient,
                 child: ImageFiltered(
                   imageFilter: ImageFilter.blur(sigmaX: 50, sigmaY: 50),
-                  child: Poster(id: id, cover: coverOf(deck, v)),
+                  child: Poster(id: id, cover: coverOf(deck, v), music: v['music'] == true),
                 ),
               ),
             ),
@@ -406,7 +415,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                       _NextTile(
                         deck: deck,
                         id: id,
-                        cover: coverOf(deck, v),
+                        cover: coverOf(deck, v), music: v['music'] == true,
                         title: e['name'] as String? ?? '',
                         status: ((e['progress'] as num?) ?? 0) >= 1 ? 'Ready' : '${(((e['progress'] as num?) ?? 0) * 100).floor()}% on the PC',
                         ready: ((e['progress'] as num?) ?? 0) >= 1,
@@ -573,10 +582,10 @@ class _Flow extends CustomPainter {
 
 class _NextTile extends StatelessWidget {
   const _NextTile(
-      {required this.deck, required this.id, required this.cover, required this.title, required this.status, required this.ready, required this.onTap});
+      {required this.deck, required this.id, required this.cover, required this.title, required this.status, required this.ready, required this.onTap, this.music = false});
   final Deck deck;
   final String id, cover, title, status;
-  final bool ready;
+  final bool ready, music;
   final VoidCallback onTap;
 
   @override
@@ -588,7 +597,7 @@ class _NextTile extends StatelessWidget {
       child: SizedBox(
         width: 120,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          SizedBox(width: 120, height: 68, child: Poster(id: id, cover: cover, radius: 11)),
+          SizedBox(width: 120, height: 68, child: Poster(id: id, cover: cover, music: music, radius: 11)),
           const SizedBox(height: 5),
           Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(12, w: 700, color: t.text)),
           Text(status, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(10.5, w: 600, color: ready ? t.green : t.accentInk)),

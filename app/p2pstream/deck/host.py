@@ -75,7 +75,7 @@ class LibraryHost(DeckHost):
                                                 "error" if state == "error" else "downloading"),
                "progress": round(float(s["progress"]), 4), "size": int(s["size"]), "added": s["added"],
                "opened": s["last_opened"], "episodes": int(s["episodes"]), "episodeNo": int(s["episodeNo"]),
-               "cover": bool(self.cover(s["id"])),
+               "cover": bool(self.cover(s["id"])), "music": self.lib.is_music(s["id"]),
                "pc": {"p": s["position"], "d": s["duration"], "w": bool(s["watched"])},
                "me": self.book.position(device, s["id"])}
         if role == REMOTE:
@@ -113,7 +113,9 @@ class LibraryHost(DeckHost):
             pos, dur = float(v["position"]), float(v["duration"])
             if pos < 0 or dur < 0:
                 raise ValueError
-            self.book.set_position(device, f"{lid}:{ep}" if ep >= 0 else lid, pos, dur)
+            # per episode only for a series: a single video's file index (0) must land on the video itself
+            multi = ep >= 0 and lid in self.lib.lessons and len(self.gui(lambda: self.lib._videos(lid))) >= 2
+            self.book.set_position(device, f"{lid}:{ep}" if multi else lid, pos, dur)
             return {}
         if action == "phones":
             return {"phones": self._phones(device, role, session)}

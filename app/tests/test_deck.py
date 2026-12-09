@@ -318,7 +318,7 @@ def test_a_viewer_plays_a_paused_video_and_it_is_paused_again_after(tmp_path):
             assert f.status == 206 and f.read() == data[1000000:1065536]
         tr = host.traffic()                                                    # the Phones page's "now" numbers
         assert tr["phone-a"]["sent"] == 65536 and tr["phone-a"]["progress"] == 1.0
-        assert ph.cmd("position", id=lesson.id, position=42.0, duration=600.0)["ok"]
+        assert ph.cmd("position", id=lesson.id, episode=r["r"]["episode"], position=42.0, duration=600.0)["ok"]
         assert ph.cmd("stop", id=lesson.id)["ok"]
         assert lib.lessons[lesson.id].paused                                  # and paused again
         with pytest.raises(OSError):
