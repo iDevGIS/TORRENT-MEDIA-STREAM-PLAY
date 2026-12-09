@@ -1,0 +1,199 @@
+"""The phones paired with this PC (TMSP Deck), their roles and their watch positions.
+
+Kept in <data>/deck/phones.json. A phone's token is the secret it proves itself with: on Windows it is stored
+encrypted for this Windows user (DPAPI), elsewhere as is. Never log a token.
+
+Roles (docs/tmsp-deck-concept.md): every new phone pairs as **viewer**; only the PC makes one **remote**, and a phone
+can never change a role, its own included.
+"""
+from __future__ import annotations
+
+import json
+import os
+import secrets
+import sys
+import threading
+import time
+
+from .crypto import b64d, b64e
+
+VIEWER = "viewer"
+REMOTE = "remote"
+ROLES = (VIEWER, REMOTE)
+FILE = "phones.json"
+
+
+# -- DPAPI (Windows): the token file is useless on another account or PC ------------------------------------------------
+if sys.platform == "win32":
+    import ctypes
+    from ctypes import wintypes
+
+    class _Blob(ctypes.Structure):
+        _fields_ = [("cbData", wintypes.DWORD), ("pbData", ctypes.POINTER(ctypes.c_char))]
+
+    def _dpapi(data: bytes, protect: bool) -> bytes:
+        crypt32, kernel32 = ctypes.windll.crypt32, ctypes.windll.kernel32
+        out = _Blob()
+        buf = ctypes.create_string_buffer(data, len(data))   # kept alive until the call returns
+        src = _Blob(len(data), ctypes.cast(buf, ctypes.POINTER(ctypes.c_char)))
+        fn = crypt32.CryptProtectData if protect else crypt32.CryptUnprotectData
+        ok = fn(ctypes.byref(src), None, None, None, None, 0x1, ctypes.byref(out))   # 0x1 = UI_FORBIDDEN
+        if not ok:
+            raise OSError("DPAPI failed")
+        try:
+            return ctypes.string_at(out.pbData, out.cbData)
+        finally:
+            kernel32.LocalFree(out.pbData)
+
+    def protect(token: str) -> str:
+        return "dp:" + b64e(_dpapi(token.encode("ascii"), True))
+
+    def unprotect(stored: str) -> str:
+        if stored.startswith("dp:"):
+            return _dpapi(b64d(stored[3:]), False).decode("ascii")
+        return stored
+else:
+    def protect(token: str) -> str:
+        return token
+
+    def unprotect(stored: str) -> str:
+        return stored
+
+
+class PhoneBook:
+    """Thread-safe: the deck server's thread and the GUI thread both use it."""
+
+    def __init__(self, folder: str):
+        self.folder = folder
+        self.path = os.path.join(folder, FILE)
+        self._lock = threading.RLock()
+        self._data = {"home": "", "agent": "", "phones": {}}
+        self._load()
+        changed = False
+        if not self._data.get("home"):
+            # a home has one PC for now; partners later join the same home, so phones never pair again
+            self._data["home"] = b64e(secrets.token_bytes(12))
+            changed = True
+        if not self._data.get("agent"):
+            self._data["agent"] = "pc-" + b64e(secrets.token_bytes(9))
+            changed = True
+        if changed:
+            self._save()
+
+    def _load(self) -> None:
+        try:
+            with open(self.path, encoding="utf-8") as f:
+                d = json.load(f)
+            if isinstance(d, dict) and isinstance(d.get("phones"), dict):
+                self._data.update(d)
+        except (OSError, ValueError):
+            pass
+
+    def _save(self) -> None:
+        os.makedirs(self.folder, exist_ok=True)
+        tmp = self.path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(self._data, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, self.path)
+
+    @property
+    def home_id(self) -> str:
+        return self._data["home"]
+
+    @property
+    def agent_id(self) -> str:
+        return self._data["agent"]
+
+    # -- pairing --------------------------------------------------------------------------------------------------------
+    def add(self, device: str, token: str) -> None:
+        with self._lock:
+            now = time.time()
+            self._data["phones"][device] = {"token": protect(token), "role": VIEWER, "paired": now, "seen": now,
+                                            "name": "", "kind": "", "app": "", "build": 0, "model": "", "os": "",
+                                            "pos": {}}
+            self._save()
+
+    def token(self, device: str) -> str | None:
+        with self._lock:
+            p = self._data["phones"].get(device)
+            if not p:
+                return None
+            try:
+                return unprotect(p["token"])
+            except OSError:
+                return None
+
+    def intro(self, device: str, info: dict) -> None:
+        """What the phone says about itself (name, kind, app version and build, model, OS). Display only."""
+        with self._lock:
+            p = self._data["phones"].get(device)
+            if not p:
+                return
+            for k, cap in (("name", 64), ("kind", 16), ("app", 16), ("model", 64), ("os", 48)):
+                v = info.get(k)
+                if isinstance(v, str):
+                    p[k] = v[:cap]
+            b = info.get("build")
+            if type(b) is int and 0 <= b < 10**9:
+                p["build"] = b
+            p["seen"] = time.time()
+            self._save()
+
+    def seen(self, device: str) -> None:
+        with self._lock:
+            p = self._data["phones"].get(device)
+            if p:
+                p["seen"] = time.time()
+                self._save()
+
+    def remove(self, device: str) -> bool:
+        with self._lock:
+            gone = self._data["phones"].pop(device, None) is not None
+            if gone:
+                self._save()
+            return gone
+
+    # -- roles: only the PC calls this ----------------------------------------------------------------------------------
+    def role(self, device: str) -> str | None:
+        with self._lock:
+            p = self._data["phones"].get(device)
+            return p["role"] if p else None
+
+    def set_role(self, device: str, role: str) -> bool:
+        if role not in ROLES:
+            raise ValueError(role)
+        with self._lock:
+            p = self._data["phones"].get(device)
+            if not p or p["role"] == role:
+                return False
+            p["role"] = role
+            self._save()
+            return True
+
+    # -- watch positions, per phone -------------------------------------------------------------------------------------
+    def position(self, device: str, key: str) -> dict:
+        with self._lock:
+            p = self._data["phones"].get(device)
+            return dict(p["pos"].get(key, {})) if p else {}
+
+    def set_position(self, device: str, key: str, pos: float, dur: float) -> None:
+        with self._lock:
+            p = self._data["phones"].get(device)
+            if not p:
+                return
+            p["pos"][key] = {"p": round(pos, 1), "d": round(dur, 1), "w": dur > 0 and pos >= dur * 0.95,
+                             "t": time.time()}
+            if len(p["pos"]) > 500:   # oldest out
+                for k in sorted(p["pos"], key=lambda k: p["pos"][k].get("t", 0))[:100]:
+                    del p["pos"][k]
+            self._save()
+
+    def phones(self) -> list[dict]:
+        """For the PC's Phones page: no tokens."""
+        with self._lock:
+            out = []
+            for dev, p in self._data["phones"].items():
+                row = {k: v for k, v in p.items() if k not in ("token", "pos")}
+                row["id"] = dev
+                out.append(row)
+            return sorted(out, key=lambda r: r["paired"])

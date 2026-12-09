@@ -18,6 +18,7 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 from . import APP_NAME, DISPLAY_NAME, ORG_NAME, TAGLINE, __version__, geo  # noqa: E402
 from .backend import Backend  # noqa: E402
 from .caster import Caster  # noqa: E402
+from .deckbridge import DeckBridge  # noqa: E402
 from .smtc import MediaControls  # noqa: E402
 from .engine import Library, make_session  # noqa: E402
 from .migrate import OLD_NAME, migrate  # noqa: E402
@@ -144,6 +145,8 @@ def main(argv: list[str] | None = None) -> int:
     engine.rootContext().setContextProperty("updater", updater)
     engine.rootContext().setContextProperty("backend", backend)
     engine.rootContext().setContextProperty("caster", caster)
+    deck = DeckBridge(library, data_dir)      # TMSP Deck: phones watch from this PC (listens only once one pairs)
+    engine.rootContext().setContextProperty("deck", deck)
     media_controls = MediaControls()
     engine.rootContext().setContextProperty("mediaControls", media_controls)
     engine.rootContext().setContextProperty("appName", DISPLAY_NAME)
@@ -194,6 +197,7 @@ def main(argv: list[str] | None = None) -> int:
         quitting["done"] = True
         window.saveAndStop()                    # QML: save watch position, stop the player (and the TV)
         caster.stop()
+        deck.stop()
         media_controls.close()
         for item in window.findChildren(mpvitem.MpvVideo):
             item.shutdown()
@@ -254,7 +258,7 @@ def main(argv: list[str] | None = None) -> int:
             return next((k for k, v in library.lessons.items() if part in v.name.lower()),
                         next(iter(library.lessons)))
 
-        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|about|updates|whatsnew:<v>|play: open a dialog/menu for the screenshot
+        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|about|updates|whatsnew:<v>|play|phones[:pair]: open a dialog/menu for the screenshot
             what = os.environ.get("P2PSTREAM_DEV_OPEN", "")
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
@@ -282,6 +286,11 @@ def main(argv: list[str] | None = None) -> int:
                 QMetaObject.invokeMethod(window.findChild(QObject, "onlineCard"), "openLimits")
             elif what == "play" and library.lessons:
                 backend.play(dev_video())
+            elif what.startswith("phones"):   # phones, or phones:pair (the Pair dialog with a real code)
+                window.setProperty("phonesOpen", True)
+                if what.endswith(":pair"):
+                    QTimer.singleShot(200, lambda: QMetaObject.invokeMethod(
+                        window.findChild(QObject, "phonesPage"), "openPair"))
 
         def dev_show():   # P2PSTREAM_DEV_SHOW=subs|audio|picture|speed|more|info: a player menu or the info panel
             obj = window.findChild(QObject, "player")

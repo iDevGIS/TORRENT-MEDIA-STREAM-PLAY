@@ -1,0 +1,197 @@
+// The app's one connection to its PC: pairs, reconnects with the stored token, keeps the PC's state (its name, this
+// phone's role) and sends commands. The role comes only from the PC; the PC checks it again on every command.
+import 'dart:async';
+import 'dart:io';
+
+import 'package:device_info_plus/device_info_plus.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../core/link.dart';
+import '../core/pair_uri.dart';
+import '../core/session.dart';
+import '../version.dart';
+import 'store.dart';
+
+enum DeckStatus { starting, unpaired, connecting, online, offline }
+
+class Deck extends ChangeNotifier {
+  Deck({DeckStore? store}) : store = store ?? DeckStore();
+
+  final DeckStore store;
+  DeckStatus status = DeckStatus.starting;
+  SavedPc? pc;
+  TmspSession? session;
+  String error = '';
+  Map<String, dynamic> state = const {};
+  String _device = '';
+  Intro? _intro;
+  Timer? _retry;
+  int _tries = 0;
+  bool _disposed = false;
+  final _events = StreamController<Map<String, dynamic>>.broadcast();
+
+  bool get isRemote => state['role'] == 'remote';
+  String get pcName => (state['name'] as String?) ?? pc?.name ?? '';
+  String get pcVersion => state['version'] is String ? '${state['version']} (${state['build']})' : '';
+  Stream<Map<String, dynamic>> get events => _events.stream;
+
+  /// Covers come from a small HTTP server on the PC, under a key made for this connection.
+  String coverUrl(String id) => '${state['covers'] ?? ''}${Uri.encodeComponent(id)}';
+
+  Future<void> start() async {
+    _device = await store.deviceId();
+    _intro = await _makeIntro();
+    pc = await store.pc();
+    if (pc == null) {
+      _set(DeckStatus.unpaired);
+    } else {
+      unawaited(connect());
+    }
+  }
+
+  static Future<Intro> _makeIntro() async {
+    final info = DeviceInfoPlugin();
+    var name = 'Phone', model = '', os = '', kind = Platform.isIOS ? 'ios' : 'android';
+    try {
+      if (Platform.isAndroid) {
+        final a = await info.androidInfo;
+        model = a.model;
+        name = a.model;
+        os = 'Android ${a.version.release}';
+      } else if (Platform.isIOS) {
+        final i = await info.iosInfo;
+        model = i.modelName;
+        name = i.name.isNotEmpty ? i.name : i.modelName;
+        os = '${i.systemName} ${i.systemVersion}';
+      }
+    } on Object {
+      // a name is only for the PC's list
+    }
+    return Intro(name: name, kind: kind, app: kAppVersion, build: kAppBuild, model: model, os: os);
+  }
+
+  List<Uri> _uris(List<String> hosts, int port) => [for (final h in hosts) Uri(scheme: 'ws', host: h, port: port)];
+
+  /// Pairs with the PC in [info]; on success the PC is saved and this phone is a Viewer.
+  Future<String?> pair(PairInfo info) async {
+    _retry?.cancel();
+    await session?.close();
+    _set(DeckStatus.connecting);
+    try {
+      final link = await WebSocketLink.connectFirst(_uris(info.hosts, info.port));
+      final s = await TmspSession.pair(link, info: info, deviceId: _device, intro: _intro!);
+      pc = SavedPc(agentId: s.agentId, homeId: s.homeId, name: (s.state['name'] as String?) ?? info.name ?? '',
+          hosts: info.hosts, port: info.port, token: s.token);
+      await store.savePc(pc!);
+      _attach(s);
+      return null;
+    } on TmspError catch (e) {
+      _set(pc == null ? DeckStatus.unpaired : DeckStatus.offline);
+      return e.code;
+    } on Object {
+      _set(pc == null ? DeckStatus.unpaired : DeckStatus.offline);
+      return 'unreachable';
+    }
+  }
+
+  Future<void> connect() async {
+    final p = pc;
+    if (p == null || _disposed) return;
+    _retry?.cancel();
+    if (status != DeckStatus.online) _set(DeckStatus.connecting);
+    try {
+      final link = await WebSocketLink.connectFirst(_uris(p.hosts, p.port));
+      final s = await TmspSession.auth(link, agentId: p.agentId, deviceId: _device, token: p.token, intro: _intro!);
+      _tries = 0;
+      _attach(s);
+    } on TmspError catch (e) {
+      if (e.code == 'auth_failed') {
+        // the PC unpaired this phone: forget it (pairing again is the only way back)
+        await forget(local: true);
+        error = 'unpaired';
+        notifyListeners();
+        return;
+      }
+      _offline();
+    } on Object {
+      _offline();
+    }
+  }
+
+  void _offline() {
+    _set(DeckStatus.offline);
+    _tries++;
+    final wait = Duration(seconds: _tries < 3 ? 2 : _tries < 8 ? 5 : 15);
+    _retry = Timer(wait, connect);
+  }
+
+  void _attach(TmspSession s) {
+    session = s;
+    state = s.state;
+    error = '';
+    s.states.listen((st) {
+      state = st;
+      if (pc != null && st['name'] is String && st['name'] != pc!.name) {
+        pc = pc!.copyWith(name: st['name'] as String);
+        unawaited(store.savePc(pc!));
+      }
+      notifyListeners();
+    });
+    s.events.listen(_events.add);
+    s.done.then((_) {
+      if (identical(session, s)) {
+        session = null;
+        if (pc != null && !_disposed) _offline();
+      }
+    });
+    _set(DeckStatus.online);
+  }
+
+  Future<CmdResult> cmd(String action, [Map<String, dynamic> args = const {}]) async {
+    final s = session;
+    if (s == null || !s.isOpen) return const CmdResult(false, TmspError.closed);
+    return s.cmd(action, args);
+  }
+
+  /// Forgets the PC on this phone. The PC still lists it until it is unpaired there.
+  Future<void> forget({bool local = false}) async {
+    _retry?.cancel();
+    final s = session;
+    session = null;
+    await s?.close();
+    await store.forgetPc();
+    pc = null;
+    state = const {};
+    _set(DeckStatus.unpaired);
+  }
+
+  void _set(DeckStatus s) {
+    status = s;
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _retry?.cancel();
+    session?.close();
+    _events.close();
+    super.dispose();
+  }
+}
+
+/// Words for the PC's error codes (pairing and commands).
+String errorText(String code) => switch (code) {
+      'bad_code' => 'That code is not the one on the PC. Try again.',
+      'expired' => 'The code ran out. Open Pair a phone on the PC for a new one.',
+      'unreachable' => "Can't reach the PC. Check the phone is on the same Wi-Fi and the app is open on the PC.",
+      'untrusted' => "The PC at that address isn't the one you paired with.",
+      'scan_required' => 'Scan the QR code on the PC.',
+      'not_allowed' => 'Only a Remote can do that. The PC decides who is a Remote.',
+      'not_ready' => 'Still getting the start of the video from peers. Try again in a moment.',
+      'not_found' => 'That video is not on the PC any more.',
+      'timeout' => 'The PC took too long to answer.',
+      'closed' => 'Not connected to the PC.',
+      'unpaired' => 'The PC unpaired this phone. Pair again to watch.',
+      _ => 'Something went wrong ($code).',
+    };

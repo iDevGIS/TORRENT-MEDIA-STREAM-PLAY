@@ -1,6 +1,9 @@
 # TMSP Deck: concept
 
-Status: **concept, agreed 2026-12-09**. Nothing here is built yet. Boards come next (see "Design boards").
+Status: **concept agreed 2026-12-09; phase 1 started the same day** (LAN only): pairing by QR, Viewer / Remote roles
+checked on the PC, the library and direct play on the phone, one version and build for Windows, Android and iOS.
+Code: `app/p2pstream/deck/` (PC), `mobile/` (phone). Not built yet: from outside the home (relay + WebRTC), HLS / ABR,
+pairing links, Live, partners.
 
 > **Scope stays the same as the app's:** only content you own or are licensed to share. TMSP Deck watches,
 > controls and broadcasts the library that is already on your own PC. It has no search and no way to fetch

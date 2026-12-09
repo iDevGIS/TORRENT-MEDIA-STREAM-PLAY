@@ -19,12 +19,19 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 67 passed
+python -m pytest -q              # must print 77 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
+python tools/version.py --set 1.20.0   # a new version: writes it for Windows, Android and iOS (see below)
 ```
+- **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
+  from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
+  build only goes up). `tools/version.py --sync` writes the exe's resource (`assets/version_info.txt`, stuck at 1.5.2
+  before), `mobile/pubspec.yaml` (`1.19.0+11900`: Android versionCode/Name, iOS CFBundleVersion/ShortVersionString)
+  and `mobile/lib/version.dart`. `tests/test_version.py` and `tools/package.py` refuse versions out of step. A phone-only
+  fix still bumps the PC app too: that is the point (เฮีย: "คุมง่าย").
 - **UI text:** English source strings go in QML `qsTr()`. Translations for th, ja, ko, zh, vi and id live in
   `app/tools/translations.py`; Traditional Chinese (`zh_TW`, Taiwan wording) in `app/tools/translations_zh_tw.py`.
   `python tools/zh_tw_draft.py` drafts its rows for new strings from the zh column (Windows `LCMapStringEx` +
@@ -295,6 +302,36 @@ python tools/package.py           # release files: -setup.exe (Inno Setup, insta
   Windows draws its title bar over the page when it comes back; set the geometry back **before** the 960×620
   minimum, or Qt warns and clamps it. HDR mode is off while in PiP.
 
+## TMSP Deck: phones (`app/p2pstream/deck/`, `deckbridge.py`, `PhonesPage.qml`, `mobile/`)
+Phones watch the PC's videos (concept: `docs/tmsp-deck-concept.md`; design: `DESIGN/project/Phones*.dc.html`, the
+phone app `DESIGN/tmsp-deck/`). Phase 1 is built: LAN pairing, roles, the library, direct play. Not yet: the relay /
+P2P (WebRTC) path from outside the home, HLS transcoding (ABR), the pairing link for friends, Live.
+- **Protocol tmsp/1** = Desktop Deck's wrapdesk/1 (its ADR-0002) with the label swapped: QR pairing with a one-use
+  6-digit code + 16-byte key (5 min, 3 wrong tries), a 32-byte token per phone, then every frame ChaCha20-Poly1305.
+  `deck/crypto.py` and `mobile/lib/core/tmsp_crypto.dart` are checked against wrapdesk/1's vectors
+  (`tests/data/wrapdesk1.json`, copied from DESKTOP-DECK) and the Dart side against `mobile/test/data/tmsp1.json`
+  (made by the Python side): change one, change both. QR: `tmsp://pair?v=1&h=<ips>&p=<port>&c=&n=&s=<agent>&m=<home>&k=`.
+- **Roles are the PC's** (`deck/session.py ACTIONS`): every phone pairs as Viewer; `DeckServer.set_role` is called only
+  from the Phones page (with a confirm for Remote). No command changes a role (`unknown_action`). The session checks
+  the role on every command and `LibraryHost.run` checks again. A Viewer sees "ready / downloading xx %", never peers,
+  speeds or limits. A Viewer **may play a video paused on the PC**: it is resumed for that viewing and paused again on
+  `stop` (unless Pause all or a full disk: those win).
+- **Server** (`deck/server.py`): websockets on its own asyncio thread, port **47295** (else a free one), plus a small
+  HTTP server for covers under a per-connection key. It listens only while a phone is paired or the Pair dialog is
+  open (`DeckBridge._ensure_server`). Commands run in worker threads and reach the Library through `DeckBridge._Gui`
+  (a queued signal + Future; on the GUI thread it calls directly, or quitting deadlocked).
+- **Video** does not go through the WebSocket: `play` makes a `Streamer` per phone and `serve_lan(<the address the
+  phone connected to>)`, the TV path, so piece rushing works; it waits up to 25 s for `head_ready` else `not_ready`
+  (the phone retries). Plain HTTP on the LAN with a random path (PRIVACY says so). Positions are per phone
+  (`PhoneBook`, `<lid>` or `<lid>:<file index>` for a series).
+- **PhoneBook** (`<data>/deck/phones.json`): `home` (homeId, for partners later), `agent`, phones with role and
+  intro (name, kind, app, build, model, os); tokens DPAPI-encrypted on Windows. Unpair deletes the row and its positions.
+- **The phone app** (`mobile/`, Flutter 3.50, `com.idevgis.tmspdeck`): `lib/core/` is the protocol without Flutter,
+  `lib/deck/` the connection (reconnects with backoff; `auth_failed` = unpaired on the PC: forget), `lib/ui/` the
+  screens. media_kit (libmpv) plays; Android needs `usesCleartextTraffic` and iOS `NSAllowsLocalNetworking` for the
+  LAN HTTP. `flutter test` / `flutter analyze` must pass. `pubspec.yaml`'s version is written by `tools/version.py`.
+- Tests: `tests/test_deck.py` (ports: random; the video test uses 46896/46897 like test_cast), `tests/test_version.py`.
+
 ## Updates (`app/p2pstream/updater.py`)
 The app checks `api.github.com/repos/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/latest` 20 s after start and then
 once a day (setting `checkUpdates`, on by default). PRIVACY.md describes exactly this request: change both together.
@@ -331,8 +368,8 @@ This is the first Tk prototype, kept for reference (see `POC/README.md`). The ap
 copy ideas across instead. `cd POC && python test_stream.py` must print `ALL TESTS PASSED`.
 
 ## Roadmap ideas
-- **TMSP Deck** (concept agreed, not built): phones watch from the PC (VOD with ABR), Remote / Viewer roles set on
-  the PC, a Live room (4 seats + broadcast), engine partners later. Read `docs/tmsp-deck-concept.md` first.
+- **TMSP Deck**, beyond phase 1 (see its section above): watching from outside the home (relay + WebRTC, reusing
+  Desktop Deck's desk_rtc), HLS with ABR, pairing links, a Live room (4 seats + broadcast), engine partners.
 - Publish from the app
 - A signed catalog (a JSON list of magnets)
 - Code signing

@@ -1,0 +1,299 @@
+"""TMSP Deck on the PC: the tmsp/1 crypto (checked against Desktop Deck's wrapdesk/1 vectors), pairing, roles that
+only the PC sets and checks on every command, and a phone playing a video over the LAN."""
+import json
+import os
+import sys
+import time
+import urllib.request
+
+import libtorrent as lt
+import pytest
+from websockets.sync.client import connect
+
+from p2pstream.deck import crypto
+from p2pstream.deck.host import LibraryHost
+from p2pstream.deck.phones import REMOTE, VIEWER, PhoneBook
+from p2pstream.deck.server import DeckHost, DeckServer, pair_uri
+from p2pstream.deck.session import Info
+from p2pstream.engine import Library
+from p2pstream.engine.session import make_session
+
+VECTORS = os.path.join(os.path.dirname(__file__), "data", "wrapdesk1.json")
+OFF = dict(enable_dht=False, enable_lsd=False, enable_upnp=False, enable_natpmp=False)
+
+
+# -- crypto ---------------------------------------------------------------------------------------------------------------
+def test_crypto_matches_wrapdesk1_vectors():
+    v = json.load(open(VECTORS, encoding="utf-8"))
+    i, hs, ses = v["inputs"], v["handshake"], v["session"]
+    t, n, c = i["token"], i["nonce"], i["cnonce"]
+    assert crypto.auth_mac(t, n, c) == hs["auth_mac"]
+    assert crypto.server_mac(t, n, c) == hs["smac"]
+    assert crypto.mask_token(t, crypto.b64d(i["k"]), n, c) == hs["tokenx"]
+    assert crypto.mask_token(t, bytes(16), n, c) == hs["tokenx_manual"]
+    k = crypto.session_key(t, n, c)
+    assert crypto.b64e(k) == ses["K"]
+    c2s, s2c = crypto.frame_keys(k, "wrapdesk/1")
+    assert (crypto.b64e(c2s), crypto.b64e(s2c)) == (ses["key_c2s"], ses["key_s2c"])
+    for f in v["frames"]:
+        key = c2s if f["dir"] == "C" else s2c
+        assert crypto.seal_frame(key, f["dir"].encode(), f["q"], f["inner"], "wrapdesk/1") == f["x"]
+        assert crypto.open_frame(key, f["dir"].encode(), f["q"], f["x"], "wrapdesk/1") == f["inner"]
+
+
+def test_tmsp_frames_are_not_wrapdesk_frames():
+    k = os.urandom(32)
+    phone, pc = crypto.Channel(k, out=crypto.CLIENT), crypto.Channel(k, out=crypto.SERVER)
+    first = json.loads(phone.seal('{"t":"ping"}'))
+    assert json.loads(pc.open(first))["t"] == "ping"
+    with pytest.raises(crypto.SealError):
+        pc.open(first)                                   # the same frame again: replay
+    desk = crypto.Channel(k, out=crypto.CLIENT, label="wrapdesk/1")
+    with pytest.raises(crypto.SealError):
+        crypto.Channel(k, out=crypto.SERVER).open(json.loads(desk.seal('{"t":"ping"}')))
+    tampered = json.loads(crypto.Channel(k, out=crypto.CLIENT).seal("{}"))
+    tampered["x"] = tampered["x"][:-2] + ("A" if tampered["x"][-2] != "A" else "B") + tampered["x"][-1]
+    with pytest.raises(crypto.SealError):
+        crypto.Channel(k, out=crypto.SERVER).open(tampered)
+
+
+def test_phone_book_keeps_tokens_secret_and_roles(tmp_path):
+    book = PhoneBook(str(tmp_path))
+    tok = crypto.random_b64(32)
+    book.add("phone-1", tok)
+    raw = open(book.path, encoding="utf-8").read()
+    if sys.platform == "win32":
+        assert tok not in raw                       # DPAPI
+    again = PhoneBook(str(tmp_path))
+    assert again.token("phone-1") == tok and again.role("phone-1") == VIEWER
+    assert again.home_id == book.home_id and again.agent_id == book.agent_id
+    assert again.set_role("phone-1", REMOTE) and not again.set_role("phone-1", REMOTE)
+    assert "token" not in again.phones()[0]
+    with pytest.raises(ValueError):
+        again.set_role("phone-1", "admin")
+
+
+def test_pair_uri():
+    u = pair_uri(["192.168.1.20", "10.0.0.5"], 47295, "123456", "Living room PC", "pc-x", "home-y", bytes(range(16)))
+    assert u.startswith("tmsp://pair?v=1&h=192.168.1.20%2C10.0.0.5&p=47295&c=123456&n=Living%20room%20PC")
+    assert "&k=AAECAwQFBgcICQoLDA0ODw" in u
+
+
+# -- a phone, in Python (the Dart client does the same) -------------------------------------------------------------------
+class Phone:
+    def __init__(self, port: int, device: str = "phone-a", token: str | None = None):
+        self._cm = connect(f"ws://127.0.0.1:{port}", open_timeout=5)
+        self.ws = self._cm.__enter__()
+        self.hello = json.loads(self.ws.recv(5))
+        self.device = device
+        self.token = token
+        self.ch = None
+        self.next_id = 1
+        self.events = []
+
+    def pair(self, code: str, k: bytes):
+        cn = crypto.random_b64(16)
+        self.ws.send(json.dumps({"t": "pair", "code": code, "device": self.device, "cnonce": cn}))
+        r = json.loads(self.ws.recv(5))
+        if r["t"] != "paired":
+            return r
+        self.token = crypto.mask_token(r["tokenx"], k, self.hello["nonce"], cn)
+        assert crypto.mac_equals(r["smac"], crypto.server_mac(self.token, self.hello["nonce"], cn))
+        self._open(cn)
+        return r
+
+    def auth(self):
+        cn = crypto.random_b64(16)
+        self.ws.send(json.dumps({"t": "auth", "device": self.device, "cnonce": cn,
+                                 "mac": crypto.auth_mac(self.token, self.hello["nonce"], cn)}))
+        r = json.loads(self.ws.recv(5))
+        if r["t"] == "authed":
+            assert crypto.mac_equals(r["smac"], crypto.server_mac(self.token, self.hello["nonce"], cn))
+            self._open(cn)
+        return r
+
+    def _open(self, cn):
+        self.ch = crypto.Channel(crypto.session_key(self.token, self.hello["nonce"], cn), out=crypto.CLIENT)
+        self.send({"t": "intro", "name": "Test phone", "kind": "android", "app": "1.19.0", "build": 11900,
+                   "model": "Pixel 9", "os": "Android 16"})
+
+    def send(self, m):
+        self.ws.send(self.ch.seal(json.dumps(m)))
+
+    def recv(self, timeout=10):
+        return json.loads(self.ch.open(json.loads(self.ws.recv(timeout))))
+
+    def wait(self, t, timeout=10):
+        end = time.time() + timeout
+        while True:
+            m = self.recv(max(0.1, end - time.time()))
+            if m["t"] == t:
+                return m
+            if m["t"] == "event":
+                self.events.append(m)
+
+    def cmd(self, a, timeout=30, **v):
+        cid = self.next_id
+        self.next_id += 1
+        self.send({"t": "cmd", "id": cid, "a": a, "v": v})
+        end = time.time() + timeout
+        while True:
+            m = self.recv(max(0.1, end - time.time()))
+            if m["t"] == "ack" and m["id"] == cid:
+                return m
+
+    def close(self):
+        self.ws.close()
+
+
+class FakeHost(DeckHost):
+    def __init__(self):
+        self.ran = []
+        self.gone = []
+
+    def state_for(self, device, role):
+        return {"videos": 0}
+
+    def run(self, device, role, action, v, session):
+        self.ran.append((device, role, action))
+        return {"videos": []} if action == "library" else {}
+
+    def phone_gone(self, device):
+        self.gone.append(device)
+
+
+@pytest.fixture
+def deck(tmp_path):
+    host = FakeHost()
+    srv = DeckServer(PhoneBook(str(tmp_path)), Info("Test PC", "1.19.0", 11900), host, port=0, bind="127.0.0.1")
+    assert srv.start(), srv.error
+    yield srv, host
+    srv.stop()
+
+
+def _until(cond, timeout=5):
+    end = time.time() + timeout
+    while not cond():
+        assert time.time() < end
+        time.sleep(0.02)
+
+
+def test_pair_then_only_the_pc_makes_a_phone_remote(deck):
+    srv, host = deck
+    offer = srv.new_offer()
+    p = Phone(srv.port)
+    assert p.hello["proto"] == "tmsp/1" and p.hello["build"] == 11900 and p.hello["home"] == srv.book.home_id
+    assert p.pair(offer.code, offer.k)["t"] == "paired"
+    st = p.wait("state")
+    assert st["role"] == VIEWER and st["name"] == "Test PC" and st["covers"].startswith("http://127.0.0.1:")
+    row = srv.book.phones()[0]
+    assert (row["model"], row["os"], row["app"], row["build"]) == ("Pixel 9", "Android 16", "1.19.0", 11900)
+    _until(lambda: srv.online() == {"phone-a"})
+
+    assert p.cmd("library")["ok"]
+    for a in ("pauseAll", "limits", "online", "pause", "peers"):          # a Viewer runs nothing of the PC's
+        assert p.cmd(a, paused=True)["err"] == "not_allowed"
+    assert p.cmd("setRole", role="remote")["err"] == "unknown_action"   # no phone changes a role, its own included
+    assert all(a == "library" for _, _, a in host.ran)
+
+    assert srv.set_role("phone-a", REMOTE)
+    assert p.wait("state")["role"] == REMOTE                              # at once, without pairing again
+    assert p.cmd("pauseAll", paused=True)["ok"]
+    srv.set_role("phone-a", VIEWER)
+    assert p.wait("state")["role"] == VIEWER
+    assert p.cmd("pauseAll", paused=False)["err"] == "not_allowed"
+    p.close()
+
+    again = Phone(srv.port, token=p.token)                            # reconnecting: auth with the stored token
+    assert again.auth()["t"] == "authed"
+    assert again.wait("state")["role"] == VIEWER
+    srv.unpair("phone-a")
+    with pytest.raises(Exception):
+        again.cmd("library", timeout=3)
+    _until(lambda: "phone-a" in host.gone)
+    late = Phone(srv.port, token=p.token)
+    assert late.auth() == {"t": "error", "code": "auth_failed"}
+
+
+def test_codes_are_one_use_and_die_after_three_wrong_tries(deck):
+    srv, _ = deck
+    offer = srv.new_offer()
+    for _ in range(2):
+        assert Phone(srv.port).pair("000000" if offer.code != "000000" else "111111", offer.k)["code"] == "bad_code"
+    assert Phone(srv.port).pair("999999" if offer.code != "999999" else "111111", offer.k)["code"] == "expired"
+    assert Phone(srv.port).pair(offer.code, offer.k)["code"] == "expired"      # dead even with the right code
+    offer = srv.new_offer()
+    assert Phone(srv.port, "phone-b").pair(offer.code, offer.k)["t"] == "paired"
+    assert Phone(srv.port, "phone-c").pair(offer.code, offer.k)["code"] == "expired"   # one use
+
+
+def test_nothing_before_auth_and_a_bad_frame_drops_the_phone(deck):
+    srv, host = deck
+    p = Phone(srv.port)
+    p.ws.send(json.dumps({"t": "cmd", "id": 1, "a": "library", "v": {}}))
+    assert json.loads(p.ws.recv(5)) == {"t": "error", "code": "auth_required"}
+    offer = srv.new_offer()
+    q = Phone(srv.port)
+    q.pair(offer.code, offer.k)
+    q.wait("state")
+    q.ws.send(json.dumps({"t": "s", "q": 1, "x": "AAAA"}))             # wrong sequence and junk
+    with pytest.raises(Exception):
+        q.ws.recv(3)
+        q.ws.recv(3)
+    assert host.ran == []
+
+
+# -- a phone watching a real video ----------------------------------------------------------------------------------------
+def test_a_viewer_plays_a_paused_video_and_it_is_paused_again_after(tmp_path):
+    src_dir = tmp_path / "src" / "Film"
+    src_dir.mkdir(parents=True)
+    data = os.urandom(3 * 1024 * 1024)
+    (src_dir / "film.mp4").write_bytes(data)
+    t = lt.create_torrent(lt.list_files(str(src_dir)))
+    lt.set_piece_hashes(t, str(src_dir.parent))
+    ti = lt.torrent_info(t.generate())
+    seeder = make_session(46896, **OFF)
+    p = lt.add_torrent_params()
+    p.ti = ti
+    p.save_path = str(src_dir.parent)
+    sh = seeder.add_torrent(p)
+    _until(lambda: sh.status().is_seeding, 60)
+
+    lib = Library(make_session(46897, **OFF), str(tmp_path / "data"), str(tmp_path / "Videos"))
+    lesson, _ = lib.add(lt.make_magnet_uri(ti))
+    lib.handles[lesson.id].connect_peer(("127.0.0.1", 46896))
+    _until(lambda: lib.handles[lesson.id].status().has_metadata, 60)
+    lib.set_paused(lesson.id, True)
+
+    book = PhoneBook(str(tmp_path / "deck"))
+    host = LibraryHost(lib, book)
+    srv = DeckServer(book, Info("Test PC", "1.19.0", 11900), host, port=0, bind="127.0.0.1")
+    assert srv.start()
+    try:
+        offer = srv.new_offer()
+        ph = Phone(srv.port)
+        ph.pair(offer.code, offer.k)
+        ph.wait("state")
+        videos = ph.cmd("library")["r"]["videos"]
+        assert [v["id"] for v in videos] == [lesson.id] and videos[0]["state"] == "paused"
+        assert "peers" not in videos[0] and "down" not in videos[0]          # a Viewer sees no swarm
+        r = ph.cmd("play", id=lesson.id)
+        assert r["ok"], r
+        url = r["r"]["url"]
+        assert url.startswith("http://127.0.0.1:") and r["r"]["size"] == len(data)
+        assert not lib.lessons[lesson.id].paused                              # resumed for this viewing
+        req = urllib.request.Request(url, headers={"Range": "bytes=1000000-1065535"})
+        with urllib.request.urlopen(req, timeout=60) as f:
+            assert f.status == 206 and f.read() == data[1000000:1065536]
+        assert ph.cmd("position", id=lesson.id, position=42.0, duration=600.0)["ok"]
+        assert ph.cmd("stop", id=lesson.id)["ok"]
+        assert lib.lessons[lesson.id].paused                                  # and paused again
+        with pytest.raises(OSError):
+            urllib.request.urlopen(url, timeout=3)
+        assert ph.cmd("video", id=lesson.id)["r"]["me"]["p"] == 42.0
+        assert ph.cmd("video", id="nope")["err"] == "not_found"
+        ph.close()
+    finally:
+        srv.stop()
+        host.stop_all()
+        seeder.remove_torrent(sh)

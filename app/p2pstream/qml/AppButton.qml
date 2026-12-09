@@ -10,6 +10,7 @@ Button {
     property real iconSize: 17
     property color ink: kind === "primary" ? "white" : Theme.text
     property bool compact: false
+    property bool danger: false           // primary only: red, for a step that can't be undone (Unpair)
 
     implicitHeight: compact ? 34 : 42
     leftPadding: text.length ? (compact ? 12 : 16) : 0
@@ -69,7 +70,8 @@ Button {
             radius: b.corner
             visible: b.kind === "primary"
             opacity: b.enabled ? 1 : 0.5
-            color: b.down ? Qt.darker(Theme.primary, 1.08) : b.hovered ? Theme.primaryHover : Theme.primary
+            color: b.danger ? (b.down ? "#A82A22" : b.hovered ? "#D2433A" : "#C8342A")
+                 : b.down ? Qt.darker(Theme.primary, 1.08) : b.hovered ? Theme.primaryHover : Theme.primary
             Behavior on color { ColorAnimation { duration: 100 } }
         }
         Rectangle {   // keyboard focus ring

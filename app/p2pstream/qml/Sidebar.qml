@@ -16,6 +16,8 @@ Item {
     signal openUpdates()
     signal openAbout()
     signal openPeers()                   // the Online card: the Peers page (Main)
+    signal openPhones()                  // the Phones row: TMSP Deck's phones (Main)
+    property bool phonesActive: false
     signal openTorrentFile()             // the "Open .torrent" link under the magnet field (Main's file dialog)
     property var errorText: (code) => code   // Main gives the library page's wording for openSource's codes
 
@@ -134,6 +136,16 @@ Item {
                 NavItem { iconName: "down"; text: qsTr("Downloading"); count: page.count("downloading"); active: page.current &&  page.filter === "downloading"; onClicked: page.navigate("downloading") }
                 NavItem { iconName: "share"; text: qsTr("Sharing"); count: page.count("sharing"); active: page.current &&  page.filter === "sharing"; onClicked: page.navigate("sharing") }
                 NavItem { iconName: "done"; text: qsTr("Watched"); count: page.count("watched"); active: page.current &&  page.filter === "watched"; onClicked: page.navigate("watched") }
+                // TMSP Deck: online / paired phones
+                NavItem {
+                    objectName: "phonesNav"
+                    Layout.topMargin: 6
+                    iconName: "phone"
+                    text: qsTr("Phones")
+                    active: page.phonesActive
+                    badge: deck.phones.length ? deck.phones.filter((p) => p.online).length + " / " + deck.phones.length : ""
+                    onClicked: page.openPhones()
+                }
 
                 SectionLabel { text: qsTr("Publish"); Layout.topMargin: 18 }
                 NavItem { iconName: "publish"; text: qsTr("Share a video"); badge: qsTr("Soon"); enabled: false }

@@ -3,6 +3,9 @@ python-mpv==1.0.8
 libtorrent==2.1.3
 pychromecast==14.1.1   # cast to Chromecast
 pyatv==0.18.0          # cast with AirPlay
+websockets==17.4       # TMSP Deck: phones connect over a WebSocket (deck/server.py)
+segno==1.6.6           # TMSP Deck: the pairing QR code
+cryptography>=46       # TMSP Deck: ChaCha20-Poly1305 (also pulled in by pyatv)
 # Windows media controls (smtc.py): the media flyout and media keys
 winrt-runtime==4.2.1; sys_platform == "win32"
 winrt-Windows.Foundation==4!10.0.28000.2957; sys_platform == "win32"
