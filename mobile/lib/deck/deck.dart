@@ -59,6 +59,8 @@ class Deck extends ChangeNotifier {
 
   /// Covers come from a small HTTP server on the PC, under a key made for this connection.
   String coverUrl(String id) => '${state['covers'] ?? ''}${Uri.encodeComponent(id)}';
+  /// An album track's sound bands for the visualizer (`<id>:<file index>`); '' when the PC can't send them.
+  String bandsUrl(String id) => (state['bands'] as String? ?? '').isEmpty ? '' : '${state['bands']}${Uri.encodeComponent(id)}';
 
   Future<void> start() async {
     _device = await store.deviceId();
@@ -82,7 +84,8 @@ class Deck extends ChangeNotifier {
       if (Platform.isAndroid) {
         final a = await info.androidInfo;
         model = a.model;
-        name = a.model;
+        // the name set in the phone's settings ("Redmi Note 10 Pro"), not the model code ("2109119DG")
+        name = a.name.isNotEmpty ? a.name : '${a.manufacturer} ${a.model}'.trim();
         os = 'Android ${a.version.release}';
       } else if (Platform.isIOS) {
         final i = await info.iosInfo;
@@ -208,7 +211,7 @@ class Deck extends ChangeNotifier {
   /// Fetches the PC's videos again (screens call it after a command, the timer every 3 s).
   Future<void> refresh() async {
     if (status != DeckStatus.online) return;
-    final r = await cmd('library');
+    final r = await paged('library', 'videos');
     if (!r.ok || _disposed) return;
     videos = (r.r['videos'] as List? ?? []).cast<Map<String, dynamic>>();
     loaded = true;
@@ -238,6 +241,24 @@ class Deck extends ChangeNotifier {
     autoNext = on;
     notifyListeners();
     await store.setPref('next', on ? '1' : '0');
+  }
+
+  /// A command whose answer is a list in pages (`library`, `video`'s episodes: one frame holds 11 KB): asks again
+  /// `from` the answer's `next` until it is -1, and gives one answer with the whole list under [key].
+  Future<CmdResult> paged(String action, String key, [Map<String, dynamic> args = const {}]) async {
+    final rows = <dynamic>[];
+    var from = 0;
+    Map<String, dynamic> first = const {};
+    for (var pages = 0; pages < 200; pages++) {
+      final r = await cmd(action, {...args, if (from > 0) 'from': from});
+      if (!r.ok) return r;
+      if (pages == 0) first = r.r;
+      rows.addAll((r.r[key] as List?) ?? const []);
+      final next = (r.r['next'] as num?)?.toInt() ?? -1;
+      if (next <= from) break;
+      from = next;
+    }
+    return CmdResult(true, null, {...first, key: rows});
   }
 
   Future<CmdResult> cmd(String action, [Map<String, dynamic> args = const {}]) async {

@@ -9,6 +9,7 @@ import '../deck/deck.dart';
 import 'cards.dart';
 import 'details_screen.dart';
 import 'kit.dart';
+import 'player_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key, required this.deck});
@@ -28,8 +29,11 @@ bool keeps(String f, Map<String, dynamic> v) => switch (f) {
 
 const kFilters = [('all', 'All'), ('ready', 'Ready'), ('loading', 'Downloading'), ('paused', 'Paused')];
 
-void openVideo(BuildContext context, Deck deck, Map<String, dynamic> v) =>
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => DetailsScreen(deck: deck, id: v['id'] as String)));
+/// A video's Details; an album opens straight on its player page (its tracks, ready to play: nothing plays yet).
+void openVideo(BuildContext context, Deck deck, Map<String, dynamic> v) => Navigator.of(context).push(MaterialPageRoute(
+    builder: (_) => v['music'] == true
+        ? PlayerScreen(deck: deck, id: v['id'] as String, start: false)
+        : DetailsScreen(deck: deck, id: v['id'] as String)));
 
 class _LibraryScreenState extends State<LibraryScreen> {
   String filter = 'all';
@@ -204,7 +208,7 @@ class _Slide extends StatelessWidget {
     final meta = [
       s.label,
       bytes((v['size'] as num?) ?? 0),
-      if (((v['episodes'] as num?) ?? 0) > 1) '${v['episodes']} episodes',
+      if (((v['episodes'] as num?) ?? 0) > 1) countOf(v, (v['episodes'] as num).toInt()),
       'added ${dayText((v['added'] as num?) ?? 0)}',
     ].join(' · ');
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

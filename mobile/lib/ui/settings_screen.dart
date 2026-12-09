@@ -737,7 +737,7 @@ class _PhoneRow extends StatelessWidget {
                         ),
                       ],
                     ]),
-                    Text([p['model'], p['os']].where((x) => (x as String?)?.isNotEmpty == true).join(' · '),
+                    Text([if (p['model'] != p['name']) p['model'], p['os']].where((x) => (x as String?)?.isNotEmpty == true).join(' · '),
                         maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11, color: t.dim)),
                     Text(status,
                         maxLines: 1,

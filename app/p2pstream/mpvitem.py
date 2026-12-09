@@ -62,6 +62,8 @@ def upscalers_available() -> list[str]:
 
 # Keep references so ctypes callbacks are never garbage-collected.
 _KEEP = []
+# sound outputs that failed to start, for every player until the device list changes (a device plugged in or out)
+_AUDIO_BAD: dict = {"list": None, "bad": set()}
 
 
 def _get_proc_address(_ctx, name: bytes) -> int:
@@ -191,6 +193,7 @@ class MpvVideo(QQuickFramebufferObject):
     endReached = Signal()
     fileLoaded = Signal()
     errorOccurred = Signal(str)
+    audioFallback = Signal(str)     # the picked sound output didn't start: now playing through this one (its name)
     _frameReady = Signal()
     _ctxReady = Signal()
     _propChanged = Signal(str, object)
@@ -295,7 +298,7 @@ class MpvVideo(QQuickFramebufferObject):
             osc=False,
             ytdl=False,
             gpu_shader_cache_dir=SHADER_CACHE,
-            log_handler=_log if os.environ.get("P2PSTREAM_MPV_LOG") else None,
+            log_handler=self._on_log,
             loglevel=os.environ.get("P2PSTREAM_MPV_LOG") or "warn",
         )
         for k in SHARP:
@@ -401,6 +404,9 @@ class MpvVideo(QQuickFramebufferObject):
                 self._update_audio_info()
         elif name == "audio-device-list":         # a device plugged in or out (mpv watches for that)
             self._audio_devices = audio.output_devices(value)
+            ids = sorted(d["id"] for d in self._audio_devices)
+            if ids != _AUDIO_BAD["list"]:            # plugged in or out: every device gets a new try
+                _AUDIO_BAD["list"], _AUDIO_BAD["bad"] = ids, set()
             self._apply_audio_device()
         elif name in ("video-params", "current-tracks/video"):
             size = (self._video_info.get("w"), self._video_info.get("h"))
@@ -417,6 +423,8 @@ class MpvVideo(QQuickFramebufferObject):
                 self._crop.reset()
                 self._move_view(video.FULL, animate=False)
             self.fileLoaded.emit()
+        elif name == "__ao_failed":
+            self._audio_fallback()
         elif name == "__af_failed":
             if self._af == value:       # mpv kept the chain it had: try again on the next change
                 self._af = None
@@ -756,9 +764,42 @@ class MpvVideo(QQuickFramebufferObject):
     imageAdjust = Property("QVariantList", _get_image_adjust, _set_image_adjust, notify=imageAdjustChanged)
 
     # -- sound output ------------------------------------------------------------
+    def _on_log(self, level, prefix, text):
+        """mpv's warnings and errors (its own thread). An output that won't start leaves the file with no sound: a
+        song then never starts at all, so that one error moves the sound to another device (_audio_fallback)."""
+        if os.environ.get("P2PSTREAM_MPV_LOG"):
+            _log(level, prefix, text)
+        if prefix == "cplayer" and "Could not open/initialize audio device" in text and not self._dead:
+            try:
+                self._propChanged.emit("__ao_failed", None)
+            except RuntimeError:
+                pass
+
+    def _audio_fallback(self):
+        """The device in use failed: try the next one and open the file again where it was (mpv doesn't take a new
+        device for a file whose sound failed). Every device failing ends it: the video plays on without sound."""
+        _AUDIO_BAD["bad"].add(self._audio_used)
+        nxt = audio.fallback_device(self._audio_devices, _AUDIO_BAD["bad"])
+        if not nxt or self._player is None or self._dead:
+            return
+        try:
+            self._player["audio-device"] = nxt
+            if self._source:
+                self._player.command_async("loadfile", self._source, "replace", "-1", f"start={self._position:.3f}")
+        except Exception as e:
+            log.warning("audio fallback to %s failed: %s", nxt, e)
+            return
+        log.warning("sound output %s didn't start: playing through %s", self._audio_used, nxt)
+        self._audio_used = nxt
+        self.audioDevicesChanged.emit()
+        self.audioFallback.emit(next((d["name"] for d in self._audio_devices if d["id"] == nxt), nxt))
+
     def _apply_audio_device(self):
-        """Play through the picked device while it is plugged in, else the system default; mpv switches mid-play."""
+        """Play through the picked device while it is plugged in, else the system default; mpv switches mid-play.
+        One that failed to start is skipped until the devices change."""
         used = audio.pick_device(self._audio_device, self._audio_devices)
+        if used in _AUDIO_BAD["bad"]:
+            used = audio.fallback_device(self._audio_devices, _AUDIO_BAD["bad"]) or used
         if self._player is not None and not self._dead and used != self._audio_used:
             try:
                 self._player["audio-device"] = used
@@ -775,6 +816,7 @@ class MpvVideo(QQuickFramebufferObject):
         dev = str(dev or "auto")
         if dev != self._audio_device:
             self._audio_device = dev
+            _AUDIO_BAD["bad"].discard(dev)      # picked again in the menu: give it another try
             self._apply_audio_device()
 
     # the device picked in the Audio menu ("auto" = the system default); kept even while it is unplugged

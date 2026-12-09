@@ -42,7 +42,7 @@ List<String> chipsOf(Map<String, dynamic> v) {
   if (n.contains('AV1')) out.add('AV1');
   if (RegExp(r'ATMOS').hasMatch(n)) out.add('Atmos');
   final eps = (v['episodes'] as num?)?.toInt() ?? 0;
-  if (eps > 1) out.add('$eps episodes');
+  if (eps > 1) out.add(countOf(v, eps));
   out.add(bytes((v['size'] as num?) ?? 0));
   return out;
 }
@@ -84,7 +84,7 @@ class PosterTile extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 6),
                   decoration: BoxDecoration(color: const Color(0xE0FFFFFF), borderRadius: BorderRadius.circular(9)),
                   alignment: Alignment.center,
-                  child: Text('$eps EP', style: tx(9, w: 800, color: kInk)),
+                  child: Text(v['music'] == true ? '$eps ♪' : '$eps EP', style: tx(9, w: 800, color: kInk)),
                 ),
               ),
             Positioned(
@@ -310,3 +310,17 @@ class FadeHero extends StatelessWidget {
 /// Shows the PC's error words for a failed command.
 void showError(BuildContext context, String? code) =>
     toast(context, errorText(code ?? ''), icon: 'alert', grad: kWarm);
+
+/// "12 episodes", or "100 tracks" for an album.
+String countOf(Map<String, dynamic> v, int n) => v['music'] == true ? '$n tracks' : '$n episodes';
+
+/// An episode's name: an album track's title and artist from its tags (the PC reads them), else the file name.
+String epName(Map<String, dynamic> e) {
+  final title = (e['title'] as String?) ?? '';
+  if (title.isEmpty) return e['name'] as String? ?? '';
+  final artist = (e['artist'] as String?) ?? '';
+  return artist.isEmpty ? title : '$title · $artist';
+}
+
+/// An album track's own cover from the PC (its tags' picture or the folder's cover.jpg), or '' for the album's art.
+String trackCoverOf(Deck deck, String id, Map<String, dynamic> e) => e['art'] == true ? deck.coverUrl('$id:${e['index']}') : '';

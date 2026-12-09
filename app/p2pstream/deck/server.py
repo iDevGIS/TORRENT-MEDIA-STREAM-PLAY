@@ -44,6 +44,10 @@ class DeckHost:
         """Path of a video's cover image, or None."""
         return None
 
+    def bands(self, key: str) -> str | None:
+        """Path of an album track's sound bands (deck/bands.py), or None (not yet / not known)."""
+        return None
+
     def phone_gone(self, device: str) -> None:
         """The phone disconnected or was unpaired: stop what it was watching."""
 
@@ -167,7 +171,8 @@ class DeckServer:
         s.online = self.online          # who else is connected (the phones command)
         s.cover_key = secrets.token_urlsafe(16)
         s.cover_base = f"http://{local}:{self.cover_port}/c/{s.cover_key}/"
-        s.info = Info(self.info.name, self.info.version, self.info.build, {"covers": s.cover_base})
+        s.info = Info(self.info.name, self.info.version, self.info.build,
+                      {"covers": s.cover_base, "bands": s.cover_base.replace("/c/", "/b/", 1)})
         self._sessions.add(s)
         self._keys[s.cover_key] = s
         watchdog = asyncio.ensure_future(s.handshake_watchdog())
@@ -199,16 +204,21 @@ class DeckServer:
                 pass
 
             def do_GET(self):
-                parts = self.path.split("?")[0].split("/")       # "", "c", key, lid
-                s = srv._keys.get(parts[2]) if len(parts) == 4 and parts[1] == "c" else None
-                path = srv.host.cover(urllib.parse.unquote(parts[3])) if s is not None and s.ready else None
+                parts = self.path.split("?")[0].split("/")       # "", "c" (cover) or "b" (bands), key, lid
+                kind = parts[1] if len(parts) == 4 else ""
+                s = srv._keys.get(parts[2]) if kind in ("c", "b") else None
+                path = None
+                if s is not None and s.ready:
+                    name = urllib.parse.unquote(parts[3])
+                    path = srv.host.cover(name) if kind == "c" else srv.host.bands(name)
                 if not path or not os.path.isfile(path):
                     self.send_error(404)
                     return
                 with open(path, "rb") as f:
                     body = f.read()
                 self.send_response(200)
-                self.send_header("Content-Type", "image/png" if path.lower().endswith(".png") else "image/jpeg")
+                self.send_header("Content-Type", "application/octet-stream" if kind == "b" else
+                                 "image/png" if path.lower().endswith(".png") else "image/jpeg")
                 self.send_header("Content-Length", str(len(body)))
                 self.send_header("Cache-Control", "private, max-age=300")
                 self.end_headers()

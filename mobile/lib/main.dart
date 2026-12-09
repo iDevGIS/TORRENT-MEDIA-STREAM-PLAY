@@ -6,13 +6,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 
 import 'deck/deck.dart';
+import 'deck/playback.dart';
 import 'ui/kit.dart';
 import 'ui/pair_screen.dart';
 import 'ui/shell.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   MediaKit.ensureInitialized();
+  await Playback.init(); // plays on with the screen off or in another app
   // the design's fonts are bundled (SIL Open Font License): their licences go on the licences page
   for (final f in ['Sora', 'Inter', 'GeistMono']) {
     LicenseRegistry.addLicense(() async* {

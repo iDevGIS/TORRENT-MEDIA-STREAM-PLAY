@@ -217,6 +217,12 @@ Item {
             backend.toast(ended ? "info" : "error", msg)
         }
     }
+    Connections {
+        target: video
+        function onAudioFallback(name) {
+            backend.toast("info", qsTr("The sound output didn’t start, so the sound now plays through %1.").arg(name))
+        }
+    }
     // First thumbnail: a frame a little way in (past the black or title frames at the start).
     readonly property real thumbAt: video.duration > 0 ? Math.max(4, Math.min(60, video.duration * 0.1)) : 1e9
     property bool thumbTaken: false

@@ -213,32 +213,31 @@ Item {
                                             readonly property bool on: !!modelData && modelData.online && !modelData.block
                                             width: 34; height: 34; radius: 17
                                             color: Theme.card
-                                            // the design's phone tiles: Android mint, iPhone lavender; offline ones faded
+                                            // the phone tiles in the app's colours (Theme.phoneHue: Android indigo, iPhone lavender); offline ones faded
                                             Rectangle {
                                                 anchors { fill: parent; margins: 2 }
                                                 radius: width / 2
                                                 id: face
-                                                readonly property color c1: parent.apple ? "#B8ACF5" : "#9BE3BE"
-                                                readonly property color c2: parent.apple ? "#A9DCE8" : "#6CCFC0"
+                                                readonly property color hue: Theme.phoneHue(parent.apple)
                                                 readonly property bool lit: !!modelData && parent.on
                                                 gradient: Gradient {
                                                     orientation: Gradient.Vertical
-                                                    GradientStop { position: 0; color: !modelData ? Qt.alpha(Theme.accent, 0.16) : face.lit ? face.c1 : Qt.tint(Theme.card, Qt.alpha(face.c1, 0.20)) }
-                                                    GradientStop { position: 1; color: !modelData ? Qt.alpha(Theme.accent, 0.10) : face.lit ? face.c2 : Qt.tint(Theme.card, Qt.alpha(face.c2, 0.12)) }
+                                                    GradientStop { position: 0; color: !modelData ? Qt.alpha(Theme.accent, 0.16) : Qt.tint(Theme.card, Qt.alpha(face.hue, face.lit ? (Theme.dark ? 0.34 : 0.22) : 0.10)) }
+                                                    GradientStop { position: 1; color: !modelData ? Qt.alpha(Theme.accent, 0.10) : Qt.tint(Theme.card, Qt.alpha(face.hue, face.lit ? (Theme.dark ? 0.16 : 0.10) : 0.05)) }
                                                 }
-                                                Rectangle {      // a soft shine on the lit ones
+                                                Rectangle {      // a thin ring in its colour on the lit ones
                                                     visible: face.lit
-                                                    anchors { fill: parent; margins: 1 }
+                                                    anchors.fill: parent
                                                     radius: width / 2
                                                     color: "transparent"
-                                                    border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.35)
+                                                    border.width: 1; border.color: Qt.alpha(face.hue, Theme.dark ? 0.45 : 0.32)
                                                 }
                                                 Icon {
                                                     anchors.centerIn: parent
                                                     name: !modelData ? "qr" : /ipad|tab/i.test(modelData.model || "") ? "tablet"
                                                           : modelData.kind === "ios" ? "iphone" : modelData.kind === "android" ? "android" : "phone"
                                                     size: 15; stroke: 2.1
-                                                    color: !modelData ? Theme.link : modelData.block ? Theme.err : face.lit ? "#1E1B33" : face.c1
+                                                    color: !modelData ? Theme.link : modelData.block ? Theme.err : face.lit ? Theme.phoneInk(face.hue) : Qt.alpha(face.hue, 0.55)
                                                 }
                                             }
                                             Rectangle {      // its state

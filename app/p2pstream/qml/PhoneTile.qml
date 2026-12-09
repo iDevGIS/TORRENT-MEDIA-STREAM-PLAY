@@ -1,25 +1,27 @@
 import QtQuick
 
-// A phone's tile on the Phones page: iPhone/iPad in lavender (an iPhone outline), Android in mint (a punch-hole phone),
-// with an online dot.
+// A phone's tile on the Phones page: a soft tile in the app's own colours (Android in the accent's indigo, iPhone/iPad
+// in lavender: the shape of the icon says which), with an online dot. The phone app's mint and lavender clashed here.
 Rectangle {
     id: tile
     property var phone: null
     property real size: 36
     readonly property bool apple: phone && phone.kind === "ios"
     readonly property bool tablet: phone && /ipad|tab/i.test(phone.model || "")
+    readonly property color hue: Theme.phoneHue(apple)
     width: size; height: size
     radius: size * 0.28
-    // the design's tiles: iPhone lavender, Android mint, dark ink on both
     gradient: Gradient {
-        GradientStop { position: 0; color: tile.apple ? "#B8ACF5" : "#9BE3BE" }
-        GradientStop { position: 1; color: tile.apple ? "#A9DCE8" : "#6CCFC0" }
+        GradientStop { position: 0; color: Qt.tint(Theme.card, Qt.alpha(tile.hue, Theme.dark ? 0.30 : 0.20)) }
+        GradientStop { position: 1; color: Qt.tint(Theme.card, Qt.alpha(tile.hue, Theme.dark ? 0.14 : 0.10)) }
     }
+    border.width: 1
+    border.color: Qt.alpha(tile.hue, Theme.dark ? 0.40 : 0.30)
     Icon {
         anchors.centerIn: parent
         name: tile.tablet ? "tablet" : tile.apple ? "iphone" : tile.phone && tile.phone.kind === "android" ? "android" : "phone"
         size: tile.size / 2
-        color: "#1E1B33"
+        color: Theme.phoneInk(tile.hue)
     }
     Rectangle {
         visible: tile.size < 48

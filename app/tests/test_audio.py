@@ -167,6 +167,10 @@ def test_sound_output_devices():
     assert audio.pick_device("wasapi/{4f67}", devs) == "wasapi/{4f67}"
     assert audio.pick_device("wasapi/{gone}", devs) == "auto"
     assert audio.pick_device("", devs) == "auto"
+    # a device that won't start (the default included): the next one, speakers before a screen's sound
+    assert audio.fallback_device(devs, {"auto"}) == "wasapi/{0e1e}"
+    assert audio.fallback_device(devs, {"auto", "wasapi/{0e1e}"}) == "wasapi/{4f67}"
+    assert audio.fallback_device(devs, {"auto", "wasapi/{0e1e}", "wasapi/{4f67}"}) == ""
 
 
 def test_mpv_switches_sound_output():

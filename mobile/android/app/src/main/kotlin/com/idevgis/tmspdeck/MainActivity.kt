@@ -1,5 +1,6 @@
 package com.idevgis.tmspdeck
 
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 
-class MainActivity : FlutterActivity()
+// AudioServiceActivity: the Flutter engine is shared with the background playback service (audio_service)
+class MainActivity : AudioServiceActivity()

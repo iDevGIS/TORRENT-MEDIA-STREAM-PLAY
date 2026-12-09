@@ -11,13 +11,18 @@ everything is paused or the disk is full, which still win (the phone then watche
 from __future__ import annotations
 
 import collections
+import json
 import logging
 import os
 import threading
+import urllib.parse
+import urllib.request
 import time
 
 from ..engine.streamer import Streamer
 from ..names import pretty_title
+from . import crypto
+from .bands import Bands
 from .phones import REMOTE, PhoneBook
 from .server import DeckHost
 from .session import Refused
@@ -36,6 +41,27 @@ class _PhoneStream:
         self.samples: collections.deque[tuple[float, int]] = collections.deque()   # (monotonic, bytes sent)
 
 
+PAGE_BYTES = crypto.MAX_INNER_BYTES - 1024        # room for the ack around the result
+
+
+def _size(o) -> int:
+    return len(json.dumps(o, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
+
+
+def _page(rows: list, start: int, budget: int) -> tuple[list, int]:
+    """The rows from `start` that fit in `budget` bytes (at least one), and where the next page starts (-1: done)."""
+    if start < 0:
+        raise ValueError("from")
+    out, used = [], 2
+    for i in range(start, len(rows)):
+        n = _size(rows[i]) + 1
+        if out and used + n > budget:
+            return out, i
+        out.append(rows[i])
+        used += n
+    return out, -1
+
+
 class LibraryHost(DeckHost):
     def __init__(self, library, book: PhoneBook, gui=lambda fn: fn()):
         self.lib = library
@@ -43,6 +69,9 @@ class LibraryHost(DeckHost):
         self.gui = gui
         self._streams: dict[str, _PhoneStream] = {}
         self._lock = threading.Lock()
+        self._art: dict[str, str] = {}      # "<lid>:<file index>" -> an album track's cover on disk (from `video`)
+        self._src: dict[str, str] = {}      # "<lid>:<file index>" -> a downloaded album track (from `video`), for its bands
+        self._bands = Bands()
 
     # -- state --------------------------------------------------------------------------------------------------------
     def state_for(self, device: str, role: str) -> dict:
@@ -60,12 +89,25 @@ class LibraryHost(DeckHost):
                                   "upLimit", "used", "storageLimit", "full", "free")}
 
     def cover(self, lid: str) -> str | None:
+        if ":" in lid:                     # an album track's own cover, known once `video` listed the album
+            p = self._art.get(lid)
+            return p if p and p.lower().endswith((".jpg", ".jpeg", ".png")) and os.path.isfile(p) else None
         if lid not in self.lib.lessons:
             return None
         p = self.lib.thumb_path(lid)
         return p if os.path.isfile(p) else None
 
+    def bands(self, key: str) -> str | None:
+        """An album track's sound bands for the phone's visualizer (deck/bands.py): known once `video` listed it whole;
+        None while the PC is still working them out (the phone asks again)."""
+        lid, _, idx = key.partition(":")
+        if not idx.isdigit() or key not in self._src:
+            return None
+        return self._bands.get(self._src[key], os.path.join(self.lib.cover_dir, lid, f"{int(idx)}.bands"))
+
     # -- rows ---------------------------------------------------------------------------------------------------------
+    # A frame holds 11 KB of JSON (crypto.MAX_INNER_BYTES), so `library` and `video` (an album's 100 tracks) come in
+    # pages: the phone asks again `from` the answer's `next` until it is -1.
     def _row(self, device: str, role: str, s: dict) -> dict:
         state = s["state"]
         ready = s["progress"] >= 1.0 or state == "seeding"
@@ -92,17 +134,41 @@ class LibraryHost(DeckHost):
             eps.append({"index": e["index"], "no": e["no"], "name": e["name"], "size": e["size"],
                         "progress": round(e["progress"], 4), "current": e["current"],
                         "pc": {"p": e["position"], "d": e["duration"], "w": e["watched"]},
-                        "me": self.book.position(device, f"{lid}:{e['index']}")})
+                        "me": self.book.position(device, f"{lid}:{e['index']}"),
+                        **(self._track(lid, e) if e.get("music") else {})})
         row["list"] = eps
         return row
+
+    def _track(self, lid: str, e: dict) -> dict:
+        """An album track's own fields: tags, cover, and what the sound is (tags.py reads it from the file)."""
+        if e["progress"] >= 1.0 and e.get("file") and lid in self.lib.lessons:
+            self._src[f"{lid}:{e['index']}"] = os.path.join(self.lib.lessons[lid].save_path, e["file"])
+        return {"title": e["title"], "artist": e["artist"], "art": self._track_art(lid, e),
+                "sound": {"codec": e.get("codec") or "", "rate": int(e.get("rate") or 0), "bits": int(e.get("bits") or 0),
+                          "channels": int(e.get("channels") or 0), "bitrate": int(e.get("bitrate") or 0),
+                          "length": round(float(e.get("length") or 0), 1)}}
+
+    def _track_art(self, lid: str, e: dict) -> bool:
+        """Remember an album track's cover (its tags' picture, or the folder's cover.jpg) for the cover server."""
+        uri = e.get("cover") or ""
+        path = urllib.request.url2pathname(urllib.parse.urlparse(uri).path) if uri.startswith("file:") else ""
+        if path and os.path.isfile(path):
+            self._art[f"{lid}:{e['index']}"] = path
+            return True
+        return False
 
     # -- commands -----------------------------------------------------------------------------------------------------
     def run(self, device: str, role: str, action: str, v: dict, session) -> dict:
         if action == "library":
-            return self.gui(lambda: {"videos": [self._row(device, role, s) for s in self.lib.snapshot()]})
+            rows = self.gui(lambda: [self._row(device, role, s) for s in self.lib.snapshot()])
+            page, nxt = _page(rows, int(v.get("from", 0)), PAGE_BYTES)
+            return {"videos": page, "next": nxt}
         if action == "video":
             lid = str(v["id"])
-            return self.gui(lambda: self._video(device, role, lid))
+            row = self.gui(lambda: self._video(device, role, lid))
+            eps = row.pop("list")
+            row["list"], row["next"] = _page(eps, int(v.get("from", 0)), PAGE_BYTES - _size(row))
+            return row
         if action == "play":
             return self._play(device, str(v["id"]), int(v.get("episode", -1)), session.local_ip)
         if action == "stop":

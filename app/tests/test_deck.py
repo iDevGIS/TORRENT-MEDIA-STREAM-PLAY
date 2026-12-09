@@ -11,7 +11,7 @@ import pytest
 from websockets.sync.client import connect
 
 from p2pstream.deck import crypto
-from p2pstream.deck.host import LibraryHost
+from p2pstream.deck.host import PAGE_BYTES, LibraryHost, _page, _size
 from p2pstream.deck.phones import REMOTE, VIEWER, PhoneBook
 from p2pstream.deck.server import DeckHost, DeckServer, pair_uri
 from p2pstream.deck.session import Info
@@ -72,6 +72,71 @@ def test_phone_book_keeps_tokens_secret_and_roles(tmp_path):
     with pytest.raises(ValueError):
         again.set_role("phone-1", "admin")
 
+
+def test_long_lists_come_in_pages_that_fit_a_frame():
+    """An album of 100 tracks with Thai names was bigger than one frame: the phone got too_large and no list."""
+    rows = [{"index": i, "no": i + 1, "name": f"{i:03d}. เพลงยอดนิยม อันดับที่ {i} - ศิลปินคนไทย.mp3", "size": 9_000_000,
+             "progress": 1.0, "current": False, "pc": {"p": 0, "d": 0, "w": False}, "me": None} for i in range(100)]
+    got, start, pages = [], 0, 0
+    while start != -1:
+        page, start = _page(rows, start, PAGE_BYTES)
+        assert page and _size({"t": "ack", "id": 1, "ok": True, "r": {"list": page, "next": start}}) <= crypto.MAX_INNER_BYTES
+        got += page
+        pages += 1
+    assert got == rows and pages > 1
+    assert _page(rows, 100, PAGE_BYTES) == ([], -1)
+    big = [{"name": "x" * 20_000}]
+    assert _page(big, 0, 100) == (big, -1)          # one row always goes, even if it is too big (too_large then)
+    with pytest.raises(ValueError):
+        _page(rows, -1, PAGE_BYTES)
+
+
+def test_album_track_covers_are_served_only_as_pictures(tmp_path):
+    """`video` remembers each track's cover (tags or cover.jpg); the cover server asks for "<lid>:<index>"."""
+    pic, other = tmp_path / "cover.jpg", tmp_path / "notes.txt"
+    pic.write_bytes(bytes([0xFF, 0xD8])), other.write_text("x")
+    host = LibraryHost(type("L", (), {"lessons": {}})(), None)
+    assert host._track_art("a", {"index": 3, "cover": pic.as_uri()}) is True
+    assert host._track_art("a", {"index": 4, "cover": ""}) is False
+    host._art["a:5"] = str(other)                     # never anything but a picture
+    assert host.cover("a:3") == str(pic) and host.cover("a:4") is None and host.cover("a:5") is None
+
+
+
+def test_album_track_bands_are_worked_out_on_the_pc(tmp_path):
+    """The phone's ffmpeg can't measure sound: the PC decodes a finished track into 16 bands, 20 frames a second."""
+    import math
+    import struct
+    import time
+    import wave
+    from p2pstream.audio import BANDS
+    from p2pstream.deck import bands
+    src = tmp_path / "tone.wav"
+    with wave.open(str(src), "wb") as w:              # 2 s of 1 kHz, then 1 s of silence
+        w.setnchannels(2), w.setsampwidth(2), w.setframerate(44100)
+        w.writeframes(b"".join(struct.pack("<hh", v, v) for v in
+                               (int(12000 * math.sin(2 * math.pi * 1000 * i / 44100)) if i < 88200 else 0
+                                for i in range(132300))))
+    lib = type("L", (), {"lessons": {"a": type("Ls", (), {"save_path": str(tmp_path)})()},
+                         "cover_dir": str(tmp_path / "covers")})()
+    host = LibraryHost(lib, None)
+    assert host.bands("a:0") is None                  # not listed whole yet: unknown
+    row = host._track("a", {"index": 0, "progress": 1.0, "file": "tone.wav", "title": "Tone", "artist": "",
+                            "codec": "WAV", "rate": 44100, "bits": 16, "channels": 2, "length": 3.0})
+    assert row["sound"] == {"codec": "WAV", "rate": 44100, "bits": 16, "channels": 2, "bitrate": 0, "length": 3.0}
+    deadline = time.time() + 60
+    while (path := host.bands("a:0")) is None and time.time() < deadline:
+        time.sleep(0.2)
+    assert path and path.endswith("0.bands")
+    data = open(path, "rb").read()
+    n = len(BANDS)
+    assert len(data) % n == 0 and 55 <= len(data) // n <= 62
+    tone = [data[f * n:(f + 1) * n] for f in range(5, 35)]
+    loud = max(range(n), key=lambda i: sum(fr[i] for fr in tone))
+    assert abs(BANDS[loud] - 1000) == min(abs(b - 1000) for b in BANDS)
+    assert max(data[48 * n:]) < 40                     # the silence is quiet
+    assert bands.parse("frame:0 pts:0 pts_time:0.06\nlavfi.astats.2.RMS_level=-6\nlavfi.astats.3.RMS_level=-inf\n") == \
+        bytes([0] * n) + bytes([0, 255] + [0] * (n - 2))
 
 def test_pair_uri():
     u = pair_uri(["192.168.1.20", "10.0.0.5"], 47295, "123456", "Living room PC", "pc-x", "home-y", bytes(range(16)))

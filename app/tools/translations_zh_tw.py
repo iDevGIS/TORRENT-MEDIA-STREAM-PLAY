@@ -107,6 +107,7 @@ ZH_TW = {
     'Reset volume to 100%': '音量重置為 100%',
     'Take a snapshot': '截圖',
     'Snapshot saved to the downloads folder.': '截圖已儲存到下載資料夾。',
+    'The sound output didn’t start, so the sound now plays through %1.': '選取的音訊輸出無法啟動，聲音已改由 %1 播放。',
     'Add subtitle file': '新增字幕檔',
     'Subtitles (*.srt *.vtt *.ass *.ssa)': '字幕 (*.srt *.vtt *.ass *.ssa)',
     'Picture quality': '畫質',

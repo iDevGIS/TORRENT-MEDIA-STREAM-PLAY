@@ -291,6 +291,19 @@ def output_devices(device_list) -> list[dict]:
     return out
 
 
+# outputs that are a screen's (HDMI / DisplayPort sound): often no speakers at all, so tried last
+_DISPLAY = ("nvidia high definition", "hdmi", "displayport", "display audio", "amd high definition")
+
+
+def fallback_device(devices: list[dict], bad: set[str]) -> str:
+    """A device to play through when the one in use won't start (a driver that fails: a Sound Blaster G8 said
+    "Class not registered" to WASAPI and OpenAL alike, and mpv then plays nothing: a song never starts). Speakers
+    and headphones before a screen's sound; "" when every device has failed."""
+    left = [d for d in devices if d["id"] != "auto" and d["id"] not in bad]
+    left.sort(key=lambda d: any(k in str(d.get("name", "")).lower() for k in _DISPLAY))
+    return left[0]["id"] if left else ""
+
+
 def pick_device(wanted: str, devices: list[dict]) -> str:
     """The device to play through: the one picked in the menu while it is plugged in, else the system default
     (mpv plays no sound at all on a device that is gone)."""
