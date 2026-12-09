@@ -674,4 +674,5 @@ ZH_TW = {
     "Watch this PC's videos on it": '在手機上看這台電腦的影片',
     'online': '在線',
     'This PC': '這台電腦',
+    'Network': '網路',
 }

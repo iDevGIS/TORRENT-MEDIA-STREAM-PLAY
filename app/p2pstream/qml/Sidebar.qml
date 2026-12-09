@@ -318,8 +318,8 @@ Item {
                     }
                 }
 
-                SectionLabel { text: qsTr("Publish"); Layout.topMargin: 18 }
-                NavItem { iconName: "publish"; text: qsTr("Share a video"); badge: qsTr("Soon"); enabled: false }
+                // Publish ("Share a video", Soon) is hidden until publishing from the app exists (เฮีย, 2026-12-09);
+                // its translations stay in tools/translations.py for when it comes back.
 
                 Item { Layout.fillHeight: true }
 
@@ -377,7 +377,7 @@ Item {
                     }
                 }
 
-                // This PC: its storage and its place on the network (the Online card)
+                // This PC: its storage (the Online card has its own heading, Network)
                 SectionLabel { text: qsTr("This PC"); Layout.topMargin: 14 }
                 // Storage card (click: drive, folder and space limit)
                 Rectangle {
@@ -435,6 +435,7 @@ Item {
                     }
                 }
 
+                SectionLabel { text: qsTr("Network"); Layout.topMargin: 14 }
                 // Online card. Two clear targets, no click on the card itself: the peers chip opens the Peers page, the
                 // speeds and limits (and the gauge in the corner) open the speed limits.
                 Rectangle {

@@ -1078,4 +1078,5 @@ T = {
     "Watch this PC's videos on it": ('ดูวิดีโอของเครื่องนี้บนมือถือ', 'この PC の動画をスマホで見る', '이 PC의 동영상을 휴대폰으로 보기', '在手机上看这台电脑的视频', 'Xem video của máy này trên điện thoại', 'Tonton video PC ini di ponsel'),
     'online': ('ออนไลน์', 'オンライン', '온라인', '在线', 'trực tuyến', 'online'),
     'This PC': ('เครื่องนี้', 'この PC', '이 PC', '这台电脑', 'Máy này', 'PC ini'),
+    'Network': ('เครือข่าย', 'ネットワーク', '네트워크', '网络', 'Mạng', 'Jaringan'),
 }

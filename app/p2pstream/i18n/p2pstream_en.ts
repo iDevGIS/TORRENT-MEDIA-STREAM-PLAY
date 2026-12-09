@@ -2655,21 +2655,6 @@
         <translation>Watch this PC's videos on it</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="321" />
-        <source>Publish</source>
-        <translation>Publish</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="322" />
-        <source>Share a video</source>
-        <translation>Share a video</translation>
-    </message>
-    <message>
-        <location filename="../qml/Sidebar.qml" line="322" />
-        <source>Soon</source>
-        <translation>Soon</translation>
-    </message>
-    <message>
         <location filename="../qml/Sidebar.qml" line="350" />
         <source>Restart to update</source>
         <translation>Restart to update</translation>
@@ -2686,7 +2671,7 @@
     </message>
     <message>
         <location filename="../qml/Sidebar.qml" line="358" />
-        <location filename="../qml/Sidebar.qml" line="719" />
+        <location filename="../qml/Sidebar.qml" line="720" />
         <source>Version %1</source>
         <translation>Version %1</translation>
     </message>
@@ -2707,8 +2692,8 @@
     </message>
     <message>
         <location filename="../qml/Sidebar.qml" line="428" />
-        <location filename="../qml/Sidebar.qml" line="584" />
-        <location filename="../qml/Sidebar.qml" line="592" />
+        <location filename="../qml/Sidebar.qml" line="585" />
+        <location filename="../qml/Sidebar.qml" line="593" />
         <source>No limit</source>
         <translation>No limit</translation>
     </message>
@@ -2718,22 +2703,22 @@
         <translation>%1 free on %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="513" />
+        <location filename="../qml/Sidebar.qml" line="514" />
         <source>Resume sharing</source>
         <translation>Resume sharing</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="513" />
+        <location filename="../qml/Sidebar.qml" line="514" />
         <source>Pause sharing</source>
         <translation>Pause sharing</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="527" />
+        <location filename="../qml/Sidebar.qml" line="528" />
         <source>See the peers</source>
         <translation>See the peers</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="502" />
+        <location filename="../qml/Sidebar.qml" line="503" />
         <source>Speed limits</source>
         <translation>Speed limits</translation>
     </message>
@@ -2753,115 +2738,120 @@
         <translation>This PC</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="477" />
+        <location filename="../qml/Sidebar.qml" line="438" />
+        <source>Network</source>
+        <translation>Network</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="478" />
         <source>Sharing paused</source>
         <translation>Sharing paused</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="477" />
+        <location filename="../qml/Sidebar.qml" line="478" />
         <source>Online</source>
         <translation>Online</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="486" />
+        <location filename="../qml/Sidebar.qml" line="487" />
         <source>Downloads too</source>
         <translation>Downloads too</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="550" />
+        <location filename="../qml/Sidebar.qml" line="551" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform><numerusform>%n peers</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="558" />
+        <location filename="../qml/Sidebar.qml" line="559" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 sending · %2 getting</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="592" />
+        <location filename="../qml/Sidebar.qml" line="593" />
         <source>Off</source>
         <translation>Off</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="615" />
-        <location filename="../qml/Sidebar.qml" line="635" />
+        <location filename="../qml/Sidebar.qml" line="616" />
+        <location filename="../qml/Sidebar.qml" line="636" />
         <source>Others can't connect to you</source>
         <translation>Others can't connect to you</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="644" />
+        <location filename="../qml/Sidebar.qml" line="645" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="646" />
+        <location filename="../qml/Sidebar.qml" line="647" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="647" />
+        <location filename="../qml/Sidebar.qml" line="648" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="650" />
+        <location filename="../qml/Sidebar.qml" line="651" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="657" />
+        <location filename="../qml/Sidebar.qml" line="658" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="659" />
+        <location filename="../qml/Sidebar.qml" line="660" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="660" />
+        <location filename="../qml/Sidebar.qml" line="661" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="665" />
+        <location filename="../qml/Sidebar.qml" line="666" />
         <source>Got it</source>
         <translation>Got it</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="584" />
-        <location filename="../qml/Sidebar.qml" line="592" />
+        <location filename="../qml/Sidebar.qml" line="585" />
+        <location filename="../qml/Sidebar.qml" line="593" />
         <source>Limit</source>
         <translation>Limit</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="682" />
+        <location filename="../qml/Sidebar.qml" line="683" />
         <source>Dark</source>
         <translation>Dark</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="682" />
+        <location filename="../qml/Sidebar.qml" line="683" />
         <source>Light</source>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="682" />
+        <location filename="../qml/Sidebar.qml" line="683" />
         <source>Match system</source>
         <translation>Match system</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="690" />
+        <location filename="../qml/Sidebar.qml" line="691" />
         <source>Language</source>
         <translation>Language</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="719" />
         <location filename="../qml/Sidebar.qml" line="720" />
+        <location filename="../qml/Sidebar.qml" line="721" />
         <source>Updates</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="726" />
+        <location filename="../qml/Sidebar.qml" line="727" />
         <source>About</source>
         <translation>About</translation>
     </message>
