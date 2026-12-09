@@ -331,6 +331,8 @@ This is the first Tk prototype, kept for reference (see `POC/README.md`). The ap
 copy ideas across instead. `cd POC && python test_stream.py` must print `ALL TESTS PASSED`.
 
 ## Roadmap ideas
+- **TMSP Deck** (concept agreed, not built): phones watch from the PC (VOD with ABR), Remote / Viewer roles set on
+  the PC, a Live room (4 seats + broadcast), engine partners later. Read `docs/tmsp-deck-concept.md` first.
 - Publish from the app
 - A signed catalog (a JSON list of magnets)
 - Code signing

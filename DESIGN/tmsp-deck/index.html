@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P2P Stream Play · Design canvas</title>
+<link rel="icon" href="icons/glass_violet.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<!-- support.js carries every board and canvas.json (built by tools/build_viewer.py) -->
+<script src="project/support.js"></script>
+<style>
+  :root { --bg: #0e1015; --panel: #161921; --line: rgba(255,255,255,.08); --text: #eef0f5; --dim: #9aa2b1; --accent: #8b93ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
+    font-family: Inter, "Noto Sans Thai", system-ui, sans-serif; }
+  button { font: inherit; color: inherit; }
+  header { position: fixed; inset: 0 0 auto 0; height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 14px;
+    background: var(--panel); border-bottom: 1px solid var(--line); z-index: 10; }
+  header h1 { margin: 0; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header .sp { flex: 1; }
+  .btn { height: 32px; min-width: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; }
+  .btn:hover { background: rgba(255,255,255,.06); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #zoom { width: 52px; text-align: center; font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  aside { position: fixed; top: 52px; bottom: 0; left: 0; width: 280px; overflow: auto; padding: 10px 8px 24px;
+    background: var(--panel); border-right: 1px solid var(--line); z-index: 9; }
+  aside.hidden { display: none; }
+  aside h2 { margin: 14px 8px 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+  aside a { display: block; padding: 6px 8px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 13px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  aside a:hover, aside a.on { background: rgba(139,147,255,.16); }
+  #stage { position: fixed; top: 52px; left: 280px; right: 0; bottom: 0; overflow: hidden; cursor: grab;
+    background-color: var(--bg); background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); }
+  #stage.wide { left: 0; }
+  #stage.panning { cursor: grabbing; }
+  #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .frame { position: absolute; }
+  .frame .label { position: absolute; left: 0; bottom: 100%; padding-bottom: 8px; font-size: 14px; color: var(--dim);
+    white-space: nowrap; transform-origin: 0 100%; }
+  .frame .box { position: absolute; inset: 0; background: #1b1f29; border-radius: 4px; overflow: hidden;
+    box-shadow: 0 0 0 1px var(--line), 0 10px 40px rgba(0,0,0,.35); }
+  .frame iframe { border: 0; width: 100%; height: 100%; display: block; background: #fff; }
+  .frame .shield { position: absolute; inset: 0; cursor: pointer; }
+  .frame .shield:hover { box-shadow: inset 0 0 0 3px rgba(139,147,255,.7); }
+  .frame.live .shield { display: none; }
+  .frame.live .box { box-shadow: 0 0 0 3px var(--accent), 0 10px 40px rgba(0,0,0,.35); }
+  .frame .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--dim); font-size: 28px; }
+  .title1 { position: absolute; font-size: 72px; font-weight: 700; line-height: 1.1; color: var(--text); white-space: pre-wrap; }
+  .sticky { position: absolute; padding: 18px 20px; border-radius: 6px; color: #1b1b1f; white-space: pre-wrap; line-height: 1.45;
+    box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+  #hint { position: fixed; right: 14px; bottom: 14px; padding: 8px 12px; border-radius: 8px; background: var(--panel);
+    border: 1px solid var(--line); color: var(--dim); font-size: 12px; z-index: 9; }
+  #hint b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <button class="btn" id="toggle" type="button" aria-label="Show or hide the board list" title="Board list">☰</button>
+  <h1 id="title">Design canvas</h1>
+  <span class="sp"></span>
+  <button class="btn" id="out" type="button" aria-label="Zoom out">−</button>
+  <span id="zoom" aria-live="polite">100%</span>
+  <button class="btn" id="in" type="button" aria-label="Zoom in">+</button>
+  <button class="btn" id="fit" type="button">Fit all</button>
+</header>
+<aside id="side" aria-label="Boards"></aside>
+<main id="stage" aria-label="Canvas"><div id="world"></div></main>
+<div id="hint"><b>Drag</b> to move · <b>Wheel</b> to scroll · <b>Ctrl + wheel</b> to zoom · <b>Click a board</b> to use it · <b>Esc</b> to leave</div>
+<script>
+(function () {
+  "use strict";
+  var C = window.DC_CANVAS;
+  var stage = document.getElementById("stage"), world = document.getElementById("world");
+  var side = document.getElementById("side");
+  if (!C) { stage.textContent = "project/support.js is missing: run  python DESIGN/tools/build_viewer.py"; return; }
+  document.getElementById("title").textContent = "P2P Stream Play · Design canvas · " + Object.keys(C.boards).length + " boards";
+
+  var view = { x: 0, y: 0, k: 0.1 };
+  var frames = {};
+  var live = null;
+  var FILLS = { yellow: "#fde68a", green: "#bbf7d0", blue: "#bfdbfe", purple: "#ddd6fe", pink: "#fbcfe8", orange: "#fed7aa",
+    red: "#fecaca", teal: "#99f6e4", gray: "#e5e7eb" };
+  var SIZES = { s: 14, m: 18, l: 24, xl: 32, xxl: 44 };
+
+  function slug(path) { return path.replace(/\.dc\.html$/, "").replace(/[^A-Za-z0-9_-]/g, "-"); }
+
+  // ---- notes ----
+  Object.keys(C.notes || {}).forEach(function (id) {
+    var n = C.notes[id];
+    var el = document.createElement("div");
+    el.textContent = n.text || "";
+    if (n.kind === "title1") {
+      el.className = "title1";
+      if (n.maxW) el.style.maxWidth = n.maxW + "px";
+    } else if (!n.kind) {
+      el.className = "sticky";
+      el.style.width = (n.w || 320) + "px";
+      el.style.background = FILLS[n.fill] || FILLS.yellow;
+      el.style.fontSize = (SIZES[n.size] || 18) + "px";
+    } else { return; }
+    if (n.bold) el.style.fontWeight = 700;
+    el.style.left = n.x + "px"; el.style.top = n.y + "px";
+    world.appendChild(el);
+  });
+
+  // ---- boards ----
+  (C.order || Object.keys(C.boards)).forEach(function (path) {
+    var b = C.boards[path];
+    if (!b) return;
+    var f = document.createElement("div");
+    f.className = "frame";
+    f.id = "artboard-" + slug(path);
+    f.style.left = b.x + "px"; f.style.top = b.y + "px"; f.style.width = b.w + "px"; f.style.height = b.h + "px";
+    var label = document.createElement("div");
+    label.className = "label";
+    label.textContent = b.title || path.replace(/\.dc\.html$/, "");
+    var box = document.createElement("div");
+    box.className = "box";
+    var ph = document.createElement("div");
+    ph.className = "ph";
+    ph.textContent = label.textContent;
+    box.appendChild(ph);
+    var shield = document.createElement("button");
+    shield.className = "shield";
+    shield.type = "button";
+    shield.style.background = "transparent"; shield.style.border = "0";
+    shield.setAttribute("aria-label", "Open " + label.textContent);
+    shield.addEventListener("click", function (e) { e.stopPropagation(); focusBoard(path, true); });
+    f.appendChild(label); f.appendChild(box); f.appendChild(shield);
+    world.appendChild(f);
+    frames[path] = { el: f, box: box, label: label, b: b, loaded: false };
+  });
+
+  // ---- side list, grouped under the nearest title note above each board ----
+  var titles = Object.keys(C.notes || {}).map(function (id) { return C.notes[id]; })
+    .filter(function (n) { return n.kind === "title1"; }).sort(function (a, b) { return a.y - b.y; });
+  var groups = [];
+  Object.keys(frames).map(function (p) { return frames[p]; })
+    .sort(function (a, c) { return a.b.y - c.b.y || a.b.x - c.b.x; })
+    .forEach(function (fr) {
+      var t = null;
+      titles.forEach(function (n) { if (n.y <= fr.b.y) t = n; });
+      var key = t ? t.text : "Boards";
+      var g = groups.length && groups[groups.length - 1].key === key ? groups[groups.length - 1] : null;
+      if (!g) { g = { key: key, items: [] }; groups.push(g); }
+      g.items.push(fr);
+    });
+  groups.forEach(function (g) {
+    var h = document.createElement("h2"); h.textContent = g.key; side.appendChild(h);
+    g.items.forEach(function (fr) {
+      var path = Object.keys(frames).filter(function (p) { return frames[p] === fr; })[0];
+      var a = document.createElement("a");
+      a.href = "#" + fr.el.id;
+      a.textContent = fr.label.textContent;
+      a.addEventListener("click", function (e) { e.preventDefault(); focusBoard(path, true); });
+      fr.link = a;
+      side.appendChild(a);
+    });
+  });
+
+  // ---- view ----
+  function apply() {
+    world.style.transform = "translate(" + view.x + "px," + view.y + "px) scale(" + view.k + ")";
+    document.getElementById("zoom").textContent = Math.round(view.k * 100) + "%";
+    var ls = Math.min(1 / view.k, 4);
+    Object.keys(frames).forEach(function (p) {
+      var l = frames[p].label;
+      l.style.transform = "scale(" + ls + ")";
+      l.style.visibility = view.k < 0.1 ? "hidden" : "";
+    });
+    loadVisible();
+  }
+  var loadTimer = 0;
+  function loadVisible() {
+    clearTimeout(loadTimer);
+    loadTimer = setTimeout(function () {
+      var r = stage.getBoundingClientRect();
+      var x0 = -view.x / view.k, y0 = -view.y / view.k, x1 = x0 + r.width / view.k, y1 = y0 + r.height / view.k;
+      Object.keys(frames).forEach(function (p) {
+        var fr = frames[p], b = fr.b;
+        if (fr.loaded || view.k < 0.06) return;
+        if (b.x + b.w < x0 || b.x > x1 || b.y + b.h < y0 || b.y > y1) return;
+        fr.loaded = true;
+        var ifr = document.createElement("iframe");
+        ifr.src = "project/" + p;
+        ifr.title = fr.label.textContent;
+        ifr.setAttribute("scrolling", "no");
+        fr.box.textContent = "";
+        fr.box.appendChild(ifr);
+      });
+    }, 120);
+  }
+  function zoomAt(k, cx, cy) {
+    k = Math.max(0.03, Math.min(4, k));
+    view.x = cx - (cx - view.x) * (k / view.k);
+    view.y = cy - (cy - view.y) * (k / view.k);
+    view.k = k;
+    apply();
+  }
+  function fitRect(x, y, w, h, pad) {
+    var r = stage.getBoundingClientRect();
+    pad = pad || 60;
+    var k = Math.min((r.width - pad * 2) / w, (r.height - pad * 2) / h);
+    view.k = Math.max(0.03, Math.min(4, k));
+    view.x = (r.width - w * view.k) / 2 - x * view.k;
+    view.y = (r.height - h * view.k) / 2 - y * view.k;
+    apply();
+  }
+  function fitAll() {
+    var xs = [], ys = [], xe = [], ye = [];
+    Object.keys(frames).forEach(function (p) { var b = frames[p].b; xs.push(b.x); ys.push(b.y); xe.push(b.x + b.w); ye.push(b.y + b.h); });
+    Object.keys(C.notes || {}).forEach(function (id) { var n = C.notes[id]; xs.push(n.x); ys.push(n.y); });
+    var x = Math.min.apply(null, xs), y = Math.min.apply(null, ys);
+    fitRect(x, y, Math.max.apply(null, xe) - x, Math.max.apply(null, ye) - y, 40);
+  }
+  function setLive(path) {
+    if (live && frames[live]) { frames[live].el.classList.remove("live"); if (frames[live].link) frames[live].link.classList.remove("on"); }
+    live = path;
+    if (path && frames[path]) {
+      frames[path].el.classList.add("live");
+      var link = frames[path].link;
+      if (link) { link.classList.add("on"); link.scrollIntoView({ block: "nearest" }); }
+    }
+  }
+  function focusBoard(path, fit) {
+    var fr = frames[path];
+    if (!fr) return;
+    if (fit) fitRect(fr.b.x, fr.b.y, fr.b.w, fr.b.h, 40);
+    setLive(path);
+    history.replaceState(null, "", "#" + fr.el.id);
+  }
+
+  // ---- input ----
+  var drag = null;
+  stage.addEventListener("pointerdown", function (e) {
+    if (e.target.closest(".frame.live")) return;
+    if (e.button !== 0 && e.button !== 1) return;
+    drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false };
+    stage.setPointerCapture(e.pointerId);
+    stage.classList.add("panning");
+  });
+  stage.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+    view.x = drag.vx + dx; view.y = drag.vy + dy; apply();
+  });
+  stage.addEventListener("pointerup", function (e) {
+    if (drag && !drag.moved && !e.target.closest(".frame")) { setLive(null); history.replaceState(null, "", location.pathname); }
+    drag = null; stage.classList.remove("panning");
+  });
+  // a drag that started on a shield must not open the board
+  world.addEventListener("click", function (e) { if (drag && drag.moved) e.stopPropagation(); }, true);
+  stage.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    var r = stage.getBoundingClientRect();
+    if (e.ctrlKey || e.metaKey) zoomAt(view.k * Math.exp(-e.deltaY * 0.0025), e.clientX - r.left, e.clientY - r.top);
+    else { view.x -= e.deltaX; view.y -= e.deltaY; apply(); }
+  }, { passive: false });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { setLive(null); history.replaceState(null, "", location.pathname); }
+  });
+  function center() { var r = stage.getBoundingClientRect(); return [r.width / 2, r.height / 2]; }
+  document.getElementById("in").onclick = function () { var c = center(); zoomAt(view.k * 1.25, c[0], c[1]); };
+  document.getElementById("out").onclick = function () { var c = center(); zoomAt(view.k / 1.25, c[0], c[1]); };
+  document.getElementById("fit").onclick = function () { setLive(null); fitAll(); };
+  document.getElementById("toggle").onclick = function () { side.classList.toggle("hidden"); stage.classList.toggle("wide"); };
+  window.addEventListener("resize", apply);
+
+  function fromHash() {
+    var m = location.hash.match(/^#artboard-(.+)$/);
+    var path = m && Object.keys(frames).filter(function (p) { return slug(p) === m[1]; })[0];
+    if (path) { focusBoard(path, true); return true; }
+    return false;
+  }
+  window.addEventListener("hashchange", fromHash);
+  if (!fromHash()) fitAll();
+})();
+</script>
+</body>
+</html>

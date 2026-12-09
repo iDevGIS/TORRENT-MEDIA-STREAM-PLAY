@@ -1,717 +1,998 @@
 {
  "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-12-05T10:00:00Z"
+ "attachments": {},
+ "boards": {
+  "AppMenu.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "04 App menu · Playback",
+   "w": 1280,
+   "x": 0,
+   "y": 4800
+  },
+  "AppMenuDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "04f Audio menu · dark",
+   "w": 1280,
+   "x": 0,
+   "y": 6000
+  },
+  "AppMenuFile.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "04b File menu (recent videos)",
+   "w": 1280,
+   "x": 1360,
+   "y": 4800
+  },
+  "AppMenuHelpDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "04h Help menu · dark",
+   "w": 1280,
+   "x": 2720,
+   "y": 6000
+  },
+  "AppMenuLang.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "05h View › Language menu",
+   "w": 1280,
+   "x": 4080,
+   "y": 8680
+  },
+  "AppMenuSubs.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "04c Subtitles menu",
+   "w": 1280,
+   "x": 2720,
+   "y": 4800
+  },
+  "AppMenuTools.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "04e Tools menu",
+   "w": 1280,
+   "x": 5440,
+   "y": 4800
+  },
+  "AppMenuVideo.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "04d Video menu",
+   "w": 1280,
+   "x": 4080,
+   "y": 4800
+  },
+  "AppMenuViewDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "04g View menu · dark",
+   "w": 1280,
+   "x": 1360,
+   "y": 6000
+  },
+  "Icons.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "06 New app icon · 6 concepts (click to pick)",
+   "w": 1280,
+   "x": 0,
+   "y": 10100
+  },
+  "IconsDark.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "06 New app icon · dark",
+   "w": 1280,
+   "x": 1360,
+   "y": 10100
+  },
+  "IconsMesh.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "06c Hex Orbit · mesh around the play button (click to pick)",
+   "w": 1280,
+   "x": 0,
+   "y": 12500
+  },
+  "IconsMeshDark.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "06c Hex Orbit mesh · dark",
+   "w": 1280,
+   "x": 1360,
+   "y": 12500
+  },
+  "IconsMix.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "06b Hybrids · Orbit × Hex Mesh (click to pick)",
+   "w": 1280,
+   "x": 0,
+   "y": 11300
+  },
+  "IconsMixDark.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "06b Hybrids · dark",
+   "w": 1280,
+   "x": 1360,
+   "y": 11300
+  },
+  "IconsPlay.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "06d Orbit Mesh · the centre dot becomes a play button (click to pick)",
+   "w": 1280,
+   "x": 0,
+   "y": 13700
+  },
+  "IconsPlayDark.dc.html": {
+   "h": 920,
+   "is_interactive": true,
+   "title": "06d Orbit Mesh play · dark",
+   "w": 1280,
+   "x": 1360,
+   "y": 13700
+  },
+  "Main.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01 My videos · open a new video",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "MainAbout.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01f About · the team (sidebar footer or tray menu)",
+   "w": 1280,
+   "x": 24480,
+   "y": 0
+  },
+  "MainAboutDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01f About · dark",
+   "w": 1280,
+   "x": 24480,
+   "y": 1200
+  },
+  "MainAddDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01h Add a video · the + by My library slides a panel open (magnet field, Open .torrent) · dark",
+   "w": 1280,
+   "x": 38160,
+   "y": 0
+  },
+  "MainDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01 My videos · dark",
+   "w": 1280,
+   "x": 0,
+   "y": 1200
+  },
+  "MainDrop.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01b Drop a .torrent file",
+   "w": 1280,
+   "x": 1360,
+   "y": 0
+  },
+  "MainDropDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01b Drop a file · dark",
+   "w": 1280,
+   "x": 1360,
+   "y": 1200
+  },
+  "MainId.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "05f Bahasa Indonesia",
+   "w": 1280,
+   "x": 1360,
+   "y": 8680
+  },
+  "MainJa.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "05b 日本語",
+   "w": 1280,
+   "x": 1360,
+   "y": 7640
+  },
+  "MainKoDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "05c 한국어 · dark",
+   "w": 1280,
+   "x": 2720,
+   "y": 7640
+  },
+  "MainLangPicker.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "05g Language picker (🌐 in the sidebar)",
+   "w": 1280,
+   "x": 2720,
+   "y": 8680
+  },
+  "MainMacDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01 My videos · macOS · dark",
+   "w": 1280,
+   "x": 9520,
+   "y": 1200
+  },
+  "MainPausedDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01g Online card · everything paused (round play button, amber frame) · dark",
+   "w": 1280,
+   "x": 36760,
+   "y": 0
+  },
+  "MainReach.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01g Online card · others can't connect to you (CGNAT) · why and what to do",
+   "w": 1280,
+   "x": 35400,
+   "y": 0
+  },
+  "MainStorage.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01c Storage · drive, folder and space limit",
+   "w": 1280,
+   "x": 19040,
+   "y": 0
+  },
+  "MainStorageDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01c Storage · dark",
+   "w": 1280,
+   "x": 19040,
+   "y": 1200
+  },
+  "MainTh.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "05a Thai",
+   "w": 1280,
+   "x": 0,
+   "y": 7640
+  },
+  "MainUpdate.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01d Updates · a new version is available",
+   "w": 1280,
+   "x": 20400,
+   "y": 0
+  },
+  "MainUpdateDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01d Updates · ready to install (dark)",
+   "w": 1280,
+   "x": 20400,
+   "y": 1200
+  },
+  "MainViDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "05e Tiếng Việt · dark",
+   "w": 1280,
+   "x": 0,
+   "y": 8680
+  },
+  "MainWhatsNew.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01e What’s new after an update",
+   "w": 1280,
+   "x": 21760,
+   "y": 0
+  },
+  "MainWhatsNewDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01e What’s new after an update (dark)",
+   "w": 1280,
+   "x": 21760,
+   "y": 1200
+  },
+  "MainZh.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "05d 简体中文",
+   "w": 1280,
+   "x": 4080,
+   "y": 7640
+  },
+  "Peers.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01h Peers page · graph in 3D (turn, or 2D) · dark in both themes",
+   "w": 1280,
+   "x": 31320,
+   "y": 1200
+  },
+  "PeersEmpty.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01j Peers page · nobody yet: rings go out from you, the words under you, a way to the trackers",
+   "w": 1280,
+   "x": 32680,
+   "y": 1200
+  },
+  "PeersList.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01g Peers page · list (Online card / details → Peers)",
+   "w": 1280,
+   "x": 32680,
+   "y": 0
+  },
+  "PeersTrackers.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01i Peers page · trackers (T): state, peers given, scrape, next ask; passkeys hidden",
+   "w": 1280,
+   "x": 34040,
+   "y": 0
+  },
+  "PeersWorld.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01k Peers page · world map (W): countries by peers, a curved line from you to each peer",
+   "w": 1280,
+   "x": 34040,
+   "y": 1200
+  },
+  "Player.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02 Player · watch while it downloads · sound panel (system, speakers, wave)",
+   "w": 1280,
+   "x": 2720,
+   "y": 0
+  },
+  "PlayerAudio.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02c Audio menu · Audio track, Sound (equalizer, volume, sync), Auto volume, Sound output",
+   "w": 1280,
+   "x": 5440,
+   "y": 0
+  },
+  "PlayerAudioDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02c Audio menu · dark",
+   "w": 1280,
+   "x": 5440,
+   "y": 1200
+  },
+  "PlayerCast.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02g Cast to TV · pick a TV",
+   "w": 1280,
+   "x": 12240,
+   "y": 0
+  },
+  "PlayerCastDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02g Cast to TV · dark",
+   "w": 1280,
+   "x": 10880,
+   "y": 1200
+  },
+  "PlayerCastPin.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02i AirPlay · type the code the TV shows (first time only)",
+   "w": 1280,
+   "x": 14960,
+   "y": 0
+  },
+  "PlayerCastPinDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02i AirPlay pairing code · dark",
+   "w": 1280,
+   "x": 13600,
+   "y": 1200
+  },
+  "PlayerCasting.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02h Playing on the TV (this computer is the remote)",
+   "w": 1280,
+   "x": 13600,
+   "y": 0
+  },
+  "PlayerCastingDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02h Playing on the TV · dark",
+   "w": 1280,
+   "x": 12240,
+   "y": 1200
+  },
+  "PlayerDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02 Player · dark",
+   "w": 1280,
+   "x": 2720,
+   "y": 1200
+  },
+  "PlayerEffects.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02q Adjust picture · from the Picture quality menu: brightness, contrast, saturation, gamma, hue",
+   "w": 1280,
+   "x": 29960,
+   "y": 0
+  },
+  "PlayerEffectsDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02q Sound effects · Equalizer… in the Audio menu (Ctrl+E): 10 bands and presets · dark",
+   "w": 1280,
+   "x": 29960,
+   "y": 1200
+  },
+  "PlayerEpisodes.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02j Episodes · a torrent with several videos (series, course)",
+   "w": 1280,
+   "x": 16320,
+   "y": 0
+  },
+  "PlayerEpisodesDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02j Episodes · dark",
+   "w": 1280,
+   "x": 14960,
+   "y": 1200
+  },
+  "PlayerFull.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02f Fullscreen",
+   "w": 1280,
+   "x": 9520,
+   "y": 0
+  },
+  "PlayerFullInfo.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02o Fullscreen with Video info: the panel starts below the title bar",
+   "w": 1280,
+   "x": 25840,
+   "y": 3600
+  },
+  "PlayerInfo.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02e Download & sharing panel",
+   "w": 1280,
+   "x": 8160,
+   "y": 0
+  },
+  "PlayerInfoDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02e Download & sharing panel · dark",
+   "w": 1280,
+   "x": 8160,
+   "y": 1200
+  },
+  "PlayerMac.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02 Player · macOS",
+   "w": 1280,
+   "x": 10880,
+   "y": 0
+  },
+  "PlayerMusic.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02p Music · a file with no picture shows its sound (Spectrum, Waveform, Sine wave, Ring, Terrain) · album tracks",
+   "w": 1280,
+   "x": 28600,
+   "y": 0
+  },
+  "PlayerMusicDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02p Music · Terrain · Tracks list · dark",
+   "w": 1280,
+   "x": 28600,
+   "y": 1200
+  },
+  "PlayerPicture.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02o Picture menu · picture size tiles (Z) · crop black bars · upscaling · HDR and RTX · dark",
+   "w": 1280,
+   "x": 27240,
+   "y": 0
+  },
+  "PlayerPip.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02r Picture in picture (Ctrl+P)",
+   "w": 1280,
+   "x": 31320,
+   "y": 0
+  },
+  "PlayerSettings.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02d Picture and more options",
+   "w": 1280,
+   "x": 6800,
+   "y": 0
+  },
+  "PlayerSettingsDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02d Picture and more options · dark",
+   "w": 1280,
+   "x": 6800,
+   "y": 1200
+  },
+  "PlayerSidebar.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02l Player with the library sidebar (B) · DTS:X sound",
+   "w": 1280,
+   "x": 23120,
+   "y": 0
+  },
+  "PlayerSidebarDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02l Player with the sidebar · dark",
+   "w": 1280,
+   "x": 23120,
+   "y": 1200
+  },
+  "PlayerSubs.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02b Subtitles menu",
+   "w": 1280,
+   "x": 4080,
+   "y": 0
+  },
+  "PlayerSubsDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02b Subtitles menu · dark",
+   "w": 1280,
+   "x": 4080,
+   "y": 1200
+  },
+  "PlayerUpNext.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02k Up next · an episode ended, the next one plays",
+   "w": 1280,
+   "x": 17680,
+   "y": 0
+  },
+  "PlayerUpNextDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02k Up next · dark",
+   "w": 1280,
+   "x": 16320,
+   "y": 1200
+  },
+  "PlayerVideoInfo.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02m Player with Video info (V) · 4K HDR10 · HDR output on (HUD)",
+   "w": 1280,
+   "x": 25840,
+   "y": 0
+  },
+  "PlayerVideoInfoDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02m Video info · Dolby Vision · tone-mapped (HDR output off) · dark",
+   "w": 1280,
+   "x": 25840,
+   "y": 1200
+  },
+  "PlayerVideoInfoRtx.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02n Video info · RTX Video Super Resolution + RTX Video HDR (1080p SDR) · dark",
+   "w": 1280,
+   "x": 25840,
+   "y": 2400
+  },
+  "Tray.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "03 System tray · left-click = summary panel",
+   "w": 960,
+   "x": 0,
+   "y": 2400
+  },
+  "TrayDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "03 System tray · dark",
+   "w": 960,
+   "x": 0,
+   "y": 3600
+  },
+  "TrayMac.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "03 macOS · top menu bar",
+   "w": 960,
+   "x": 3120,
+   "y": 2400
+  },
+  "TrayMacDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "03 macOS · dark",
+   "w": 960,
+   "x": 3120,
+   "y": 3600
+  },
+  "TrayMenu.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "03b Right-click = native OS menu",
+   "w": 960,
+   "x": 1040,
+   "y": 2400
+  },
+  "TrayMenuDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "03b Right-click menu · dark",
+   "w": 960,
+   "x": 1040,
+   "y": 3600
+  },
+  "TrayToast.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "03c First time the window is closed",
+   "w": 960,
+   "x": 2080,
+   "y": 2400
+  },
+  "TrayToastDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "03c Window closed · dark",
+   "w": 960,
+   "x": 2080,
+   "y": 3600
+  },
+  "WindowBar.dc.html": {
+   "h": 40,
+   "title": "Component · window title bar (Windows / macOS)",
+   "w": 1280,
+   "x": 0,
+   "y": 7200
+  },
+  "Phones.dc.html": {
+   "x": 39520,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "07 Phones (TMSP Deck) · every paired phone: online / offline, model, OS, Deck build, role · sidebar → Phones",
+   "is_interactive": true
+  },
+  "PhonesDark.dc.html": {
+   "x": 39520,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "07 Phones · dark",
+   "is_interactive": true
+  },
+  "PhonesPair.dc.html": {
+   "x": 40880,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "07b Pair a phone · QR (new every 5 min) or a one-use link · \"Try: a phone scans\"",
+   "is_interactive": true
+  },
+  "PhonesAskDark.dc.html": {
+   "x": 40880,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "07c A phone wants to join · same three words on both screens · joins as Viewer · dark",
+   "is_interactive": true
+  },
+  "PhonesRemote.dc.html": {
+   "x": 42240,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "07d Make a phone a Remote · what it can and can't do (confirm)",
+   "is_interactive": true
+  },
+  "PhonesRemoteDark.dc.html": {
+   "x": 42240,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "07d Make a Remote · dark",
+   "is_interactive": true
+  },
+  "LiveConsole.dc.html": {
+   "x": 43600,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "08 Go live · pick a video, room name, who can watch, seats, hands, chat, lowering the film · sidebar → Go live",
+   "is_interactive": true
+  },
+  "LiveConsoleDark.dc.html": {
+   "x": 43600,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "08 Go live · dark",
+   "is_interactive": true
+  },
+  "LiveOnAir.dc.html": {
+   "x": 44960,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "08b On air · one clock for every phone · 4 seats (mute, move down) · hands up → Bring up · chat, audience",
+   "is_interactive": true
+  },
+  "LiveOnAirDark.dc.html": {
+   "x": 44960,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "08b On air · dark",
+   "is_interactive": true
+  },
+  "LiveEnd.dc.html": {
+   "x": 46320,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "08c End the live room? (confirm)",
+   "is_interactive": true
+  },
+  "LiveEndedDark.dc.html": {
+   "x": 46320,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "08d The room ended · what happened · go live again · dark",
+   "is_interactive": true
+  },
+  "MainLive.dc.html": {
+   "x": 47680,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "08e Back while live · the room keeps going · a LIVE bar on My videos (Open the room / End) · LIVE in the sidebar",
+   "is_interactive": true
+  },
+  "MainLiveDark.dc.html": {
+   "x": 47680,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "08e Back while live · dark",
+   "is_interactive": true
+  }
  },
- "title": "P2P Stream Play — App Interface (Phase 1)",
+ "createdOnFiles": {
+  "at": "2026-12-05T10:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
  "launch": {
   "view": "canvas"
  },
- "pages": [],
- "boards": {
-  "Main.dc.html": {
+ "notes": {
+  "assume": {
+   "fill": "blue",
+   "size": "m",
+   "text": "Draft 2 — assumptions\n\n• A desktop program (Windows + macOS) in a 1280×800 window · the title bar follows the OS (see 02 macOS)\n• Home = the library of videos on this computer. Cards show a clear status: downloading / ready / sharing / paused\n• Open a new video = one field: paste a magnet link, or drop a .torrent file anywhere in the window\n• The player gives the video as much room as possible; download details move to a side panel (click the \"xx% downloaded\" chip)\n• VLC-style controls: volume/mute (boost to 200%), speed, subtitles (pick a track, add .srt, size, delay), audio track, aspect ratio, snapshot, A–B loop, picture-in-picture, fullscreen\n• Cast to TV: the TV pulls the video from the app over Wi-Fi itself — Chromecast / DLNA smart TV / AirPlay · this computer becomes the remote · if no TV is found, fall back to the OS's screen mirroring\n• Video titles and numbers are placeholders",
+   "w": 460,
+   "x": -560,
+   "y": 0
+  },
+  "iconAssume": {
+   "fill": "blue",
+   "size": "m",
+   "text": "New icon — assumptions\n\n• The app changed from P2P Edu into a general media player called TORRENT-MEDIA-STREAM-PLAY, so the icon no longer needs to suggest a classroom; it stresses \"watch now + share over P2P\"\n• Every concept is drawn on a 64 grid using only gradients and opacity (no filters), because Qt must render it the same way when making the .ico file\n• Must be readable at 16 px (title bar / tray) and 24 px (taskbar)\n• E Hex Mesh is a hexagon, not a rounded square · any shape works on Windows, but on macOS it will look odd next to other apps",
+   "w": 460,
+   "x": -560,
+   "y": 10100
+  },
+  "iconMesh": {
+   "fill": "green",
+   "size": "m",
+   "text": "06c Follows G Hex Orbit: the ring becomes a mesh around the play button\n\n• J/K: peers at the corners, lines parallel to the hexagon edges → two layers, looks dense\n• L/M: peer ring rotated 30° + spokes into ▶ → more open, tells the P2P story clearly\n• At 16 px the mesh detail blurs together in every concept → an .ico can hold a separate image per size: use the full design from 32 px up and a simple one (hexagon + ▶) at 16–24 px",
+   "w": 460,
+   "x": -560,
+   "y": 12500
+  },
+  "iconMix": {
+   "fill": "green",
+   "size": "m",
+   "text": "06b Hybrids B × E\n\n• G Hex Orbit: the hexagon of E + the ring of pieces of B · clearest at 16 px\n• H Orbit Mesh: the rounded tile of B (fits Windows/macOS) + the peer ▶ of E\n• I Hex Pieces: the hexagon rim is a download bar, 9/12 pieces · prettiest at large sizes but crowded at 16 px\n• Click a card to preview it on the title bar/taskbar · the original B and E sit alongside for comparison",
+   "w": 460,
+   "x": -560,
+   "y": 11300
+  },
+  "iconPlay": {
+   "fill": "green",
+   "size": "m",
+   "text": "Play — what works\n\n• Click any card → the title bar, the in-app sidebar header and the taskbar / tray below switch to that icon\n• The \"Selected\" chip at the top right shows which one is picked",
+   "w": 460,
+   "x": -560,
+   "y": 10800
+  },
+  "iconPlayHub": {
+   "fill": "green",
+   "size": "m",
+   "text": "06d Follows H Orbit Mesh: the cyan centre dot becomes a play button\n\n• N Play hub: a glowing cyan ▶ replaces the dot; inner lines removed\n• O: adds lines from the peers to the corners of ▶\n• P Big play: both the mesh and ▶ get bigger → clearest at 16 px\n• No concept needs a separate 16 px image any more, because the cyan ▶ is what reads best",
+   "w": 460,
+   "x": -560,
+   "y": 13700
+  },
+  "keys": {
+   "fill": "purple",
+   "size": "m",
+   "text": "Shortcuts (same as VLC, so they feel familiar)\n\nSpace play/pause · ← → ±10 s · ↑ ↓ volume · M mute\nF fullscreen · Esc exit · S subtitles · B show/hide the sidebar\n[ ] slower/faster · Shift+S snapshot · L A–B loop · N next video · P picture-in-picture · C cast to TV",
+   "w": 460,
+   "x": -560,
+   "y": 7200
+  },
+  "langNote": {
+   "fill": "yellow",
+   "size": "m",
+   "text": "Languages (Draft 2.5)\n\n• Two ways to switch language: the 🌐 button next to \"Settings\" in the sidebar, or View › Language\n• Each language is listed in its own script, so people find theirs even if they can't read the current one\n• Fonts per language: Noto Sans Thai / JP / KR / SC · other languages use Inter\n• Thai uses a fixed menu width; other languages size to their text (English/Vietnamese run longer, so check nothing overflows)\n• Real app: Qt Linguist (.ts → .qm), one file per language · defaults to the system language (QLocale) · remembers the user's choice\n• Video titles come from the publisher and are not translated · these boards translate only the main screen + menu bar · translations are drafts and need a native speaker's review",
+   "w": 460,
+   "x": -560,
+   "y": 7640
+  },
+  "menus": {
+   "fill": "blue",
+   "size": "m",
+   "text": "App menu — Draft 2.3\n\n• Windows: the menu sits in the title bar (like VS Code), so it takes no extra space · macOS: the same menus move to the system menu bar at the top (Qt does this)\n• 8 menus: File · Playback · Audio · Subtitles · Video · Tools · View · Help — every item has an icon from one line-icon set + a shortcut\n• ✓ = toggle · › = has a submenu (speed, audio/subtitle track, aspect ratio, zoom, rotate, theme, language, speed limits…)\n• Play: click/hover a menu name at the top to switch menus · hover an item with › to open its submenu · ✓ items toggle",
+   "w": 460,
+   "x": -560,
+   "y": 4800
+  },
+  "play": {
+   "fill": "green",
+   "size": "m",
+   "text": "Play — what works\n\n• 01: type a malformed magnet → a warning shows · \"Open .torrent\" or dragging a file in → drop screen · a video card / \"Resume\" → player\n• 02: play/pause, ±10 s, scrub the seek bar, volume + mute, speed, subtitles/audio/picture menus (settings really change and show on the sample subtitle), download panel, fullscreen, cast to TV (pick a TV → the screen becomes a remote, you can stop casting)\n• Scrub to a part that hasn't downloaded yet → \"Downloading this part first…\" and that part downloads first (= deadlines in the Streamer)\n• 03: click the P2P icon in the tray to open/close the panel · right-click the icon → menu · pause sharing / speed limits / start with the computer are clickable · \"Resume\" goes to the player\n\nStill static: next video, picture-in-picture, snapshot, A–B, settings, share a video (publish)",
+   "w": 460,
+   "x": -560,
+   "y": 1200
+  },
+  "rowC": {
+   "kind": "title1",
+   "maxW": 1280,
+   "text": "Components",
    "x": 0,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "01 My videos · open a new video",
-   "is_interactive": true
+   "y": 6940
   },
-  "MainDrop.dc.html": {
-   "x": 1360,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "01b Drop a .torrent file",
-   "is_interactive": true
-  },
-  "Player.dc.html": {
-   "x": 2720,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02 Player · watch while it downloads · sound panel (system, speakers, wave)",
-   "is_interactive": true
-  },
-  "PlayerSubs.dc.html": {
-   "x": 4080,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02b Subtitles menu",
-   "is_interactive": true
-  },
-  "PlayerAudio.dc.html": {
-   "x": 5440,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02c Audio menu · Audio track, Sound (equalizer, volume, sync), Auto volume, Sound output",
-   "is_interactive": true
-  },
-  "PlayerSettings.dc.html": {
-   "x": 6800,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02d Picture and more options",
-   "is_interactive": true
-  },
-  "PlayerInfo.dc.html": {
-   "x": 8160,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02e Download & sharing panel",
-   "is_interactive": true
-  },
-  "PlayerFull.dc.html": {
-   "x": 9520,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02f Fullscreen",
-   "is_interactive": true
-  },
-  "PlayerMac.dc.html": {
-   "x": 10880,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02 Player · macOS",
-   "is_interactive": true
-  },
-  "MainDark.dc.html": {
+  "rowD": {
+   "kind": "title1",
+   "maxW": 32600,
+   "text": "DARK — P2P Stream Play desktop · Phase 1 (Draft 2)",
    "x": 0,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "01 My videos · dark",
-   "is_interactive": true
+   "y": 940
   },
-  "MainDropDark.dc.html": {
-   "x": 1360,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "01b Drop a file · dark",
-   "is_interactive": true
-  },
-  "PlayerDark.dc.html": {
-   "x": 2720,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02 Player · dark",
-   "is_interactive": true
-  },
-  "PlayerSubsDark.dc.html": {
-   "x": 4080,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02b Subtitles menu · dark",
-   "is_interactive": true
-  },
-  "PlayerAudioDark.dc.html": {
-   "x": 5440,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02c Audio menu · dark",
-   "is_interactive": true
-  },
-  "PlayerSettingsDark.dc.html": {
-   "x": 6800,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02d Picture and more options · dark",
-   "is_interactive": true
-  },
-  "PlayerInfoDark.dc.html": {
-   "x": 8160,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02e Download & sharing panel · dark",
-   "is_interactive": true
-  },
-  "MainMacDark.dc.html": {
-   "x": 9520,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "01 My videos · macOS · dark",
-   "is_interactive": true
-  },
-  "WindowBar.dc.html": {
+  "rowIcon": {
+   "kind": "title1",
+   "maxW": 2640,
+   "text": "06 New app icon — TORRENT-MEDIA-STREAM-PLAY",
    "x": 0,
-   "y": 7200,
-   "w": 1280,
-   "h": 40,
-   "title": "Component · window title bar (Windows / macOS)"
+   "y": 9840
   },
-  "PlayerCast.dc.html": {
-   "x": 12240,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02g Cast to TV · pick a TV",
-   "is_interactive": true
-  },
-  "PlayerCasting.dc.html": {
-   "x": 13600,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02h Playing on the TV (this computer is the remote)",
-   "is_interactive": true
-  },
-  "PlayerCastDark.dc.html": {
-   "x": 10880,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02g Cast to TV · dark",
-   "is_interactive": true
-  },
-  "PlayerCastingDark.dc.html": {
-   "x": 12240,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02h Playing on the TV · dark",
-   "is_interactive": true
-  },
-  "Tray.dc.html": {
+  "rowL": {
+   "kind": "title1",
+   "maxW": 32600,
+   "text": "LIGHT — P2P Stream Play desktop · Phase 1 (Draft 2)",
    "x": 0,
-   "y": 2400,
-   "w": 960,
-   "h": 800,
-   "title": "03 System tray · left-click = summary panel",
-   "is_interactive": true
+   "y": -260
   },
-  "TrayMenu.dc.html": {
-   "x": 1040,
-   "y": 2400,
-   "w": 960,
-   "h": 800,
-   "title": "03b Right-click = native OS menu",
-   "is_interactive": true
-  },
-  "TrayToast.dc.html": {
-   "x": 2080,
-   "y": 2400,
-   "w": 960,
-   "h": 800,
-   "title": "03c First time the window is closed",
-   "is_interactive": true
-  },
-  "TrayMac.dc.html": {
-   "x": 3120,
-   "y": 2400,
-   "w": 960,
-   "h": 800,
-   "title": "03 macOS · top menu bar",
-   "is_interactive": true
-  },
-  "TrayDark.dc.html": {
+  "rowLang": {
+   "kind": "title1",
+   "maxW": 5360,
+   "text": "Languages — English · ไทย · 日本語 · 한국어 · 简体中文 · Tiếng Việt · Bahasa Indonesia",
    "x": 0,
-   "y": 3600,
-   "w": 960,
-   "h": 800,
-   "title": "03 System tray · dark",
-   "is_interactive": true
+   "y": 7380
   },
-  "TrayMenuDark.dc.html": {
-   "x": 1040,
-   "y": 3600,
-   "w": 960,
-   "h": 800,
-   "title": "03b Right-click menu · dark",
-   "is_interactive": true
-  },
-  "TrayToastDark.dc.html": {
-   "x": 2080,
-   "y": 3600,
-   "w": 960,
-   "h": 800,
-   "title": "03c Window closed · dark",
-   "is_interactive": true
-  },
-  "TrayMacDark.dc.html": {
-   "x": 3120,
-   "y": 3600,
-   "w": 960,
-   "h": 800,
-   "title": "03 macOS · dark",
-   "is_interactive": true
-  },
-  "AppMenu.dc.html": {
+  "rowMD": {
+   "kind": "title1",
+   "maxW": 4000,
+   "text": "DARK — App menu",
    "x": 0,
-   "y": 4800,
-   "w": 1280,
-   "h": 800,
-   "title": "04 App menu · Playback",
-   "is_interactive": true
+   "y": 5740
   },
-  "AppMenuFile.dc.html": {
-   "x": 1360,
-   "y": 4800,
-   "w": 1280,
-   "h": 800,
-   "title": "04b File menu (recent videos)",
-   "is_interactive": true
-  },
-  "AppMenuSubs.dc.html": {
-   "x": 2720,
-   "y": 4800,
-   "w": 1280,
-   "h": 800,
-   "title": "04c Subtitles menu",
-   "is_interactive": true
-  },
-  "AppMenuVideo.dc.html": {
-   "x": 4080,
-   "y": 4800,
-   "w": 1280,
-   "h": 800,
-   "title": "04d Video menu",
-   "is_interactive": true
-  },
-  "AppMenuTools.dc.html": {
-   "x": 5440,
-   "y": 4800,
-   "w": 1280,
-   "h": 800,
-   "title": "04e Tools menu",
-   "is_interactive": true
-  },
-  "AppMenuDark.dc.html": {
+  "rowML": {
+   "kind": "title1",
+   "maxW": 6720,
+   "text": "LIGHT — App menu (VLC style) · every item has an icon + shortcut",
    "x": 0,
-   "y": 6000,
-   "w": 1280,
-   "h": 800,
-   "title": "04f Audio menu · dark",
-   "is_interactive": true
+   "y": 4540
   },
-  "AppMenuViewDark.dc.html": {
-   "x": 1360,
-   "y": 6000,
-   "w": 1280,
-   "h": 800,
-   "title": "04g View menu · dark",
-   "is_interactive": true
-  },
-  "AppMenuHelpDark.dc.html": {
-   "x": 2720,
-   "y": 6000,
-   "w": 1280,
-   "h": 800,
-   "title": "04h Help menu · dark",
-   "is_interactive": true
-  },
-  "MainTh.dc.html": {
+  "rowTD": {
+   "kind": "title1",
+   "maxW": 4080,
+   "text": "DARK — System tray",
    "x": 0,
-   "y": 7640,
-   "w": 1280,
-   "h": 800,
-   "title": "05a Thai",
-   "is_interactive": true
+   "y": 3340
   },
-  "MainJa.dc.html": {
-   "x": 1360,
-   "y": 7640,
-   "w": 1280,
-   "h": 800,
-   "title": "05b 日本語",
-   "is_interactive": true
-  },
-  "MainKoDark.dc.html": {
-   "x": 2720,
-   "y": 7640,
-   "w": 1280,
-   "h": 800,
-   "title": "05c 한국어 · dark",
-   "is_interactive": true
-  },
-  "MainZh.dc.html": {
-   "x": 4080,
-   "y": 7640,
-   "w": 1280,
-   "h": 800,
-   "title": "05d 简体中文",
-   "is_interactive": true
-  },
-  "MainViDark.dc.html": {
+  "rowTL": {
+   "kind": "title1",
+   "maxW": 4080,
+   "text": "LIGHT — System tray (runs in the background, keeps sharing)",
    "x": 0,
-   "y": 8680,
-   "w": 1280,
-   "h": 800,
-   "title": "05e Tiếng Việt · dark",
-   "is_interactive": true
+   "y": 2140
   },
-  "MainId.dc.html": {
-   "x": 1360,
-   "y": 8680,
-   "w": 1280,
-   "h": 800,
-   "title": "05f Bahasa Indonesia",
-   "is_interactive": true
+  "tray": {
+   "fill": "blue",
+   "size": "m",
+   "text": "System tray — why we need it\n\n• P2P only helps other peers while the app is running → closing the window minimizes to the tray and keeps sharing (like Dropbox / OneDrive) · to really exit, choose \"Quit P2P Stream Play\"\n• Left-click: summary panel — status, speeds, the video downloading (Resume), videos being shared, pause sharing\n• Right-click: the native OS menu with icons (Qt can put icons in a QMenu) — open app, resume, recent videos ›, open a new video, magnet from clipboard, sharing ✓, pause sharing ›, upload/download speed limits ›, cast to TV ›, folder, statistics, settings, start with the computer ✓, notifications ✓, help, updates, quit\n• The left-click panel has 4 shortcut buttons: open video · folder · cast to TV · statistics\n• Dot on the icon: green = sharing · orange = paused\n• The first time the window is closed, a one-off notification shows\n• macOS: the icon lives in the top menu bar and the panel drops down",
+   "w": 460,
+   "x": -560,
+   "y": 2400
   },
-  "MainLangPicker.dc.html": {
-   "x": 2720,
-   "y": 8680,
-   "w": 1280,
-   "h": 800,
-   "title": "05g Language picker (🌐 in the sidebar)",
-   "is_interactive": true
+  "phonesNote": {
+   "x": 39520,
+   "y": -560,
+   "w": 900,
+   "size": "m",
+   "fill": "blue",
+   "text": "07 Phones (TMSP Deck): the PC side of the mobile app\n\n• Sidebar → Phones (3 / 5 online). A full page like Peers: Back, search, All / Online / Offline, Pair a phone\n• Each phone: model · OS, what it does now, connection (Same Wi-Fi / Direct / Relay + ms), TMSP Deck build, role\n• Roles are set only here. Viewer → Remote asks first (07d); Remote → Viewer is instant and cuts its controls\n• Pair: a QR that changes every 5 min, or a one-use link (5 min). The PC asks before a phone joins; both show the same three words. New phones are Viewers\n• Unpair stops the phone at once and deletes its watch positions here\n• Mobile side: TMSP Deck canvas 07d/07e (a Viewer sees only its own phone)"
   },
-  "AppMenuLang.dc.html": {
-   "x": 4080,
-   "y": 8680,
-   "w": 1280,
-   "h": 800,
-   "title": "05h View › Language menu",
-   "is_interactive": true
-  },
-  "Icons.dc.html": {
-   "x": 0,
-   "y": 10100,
-   "w": 1280,
-   "h": 920,
-   "title": "06 New app icon · 6 concepts (click to pick)",
-   "is_interactive": true
-  },
-  "IconsDark.dc.html": {
-   "x": 1360,
-   "y": 10100,
-   "w": 1280,
-   "h": 920,
-   "title": "06 New app icon · dark",
-   "is_interactive": true
-  },
-  "IconsMix.dc.html": {
-   "x": 0,
-   "y": 11300,
-   "w": 1280,
-   "h": 920,
-   "title": "06b Hybrids · Orbit × Hex Mesh (click to pick)",
-   "is_interactive": true
-  },
-  "IconsMixDark.dc.html": {
-   "x": 1360,
-   "y": 11300,
-   "w": 1280,
-   "h": 920,
-   "title": "06b Hybrids · dark",
-   "is_interactive": true
-  },
-  "IconsMesh.dc.html": {
-   "x": 0,
-   "y": 12500,
-   "w": 1280,
-   "h": 920,
-   "title": "06c Hex Orbit · mesh around the play button (click to pick)",
-   "is_interactive": true
-  },
-  "IconsMeshDark.dc.html": {
-   "x": 1360,
-   "y": 12500,
-   "w": 1280,
-   "h": 920,
-   "title": "06c Hex Orbit mesh · dark",
-   "is_interactive": true
-  },
-  "IconsPlay.dc.html": {
-   "x": 0,
-   "y": 13700,
-   "w": 1280,
-   "h": 920,
-   "title": "06d Orbit Mesh · the centre dot becomes a play button (click to pick)",
-   "is_interactive": true
-  },
-  "IconsPlayDark.dc.html": {
-   "x": 1360,
-   "y": 13700,
-   "w": 1280,
-   "h": 920,
-   "title": "06d Orbit Mesh play · dark",
-   "is_interactive": true
-  },
-  "PlayerCastPin.dc.html": {
-   "x": 14960,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02i AirPlay · type the code the TV shows (first time only)",
-   "is_interactive": true
-  },
-  "PlayerCastPinDark.dc.html": {
-   "x": 13600,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02i AirPlay pairing code · dark",
-   "is_interactive": true
-  },
-  "PlayerEpisodes.dc.html": {
-   "x": 16320,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02j Episodes · a torrent with several videos (series, course)",
-   "is_interactive": true
-  },
-  "PlayerUpNext.dc.html": {
-   "x": 17680,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02k Up next · an episode ended, the next one plays",
-   "is_interactive": true
-  },
-  "PlayerEpisodesDark.dc.html": {
-   "x": 14960,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02j Episodes · dark",
-   "is_interactive": true
-  },
-  "PlayerUpNextDark.dc.html": {
-   "x": 16320,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02k Up next · dark",
-   "is_interactive": true
-  },
-  "MainStorage.dc.html": {
-   "x": 19040,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "01c Storage · drive, folder and space limit",
-   "is_interactive": true
-  },
-  "MainStorageDark.dc.html": {
-   "x": 19040,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "01c Storage · dark",
-   "is_interactive": true
-  },
-  "MainUpdate.dc.html": {
-   "x": 20400,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "01d Updates · a new version is available",
-   "is_interactive": true
-  },
-  "MainUpdateDark.dc.html": {
-   "x": 20400,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "01d Updates · ready to install (dark)",
-   "is_interactive": true
-  },
-  "MainWhatsNew.dc.html": {
-   "x": 21760,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "01e What’s new after an update",
-   "is_interactive": true
-  },
-  "MainWhatsNewDark.dc.html": {
-   "x": 21760,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "01e What’s new after an update (dark)",
-   "is_interactive": true
-  },
-  "PlayerSidebar.dc.html": {
-   "x": 23120,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02l Player with the library sidebar (B) · DTS:X sound",
-   "is_interactive": true
-  },
-  "PlayerSidebarDark.dc.html": {
-   "x": 23120,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02l Player with the sidebar · dark",
-   "is_interactive": true
-  },
-  "MainAbout.dc.html": {
-   "x": 24480,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "01f About · the team (sidebar footer or tray menu)",
-   "is_interactive": true
-  },
-  "MainAboutDark.dc.html": {
-   "x": 24480,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "01f About · dark",
-   "is_interactive": true
-  },
-  "PlayerVideoInfo.dc.html": {
-   "x": 25840,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02m Player with Video info (V) · 4K HDR10 · HDR output on (HUD)",
-   "is_interactive": true
-  },
-  "PlayerVideoInfoDark.dc.html": {
-   "x": 25840,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02m Video info · Dolby Vision · tone-mapped (HDR output off) · dark",
-   "is_interactive": true
-  },
-  "PlayerVideoInfoRtx.dc.html": {
-   "x": 25840,
-   "y": 2400,
-   "w": 1280,
-   "h": 800,
-   "title": "02n Video info · RTX Video Super Resolution + RTX Video HDR (1080p SDR) · dark",
-   "is_interactive": true
-  },
-  "PlayerPicture.dc.html": {
-   "x": 27240,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02o Picture menu · picture size tiles (Z) · crop black bars · upscaling · HDR and RTX · dark",
-   "is_interactive": true
-  },
-  "PlayerMusic.dc.html": {
-   "x": 28600,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02p Music · a file with no picture shows its sound (Spectrum, Waveform, Sine wave, Ring, Terrain) · album tracks",
-   "is_interactive": true
-  },
-  "PlayerMusicDark.dc.html": {
-   "x": 28600,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02p Music · Terrain · Tracks list · dark",
-   "is_interactive": true
-  },
-  "PlayerEffects.dc.html": {
-   "x": 29960,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02q Adjust picture · from the Picture quality menu: brightness, contrast, saturation, gamma, hue",
-   "is_interactive": true
-  },
-  "PlayerEffectsDark.dc.html": {
-   "x": 29960,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "02q Sound effects · Equalizer… in the Audio menu (Ctrl+E): 10 bands and presets · dark",
-   "is_interactive": true
-  },
-  "PlayerPip.dc.html": {
-   "x": 31320,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "02r Picture in picture (Ctrl+P)",
-   "is_interactive": true
-  },
-  "PlayerFullInfo.dc.html": {
-   "x": 25840,
-   "y": 3600,
-   "w": 1280,
-   "h": 800,
-   "title": "02o Fullscreen with Video info: the panel starts below the title bar",
-   "is_interactive": true
-  },
-  "PeersList.dc.html": {
-   "x": 32680,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "01g Peers page · list (Online card / details → Peers)",
-   "is_interactive": true
-  },
-  "Peers.dc.html": {
-   "x": 31320,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "01h Peers page · graph in 3D (turn, or 2D) · dark in both themes",
-   "is_interactive": true
-  },
-  "PeersTrackers.dc.html": {
-   "x": 34040,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "01i Peers page · trackers (T): state, peers given, scrape, next ask; passkeys hidden",
-   "is_interactive": true
-  },
-  "PeersEmpty.dc.html": {
-   "x": 32680,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "01j Peers page · nobody yet: rings go out from you, the words under you, a way to the trackers",
-   "is_interactive": true
-  },
-  "PeersWorld.dc.html": {
-   "x": 34040,
-   "y": 1200,
-   "w": 1280,
-   "h": 800,
-   "title": "01k Peers page · world map (W): countries by peers, a curved line from you to each peer",
-   "is_interactive": true
-  },
-  "MainReach.dc.html": {
-   "x": 35400,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "01g Online card · others can't connect to you (CGNAT) · why and what to do",
-   "is_interactive": true
-  },
-  "MainPausedDark.dc.html": {
-   "x": 36760,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "01g Online card · everything paused (round play button, amber frame) · dark",
-   "is_interactive": true
-  },
-  "MainAddDark.dc.html": {
-   "x": 38160,
-   "y": 0,
-   "w": 1280,
-   "h": 800,
-   "title": "01h Add a video · the + by My library slides a panel open (magnet field, Open .torrent) · dark",
-   "is_interactive": true
+  "liveNote": {
+   "x": 43600,
+   "y": -560,
+   "w": 900,
+   "size": "m",
+   "fill": "blue",
+   "text": "08 Go live (TMSP Deck Live room): the PC hosts, phones watch together\n\n• Sidebar → Go live. Pick a video from this PC (or camera only), name the room, choose who can watch\n• One clock for the room: play / pause / seek here and every phone follows (WebRTC, ~0.4 s)\n• Stage = 4 seats with camera and voice, straight to this PC (you are seat 1). Everyone else watches through the broadcast relay: the PC sends once (about 6 Mb/s) whatever the audience size\n• Raised hands come to the host: Bring up takes a free seat; a full stage asks you to move someone down first\n• The film is lowered while someone on stage talks · chat and hearts are not kept after the room\n• Mobile side: TMSP Deck canvas 06a / 06b (audience, on stage)"
   }
  },
  "order": [
@@ -796,160 +1077,28 @@
   "PeersEmpty.dc.html",
   "MainReach.dc.html",
   "MainPausedDark.dc.html",
-  "MainAddDark.dc.html"
+  "MainAddDark.dc.html",
+  "MainStorage.dc.html",
+  "MainStorageDark.dc.html",
+  "MainUpdate.dc.html",
+  "MainUpdateDark.dc.html",
+  "MainWhatsNew.dc.html",
+  "MainWhatsNewDark.dc.html",
+  "Phones.dc.html",
+  "PhonesDark.dc.html",
+  "PhonesPair.dc.html",
+  "PhonesAskDark.dc.html",
+  "PhonesRemote.dc.html",
+  "PhonesRemoteDark.dc.html",
+  "LiveConsole.dc.html",
+  "LiveConsoleDark.dc.html",
+  "LiveOnAir.dc.html",
+  "LiveOnAirDark.dc.html",
+  "LiveEnd.dc.html",
+  "LiveEndedDark.dc.html",
+  "MainLive.dc.html",
+  "MainLiveDark.dc.html"
  ],
- "notes": {
-  "rowL": {
-   "x": 0,
-   "y": -260,
-   "text": "LIGHT — P2P Stream Play desktop · Phase 1 (Draft 2)",
-   "kind": "title1",
-   "maxW": 32600
-  },
-  "rowD": {
-   "x": 0,
-   "y": 940,
-   "text": "DARK — P2P Stream Play desktop · Phase 1 (Draft 2)",
-   "kind": "title1",
-   "maxW": 32600
-  },
-  "rowC": {
-   "x": 0,
-   "y": 6940,
-   "text": "Components",
-   "kind": "title1",
-   "maxW": 1280
-  },
-  "assume": {
-   "x": -560,
-   "y": 0,
-   "w": 460,
-   "size": "m",
-   "fill": "blue",
-   "text": "Draft 2 — assumptions\n\n• A desktop program (Windows + macOS) in a 1280×800 window · the title bar follows the OS (see 02 macOS)\n• Home = the library of videos on this computer. Cards show a clear status: downloading / ready / sharing / paused\n• Open a new video = one field: paste a magnet link, or drop a .torrent file anywhere in the window\n• The player gives the video as much room as possible; download details move to a side panel (click the \"xx% downloaded\" chip)\n• VLC-style controls: volume/mute (boost to 200%), speed, subtitles (pick a track, add .srt, size, delay), audio track, aspect ratio, snapshot, A–B loop, picture-in-picture, fullscreen\n• Cast to TV: the TV pulls the video from the app over Wi-Fi itself — Chromecast / DLNA smart TV / AirPlay · this computer becomes the remote · if no TV is found, fall back to the OS's screen mirroring\n• Video titles and numbers are placeholders"
-  },
-  "play": {
-   "x": -560,
-   "y": 1200,
-   "w": 460,
-   "size": "m",
-   "fill": "green",
-   "text": "Play — what works\n\n• 01: type a malformed magnet → a warning shows · \"Open .torrent\" or dragging a file in → drop screen · a video card / \"Resume\" → player\n• 02: play/pause, ±10 s, scrub the seek bar, volume + mute, speed, subtitles/audio/picture menus (settings really change and show on the sample subtitle), download panel, fullscreen, cast to TV (pick a TV → the screen becomes a remote, you can stop casting)\n• Scrub to a part that hasn't downloaded yet → \"Downloading this part first…\" and that part downloads first (= deadlines in the Streamer)\n• 03: click the P2P icon in the tray to open/close the panel · right-click the icon → menu · pause sharing / speed limits / start with the computer are clickable · \"Resume\" goes to the player\n\nStill static: next video, picture-in-picture, snapshot, A–B, settings, share a video (publish)"
-  },
-  "keys": {
-   "x": -560,
-   "y": 7200,
-   "w": 460,
-   "size": "m",
-   "fill": "purple",
-   "text": "Shortcuts (same as VLC, so they feel familiar)\n\nSpace play/pause · ← → ±10 s · ↑ ↓ volume · M mute\nF fullscreen · Esc exit · S subtitles · B show/hide the sidebar\n[ ] slower/faster · Shift+S snapshot · L A–B loop · N next video · P picture-in-picture · C cast to TV"
-  },
-  "rowTL": {
-   "x": 0,
-   "y": 2140,
-   "text": "LIGHT — System tray (runs in the background, keeps sharing)",
-   "kind": "title1",
-   "maxW": 4080
-  },
-  "rowTD": {
-   "x": 0,
-   "y": 3340,
-   "text": "DARK — System tray",
-   "kind": "title1",
-   "maxW": 4080
-  },
-  "tray": {
-   "x": -560,
-   "y": 2400,
-   "w": 460,
-   "size": "m",
-   "fill": "blue",
-   "text": "System tray — why we need it\n\n• P2P only helps other peers while the app is running → closing the window minimizes to the tray and keeps sharing (like Dropbox / OneDrive) · to really exit, choose \"Quit P2P Stream Play\"\n• Left-click: summary panel — status, speeds, the video downloading (Resume), videos being shared, pause sharing\n• Right-click: the native OS menu with icons (Qt can put icons in a QMenu) — open app, resume, recent videos ›, open a new video, magnet from clipboard, sharing ✓, pause sharing ›, upload/download speed limits ›, cast to TV ›, folder, statistics, settings, start with the computer ✓, notifications ✓, help, updates, quit\n• The left-click panel has 4 shortcut buttons: open video · folder · cast to TV · statistics\n• Dot on the icon: green = sharing · orange = paused\n• The first time the window is closed, a one-off notification shows\n• macOS: the icon lives in the top menu bar and the panel drops down"
-  },
-  "rowML": {
-   "x": 0,
-   "y": 4540,
-   "text": "LIGHT — App menu (VLC style) · every item has an icon + shortcut",
-   "kind": "title1",
-   "maxW": 6720
-  },
-  "rowMD": {
-   "x": 0,
-   "y": 5740,
-   "text": "DARK — App menu",
-   "kind": "title1",
-   "maxW": 4000
-  },
-  "menus": {
-   "x": -560,
-   "y": 4800,
-   "w": 460,
-   "size": "m",
-   "fill": "blue",
-   "text": "App menu — Draft 2.3\n\n• Windows: the menu sits in the title bar (like VS Code), so it takes no extra space · macOS: the same menus move to the system menu bar at the top (Qt does this)\n• 8 menus: File · Playback · Audio · Subtitles · Video · Tools · View · Help — every item has an icon from one line-icon set + a shortcut\n• ✓ = toggle · › = has a submenu (speed, audio/subtitle track, aspect ratio, zoom, rotate, theme, language, speed limits…)\n• Play: click/hover a menu name at the top to switch menus · hover an item with › to open its submenu · ✓ items toggle"
-  },
-  "rowLang": {
-   "x": 0,
-   "y": 7380,
-   "text": "Languages — English · ไทย · 日本語 · 한국어 · 简体中文 · Tiếng Việt · Bahasa Indonesia",
-   "kind": "title1",
-   "maxW": 5360
-  },
-  "langNote": {
-   "x": -560,
-   "y": 7640,
-   "w": 460,
-   "size": "m",
-   "fill": "yellow",
-   "text": "Languages (Draft 2.5)\n\n• Two ways to switch language: the 🌐 button next to \"Settings\" in the sidebar, or View › Language\n• Each language is listed in its own script, so people find theirs even if they can't read the current one\n• Fonts per language: Noto Sans Thai / JP / KR / SC · other languages use Inter\n• Thai uses a fixed menu width; other languages size to their text (English/Vietnamese run longer, so check nothing overflows)\n• Real app: Qt Linguist (.ts → .qm), one file per language · defaults to the system language (QLocale) · remembers the user's choice\n• Video titles come from the publisher and are not translated · these boards translate only the main screen + menu bar · translations are drafts and need a native speaker's review"
-  },
-  "rowIcon": {
-   "x": 0,
-   "y": 9840,
-   "text": "06 New app icon — TORRENT-MEDIA-STREAM-PLAY",
-   "kind": "title1",
-   "maxW": 2640
-  },
-  "iconAssume": {
-   "x": -560,
-   "y": 10100,
-   "w": 460,
-   "size": "m",
-   "fill": "blue",
-   "text": "New icon — assumptions\n\n• The app changed from P2P Edu into a general media player called TORRENT-MEDIA-STREAM-PLAY, so the icon no longer needs to suggest a classroom; it stresses \"watch now + share over P2P\"\n• Every concept is drawn on a 64 grid using only gradients and opacity (no filters), because Qt must render it the same way when making the .ico file\n• Must be readable at 16 px (title bar / tray) and 24 px (taskbar)\n• E Hex Mesh is a hexagon, not a rounded square · any shape works on Windows, but on macOS it will look odd next to other apps"
-  },
-  "iconPlay": {
-   "x": -560,
-   "y": 10800,
-   "w": 460,
-   "size": "m",
-   "fill": "green",
-   "text": "Play — what works\n\n• Click any card → the title bar, the in-app sidebar header and the taskbar / tray below switch to that icon\n• The \"Selected\" chip at the top right shows which one is picked"
-  },
-  "iconMix": {
-   "x": -560,
-   "y": 11300,
-   "w": 460,
-   "size": "m",
-   "fill": "green",
-   "text": "06b Hybrids B × E\n\n• G Hex Orbit: the hexagon of E + the ring of pieces of B · clearest at 16 px\n• H Orbit Mesh: the rounded tile of B (fits Windows/macOS) + the peer ▶ of E\n• I Hex Pieces: the hexagon rim is a download bar, 9/12 pieces · prettiest at large sizes but crowded at 16 px\n• Click a card to preview it on the title bar/taskbar · the original B and E sit alongside for comparison"
-  },
-  "iconMesh": {
-   "x": -560,
-   "y": 12500,
-   "w": 460,
-   "size": "m",
-   "fill": "green",
-   "text": "06c Follows G Hex Orbit: the ring becomes a mesh around the play button\n\n• J/K: peers at the corners, lines parallel to the hexagon edges → two layers, looks dense\n• L/M: peer ring rotated 30° + spokes into ▶ → more open, tells the P2P story clearly\n• At 16 px the mesh detail blurs together in every concept → an .ico can hold a separate image per size: use the full design from 32 px up and a simple one (hexagon + ▶) at 16–24 px"
-  },
-  "iconPlayHub": {
-   "x": -560,
-   "y": 13700,
-   "w": 460,
-   "size": "m",
-   "fill": "green",
-   "text": "06d Follows H Orbit Mesh: the cyan centre dot becomes a play button\n\n• N Play hub: a glowing cyan ▶ replaces the dot; inner lines removed\n• O: adds lines from the peers to the corners of ▶\n• P Big play: both the mesh and ▶ get bigger → clearest at 16 px\n• No concept needs a separate 16 px image any more, because the cyan ▶ is what reads best"
-  }
- },
- "designSystems": []
+ "pages": [],
+ "title": "P2P Stream Play — App Interface (Phase 1)"
 }
