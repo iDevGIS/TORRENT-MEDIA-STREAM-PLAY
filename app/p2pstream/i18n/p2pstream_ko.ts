@@ -2608,255 +2608,260 @@
         <translation>내 보관함</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="135" />
+        <location filename="../qml/Sidebar.qml" line="133" />
         <source>All videos</source>
         <translation>모든 동영상</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="136" />
+        <location filename="../qml/Sidebar.qml" line="134" />
         <source>Downloading</source>
         <translation>다운로드 중</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="137" />
+        <location filename="../qml/Sidebar.qml" line="135" />
         <source>Sharing</source>
         <translation>공유 중</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="138" />
+        <location filename="../qml/Sidebar.qml" line="136" />
         <source>Watched</source>
         <translation>시청 완료</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="143" />
+        <location filename="../qml/Sidebar.qml" line="141" />
         <source>Phones</source>
         <translation>휴대폰</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="159" />
-        <location filename="../qml/Sidebar.qml" line="247" />
-        <location filename="../qml/Sidebar.qml" line="289" />
+        <location filename="../qml/Sidebar.qml" line="157" />
+        <location filename="../qml/Sidebar.qml" line="246" />
+        <location filename="../qml/Sidebar.qml" line="288" />
         <source>Pair a phone</source>
         <translation>휴대폰 페어링</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="159" />
+        <location filename="../qml/Sidebar.qml" line="157" />
         <source>See the phones</source>
         <translation>휴대폰 보기</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="307" />
+        <location filename="../qml/Sidebar.qml" line="306" />
         <source>%1 phones watching</source>
         <translation>휴대폰 %1대 시청 중</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="276" />
+        <location filename="../qml/Sidebar.qml" line="275" />
         <source>Watch this PC's videos on it</source>
         <translation>이 PC의 동영상을 휴대폰으로 보기</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="322" />
+        <location filename="../qml/Sidebar.qml" line="321" />
         <source>Publish</source>
         <translation>게시</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="323" />
+        <location filename="../qml/Sidebar.qml" line="322" />
         <source>Share a video</source>
         <translation>동영상 공유</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="323" />
+        <location filename="../qml/Sidebar.qml" line="322" />
         <source>Soon</source>
         <translation>곧 제공</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="351" />
+        <location filename="../qml/Sidebar.qml" line="350" />
         <source>Restart to update</source>
         <translation>다시 시작하여 업데이트</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="351" />
+        <location filename="../qml/Sidebar.qml" line="350" />
         <source>Update available</source>
         <translation>업데이트 있음</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="358" />
+        <location filename="../qml/Sidebar.qml" line="357" />
         <source>Downloading %1%</source>
         <translation>다운로드 중 %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="359" />
-        <location filename="../qml/Sidebar.qml" line="718" />
+        <location filename="../qml/Sidebar.qml" line="358" />
+        <location filename="../qml/Sidebar.qml" line="719" />
         <source>Version %1</source>
         <translation>버전 %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="406" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>Storage</source>
         <translation>저장 공간</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="410" />
+        <location filename="../qml/Sidebar.qml" line="411" />
         <source>%1 of %2</source>
         <translation>%2 중 %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="426" />
+        <location filename="../qml/Sidebar.qml" line="427" />
         <source>Limit reached · downloads paused</source>
         <translation>제한 도달 · 다운로드 일시 중지</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="427" />
-        <location filename="../qml/Sidebar.qml" line="583" />
-        <location filename="../qml/Sidebar.qml" line="591" />
+        <location filename="../qml/Sidebar.qml" line="428" />
+        <location filename="../qml/Sidebar.qml" line="584" />
+        <location filename="../qml/Sidebar.qml" line="592" />
         <source>No limit</source>
         <translation>제한 없음</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="428" />
+        <location filename="../qml/Sidebar.qml" line="429" />
         <source>%1 free on %2</source>
         <translation>%2에 %1 남음</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="512" />
+        <location filename="../qml/Sidebar.qml" line="513" />
         <source>Resume sharing</source>
         <translation>공유 재개</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="512" />
+        <location filename="../qml/Sidebar.qml" line="513" />
         <source>Pause sharing</source>
         <translation>공유 일시 정지</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="526" />
+        <location filename="../qml/Sidebar.qml" line="527" />
         <source>See the peers</source>
         <translation>피어 보기</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="501" />
+        <location filename="../qml/Sidebar.qml" line="502" />
         <source>Speed limits</source>
         <translation>속도 제한</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="108" />
+        <location filename="../qml/Sidebar.qml" line="106" />
         <source>Add a video</source>
         <translation>동영상 추가</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="240" />
+        <location filename="../qml/Sidebar.qml" line="239" />
         <source>online</source>
         <translation>온라인</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="476" />
+        <location filename="../qml/Sidebar.qml" line="381" />
+        <source>This PC</source>
+        <translation>이 PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="477" />
         <source>Sharing paused</source>
         <translation>공유 일시 정지됨</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="476" />
+        <location filename="../qml/Sidebar.qml" line="477" />
         <source>Online</source>
         <translation>온라인</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="485" />
+        <location filename="../qml/Sidebar.qml" line="486" />
         <source>Downloads too</source>
         <translation>다운로드도</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="549" />
+        <location filename="../qml/Sidebar.qml" line="550" />
         <source>%n peer(s)</source>
         <translation><numerusform>피어 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="557" />
+        <location filename="../qml/Sidebar.qml" line="558" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 보내는 중 · %2 받는 중</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="591" />
+        <location filename="../qml/Sidebar.qml" line="592" />
         <source>Off</source>
         <translation>끄기</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="614" />
-        <location filename="../qml/Sidebar.qml" line="634" />
+        <location filename="../qml/Sidebar.qml" line="615" />
+        <location filename="../qml/Sidebar.qml" line="635" />
         <source>Others can't connect to you</source>
         <translation>다른 사람이 나에게 연결할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="643" />
+        <location filename="../qml/Sidebar.qml" line="644" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>인터넷 제공업체가 하나의 주소를 여러 가정이 함께 쓰게 하고 있어서(CGNAT) 인터넷의 다른 컴퓨터가 나에게 먼저 연결할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="645" />
+        <location filename="../qml/Sidebar.qml" line="646" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>라우터가 앱을 위한 포트를 열지 않아서 인터넷의 다른 컴퓨터가 나에게 먼저 연결할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="646" />
+        <location filename="../qml/Sidebar.qml" line="647" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>나와 인터넷 사이의 무언가(방화벽이나 내 라우터 앞의 다른 라우터)가 나에게 오는 연결을 막고 있습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="649" />
+        <location filename="../qml/Sidebar.qml" line="650" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>동영상은 계속 받아지지만, 내가 직접 연결한 피어와만 공유합니다. 그 피어들이 이미 동영상을 모두 가지고 있으면 아무것도 올라가지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="656" />
+        <location filename="../qml/Sidebar.qml" line="657" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>해결하려면 인터넷 제공업체에 공인 IP 주소를 요청하세요. 라우터가 허용하면 IPv6 피어는 계속 나에게 연결할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="658" />
+        <location filename="../qml/Sidebar.qml" line="659" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>해결하려면 라우터 설정에서 UPnP를 켜거나, 포트 %1(TCP와 UDP)을 이 컴퓨터로 포워딩하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="659" />
+        <location filename="../qml/Sidebar.qml" line="660" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>해결하려면 방화벽에서 앱을 허용하거나, 포트 %1(TCP와 UDP)을 이 컴퓨터로 포워딩하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="664" />
+        <location filename="../qml/Sidebar.qml" line="665" />
         <source>Got it</source>
         <translation>확인</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="583" />
-        <location filename="../qml/Sidebar.qml" line="591" />
+        <location filename="../qml/Sidebar.qml" line="584" />
+        <location filename="../qml/Sidebar.qml" line="592" />
         <source>Limit</source>
         <translation>제한</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="681" />
+        <location filename="../qml/Sidebar.qml" line="682" />
         <source>Dark</source>
         <translation>어둡게</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="681" />
+        <location filename="../qml/Sidebar.qml" line="682" />
         <source>Light</source>
         <translation>밝게</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="681" />
+        <location filename="../qml/Sidebar.qml" line="682" />
         <source>Match system</source>
         <translation>시스템 설정</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="689" />
+        <location filename="../qml/Sidebar.qml" line="690" />
         <source>Language</source>
         <translation>언어</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="718" />
         <location filename="../qml/Sidebar.qml" line="719" />
+        <location filename="../qml/Sidebar.qml" line="720" />
         <source>Updates</source>
         <translation>업데이트</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="725" />
+        <location filename="../qml/Sidebar.qml" line="726" />
         <source>About</source>
         <translation>정보</translation>
     </message>

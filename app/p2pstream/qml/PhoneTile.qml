@@ -1,6 +1,7 @@
 import QtQuick
 
-// A phone's tile on the Phones page: iPhone/iPad in the accent tint, Android in green, with an online dot.
+// A phone's tile on the Phones page: iPhone/iPad in the accent tint (an iPhone outline), Android in green (the robot),
+// with an online dot.
 Rectangle {
     id: tile
     property var phone: null
@@ -12,8 +13,8 @@ Rectangle {
     color: apple ? Theme.accentSoft : Theme.greenSoft
     Icon {
         anchors.centerIn: parent
-        name: tile.tablet ? "tablet" : "phone"
-        size: tile.size / 2
+        name: tile.tablet ? "tablet" : tile.apple ? "iphone" : tile.phone && tile.phone.kind === "android" ? "android" : "phone"
+        size: tile.size / 2 * (name === "android" ? 1.25 : 1)    // the robot's head is wide and low: a little bigger
         color: tile.apple ? Theme.link : Theme.greenInk
     }
     Rectangle {

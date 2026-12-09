@@ -2608,255 +2608,260 @@
         <translation>Pustaka saya</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="135" />
+        <location filename="../qml/Sidebar.qml" line="133" />
         <source>All videos</source>
         <translation>Semua video</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="136" />
+        <location filename="../qml/Sidebar.qml" line="134" />
         <source>Downloading</source>
         <translation>Sedang diunduh</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="137" />
+        <location filename="../qml/Sidebar.qml" line="135" />
         <source>Sharing</source>
         <translation>Dibagikan</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="138" />
+        <location filename="../qml/Sidebar.qml" line="136" />
         <source>Watched</source>
         <translation>Selesai ditonton</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="143" />
+        <location filename="../qml/Sidebar.qml" line="141" />
         <source>Phones</source>
         <translation>Ponsel</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="159" />
-        <location filename="../qml/Sidebar.qml" line="247" />
-        <location filename="../qml/Sidebar.qml" line="289" />
+        <location filename="../qml/Sidebar.qml" line="157" />
+        <location filename="../qml/Sidebar.qml" line="246" />
+        <location filename="../qml/Sidebar.qml" line="288" />
         <source>Pair a phone</source>
         <translation>Pasangkan ponsel</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="159" />
+        <location filename="../qml/Sidebar.qml" line="157" />
         <source>See the phones</source>
         <translation>Lihat ponsel</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="307" />
+        <location filename="../qml/Sidebar.qml" line="306" />
         <source>%1 phones watching</source>
         <translation>%1 ponsel menonton</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="276" />
+        <location filename="../qml/Sidebar.qml" line="275" />
         <source>Watch this PC's videos on it</source>
         <translation>Tonton video PC ini di ponsel</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="322" />
+        <location filename="../qml/Sidebar.qml" line="321" />
         <source>Publish</source>
         <translation>Publikasikan</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="323" />
+        <location filename="../qml/Sidebar.qml" line="322" />
         <source>Share a video</source>
         <translation>Bagikan video</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="323" />
+        <location filename="../qml/Sidebar.qml" line="322" />
         <source>Soon</source>
         <translation>Segera</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="351" />
+        <location filename="../qml/Sidebar.qml" line="350" />
         <source>Restart to update</source>
         <translation>Mulai ulang untuk memperbarui</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="351" />
+        <location filename="../qml/Sidebar.qml" line="350" />
         <source>Update available</source>
         <translation>Pembaruan tersedia</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="358" />
+        <location filename="../qml/Sidebar.qml" line="357" />
         <source>Downloading %1%</source>
         <translation>Mengunduh %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="359" />
-        <location filename="../qml/Sidebar.qml" line="718" />
+        <location filename="../qml/Sidebar.qml" line="358" />
+        <location filename="../qml/Sidebar.qml" line="719" />
         <source>Version %1</source>
         <translation>Versi %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="406" />
+        <location filename="../qml/Sidebar.qml" line="407" />
         <source>Storage</source>
         <translation>Penyimpanan</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="410" />
+        <location filename="../qml/Sidebar.qml" line="411" />
         <source>%1 of %2</source>
         <translation>%1 dari %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="426" />
+        <location filename="../qml/Sidebar.qml" line="427" />
         <source>Limit reached · downloads paused</source>
         <translation>Batas tercapai · unduhan dijeda</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="427" />
-        <location filename="../qml/Sidebar.qml" line="583" />
-        <location filename="../qml/Sidebar.qml" line="591" />
+        <location filename="../qml/Sidebar.qml" line="428" />
+        <location filename="../qml/Sidebar.qml" line="584" />
+        <location filename="../qml/Sidebar.qml" line="592" />
         <source>No limit</source>
         <translation>Tanpa batas</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="428" />
+        <location filename="../qml/Sidebar.qml" line="429" />
         <source>%1 free on %2</source>
         <translation>%1 kosong di %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="512" />
+        <location filename="../qml/Sidebar.qml" line="513" />
         <source>Resume sharing</source>
         <translation>Lanjutkan berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="512" />
+        <location filename="../qml/Sidebar.qml" line="513" />
         <source>Pause sharing</source>
         <translation>Jeda berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="526" />
+        <location filename="../qml/Sidebar.qml" line="527" />
         <source>See the peers</source>
         <translation>Lihat peer</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="501" />
+        <location filename="../qml/Sidebar.qml" line="502" />
         <source>Speed limits</source>
         <translation>Batas kecepatan</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="108" />
+        <location filename="../qml/Sidebar.qml" line="106" />
         <source>Add a video</source>
         <translation>Tambah video</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="240" />
+        <location filename="../qml/Sidebar.qml" line="239" />
         <source>online</source>
         <translation>online</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="476" />
+        <location filename="../qml/Sidebar.qml" line="381" />
+        <source>This PC</source>
+        <translation>PC ini</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="477" />
         <source>Sharing paused</source>
         <translation>Berbagi dijeda</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="476" />
+        <location filename="../qml/Sidebar.qml" line="477" />
         <source>Online</source>
         <translation>Online</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="485" />
+        <location filename="../qml/Sidebar.qml" line="486" />
         <source>Downloads too</source>
         <translation>Unduhan juga</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="549" />
+        <location filename="../qml/Sidebar.qml" line="550" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="557" />
+        <location filename="../qml/Sidebar.qml" line="558" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 mengirim · %2 menerima</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="591" />
+        <location filename="../qml/Sidebar.qml" line="592" />
         <source>Off</source>
         <translation>Mati</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="614" />
-        <location filename="../qml/Sidebar.qml" line="634" />
+        <location filename="../qml/Sidebar.qml" line="615" />
+        <location filename="../qml/Sidebar.qml" line="635" />
         <source>Others can't connect to you</source>
         <translation>Orang lain tidak bisa terhubung ke Anda</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="643" />
+        <location filename="../qml/Sidebar.qml" line="644" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>Penyedia internet Anda memakai satu alamat untuk banyak rumah (CGNAT), jadi komputer di internet tidak bisa memulai koneksi ke Anda.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="645" />
+        <location filename="../qml/Sidebar.qml" line="646" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>Router Anda tidak membuka port untuk aplikasi ini, jadi komputer di internet tidak bisa memulai koneksi ke Anda.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="646" />
+        <location filename="../qml/Sidebar.qml" line="647" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>Ada sesuatu antara Anda dan internet yang menolak koneksi ke Anda: firewall, atau router kedua di depan router Anda.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="649" />
+        <location filename="../qml/Sidebar.qml" line="650" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>Video tetap terunduh, tetapi Anda hanya berbagi dengan peer yang Anda hubungi sendiri. Jika mereka semua sudah punya videonya, tidak ada yang terunggah.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="656" />
+        <location filename="../qml/Sidebar.qml" line="657" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>Cara memperbaiki: minta alamat IP publik ke penyedia internet Anda. Peer IPv6 tetap bisa terhubung ke Anda jika router mengizinkan.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="658" />
+        <location filename="../qml/Sidebar.qml" line="659" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>Cara memperbaiki: nyalakan UPnP di pengaturan router, atau teruskan port %1 (TCP dan UDP) ke komputer ini.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="659" />
+        <location filename="../qml/Sidebar.qml" line="660" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>Cara memperbaiki: izinkan aplikasi di firewall, atau teruskan port %1 (TCP dan UDP) ke komputer ini.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="664" />
+        <location filename="../qml/Sidebar.qml" line="665" />
         <source>Got it</source>
         <translation>Mengerti</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="583" />
-        <location filename="../qml/Sidebar.qml" line="591" />
+        <location filename="../qml/Sidebar.qml" line="584" />
+        <location filename="../qml/Sidebar.qml" line="592" />
         <source>Limit</source>
         <translation>Batas</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="681" />
+        <location filename="../qml/Sidebar.qml" line="682" />
         <source>Dark</source>
         <translation>Gelap</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="681" />
+        <location filename="../qml/Sidebar.qml" line="682" />
         <source>Light</source>
         <translation>Terang</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="681" />
+        <location filename="../qml/Sidebar.qml" line="682" />
         <source>Match system</source>
         <translation>Ikuti sistem</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="689" />
+        <location filename="../qml/Sidebar.qml" line="690" />
         <source>Language</source>
         <translation>Bahasa</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="718" />
         <location filename="../qml/Sidebar.qml" line="719" />
+        <location filename="../qml/Sidebar.qml" line="720" />
         <source>Updates</source>
         <translation>Pembaruan</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="725" />
+        <location filename="../qml/Sidebar.qml" line="726" />
         <source>About</source>
         <translation>Tentang</translation>
     </message>

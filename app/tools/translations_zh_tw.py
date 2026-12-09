@@ -673,4 +673,5 @@ ZH_TW = {
     'Until I unblock it': '直到我解除',
     "Watch this PC's videos on it": '在手機上看這台電腦的影片',
     'online': '在線',
+    'This PC': '這台電腦',
 }

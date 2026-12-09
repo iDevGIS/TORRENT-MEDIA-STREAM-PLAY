@@ -191,7 +191,8 @@ Item {
                                                        : Qt.alpha(modelData && modelData.online ? Theme.green : Theme.accent, modelData && modelData.online ? 0.16 : 0.10)
                                                 Icon {
                                                     anchors.centerIn: parent
-                                                    name: !modelData ? "qr" : modelData.kind === "ios" && /ipad/i.test(modelData.model) ? "tablet" : "phone"
+                                                    name: !modelData ? "qr" : /ipad|tab/i.test(modelData.model || "") ? "tablet"
+                                                          : modelData.kind === "ios" ? "iphone" : modelData.kind === "android" ? "android" : "phone"
                                                     size: 14; stroke: 2
                                                     color: !modelData ? Theme.link : modelData.block ? Theme.err : modelData.online ? Theme.text : Theme.dim
                                                 }
@@ -376,6 +377,8 @@ Item {
                     }
                 }
 
+                // This PC: its storage and its place on the network (the Online card)
+                SectionLabel { text: qsTr("This PC"); Layout.topMargin: 14 }
                 // Storage card (click: drive, folder and space limit)
                 Rectangle {
                     id: storageCard
