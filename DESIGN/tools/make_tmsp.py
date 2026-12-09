@@ -17,6 +17,7 @@ SCREENS = [
     ("All", "all", "viewer", "03d See all · every video on the PC: grid / list, search, filter, sort"),
     ("Details", "details", "viewer", "03e Film details · play / resume, what the PC has, file, more"),
     ("Paused", "paused", "viewer", "03c Open a video that is paused on the PC"),
+    ("Pcs", "pcs", "viewer", "03f Your PCs · paired with several PCs, watch one at a time: switch, pair another, forget"),
     ("Player", "player", "viewer", "04a Player · watch while the PC downloads"),
     ("Quality", "quality", "viewer", "04b Quality (ABR) and route"),
     ("Remote", "remote", "remote", "05a Remote · Online card, stop/start, every video"),
@@ -66,7 +67,7 @@ W, H, GAP = 390, 844, 90
 ROW_D = H + 360
 boards, order = {}, []
 for i, (name, screen, role, title) in enumerate(SCREENS):
-    x = i * (W + GAP) + (80 if i >= 5 else 0) + (80 if i >= 7 else 0) + (80 if i >= 10 else 0) + (80 if i >= 12 else 0) + (80 if i >= 18 else 0)
+    x = i * (W + GAP) + (80 if i >= 6 else 0) + (80 if i >= 8 else 0) + (80 if i >= 11 else 0) + (80 if i >= 13 else 0) + (80 if i >= 19 else 0)
     for theme, y, suffix in (("light", 0, ""), ("dark", ROW_D, "Dark")):
         fn = f"{name}{suffix}.dc.html"
         open(f"{OUT}/{fn}", "w", encoding="utf-8", newline="\n").write(
@@ -108,12 +109,13 @@ canvas = {
             "• 03b: the hero banner turns every 5 s (dots are tappable): Resume → player, Join the room → live · LIVE card → room · the big card → player · Big Buck Bunny (paused on the PC) → 03c sheet → Watch anyway → player · tabs\n"
             "• 03d: See all (from 03b) · Grid / List · type to search (empty state when nothing matches) · sort cycles Recent → A–Z → Size · chips filter\n"
             "• 03e: tap any poster (or ⓘ on the banner) → details · Play / Resume / Watch anyway · Remote gets Stop/Start on the PC · More on your PC → another film · back\n"
+            "• 03f: the PC chip (▾) on 03b or Settings ▸ Switch PC → Your PCs: pick the other PC (the chip and Settings follow, with a toast) · Pair another PC → 03a · Forget moves on to the next PC\n"
             "• 07d: Settings → Phones on this PC · All / Online / Offline · tap a phone to open its build, OS, model, connection · a Viewer sees only its own phone (07e)\n"
             "• 04: play/pause · the quality chip → sheet, pick a quality (the chip and rate follow) · ⌄ back\n"
             "• 05a: big button stops/starts everything (amber + pulsing ring, numbers dimmed) · each video's round button · Limits → 05c, steps are tappable · a row → 05b peers\n"
             "• 06a: type and send, ♥, Raise → \"Try: host says yes\" → on stage (06b) · mic / camera toggle · Leave stage\n"
             "• 07a: System / Light / Dark switches the whole prototype · toggles flip · Language → 07b, pick one (the row shows it) · About → 07c, Check for updates\n\n"
-            "Still static: value rows in Settings, PC switcher (▾), seek, flip camera"},
+            "Still static: value rows in Settings, seek, flip camera"},
         "todo": {"x": -1080, "y": 0, "w": 460, "size": "m", "fill": "yellow", "text":
             "Next boards (desktop side, on the P2P Stream Play canvas)\n\n"
             "✓ 01 Phones: done, board 07 Phones on the desktop canvas (list, roles, pair, unpair)\n"

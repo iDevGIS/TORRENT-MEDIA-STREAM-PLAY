@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **TMSP Deck: several PCs on one phone.** Pair the phone with more than one PC and switch between them from the
+  PC name at the top of the library (or Settings ▸ Switch PC). The phone watches one PC at a time, and each PC still
+  sets its own role for the phone. Forgetting a PC moves on to the next one. A phone paired before keeps its PC.
+
 ### Fixed
 - **Phones lost the PC when another app held its port.** If something else was on port 47295 when the app started
   (another copy of the app, say), TMSP Deck took a random port each time, and paired phones kept saying "Can't

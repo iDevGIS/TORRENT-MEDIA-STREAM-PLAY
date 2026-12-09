@@ -34,6 +34,7 @@ class _ShellState extends State<Shell> {
       if (!mounted) return;
       if (n == 'role:remote') toast(context, 'The PC made this phone a Remote', icon: 'remote', grad: kGrad);
       if (n == 'role:viewer') toast(context, 'This phone is a Viewer now', icon: 'eye', grad: kGrad);
+      if (n.startsWith('unpaired:')) toast(context, '${n.substring(9)} unpaired this phone', icon: 'unlink', grad: kWarm);
     });
     deck.addListener(_onDeck);
   }

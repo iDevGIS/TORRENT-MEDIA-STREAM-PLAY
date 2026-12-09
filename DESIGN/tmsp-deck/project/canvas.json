@@ -90,8 +90,24 @@
    "title": "03c Open a video that is paused on the PC · dark",
    "is_interactive": true
   },
+  "Pcs.dc.html": {
+   "x": 2400,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "03f Your PCs · paired with several PCs, watch one at a time: switch, pair another, forget",
+   "is_interactive": true
+  },
+  "PcsDark.dc.html": {
+   "x": 2400,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "03f Your PCs · paired with several PCs, watch one at a time: switch, pair another, forget · dark",
+   "is_interactive": true
+  },
   "Player.dc.html": {
-   "x": 2480,
+   "x": 2960,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -99,7 +115,7 @@
    "is_interactive": true
   },
   "PlayerDark.dc.html": {
-   "x": 2480,
+   "x": 2960,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -107,7 +123,7 @@
    "is_interactive": true
   },
   "Quality.dc.html": {
-   "x": 2960,
+   "x": 3440,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -115,7 +131,7 @@
    "is_interactive": true
   },
   "QualityDark.dc.html": {
-   "x": 2960,
+   "x": 3440,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -123,7 +139,7 @@
    "is_interactive": true
   },
   "Remote.dc.html": {
-   "x": 3520,
+   "x": 4000,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -131,7 +147,7 @@
    "is_interactive": true
   },
   "RemoteDark.dc.html": {
-   "x": 3520,
+   "x": 4000,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -139,7 +155,7 @@
    "is_interactive": true
   },
   "Peers.dc.html": {
-   "x": 4000,
+   "x": 4480,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -147,7 +163,7 @@
    "is_interactive": true
   },
   "PeersDark.dc.html": {
-   "x": 4000,
+   "x": 4480,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -155,7 +171,7 @@
    "is_interactive": true
   },
   "Limits.dc.html": {
-   "x": 4480,
+   "x": 4960,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -163,7 +179,7 @@
    "is_interactive": true
   },
   "LimitsDark.dc.html": {
-   "x": 4480,
+   "x": 4960,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -171,7 +187,7 @@
    "is_interactive": true
   },
   "Live.dc.html": {
-   "x": 5040,
+   "x": 5520,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -179,7 +195,7 @@
    "is_interactive": true
   },
   "LiveDark.dc.html": {
-   "x": 5040,
+   "x": 5520,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -187,7 +203,7 @@
    "is_interactive": true
   },
   "Stage.dc.html": {
-   "x": 5520,
+   "x": 6000,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -195,7 +211,7 @@
    "is_interactive": true
   },
   "StageDark.dc.html": {
-   "x": 5520,
+   "x": 6000,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -203,7 +219,7 @@
    "is_interactive": true
   },
   "Settings.dc.html": {
-   "x": 6080,
+   "x": 6560,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -211,7 +227,7 @@
    "is_interactive": true
   },
   "SettingsDark.dc.html": {
-   "x": 6080,
+   "x": 6560,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -219,7 +235,7 @@
    "is_interactive": true
   },
   "Language.dc.html": {
-   "x": 6560,
+   "x": 7040,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -227,7 +243,7 @@
    "is_interactive": true
   },
   "LanguageDark.dc.html": {
-   "x": 6560,
+   "x": 7040,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -235,7 +251,7 @@
    "is_interactive": true
   },
   "About.dc.html": {
-   "x": 7040,
+   "x": 7520,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -243,7 +259,7 @@
    "is_interactive": true
   },
   "AboutDark.dc.html": {
-   "x": 7040,
+   "x": 7520,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -251,7 +267,7 @@
    "is_interactive": true
   },
   "Phones.dc.html": {
-   "x": 7520,
+   "x": 8000,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -259,7 +275,7 @@
    "is_interactive": true
   },
   "PhonesDark.dc.html": {
-   "x": 7520,
+   "x": 8000,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -267,7 +283,7 @@
    "is_interactive": true
   },
   "PhonesViewer.dc.html": {
-   "x": 8000,
+   "x": 8480,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -275,7 +291,7 @@
    "is_interactive": true
   },
   "PhonesViewerDark.dc.html": {
-   "x": 8000,
+   "x": 8480,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -283,7 +299,7 @@
    "is_interactive": true
   },
   "Banners.dc.html": {
-   "x": 8480,
+   "x": 8960,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -291,7 +307,7 @@
    "is_interactive": true
   },
   "BannersDark.dc.html": {
-   "x": 8480,
+   "x": 8960,
    "y": 1204,
    "w": 390,
    "h": 844,
@@ -325,6 +341,8 @@
   "DetailsDark.dc.html",
   "Paused.dc.html",
   "PausedDark.dc.html",
+  "Pcs.dc.html",
+  "PcsDark.dc.html",
   "Player.dc.html",
   "PlayerDark.dc.html",
   "Quality.dc.html",
@@ -368,14 +386,14 @@
    "y": -250,
    "text": "LIGHT — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)",
    "kind": "title1",
-   "maxW": 8870
+   "maxW": 9350
   },
   "rowD": {
    "x": 0,
    "y": 954,
    "text": "DARK — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)",
    "kind": "title1",
-   "maxW": 8870
+   "maxW": 9350
   },
   "assume": {
    "x": -560,
@@ -391,7 +409,7 @@
    "w": 460,
    "size": "m",
    "fill": "green",
-   "text": "Play — what works (every board is the same prototype)\n\n• 03a: tap the code or Paste pairing link → Library with a \"Paired\" toast\n• 03b: the hero banner turns every 5 s (dots are tappable): Resume → player, Join the room → live · LIVE card → room · the big card → player · Big Buck Bunny (paused on the PC) → 03c sheet → Watch anyway → player · tabs\n• 03d: See all (from 03b) · Grid / List · type to search (empty state when nothing matches) · sort cycles Recent → A–Z → Size · chips filter\n• 03e: tap any poster (or ⓘ on the banner) → details · Play / Resume / Watch anyway · Remote gets Stop/Start on the PC · More on your PC → another film · back\n• 07d: Settings → Phones on this PC · All / Online / Offline · tap a phone to open its build, OS, model, connection · a Viewer sees only its own phone (07e)\n• 04: play/pause · the quality chip → sheet, pick a quality (the chip and rate follow) · ⌄ back\n• 05a: big button stops/starts everything (amber + pulsing ring, numbers dimmed) · each video's round button · Limits → 05c, steps are tappable · a row → 05b peers\n• 06a: type and send, ♥, Raise → \"Try: host says yes\" → on stage (06b) · mic / camera toggle · Leave stage\n• 07a: System / Light / Dark switches the whole prototype · toggles flip · Language → 07b, pick one (the row shows it) · About → 07c, Check for updates\n\nStill static: value rows in Settings, PC switcher (▾), seek, flip camera"
+   "text": "Play — what works (every board is the same prototype)\n\n• 03a: tap the code or Paste pairing link → Library with a \"Paired\" toast\n• 03b: the hero banner turns every 5 s (dots are tappable): Resume → player, Join the room → live · LIVE card → room · the big card → player · Big Buck Bunny (paused on the PC) → 03c sheet → Watch anyway → player · tabs\n• 03d: See all (from 03b) · Grid / List · type to search (empty state when nothing matches) · sort cycles Recent → A–Z → Size · chips filter\n• 03e: tap any poster (or ⓘ on the banner) → details · Play / Resume / Watch anyway · Remote gets Stop/Start on the PC · More on your PC → another film · back\n• 03f: the PC chip (▾) on 03b or Settings ▸ Switch PC → Your PCs: pick the other PC (the chip and Settings follow, with a toast) · Pair another PC → 03a · Forget moves on to the next PC\n• 07d: Settings → Phones on this PC · All / Online / Offline · tap a phone to open its build, OS, model, connection · a Viewer sees only its own phone (07e)\n• 04: play/pause · the quality chip → sheet, pick a quality (the chip and rate follow) · ⌄ back\n• 05a: big button stops/starts everything (amber + pulsing ring, numbers dimmed) · each video's round button · Limits → 05c, steps are tappable · a row → 05b peers\n• 06a: type and send, ♥, Raise → \"Try: host says yes\" → on stage (06b) · mic / camera toggle · Leave stage\n• 07a: System / Light / Dark switches the whole prototype · toggles flip · Language → 07b, pick one (the row shows it) · About → 07c, Check for updates\n\nStill static: value rows in Settings, seek, flip camera"
   },
   "todo": {
    "x": -1080,

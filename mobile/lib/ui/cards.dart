@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../deck/deck.dart';
 import 'kit.dart';
+import 'pcs_sheet.dart';
 
 /// This phone's own place in a video (`me` from the PC): position, length, watched.
 class Watch {
@@ -229,7 +230,7 @@ Color linkDot(Deck deck) => switch (deck.status) {
       _ => const Color(0xFF8A8FA3),
     };
 
-/// The PC chip of the top bars: logo, name, the link.
+/// The PC chip of the top bars: logo, name, the link. A tap opens "Your PCs" (switch PC, pair another).
 class PcChip extends StatelessWidget {
   const PcChip({super.key, required this.deck, this.overPicture = true, this.onTap});
   final Deck deck;
@@ -241,11 +242,11 @@ class PcChip extends StatelessWidget {
     final t = Tok.of(context);
     final ink = overPicture ? Colors.white : t.text;
     return Tap(
-      onTap: onTap,
+      onTap: onTap ?? () => showPcSwitcher(context, deck),
       label: deck.pcName,
       child: Container(
         height: 38,
-        padding: const EdgeInsets.fromLTRB(5, 0, 12, 0),
+        padding: const EdgeInsets.fromLTRB(5, 0, 10, 0),
         decoration: BoxDecoration(
           color: overPicture ? const Color(0x610A0C14) : t.glass,
           borderRadius: BorderRadius.circular(19),
@@ -269,6 +270,9 @@ class PcChip extends StatelessWidget {
               ]),
             ]),
           )),
+          // it opens "Your PCs": switch PC or pair another
+          const SizedBox(width: 6),
+          Ico('chevD', size: 13, color: ink.withValues(alpha: .8), stroke: 2.4),
         ]),
       ),
     );

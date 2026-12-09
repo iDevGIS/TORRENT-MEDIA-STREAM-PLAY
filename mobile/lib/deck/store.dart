@@ -1,5 +1,6 @@
 // What the phone keeps about the PC it is paired with. The token is a secret: Keychain (iOS) / Keystore (Android)
-// through flutter_secure_storage, never a plain file and never a log line. One PC (one home) for now.
+// through flutter_secure_storage, never a plain file and never a log line. A phone may be paired with several PCs
+// (as PC-WRAP Deck's "Your PCs"); it is connected to one at a time, the current one.
 import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -39,7 +40,9 @@ class DeckStore {
   final FlutterSecureStorage _s;
 
   static const _kDevice = 'tmsp.device';
-  static const _kPc = 'tmsp.pc';
+  static const _kPc = 'tmsp.pc'; // before several PCs: the one PC
+  static const _kPcs = 'tmsp.pcs';
+  static const _kCurrent = 'tmsp.current';
 
   /// This phone's id: random, made once.
   Future<String> deviceId() async {
@@ -50,19 +53,38 @@ class DeckStore {
     return id;
   }
 
-  Future<SavedPc?> pc() async {
-    final raw = await _s.read(key: _kPc);
-    if (raw == null) return null;
-    try {
-      return SavedPc.fromJson(jsonDecode(raw) as Map<String, dynamic>);
-    } on Object {
-      return null;
+  /// Every PC this phone is paired with, in the order they were paired. A phone from before several PCs (one
+  /// `tmsp.pc`) is moved over on the first read.
+  Future<List<SavedPc>> pcs() async {
+    final raw = await _s.read(key: _kPcs);
+    if (raw != null) {
+      try {
+        return [for (final j in (jsonDecode(raw) as List).cast<Map<String, dynamic>>()) ?SavedPc.fromJson(j)];
+      } on Object {
+        return [];
+      }
     }
+    final old = await _s.read(key: _kPc);
+    if (old == null) return [];
+    SavedPc? pc;
+    try {
+      pc = SavedPc.fromJson(jsonDecode(old) as Map<String, dynamic>);
+    } on Object {
+      pc = null;
+    }
+    final list = [?pc];
+    await savePcs(list);
+    if (pc != null) await setCurrent(pc.agentId);
+    await _s.delete(key: _kPc);
+    return list;
   }
 
-  Future<void> savePc(SavedPc pc) => _s.write(key: _kPc, value: jsonEncode(pc.toJson()));
+  Future<void> savePcs(List<SavedPc> pcs) => _s.write(key: _kPcs, value: jsonEncode([for (final p in pcs) p.toJson()]));
 
-  Future<void> forgetPc() => _s.delete(key: _kPc);
+  /// The PC the app connects to (its agent id): the one picked last.
+  Future<String?> current() => _s.read(key: _kCurrent);
+  Future<void> setCurrent(String? agentId) =>
+      agentId == null ? _s.delete(key: _kCurrent) : _s.write(key: _kCurrent, value: agentId);
 
   /// The phone's own choices (theme, playback): plain values, kept with the rest.
   Future<String?> pref(String key) => _s.read(key: 'tmsp.pref.$key');

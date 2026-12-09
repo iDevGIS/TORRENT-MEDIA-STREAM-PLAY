@@ -1,5 +1,6 @@
-// The app's one connection to its PC: pairs, reconnects with the stored token, keeps the PC's state (its name, this
+// The app's connection to its PCs: pairs, reconnects with the stored token, keeps the PC's state (its name, this
 // phone's role) and sends commands. The role comes only from the PC; the PC checks it again on every command.
+// A phone may be paired with several PCs ("Your PCs", as in PC-WRAP Deck) and is connected to one at a time.
 import 'dart:async';
 import 'dart:io';
 
@@ -19,7 +20,14 @@ class Deck extends ChangeNotifier {
 
   final DeckStore store;
   DeckStatus status = DeckStatus.starting;
+
+  /// Every PC this phone is paired with ("Your PCs"); [pc] is the one it is connected to.
+  List<SavedPc> pcs = const [];
   SavedPc? pc;
+
+  /// Bumped when the current PC changes (switch, pair, forget): a connect still running for the old one drops its
+  /// connection instead of attaching it.
+  int _gen = 0;
   TmspSession? session;
   String error = '';
 
@@ -69,7 +77,9 @@ class Deck extends ChangeNotifier {
     resumePlayback = await store.pref('resume') != '0';
     autoNext = await store.pref('next') != '0';
     _poll = Timer.periodic(const Duration(seconds: 3), (_) => _tick());
-    pc = await store.pc();
+    pcs = await store.pcs();
+    final cur = await store.current();
+    pc = pcs.where((p) => p.agentId == cur).firstOrNull ?? pcs.firstOrNull;
     if (pc == null) {
       _set(DeckStatus.unpaired);
     } else {
@@ -101,32 +111,95 @@ class Deck extends ChangeNotifier {
 
   List<Uri> _uris(List<String> hosts, int port) => [for (final h in hosts) Uri(scheme: 'ws', host: h, port: port)];
 
-  /// Pairs with the PC in [info]; on success the PC is saved and this phone is a Viewer.
+  /// Pairs with the PC in [info] (a new one, or one paired before: its token is replaced); on success it is saved,
+  /// becomes the current PC and this phone is a Viewer there. On failure the app goes back to the PC it had.
   Future<String?> pair(PairInfo info) async {
     _retry?.cancel();
-    await session?.close();
+    final gen = ++_gen;
+    final old = session;
+    session = null;
+    await old?.close();
     _set(DeckStatus.connecting);
     try {
       final link = await WebSocketLink.connectFirst(_uris(info.hosts, info.port));
       final s = await TmspSession.pair(link, info: info, deviceId: _device, intro: _intro!);
-      pc = SavedPc(agentId: s.agentId, homeId: s.homeId, name: (s.state['name'] as String?) ?? info.name ?? '',
+      final next = SavedPc(agentId: s.agentId, homeId: s.homeId, name: (s.state['name'] as String?) ?? info.name ?? '',
           hosts: info.hosts, port: info.port, token: s.token);
-      await store.savePc(pc!);
-      _attach(s);
+      if (next.agentId != pc?.agentId) _clear();
+      pc = next;
+      _tries = 0;
+      blockedUntil = null;
+      await _keep(next);
+      await store.setCurrent(next.agentId);
+      if (gen == _gen) {
+        _attach(s);
+      } else {
+        await s.close();
+      }
       return null;
     } on TmspError catch (e) {
-      _set(pc == null ? DeckStatus.unpaired : DeckStatus.offline);
+      _back(gen);
       return e.code;
     } on Object {
-      _set(pc == null ? DeckStatus.unpaired : DeckStatus.offline);
+      _back(gen);
       return 'unreachable';
     }
+  }
+
+  /// A pairing that failed: back to the current PC (if there is one).
+  void _back(int gen) {
+    if (gen != _gen) return;
+    if (pc == null) {
+      _set(DeckStatus.unpaired);
+    } else {
+      unawaited(connect());
+    }
+  }
+
+  /// Switches to another paired PC: the old connection closes, the new PC's library loads.
+  Future<void> select(String agentId) async {
+    final next = pcs.where((p) => p.agentId == agentId).firstOrNull;
+    if (next == null || next.agentId == pc?.agentId) return;
+    _retry?.cancel();
+    _gen++;
+    final old = session;
+    session = null;
+    await old?.close();
+    pc = next;
+    _clear();
+    await store.setCurrent(agentId);
+    _set(DeckStatus.connecting);
+    unawaited(connect());
+  }
+
+  /// What belonged to the PC that was current.
+  void _clear() {
+    state = const {};
+    videos = const [];
+    loaded = false;
+    rtt = null;
+    error = '';
+    blockedUntil = null;
+    _tries = 0;
+  }
+
+  /// Saves [p] into the list of PCs (replacing the one with its agent id).
+  Future<void> _keep(SavedPc p) async {
+    final i = pcs.indexWhere((x) => x.agentId == p.agentId);
+    pcs = [...pcs];
+    if (i < 0) {
+      pcs.add(p);
+    } else {
+      pcs[i] = p;
+    }
+    await store.savePcs(pcs);
   }
 
   Future<void> connect() async {
     final p = pc;
     if (p == null || _disposed) return;
     _retry?.cancel();
+    final gen = _gen;
     if (status != DeckStatus.online && status != DeckStatus.blocked) _set(DeckStatus.connecting);
     try {
       TmspSession s;
@@ -135,14 +208,20 @@ class Deck extends ChangeNotifier {
       } on TmspError catch (e) {
         // `untrusted`: another PC (or another copy of the app) answers on that port now
         if (e.code != TmspError.untrusted) rethrow;
-        s = await _search(p, e);
+        s = await _search(p, e, gen);
       } on Object catch (e) {
-        s = await _search(p, e);
+        s = await _search(p, e, gen);
+      }
+      if (gen != _gen) {
+        // the user switched to another PC (or paired one) meanwhile
+        await s.close();
+        return;
       }
       _tries = 0;
       blockedUntil = null;
       _attach(s);
     } on TmspError catch (e) {
+      if (gen != _gen) return;
       if (e.code == 'blocked') {
         // still paired: keep the token and try again when the block ends (or now and then, for one with no end)
         blockedUntil = e.until > 0 ? DateTime.fromMillisecondsSinceEpoch(e.until * 1000) : null;
@@ -153,15 +232,17 @@ class Deck extends ChangeNotifier {
         return;
       }
       if (e.code == 'auth_failed') {
-        // the PC unpaired this phone: forget it (pairing again is the only way back)
+        // the PC unpaired this phone: forget it (pairing again is the only way back); another paired PC takes over
+        final name = p.name;
         await forget(local: true);
         error = 'unpaired';
+        if (pc != null) _notices.add('unpaired:$name');
         notifyListeners();
         return;
       }
       _offline();
     } on Object {
-      _offline();
+      if (gen == _gen) _offline();
     }
   }
 
@@ -173,7 +254,7 @@ class Deck extends ChangeNotifier {
   /// The saved port didn't answer: the PC may have moved to another port of its range because another app took
   /// its own. Tries them all at once; only this PC (its agent id and the token) is accepted, and the port it is
   /// found on is saved. Fails with [first] when it is nowhere.
-  Future<TmspSession> _search(SavedPc p, Object first) async {
+  Future<TmspSession> _search(SavedPc p, Object first, int gen) async {
     final ports = [for (var i = 0; i < kPortSpan; i++) if (kDefaultPort + i != p.port) kDefaultPort + i];
     final found = Completer<(TmspSession, int)>();
     var left = ports.length;
@@ -195,8 +276,9 @@ class Deck extends ChangeNotifier {
       });
     }
     final (s, port) = await found.future;
-    pc = p.copyWith(port: port);
-    await store.savePc(pc!);
+    final moved = p.copyWith(port: port);
+    await _keep(moved);
+    if (gen == _gen) pc = moved;
     return s;
   }
 
@@ -212,16 +294,19 @@ class Deck extends ChangeNotifier {
     state = s.state;
     error = '';
     s.states.listen((st) {
+      if (!identical(session, s)) return; // a PC switched away from
       final was = state['role'];
       state = st;
       if (was != null && st['role'] != null && was != st['role']) _notices.add('role:${st['role']}');
       if (pc != null && st['name'] is String && st['name'] != pc!.name) {
         pc = pc!.copyWith(name: st['name'] as String);
-        unawaited(store.savePc(pc!));
+        unawaited(_keep(pc!));
       }
       notifyListeners();
     });
-    s.events.listen(_events.add);
+    s.events.listen((e) {
+      if (identical(session, s)) _events.add(e);
+    });
     s.done.then((_) {
       if (identical(session, s)) {
         session = null;
@@ -310,18 +395,26 @@ class Deck extends ChangeNotifier {
     return s.cmd(action, args);
   }
 
-  /// Forgets the PC on this phone. The PC still lists it until it is unpaired there.
+  /// Forgets the current PC on this phone (the PC still lists it until it is unpaired there). The next paired PC,
+  /// if any, becomes current; with none left the app shows pairing.
   Future<void> forget({bool local = false}) async {
     _retry?.cancel();
+    _gen++;
     final s = session;
     session = null;
     await s?.close();
-    await store.forgetPc();
-    pc = null;
-    state = const {};
-    videos = const [];
-    loaded = false;
-    _set(DeckStatus.unpaired);
+    final gone = pc?.agentId;
+    pcs = [for (final p in pcs) if (p.agentId != gone) p];
+    await store.savePcs(pcs);
+    pc = pcs.firstOrNull;
+    _clear();
+    await store.setCurrent(pc?.agentId);
+    if (pc == null) {
+      _set(DeckStatus.unpaired);
+    } else {
+      _set(DeckStatus.connecting);
+      unawaited(connect());
+    }
   }
 
   void _set(DeckStatus s) {

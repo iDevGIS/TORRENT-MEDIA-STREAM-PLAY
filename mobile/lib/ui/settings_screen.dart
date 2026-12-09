@@ -11,6 +11,7 @@ import '../version.dart';
 import 'cards.dart';
 import 'kit.dart';
 import 'pair_screen.dart';
+import 'pcs_sheet.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, required this.deck});
@@ -42,23 +43,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _fetch() async {
     final r = await deck.cmd('phones');
     if (mounted && r.ok) setState(() => phones = ((r.r['phones'] as List?) ?? const []).cast<Map<String, dynamic>>());
-  }
-
-  Future<void> _forget() async {
-    final ok = await showDeckSheet<bool>(context, (ctx) {
-      final t = Tok.of(ctx);
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('Forget ${deck.pcName}?', style: sora(22, color: t.text)),
-        const SizedBox(height: 8),
-        Text('This phone stops watching from it. To come back, pair again from the PC. The PC keeps this phone in its '
-            'list until you unpair it there.', style: tx(14, color: t.dim, height: 1.5)),
-        const SizedBox(height: 18),
-        Btn('Forget this PC', icon: 'unlink', kind: 'warm', height: 52, size: 15, expand: true, onTap: () => Navigator.of(ctx).pop(true)),
-        const SizedBox(height: 6),
-        Btn('Cancel', kind: 'text', height: 44, expand: true, onTap: () => Navigator.of(ctx).pop(false)),
-      ]);
-    });
-    if (ok == true) await deck.forget();
   }
 
   @override
@@ -133,7 +117,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 10),
               Row(children: [
-                Expanded(child: Btn('Forget this PC', kind: 'tile', height: 36, size: 12.5, expand: true, onTap: _forget)),
+                Expanded(
+                    child: Btn(deck.pcs.length > 1 ? 'Switch PC · ${deck.pcs.length}' : 'Switch PC',
+                        kind: 'tile', height: 36, size: 12.5, expand: true, onTap: () => showPcSwitcher(context, deck))),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Btn('Pair another PC',

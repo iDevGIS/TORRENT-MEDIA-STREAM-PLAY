@@ -367,6 +367,11 @@ P2P (WebRTC) path from outside the home, HLS transcoding (ABR), the pairing link
   posters (`Poster`: the PC's cover over art picked by a hash of the id; an album, the row's `music` = `Library.is_music`,
   gets a record over sound bars instead; the library's hero is blurred with `blur`); `cards.dart` the shared tiles; one file per
   screen (library + All, details + the paused sheet, player, remote + Limits + Peers, settings + About + Phones, pair);
+  **Several PCs** (`Deck.pcs` / `pc`, `DeckStore.pcs` = `tmsp.pcs` + `tmsp.current`; a phone from before
+  with one `tmsp.pc` is moved over, `test/store_test.dart`): connected to one at a time, as PC-WRAP Deck's "Your PCs".
+  `pcs_sheet.dart` opens from the PC chip (▾) and Settings ▸ Switch PC: pick one (`Deck.select`), Pair another PC,
+  Forget (the next PC takes over). Pairing an already-paired PC replaces its token. `Deck._gen` drops a connect
+  still running for the PC switched away from, and a failed pairing goes back to the current PC. Design board 03f.
   `shell.dart` the floating tab bar (Remote only for a Remote; no Live tab until Live exists). The `phones` command gives
   the Phones screen (a Viewer gets its own row only); `limits` takes up -1 = don't upload. media_kit (libmpv) plays; Android needs `usesCleartextTraffic` and iOS `NSAllowsLocalNetworking` for the
   LAN HTTP. `flutter test` / `flutter analyze` must pass. `pubspec.yaml`'s version is written by `tools/version.py`.

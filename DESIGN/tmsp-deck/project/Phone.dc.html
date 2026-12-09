@@ -104,10 +104,10 @@ input:focus{outline:none}
       </div>
 
       <div style="position: absolute; top: 52px; left: 14px; right: 14px; display: flex; align-items: center; gap: 6px">
-        <button type="button" class="tap glass" style="height: 38px; padding: 0 12px 0 5px; border-radius: 19px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; display: inline-flex; align-items: center; gap: 8px">
+        <button type="button" class="tap glass" onClick="{{goPcs}}" aria-label="{{pcName}}, switch PC" style="height: 38px; padding: 0 12px 0 5px; border-radius: 19px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; display: inline-flex; align-items: center; gap: 8px">
           <img src="{{logoSrc}}" width="28" height="28" alt="" style="border-radius: 9px; display: block">
           <span style="text-align: left">
-            <span style="display: block; font-weight: 700; font-size: 12.5px; line-height: 1.15">Living-room PC</span>
+            <span style="display: block; font-weight: 700; font-size: 12.5px; line-height: 1.15">{{pcName}}</span>
             <span style="display: flex; align-items: center; gap: 4px; font-size: 10px; opacity: .85"><span style="width: 5px; height: 5px; border-radius: 3px; background: #9BE3BE; display: inline-block"></span>Direct · 18 ms</span>
           </span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -639,7 +639,7 @@ input:focus{outline:none}
           <div style="display: flex; align-items: center; gap: 10px">
             <img src="{{logoSrc}}" width="38" height="38" alt="" style="border-radius: 11px; display: block">
             <span style="flex: 1; min-width: 0">
-              <span style="display: block; font-weight: 700; font-size: 14px">Living-room PC</span>
+              <span style="display: block; font-weight: 700; font-size: 14px">{{pcName}}</span>
               <span style="display: flex; align-items: center; gap: 5px; font-size: 11px; color: {{c.dim}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{c.green}}; display: inline-block"></span>Online · direct · paired 3 Dec</span>
             </span>
             <span style="height: 24px; padding: 0 9px; border-radius: 12px; background: {{c.tile}}; color: {{c.accentInk}}; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{roleIcon}}"></path></svg>{{roleName}}</span>
@@ -652,7 +652,7 @@ input:focus{outline:none}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
           </button>
           <div style="margin-top: 10px; display: flex; gap: 8px">
-            <button type="button" class="tap" style="flex: 1; height: 36px; border-radius: 18px; border: 1px solid {{c.line}}; background: {{c.tile}}; color: {{c.text}}; font-size: 12.5px; font-weight: 700">Switch PC</button>
+            <button type="button" class="tap" onClick="{{goPcs}}" style="flex: 1; height: 36px; border-radius: 18px; border: 1px solid {{c.line}}; background: {{c.tile}}; color: {{c.text}}; font-size: 12.5px; font-weight: 700">Switch PC · 2</button>
             <button type="button" class="tap" onClick="{{goPair}}" style="flex: 1; height: 36px; border-radius: 18px; border: 0; background: {{grad}}; color: #1E1B33; font-size: 12.5px; font-weight: 700">Pair another PC</button>
           </div>
         </div>
@@ -919,6 +919,27 @@ input:focus{outline:none}
         <div style="margin-top: 16px; padding: 12px 14px; border-radius: 18px; background: {{c.tile}}; display: flex; gap: 10px; font-size: 12.5px; line-height: 1.45; color: {{c.dim}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px" aria-hidden="true"><path d="{{I.info}}"></path></svg><span>"Don't upload" stops sharing with everyone. The swarm works best when you share.</span></div>
         <button type="button" class="tap" onClick="{{closeSheet}}" style="margin-top: 16px; width: 100%; height: 54px; border: 0; border-radius: 27px; background: {{grad}}; color: #1E1B33; font-weight: 800; font-size: 15.5px; box-shadow: 0 10px 30px rgba(124,110,230,.2)">Done</button>
       </sc-if>
+      <sc-if value="{{isPcs}}" hint-placeholder-val="{{ false }}">
+        <div class="sora" style="font-size: 22px; font-weight: 700">Your PCs</div>
+        <div style="margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: {{c.dim}}">This phone watches one PC at a time. Each PC sets its own role for it.</div>
+        <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{pcRows}}" as="r" hint-placeholder-count="2">
+            <button type="button" class="tap" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="padding: 10px 12px; border-radius: 18px; border: 1px solid {{r.line}}; background: {{c.tile}}; color: {{c.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
+              <span style="width: 38px; height: 38px; border-radius: 11px; background: {{c.glass}}; color: {{c.accentInk}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.pc}}"></path></svg></span>
+              <span style="flex: 1; min-width: 0">
+                <span style="display: block; font-weight: 700; font-size: 14.5px">{{r.name}}</span>
+                <span style="display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: {{c.dim}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{r.dot}}; display: {{r.dotShow}}"></span>{{r.sub}}</span>
+              </span>
+              <span style="width: 20px; display: flex; justify-content: center; color: {{c.accentInk}}"><sc-if value="{{r.on}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.check}}"></path></svg></sc-if></span>
+            </button>
+          </sc-for>
+          <button type="button" class="tap" onClick="{{goPair}}" style="padding: 10px 12px; border-radius: 18px; border: 1px solid {{c.line}}; background: {{c.tile}}; color: {{c.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
+            <span style="width: 38px; height: 38px; border-radius: 11px; background: {{grad}}; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+            <span style="flex: 1; font-weight: 700; font-size: 14.5px">Pair another PC</span>
+          </button>
+        </div>
+        <button type="button" class="tap" onClick="{{forgetPc}}" style="margin-top: 10px; width: 100%; height: 42px; border: 0; border-radius: 21px; background: transparent; color: {{c.dim}}; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.unlink}}"></path></svg>Forget {{pcName}}</button>
+      </sc-if>
     </div>
   </sc-if>
 
@@ -932,7 +953,7 @@ input:focus{outline:none}
   <span style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: {{homeBar}}; z-index: 80; display: block"></span>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"dark"},"screen":{"editor":"enum","options":["pair","library","paused","player","quality","remote","peers","limits","all","details","live","stage","settings","lang","about","phones","banners"],"default":"library"},"role":{"editor":"enum","options":["viewer","remote"],"default":"viewer"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"dark"},"screen":{"editor":"enum","options":["pair","library","paused","player","quality","remote","peers","limits","pcs","all","details","live","stage","settings","lang","about","phones","banners"],"default":"library"},"role":{"editor":"enum","options":["viewer","remote"],"default":"viewer"},"$preview":{"width":390,"height":844}}'>
 const LOGO_SRC = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MUEzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwRiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjJEM0VFIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNDcyQjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDNEI1RkQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QjVDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJodWIiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQTc4QkZBIiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBNzhCRkEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0E1RjNGQyIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzIyRDNFRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4OTFCMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMjUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMC40OCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjEiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2wiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2IiIHgxPSIwIiB5MT0iMCIgeDI9IjAuMyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0Y1RjNGRiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDNEI1RkQiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JpbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC4yIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC40NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnc2giIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2NvcmUiIGN4PSIwLjQiIGN5PSIwLjUiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNndykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDgiIHN0cm9rZS13aWR0aD0iNC41Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3JpbmcpIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAwIDIwMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDMyIDMyKSIvPjxjaXJjbGUgY3g9IjMyLjUzIiBjeT0iMzIiIHI9IjE3LjY1IiBmaWxsPSJ1cmwoI2h1YikiLz48cGF0aCBkPSJNMjcuNDAgMjQuMjBMNDMuNDAgMzMuODBMMjcuNDAgNDMuNDBaIiBmaWxsPSIjMDIwNjE3IiBmaWxsLW9wYWNpdHk9Ii41IiBzdHJva2U9IiMwMjA2MTciIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnY29yZSkiIHN0cm9rZT0idXJsKCNnY29yZSkiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnYikiIHN0cm9rZT0idXJsKCNnYikiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIzLjU1TDI4LjE2IDIyLjk4TDM4LjcyIDI5LjMxTDI3LjIwIDMyLjAwWiIgZmlsbD0idXJsKCNnc2gpIiBzdHJva2U9InVybCgjZ3NoKSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjcuMjAgMjIuNDBMNDMuMjAgMzIuMDBMMjcuMjAgNDEuNjBaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ3JpbSkiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSIyMi40MCIgcj0iNC4zMCIgZmlsbD0iI0E3OEJGQSIgZmlsbC1vcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSIyNy4yMCIgY3k9IjIyLjQwIiByPSIzLjQwIiBmaWxsPSJ1cmwoI25kKSIvPjxjaXJjbGUgY3g9IjI2LjE4IiBjeT0iMjEuMjEiIHI9IjEuMDkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0My4yMCIgY3k9IjMyLjAwIiByPSI0LjMwIiBmaWxsPSIjQTc4QkZBIiBmaWxsLW9wYWNpdHk9Ii4yNSIvPjxjaXJjbGUgY3g9IjQzLjIwIiBjeT0iMzIuMDAiIHI9IjMuNDAiIGZpbGw9InVybCgjbmQpIi8+PGNpcmNsZSBjeD0iNDIuMTgiIGN5PSIzMC44MSIgcj0iMS4wOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI3LjIwIiBjeT0iNDEuNjAiIHI9IjQuMzAiIGZpbGw9IiNBNzhCRkEiIGZpbGwtb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSI0MS42MCIgcj0iMy40MCIgZmlsbD0idXJsKCNuZCkiLz48Y2lyY2xlIGN4PSIyNi4xOCIgY3k9IjQwLjQxIiByPSIxLjA5IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZ2wpIi8+PHJlY3QgeD0iLjc1IiB5PSIuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+';
 const GRAD = 'linear-gradient(135deg, #9B8CF2 0%, #8AA6F2 52%, #8FD6E3 100%)';
 const I = {
@@ -1069,6 +1090,7 @@ class Component extends DCLogic {
     const role = (['remote', 'peers', 'limits'].includes(p.screen) ? 'remote' : p.role) || 'viewer';
     const remote = role === 'remote';
     const go = (screen, extra) => () => this.setState({ screen, toast: '', back: '', ...(extra || {}) });
+    const pcNow = s.pc || 'Living-room PC';
     const quality = s.quality || 'auto';
     const playing = s.playing !== false;
     const paused = s.paused || { bbb: true };
@@ -1083,7 +1105,7 @@ class Component extends DCLogic {
       { i: 'M', name: 'Mai', text: 'wait, rewind that part?', tone: '#7CCFA2' },
       { i: 'A', name: 'Alex', text: 'joined from the office wifi', tone: '#E8BE72' }
     ];
-    const base = { all: 'library', details: 'library', phones: 'settings', paused: 'library', quality: 'player', limits: 'remote', lang: 'settings', about: 'settings' }[scr] || scr;
+    const base = { all: 'library', details: 'library', phones: 'settings', paused: 'library', quality: 'player', limits: 'remote', pcs: 'library', lang: 'settings', about: 'settings' }[scr] || scr;
 
     const filt = s.filter || 'all';
     const kinds = {
@@ -1387,9 +1409,9 @@ class Component extends DCLogic {
       sortName: { recent: 'Recent', az: 'A–Z', size: 'Size' }[sort], nextSort: () => this.setState({ sort: { recent: 'az', az: 'size', size: 'recent' }[sort] }),
       goAll: go('all'), isRemote: base === 'remote', isPeers: scr === 'peers',
       isPlayer: base === 'player', isLive: base === 'live' || scr === 'stage',
-      sheetOpen: scr === 'paused' || scr === 'quality' || scr === 'limits' || scr === 'lang',
+      sheetOpen: scr === 'paused' || scr === 'quality' || scr === 'limits' || scr === 'lang' || scr === 'pcs',
       isLang: scr === 'lang', isSettings: base === 'settings' && scr !== 'about' && scr !== 'phones', isAbout: scr === 'about', isBanners: scr === 'banners',
-      isPausedSheet: scr === 'paused', isQuality: scr === 'quality', isLimits: scr === 'limits',
+      isPausedSheet: scr === 'paused', isQuality: scr === 'quality', isLimits: scr === 'limits', isPcs: scr === 'pcs',
       showTabs: (base === 'library' || base === 'remote' || base === 'settings') && scr !== 'details' && !(scr === 'paused' && s.back === 'details'),
       barInk: (dark || ['pair', 'library', 'peers', 'live', 'stage', 'paused', 'player', 'quality', 'details'].includes(scr)) ? '#fff' : c.text,
       homeBar: dark || scr === 'pair' ? 'rgba(255,255,255,.6)' : 'rgba(13,15,26,.7)',
@@ -1403,7 +1425,12 @@ class Component extends DCLogic {
       roleName: remote ? 'Remote' : 'Viewer', roleIcon: remote ? I.remote : I.eye,
       libRows, contRows, filters, libCount: 12,
       goLive: go('live'), goPlayer: go('player'), goLib: go('library'), goQuality: go('quality'),
-      goRemote: go('remote'), goLimits: go('limits'),
+      goRemote: go('remote'), goLimits: go('limits'), goPcs: go('pcs'),
+      // Your PCs: a phone paired with several PCs watches one at a time (as PC-WRAP Deck)
+      pcName: pcNow, forgetPc: go('library', { toast: 'Forgot ' + pcNow + ' · now on Study PC', pc: 'Study PC' }),
+      pcRows: ['Living-room PC', 'Study PC'].map((n) => ({ name: n, on: n === pcNow, line: n === pcNow ? 'rgba(155,140,242,.6)' : c.line,
+        sub: n === pcNow ? 'Direct · 18 ms' : n === 'Study PC' ? '192.168.1.40' : '192.168.1.23', dot: c.green, dotShow: n === pcNow ? 'inline-block' : 'none',
+        pick: n === pcNow ? go('library') : go('library', { pc: n, toast: 'Switched to ' + n }) })),
       closeSheet: s.back && scr === 'paused' ? go(s.back) : go(base),
       scanDone: go('library', { toast: 'Paired with Living-room PC · you are a Viewer' }),
       toastOn: !!toast, toast,
