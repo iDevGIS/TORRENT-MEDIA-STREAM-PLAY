@@ -38,9 +38,8 @@ NVIDIA Image Scaling (MIT) and FSRCNNX (LGPLv3), and for casting pychromecast (M
 and python-zeroconf (LGPL-2.1), country flags from flag-icons (MIT), and the icons of qBittorrent, Transmission,
 Deluge and BiglyBT (GPL) on the Peers page. Those programs' names and icons belong to their owners; they are shown only
 to say which program a peer runs, and this project is not affiliated with or endorsed by them.
-The Android robot on the Phones page is reproduced or modified from work created and shared by Google and used
-according to terms described in the Creative Commons 3.0 Attribution License. Android is a trademark of Google LLC;
-iPhone and iPad are trademarks of Apple Inc. (no Apple logo is used).
+The phone marks on the Phones page are our own drawings (no system logos or mascots). Android is a trademark of
+Google LLC; iPhone and iPad are trademarks of Apple Inc.
 
 "P2P Stream Play" and its logo identify this project. If you publish a changed version, give it a name that makes
 clear it is not the original.

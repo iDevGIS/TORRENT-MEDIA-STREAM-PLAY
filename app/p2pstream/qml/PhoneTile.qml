@@ -1,6 +1,6 @@
 import QtQuick
 
-// A phone's tile on the Phones page: iPhone/iPad in the accent tint (an iPhone outline), Android in green (the robot),
+// A phone's tile on the Phones page: iPhone/iPad in lavender (an iPhone outline), Android in mint (a punch-hole phone),
 // with an online dot.
 Rectangle {
     id: tile
@@ -10,12 +10,16 @@ Rectangle {
     readonly property bool tablet: phone && /ipad|tab/i.test(phone.model || "")
     width: size; height: size
     radius: size * 0.28
-    color: apple ? Theme.accentSoft : Theme.greenSoft
+    // the design's tiles: iPhone lavender, Android mint, dark ink on both
+    gradient: Gradient {
+        GradientStop { position: 0; color: tile.apple ? "#B8ACF5" : "#9BE3BE" }
+        GradientStop { position: 1; color: tile.apple ? "#A9DCE8" : "#6CCFC0" }
+    }
     Icon {
         anchors.centerIn: parent
         name: tile.tablet ? "tablet" : tile.apple ? "iphone" : tile.phone && tile.phone.kind === "android" ? "android" : "phone"
-        size: tile.size / 2 * (name === "android" ? 1.25 : 1)    // the robot's head is wide and low: a little bigger
-        color: tile.apple ? Theme.link : Theme.greenInk
+        size: tile.size / 2
+        color: "#1E1B33"
     }
     Rectangle {
         visible: tile.size < 48

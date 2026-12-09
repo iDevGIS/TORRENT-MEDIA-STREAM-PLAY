@@ -138,7 +138,34 @@ Item {
                 // (a dot each: green online, accent watching, red blocked), "x of y online" over the members by role, and
                 // the pair QR. While a phone watches, a slim strip under it: the title and what this PC sends the phones.
                 // The card opens the Phones page; no phone yet: it opens Pair.
-                SectionLabel { text: qsTr("Phones"); Layout.topMargin: 18 }
+                // "Phones" with its QR: pair a phone (the + of My library, in the same place)
+                Item {
+                    Layout.fillWidth: true
+                    Layout.topMargin: 18
+                    implicitHeight: 26
+                    SectionHead {
+                        anchors { left: parent.left; leftMargin: 8; right: pairBtn.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                        text: qsTr("Phones")
+                    }
+                    AbstractButton {
+                        id: pairBtn
+                        objectName: "pairPhoneButton"
+                        anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                        implicitWidth: 26; implicitHeight: 26
+                        hoverEnabled: true
+                        Accessible.name: qsTr("Pair a phone")
+                        onClicked: page.openPhones(true)
+                        HoverHandler { cursorShape: Qt.PointingHandCursor }
+                        background: Rectangle {
+                            radius: 8
+                            color: pairBtn.pressed ? Theme.primary : pairBtn.hovered ? Qt.alpha(Theme.accent, 0.22) : Qt.alpha(Theme.accent, 0.12)
+                            Behavior on color { ColorAnimation { duration: 120 } }
+                        }
+                        contentItem: Item {
+                            Icon { anchors.centerIn: parent; name: "qr"; size: 14; stroke: 2.2; color: pairBtn.pressed ? "white" : Theme.link }
+                        }
+                    }
+                }
                 AbstractButton {
                     id: phonesCard
                     objectName: "phonesCard"
@@ -170,37 +197,54 @@ Item {
                             anchors { left: parent.left; right: parent.right; top: parent.top; margins: 10; leftMargin: 12; rightMargin: 8 }
                             spacing: 8
                             Item {
-                                width: parent.width; height: 34
+                                width: parent.width; height: 38
                                 // the members: one round tile per phone, stacked
                                 Row {
                                     id: faces
                                     anchors { left: parent.left; verticalCenter: parent.verticalCenter }
-                                    spacing: -11
+                                    spacing: -12
                                     Repeater {
                                         model: phonesCard.phones.length ? phonesCard.phones.slice(0, 4) : [null]
                                         delegate: Rectangle {
                                             required property var modelData
                                             required property int index
                                             z: 10 - index
-                                            width: 30; height: 30; radius: 15
+                                            readonly property bool apple: !!modelData && modelData.kind === "ios"
+                                            readonly property bool on: !!modelData && modelData.online && !modelData.block
+                                            width: 34; height: 34; radius: 17
                                             color: Theme.card
+                                            // the design's phone tiles: Android mint, iPhone lavender; offline ones faded
                                             Rectangle {
                                                 anchors { fill: parent; margins: 2 }
                                                 radius: width / 2
-                                                color: modelData && modelData.watching ? Qt.alpha(Theme.accent, 0.22)
-                                                       : Qt.alpha(modelData && modelData.online ? Theme.green : Theme.accent, modelData && modelData.online ? 0.16 : 0.10)
+                                                id: face
+                                                readonly property color c1: parent.apple ? "#B8ACF5" : "#9BE3BE"
+                                                readonly property color c2: parent.apple ? "#A9DCE8" : "#6CCFC0"
+                                                readonly property bool lit: !!modelData && parent.on
+                                                gradient: Gradient {
+                                                    orientation: Gradient.Vertical
+                                                    GradientStop { position: 0; color: !modelData ? Qt.alpha(Theme.accent, 0.16) : face.lit ? face.c1 : Qt.tint(Theme.card, Qt.alpha(face.c1, 0.20)) }
+                                                    GradientStop { position: 1; color: !modelData ? Qt.alpha(Theme.accent, 0.10) : face.lit ? face.c2 : Qt.tint(Theme.card, Qt.alpha(face.c2, 0.12)) }
+                                                }
+                                                Rectangle {      // a soft shine on the lit ones
+                                                    visible: face.lit
+                                                    anchors { fill: parent; margins: 1 }
+                                                    radius: width / 2
+                                                    color: "transparent"
+                                                    border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.35)
+                                                }
                                                 Icon {
                                                     anchors.centerIn: parent
                                                     name: !modelData ? "qr" : /ipad|tab/i.test(modelData.model || "") ? "tablet"
                                                           : modelData.kind === "ios" ? "iphone" : modelData.kind === "android" ? "android" : "phone"
-                                                    size: 14; stroke: 2
-                                                    color: !modelData ? Theme.link : modelData.block ? Theme.err : modelData.online ? Theme.text : Theme.dim
+                                                    size: 15; stroke: 2.1
+                                                    color: !modelData ? Theme.link : modelData.block ? Theme.err : face.lit ? "#1E1B33" : face.c1
                                                 }
                                             }
                                             Rectangle {      // its state
                                                 visible: !!modelData
-                                                anchors { right: parent.right; bottom: parent.bottom; rightMargin: 1; bottomMargin: 1 }
-                                                width: 9; height: 9; radius: 5
+                                                anchors { right: parent.right; bottom: parent.bottom; rightMargin: 0; bottomMargin: 0 }
+                                                width: 11; height: 11; radius: 6
                                                 color: modelData ? phonesCard.dotOf(modelData) : "transparent"
                                                 border.width: 2; border.color: Theme.card
                                             }
@@ -208,7 +252,7 @@ Item {
                                     }
                                     Rectangle {
                                         visible: phonesCard.phones.length > 4
-                                        width: 30; height: 30; radius: 15
+                                        width: 34; height: 34; radius: 17
                                         color: Theme.card
                                         Rectangle {
                                             anchors { fill: parent; margins: 2 }
@@ -223,7 +267,7 @@ Item {
                                     }
                                 }
                                 Column {
-                                    anchors { left: faces.right; leftMargin: 10; right: pairBtn.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                                    anchors { left: faces.right; leftMargin: 12; right: parent.right; verticalCenter: parent.verticalCenter }
                                     spacing: 2
                                     Row {
                                         visible: phonesCard.phones.length > 0
@@ -276,17 +320,6 @@ Item {
                                         font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
                                         elide: Text.ElideRight
                                     }
-                                }
-                                AppButton {
-                                    id: pairBtn
-                                    objectName: "pairPhoneButton"
-                                    visible: phonesCard.phones.length > 0
-                                    anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-                                    kind: "ghost"; compact: true; implicitWidth: 30; implicitHeight: 30
-                                    iconName: "qr"; iconSize: 15
-                                    ink: Theme.accent
-                                    Accessible.name: qsTr("Pair a phone")
-                                    onClicked: page.openPhones(true)
                                 }
                             }
                             // now watching: only while a phone plays something

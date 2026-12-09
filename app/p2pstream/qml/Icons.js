@@ -11,9 +11,9 @@ var paths = {
     eye: "M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
     remote: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
     block: O(12, 12, 9) + "M5.6 5.6l12.8 12.8",
-    // a phone by its system. android: the Android robot's head (CC BY 3.0, Google; credited in About).
-    // iphone: an iPhone's outline with its Dynamic Island. Never Apple's logo: Apple doesn't allow it.
-    android: "M3.5 18.5a8.5 8.5 0 0 1 17 0zM7.6 11.4 5.6 8M16.4 11.4 18.4 8M9 14.9h.01M15 14.9h.01",
+    // a phone by its system, our own marks (no system logos or mascots): android = a phone with a punch-hole camera,
+    // iphone = a phone with its Dynamic Island. The tile colour (mint / lavender) tells them apart at a glance too.
+    android: "M7.5 2.5h9a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM12 5.4h.01M10 18.6h4",
     iphone: "M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM10.6 5.3h2.8",
     qr: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z",
     // line version of the app icon's centre (qml/logo.svg): three peers around a play button
