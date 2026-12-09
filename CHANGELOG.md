@@ -6,6 +6,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-09
+
+### Added
+- **Watch on your phone with TMSP Deck** (Android for now; iPhone later). Pair a phone on your home Wi-Fi by scanning
+  the QR code under **Phones** in the sidebar. The phone shows this PC's library and plays videos and albums straight
+  from the PC, even ones still downloading, and remembers where each phone stopped. Nothing goes through the internet.
+- **Each phone's role is set on the PC.** A new phone is a **Viewer**: it watches. Make it a **Remote** on the Phones
+  page and it also sees speeds, peers and storage, and can pause, start and limit downloads. Block a phone for
+  15 minutes, an hour, a day or until you unblock it, or unpair it.
+- **Phones page and card**: every paired phone, whether it is online, its role, what it is watching and how much the
+  PC is sending to it.
+- **Music on the phone**: an album opens on its player with each track's cover, title and artist, a live spectrum
+  (worked out on the PC), the track's format, bit rate and sample rate, and keeps playing with the screen off or in
+  another app, with controls in the notification.
+
+### Changed
+- **Sidebar headings**: the cards sit under Phones, This PC and Network. Publish is hidden until publishing exists.
+
+### Fixed
+- **No sound, or a song that never starts, when the sound device fails.** If the sound output won't start (a broken
+  driver), the sound moves to the next speakers or headphones, the video carries on where it was, and a message
+  says where the sound went.
+
 ## [1.19.0] - 2026-12-09
 
 ### Added
