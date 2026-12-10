@@ -6,6 +6,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.29.0] - 2026-12-11
+
+### Added
+- **TMSP Deck: watch from anywhere.** A phone outside your home now plays your videos too, not only the library.
+  Once it reaches this PC through the relay it opens a direct, encrypted connection to it (peer to peer, WebRTC),
+  and the top bar says **P2P**. Quality, Auto, Original with seeking, album covers and the spectrum all work as at
+  home. When no direct way gets through (some mobile networks), the connection goes through our TURN server
+  instead, still encrypted. Needs TMSP Deck 1.29.0 on the phone.
+- The Phones page shows a phone connected this way as **Peer to peer, straight to this PC**.
+
+### Changed
+- **The pairing link you send a friend no longer holds your home's addresses** (they mean nothing outside your
+  network). The QR code leaves out virtual network adapters (Hyper-V, WSL, VPN switches), so phones at home find
+  the PC at the first try. A phone needs TMSP Deck 1.29.0 to use a link without addresses.
+
+### Fixed
+- **TMSP Deck: switching quality while a video loads no longer stalls.** Two requests at two sizes made this PC
+  start the copy over for each other again and again.
+- A phone pairing again keeps its watch positions.
+
 ## [1.28.0] - 2026-12-10
 
 ### Added
