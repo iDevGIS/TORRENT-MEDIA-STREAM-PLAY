@@ -1,10 +1,11 @@
-# Codemagic: TMSP Deck (mobile/) for iPhone -> TestFlight.
-# Started by hand from Codemagic (no trigger here): a build per release, like the Android APK.
-# Needs, in Codemagic's team settings: an App Store Connect API key named "TMSP Deck ASC" (Team integrations >
-# Developer Portal, App Manager access) and an Apple Distribution certificate (Code signing identities, generated
-# with that key). The app record com.idevgis.tmspdeck must exist in App Store Connect.
-# The build number is pubspec's (tools/version.py: 1.27.0 -> 12700), so each version uploads once: TestFlight
-# refuses a build number it already has.
+# Codemagic: TMSP Deck (mobile/) for iPhone -> TestFlight. Started by hand (no build per push).
+# What it uses on Codemagic (personal account): the App Store Connect API key "desktopdeck-asc" (the Apple team's
+# key, shared with Desktop Deck), the Apple Distribution certificate "idevgis-distribution" and the App Store profile
+# "tmspdeck_appstore" (com.idevgis.tmspdeck, with App Groups group.com.idevgis.tmspdeck and Push Notifications).
+# The app in App Store Connect: "TMSP Deck", Apple ID 6845540792, SKU tmspdeck-ios.
+# Version and build number come from pubspec.yaml, written by app/tools/version.py (1.27.0 -> 12700), the same as
+# Windows and Android: never override them here. TestFlight refuses a build number it already has, so each version
+# uploads once; the check below stops before building rather than after.
 workflows:
   ios-testflight:
     name: TMSP Deck iOS -> TestFlight
@@ -12,7 +13,7 @@ workflows:
     max_build_duration: 60
     working_directory: mobile
     integrations:
-      app_store_connect: TMSP Deck ASC
+      app_store_connect: desktopdeck-asc
     environment:
       flutter: 3.50.1
       xcode: latest
@@ -20,6 +21,10 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.idevgis.tmspdeck
+      vars:
+        APP_STORE_APPLE_ID: 6845540792
+    triggering:
+      events: []
     scripts:
       - name: Packages
         script: flutter pub get
@@ -27,6 +32,15 @@ workflows:
         script: |
           flutter analyze
           flutter test
+      - name: Build number not yet on TestFlight
+        script: |
+          BUILD=$(sed -nE 's/^version: *[^+]+\+([0-9]+).*/\1/p' pubspec.yaml)
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          echo "pubspec build $BUILD, latest on TestFlight $LATEST"
+          if [ "$BUILD" -le "$LATEST" ]; then
+            echo "Build $BUILD is already on TestFlight: set a new version with app/tools/version.py first"
+            exit 1
+          fi
       - name: Signing profiles on the Xcode project
         script: xcode-project use-profiles
       - name: Build the ipa
@@ -37,4 +51,6 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        # internal testers get it as soon as it is processed; true would also send it to external beta review,
+        # which needs Test Information filled in first
+        submit_to_testflight: false

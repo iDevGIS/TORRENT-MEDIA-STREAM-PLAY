@@ -429,6 +429,12 @@ Not yet: the relay / P2P (WebRTC) path from outside the home, the pairing link f
   `shell.dart` the floating tab bar (Remote only for a Remote; no Live tab until Live exists). The `phones` command gives
   the Phones screen (a Viewer gets its own row only); `limits` takes up -1 = don't upload. media_kit (libmpv) plays; Android needs `usesCleartextTraffic` and iOS `NSAllowsLocalNetworking` for the
   LAN HTTP. `flutter test` / `flutter analyze` must pass. `pubspec.yaml`'s version is written by `tools/version.py`.
+- **iPhone builds** (no Mac): Codemagic, `codemagic.yaml` at the repo root, workflow `ios-testflight`, started by hand.
+  It signs with the account's API key `desktopdeck-asc`, the cert `idevgis-distribution` and the profile
+  `tmspdeck_appstore` (App ID `com.idevgis.tmspdeck` with App Groups `group.com.idevgis.tmspdeck` and Push, for Live
+  Activities and background pushes later; a new capability or extension = a new profile, fetched again in Codemagic).
+  App Store Connect: "TMSP Deck", Apple ID 6845540792. The build number is pubspec's: one TestFlight upload per
+  version (the workflow stops if it is already there). `ITSAppUsesNonExemptEncryption` = false, as Desktop Deck.
 - Tests: `tests/test_deck.py` (ports: random; the video test uses 46896/46897 like test_cast), `tests/test_version.py`.
 
 ## Updates (`app/p2pstream/updater.py`)
