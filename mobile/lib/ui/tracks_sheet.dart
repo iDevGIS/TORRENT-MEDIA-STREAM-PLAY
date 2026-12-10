@@ -56,7 +56,7 @@ TrackPick trackPick(String key, {required int no, String title = '', String lang
   return TrackPick(key, name, sub, lang: lang);
 }
 
-/// Shows the sheet; the key picked comes back (null: closed). [burned]: Auto/sizes, where a subtitle in the file is
+/// Shows the sheet; the key picked comes back (null: closed; 'style': the Subtitle style row). [burned]: Auto/sizes, where a subtitle in the file is
 /// drawn into the picture by the PC (said under the heading).
 Future<String?> showTracksSheet(BuildContext context,
         {required List<TrackPick> audio, required List<TrackPick> subs, required String audioOn, required String subOn, bool burned = false}) =>
@@ -85,6 +85,23 @@ Future<String?> showTracksSheet(BuildContext context,
           Text('Subtitles', style: tx(13, w: 800, color: t.dim)),
         ]),
         for (final p in subs) row(p, p.key == subOn),
+        const SizedBox(height: 10),
+        Tap(
+          onTap: () => Navigator.of(ctx).pop('style'),
+          label: 'Subtitle style',
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: t.line)),
+            child: Row(children: [
+              Ico('tune', size: 17, color: t.accentInk),
+              const SizedBox(width: 10),
+              Expanded(child: Text('Subtitle style', style: tx(14.5, w: 700, color: t.text))),
+              Text('Font, colour, size', style: tx(11.5, color: t.dim)),
+              const SizedBox(width: 6),
+              Ico('chevR', size: 15, color: t.dim),
+            ]),
+          ),
+        ),
         const SizedBox(height: 12),
         Text(
             burned

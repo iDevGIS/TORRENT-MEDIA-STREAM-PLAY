@@ -182,6 +182,7 @@ class LibraryHost(DeckHost):
             # alang / slang: the languages it liked last time ("tha,th"), used when nothing was picked
             pick = {k: int(v.get(k) or 0) for k in ("audio", "sub")}
             pick.update({k: str(v.get(k) or "")[:40] for k in ("alang", "slang")})
+            pick["style"] = v.get("style") if isinstance(v.get("style"), dict) else {}     # the phone's subtitle style
             return self._play(device, str(v["id"]), int(v.get("episode", -1)), session.local_ip,
                               str(v.get("quality") or "original"), pick)
         if action == "stop":
@@ -315,7 +316,7 @@ class LibraryHost(DeckHost):
             # a subtitle is burned in only when one was picked, or the language liked has one ("off" stays off)
             sid = pick.get("sub", 0)
             sid = hls.pick_track(tracks["subs"], sid, "" if sid < 0 else pick.get("slang", "")) if sid >= 0 else 0
-            return hls.HlsServer(hls.Hls(url, info, self.work_dir, aid=aid, sid=sid), ip)
+            return hls.HlsServer(hls.Hls(url, info, self.work_dir, aid=aid, sid=sid, style=pick.get("style")), ip)
         except Exception:
             log.exception("deck: transcode")
             return None

@@ -2,6 +2,7 @@
 // phone's role) and sends commands. The role comes only from the PC; the PC checks it again on every command.
 // A phone may be paired with several PCs ("Your PCs", as in PC-WRAP Deck) and is connected to one at a time.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
@@ -10,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/link.dart';
 import '../core/pair_uri.dart';
 import '../core/session.dart';
+import '../core/sub_style.dart';
 import '../version.dart';
 import 'store.dart';
 
@@ -65,6 +67,11 @@ class Deck extends ChangeNotifier {
   /// "eng"): the next video starts in them when it has them. slang '' = subtitles off.
   String alang = '', slang = '';
 
+  /// How subtitles look (Subtitle style sheet), and your own presets of it. Sent with `play` too, so a subtitle the PC
+  /// draws into the picture looks the same.
+  SubStyle subStyle = const SubStyle();
+  List<SubPreset> subPresets = const [];
+
   bool get isRemote => state['role'] == 'remote';
   String get pcName => (state['name'] as String?) ?? pc?.name ?? '';
   String get pcVersion => state['version'] is String ? '${state['version']} (${state['build']})' : '';
@@ -87,6 +94,8 @@ class Deck extends ChangeNotifier {
     quality = await store.pref('quality') ?? 'auto';
     alang = await store.pref('alang') ?? '';
     slang = await store.pref('slang') ?? '';
+    subStyle = SubStyle.fromJson(await store.pref('subStyle'));
+    subPresets = SubPreset.listFrom(await store.pref('subPresets'));
     _poll = Timer.periodic(const Duration(seconds: 3), (_) => _tick());
     pcs = await store.pcs();
     final cur = await store.current();
@@ -391,6 +400,27 @@ class Deck extends ChangeNotifier {
       slang = subs;
       await store.setPref('slang', subs);
     }
+  }
+
+  Future<void> setSubStyle(SubStyle s) async {
+    subStyle = s;
+    notifyListeners();
+    await store.setPref('subStyle', jsonEncode(s.toJson()));
+  }
+
+  /// Keep the style in use as one of your presets (the same name replaces it).
+  Future<void> saveSubPreset(String name) async {
+    name = name.trim();
+    if (name.isEmpty) return;
+    subPresets = SubPreset.listFrom(SubPreset.listJson([...subPresets.where((p) => p.name != name), SubPreset(name, subStyle)]));
+    notifyListeners();
+    await store.setPref('subPresets', SubPreset.listJson(subPresets));
+  }
+
+  Future<void> deleteSubPreset(String name) async {
+    subPresets = [...subPresets.where((p) => p.name != name)];
+    notifyListeners();
+    await store.setPref('subPresets', SubPreset.listJson(subPresets));
   }
 
   Future<void> setAutoNext(bool on) async {

@@ -4,12 +4,13 @@ Backend: the one QObject the QML talks to. Wraps the engine Library, keeps UI st
 """
 from __future__ import annotations
 
+import json
 import os
 
 from PySide6.QtCore import (Property, QObject, QSettings, Qt, QTimer, QUrl, Signal, Slot)
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 
-from . import __version__, audio, geo, video
+from . import __version__, audio, geo, subtitles, video
 from .engine import Library, SourceError
 from .names import pretty_title
 from .mpvitem import upscalers_available
@@ -336,6 +337,41 @@ class Backend(QObject):
 
     # brightness, contrast, saturation, gamma, hue (-100..100); MpvVideo.imageAdjust
     pictureAdjust = Property("QVariantList", _get_pic_adjust, _set_pic_adjust, notify=settingsChanged)
+
+    # -- how subtitles look (SubtitleStylePanel.qml, subtitles.py): the style in use and the user's own presets --------
+    def _get_sub_style(self):
+        return subtitles.clean(str(self.settings.value("subStyle", "") or ""))
+
+    def _set_sub_style(self, v):
+        self.settings.setValue("subStyle", json.dumps(subtitles.clean(dict(v) if v else {})))
+        self.settingsChanged.emit()
+
+    subStyle = Property("QVariantMap", _get_sub_style, _set_sub_style, notify=settingsChanged)
+
+    def _get_sub_presets(self):
+        return subtitles.clean_presets(str(self.settings.value("subPresets", "") or ""))
+
+    # the user's own: [{name, style}]
+    subPresets = Property("QVariantList", _get_sub_presets, notify=settingsChanged)
+
+    @Slot(result="QVariantList")
+    def subBuiltinPresets(self):
+        """[[id, style]] in the panel's order (the names are translated in QML)."""
+        return [[pid, subtitles.preset(pid)] for pid, _ in subtitles.PRESETS]
+
+    @Slot(str)
+    def saveSubPreset(self, name):
+        """Keep the style in use under a name (the same name replaces it)."""
+        name = (name or "").strip()
+        if name:
+            self.settings.setValue("subPresets", json.dumps(subtitles.clean_presets(
+                self._get_sub_presets() + [{"name": name, "style": self._get_sub_style()}])))
+            self.settingsChanged.emit()
+
+    @Slot(str)
+    def deleteSubPreset(self, name):
+        self.settings.setValue("subPresets", json.dumps([p for p in self._get_sub_presets() if p["name"] != name]))
+        self.settingsChanged.emit()
 
     def _get_audio_device(self):
         return str(self.settings.value("audioDevice", "auto") or "auto")

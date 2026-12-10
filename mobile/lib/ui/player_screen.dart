@@ -22,6 +22,7 @@ import 'cards.dart';
 import 'details_screen.dart';
 import 'kit.dart';
 import 'quality_sheet.dart';
+import 'sub_style_sheet.dart';
 import 'tracks_sheet.dart';
 
 class PlayerScreen extends StatefulWidget {
@@ -160,6 +161,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
       if (_sid != 0) 'sub': _sid,
       if (deck.alang.isNotEmpty) 'alang': deck.alang,
       if (deck.slang.isNotEmpty) 'slang': deck.slang,
+      'style': deck.subStyle.toJson(),       // a subtitle the PC draws into the picture looks like the phone's own
     });
     if (!mounted) return;
     if (!r.ok) {
@@ -298,6 +300,13 @@ class _PlayerScreenState extends State<PlayerScreen> {
     if (_fileSub.isNotEmpty) sOn = _fileSub;
     final k = await showTracksSheet(context, audio: audio.length > 1 ? audio : const [], subs: subs, audioOn: aOn, subOn: sOn, burned: info != null);
     if (k == null || !mounted || (k == aOn) || (k == sOn)) return;
+    if (k == 'style') {
+      final was = deck.subStyle;
+      await showSubStyleSheet(context, deck);
+      // a subtitle the PC draws into the picture changes only when it makes the picture again
+      if (mounted && info != null && phase == 'playing' && ((info['sid'] as num?) ?? 0) > 0 && !was.same(deck.subStyle)) await _reopen();
+      return;
+    }
     final pick = [...audio, ...subs].firstWhere((p) => p.key == k);
     final restart = info != null && phase == 'playing';
     if (k.startsWith('a')) {
@@ -488,9 +497,13 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 controls: NoVideoControls,
                 // play on with the screen off or in another app (Playback keeps the service up): media_kit pauses by default
                 pauseUponEnteringBackgroundMode: false,
+                // subtitles are drawn by SubtitleOverlay below, in the phone's subtitle style
+                subtitleViewConfiguration: const SubtitleViewConfiguration(visible: false),
                 fill: _soundOnly ? Colors.transparent : Colors.black)
           else if (deck.video(id)?['music'] != true)
             Opacity(opacity: .55, child: Poster(id: id, cover: coverOf(deck, deck.video(id) ?? const {}))),
+          if (phase == 'playing' && !_soundOnly)
+            ListenableBuilder(listenable: deck, builder: (_, _) => SubtitleOverlay(player: player, style: deck.subStyle)),
           if (phase != 'playing' || buffering)
             Center(
               child: Padding(

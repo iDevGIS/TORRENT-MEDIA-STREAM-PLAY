@@ -36,7 +36,7 @@ import mpv
 QML_IMPORT_NAME = "P2PStream.Video"
 QML_IMPORT_MAJOR_VERSION = 1
 
-from . import audio, video
+from . import audio, subtitles, video
 from .platform import rtx_gpu, shader_dir
 
 log = logging.getLogger(__name__)
@@ -189,6 +189,7 @@ class MpvVideo(QQuickFramebufferObject):
     levelingChanged = Signal()
     equalizerChanged = Signal()
     imageAdjustChanged = Signal()
+    subStyleChanged = Signal()
     audioDevicesChanged = Signal()
     endReached = Signal()
     fileLoaded = Signal()
@@ -235,6 +236,7 @@ class MpvVideo(QQuickFramebufferObject):
         self._leveling = "off"      # Auto volume: off | even | night (audio.py)
         self._eq: list[float] | None = None     # the equalizer's ten gains (dB), None = off (audio.eq_filter)
         self._picture = [0, 0, 0, 0, 0]          # brightness, contrast, saturation, gamma, hue: -100..100
+        self._sub_style = subtitles.clean({})    # how subtitles look (subtitles.py, SubtitleStylePanel)
         self._audio_device = "auto"     # sound output picked in the Audio menu (mpv audio-device)
         self._audio_devices = [{"id": "auto", "name": ""}]
         self._audio_used = "auto"       # what mpv plays through: the pick, or "auto" while it is unplugged
@@ -763,6 +765,26 @@ class MpvVideo(QQuickFramebufferObject):
     # brightness, contrast, saturation, gamma, hue (mpv's video equalizer, -100..100, 0 = as filmed)
     imageAdjust = Property("QVariantList", _get_image_adjust, _set_image_adjust, notify=imageAdjustChanged)
 
+    # -- how subtitles look -------------------------------------------------------
+    def _get_sub_style(self):
+        return dict(self._sub_style)
+
+    def _set_sub_style(self, style):
+        s = subtitles.clean(dict(style) if style else {})
+        if s == self._sub_style:
+            return
+        self._sub_style = s
+        if self._player is not None and not self._dead:
+            for k, v in subtitles.mpv_options(s).items():
+                try:
+                    self._player[k] = v
+                except Exception as e:
+                    log.debug("subtitle style %s: %s", k, e)
+        self.subStyleChanged.emit()
+
+    # font, size, colours, outline, shadow or box, height (subtitles.DEFAULT); Bigger/Smaller text move `size`
+    subStyle = Property("QVariantMap", _get_sub_style, _set_sub_style, notify=subStyleChanged)
+
     # -- sound output ------------------------------------------------------------
     def _on_log(self, level, prefix, text):
         """mpv's warnings and errors (its own thread). An output that won't start leaves the file with no sound: a
@@ -1176,11 +1198,6 @@ class MpvVideo(QQuickFramebufferObject):
             return
         path = QUrl(path_or_url).toLocalFile() if path_or_url.startswith("file:") else path_or_url
         self._player.command_async("sub-add", path, "select")
-
-    @Slot(str)
-    def setSubScale(self, scale):
-        if self._player is not None:
-            self._player["sub-scale"] = float(scale)
 
     # -- picture quality -------------------------------------------------------
     def _get_upscale(self):

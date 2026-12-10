@@ -28,6 +28,8 @@ import time
 from fractions import Fraction
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from .. import subtitles
+
 log = logging.getLogger("p2pstream.deck")
 
 SEG = 4.0                 # target seconds per segment (the real length is a whole number of frames: Hls.seg)
@@ -312,6 +314,11 @@ def video_filter(box_w: int, box_h: int, fps: Fraction, hdr: bool, placebo: bool
             f"zscale=t=bt709:m=bt709:r=tv,format=yuv420p,scale={fit}]")
 
 
+def sub_options(hls: "Hls") -> dict:
+    """A subtitle burned into the picture is drawn the way the phone set its subtitle style (subtitles.py)."""
+    return {k.replace("-", "_"): v for k, v in subtitles.mpv_options(hls.style).items()} if hls.sid else {}
+
+
 class _Run:
     """One libmpv encode of one level, from segment `start` on, into `<dir>/<run>-<n>.ts`."""
 
@@ -336,6 +343,7 @@ class _Run:
                  # the sound track picked on the phone, and its subtitle burned into the picture (vo_lavc draws it)
                  aid=str(hls.aid) if hls.aid else "auto", sid=str(hls.sid) if hls.sid else "no",
                  network_timeout=600, demuxer_max_bytes="64MiB", ytdl=False, load_scripts=False, terminal=False)
+        o.update(sub_options(hls))
         if level == AUDIO or not hls.info["video"]:
             o.update(video="no", ovc="libx264")
         else:
@@ -416,10 +424,12 @@ def _quiet(fn) -> None:
 class Hls:
     """One phone's transcoded viewing of one video (read from `src`, the Streamer's localhost URL)."""
 
-    def __init__(self, src: str, info: dict, work_dir: str, enc: str | None = None, aid: int = 0, sid: int = 0):
+    def __init__(self, src: str, info: dict, work_dir: str, enc: str | None = None, aid: int = 0, sid: int = 0,
+                 style: dict | None = None):
         self.src = src
         self.info = info
         self.aid, self.sid = aid, sid       # the file's sound track (0 = mpv's choice) and a subtitle to burn in (0 = none)
+        self.style = subtitles.clean(style or {})       # how that subtitle looks (the phone's subtitle style)
         self.dir = os.path.join(work_dir, secrets.token_hex(6))
         os.makedirs(self.dir, exist_ok=True)
         self.encoder = enc or (encoder() if info["video"] else "libx264")

@@ -479,6 +479,7 @@ Item {
             leveling: backend.autoVolume
             equalizer: backend.eqOn ? backend.eqGains : []
             imageAdjust: backend.pictureAdjust
+            subStyle: backend.subStyle
             audioDevice: backend.audioDevice
             // HDR / RTX mode: mpv in a native HDR window (not while casting: the TV plays then)
             // (not under a dialog of the main window: Qt can't draw it over the native video, see Main.dialogOpen)
@@ -1159,10 +1160,18 @@ Item {
         EffectsPanel {
             id: effectsPanel
             anchors.fill: parent
-            visible: player.effectsOpen
+            visible: player.effectsOpen && tab !== "subs"
             z: 2
             casting: player.casting
             mpv: video
+            onClose: player.effectsOpen = false
+        }
+        // Subtitles menu ▸ Subtitle style…: the same slot, as Effects' third page (openEffects("subs"))
+        SubtitleStylePanel {
+            anchors.fill: parent
+            visible: player.effectsOpen && effectsPanel.tab === "subs"
+            z: 2
+            casting: player.casting
             onClose: player.effectsOpen = false
         }
 
@@ -1615,12 +1624,18 @@ Item {
         }
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         StyledMenuItem { iconName: "plus"; text: qsTr("Add subtitle file…"); onTriggered: subDialog.open() }
-        StyledMenuItem { iconName: "plus"; text: qsTr("Bigger text"); hint: "×" + subScale.toFixed(1); onTriggered: { subScale = Math.min(2.5, subScale + 0.1); video.setSubScale(subScale) } }
-        StyledMenuItem { iconName: "close"; text: qsTr("Smaller text"); onTriggered: { subScale = Math.max(0.5, subScale - 0.1); video.setSubScale(subScale) } }
+        StyledMenuItem { iconName: "cc"; text: qsTr("Subtitle style…"); onTriggered: Qt.callLater(player.openEffects, "subs") }
+        StyledMenuItem { iconName: "plus"; text: qsTr("Bigger text"); hint: "×" + backend.subStyle.size.toFixed(1); onTriggered: player.subSize(0.1) }
+        StyledMenuItem { iconName: "close"; text: qsTr("Smaller text"); onTriggered: player.subSize(-0.1) }
         StyledMenuItem { iconName: "replay"; text: qsTr("Show earlier"); hint: (video.subDelay >= 0 ? "+" : "") + video.subDelay.toFixed(1) + " s"; onTriggered: video.subDelay = video.subDelay - 0.1 }
         StyledMenuItem { iconName: "forward"; text: qsTr("Show later"); onTriggered: video.subDelay = video.subDelay + 0.1 }
     }
-    property real subScale: 1.0
+    // Bigger / Smaller text: the subtitle style's size (kept, like the rest of the style)
+    function subSize(step) {
+        const s = Object.assign({}, backend.subStyle)
+        s.size = Math.round(Math.max(0.5, Math.min(2.5, s.size + step)) * 100) / 100
+        backend.subStyle = s
+    }
 
     // The Audio menu, in a fixed order: Audio track · Sound (equalizer, volume, sync) · Auto volume · Sound output.
     // The tracks and the devices change while it plays, so Instantiators insert them right under their own header,
