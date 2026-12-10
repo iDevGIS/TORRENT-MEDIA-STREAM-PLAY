@@ -785,13 +785,48 @@ Future<T?> showDeckSheet<T>(BuildContext context, WidgetBuilder builder) => show
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 22),
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Center(child: Container(width: 40, height: 5, margin: const EdgeInsets.only(bottom: 16), decoration: BoxDecoration(color: t.track, borderRadius: BorderRadius.circular(3)))),
-                Flexible(child: SingleChildScrollView(child: builder(ctx))),
+                // A sheet as tall as the screen is all scroll view, so the sheet's own drag never sees a swipe down and
+                // iOS has no back button: pulling down past the top closes it (Android overscrolls, iOS bounces).
+                Flexible(child: _PullToClose(child: SingleChildScrollView(child: builder(ctx)))),
               ]),
             ),
           ),
         );
       },
     );
+
+class _PullToClose extends StatefulWidget {
+  const _PullToClose({required this.child});
+  final Widget child;
+
+  @override
+  State<_PullToClose> createState() => _PullToCloseState();
+}
+
+class _PullToCloseState extends State<_PullToClose> {
+  double pulled = 0;
+  bool closed = false;
+
+  bool _on(ScrollNotification n) {
+    if (closed || n.depth != 0) return false;
+    final dragging = switch (n) {
+      ScrollUpdateNotification(:final dragDetails) => dragDetails != null,
+      OverscrollNotification(:final dragDetails) => dragDetails != null,
+      _ => false,
+    };
+    if (n is ScrollStartNotification || n is ScrollEndNotification) pulled = 0;
+    if (n is OverscrollNotification && n.overscroll < 0 && dragging) pulled -= n.overscroll; // clamping (Android)
+    final bounced = n.metrics.pixels < n.metrics.minScrollExtent ? n.metrics.minScrollExtent - n.metrics.pixels : 0.0; // iOS: its friction gives ~40 for a 90 px pull
+    if (dragging && (pulled > 60 || bounced > 40)) {
+      closed = true;
+      Navigator.of(context).maybePop();
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) => NotificationListener<ScrollNotification>(onNotification: _on, child: widget.child);
+}
 
 /// The design's toast: a card that slides in under the top, with a green tick.
 void toast(BuildContext context, String text, {String icon = 'check', Gradient grad = kMint}) {

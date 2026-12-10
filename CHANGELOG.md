@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 - **Phones page: a long connection fits.** "Peer to peer, straight to this PC" (and the relay's wording) was cut short in a phone's details; it now takes a second line.
+- **TMSP Deck: a sheet as tall as the screen closes on iPhone.** The Subtitle style sheet filled the screen, so a swipe down only scrolled it and an iPhone had no way out (Android has its back button). Pulling down past the top now closes every sheet.
 
 ## [1.29.0] - 2026-12-11
 
