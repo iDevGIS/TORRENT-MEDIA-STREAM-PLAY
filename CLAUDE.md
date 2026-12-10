@@ -246,7 +246,9 @@ python tools/version.py --set 1.21.0   # a new version: writes it for Windows, A
   (`DESKTOP-DECK/apps/mobile/lib/ui/shell/deck_sound.dart`) is the reference for looks and tuning.
   **Albums:** `streamer.video_files` falls back to `AUDIO_EXT` when a torrent has no video; tracks are episodes, the
   first track plays first, and the next one starts with no countdown (`PlayerPage.album`).
-  **Tracks panel** (`TrackPanel.qml`, in the drawer slot, `PlayerPage.tracksOpen`): `Library.episodes` adds title,
+  **Tracks panel** (`TrackPanel.qml`, in the drawer slot, `PlayerPage.tracksOpen`): a series' episodes use it too (`video: true`:
+  numbered tiles with the watch progress, rows titled SxxEyy under the show from `pretty_title`; the Episodes popup is
+  fullscreen only). `Library.episodes` adds title,
   artist and cover for music rows. `tags.py` reads ID3v2 / FLAC tags in plain Python (no tag library) once the
   pieces holding them are on disk, caches per (lesson, file) until more arrives, and writes covers to
   `data/covers/<lesson>/`; else the file name ("004. Title - Artist") and a downloaded cover.jpg/folder.jpg.

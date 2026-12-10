@@ -591,33 +591,35 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
     </div>
 
     <sc-if value="{{showTracks}}" hint-placeholder-val="{{ false }}">
-      <aside style="width: 400px; flex-shrink: 0; box-sizing: border-box; background: {{c.side}}; border-left: 1px solid {{c.line}}; display: flex; flex-direction: column" aria-label="Tracks">
+      <aside style="width: 400px; flex-shrink: 0; box-sizing: border-box; background: {{c.side}}; border-left: 1px solid {{c.line}}; display: flex; flex-direction: column" aria-label="{{epTitle}}">
         <div style="display: flex; gap: 14px; padding: 18px 12px 0 18px">
           <div style="width: 72px; height: 72px; flex-shrink: 0; border-radius: 12px; background: {{tkAlbumArt}}"></div>
           <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
-            <span style="font-size: 10px; font-weight: 700; letter-spacing: 1.6px; color: {{c.accent}}">TRACKS</span>
-            <strong style="font-size: 15px; font-weight: 700; line-height: 1.3">[Album title]</strong>
-            <span style="font-size: 12px; color: {{c.dim}}">12 tracks · 2 of 12 played</span>
+            <span style="font-size: 10px; font-weight: 700; letter-spacing: 1.6px; color: {{c.accent}}">{{tkLabel}}</span>
+            <strong style="font-size: 15px; font-weight: 700; line-height: 1.3">{{tkName}}</strong>
+            <span style="font-size: 12px; color: {{c.dim}}">{{tkCount}}</span>
           </div>
-          <button type="button" class="cbtn" onClick="{{openEpisodes}}" aria-label="Close tracks" style="width: 32px; height: 32px; border-radius: 10px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          <button type="button" class="cbtn" onClick="{{openEpisodes}}" aria-label="Close" style="width: 32px; height: 32px; border-radius: 10px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
         </div>
         <div style="margin: 14px 18px 0; display: flex; flex-direction: column; gap: 6px">
           <div style="display: flex; align-items: center; gap: 6px; font-size: 12px">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.amberDot}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"></path></svg>
             <strong style="flex: 1; font-weight: 600">3 of 12 downloaded</strong>
-            <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">14.6 MB / 58.2 MB</span>
+            <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">{{tkBytes}}</span>
           </div>
           <div style="height: 4px; border-radius: 2px; background: {{c.line}}"><div style="width: 25%; height: 100%; border-radius: 2px; background: {{c.amberDot}}"></div></div>
         </div>
         <div style="margin: 14px 14px 6px; height: 38px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.pop}}; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: {{c.dim}}; font-size: 13px">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M16 16l4.5 4.5"></path></svg>
-          Search tracks
+          {{tkSearch}}
         </div>
         <div style="flex: 1; min-height: 0; overflow: auto; padding: 4px 0">
           <sc-for list="{{tkRows}}" as="t" hint-placeholder-count="8">
             <button type="button" class="cbtn" onClick="{{t.pick}}" style="position: relative; width: calc(100% - 16px); margin: 0 8px; height: 70px; box-sizing: border-box; padding: 0 12px; border: 0; border-radius: 12px; background: {{t.bg}}; color: {{c.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
               <sc-if value="{{t.cur}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: {{c.accent}}"></span></sc-if>
               <span style="position: relative; width: 46px; height: 46px; flex-shrink: 0; border-radius: 8px; background: {{t.art}}; opacity: {{t.artOp}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
+                <span style="font-size: 17px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums">{{t.label}}</span>
+                <sc-if value="{{t.watchBar}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(0,0,0,.45)"><span style="display: block; width: {{t.watchPct}}%; height: 100%; background: #fff"></span></span></sc-if>
                 <sc-if value="{{t.cur}}" hint-placeholder-val="{{ false }}">
                   <span style="position: absolute; inset: 0; background: rgba(8,10,20,.55); display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding-bottom: 14px">
                     <span style="width: 4px; height: 12px; border-radius: 2px; background: #fff; animation: tkeq .32s ease-in-out infinite alternate"></span>
@@ -643,17 +645,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
                 <div style="display: flex; align-items: center; gap: 7px">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{c.amberDot}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-8.5 6"></path></svg>
                   <strong style="flex: 1; font-size: 13px; color: {{c.amberDot}}">Downloading 61%</strong>
-                  <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">2.6 MB / 4.2 MB</span>
+                  <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">{{tkCard}}</span>
                 </div>
                 <div style="height: 5px; border-radius: 3px; background: {{c.line}}"><div style="width: 61%; height: 100%; border-radius: 3px; background: {{c.amberDot}}"></div></div>
                 <span style="font-size: 11px; color: {{c.dim}}">Plays next, so it is downloading now.</span>
                 <div style="height: 1px; background: {{c.line}}"></div>
                 <div style="display: grid; grid-template-columns: 64px 1fr; gap: 7px 10px; font-size: 12px">
-                  <span style="font-size: 11px; color: {{c.dim}}">Format</span><span>FLAC · 24-bit · 96 kHz · Stereo</span>
-                  <span style="font-size: 11px; color: {{c.dim}}">Length</span><span>3:09</span>
-                  <span style="font-size: 11px; color: {{c.dim}}">Bit rate</span><span>2310 kb/s</span>
-                  <span style="font-size: 11px; color: {{c.dim}}">Size</span><span>4.2 MB</span>
-                  <span style="font-size: 11px; color: {{c.dim}}">File</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; word-break: break-all">[Album title]/04. [Paper Moons].flac</span>
+                  <sc-for list="{{tkInfo}}" as="r" hint-placeholder-count="4"><span style="font-size: 11px; color: {{c.dim}}">{{r.k}}</span><span>{{r.v}}</span></sc-for>
+                  <span style="font-size: 11px; color: {{c.dim}}">File</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; word-break: break-all">{{tkFile}}</span>
                 </div>
                 <div style="display: flex; gap: 8px">
                   <span style="height: 32px; padding: 0 14px; border-radius: 10px; background: {{c.accent}}; color: #fff; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"></path></svg>Play</span>
@@ -662,7 +661,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
             </sc-if>
           </sc-for>
         </div>
-        <p style="margin: 0; padding: 10px 18px 12px; border-top: 1px solid {{c.line}}; font-size: 11px; line-height: 1.5; color: {{c.dim}}">Only the track you play and the next one download. Open a track's details to download others too.</p>
+        <p style="margin: 0; padding: 10px 18px 12px; border-top: 1px solid {{c.line}}; font-size: 11px; line-height: 1.5; color: {{c.dim}}">{{tkFoot}}</p>
       </aside>
     </sc-if>
     <sc-if value="{{showFx}}" hint-placeholder-val="{{ false }}">
@@ -1089,7 +1088,7 @@ class Component extends DCLogic {
     const output = this.get('output', 'output', vid.family === 'sdr' ? 'sdr' : 'tonemapped');
     // the bar narrows with the sidebar and the drawer open: the panel drops the wave, then the text, then the
     // picture (like the app: AudioMeter.qml); the picture takes ~170 px when it shows
-    const barW = 1280 - (side ? 248 : 0) - (drawer && !full ? 340 : 0) - (this.get('music', 'music', 'none') !== 'none' && menu === 'episodes' && !full ? 400 : 0) - (fx !== 'none' && !full ? 400 : 0) - 790;
+    const barW = 1280 - (side ? 248 : 0) - (drawer && !full ? 340 : 0) - (menu === 'episodes' && !full ? 400 : 0) - (fx !== 'none' && !full ? 400 : 0) - 790;
     const music = this.get('music', 'music', 'none');
     const musicOn = music !== 'none' && !casting;
     const showVid = barW >= 360 && music === 'none';
@@ -1230,8 +1229,20 @@ class Component extends DCLogic {
       casting, notCasting: !casting,
       series, notSeries: !series,
       titleText: musicOn ? '[Album title]' : '[Video title]',
-      menuEpisodesPop: menu === 'episodes' && (music === 'none' || full),
-      showTracks: menu === 'episodes' && music !== 'none' && !full,
+      // Tracks / Episodes: the panel on the right (TrackPanel.qml; a series uses it too), the popup in fullscreen only
+      menuEpisodesPop: menu === 'episodes' && full,
+      showTracks: menu === 'episodes' && !full,
+      tkLabel: music !== 'none' ? 'TRACKS' : 'EPISODES',
+      tkName: music !== 'none' ? '[Album title]' : '[Show title]',
+      tkCount: music !== 'none' ? '12 tracks · 2 of 12 played' : '12 episodes · 2 of 12 watched',
+      tkBytes: music !== 'none' ? '14.6 MB / 58.2 MB' : '5.8 GB / 23.4 GB',
+      tkSearch: music !== 'none' ? 'Search tracks' : 'Search episodes',
+      tkFoot: music !== 'none' ? "Only the track you play and the next one download. Open a track's details to download others too."
+        : "Only the episode you watch and the next one download. Open an episode's details to download others too.",
+      tkCard: music !== 'none' ? '2.6 MB / 4.2 MB' : '1.2 GB / 1.9 GB',
+      tkInfo: (music !== 'none' ? [['Format', 'FLAC · 24-bit · 96 kHz · Stereo'], ['Length', '3:09'], ['Bit rate', '2310 kb/s'], ['Size', '4.2 MB']]
+        : [['Length', '44:12'], ['Size', '1.9 GB']]).map(([k, v]) => ({ k, v })),
+      tkFile: music !== 'none' ? '[Album title]/04. [Paper Moons].flac' : '[Show title]/[Show.title].S01E04.1080p.mkv',
       // Effects panel (EffectsPanel.qml): sound = equalizer, picture = brightness, contrast, saturation, gamma, hue
       showFx: fx !== 'none' && !full, fxSound: fx === 'sound', fxPicture: fx === 'picture',
       fxTile: theme === 'dark' ? '#1E232D' : '#EDEFF4',
@@ -1251,12 +1262,15 @@ class Component extends DCLogic {
           return { label, d, text: (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), icon: v ? c.accent : c.dim, resetOp: v ? 1 : 0,
             at: at + 'px', fillL: Math.min(at, mid) + 'px', fillW: Math.abs(at - mid) + 'px' };
         }),
-      tkAlbumArt: 'linear-gradient(135deg, #8B5CFF, #22D3EE 60%, #3DDC84)',
+      tkAlbumArt: music !== 'none' ? 'linear-gradient(135deg, #8B5CFF, #22D3EE 60%, #3DDC84)'
+        : 'linear-gradient(160deg, #3B4A6B, #1B2233 70%)',
       tkRows: [['Night Drive', 'The Testers'], ['Glass City', 'Mira Lane'], ['3am Call', 'Studio Seven'], ['Paper Moons', 'The Testers'],
         ['Slow Signal', 'Kite & Co'], ['Afterglow', 'Mira Lane'], ['Low Tide', 'Studio Seven'], ['Static Hearts', 'Kite & Co'],
         ['Blue Hour', 'The Testers'], ['Echo Park', 'Mira Lane']].map(([title, artist], i) => {
         const no = i + 1, cur = no === epCur, played = no < epCur, RAMP = ['#8B5CFF', '#5B8CFF', '#22D3EE', '#3DDC84', '#F472B6'];
-        return { title: '[' + title + ']', artist: '[' + artist + ']', cur,
+        const vid = music === 'none';   // an episode: SxxEyy under the show, its number on the tile with the watch progress
+        return { title: vid ? 'S01E' + String(no).padStart(2, '0') : '[' + title + ']', artist: vid ? '[Show title] (2026)' : '[' + artist + ']', cur,
+          label: vid ? String(no) : '', watchBar: vid && cur, watchPct: 38,
           art: 'linear-gradient(160deg, ' + RAMP[i % 5] + ', ' + RAMP[(i + 2) % 5] + ')',
           bg: cur ? (theme === 'dark' ? 'rgba(139,147,255,.14)' : 'rgba(79,91,213,.10)') : 'transparent',
           ink: cur ? c.accent : c.text, weight: cur ? 700 : 600,
@@ -1264,8 +1278,9 @@ class Component extends DCLogic {
           state: no === epCur + 1 ? '61%' : no > epCur + 1 ? 'Not downloaded' : '',
           stateIcon: no <= epCur ? 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12.5l2.7 2.7L16 9.8' : no === epCur + 1 ? 'M12 3a9 9 0 1 1-8.5 6' : 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14',
           stateInk: no <= epCur ? (theme === 'dark' ? '#5FD39A' : '#1E9E5A') : no === epCur + 1 ? c.amberDot : c.dim,
-          meta: (no <= epCur ? '' : '·  ') + 'FLAC 24/96  ·  ' + (3 + (i * 37) % 3) + ':' + String((i * 23) % 60).padStart(2, '0') + '  ·  ' + (3 + i * 0.4).toFixed(1) + ' MB',
-          mark: played ? '✓' : String(no), noInk: played ? (theme === 'dark' ? '#5FD39A' : '#1E9E5A') : cur ? c.accent : c.dim,
+          meta: (no <= epCur ? '' : '·  ') + (vid ? (42 + (i * 7) % 6) + ':' + String((i * 23) % 60).padStart(2, '0') + '  ·  ' + (1.6 + (i * 0.3) % 0.8).toFixed(1) + ' GB'
+            : 'FLAC 24/96  ·  ' + (3 + (i * 37) % 3) + ':' + String((i * 23) % 60).padStart(2, '0') + '  ·  ' + (3 + i * 0.4).toFixed(1) + ' MB'),
+          mark: played ? '✓' : vid ? '' : String(no), noInk: played ? (theme === 'dark' ? '#5FD39A' : '#1E9E5A') : cur ? c.accent : c.dim,
           pick: () => this.setState({ ep: no, pos: 0, playing: true }) };
       }),
       musicOn, showFrame: !casting && !musicOn,

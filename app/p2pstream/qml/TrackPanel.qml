@@ -9,11 +9,17 @@ import QtQuick.Effects
 // title and artist (tags, else the file name), its download state and what the sound is (FLAC 24/96, MP3 320k,
 // length, size). The ⌄ button opens a card with all of it, and Download / Stop downloading. The playing track has
 // a moving equalizer on its cover. A search box appears for long albums. Data: backend.episodes() (Library.episodes).
+// A series (video: true) uses the same panel for its episodes: a numbered tile with the watch progress, the
+// show's picture at the top. Fullscreen still uses PlayerPage's Episodes popup.
 Rectangle {
     id: panel
     property var tracks: []           // backend.episodes(): index, no, title, artist, cover, progress, size, codec...
     property string albumName: ""
     property bool playing: false
+    // a series' episodes instead of an album's tracks: a numbered tile with the watch progress for a cover,
+    // the show's picture (poster) at the top, and words about watching instead of listening
+    property bool video: false
+    property string poster: ""
     signal pick(int index)
     signal want(int index, bool wanted)
     signal close()
@@ -101,7 +107,8 @@ Rectangle {
             Layout.leftMargin: 18; Layout.rightMargin: 12
             spacing: 14
             Cover {
-                source: panel.albumCover
+                source: panel.video ? panel.poster : panel.albumCover
+                icon: panel.video ? "episodes" : "audio"
                 seed: 0
                 Layout.preferredWidth: 72; Layout.preferredHeight: 72
                 radius: 12
@@ -111,7 +118,7 @@ Rectangle {
                 Layout.fillWidth: true
                 spacing: 3
                 Text {
-                    text: qsTr("Tracks").toUpperCase()
+                    text: (panel.video ? qsTr("Episodes") : qsTr("Tracks")).toUpperCase()
                     font.family: Theme.font; font.pixelSize: 10; font.weight: Font.Bold; font.letterSpacing: 1.6
                     color: Theme.accent
                 }
@@ -124,7 +131,8 @@ Rectangle {
                 Text {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
-                    text: qsTr("%n track(s)", "", panel.tracks.length) + "  ·  " + qsTr("%1 of %2 played").arg(panel.playedCount).arg(panel.tracks.length)
+                    text: panel.video ? qsTr("%n episode(s)", "", panel.tracks.length) + "  ·  " + qsTr("%1 of %2 watched").arg(panel.playedCount).arg(panel.tracks.length)
+                                     : qsTr("%n track(s)", "", panel.tracks.length) + "  ·  " + qsTr("%1 of %2 played").arg(panel.playedCount).arg(panel.tracks.length)
                     font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
                 }
             }
@@ -188,13 +196,13 @@ Rectangle {
                 TextField {
                     id: search
                     Layout.fillWidth: true
-                    placeholderText: qsTr("Search tracks")
+                    placeholderText: panel.video ? qsTr("Search episodes") : qsTr("Search tracks")
                     placeholderTextColor: Theme.faint
                     color: Theme.text
                     font.family: Theme.font; font.pixelSize: 13
                     background: Item {}
                     selectByMouse: true
-                    Accessible.name: qsTr("Search tracks")
+                    Accessible.name: placeholderText
                     onTextChanged: panel.query = text
                     Keys.onEscapePressed: { text = ""; focus = false }
                 }
@@ -256,6 +264,9 @@ Rectangle {
                                 radius: 8
                                 source: item.t.cover || ""
                                 seed: item.t.no || 0
+                                label: panel.video ? String(item.t.no || "") : ""
+                                // how much of the episode you have watched
+                                watched: panel.video && !item.t.watched && item.t.duration > 0 ? Math.min(1, item.t.position / item.t.duration) : 0
                                 dimmed: item.st === "off" || item.st === "partial"
                                 // the playing track: an equalizer over its cover; hovering another one: play
                                 Rectangle {
@@ -341,7 +352,8 @@ Rectangle {
                                 }
                                 Text {
                                     anchors.centerIn: parent
-                                    visible: !row.hovered && !item.open && (!item.t.watched || item.cur)
+                                    // an episode's number is on its tile already
+                                    visible: !panel.video && !row.hovered && !item.open && (!item.t.watched || item.cur)
                                     text: item.t.no || ""
                                     font.family: Theme.mono; font.pixelSize: 11
                                     color: item.cur ? Theme.accent : Theme.faint
@@ -428,7 +440,8 @@ Rectangle {
                                     Layout.fillWidth: true
                                     visible: text !== ""
                                     wrapMode: Text.Wrap
-                                    text: item.cur && item.st !== "done" ? qsTr("Playing: it downloads first, in the order you hear it.")
+                                    text: item.cur && item.st !== "done" ? (panel.video ? qsTr("Playing: it downloads first, in the order you watch it.")
+                                                                         : qsTr("Playing: it downloads first, in the order you hear it."))
                                         : item.st === "queued" || item.st === "loading" ? (item.t.ticked ? qsTr("You asked for this one: it downloads in the background.")
                                                                                                           : qsTr("Plays next, so it is downloading now."))
                                         : item.st === "off" || item.st === "partial" ? qsTr("Downloads when you play it, or now with Download.")
@@ -514,7 +527,7 @@ Rectangle {
             Layout.fillWidth: true
             Layout.margins: 20
             horizontalAlignment: Text.AlignHCenter
-            text: qsTr("No track matches “%1”").arg(panel.query)
+            text: (panel.video ? qsTr("No episode matches “%1”") : qsTr("No track matches “%1”")).arg(panel.query)
             wrapMode: Text.Wrap
             font.family: Theme.font; font.pixelSize: 13; color: Theme.dim
         }
@@ -524,7 +537,8 @@ Rectangle {
             Layout.fillWidth: true
             leftPadding: 18; rightPadding: 18; topPadding: 10; bottomPadding: 12
             wrapMode: Text.Wrap
-            text: qsTr("Only the track you play and the next one download. Open a track's details to download others too.")
+            text: panel.video ? qsTr("Only the episode you watch and the next one download. Open an episode's details to download others too.")
+                             : qsTr("Only the track you play and the next one download. Open a track's details to download others too.")
             font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
         }
     }
@@ -569,6 +583,9 @@ Rectangle {
         property int seed: 0
         property bool big: false
         property bool dimmed: false       // not downloaded: the cover is a little faded
+        property string icon: "audio"
+        property string label: ""         // an episode's number, in place of a picture
+        property real watched: 0          // an episode: the watch progress along the bottom
         clip: true
         opacity: dimmed ? 0.55 : 1
         gradient: Gradient {
@@ -578,8 +595,8 @@ Rectangle {
         }
         Icon {
             anchors.centerIn: parent
-            visible: img.status !== Image.Ready
-            name: "audio"; size: cov.big ? 30 : 20; stroke: 1.8; color: Qt.rgba(1, 1, 1, 0.85)
+            visible: img.status !== Image.Ready && !cov.label
+            name: cov.icon; size: cov.big ? 30 : 20; stroke: 1.8; color: Qt.rgba(1, 1, 1, 0.85)
         }
         Image {
             id: img
@@ -605,6 +622,20 @@ Rectangle {
             visible: img.status === Image.Ready
             maskEnabled: true
             maskSource: mask
+        }
+        Text {
+            anchors.centerIn: parent
+            visible: cov.label !== ""
+            text: cov.label
+            font.family: Theme.font; font.pixelSize: cov.label.length > 2 ? 14 : 17; font.weight: Font.Bold
+            font.features: { "tnum": 1 }
+            color: "#FFFFFF"
+        }
+        Rectangle {
+            visible: cov.watched > 0
+            anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+            height: 4; color: Qt.rgba(0, 0, 0, 0.45)
+            Rectangle { height: parent.height; width: parent.width * cov.watched; color: "#FFFFFF" }
         }
     }
 }

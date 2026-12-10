@@ -702,6 +702,10 @@ class Library:
                            rate=meta.get("rate", 0), bits=meta.get("bits", 0), channels=meta.get("channels", 0),
                            bitrate=meta.get("bitrate", 0), length=meta.get("length", 0.0) or row["duration"],
                            album=meta.get("album", ""))
+            else:       # an episode: "Blood River (2025) · S01E01" = title S01E01 under the show's name
+                show, _, ep_name = pretty_title(row["name"]).rpartition(" · ")
+                row.update(title=ep_name or row["name"], artist=show, file=fs.file_path(i),
+                           ticked=i in lesson.wanted, length=row["duration"])
             out.append(row)
         return out
 

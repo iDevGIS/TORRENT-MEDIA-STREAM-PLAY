@@ -11,6 +11,7 @@ EN_PLURALS = {
     "%n peer(s)": ["%n peer", "%n peers"],
     "%n file(s)": ["%n file", "%n files"],
     "%n track(s)": ["%n track", "%n tracks"],
+    "%n episode(s)": ["%n episode", "%n episodes"],
     "Up next in %n second(s)": ["Up next in %n second", "Up next in %n seconds"],
     "Sharing %n video(s)": ["Sharing %n video", "Sharing %n videos"],
     "%n peer(s) online": ["%n peer online", "%n peers online"],
@@ -694,6 +695,22 @@ T = {
         'Hanya lagu yang diputar dan lagu berikutnya yang diunduh. Centang lagu lain di Detail dan file untuk mengunduhnya juga.',
     ),
     # --- Tracks panel: download state and details ---------------------------------
+    # (a series' episodes use the same panel)
+    "%n episode(s)": ("%n ตอน", "%n 話", "%n화", "%n 集", "%n tập", "%n episode"),
+    'Search episodes': ('ค้นหาตอน', 'エピソードを検索', '에피소드 검색', '搜索剧集', 'Tìm tập', 'Cari episode'),
+    'No episode matches “%1”': ('ไม่มีตอนที่ตรงกับ “%1”', '“%1” に一致するエピソードはありません', '“%1”와 일치하는 에피소드가 없습니다', '没有与“%1”匹配的剧集', 'Không có tập nào khớp “%1”', 'Tidak ada episode yang cocok dengan “%1”'),
+    "Only the episode you watch and the next one download. Open an episode's details to download others too.": (
+        'โหลดแค่ตอนที่กำลังดูกับตอนถัดไป อยากได้ตอนอื่นด้วย เปิดรายละเอียดของตอนนั้นแล้วกดดาวน์โหลด',
+        '再生中のエピソードと次のエピソードだけをダウンロードします。ほかのエピソードは詳細を開いてダウンロードできます。',
+        '보고 있는 에피소드와 다음 에피소드만 다운로드합니다. 다른 에피소드는 상세 정보를 열어 다운로드하세요.',
+        '只下载正在观看的一集和下一集。其他剧集可打开详情下载。',
+        'Chỉ tải tập đang xem và tập tiếp theo. Mở chi tiết của tập khác để tải thêm.',
+        'Hanya episode yang ditonton dan episode berikutnya yang diunduh. Buka detail episode lain untuk mengunduhnya juga.',
+    ),
+    'Playing: it downloads first, in the order you watch it.': (
+        'กำลังเล่น: โหลดก่อนตอนอื่น เรียงตามที่ดู', '再生中：見る順に最優先でダウンロードします。',
+        '재생 중: 보는 순서대로 가장 먼저 다운로드합니다.', '正在播放：按观看顺序优先下载。',
+        'Đang phát: tải trước tiên, theo thứ tự bạn xem.', 'Sedang diputar: diunduh lebih dulu, sesuai urutan yang Anda tonton.'),
     'Queued': ('รอโหลด', '待機中', '대기 중', '排队中', 'Đang chờ', 'Antre'),
     'Stopped at %1%': ('หยุดไว้ที่ %1%', '%1% で停止', '%1%에서 중지됨', '停在 %1%', 'Dừng ở %1%', 'Berhenti di %1%'),
     'Not downloaded': ('ยังไม่ได้โหลด', '未ダウンロード', '다운로드 안 됨', '未下载', 'Chưa tải', 'Belum diunduh'),
@@ -715,12 +732,12 @@ T = {
         '재생 중: 듣는 순서대로 가장 먼저 다운로드합니다.', '正在播放：按收听顺序优先下载。',
         'Đang phát: tải trước tiên, theo thứ tự bạn nghe.', 'Sedang diputar: diunduh lebih dulu, sesuai urutan yang Anda dengar.'),
     'You asked for this one: it downloads in the background.': (
-        'เฮียสั่งโหลดเพลงนี้ไว้: กำลังโหลดอยู่เบื้องหลัง', 'ダウンロードを指定済み：バックグラウンドで取得します。',
-        '다운로드를 요청한 트랙: 백그라운드에서 받습니다.', '你要求下载此曲：正在后台下载。',
-        'Bạn đã chọn tải bài này: đang tải ngầm.', 'Anda memintanya: diunduh di latar belakang.'),
+        'สั่งโหลดไว้แล้ว: กำลังโหลดอยู่เบื้องหลัง', 'ダウンロードを指定済み：バックグラウンドで取得します。',
+        '다운로드를 요청함: 백그라운드에서 받습니다.', '已要求下载：正在后台下载。',
+        'Bạn đã chọn tải mục này: đang tải ngầm.', 'Anda memintanya: diunduh di latar belakang.'),
     'Plays next, so it is downloading now.': (
-        'เป็นเพลงถัดไป เลยโหลดไว้ก่อน', '次に再生するので、今ダウンロードしています。', '다음에 재생되어 지금 다운로드 중입니다.',
-        '下一首播放，所以正在下载。', 'Phát tiếp theo nên đang được tải.', 'Diputar berikutnya, jadi sedang diunduh.'),
+        'เล่นต่อจากนี้ เลยโหลดไว้ก่อน', '次に再生するので、今ダウンロードしています。', '다음에 재생되어 지금 다운로드 중입니다.',
+        '接下来播放，所以正在下载。', 'Phát tiếp theo nên đang được tải.', 'Diputar berikutnya, jadi sedang diunduh.'),
     'Downloads when you play it, or now with Download.': (
         'จะโหลดตอนกดเล่น หรือกดดาวน์โหลดเลยก็ได้', '再生すると取得します。今すぐなら「ダウンロード」を。',
         '재생하면 다운로드됩니다. 지금 받으려면 다운로드를 누르세요.', '播放时下载，也可立即点“下载”。',

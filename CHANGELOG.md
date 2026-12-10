@@ -13,6 +13,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   on a weak Wi-Fi, and HDR becomes normal colours on a phone screen. Auto starts at 720p and follows how fast your
   Wi-Fi brings each 4-second piece, up when it can and down at once when it slows. Auto is the new default.
 
+### Changed
+- **A series' episodes open on the right of the player**, like an album's tracks, instead of a pop-up over the picture:
+  each episode's number with how much you have watched, its length and size, and a details card to play or download
+  it. Long series get a search box. Fullscreen still shows the pop-up.
+
 ## [1.21.0] - 2026-12-09
 
 ### Added

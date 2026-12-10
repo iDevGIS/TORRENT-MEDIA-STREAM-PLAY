@@ -140,14 +140,14 @@ Item {
     KeptModel { id: episodeRows }
     function openEpisodes() {
         episodeList = backend.episodes(backend.lessonId)
-        if (album && !full) {          // an album: the Tracks panel on the right (TrackPanel.qml)
+        if (!full) {          // the Tracks / Episodes panel on the right (TrackPanel.qml); in fullscreen, the popup
             tracksOpen = !tracksOpen
             if (tracksOpen) drawer = false
         } else episodesPopup.open()
     }
     property bool tracksOpen: false
     onDrawerChanged: if (drawer) { tracksOpen = false; effectsOpen = false }
-    onTracksOpenChanged: if (tracksOpen) effectsOpen = false
+    onTracksOpenChanged: if (tracksOpen) { effectsOpen = false; episodeList = backend.episodes(backend.lessonId) }
     // the Effects panel (EffectsPanel.qml): equalizer and picture adjustments, in the same right-hand slot
     property bool effectsOpen: false
     onEffectsOpenChanged: if (effectsOpen) { drawer = false; tracksOpen = false }
@@ -1144,6 +1144,8 @@ Item {
             z: 2
             tracks: player.episodeList
             albumName: player.cur.title || player.cur.name || ""
+            video: !player.album
+            poster: player.cur.thumb || ""
             playing: !video.paused
             onPick: (index) => player.playEpisode(index)
             onWant: (index, wanted) => {
