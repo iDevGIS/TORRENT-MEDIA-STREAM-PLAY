@@ -124,12 +124,14 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final v = deck.video(id) ?? const <String, dynamic>{};
     final ep = eps.where((e) => e['index'] == episode).firstOrNull;
     final track = v['music'] == true && ep != null && ((ep['title'] as String?) ?? '').isNotEmpty;
+    // an album track shows its own cover (as in the list): an album without a folder cover had none at all
+    final art = v['music'] == true && ep != null ? trackCoverOf(deck, id, ep) : '';
     Playback.it?.show(
       id: '$id:$episode',
       title: track ? ep['title'] as String : ep != null && eps.length > 1 ? '${titleOf(v)} · ${ep['no']}' : titleOf(v),
       artist: track ? ep['artist'] as String? ?? '' : deck.pcName,
       album: titleOf(v),
-      cover: coverOf(deck, v),
+      cover: art.isNotEmpty ? art : coverOf(deck, v),
       length: dur,
     );
   }

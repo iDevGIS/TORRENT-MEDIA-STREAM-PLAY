@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- **TMSP Deck: the lock screen shows the song's own cover.** An album track sent the album's folder cover to the
+  lock screen and notification, so an album without one (each song with its own picture) showed an empty square.
+
 ## [1.27.0] - 2026-12-10
 
 ### Changed
