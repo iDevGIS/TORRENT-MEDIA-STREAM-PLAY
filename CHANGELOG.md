@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.28.0] - 2026-12-10
+
+### Added
+- **TMSP Deck from outside your home.** A paired phone now reaches this PC from anywhere, through our relay
+  (`link.desktop-deck.com`): the library, and for a Remote the PC's controls (pause, limits, peers). The phone tries
+  your Wi-Fi first and the relay a moment later, and its top bar says **Relay** instead of **Direct**. Everything
+  after pairing stays encrypted end to end; the relay only passes it along. Phones paired before learn the way in
+  on their own. Videos still play on your home Wi-Fi for now (from outside, Play says so; back home it plays).
+- **Pair a friend's phone with a link.** Phones ▸ Pair a phone ▸ **Copy link**, then send it (LINE, mail). The link
+  works once, for 5 minutes, from anywhere, and the phone joins only when you press **Allow as Viewer**: the dialog
+  shows its name and three words, and the phone shows the same three words, so you can check it is your friend's.
+  On the phone: Pair ▸ **Paste pairing link**.
+- **Reach from anywhere** switch in the Pair dialog (on by default). Off, phones reach this PC on your Wi-Fi only.
+
 ## [1.27.1] - 2026-12-10
 
 ### Fixed
