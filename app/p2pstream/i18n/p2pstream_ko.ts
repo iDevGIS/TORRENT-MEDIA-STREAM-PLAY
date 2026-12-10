@@ -898,6 +898,54 @@
     </message>
 </context>
 <context>
+    <name>PcNameCard</name>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="41" />
+        <source>PHONES SEE THIS PC AS</source>
+        <translation>휴대폰에 보이는 이 PC 이름</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="62" />
+        <source>Name for phones</source>
+        <translation>휴대폰에 보일 이름</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="70" />
+        <source>Like a channel name: every phone shows it in its PC list and on its library, at once. Leave it empty for the computer's name.</source>
+        <translation>채널 이름처럼 모든 휴대폰의 PC 목록과 보관함에 바로 표시됩니다. 비워 두면 컴퓨터 이름을 씁니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="71" />
+        <source>Computer name: %1</source>
+        <translation>컴퓨터 이름: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="72" />
+        <source>The computer's name. Give it one your family knows, like a channel name.</source>
+        <translation>컴퓨터 이름입니다. 가족이 알아볼 이름을 채널 이름처럼 붙여 보세요.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="82" />
+        <source>Rename</source>
+        <translation>이름 바꾸기</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="91" />
+        <source>Save</source>
+        <translation>저장</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="92" />
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="98" />
+        <source>Use the computer's name</source>
+        <translation>컴퓨터 이름 사용</translation>
+    </message>
+</context>
+<context>
     <name>PeerGraph</name>
     <message>
         <location filename="../qml/PeerGraph.qml" line="189" />
@@ -1367,22 +1415,22 @@
     </message>
     <message>
         <location filename="../qml/PhonesPage.qml" line="174" />
-        <location filename="../qml/PhonesPage.qml" line="261" />
-        <location filename="../qml/PhonesPage.qml" line="483" />
+        <location filename="../qml/PhonesPage.qml" line="272" />
+        <location filename="../qml/PhonesPage.qml" line="494" />
         <source>Online</source>
         <translation>온라인</translation>
     </message>
     <message>
         <location filename="../qml/PhonesPage.qml" line="175" />
-        <location filename="../qml/PhonesPage.qml" line="483" />
-        <location filename="../qml/PhonesPage.qml" line="620" />
+        <location filename="../qml/PhonesPage.qml" line="494" />
+        <location filename="../qml/PhonesPage.qml" line="631" />
         <source>Offline</source>
         <translation>오프라인</translation>
     </message>
     <message>
         <location filename="../qml/PhonesPage.qml" line="201" />
         <location filename="../qml/PhonesPage.qml" line="238" />
-        <location filename="../qml/PhonesPage.qml" line="706" />
+        <location filename="../qml/PhonesPage.qml" line="717" />
         <source>Pair a phone</source>
         <translation>휴대폰 페어링</translation>
     </message>
@@ -1397,335 +1445,341 @@
         <translation>휴대폰에 TMSP Deck을 설치하고 이 PC와 페어링하세요. 다운로드 중인 동영상도 볼 수 있습니다. 모든 휴대폰은 시청자(Viewer)로 참여하며, 이 PC를 조작할 수 있는 휴대폰은 여기서 고릅니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="260" />
-        <location filename="../qml/PhonesPage.qml" line="508" />
+        <location filename="../qml/PhonesPage.qml" line="244" />
+        <location filename="../qml/PhonesPage.qml" line="263" />
+        <source>Phones see this PC as %1</source>
+        <translation>이제 휴대폰에 이 PC가 %1(으)로 보입니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/PhonesPage.qml" line="271" />
+        <location filename="../qml/PhonesPage.qml" line="519" />
         <source>Paired</source>
         <translation>페어링됨</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="260" />
+        <location filename="../qml/PhonesPage.qml" line="271" />
         <source>%1 iOS · %2 Android</source>
         <translation>iOS %1 · Android %2</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="261" />
+        <location filename="../qml/PhonesPage.qml" line="272" />
         <source>%1 offline</source>
         <translation>오프라인 %1</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="262" />
+        <location filename="../qml/PhonesPage.qml" line="273" />
         <source>Watching now</source>
         <translation>지금 시청 중</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="262" />
+        <location filename="../qml/PhonesPage.qml" line="273" />
         <source>on this PC's videos</source>
         <translation>이 PC의 동영상</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="263" />
+        <location filename="../qml/PhonesPage.qml" line="274" />
         <source>Remotes</source>
         <translation>리모트</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="263" />
+        <location filename="../qml/PhonesPage.qml" line="274" />
         <source>can control this PC</source>
         <translation>이 PC를 조작할 수 있음</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="312" />
+        <location filename="../qml/PhonesPage.qml" line="323" />
         <source>%1 has TMSP Deck %2 and this PC %3. Update the older one so they keep working together.</source>
         <translation>%1의 TMSP Deck은 %2, 이 PC는 %3입니다. 계속 함께 쓰려면 오래된 쪽을 업데이트하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="335" />
+        <location filename="../qml/PhonesPage.qml" line="346" />
         <source>PHONE</source>
         <translation>휴대폰</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="335" />
+        <location filename="../qml/PhonesPage.qml" line="346" />
         <source>NOW</source>
         <translation>지금</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="335" />
+        <location filename="../qml/PhonesPage.qml" line="346" />
         <source>TMSP DECK</source>
         <translation>TMSP DECK</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="335" />
-        <location filename="../qml/PhonesPage.qml" line="564" />
+        <location filename="../qml/PhonesPage.qml" line="346" />
+        <location filename="../qml/PhonesPage.qml" line="575" />
         <source>ROLE</source>
         <translation>역할</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="392" />
+        <location filename="../qml/PhonesPage.qml" line="403" />
         <source>NEW</source>
         <translation>새로</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="441" />
+        <location filename="../qml/PhonesPage.qml" line="452" />
         <source>No phone matches "%1".</source>
         <translation>"%1"에 맞는 휴대폰이 없습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="441" />
+        <location filename="../qml/PhonesPage.qml" line="452" />
         <source>No phone here.</source>
         <translation>여기에는 휴대폰이 없습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="483" />
+        <location filename="../qml/PhonesPage.qml" line="494" />
         <source>Blocked</source>
         <translation>차단됨</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="501" />
+        <location filename="../qml/PhonesPage.qml" line="512" />
         <source>TMSP Deck</source>
         <translation>TMSP Deck</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="502" />
+        <location filename="../qml/PhonesPage.qml" line="513" />
         <source>System</source>
         <translation>시스템</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="503" />
+        <location filename="../qml/PhonesPage.qml" line="514" />
         <source>Model</source>
         <translation>모델</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="504" />
+        <location filename="../qml/PhonesPage.qml" line="515" />
         <source>Connection</source>
         <translation>연결</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="504" />
+        <location filename="../qml/PhonesPage.qml" line="515" />
         <source>Same Wi-Fi</source>
         <translation>같은 Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="505" />
+        <location filename="../qml/PhonesPage.qml" line="516" />
         <source>Streaming now</source>
         <translation>현재 스트리밍</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="506" />
+        <location filename="../qml/PhonesPage.qml" line="517" />
         <source>Sent this viewing</source>
         <translation>이번 시청 전송량</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="507" />
+        <location filename="../qml/PhonesPage.qml" line="518" />
         <source>The video</source>
         <translation>동영상</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="509" />
+        <location filename="../qml/PhonesPage.qml" line="520" />
         <source>Last seen</source>
         <translation>마지막 접속</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="509" />
+        <location filename="../qml/PhonesPage.qml" line="520" />
         <source>Now</source>
         <translation>지금</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="551" />
+        <location filename="../qml/PhonesPage.qml" line="562" />
         <source>It stays paired but this PC turns it away. It keeps its role and watch positions.</source>
         <translation>페어링은 유지되지만 이 PC가 연결을 거부합니다. 역할과 시청 위치는 그대로입니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="559" />
+        <location filename="../qml/PhonesPage.qml" line="570" />
         <source>Unblock</source>
         <translation>차단 해제</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="560" />
+        <location filename="../qml/PhonesPage.qml" line="571" />
         <source>%1 can connect again</source>
         <translation>%1은(는) 다시 연결할 수 있습니다</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="570" />
+        <location filename="../qml/PhonesPage.qml" line="581" />
         <source>Viewer</source>
         <translation>시청자</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="570" />
+        <location filename="../qml/PhonesPage.qml" line="581" />
         <source>Watches every video. Sees this PC, but changes nothing.</source>
         <translation>모든 동영상을 볼 수 있습니다. 이 PC를 볼 수는 있지만 아무것도 바꿀 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="571" />
+        <location filename="../qml/PhonesPage.qml" line="582" />
         <source>Remote</source>
         <translation>리모트</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="571" />
+        <location filename="../qml/PhonesPage.qml" line="582" />
         <source>Also stops and starts videos and sets speed limits.</source>
         <translation>동영상을 멈추고 시작하며 속도 제한도 설정할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="608" />
+        <location filename="../qml/PhonesPage.qml" line="619" />
         <source>A phone can never change a role, its own included. Changes reach it at once, without pairing again.</source>
         <translation>휴대폰은 역할을 바꿀 수 없습니다(자기 역할도 마찬가지). 여기서 바꾸면 다시 페어링하지 않아도 바로 적용됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="620" />
+        <location filename="../qml/PhonesPage.qml" line="631" />
         <source>Disconnect now</source>
         <translation>지금 연결 끊기</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="621" />
+        <location filename="../qml/PhonesPage.qml" line="632" />
         <source>%1 was disconnected · it can come back</source>
         <translation>%1의 연결을 끊었습니다 · 다시 연결할 수 있습니다</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="630" />
+        <location filename="../qml/PhonesPage.qml" line="641" />
         <source>Block</source>
         <translation>차단</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="636" />
+        <location filename="../qml/PhonesPage.qml" line="647" />
         <source>Turn this phone away</source>
         <translation>이 휴대폰 연결 거부</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="637" />
+        <location filename="../qml/PhonesPage.qml" line="648" />
         <source>For 15 minutes</source>
         <translation>15분 동안</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="638" />
+        <location filename="../qml/PhonesPage.qml" line="649" />
         <source>For an hour</source>
         <translation>1시간 동안</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="639" />
+        <location filename="../qml/PhonesPage.qml" line="650" />
         <source>For a day</source>
         <translation>하루 동안</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="641" />
+        <location filename="../qml/PhonesPage.qml" line="652" />
         <source>Until I unblock it</source>
         <translation>해제할 때까지</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="647" />
-        <location filename="../qml/PhonesPage.qml" line="883" />
+        <location filename="../qml/PhonesPage.qml" line="658" />
+        <location filename="../qml/PhonesPage.qml" line="894" />
         <source>Unpair</source>
         <translation>페어링 해제</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="707" />
+        <location filename="../qml/PhonesPage.qml" line="718" />
         <source>It can watch every video on this PC.</source>
         <translation>이 PC의 모든 동영상을 볼 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="710" />
+        <location filename="../qml/PhonesPage.qml" line="721" />
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="728" />
+        <location filename="../qml/PhonesPage.qml" line="739" />
         <source>Pairing code</source>
         <translation>페어링 코드</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="736" />
+        <location filename="../qml/PhonesPage.qml" line="747" />
         <source>This PC could not open its port for phones. Close other copies of the app and try again.</source>
         <translation>이 PC가 휴대폰용 포트를 열지 못했습니다. 다른 앱 창을 닫고 다시 시도하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="747" />
+        <location filename="../qml/PhonesPage.qml" line="758" />
         <source>A new code in %1 · one phone per code</source>
         <translation>%1 후 새 코드 · 코드 하나에 휴대폰 한 대</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="757" />
+        <location filename="../qml/PhonesPage.qml" line="768" />
         <source>Install TMSP Deck on the phone.</source>
         <translation>휴대폰에 TMSP Deck을 설치합니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="757" />
+        <location filename="../qml/PhonesPage.qml" line="768" />
         <source>Open it and tap Scan to pair.</source>
         <translation>앱을 열고 Scan to pair를 누릅니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="758" />
+        <location filename="../qml/PhonesPage.qml" line="769" />
         <source>Point the camera at this code. The phone must be on the same Wi-Fi as this PC.</source>
         <translation>카메라를 이 코드에 비춥니다. 휴대폰은 이 PC와 같은 Wi-Fi에 있어야 합니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="785" />
+        <location filename="../qml/PhonesPage.qml" line="796" />
         <source>No camera? Type this code on the phone</source>
         <translation>카메라가 없나요? 이 코드를 휴대폰에 입력하세요</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="815" />
+        <location filename="../qml/PhonesPage.qml" line="826" />
         <source>Waiting for a phone…</source>
         <translation>휴대폰을 기다리는 중…</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="819" />
+        <location filename="../qml/PhonesPage.qml" line="830" />
         <source>It joins as a Viewer. You can make it a Remote later, here.</source>
         <translation>시청자로 참여합니다. 나중에 여기서 리모트로 바꿀 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="848" />
+        <location filename="../qml/PhonesPage.qml" line="859" />
         <source>Make %1 a Remote?</source>
         <translation>%1을(를) 리모트로 만들까요?</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="849" />
+        <location filename="../qml/PhonesPage.qml" line="860" />
         <source>Unpair %1?</source>
         <translation>%1의 페어링을 해제할까요?</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="855" />
+        <location filename="../qml/PhonesPage.qml" line="866" />
         <source>A Remote can control this PC:</source>
         <translation>리모트는 이 PC를 조작할 수 있습니다:</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="856" />
+        <location filename="../qml/PhonesPage.qml" line="867" />
         <source>It stops at once and can't reach this PC again until it is paired anew. Its watch positions are deleted from this PC.</source>
         <translation>바로 중지되며 다시 페어링할 때까지 이 PC에 연결할 수 없습니다. 시청 위치는 이 PC에서 삭제됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="860" />
+        <location filename="../qml/PhonesPage.qml" line="871" />
         <source>Stop and start any video, or everything</source>
         <translation>어떤 동영상이든, 또는 전체를 멈추고 시작</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="861" />
+        <location filename="../qml/PhonesPage.qml" line="872" />
         <source>Change the speed limits of this PC</source>
         <translation>이 PC의 속도 제한 변경</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="862" />
+        <location filename="../qml/PhonesPage.qml" line="873" />
         <source>See the peers, speeds and storage of this PC</source>
         <translation>이 PC의 피어, 속도, 저장 공간 보기</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="863" />
+        <location filename="../qml/PhonesPage.qml" line="874" />
         <source>Change roles or pair phones: that stays on this PC</source>
         <translation>역할 변경이나 휴대폰 페어링: 이 PC에서만 할 수 있습니다</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="877" />
+        <location filename="../qml/PhonesPage.qml" line="888" />
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="883" />
+        <location filename="../qml/PhonesPage.qml" line="894" />
         <source>Make Remote</source>
         <translation>리모트로 만들기</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="889" />
+        <location filename="../qml/PhonesPage.qml" line="900" />
         <source>%1 is a Remote now</source>
         <translation>%1은(는) 이제 리모트입니다</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="892" />
+        <location filename="../qml/PhonesPage.qml" line="903" />
         <source>%1 is unpaired</source>
         <translation>%1의 페어링을 해제했습니다</translation>
     </message>

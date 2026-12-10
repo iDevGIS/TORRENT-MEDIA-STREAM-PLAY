@@ -18,7 +18,7 @@ from . import BUILD, __version__
 from .cast.net import local_ipv4s
 from .deck.host import LibraryHost
 from .deck.phones import PhoneBook
-from .deck.server import DeckServer, local_name
+from .deck.server import DeckServer, clean_name, local_name
 from .deck.session import Info
 
 log = logging.getLogger("p2pstream.deck")
@@ -54,6 +54,7 @@ class DeckBridge(QObject):
     phonesChanged = Signal()
     pairingChanged = Signal()
     paired = Signal(str)                 # a phone just paired (its id): the dialog closes and says so
+    nameChanged = Signal()
 
     def __init__(self, library, data_dir: str, parent=None):
         super().__init__(parent)
@@ -84,7 +85,7 @@ class DeckBridge(QObject):
     def _ensure_server(self) -> bool:
         if self.server is not None and self.server.port:
             return True
-        self.server = DeckServer(self.book, Info(local_name(), __version__, BUILD), self.host,
+        self.server = DeckServer(self.book, Info(self._shown_name(), __version__, BUILD), self.host,
                                  on_change=self._mark_changed)
         if not self.server.start():
             log.warning("deck: could not listen: %s", self.server.error)
@@ -155,6 +156,35 @@ class DeckBridge(QObject):
     @Property(str, notify=pairingChanged)
     def pairError(self):
         return self._pair_err
+
+    # -- this PC's name on phones (a "channel name"; "" = the computer's name) -------------------------------------------
+    def _shown_name(self) -> str:
+        return self.book.pc_name or local_name()
+
+    @Property(str, notify=nameChanged)
+    def pcName(self):
+        return self._shown_name()
+
+    @Property(bool, notify=nameChanged)
+    def pcNameSet(self):
+        return bool(self.book.pc_name)
+
+    @Property(str, constant=True)
+    def computerName(self):
+        return local_name()
+
+    @Slot(str, result=str)
+    def setPcName(self, text: str) -> str:
+        """Name this PC for phones; empty (or the computer's own name) goes back to the computer's name."""
+        name = clean_name(text)
+        self.book.pc_name = "" if name == local_name() else name
+        shown = self._shown_name()
+        if self.server is not None:
+            self.server.set_name(shown)
+        if self._pair_uri:
+            self.startPairing()               # the QR carries the name too
+        self.nameChanged.emit()
+        return shown
 
     @Property(str, constant=True)
     def appVersion(self):

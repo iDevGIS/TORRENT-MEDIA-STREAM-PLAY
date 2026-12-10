@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 94 passed
+python -m pytest -q              # must print 95 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
@@ -390,6 +390,11 @@ Not yet: the relay / P2P (WebRTC) path from outside the home, the pairing link f
   `{"t":"error","code":"blocked","until":<epoch, 0 = no end>}`, only after its MAC checked out (nobody else learns of
   it), and the PC drops it at once and stops its stream. The phone keeps the PC and retries (`DeckStatus.blocked`).
   Pairing it again with a code shown on the PC starts it over unblocked.
+- **The PC's name for phones** (`PhoneBook.pc_name` = phones.json `name`, "" = the computer's name; `PcNameCard.qml` on
+  the Phones page, `DeckBridge.pcName` / `setPcName` / `computerName`, `server.clean_name`: printable, one line, ≤ 40):
+  like a channel name. `DeckServer.set_name` sets every live session's own `Info` copy and pushes `state` (the phone
+  renames its saved PC from `state.name`, no phone change needed); the pair QR's `n=` carries it, so an open Pair dialog
+  makes its code again. `test_the_pc_names_itself_for_phones_and_they_see_it_at_once`.
 - **Traffic** (`LibraryHost.traffic`, once a second from `DeckBridge._tick`): `Streamer.lan_sent` counts what the LAN
   server sent; the rate is averaged over 5 s (players read in bursts). The page shows it per phone ("x to this
   phone", Streaming now / Sent this viewing / how much of the video the PC has); the sidebar's **Phones card** (its own

@@ -726,7 +726,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "07 Phones (TMSP Deck) · every paired phone: online / offline, model, OS, Deck build, role · sidebar → Phones",
+   "title": "07 Phones (TMSP Deck) · the name phones see for this PC (Rename, like a channel name) · every paired phone: online / offline, model, OS, Deck build, role · sidebar → Phones",
    "is_interactive": true
   },
   "PhonesDark.dc.html": {
@@ -1000,7 +1000,7 @@
    "w": 900,
    "size": "m",
    "fill": "blue",
-   "text": "07 Phones (TMSP Deck): the PC side of the mobile app\n\n• Sidebar → Phones (3 / 5 online). A full page like Peers: Back, search, All / Online / Offline, Pair a phone\n• Each phone: model · OS, what it does now, connection (Same Wi-Fi / Direct / Relay + ms), TMSP Deck build, role\n• Roles are set only here. Viewer → Remote asks first (07d); Remote → Viewer is instant and cuts its controls\n• Pair: a QR that changes every 5 min, or a one-use link (5 min). The PC asks before a phone joins; both show the same three words. New phones are Viewers\n• Unpair stops the phone at once and deletes its watch positions here\n• Mobile side: TMSP Deck canvas 07d/07e (a Viewer sees only its own phone)"
+   "text": "07 Phones (TMSP Deck): the PC side of the mobile app\n\n• Sidebar → Phones (3 / 5 online). A full page like Peers: Back, search, All / Online / Offline, Pair a phone\n• Each phone: model · OS, what it does now, connection (Same Wi-Fi / Direct / Relay + ms), TMSP Deck build, role\n• PHONES SEE THIS PC AS: Rename gives this PC a name for phones, like a channel name (empty = the computer's name). Every connected phone shows it at once, in its PC list and its library\n• Roles are set only here. Viewer → Remote asks first (07d); Remote → Viewer is instant and cuts its controls\n• Pair: a QR that changes every 5 min, or a one-use link (5 min). The PC asks before a phone joins; both show the same three words. New phones are Viewers\n• Unpair stops the phone at once and deletes its watch positions here\n• Mobile side: TMSP Deck canvas 07d/07e (a Viewer sees only its own phone)"
   },
   "liveNote": {
    "x": 43600,

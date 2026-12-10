@@ -13,7 +13,7 @@ from websockets.sync.client import connect
 from p2pstream.deck import crypto
 from p2pstream.deck.host import PAGE_BYTES, LibraryHost, _page, _size
 from p2pstream.deck.phones import REMOTE, VIEWER, PhoneBook
-from p2pstream.deck.server import DeckHost, DeckServer, pair_uri
+from p2pstream.deck.server import DeckHost, DeckServer, clean_name, pair_uri
 from p2pstream.deck.session import Info
 from p2pstream.engine import Library
 from p2pstream.engine.session import make_session
@@ -278,6 +278,24 @@ def test_pair_then_only_the_pc_makes_a_phone_remote(deck):
     _until(lambda: "phone-a" in host.gone)
     late = Phone(srv.port, token=p.token)
     assert late.auth() == {"t": "error", "code": "auth_failed"}
+
+
+def test_the_pc_names_itself_for_phones_and_they_see_it_at_once(deck):
+    srv, _ = deck
+    assert clean_name("  Living\troom \x00 TV  ") == "Living room TV" and len(clean_name("x" * 99)) == 40
+    offer = srv.new_offer()
+    p = Phone(srv.port)
+    assert p.pair(offer.code, offer.k)["t"] == "paired"
+    assert p.wait("state")["name"] == "Test PC"
+    srv.book.pc_name = "Movie night"                   # what DeckBridge.setPcName does
+    srv.set_name("Movie night")
+    assert p.wait("state")["name"] == "Movie night"   # the phone renames it at once, no reconnect
+    assert "&n=Movie%20night&" in srv.pair_uri(srv.new_offer(), ["127.0.0.1"])
+    p.close()
+    again = Phone(srv.port, token=p.token)
+    assert again.auth()["t"] == "authed" and again.wait("state")["name"] == "Movie night"
+    again.close()
+    assert PhoneBook(srv.book.folder).pc_name == "Movie night"   # kept in phones.json
 
 
 def test_a_blocked_phone_stays_paired_but_is_turned_away(deck, monkeypatch):

@@ -255,6 +255,17 @@ class DeckServer:
     def pair_uri(self, offer: PairOffer, hosts: list[str]) -> str:
         return pair_uri(hosts, self.port, offer.code, self.info.name, self.book.agent_id, self.book.home_id, offer.k)
 
+    def set_name(self, name: str) -> None:
+        """Phones see this PC by a new name: the next hello, the pairing QR, and every phone connected now (state)."""
+        self.info.name = name
+
+        async def go():
+            for s in list(self._sessions):
+                s.info.name = name
+                if s.ready:
+                    await s.push_state()
+        self._call(go)
+
     def push_state(self, device: str | None = None) -> None:
         async def go():
             for s in list(self._sessions):
@@ -314,6 +325,15 @@ class DeckServer:
         self._call(go)
         self.host.phone_gone(device)
         self.on_change()
+
+
+NAME_MAX = 40
+
+
+def clean_name(text: str) -> str:
+    """A name for this PC as typed: no control characters, spaces collapsed, at most NAME_MAX characters."""
+    s = "".join(c if c.isprintable() else " " for c in str(text or ""))
+    return " ".join(s.split())[:NAME_MAX].strip()
 
 
 def local_name() -> str:

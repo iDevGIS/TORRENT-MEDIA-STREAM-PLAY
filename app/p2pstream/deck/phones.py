@@ -110,6 +110,19 @@ class PhoneBook:
         return self._data["agent"]
 
     @property
+    def pc_name(self) -> str:
+        """The name phones see for this PC, set on the Phones page ("" = the computer's own name)."""
+        n = self._data.get("name")
+        return n if isinstance(n, str) else ""
+
+    @pc_name.setter
+    def pc_name(self, value: str) -> None:
+        with self._lock:
+            if value != self.pc_name:
+                self._data["name"] = value
+                self._save()
+
+    @property
     def port(self) -> int:
         """The port the deck server last listened on (0 = none yet): paired phones know this one."""
         p = self._data.get("port")

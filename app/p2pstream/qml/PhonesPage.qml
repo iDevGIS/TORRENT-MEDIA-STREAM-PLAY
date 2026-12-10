@@ -238,6 +238,11 @@ Rectangle {
             text: qsTr("Pair a phone")
             onClicked: page.openPair()
         }
+        PcNameCard {
+            Layout.fillWidth: true
+            Layout.topMargin: 18
+            onSaved: (name) => page.say(qsTr("Phones see this PC as %1").arg(name))
+        }
     }
 
     // -- the list and the selected phone ------------------------------------------------------------------------------
@@ -251,6 +256,12 @@ Rectangle {
             Layout.fillHeight: true
             Layout.margins: 20
             spacing: 14
+
+            PcNameCard {
+                objectName: "pcNameCard"
+                Layout.fillWidth: true
+                onSaved: (name) => page.say(qsTr("Phones see this PC as %1").arg(name))
+            }
 
             RowLayout {
                 Layout.fillWidth: true
