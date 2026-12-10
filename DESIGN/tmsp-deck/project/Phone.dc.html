@@ -522,7 +522,7 @@ input:focus{outline:none}
             <span style="width: 36px; height: 36px; border-radius: 12px; background: {{c.tile}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.phone}}"></path></svg></span>
           </div>
           <div style="margin-top: 8px; display: flex; align-items: flex-end; justify-content: space-between">
-            <span><span style="display: block; font-weight: 700; font-size: 13px">Direct from your PC</span><span style="display: block; font-size: 11px; color: {{c.dim}}">Peer-to-peer · encrypted · 18 ms</span></span>
+            <span><span style="display: block; font-weight: 700; font-size: 13px">Direct from your PC</span><span style="display: block; font-size: 11px; color: {{c.dim}}">Peer to peer · 18 ms</span></span>
             <span style="text-align: right"><span class="sora" style="display: block; font-size: 16px; font-weight: 700">{{qualityRate}}</span><span style="display: block; font-size: 11px; color: {{c.dim}}; font-weight: 700">{{qualityChip}}</span></span>
           </div>
         </div>
@@ -1369,7 +1369,7 @@ class Component extends DCLogic {
     });
     const qChip = { auto: 'Auto · 720p', 1080: '1080p', 720: '720p', 480: '480p', audio: 'Audio only', original: '4K' }[quality];
     const qRate = { auto: '4.1 Mb/s', 1080: '8.1 Mb/s', 720: '4.1 Mb/s', 480: '1.6 Mb/s', audio: '128 kb/s', original: 'Original' }[quality];
-    const routes = [['Same Wi-Fi', 'LAN'], ['Direct', 'P2P · now'], ['Relay', 'TURN']].map(([name, sub], i) => ({
+    const routes = [['Direct', 'your Wi-Fi'], ['P2P', 'peer to peer · now'], ['Relay', 'TURN']].map(([name, sub], i) => ({
       name, sub, line: i === 1 ? '2px solid ' + c.accentInk : '1px solid ' + c.line, bg: i === 1 ? (dark ? 'rgba(124,92,255,.16)' : 'rgba(124,92,255,.08)') : 'transparent', ink: i === 1 ? c.accentInk : c.text
     }));
 

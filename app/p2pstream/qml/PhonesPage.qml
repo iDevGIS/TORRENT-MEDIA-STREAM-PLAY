@@ -536,18 +536,20 @@ Rectangle {
                                     required property var modelData
                                     required property int index
                                     Layout.fillWidth: true
-                                    implicitHeight: 36
+                                    implicitHeight: Math.max(36, factValue.height + 16)   // a long value (the connection) takes two lines
                                     Rectangle { visible: index > 0; width: parent.width; height: 1; color: Theme.line }
                                     Text {
                                         anchors { left: parent.left; verticalCenter: parent.verticalCenter }
                                         text: modelData[0]; font.family: Theme.font; font.pixelSize: 13; color: Theme.dim
                                     }
                                     Text {
+                                        id: factValue
                                         anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                                         width: Math.min(implicitWidth, parent.width - 110)
                                         horizontalAlignment: Text.AlignRight
                                         text: modelData[1]
                                         font.family: modelData[2] ? Theme.mono : Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                                        wrapMode: Text.WordWrap; maximumLineCount: 2
                                         elide: Text.ElideRight
                                     }
                                 }

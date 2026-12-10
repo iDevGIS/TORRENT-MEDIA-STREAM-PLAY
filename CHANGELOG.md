@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- **Phones page: a long connection fits.** "Peer to peer, straight to this PC" (and the relay's wording) was cut short in a phone's details; it now takes a second line.
+
 ## [1.29.0] - 2026-12-11
 
 ### Added
