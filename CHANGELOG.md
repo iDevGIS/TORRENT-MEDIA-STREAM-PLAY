@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-10
+
+### Added
+- **Subtitle style, on the PC and the phone.** Subtitles ▸ Subtitle style… (on the phone: CC ▸ Subtitle style) sets
+  the font, size, colour, bold, an outline, a shadow or a box behind the text with its colour and opacity, and how high
+  on the picture subtitles sit. Six ready-made looks (Default, Large, Yellow, Box, Soft shadow, Cinema), and **Save as
+  preset** keeps your own. The PC can also restyle anime and karaoke subtitles that bring their own look. On the phone
+  with Auto or a size, a subtitle the PC draws into the picture uses the phone's style.
+
 ## [1.23.0] - 2026-12-10
 
 ### Added
