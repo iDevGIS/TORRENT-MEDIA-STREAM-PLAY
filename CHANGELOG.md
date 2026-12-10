@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-10
+
+### Added
+- **TMSP Deck: sound and subtitles on the phone.** The CC button on the picture lists the video's soundtracks and
+  subtitles: pick a language, a dub, an embedded subtitle, a subtitle file that came with the video, or none. Works in
+  every quality: with Original the phone switches by itself; with Auto or a size the PC makes the picture again with
+  that sound (and draws an embedded subtitle into it), carrying on where you were. The languages you pick are
+  remembered and chosen first next time.
+- **A picture of every episode.** A series' episodes on the right of the player, and under the player on your phone,
+  each show a still of that episode with its number in the corner. An episode you have watched keeps the first good
+  frame you saw; one already downloaded gets a frame taken a little way in (dark frames are skipped).
+- **The sound behind the equalizer.** Sound effects shows the sound's spectrum faintly behind the ten bands, moving
+  with what you hear, so a boost shows as you make it.
+
 ## [1.22.0] - 2026-12-10
 
 ### Added
