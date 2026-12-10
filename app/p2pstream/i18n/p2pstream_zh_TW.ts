@@ -1679,6 +1679,11 @@
         <translation>從外部，經中繼</translation>
     </message>
     <message>
+        <location filename="../qml/PhonesPage.qml" line="529" />
+        <source>Peer to peer, straight to this PC</source>
+        <translation>點對點，直連這台電腦</translation>
+    </message>
+    <message>
         <location filename="../qml/PhonesPage.qml" line="530" />
         <source>Streaming now</source>
         <translation>目前串流</translation>

@@ -442,6 +442,7 @@ class Hls:
         self.run: _Run | None = None
         self.ready: dict[tuple[str, int], str] = {}
         self.last = 0                     # the last segment asked for
+        self._asks = 0                    # requests so far: only the newest may move the encode elsewhere
         self.sent = 0                     # bytes sent to the phone (the Phones page)
         self.level_now = ""               # the level of the last segment sent ("" before the first)
         self.stopped = False
@@ -486,6 +487,18 @@ class Hls:
         until = time.monotonic() + timeout
         with self._lock:
             self.last = n
+            self._asks += 1
+            mine = self._asks
+
+        def start(lv: str, at: int) -> bool:
+            # Two requests waiting for different levels (the player's segment again a level down, the next one
+            # fetched ahead at the level before) restarted the encode for each other every poll and neither came.
+            # The newest wins; an older one that would move the encode gives up (404: the phone asks again).
+            if mine != self._asks:
+                return False
+            self._start(lv, at)
+            return True
+
         while not self.stopped:
             with self._lock:
                 run = self.run
@@ -499,16 +512,19 @@ class Hls:
                         if run.start == n or run.failed:          # it started right there and made nothing more
                             if run.failed and run.placebo and self.info["hdr"] and level != AUDIO:
                                 self.placebo = False               # libplacebo couldn't start (no Vulkan): zscale
-                                self._start(level, n)
+                                if not start(level, n):
+                                    return None
                                 continue
                             return None
-                        self._start(level, n)
+                        if not start(level, n):
+                            return None
                     elif n > run.next + REACH:
-                        self._start(level, n)
+                        if not start(level, n):
+                            return None
                     else:
                         run.set_paused(False)
-                else:
-                    self._start(level, n)
+                elif not start(level, n):
+                    return None
             if time.monotonic() > until:
                 return None
             time.sleep(0.04)

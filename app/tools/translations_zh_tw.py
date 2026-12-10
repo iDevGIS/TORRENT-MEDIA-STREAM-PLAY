@@ -756,4 +756,5 @@ ZH_TW = {
     "Allow as Viewer": "允許為觀眾",
     "Refuse": "拒絕",
     "From outside, through the relay": "從外部，經中繼",
+    "Peer to peer, straight to this PC": "點對點，直連這台電腦",
 }

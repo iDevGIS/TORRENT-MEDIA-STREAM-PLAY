@@ -23,10 +23,10 @@ import threading
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import crypto
+from . import crypto, p2p
 from . import relay as relay_mod
 from .phones import ROLES, PhoneBook
-from .session import HostSession, Info, PairOffer
+from .session import HostSession, Info, PairOffer, Refused
 
 log = logging.getLogger("p2pstream.deck")
 
@@ -63,8 +63,9 @@ class DeckHost:
 def pair_uri(hosts: list[str], port: int, code: str, name: str, agent: str, home: str, k: bytes,
              rid: str = "", relay: str = "") -> str:
     """tmsp://pair?v=1&h=<ip,ip>&p=<port>&c=<6 digits>&n=<PC name>&s=<agent>&m=<home>&k=<16 B>[&r=<rid>&w=<relay>]
-    r/w = the PC can be reached through the relay: the phone may pair from anywhere (the PC's owner allows it)."""
-    q = {"v": PAIR_VERSION, "h": ",".join(hosts), "p": str(port), "c": code, "n": name, "s": agent, "m": home,
+    r/w = the PC can be reached through the relay: the phone may pair from anywhere (the PC's owner allows it).
+    No hosts = no h (the link for a friend: it pairs through the relay, so the house's addresses stay at home)."""
+    q = {"v": PAIR_VERSION, **({"h": ",".join(hosts)} if hosts else {}), "p": str(port), "c": code, "n": name, "s": agent, "m": home,
          "k": crypto.b64e(k)}
     if rid and relay:
         q.update(r=rid, w=relay)
@@ -102,6 +103,7 @@ class DeckServer:
         self.relay_host = ""                # the relay's host as phones are told (pair link w=, state relay.w)
         self.ask_req: dict | None = None    # a phone pairing over the relay, waiting for the PC's owner
         self._ask_fut: asyncio.Future | None = None
+        self._peers: set = set()            # p2p.Peer: phones straight to this PC from outside
 
     # -- life -----------------------------------------------------------------------------------------------------------
     def start(self) -> bool:
@@ -164,6 +166,8 @@ class DeckServer:
         async def down():
             if self.relay is not None:
                 await self.relay.stop()
+            for peer in list(self._peers):
+                await peer.close()
             for s in list(self._sessions):
                 await s.close()
             if self._server is not None:
@@ -202,11 +206,11 @@ class DeckServer:
 
     def _session(self, send, close, via: str, local: str) -> HostSession:
         s = HostSession(self.book, self.info, self.host, send, close, via=via, offer=lambda: self.offer,
-                        on_paired=self._paired, local_ip=local, ask=self._ask)
+                        on_paired=self._paired, local_ip=local, ask=self._ask, p2p=self._p2p)
         s.online = self.online          # who else is connected (the phones command)
         s.cover_key = secrets.token_urlsafe(16)
         extra = dict(self.info.extra)
-        if via == "lan":
+        if via in ("lan", "p2p"):       # p2p: loopback, which the session turns into the phone's tunnel (deck/p2p.py)
             s.cover_base = f"http://{local}:{self.cover_port}/c/{s.cover_key}/"
             extra.update(covers=s.cover_base, bands=s.cover_base.replace("/c/", "/b/", 1))
         else:                           # the cover server is on the LAN only: the phone draws its posters
@@ -239,6 +243,30 @@ class DeckServer:
                 if not any(o.device == s.device for o in self._sessions):
                     await asyncio.to_thread(self.host.phone_gone, s.device)
                 self.on_change()
+
+    # -- straight to the phone (2b, deck/p2p.py) --------------------------------------------------------------------------
+    async def _p2p(self, s: HostSession, action: str, v: dict) -> dict:
+        if action == "p2p.ice":
+            return {"ice": p2p.ice_from_turn(self.relay.turn if self.relay is not None else None)}
+        if action != "p2p.offer" or not p2p.sdp_ok(v.get("sdp")) or not s.device:
+            raise Refused("bad_args")
+        for old in [p for p in self._peers if p.device == s.device]:
+            await old.close()          # one channel per phone: a new offer replaces the last
+        if len(self._peers) >= p2p.MAX_PEERS:
+            raise Refused("busy")
+        await p2p.load()
+        peer = p2p.Peer(self, s.device)
+        self._peers.add(peer)
+        try:
+            ice = p2p.ice_from_turn(self.relay.turn if self.relay is not None else None)
+            sdp = await asyncio.wait_for(peer.answer(v["sdp"], ice), p2p.SETUP)
+        except Exception:
+            await peer.close()
+            raise Refused("failed")
+        return {"sdp": sdp}
+
+    def _peer_gone(self, peer) -> None:
+        self._peers.discard(peer)
 
     # -- pairing over the relay: the PC's owner allows the phone ----------------------------------------------------------
     async def _ask(self, req: dict) -> bool:
@@ -358,8 +386,14 @@ class DeckServer:
         return {s.device for s in list(self._sessions) if s.ready and s.device}
 
     def links(self) -> dict[str, str]:
-        """How each online phone is connected now: "lan" or "relay"."""
-        return {s.device: s.via for s in list(self._sessions) if s.ready and s.device}
+        """How each online phone is connected now: "lan", "p2p" or "relay". A phone moving from the relay to P2P has
+        both for a moment: the better one counts."""
+        rank = {"lan": 3, "p2p": 2, "relay": 1}
+        out: dict[str, str] = {}
+        for s in list(self._sessions):
+            if s.ready and s.device and rank.get(s.via, 0) > rank.get(out.get(s.device, ""), 0):
+                out[s.device] = s.via
+        return out
 
     def new_offer(self) -> PairOffer:
         self.offer = PairOffer.new()

@@ -183,9 +183,12 @@ class PhoneBook:
     def add(self, device: str, token: str) -> None:
         with self._lock:
             now = time.time()
+            # pairing the same phone again (a new link from outside) starts it over as a Viewer with a new token,
+            # but keeps where it stopped in each video: only Unpair deletes those
+            old = self._data["phones"].get(device) or {}
             self._data["phones"][device] = {"token": protect(token), "role": VIEWER, "paired": now, "seen": now,
                                             "name": "", "kind": "", "app": "", "build": 0, "model": "", "os": "",
-                                            "pos": {}}
+                                            "pos": dict(old.get("pos") or {})}
             self._save()
 
     def token(self, device: str) -> str | None:

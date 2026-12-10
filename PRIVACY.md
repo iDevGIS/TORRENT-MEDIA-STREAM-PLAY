@@ -106,6 +106,7 @@ one-time address. It cannot be reached from other computers.
   this PC's addresses on your local network, a port, this computer's name and a one-time key. Anyone who sees the code
   in that time could pair; the phone then appears on the Phones page, where you can unpair it. With **Reach from
   anywhere** on, the code (and the **Copy link** you can send someone) also holds this PC's room on the relay (below).
+  The link holds no addresses of your network, only the relay, the room, the code and the key.
   A phone that pairs through the relay waits until you press **Allow** on this PC: you see the name it gives and three
   words both screens show, so you can check with the person it is their phone.
 - **While a phone is paired:** the app listens on your local network (port 47295, or the next free one up to 47304) for your
@@ -127,9 +128,16 @@ one-time address. It cannot be reached from other computers.
   outside your home connects to that room and the relay passes the messages between them: everything after the
   pairing handshake is encrypted end to end (ChaCha20-Poly1305) and the relay can't read or change it. During
   pairing it passes the phone's name, model, system and version, and the 6-digit code, but never the key that
-  protects the phone's secret. It keeps nothing and logs only that a PC or phone came and went. Covers, the spectrum
-  and videos are not sent through the relay: from outside your home a phone gets the library and, for a Remote,
-  the controls. Turn the switch off and the app closes the connection and phones reach it only on your network.
+  protects the phone's secret. It keeps nothing and logs only that a PC or phone came and went. Turn the switch off
+  and the app closes the connection and phones reach it only on your network.
+- **Peer to peer from outside your home:** a phone that reached this PC through the relay then asks for a direct
+  connection (WebRTC). The two exchange, through the relay and encrypted as above, the addresses each can be reached
+  at. To learn its public address and, when no direct way works, to pass the traffic along, each side uses our
+  STUN/TURN server (on the same service as the relay) with a short-lived login the relay hands out. The connection is
+  encrypted (DTLS; the library and the controls also keep their own ChaCha20-Poly1305); a TURN server passing it
+  along can't read it and keeps nothing. Covers, the spectrum and videos (including the smaller copies) go through it,
+  so a phone can watch from anywhere. Without it (the switch off, or no way through), a phone outside your home gets
+  only the library and, for a Remote, the controls.
 - Otherwise nothing goes through our servers or anyone else's: the phone and the PC talk directly on your network.
 
 **Updates** (on by default; turn off **Check for updates automatically** under **Version · Updates** in the sidebar):

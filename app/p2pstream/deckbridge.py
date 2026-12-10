@@ -20,7 +20,7 @@ from PySide6.QtCore import Property, QObject, Qt, QThread, QTimer, Signal, Slot
 from PySide6.QtGui import QGuiApplication
 
 from . import BUILD, __version__
-from .cast.net import local_ipv4s
+from .cast.net import lan_ipv4s
 from .deck import relay
 from .deck.host import LibraryHost
 from .deck.phones import PhoneBook
@@ -73,6 +73,7 @@ class DeckBridge(QObject):
         self.host = LibraryHost(library, self.book, self._gui, work_dir=work)
         self.server: DeckServer | None = None
         self._pair_uri = ""
+        self._pair_link = ""
         self._pair_qr = ""
         self._pair_code = ""
         self._pair_until = 0.0
@@ -120,7 +121,7 @@ class DeckBridge(QObject):
             if new:
                 newest = max(new, key=lambda p: p["paired"])
                 srv.cancel_offer()
-                self._pair_uri = self._pair_qr = self._pair_code = ""
+                self._pair_uri = self._pair_link = self._pair_qr = self._pair_code = ""
                 self.pairingChanged.emit()
                 self._just_paired = newest["id"]
                 self.paired.emit(newest["id"])
@@ -153,7 +154,7 @@ class DeckBridge(QObject):
         for p in self.book.phones():
             p = dict(p)
             p["online"] = p["id"] in online
-            p["link"] = links.get(p["id"], "")           # how it is connected now: lan | relay
+            p["link"] = links.get(p["id"], "")           # how it is connected now: lan | p2p | relay
             p["watching"] = watching.get(p["id"], "")
             tr = self._traffic.get(p["id"]) if p["watching"] else None
             p["rate"] = tr["rate"] if tr else 0           # bytes/s to the phone now
@@ -234,7 +235,7 @@ class DeckBridge(QObject):
     def startPairing(self):
         """The Pair dialog opened (or its code ran out): a new one-use code, as a QR."""
         if not self._ensure_server():
-            self._pair_uri = self._pair_qr = self._pair_code = ""
+            self._pair_uri = self._pair_link = self._pair_qr = self._pair_code = ""
             self._pair_err = "listen"                 # the port is taken and no other would open
             self.pairingChanged.emit()
             return
@@ -250,7 +251,9 @@ class DeckBridge(QObject):
         if self.server is None or self._offer is None:
             return
         self._relay_seen = self.relayState
-        self._pair_uri = self.server.pair_uri(self._offer, local_ipv4s())
+        self._pair_uri = self.server.pair_uri(self._offer, lan_ipv4s())
+        link = self.server.pair_uri(self._offer, [])   # the link goes to a friend: no addresses of the house
+        self._pair_link = link if "&r=" in link else ""
         self._pair_qr = segno.make(self._pair_uri, error="m").svg_data_uri(dark="#10131A", light=None, scale=8, border=0)
         self.pairingChanged.emit()
 
@@ -280,17 +283,17 @@ class DeckBridge(QObject):
 
     @Property(bool, notify=pairingChanged)
     def pairLinkReady(self):
-        return "&r=" in self._pair_uri
+        return bool(self._pair_link)
 
     @Property(str, notify=pairingChanged)
     def pairLinkShort(self):
         """The link as shown: enough to recognise, not enough to use (it is a secret like the QR)."""
-        return self._pair_uri.split("&k=")[0][:34] + "…" if self._pair_uri else ""
+        return self._pair_link.split("&k=")[0][:34] + "…" if self._pair_link else ""
 
     @Slot()
     def copyPairLink(self):
-        if self._pair_uri:
-            QGuiApplication.clipboard().setText(self._pair_uri)
+        if self._pair_link:
+            QGuiApplication.clipboard().setText(self._pair_link)
 
     @Property("QVariantMap", notify=pairingChanged)
     def asking(self):
@@ -311,7 +314,7 @@ class DeckBridge(QObject):
             self.server.cancel_offer()
         if self.server is not None:
             self.server.answer(False)         # a question still open: the dialog closed, so no
-        self._pair_uri = self._pair_qr = self._pair_code = ""
+        self._pair_uri = self._pair_link = self._pair_qr = self._pair_code = ""
         self._pair_until = 0.0
         self._pair_err = ""
         self._offer = None

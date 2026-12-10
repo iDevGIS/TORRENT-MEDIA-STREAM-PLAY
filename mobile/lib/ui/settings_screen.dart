@@ -81,7 +81,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       Flexible(
                         child: Text(
                             [
-                              deck.status == DeckStatus.online ? 'Online · direct' : linkText(deck),
+                              deck.status == DeckStatus.online
+                                  ? 'Online · ${switch (deck.via) { 'relay' => 'relay', 'p2p' => 'P2P', _ => 'direct' }}'
+                                  : linkText(deck),
                               if (me != null && ((me['paired'] as num?) ?? 0) > 0) 'paired ${dayText(me['paired'] as num)}',
                             ].join(' · '),
                             maxLines: 1,

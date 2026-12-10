@@ -45,6 +45,7 @@ dependencies:
   device_info_plus: ^13.3.0
   flutter_svg: ^2.5.1
   audio_service: ^0.18.19
+  flutter_webrtc: 1.7.0
 
 dev_dependencies:
   flutter_test:

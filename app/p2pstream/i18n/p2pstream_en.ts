@@ -1679,6 +1679,11 @@
         <translation>From outside, through the relay</translation>
     </message>
     <message>
+        <location filename="../qml/PhonesPage.qml" line="529" />
+        <source>Peer to peer, straight to this PC</source>
+        <translation>Peer to peer, straight to this PC</translation>
+    </message>
+    <message>
         <location filename="../qml/PhonesPage.qml" line="530" />
         <source>Streaming now</source>
         <translation>Streaming now</translation>

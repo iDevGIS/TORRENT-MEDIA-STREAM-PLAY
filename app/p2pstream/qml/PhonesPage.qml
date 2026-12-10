@@ -526,7 +526,7 @@ Rectangle {
                                     [qsTr("TMSP Deck"), page.version(page.sel), true],
                                     [qsTr("System"), page.sel.os || "–", false],
                                     [qsTr("Model"), page.sel.model || "–", false],
-                                    [qsTr("Connection"), !page.sel.online ? "–" : page.sel.link === "relay" ? qsTr("From outside, through the relay") : qsTr("Same Wi-Fi"), false]].concat(page.sel.watching ? [
+                                    [qsTr("Connection"), !page.sel.online ? "–" : page.sel.link === "relay" ? qsTr("From outside, through the relay") : page.sel.link === "p2p" ? qsTr("Peer to peer, straight to this PC") : qsTr("Same Wi-Fi"), false]].concat(page.sel.watching ? [
                                     [qsTr("Streaming now"), Theme.rate(page.sel.rate), true],
                                     [qsTr("Sent this viewing"), Theme.bytes(page.sel.sent), true],
                                     [qsTr("The video"), page.videoText(page.sel), false]] : []).concat([

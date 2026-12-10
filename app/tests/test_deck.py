@@ -73,6 +73,18 @@ def test_phone_book_keeps_tokens_secret_and_roles(tmp_path):
         again.set_role("phone-1", "admin")
 
 
+def test_pairing_a_phone_again_keeps_where_it_stopped(tmp_path):
+    """An iPhone paired before the relay was paired again by link from outside: its 8 positions were wiped."""
+    book = PhoneBook(str(tmp_path))
+    book.add("phone-1", crypto.random_b64(32))
+    book.set_role("phone-1", REMOTE)
+    book.set_position("phone-1", "abc:3", 120.0, 1500.0)
+    tok = crypto.random_b64(32)
+    book.add("phone-1", tok)
+    assert book.token("phone-1") == tok and book.role("phone-1") == VIEWER   # starts over as a Viewer
+    assert book.position("phone-1", "abc:3")["p"] == 120.0                  # but keeps its place
+
+
 def test_long_lists_come_in_pages_that_fit_a_frame():
     """An album of 100 tracks with Thai names was bigger than one frame: the phone got too_large and no list."""
     rows = [{"index": i, "no": i + 1, "name": f"{i:03d}. เพลงยอดนิยม อันดับที่ {i} - ศิลปินคนไทย.mp3", "size": 9_000_000,
@@ -142,6 +154,30 @@ def test_pair_uri():
     u = pair_uri(["192.168.1.20", "10.0.0.5"], 47295, "123456", "Living room PC", "pc-x", "home-y", bytes(range(16)))
     assert u.startswith("tmsp://pair?v=1&h=192.168.1.20%2C10.0.0.5&p=47295&c=123456&n=Living%20room%20PC")
     assert "&k=AAECAwQFBgcICQoLDA0ODw" in u
+    link = pair_uri([], 47295, "123456", "PC", "pc-x", "home-y", bytes(range(16)), "r" * 22, "link.example")
+    assert link.startswith("tmsp://pair?v=1&p=47295&") and "h=" not in link   # a friend's link: no house addresses
+
+
+def test_the_qr_leaves_out_virtual_switches(monkeypatch):
+    from p2pstream.cast import net
+    monkeypatch.setattr(net.os, "name", "nt")
+    monkeypatch.setattr(net, "local_ipv4s", lambda: ["192.168.1.187", "100.73.250.50", "172.25.192.1"])
+    monkeypatch.setattr(net, "_routed_windows", lambda: {"192.168.1.187"})
+    monkeypatch.setattr(net, "local_ip_for", lambda host: "192.168.1.187")
+    assert net.lan_ipv4s() == ["192.168.1.187", "100.73.250.50"]      # WSL's switch has no router; Tailscale stays
+    monkeypatch.setattr(net, "_routed_windows", lambda: None)
+    assert net.lan_ipv4s() == ["192.168.1.187", "100.73.250.50", "172.25.192.1"]   # tables unread: all, as before
+
+
+def test_ice_asks_stun_only_from_addresses_with_a_router(monkeypatch):
+    """aioice waited 5 s for STUN answers that can't come through WSL's switch or Tailscale before the PC answered."""
+    from p2pstream.cast import net
+    from p2pstream.deck import p2p
+    every = lambda v4, v6: ["169.254.9.9", "100.73.250.50", "2405:9800::1", "192.168.1.187", "172.25.192.1"]
+    monkeypatch.setattr(net, "routed_ipv4s", lambda: {"192.168.1.187"})
+    assert p2p._host_addresses(every)(True, True) == ["2405:9800::1", "192.168.1.187"]
+    monkeypatch.setattr(net, "routed_ipv4s", lambda: None)
+    assert p2p._host_addresses(every)(True, True) == every(True, True)      # unknown: as aioice found them
 
 
 # -- a phone, in Python (the Dart client does the same) -------------------------------------------------------------------

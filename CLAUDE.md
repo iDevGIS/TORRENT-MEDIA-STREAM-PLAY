@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 105 passed
+python -m pytest -q              # must print 113 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
@@ -330,8 +330,8 @@ python tools/version.py --set 1.28.0   # a new version: writes it for Windows, A
 ## TMSP Deck: phones (`app/p2pstream/deck/`, `deckbridge.py`, `PhonesPage.qml`, `mobile/`)
 Phones watch the PC's videos (concept: `docs/tmsp-deck-concept.md`; design: `DESIGN/project/Phones*.dc.html`, the
 phone app `DESIGN/tmsp-deck/`). Phase 1 is built: LAN pairing, roles, the library, direct play, and HLS with ABR.
-Phase 2a is built: the relay from outside the home and the pairing link for friends. Not yet: video from outside
-(2b: WebRTC P2P, TURN fallback), Live.
+Phase 2a is built: the relay from outside the home and the pairing link for friends. Phase 2b is built: video from
+outside over WebRTC (P2P, TURN when it must). Not yet: Live.
 - **From outside the home (2a, `deck/relay.py`, `tests/test_relay.py`, phone `core/link.dart openLink`,
   `test/relay_test.dart`)**: PC-WRAP-LINK's `class Relay` (as Desktop Deck's D-124) on `link.desktop-deck.com`, shared
   with Desktop Deck (เฮีย 2026-12-10), our own paths `/ws/tmsp-host` + `/ws/tmsp/<rid>` and key. The PC keeps one
@@ -352,6 +352,24 @@ Phase 2a is built: the relay from outside the home and the pairing link for frie
   relay blips; absent with `via` set = Reach from anywhere off → the phone forgets it) so phones paired at home learn
   the way in. The phone tries the LAN first and the relay 1.5 s later (`kLanHeadStart`), "Relay · ms" in the top bar.
   Dev: `P2PSTREAM_DEV_OPEN=phones:link` opens Pair and copies the link (a dev phone script can pair from the clipboard).
+- **Peer to peer from outside (2b, `deck/p2p.py`, `tests/test_p2p.py`, phone `lib/deck/p2p.dart`)**: as Desktop Deck's
+  D-125 (desk_rtc), aiortc 1.17 on the PC, flutter_webrtc on the phone. A phone on the relay asks `p2p.ice` (the relay's
+  coturn login from `tmsp-ready.turn`) and sends `p2p.offer` (no trickle: the PC answers with every candidate). Two data
+  channels: `deck` (the same sealed tmsp/1 frames; the phone signs in again with its token, only as the phone that
+  asked; `via` "p2p") and `http`, a tunnel to the PC's own loopback servers (`session.send` rewrites
+  `http://127.0.0.1:` to `http://pc.p2p:`; the phone's proxy maps it back), so HLS, Original with Range, covers and
+  bands work as at home. `links()` ranks lan > p2p > relay. The phone keeps the relay until the P2P session is up
+  (`Deck._tryStraight`: swap only after `_attach`; a failure before that keeps the relay, after it is the new line's).
+  Found the hard way: **a cancelled request must free its tunnel slot at once** (`Tunnel._cancel` shuts the socket
+  down): the player's cancels held all `MAX_OPEN` 8 and everything else got 429. **HLS: the newest request wins**
+  (`Hls._asks`): an older waiter that would restart the encode gives up (404), or two levels asked at once restarted
+  the encode for each other forever. **aioice asks STUN from every address** (Hyper-V/WSL switches: 5 s to gather):
+  `_load` patches `aioice.ice.get_host_addresses` to IPv4s with a default route (`cast.net.routed_ipv4s`,
+  `GetIpForwardTable` via ctypes) and IPv6 as is (0.03 s). Its loggers are at WARNING; never log SDP or TURN logins.
+  `p2pstream.spec` collects aiortc/aioice + `pylibsrtp`, `google_crc32c`, `av` (~+50 MB). **The QR's `h=`** is
+  `cast.net.lan_ipv4s()` (routed, else CGNAT/Tailscale; no virtual switches) and **the friend link has no `h=`** (the
+  house's private addresses mean nothing elsewhere; the phone accepts an empty `h` when `r=` is there). Dev:
+  `--dart-define=TMSP_FORCE_RELAY=true` makes a phone connect through the relay (then P2P) even at home, after pairing.
 - **Protocol tmsp/1** = Desktop Deck's wrapdesk/1 (its ADR-0002) with the label swapped: QR pairing with a one-use
   6-digit code + 16-byte key (5 min, 3 wrong tries), a 32-byte token per phone, then every frame ChaCha20-Poly1305.
   `deck/crypto.py` and `mobile/lib/core/tmsp_crypto.dart` are checked against wrapdesk/1's vectors

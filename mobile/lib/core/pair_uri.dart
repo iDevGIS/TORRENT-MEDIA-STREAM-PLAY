@@ -1,7 +1,8 @@
 // The pairing QR the PC shows (app/p2pstream/deck/server.py pair_uri), also sent to a friend as a link:
 //   tmsp://pair?v=1&h=<ip,ip>&p=<port>&c=<6 digits>&n=<PC name>&s=<agent>&m=<home>&k=<16 B base64url>[&r=<rid>&w=<relay>]
 // `k` masks the token in `paired` and lives only for this pairing (never stored). r/w = the PC is on the relay: the
-// phone may pair from anywhere (the PC's owner allows it first) and reaches the PC from outside the home. Adapted from Desktop Deck's
+// phone may pair from anywhere (the PC's owner allows it first) and reaches the PC from outside the home. The link (1.29+)
+// has no `h`: the house's addresses stay at home, and the phone pairs through the relay. Adapted from Desktop Deck's
 // pair_uri.dart (desktopdeck://), so a Desktop Deck QR is never taken for ours.
 import 'dart:typed_data';
 
@@ -88,7 +89,6 @@ PairInfo parsePairUri(String raw) {
   final q = uri.queryParameters;
   if (q['v'] != kPairVersion) throw const FormatException('This code needs a newer TMSP Deck');
   final hosts = splitHosts(q['h'] ?? '').where(isHostLike).toList();
-  if (hosts.isEmpty) throw const FormatException('The code has no address');
   final port = int.tryParse(q['p'] ?? '') ?? kDefaultPort;
   if (port < 1 || port > 65535) throw const FormatException('Bad port');
   final code = (q['c'] ?? '').trim();
@@ -107,6 +107,7 @@ PairInfo parsePairUri(String raw) {
 
   final rid = opt('r'), relay = opt('w');
   final away = relayUriOf(rid, relay) != null;
+  if (hosts.isEmpty && !away) throw const FormatException('The code has no address');
   return PairInfo(hosts: hosts, port: port, code: code, name: opt('n'), agentId: opt('s'), homeId: opt('m'), pairKey: k,
       rid: away ? rid : null, relay: away ? relay : null);
 }

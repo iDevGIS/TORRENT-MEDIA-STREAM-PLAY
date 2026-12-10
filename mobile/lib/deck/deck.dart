@@ -13,6 +13,7 @@ import '../core/pair_uri.dart';
 import '../core/session.dart';
 import '../core/sub_style.dart';
 import '../version.dart';
+import 'p2p.dart';
 import 'store.dart';
 
 enum DeckStatus { starting, unpaired, connecting, online, offline, blocked }
@@ -51,10 +52,13 @@ class Deck extends ChangeNotifier {
   /// How long a ping to the PC takes (the "Direct · 18 ms" in the top bar); null until measured.
   Duration? rtt;
 
-  /// How the phone reaches the PC now: "lan", or "relay" from outside the home (the library and Remote work there;
-  /// videos play on the home Wi-Fi for now).
+  /// How the phone reaches the PC now: "lan"; from outside the home "p2p" (WebRTC straight to the PC, set up through
+  /// the relay: videos play there too, deck/p2p.dart) or "relay" (the library and Remote only, while P2P can't be had).
   String via = 'lan';
   bool get away => via == 'relay';
+  RtcPeer? _peer;
+  Timer? _p2pTimer;
+  bool _p2pNot = false; // the PC has no P2P (before 1.29): stop asking it
   DateTime? connectedAt;
   Timer? _poll;
   int _polls = 0;
@@ -302,8 +306,13 @@ class Deck extends ChangeNotifier {
     }
   }
 
+  /// Dev builds only (--dart-define=TMSP_FORCE_RELAY=true): connect through the relay even at home, to try the way
+  /// from outside (relay, then P2P) on the home Wi-Fi.
+  static const _forceRelay = bool.fromEnvironment('TMSP_FORCE_RELAY');
+
   Future<TmspSession> _authAt(SavedPc p, int port, {bool lanOnly = false}) async {
-    final link = await _open(p.hosts, port, lanOnly ? null : relayUriOf(p.rid, p.relay));
+    final relay = lanOnly ? null : relayUriOf(p.rid, p.relay);
+    final link = await _open(_forceRelay && relay != null ? const [] : p.hosts, port, relay);
     final how = _opened;
     final s = await (how == 'relay'
         ? _overRelay(() => TmspSession.auth(link, agentId: p.agentId, deviceId: _device, token: p.token, intro: _intro!))
@@ -383,11 +392,79 @@ class Deck extends ChangeNotifier {
     _retry = Timer(wait, connect);
   }
 
+  /// From the relay, straight to the PC: P2P through the sealed session, then the same sign-in on the new channel.
+  /// The relay session closes once the P2P one is up; a P2P session that ends brings the usual reconnect (LAN or
+  /// relay, then P2P again). An older PC (no p2p.ice) is left on the relay.
+  void _p2pSoon(Duration after) {
+    _p2pTimer?.cancel();
+    if (_p2pNot || via != 'relay') return;
+    _p2pTimer = Timer(after, () => unawaited(_goStraight()));
+  }
+
+  Future<bool>? _straight;
+
+  /// One try at a time (the timer, and a video asked for while on the relay); true when the phone is on P2P now.
+  Future<bool> _goStraight() => _straight ??= _tryStraight().whenComplete(() => _straight = null);
+
+  Future<bool> _tryStraight() async {
+    final s = session, p = pc, gen = _gen;
+    if (s == null || p == null || via != 'relay' || _disposed || _p2pNot) return false;
+    _p2pTimer?.cancel();
+    RtcPeer? peer;
+    var switched = false;
+    try {
+      final ice = await s.cmd('p2p.ice', const {}, const Duration(seconds: 10));
+      if (!ice.ok) {
+        if (ice.err == 'unknown_action') _p2pNot = true;
+        throw StateError('no ice');
+      }
+      peer = await RtcPeer.create(((ice.r['ice'] as List?) ?? const []).cast<Map<String, dynamic>>());
+      final r = await s.cmd('p2p.offer', {'sdp': await peer.offer()}, kP2pSetup);
+      if (!r.ok || r.r['sdp'] is! String) throw StateError('no answer');
+      final link = await peer.accept(r.r['sdp'] as String);
+      final ns = await TmspSession.auth(link, agentId: p.agentId, deviceId: _device, token: p.token, intro: _intro!);
+      if (gen != _gen || !identical(session, s) || _disposed) {
+        await ns.close();
+        throw StateError('switched meanwhile');
+      }
+      final old = _peer, live = peer;
+      _peer = live;
+      unawaited(ns.done.then((_) => live.close()));
+      unawaited(live.done.then((_) => ns.close()));
+      _opened = 'p2p';
+      _attach(ns);
+      switched = true; // on P2P now: nothing below may close it
+      await old?.close();
+      await s.close();
+      return true;
+    } on Object {
+      if (switched) return true;
+      await peer?.close();
+      if (identical(session, s)) _p2pSoon(kP2pAgain);
+      return false;
+    }
+  }
+
+  /// The PC's servers as the P2P tunnel reaches them (http://pc.p2p:… → this phone's loopback).
+  T _local<T>(T v) {
+    final t = via == 'p2p' ? _peer?.tunnel : null;
+    if (t == null) return v;
+    Object? fix(Object? o) => switch (o) {
+          String s => t.local(s),
+          // typed as the frames are (Map<String, dynamic>): an untyped map failed the cast and broke the switch
+          Map m => <String, dynamic>{for (final e in m.entries) '${e.key}': fix(e.value)},
+          List l => <dynamic>[for (final x in l) fix(x)],
+          _ => o,
+        };
+    return fix(v) as T;
+  }
+
   void _attach(TmspSession s) {
     session = s;
-    state = s.state;
     error = '';
     via = _opened;
+    state = _local(s.state);
+    _p2pSoon(kP2pFirst);
     if (pc != null) {
       final learnt = _learnRelay(pc!, s.state);
       if (!identical(learnt, pc)) {
@@ -397,6 +474,7 @@ class Deck extends ChangeNotifier {
     }
     s.states.listen((st) {
       if (!identical(session, s)) return; // a PC switched away from
+      st = _local(st);
       final was = state['role'];
       state = st;
       if (was != null && st['role'] != null && was != st['role']) _notices.add('role:${st['role']}');
@@ -543,8 +621,9 @@ class Deck extends ChangeNotifier {
     final s = session;
     if (s == null || !s.isOpen) return const CmdResult(false, TmspError.closed);
     final r = await s.cmd(action, args);
-    if (action == 'play' && r.err == 'away' && await tryLan()) return cmd(action, args);   // home again
-    return r;
+    // on the relay a video needs the home Wi-Fi or P2P: home again, or straight to the PC now
+    if (action == 'play' && r.err == 'away' && (await tryLan() || await _goStraight())) return cmd(action, args);
+    return r.ok && via == 'p2p' ? CmdResult(true, null, _local(r.r)) : r;
   }
 
   /// Forgets the current PC on this phone (the PC still lists it until it is unpaired there). The next paired PC,
@@ -579,7 +658,9 @@ class Deck extends ChangeNotifier {
     _disposed = true;
     _retry?.cancel();
     _poll?.cancel();
+    _p2pTimer?.cancel();
     session?.close();
+    _peer?.close();
     _events.close();
     _notices.close();
     super.dispose();
@@ -594,7 +675,8 @@ String errorText(String code) => switch (code) {
       'untrusted' => "The PC at that address isn't the one you paired with.",
       'scan_required' => 'Scan the QR code on the PC, or open the pairing link.',
       'refused' => 'The PC said no. Ask its owner to pair you again.',
-      'away' => 'Videos play on your home Wi-Fi for now. From outside you can browse the library and use Remote.',
+      'away' => "Couldn't reach the PC directly from this network, so videos can't play right now. "
+          'The library and Remote still work. Try again in a moment, or on another network.',
       'not_allowed' => 'Only a Remote can do that. The PC decides who is a Remote.',
       'not_ready' => 'Still getting the start of the video from peers. Try again in a moment.',
       'not_found' => 'That video is not on the PC any more.',

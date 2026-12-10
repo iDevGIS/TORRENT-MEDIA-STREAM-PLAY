@@ -1679,6 +1679,11 @@
         <translation>외부에서, 릴레이를 통해</translation>
     </message>
     <message>
+        <location filename="../qml/PhonesPage.qml" line="529" />
+        <source>Peer to peer, straight to this PC</source>
+        <translation>P2P, 이 PC로 직접</translation>
+    </message>
+    <message>
         <location filename="../qml/PhonesPage.qml" line="530" />
         <source>Streaming now</source>
         <translation>현재 스트리밍</translation>

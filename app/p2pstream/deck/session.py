@@ -51,6 +51,8 @@ ACTIONS = {
     "stop": VIEWER,         # {"id","position"?,"duration"?}
     "position": VIEWER,     # {"id","episode"?,"position","duration"}
     "phones": VIEWER,       # {} -> {"phones":[...]}: a Viewer gets its own phone only, a Remote every phone
+    "p2p.ice": VIEWER,      # {} -> {"ice":[...]}: straight to the PC from outside (deck/p2p.py)
+    "p2p.offer": VIEWER,    # {"sdp"} -> {"sdp"}: the PC's answer
     # running the PC: Remote phones only
     "pause": REMOTE,        # {"id","paused"}
     "pauseAll": REMOTE,     # {"paused"}
@@ -110,7 +112,7 @@ class HostSession:
     (deck.server.DeckHost) in a worker thread."""
 
     def __init__(self, book: PhoneBook, info: Info, host, send, close, *, via: str = "lan",
-                 offer=lambda: None, on_paired=lambda device: None, local_ip: str = "", ask=None):
+                 offer=lambda: None, on_paired=lambda device: None, local_ip: str = "", ask=None, p2p=None):
         self.book = book
         self.info = info
         self.host = host
@@ -122,6 +124,9 @@ class HostSession:
         self._ask = ask                   # (request dict) -> awaitable bool: the PC's owner allows a relay pairing
         self.asking = False
         self.local_ip = local_ip          # the PC address this phone reached (videos are served there)
+        self._p2p = p2p                   # (session, action, v) -> awaitable dict: p2p.ice / p2p.offer
+        self.expect: str | None = None    # p2p: only the phone that set the channel up may sign in on it
+        self.ports: set[int] = set()      # p2p: the PC's loopback servers this phone was given (p2p.to_p2p)
         self.nonce = crypto.random_b64(crypto.NONCE_BYTES)
         self.ch: crypto.Channel | None = None
         self.device: str | None = None
@@ -177,7 +182,11 @@ class HostSession:
         """A sealed frame. A frame too big for the channel is turned into a `too_large` ack by the caller."""
         if self.closed or self.ch is None:
             return
-        await self._send_raw(self.ch.seal(json.dumps(m, separators=(",", ":"), ensure_ascii=False)))
+        text = json.dumps(m, separators=(",", ":"), ensure_ascii=False)
+        if self.via == "p2p":
+            from .p2p import to_p2p
+            text = to_p2p(text, self.ports)
+        await self._send_raw(self.ch.seal(text))
 
     async def _error(self, code: str) -> None:
         await self._plain({"t": "error", "code": code})
@@ -190,6 +199,8 @@ class HostSession:
         t = m.get("t")
         if t == "ping":
             await self._plain({"t": "pong"})
+        elif t == "pair" and self.via == "p2p":
+            await self._error("auth_required")      # a channel set up by a paired phone: sign in only
         elif t == "pair":
             # a task, so the connection keeps being read while the PC's owner decides: a phone that leaves
             # closes the session, which cancels this and takes the question off the PC's screen
@@ -248,6 +259,8 @@ class HostSession:
     async def _auth(self, m: dict) -> None:
         device, cnonce, mac = m.get("device"), m.get("cnonce"), m.get("mac")
         if not isinstance(device, str) or not _ID.match(device) or not _cnonce_ok(cnonce) or not isinstance(mac, str):
+            return await self._error("auth_failed")
+        if self.expect is not None and device != self.expect:
             return await self._error("auth_failed")
         token = self.book.token(device)
         if token is None or not crypto.mac_equals(crypto.auth_mac(token, self.nonce, cnonce), mac):
@@ -328,8 +341,18 @@ class HostSession:
             return await self._ack(cid, "bad_args")
         if _RANK[self.role()] < _RANK[need]:
             return await self._ack(cid, "not_allowed")
-        if a == "play" and self.via != "lan":
-            return await self._ack(cid, "away")   # 2a: the library and the Remote travel, videos play at home
+        if a == "play" and self.via == "relay":
+            return await self._ack(cid, "away")   # through the relay: the library and the Remote; videos need p2p
+        if a.startswith("p2p."):
+            if self._p2p is None or self.via == "p2p":
+                return await self._ack(cid, "not_found")
+            try:
+                return await self._ack(cid, None, await self._p2p(self, a, v))
+            except Refused as e:
+                return await self._ack(cid, e.code)
+            except Exception:
+                log.exception("deck: %s failed", a)
+                return await self._ack(cid, "failed")
         try:
             r = await asyncio.to_thread(self.host.run, self.device, self.role(), a, v, self)
         except Refused as e:

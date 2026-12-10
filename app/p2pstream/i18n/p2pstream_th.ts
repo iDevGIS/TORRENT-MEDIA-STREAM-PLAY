@@ -1679,6 +1679,11 @@
         <translation>จากนอกบ้าน ผ่าน relay</translation>
     </message>
     <message>
+        <location filename="../qml/PhonesPage.qml" line="529" />
+        <source>Peer to peer, straight to this PC</source>
+        <translation>P2P ตรงถึง PC เครื่องนี้</translation>
+    </message>
+    <message>
         <location filename="../qml/PhonesPage.qml" line="530" />
         <source>Streaming now</source>
         <translation>กำลังสตรีม</translation>

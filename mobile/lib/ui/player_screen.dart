@@ -1215,7 +1215,7 @@ class _Scrub extends StatelessWidget {
       });
 }
 
-/// How the video gets here: the PC, a moving line, this phone; on your Wi-Fi, how long a ping takes.
+/// How the video gets here: the PC, a moving line, this phone; on your Wi-Fi or peer to peer, how long a ping takes.
 class _RouteCard extends StatefulWidget {
   const _RouteCard({required this.deck, required this.big, required this.small});
   final Deck deck;
@@ -1267,7 +1267,9 @@ class _RouteCardState extends State<_RouteCard> with SingleTickerProviderStateMi
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Direct from your PC', style: tx(13, w: 700, color: t.text)),
-              Text('On your Wi-Fi${ms == null ? '' : ' · $ms ms'}', style: tx(11, color: t.dim)),
+              // P2P: straight to the PC from wherever this phone is (the home Wi-Fi or not, it can't tell)
+              Text('${widget.deck.via == 'p2p' ? 'Peer to peer' : 'On your Wi-Fi'}${ms == null ? '' : ' · $ms ms'}',
+                  style: tx(11, color: t.dim)),
             ]),
           ),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -1322,8 +1324,10 @@ class _RouteMiniState extends State<_RouteMini> with SingleTickerProviderStateMi
             child: Center(child: Ico('phone', size: 13, color: t.text))),
         const SizedBox(width: 8),
         Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-          Text('Direct${ms == null ? '' : ' · $ms ms'}', style: tx(11, w: 700, color: t.text, height: 1.15)),
-          Text('Wi-Fi · original', style: tx(9.5, color: t.dim, height: 1.15)),
+          Text('${widget.deck.via == 'p2p' ? 'P2P' : 'Direct'}${ms == null ? '' : ' · $ms ms'}',
+              style: tx(11, w: 700, color: t.text, height: 1.15)),
+          Text(widget.deck.via == 'p2p' ? 'Peer to peer · original' : 'Wi-Fi · original',
+              style: tx(9.5, color: t.dim, height: 1.15)),
         ]),
       ]),
     );

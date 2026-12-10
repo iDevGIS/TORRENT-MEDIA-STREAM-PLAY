@@ -43,6 +43,9 @@ a = Analysis(
     # cast/: pyatv and pychromecast import their protocol modules by name
     hiddenimports=["p2pstream.mpvitem", "websockets.asyncio.server", "websockets.asyncio.client", "p2pstream.deck.relay_key", "segno", "PySide6.QtSvg", "PySide6.QtQuickControls2", "PySide6.QtOpenGL"]
     + collect_submodules("pyatv") + collect_submodules("pychromecast")
+    # deck/p2p.py: aiortc is imported inside a function (only when a phone goes P2P); PyAV, pylibsrtp and
+    # google-crc32c come with it
+    + collect_submodules("aiortc") + collect_submodules("aioice") + ["pylibsrtp", "google_crc32c", "av"]
     # smtc.py: the Windows media controls (WinRT)
     + (["winrt.runtime", "winrt.system", "winrt.windows.foundation", "winrt.windows.media",
         "winrt.windows.media.playback", "winrt.windows.storage.streams"] if is_win else []),

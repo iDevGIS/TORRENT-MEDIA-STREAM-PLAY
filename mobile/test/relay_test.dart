@@ -31,6 +31,14 @@ void main() {
     expect(relayUriOf('uveYYyoGzSF8xEj-QA4GFQ', 'https://evil.example'), isNull);
   });
 
+  test("a friend's link has no addresses of the house: it pairs through the relay", () {
+    const link = 'tmsp://pair?v=1&p=47295&c=123456&n=PC&s=pc-x&m=home-y&k=AAECAwQFBgcICQoLDA0ODw';
+    final p = parsePairUri('$link&r=uveYYyoGzSF8xEj-QA4GFQ&w=link.desktop-deck.com');
+    expect(p.hosts, isEmpty);
+    expect(p.relayUri, isNotNull);
+    expect(() => parsePairUri(link), throwsFormatException); // no address and no relay: nowhere to go
+  });
+
   test('through the relay the PC asks its owner first, and both show the same words', () async {
     const token = 'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8';
     final k = randomBytes(16);

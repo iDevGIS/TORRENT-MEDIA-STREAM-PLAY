@@ -1173,4 +1173,5 @@ T = {
     "Allow as Viewer": ("อนุญาตเป็นผู้ชม", "視聴者として許可", "시청자로 허용", "允许为观众", "Cho phép là Người xem", "Izinkan sebagai Penonton"),
     "Refuse": ("ปฏิเสธ", "拒否", "거부", "拒绝", "Từ chối", "Tolak"),
     "From outside, through the relay": ("จากนอกบ้าน ผ่าน relay", "外から、リレー経由", "외부에서, 릴레이를 통해", "从外部，经中继", "Từ bên ngoài, qua relay", "Dari luar, lewat relay"),
+    "Peer to peer, straight to this PC": ("P2P ตรงถึง PC เครื่องนี้", "P2P、このPCへ直接", "P2P, 이 PC로 직접", "点对点，直连这台电脑", "Ngang hàng, thẳng tới PC này", "Peer to peer, langsung ke PC ini"),
 }

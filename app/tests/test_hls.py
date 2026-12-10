@@ -139,6 +139,41 @@ def test_the_encode_waits_for_the_phone_and_is_cleared_after(clip, tmp_path, mon
     _until(lambda: not os.path.exists(h.dir), 15)
 
 
+def test_two_requests_at_two_levels_dont_restart_the_encode_for_each_other(tmp_path, monkeypatch):
+    starts = []
+
+    class Stuck:            # an encode waiting on pieces the PC doesn't have yet: it makes nothing
+        def __init__(self, h, level, start, placebo=True):
+            self.level, self.start, self.next, self.placebo = level, start, start, placebo
+            self.ended = self.failed = self.paused = False
+            starts.append((level, start))
+
+        def poll(self):
+            return []
+
+        def stop(self):
+            self.ended = True
+
+        def set_paused(self, on):
+            self.paused = on
+
+    monkeypatch.setattr(hls, "_Run", Stuck)
+    info = {"duration": 120.0, "width": 1280, "height": 720, "video": True, "audio": True, "fps": 24.0, "hdr": False}
+    h = hls.Hls("http://127.0.0.1:9/x", info, str(tmp_path / "work"), enc="libx264")
+    try:
+        # the player's segment 9 again a level down, and segment 10 fetched ahead at the level before
+        ts = [threading.Thread(target=h.segment, args=a, kwargs={"timeout": 1.5}) for a in (("480", 9), ("720", 10))]
+        for th in ts:
+            th.start()
+            time.sleep(0.05)
+        for th in ts:
+            th.join()
+        assert len(starts) <= 2, starts          # before: ~35 a second, each stopping the other's encode
+        assert starts[-1] == ("720", 10)         # the newest request kept it
+    finally:
+        h.stop()
+
+
 def test_a_phone_asks_for_a_quality_and_gets_segments(clip, tmp_path):
     src_dir = tmp_path / "src" / "Clip"
     src_dir.mkdir(parents=True)
