@@ -143,6 +143,7 @@ def test_a_phone_asks_for_a_quality_and_gets_segments(clip, tmp_path):
     src_dir = tmp_path / "src" / "Clip"
     src_dir.mkdir(parents=True)
     (src_dir / "clip.mp4").write_bytes(open(clip, "rb").read())
+    (src_dir / "clip.th.srt").write_bytes("1\n00:00:01,000 --> 00:00:03,000\nสวัสดี\n".encode("cp874"))
     t = lt.create_torrent(lt.list_files(str(src_dir)))
     lt.set_piece_hashes(t, str(src_dir.parent))
     ti = lt.torrent_info(t.generate())
@@ -166,9 +167,17 @@ def test_a_phone_asks_for_a_quality_and_gets_segments(clip, tmp_path):
         ph = Phone(srv.port)
         ph.pair(offer.code, offer.k)
         ph.wait("state")
-        r = ph.cmd("play", id=lesson.id, quality="auto")
+        _until(lambda: lib.handles[lesson.id].status().is_seeding, 60)       # the .srt is on disk too
+        r = ph.cmd("play", id=lesson.id, quality="auto", alang="tha", slang="tha")
         assert r["ok"], r
         got = r["r"]["hls"]
+        # the file's own tracks (one sound, no subtitles) and what the encode used; the torrent's .srt comes as a
+        # file the phone loads itself, as UTF-8 text (it was Windows-874 on disk)
+        assert [a["id"] for a in got["tracks"]["audio"]] == [1] and got["tracks"]["subs"] == []
+        assert got["aid"] == 0 and got["sid"] == 0                # no Thai sound in the file: mpv's own choice
+        files = r["r"]["subFiles"]
+        assert [f["name"] for f in files] == ["clip.th.srt"]
+        assert "สวัสดี" in _get(files[0]["url"]).decode("utf-8")
         assert got["base"].startswith("http://127.0.0.1:") and got["count"] == 15
         assert [lv["id"] for lv in got["levels"]] == ["720", "480", "360", "audio"]
         assert r["r"]["url"]                                     # the original stays on offer too
@@ -184,6 +193,18 @@ def test_a_phone_asks_for_a_quality_and_gets_segments(clip, tmp_path):
         srv.stop()
         host.stop_all()
         seeder.remove_torrent(sh)
+
+
+def test_the_track_picked_else_the_language_liked():
+    rows = [{"id": 1, "lang": "eng"}, {"id": 2, "lang": "tha"}, {"id": 3, "lang": "jpn"}]
+    assert hls.pick_track(rows, 3, "tha") == 3                     # picked on the phone: that one
+    assert hls.pick_track(rows, 9, "tha,th") == 2                  # not in this file: the language liked
+    assert hls.pick_track(rows, 0, "kor, jpn") == 3
+    assert hls.pick_track(rows, 0, "") == 0 and hls.pick_track([], 0, "tha") == 0
+    got = hls.tracks_of([{"type": "video", "id": 1}, {"type": "audio", "id": 1, "lang": "tha", "demux-channel-count": 6},
+                         {"type": "sub", "id": 1, "lang": "eng", "forced": True},
+                         {"type": "sub", "id": 2, "external": True}])
+    assert got["audio"][0]["channels"] == 6 and [s["id"] for s in got["subs"]] == [1] and got["subs"][0]["forced"]
 
 
 def test_fix_pids_leaves_an_ordered_segment_alone():

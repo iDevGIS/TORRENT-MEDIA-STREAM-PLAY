@@ -20,6 +20,7 @@ SCREENS = [
     ("Pcs", "pcs", "viewer", "03f Your PCs · paired with several PCs, watch one at a time: switch, pair another, forget"),
     ("Player", "player", "viewer", "04a Player · watch while the PC downloads"),
     ("Quality", "quality", "viewer", "04b Quality (ABR) and route"),
+    ("Episodes", "episodes", "viewer", "04c Player · a series: every episode under the picture, like an album's tracks"),
     ("Remote", "remote", "remote", "05a Remote · Online card, stop/start, every video"),
     ("Peers", "peers", "remote", "05b Remote · one video's peers, live"),
     ("Limits", "limits", "remote", "05c Remote · speed limits on the PC"),
@@ -111,7 +112,7 @@ canvas = {
             "• 03e: tap any poster (or ⓘ on the banner) → details · Play / Resume / Watch anyway · Remote gets Stop/Start on the PC · More on your PC → another film · back\n"
             "• 03f: the PC chip (▾) on 03b or Settings ▸ Switch PC → Your PCs: pick the other PC (the chip and Settings follow, with a toast) · Pair another PC → 03a · Forget moves on to the next PC\n"
             "• 07d: Settings → Phones on this PC · All / Online / Offline · tap a phone to open its build, OS, model, connection · a Viewer sees only its own phone (07e)\n"
-            "• 04: play/pause · the quality chip → sheet (04b): Auto, the sizes, Audio, Original (the file as it is); the chip and rate follow · ⌄ back. Built: the PC transcodes only around where you watch and the phone picks each 4 s segment's size; Route comes with watching from outside the home\n"
+            "• 04: play/pause · the quality chip → sheet (04b): Auto, the sizes, Audio, Original (the file as it is); the chip and rate follow · ⌄ back. Built: the PC transcodes only around where you watch and the phone picks each 4 s segment's size; Route comes with watching from outside the home · 04c (a series, from Continue ▸ Caminandes): the picture, head and route stay put and only the Episodes list scrolls, like an album's tracks; each row is the show's picture with the episode's number, how far this phone watched, a tick once watched\n"
             "• 05a: big button stops/starts everything (amber + pulsing ring, numbers dimmed) · each video's round button · Limits → 05c, steps are tappable · a row → 05b peers\n"
             "• 06a: type and send, ♥, Raise → \"Try: host says yes\" → on stage (06b) · mic / camera toggle · Leave stage\n"
             "• 07a: System / Light / Dark switches the whole prototype · toggles flip · Language → 07b, pick one (the row shows it) · About → 07c, Check for updates\n\n"

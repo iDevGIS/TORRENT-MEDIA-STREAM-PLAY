@@ -61,6 +61,10 @@ class Deck extends ChangeNotifier {
   /// "original" (the file as it is), "1080" / "720" / "480", or "audio" (the sound alone).
   String quality = 'auto';
 
+  /// The sound and subtitle languages picked last (the Sound & subtitles sheet), as the file names them ("tha",
+  /// "eng"): the next video starts in them when it has them. slang '' = subtitles off.
+  String alang = '', slang = '';
+
   bool get isRemote => state['role'] == 'remote';
   String get pcName => (state['name'] as String?) ?? pc?.name ?? '';
   String get pcVersion => state['version'] is String ? '${state['version']} (${state['build']})' : '';
@@ -81,6 +85,8 @@ class Deck extends ChangeNotifier {
     resumePlayback = await store.pref('resume') != '0';
     autoNext = await store.pref('next') != '0';
     quality = await store.pref('quality') ?? 'auto';
+    alang = await store.pref('alang') ?? '';
+    slang = await store.pref('slang') ?? '';
     _poll = Timer.periodic(const Duration(seconds: 3), (_) => _tick());
     pcs = await store.pcs();
     final cur = await store.current();
@@ -374,6 +380,17 @@ class Deck extends ChangeNotifier {
     quality = q;
     notifyListeners();
     await store.setPref('quality', q);
+  }
+
+  Future<void> setLangs({String? audio, String? subs}) async {
+    if (audio != null) {
+      alang = audio;
+      await store.setPref('alang', audio);
+    }
+    if (subs != null) {
+      slang = subs;
+      await store.setPref('slang', subs);
+    }
   }
 
   Future<void> setAutoNext(bool on) async {

@@ -409,6 +409,15 @@ class Streamer:
     def _paths(self) -> tuple[str, str]:
         return f"/v/{self.token}/video" + os.path.splitext(self.name)[1].lower(), f"/s/{self.token}/sub"
 
+    def sub_files(self) -> list[dict]:
+        """The torrent's subtitle files that are on disk, with the path the LAN server gives each at (f<k>.<ext>):
+        the phone loads them over the picture, Original or Auto alike."""
+        out = []
+        for k, path in enumerate(self.subtitle_paths()):
+            name = os.path.basename(path)
+            out.append({"k": k, "name": name, "path": f"{self._paths()[1][:-3]}f{k}{os.path.splitext(name)[1].lower()}"})
+        return out
+
     def sub_urls(self, base: str) -> dict:
         """URLs of the cast subtitle on the server at `base` (http://host:port): vtt and srt. Empty if none."""
         if not self.cast_sub:
@@ -438,6 +447,9 @@ class Streamer:
                 path = self.path.split("?")[0]
                 if path in (sub_path + ".vtt", sub_path + ".srt") and st.cast_sub:
                     self._subtitle(head, path.endswith(".vtt"))
+                    return
+                if lan and path.startswith(sub_path[:-3] + "f"):       # /s/<token>/f<k>.<ext>: a phone's subtitle file
+                    self._file_sub(head, path[len(sub_path) - 2:])
                     return
                 if path != video_path:
                     self.send_error(404)
@@ -486,6 +498,24 @@ class Streamer:
                                 st.lan_sent += len(chunk)
                 except (ConnectionError, OSError):
                     pass  # player seeked or closed
+
+            def _file_sub(self, head: bool, name: str):
+                """One of the torrent's subtitle files, as UTF-8 text in its own format (the phone's libmpv reads
+                SRT, VTT and ASS as they are)."""
+                files = st.subtitle_paths()
+                try:
+                    k = int(os.path.splitext(name)[0])
+                    text = read_text(files[k])
+                except (ValueError, IndexError, OSError):
+                    self.send_error(404)
+                    return
+                body = text.encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/plain; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                if not head:
+                    self.wfile.write(body)
 
             def _subtitle(self, head: bool, vtt: bool):
                 try:

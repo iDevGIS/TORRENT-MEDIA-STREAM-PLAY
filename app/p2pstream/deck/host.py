@@ -142,7 +142,8 @@ class LibraryHost(DeckHost):
                         "pc": {"p": e["position"], "d": e["duration"], "w": e["watched"]},
                         "me": self.book.position(device, f"{lid}:{e['index']}"),
                         # an album track: tags, cover, sound; an episode: "S01E01" under the show (pretty_title)
-                        **(self._track(lid, e) if e.get("music") else {"title": e.get("title", ""), "artist": e.get("artist", "")})})
+                        **(self._track(lid, e) if e.get("music") else {"title": e.get("title", ""), "artist": e.get("artist", ""),
+                                                                         "art": self._track_art(lid, e)})})
         row["list"] = eps
         return row
 
@@ -177,8 +178,12 @@ class LibraryHost(DeckHost):
             row["list"], row["next"] = _page(eps, int(v.get("from", 0)), PAGE_BYTES - _size(row))
             return row
         if action == "play":
+            # audio / sub: the file's own track ids picked in the phone's Sound & subtitles sheet (0 = none picked);
+            # alang / slang: the languages it liked last time ("tha,th"), used when nothing was picked
+            pick = {k: int(v.get(k) or 0) for k in ("audio", "sub")}
+            pick.update({k: str(v.get(k) or "")[:40] for k in ("alang", "slang")})
             return self._play(device, str(v["id"]), int(v.get("episode", -1)), session.local_ip,
-                              str(v.get("quality") or "original"))
+                              str(v.get("quality") or "original"), pick)
         if action == "stop":
             self._stop(device)
             return {}
@@ -244,7 +249,8 @@ class LibraryHost(DeckHost):
                         "paired": p["paired"], "seen": p["seen"], "blocked": bool(p.get("block"))})
         return out
 
-    def _play(self, device: str, lid: str, episode: int, ip: str, quality: str = "original") -> dict:
+    def _play(self, device: str, lid: str, episode: int, ip: str, quality: str = "original",
+              pick: dict | None = None) -> dict:
         self._stop(device)
 
         def start():
@@ -283,8 +289,11 @@ class LibraryHost(DeckHost):
         out = {"url": st.lan_url, "mime": st.mime, "name": st.name, "size": st.size, "episode": st.file_index,
                "resume": me.get("p", 0.0) if not me.get("w") else 0.0,
                "pc": self.gui(lambda: self.lib.episode_resume(lid))}
+        # the torrent's subtitle files: the phone loads them over the picture itself (any quality)
+        origin = st.lan_url.split("/v/", 1)[0]
+        out["subFiles"] = [{"k": f["k"], "name": f["name"], "url": origin + f["path"]} for f in st.sub_files()]
         if quality != "original" and not self.lib.is_music(lid):
-            hs = self._transcode(st, ip)
+            hs = self._transcode(st, ip, pick or {})
             if hs is not None and not st.stopped:
                 ps.hls = hs
                 out["hls"] = hs.hls.describe(hs.base)
@@ -293,7 +302,7 @@ class LibraryHost(DeckHost):
                     raise Refused("not_ready")
         return out
 
-    def _transcode(self, st: Streamer, ip: str) -> hls.HlsServer | None:
+    def _transcode(self, st: Streamer, ip: str, pick: dict) -> hls.HlsServer | None:
         """Segments of this video for the phone (deck/hls.py), read from the Streamer's localhost server.
         None: it isn't a video libmpv could open (the phone then plays the original)."""
         try:
@@ -301,7 +310,12 @@ class LibraryHost(DeckHost):
             info = hls.probe(url)
             if not info or not info["video"] or info["duration"] <= 0:
                 return None
-            return hls.HlsServer(hls.Hls(url, info, self.work_dir), ip)
+            tracks = info.get("tracks") or {"audio": [], "subs": []}
+            aid = hls.pick_track(tracks["audio"], pick.get("audio", 0), pick.get("alang", ""))
+            # a subtitle is burned in only when one was picked, or the language liked has one ("off" stays off)
+            sid = pick.get("sub", 0)
+            sid = hls.pick_track(tracks["subs"], sid, "" if sid < 0 else pick.get("slang", "")) if sid >= 0 else 0
+            return hls.HlsServer(hls.Hls(url, info, self.work_dir, aid=aid, sid=sid), ip)
         except Exception:
             log.exception("deck: transcode")
             return None

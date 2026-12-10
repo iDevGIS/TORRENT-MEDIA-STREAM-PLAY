@@ -9,8 +9,8 @@ import QtQuick.Effects
 // title and artist (tags, else the file name), its download state and what the sound is (FLAC 24/96, MP3 320k,
 // length, size). The ⌄ button opens a card with all of it, and Download / Stop downloading. The playing track has
 // a moving equalizer on its cover. A search box appears for long albums. Data: backend.episodes() (Library.episodes).
-// A series (video: true) uses the same panel for its episodes: a numbered tile with the watch progress, the
-// show's picture at the top. Fullscreen still uses PlayerPage's Episodes popup.
+// A series (video: true) uses the same panel for its episodes: a wide still of each one (frames.py; its number in a
+// corner) or, until it has one, a numbered tile, with the watch progress; the show's picture at the top. Fullscreen still uses PlayerPage's Episodes popup.
 Rectangle {
     id: panel
     property var tracks: []           // backend.episodes(): index, no, title, artist, cover, progress, size, codec...
@@ -260,7 +260,8 @@ Rectangle {
                             anchors.leftMargin: 20; anchors.rightMargin: 14
                             spacing: 12
                             Cover {
-                                Layout.preferredWidth: 46; Layout.preferredHeight: 46
+                                // an episode: a wide still (a frame of it), an album track: its square cover
+                                Layout.preferredWidth: panel.video ? 82 : 46; Layout.preferredHeight: 46
                                 radius: 8
                                 source: item.t.cover || ""
                                 seed: item.t.no || 0
@@ -623,13 +624,27 @@ Rectangle {
             maskEnabled: true
             maskSource: mask
         }
-        Text {
+        Text {          // no picture: the number fills the tile
             anchors.centerIn: parent
-            visible: cov.label !== ""
+            visible: cov.label !== "" && img.status !== Image.Ready
             text: cov.label
             font.family: Theme.font; font.pixelSize: cov.label.length > 2 ? 14 : 17; font.weight: Font.Bold
             font.features: { "tnum": 1 }
             color: "#FFFFFF"
+        }
+        Rectangle {     // a picture: the number in its corner
+            visible: cov.label !== "" && img.status === Image.Ready
+            x: 4; y: 4
+            width: badge.implicitWidth + 10; height: 17; radius: 5
+            color: Qt.rgba(0, 0, 0, 0.62)
+            Text {
+                id: badge
+                anchors.centerIn: parent
+                text: cov.label
+                font.family: Theme.font; font.pixelSize: 11; font.weight: Font.Bold
+                font.features: { "tnum": 1 }
+                color: "#FFFFFF"
+            }
         }
         Rectangle {
             visible: cov.watched > 0

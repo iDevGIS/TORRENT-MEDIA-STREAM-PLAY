@@ -1354,10 +1354,11 @@ class MpvVideo(QQuickFramebufferObject):
         return info
 
     @Slot(str, result=bool)
-    def thumbnail(self, path):
+    def thumbnail(self, path, also=""):
         """Save the current frame (video only, no subtitles) as a small JPEG for the library card, on a worker
         thread: the file is there a moment later (the card's URL carries its time, so it reloads). A dark frame (a
         fade, a black screen) is not saved, so it never replaces a good one. Returns whether a grab started.
+        `also`: a second file for the same frame (a series: the episode's own picture), "" for none.
 
         It used to be screenshot-to-file on the GUI thread: a 4K frame written as PNG and read back froze the app
         for ~0.66 s, every time you left the player. Now a software raw grab (GRAB_OPTS, ~50 ms) under _grab_lock,
@@ -1376,10 +1377,10 @@ class MpvVideo(QQuickFramebufferObject):
             opts = {"screenshot-sw": True, "sws-allow-zimg": True}
         else:
             opts = GRAB_OPTS
-        threading.Thread(target=self._grab_thumb, args=(self._player, path, opts), daemon=True, name="thumb-grab").start()
+        threading.Thread(target=self._grab_thumb, args=(self._player, [x for x in (path, also) if x], opts), daemon=True, name="thumb-grab").start()
         return True
 
-    def _grab_thumb(self, p, path, opts):
+    def _grab_thumb(self, p, paths, opts):
         img = None
         try:
             old = {}
@@ -1413,9 +1414,11 @@ class MpvVideo(QQuickFramebufferObject):
             if sum(luma) / len(luma) < 28 or max(luma) - min(luma) < 12:
                 return
             small = img.scaledToWidth(min(640, img.width()), Qt.SmoothTransformation)
-            out = path + ".tmp.jpg"
-            if small.save(out, "JPG", 82):
-                os.replace(out, path)
+            for path in paths:
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                out = path + ".tmp.jpg"
+                if small.save(out, "JPG", 82):
+                    os.replace(out, path)
         except Exception as e:
             log.debug("thumbnail save: %s", e)
 

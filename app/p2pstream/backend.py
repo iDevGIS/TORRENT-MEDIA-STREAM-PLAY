@@ -494,14 +494,20 @@ class Backend(QObject):
     @Slot(QObject, bool)
     def captureThumb(self, video, replace: bool):
         """Save the player's current frame as the card thumbnail of the playing video.
-        replace=False keeps an existing one (the first grab); True updates it (when leaving the player)."""
+        replace=False keeps an existing one (the first grab); True updates it (when leaving the player).
+        A series' episode also keeps the first grab as its own picture (the Episodes panel), never replaced: a frame
+        from where you stopped would give the story away."""
         lid = self._lesson_id
         if not lid or video is None:
             return
         path = self.lib.thumb_path(lid)
-        if not replace and os.path.exists(path):
-            return
-        video.thumbnail(path)      # saved on a worker thread; the card picks it up on a later tick (thumb_url)
+        card = path if replace or not os.path.exists(path) else ""
+        ep = ""
+        if not replace and len(self.lib._videos(lid)) > 1 and not self.lib.is_music(lid):
+            ep = self.lib.episode_thumb_path(lid, self.lib.current_video(lid))
+            ep = "" if os.path.exists(ep) else ep
+        if card or ep:
+            video.thumbnail(card or ep, ep if card else "")      # saved on a worker thread (thumb_url's time reloads it)
 
     @Slot(float, float)
     def leavePlayer(self, position: float, duration: float):

@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.22.0)
+## The app (`app/`, v1.23.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 87 passed
+python -m pytest -q              # must print 90 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.22.0   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.23.0   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -248,7 +248,10 @@ python tools/version.py --set 1.22.0   # a new version: writes it for Windows, A
   first track plays first, and the next one starts with no countdown (`PlayerPage.album`).
   **Tracks panel** (`TrackPanel.qml`, in the drawer slot, `PlayerPage.tracksOpen`): a series' episodes use it too (`video: true`:
   numbered tiles with the watch progress, rows titled SxxEyy under the show from `pretty_title`; the Episodes popup is
-  fullscreen only). `Library.episodes` adds title,
+  fullscreen only; **episode stills**: `frames.py`, `thumbs/<lid>/<file>.jpg`, `tests/test_frames.py`: the player's
+  first good grab of an episode, never replaced, since a frame from where you stopped gives the story away; a whole
+  episode on disk with none gets one from a second libmpv with `vo=image` (~0.1 s) at 20/35/50/65 %, dark frames
+  skipped; the phone gets them as rows' `art`). `Library.episodes` adds title,
   artist and cover for music rows. `tags.py` reads ID3v2 / FLAC tags in plain Python (no tag library) once the
   pieces holding them are on disk, caches per (lesson, file) until more arrives, and writes covers to
   `data/covers/<lesson>/`; else the file name ("004. Title - Artist") and a downloaded cover.jpg/folder.jpg.
@@ -291,7 +294,9 @@ python tools/version.py --set 1.22.0   # a new version: writes it for Windows, A
   boost, so nothing clips) and ten `equalizer` bands, always all ten. A slider step must not rebuild `af` (the sound
   gaps): `MpvVideo.equalizer` sends `audio.eq_commands` (`af-command eq g <dB> Parsed_equalizer_N`, `volume` to
   `Parsed_volume_0`) and rewrites `_af` to match. Picture = mpv's `brightness/contrast/saturation/gamma/hue`.
-  QML: a property named `picture` makes `pictureChanged`, and `top`/`toggled` are taken by Item/AbstractButton.
+  Behind the bands, faintly, the live spectrum (`MpvVideo.bands`; `spectrumOn` is also on while the sound page shows,
+  which rebuilds `af` once as it opens), placed on the bands' log scale (column i = 31.25 Hz x 2^i).
+  QML: a property named `picture` makes `pictureChanged`, and `top`/`bottom`/`toggled` are taken by Item/AbstractButton.
 - **Titles** (`names.pretty_title`, status `title` / `videoTitle`): the UI shows the cleaned-up title, never the raw
   torrent name (`name` stays the record and the details dialog's second line). It cuts at the first format word
   (resolution, source, codec, audio, HDR), keeps the year (the last year-like word: "Blade Runner 2049 2017") and

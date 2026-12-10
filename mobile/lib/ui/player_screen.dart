@@ -22,6 +22,7 @@ import 'cards.dart';
 import 'details_screen.dart';
 import 'kit.dart';
 import 'quality_sheet.dart';
+import 'tracks_sheet.dart';
 
 class PlayerScreen extends StatefulWidget {
   const PlayerScreen({super.key, required this.deck, required this.id, this.episode = -1, this.fromStart = false, this.start = true});
@@ -62,6 +63,11 @@ class _PlayerScreenState extends State<PlayerScreen> {
   HlsProxy? hls; // the transcoded segments, when the PC made them
   double? _startAt; // open again here (a quality that needs a new stream)
   String _original = ''; // "4K", "1080p": the original file, once it played
+  // Sound & subtitles (tracks_sheet.dart)
+  List<Map<String, dynamic>> _subFiles = const []; // the torrent's subtitle files, from the play answer
+  Map<String, dynamic>? _hlsInfo; // Auto / a size: what the PC made (its tracks, the sound and subtitle it used)
+  int _aid = 0, _sid = 0; // asked of the PC for Auto / a size: a sound track, a subtitle to burn in (-1 = none)
+  String _fileSub = ''; // the subtitle file shown over the picture ('f<k>'), '' none
 
   Deck get deck => widget.deck;
 
@@ -146,7 +152,15 @@ class _PlayerScreenState extends State<PlayerScreen> {
     setState(() => phase = 'asking');
     unawaited(_loadEpisodes());
     final q = quality;
-    final r = await deck.cmd('play', {'id': id, if (episode >= 0) 'episode': episode, if (q != 'original') 'quality': q});
+    final r = await deck.cmd('play', {
+      'id': id,
+      if (episode >= 0) 'episode': episode,
+      if (q != 'original') 'quality': q,
+      if (_aid > 0) 'audio': _aid,
+      if (_sid != 0) 'sub': _sid,
+      if (deck.alang.isNotEmpty) 'alang': deck.alang,
+      if (deck.slang.isNotEmpty) 'slang': deck.slang,
+    });
     if (!mounted) return;
     if (!r.ok) {
       if (r.err == 'not_ready' && _tries++ < 6) {
@@ -170,6 +184,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
     await _closeHls();
     var url = r.r['url'] as String;
     final info = r.r['hls'] as Map<String, dynamic>?;
+    _subFiles = ((r.r['subFiles'] as List?) ?? const []).cast<Map<String, dynamic>>();
+    _hlsInfo = q != 'original' ? info : null;
     if (info != null && q != 'original') {
       final px = await HlsProxy.start(info, q);
       if (!mounted) {
@@ -183,8 +199,13 @@ class _PlayerScreenState extends State<PlayerScreen> {
       // keep the player's own cache short: the PC makes each second it reads ahead, and a seek throws it away
       await (player.platform as NativePlayer).setProperty('cache-secs', '30');
     }
+    // the original file: the phone's player picks the sound and subtitles in the languages liked last
+    final np = player.platform as NativePlayer;
+    await np.setProperty('alang', deck.alang);
+    await np.setProperty('slang', deck.slang);
     await player.open(Media(url), play: true);
     _nowPlaying();
+    unawaited(_fileSubAfterOpen());
     if (deck.video(id)?['music'] == true) spectrum.load(deck.bandsUrl('$id:$episode'), onMissing: _loadEpisodes);
     if (at != null ? at > 1 : resume > 5 && deck.resumePlayback && !fromStart) {
       // seek once the file is open
@@ -206,6 +227,123 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final d = player.state.duration.inMilliseconds / 1000;
     if (d <= 0) return;
     await deck.cmd('position', {'id': id, if (episode >= 0) 'episode': episode, 'position': p, 'duration': d});
+  }
+
+  /// A subtitle file over the picture once the video is open: the one picked this viewing (it survives a new stream),
+  /// else one in the language liked when the video shows no subtitle of its own.
+  Future<void> _fileSubAfterOpen() async {
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    if (!mounted || phase != 'playing') return;
+    if (_fileSub.isNotEmpty) {
+      await _showFile(_fileSub);
+      return;
+    }
+    if (deck.slang.isEmpty || _subFiles.isEmpty) return;
+    final burned = ((_hlsInfo?['sid'] as num?) ?? 0) > 0;
+    final own = player.state.track.subtitle.id;
+    if (burned || (_hlsInfo == null && own != 'no' && own != 'auto')) return;
+    final want = langName(deck.slang);
+    final f = _subFiles.where((f) => langName(fileLang(f['name'] as String? ?? '')) == want).firstOrNull;
+    if (f != null) await _showFile('f${f['k']}');
+  }
+
+  Future<void> _showFile(String key) async {
+    final f = _subFiles.where((f) => 'f${f['k']}' == key).firstOrNull;
+    if (f == null) return;
+    final name = f['name'] as String? ?? '';
+    await player.setSubtitleTrack(SubtitleTrack.uri(f['url'] as String, title: name, language: fileLang(name)));
+    if (mounted) setState(() => _fileSub = key);
+  }
+
+  /// The Sound & subtitles sheet (the CC button on the picture).
+  Future<void> _pickTracks() async {
+    final info = _hlsInfo;
+    final audio = <TrackPick>[];
+    final subs = <TrackPick>[const TrackPick('off', 'Off', '')];
+    var aOn = '', sOn = 'off';
+    final fileNames = {for (final f in _subFiles) f['name'] as String? ?? ''};
+    if (info != null) {
+      final tr = (info['tracks'] as Map?)?.cast<String, dynamic>() ?? const {};
+      final as = ((tr['audio'] as List?) ?? const []).cast<Map<String, dynamic>>();
+      for (final (i, a) in as.indexed) {
+        audio.add(trackPick('a${a['id']}', no: i + 1, title: a['title'] as String? ?? '', lang: a['lang'] as String? ?? '',
+            codec: a['codec'] as String? ?? '', channels: (a['channels'] as num?)?.toInt() ?? 0));
+      }
+      final aid = (info['aid'] as num?)?.toInt() ?? 0;
+      aOn = aid > 0 ? 'a$aid' : 'a${(as.where((a) => a['default'] == true).firstOrNull ?? as.firstOrNull)?['id']}';
+      for (final (i, x) in ((tr['subs'] as List?) ?? const []).cast<Map<String, dynamic>>().indexed) {
+        subs.add(trackPick('t${x['id']}', no: i + 1, title: x['title'] as String? ?? '', lang: x['lang'] as String? ?? '',
+            codec: x['codec'] as String? ?? '', forced: x['forced'] == true));
+      }
+      final sid = (info['sid'] as num?)?.toInt() ?? 0;
+      if (sid > 0) sOn = 't$sid';
+    } else {
+      final tracks = player.state.tracks;
+      for (final (i, a) in tracks.audio.where((a) => a.id != 'auto' && a.id != 'no').indexed) {
+        audio.add(trackPick('a${a.id}', no: i + 1, title: a.title ?? '', lang: a.language ?? '', codec: a.codec ?? '', channels: a.channelscount ?? 0));
+      }
+      aOn = 'a${player.state.track.audio.id}';
+      final own = tracks.subtitle.where((x) => x.id != 'auto' && x.id != 'no' && !x.uri && !fileNames.contains(x.title));
+      for (final (i, x) in own.indexed) {
+        subs.add(trackPick('t${x.id}', no: i + 1, title: x.title ?? '', lang: x.language ?? '', codec: x.codec ?? ''));
+      }
+      final cur = player.state.track.subtitle;
+      if (own.any((x) => x.id == cur.id)) sOn = 't${cur.id}';
+    }
+    for (final f in _subFiles) {
+      final name = f['name'] as String? ?? '';
+      final lang = fileLang(name);
+      subs.add(TrackPick('f${f['k']}', lang.isNotEmpty ? langName(lang) : name, lang.isNotEmpty ? 'file · $name' : 'file', lang: lang));
+    }
+    if (_fileSub.isNotEmpty) sOn = _fileSub;
+    final k = await showTracksSheet(context, audio: audio.length > 1 ? audio : const [], subs: subs, audioOn: aOn, subOn: sOn, burned: info != null);
+    if (k == null || !mounted || (k == aOn) || (k == sOn)) return;
+    final pick = [...audio, ...subs].firstWhere((p) => p.key == k);
+    final restart = info != null && phase == 'playing';
+    if (k.startsWith('a')) {
+      unawaited(deck.setLangs(audio: pick.lang));
+      if (restart) {
+        _aid = int.parse(k.substring(1));
+        return _reopen();
+      }
+      final a = player.state.tracks.audio.where((a) => a.id == k.substring(1)).firstOrNull;
+      if (a != null) await player.setAudioTrack(a);
+      return;
+    }
+    unawaited(deck.setLangs(subs: k == 'off' ? '' : pick.lang));
+    final burnedNow = ((info?['sid'] as num?) ?? 0) > 0;
+    if (k.startsWith('f')) {
+      if (restart && burnedNow) {
+        _sid = -1;
+        _fileSub = k;
+        return _reopen();
+      }
+      return _showFile(k);
+    }
+    setState(() => _fileSub = '');
+    if (k == 'off') {
+      if (restart && burnedNow) {
+        _sid = -1;
+        return _reopen();
+      }
+      await player.setSubtitleTrack(SubtitleTrack.no());
+      return;
+    }
+    if (restart) {
+      _sid = int.parse(k.substring(1));
+      await player.setSubtitleTrack(SubtitleTrack.no());
+      return _reopen();
+    }
+    final x = player.state.tracks.subtitle.where((x) => x.id == k.substring(1)).firstOrNull;
+    if (x != null) await player.setSubtitleTrack(x);
+  }
+
+  /// A new stream from the PC where the video is now (another sound track or subtitle for Auto / a size).
+  Future<void> _reopen() async {
+    _startAt = player.state.position.inMilliseconds / 1000;
+    await player.stop();
+    _tries = 0;
+    await _start();
   }
 
   void _onLevel() {
@@ -233,10 +371,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
       return;
     }
     if (phase != 'playing') return;
-    _startAt = player.state.position.inMilliseconds / 1000;
-    await player.stop();
-    _tries = 0;
-    await _start();
+    await _reopen();
   }
 
   /// The level on screen now: the player reads ~30 s ahead, so not the last segment fetched.
@@ -262,6 +397,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
       episode = newEpisode;
       fromStart = false;
       _tries = 0;
+      _aid = _sid = 0;
+      _fileSub = '';
+      _subFiles = const [];
       pos = dur = buf = Duration.zero;
       if (newId != widget.id) eps = const [];
     });
@@ -403,6 +541,17 @@ class _PlayerScreenState extends State<PlayerScreen> {
                     child: const SizedBox(width: 44, height: 44, child: Center(child: Ico('chevD', size: 22, color: Colors.white, stroke: 2.2))),
                   ),
                 ),
+                if (phase == 'playing' && !_soundOnly)
+                  Positioned(
+                    right: 12,
+                    top: 48,
+                    child: Tap(
+                      onTap: _pickTracks,
+                      label: 'Sound & subtitles',
+                      child: Pill(_fileSub.isNotEmpty || ((_hlsInfo?['sid'] as num?) ?? 0) > 0 || (_hlsInfo == null && !['no', 'auto'].contains(player.state.track.subtitle.id)) ? 'CC on' : 'CC',
+                          icon: 'cc', bg: const Color(0x59000000), border: const Color(0x33FFFFFF), ink: Colors.white, height: 30, size: 12, w: 800),
+                    ),
+                  ),
                 Positioned(
                   right: 12,
                   top: 12,
@@ -816,6 +965,8 @@ class _TrackRow extends StatelessWidget {
     final se = cover != null ? RegExp(r'S\d{1,2}E\d{1,3}', caseSensitive: false).firstMatch(name)?.group(0)?.toUpperCase() : null;
     final title = ((e['title'] as String?) ?? '').isNotEmpty ? e['title'] as String : se ?? name;
     final artist = (e['artist'] as String?) ?? '';
+    // an episode with its own picture (a frame the PC took of it): a wide still, its number in a corner
+    final still = cover != null && e['art'] == true;
     return Tap(
       onTap: onTap,
       label: title,
@@ -829,17 +980,28 @@ class _TrackRow extends StatelessWidget {
         ),
         child: Row(children: [
           SizedBox(
-            width: 44,
+            width: cover == null ? 44 : 76,
             height: 44,
             child: Stack(fit: StackFit.expand, children: [
               if (cover == null)
                 Poster(id: id, cover: trackCoverOf(deck, id, e), music: true, radius: 9)
               else ...[
-                Poster(id: id, cover: cover!, radius: 9),
-                DecoratedBox(
-                  decoration: BoxDecoration(color: const Color(0x66000000), borderRadius: BorderRadius.circular(9)),
-                  child: Center(child: Text('${e['no']}', style: sora(16, color: Colors.white))),
-                ),
+                Poster(id: id, cover: still ? trackCoverOf(deck, id, e) : cover!, radius: 9),
+                if (still)
+                  Positioned(
+                    left: 4,
+                    top: 4,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                      decoration: BoxDecoration(color: const Color(0xA6000000), borderRadius: BorderRadius.circular(5)),
+                      child: Text('${e['no']}', style: sora(10.5, color: Colors.white)),
+                    ),
+                  )
+                else
+                  DecoratedBox(
+                    decoration: BoxDecoration(color: const Color(0x66000000), borderRadius: BorderRadius.circular(9)),
+                    child: Center(child: Text('${e['no']}', style: sora(16, color: Colors.white))),
+                  ),
                 if (watched > 0 && watched < 1)
                   Positioned(
                     left: 0,

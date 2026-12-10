@@ -331,6 +331,9 @@ class Library:
         self.thumb_dir = os.path.join(data_dir, "thumbs")
         self.cover_dir = os.path.join(data_dir, "covers")       # album tracks' cover pictures, per lesson
         self._tags: dict = {}       # (lid, file) -> (final, bytes done when read, {title, artist, cover})
+        self._frames_tried: set = set()     # (lid, file) whose picture was asked for (frames.grab), made or not
+        self._frames_lock = threading.Lock()
+        self._frames_jobs: list = []        # (lid, file, source path), one worker makes them in turn
         os.makedirs(self.resume_dir, exist_ok=True)
         os.makedirs(self.thumb_dir, exist_ok=True)
         os.makedirs(download_dir, exist_ok=True)
@@ -401,6 +404,47 @@ class Library:
         except OSError:
             return ""
         return pathlib.Path(path).as_uri() + f"?v={stamp}"
+
+    def episode_thumb_path(self, lid: str, i: int) -> str:
+        """An episode's picture (a series): the first good frame you watched, else one frames.grab took."""
+        return os.path.join(self.thumb_dir, lid, f"{i}.jpg")
+
+    def episode_thumb_url(self, lid: str, i: int) -> str:
+        path = self.episode_thumb_path(lid, i)
+        try:
+            stamp = int(os.path.getmtime(path) * 1000)
+        except OSError:
+            return ""
+        return pathlib.Path(path).as_uri() + f"?v={stamp}"
+
+    def _want_frame(self, lid: str, i: int, src: str) -> None:
+        """Make a picture of a whole episode on disk that has none, on a worker thread (one at a time)."""
+        key = (lid, i)
+        with self._frames_lock:
+            if key in self._frames_tried:
+                return
+            self._frames_tried.add(key)
+            self._frames_jobs.append((lid, i, src))
+            if len(self._frames_jobs) > 1:
+                return              # the worker running takes it next
+        threading.Thread(target=self._frames_worker, name="episode-frames", daemon=True).start()
+
+    def _frames_worker(self) -> None:
+        from .. import frames
+        while True:
+            with self._frames_lock:
+                if not self._frames_jobs:
+                    return
+                lid, i, src = self._frames_jobs[0]
+            out = self.episode_thumb_path(lid, i)
+            try:
+                if lid in self.lessons and not os.path.exists(out):
+                    os.makedirs(os.path.dirname(out), exist_ok=True)
+                    frames.grab(src, out)
+            except Exception as e:
+                log.debug("episode frame %s/%s: %s", lid, i, e)
+            with self._frames_lock:
+                self._frames_jobs.pop(0)
 
     def _resume_path(self, lid: str) -> str:
         return os.path.join(self.resume_dir, lid + ".resume")
@@ -523,6 +567,7 @@ class Library:
             except OSError:
                 pass
         shutil.rmtree(os.path.join(self.cover_dir, lid), ignore_errors=True)
+        shutil.rmtree(os.path.join(self.thumb_dir, lid), ignore_errors=True)
         self._tags = {k: v for k, v in self._tags.items() if k[0] != lid}
         self.errors.pop(lid, None)
         self.seed_checks.pop(lid, None)
@@ -705,7 +750,9 @@ class Library:
             else:       # an episode: "Blood River (2025) · S01E01" = title S01E01 under the show's name
                 show, _, ep_name = pretty_title(row["name"]).rpartition(" · ")
                 row.update(title=ep_name or row["name"], artist=show, file=fs.file_path(i),
-                           ticked=i in lesson.wanted, length=row["duration"])
+                           ticked=i in lesson.wanted, length=row["duration"], cover=self.episode_thumb_url(lid, i))
+                if not row["cover"] and size and done[i] >= size:
+                    self._want_frame(lid, i, os.path.join(lesson.save_path, fs.file_path(i)))
             out.append(row)
         return out
 

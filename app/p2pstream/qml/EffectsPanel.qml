@@ -6,11 +6,14 @@ import QtQuick.Layouts
 // tab "sound" (Audio menu, Ctrl+E) = a ten-band equalizer with presets; tab "picture" (Picture quality menu)
 // = brightness, contrast, saturation, gamma and hue. Both are kept for every video until reset (backend eqOn / eqGains /
 // pictureAdjust); MpvVideo applies them (equalizer: audio.eq_filter, moved live with af-command; imageAdjust:
-// mpv's video equalizer properties).
+// mpv's video equalizer properties). Behind the equalizer, faintly, the sound's spectrum as you hear it (MpvVideo.bands,
+// after the equalizer: a boost shows at once), placed on the same frequency scale as the bands.
 Item {
     id: fx
     property string tab: "sound"            // sound | picture
     property bool casting: false            // the TV plays the file: nothing here reaches it
+    property var mpv: null                  // the player's MpvVideo, for its bands (PlayerPage turns spectrumOn on)
+    readonly property bool spectrumShown: visible && tab === "sound" && !casting
     signal close()
 
     readonly property var bands: ["31", "62", "125", "250", "500", "1k", "2k", "4k", "8k", "16k"]
@@ -102,6 +105,73 @@ Item {
                     readonly property real trackH: 180
                     readonly property real colW: width / 10
                     function yOf(g) { return pad + 8 + (1 - (g + fx.range) / (2 * fx.range)) * (trackH - 16) }
+
+                    // the spectrum, faint, under the grid and the curve: 16 bands (40 Hz-16 kHz) eased per frame
+                    Canvas {
+                        id: spectrum
+                        anchors.fill: parent
+                        opacity: backend.eqOn ? 0.75 : 1.0      // the graph is at half while the equalizer is off
+                        property var target: []
+                        property var shown: []
+                        property real ref: 0.3
+                        property real quiet: 0
+                        readonly property real floorY: graph.yOf(-fx.range) + 8
+                        readonly property real ceilY: graph.yOf(fx.range) - 8
+                        // a band's place on the equalizer's scale: column i is 31.25 Hz x 2^i
+                        function xOf(f) { return graph.colW * (Math.log(f / 31.25) / Math.LN2 + 0.5) }
+                        readonly property var freqs: Array.from({ length: 16 }, (_, i) => 40 * Math.pow(400, i / 15))
+                        Connections {
+                            target: fx.spectrumShown ? fx.mpv : null
+                            function onBandsChanged() { spectrum.target = fx.mpv.bands || [] }
+                        }
+                        FrameAnimation {
+                            running: fx.spectrumShown
+                            onTriggered: {
+                                const dt = Math.min(0.1, frameTime), t = spectrum.target, n = 16
+                                if (spectrum.shown.length !== n) spectrum.shown = new Array(n).fill(0)
+                                let loud = 0
+                                for (let i = 0; i < n; i++) loud = Math.max(loud, t[i] || 0)
+                                spectrum.ref = Math.max(loud, Math.max(0.3, spectrum.ref - 0.05 * dt))      // auto gain
+                                const gain = Math.max(1, Math.min(3, 0.95 / spectrum.ref))
+                                let moving = false
+                                for (let i = 0; i < n; i++) {
+                                    const v = Math.min(1, (t[i] || 0) * gain), c = spectrum.shown[i]
+                                    spectrum.shown[i] = c + (v - c) * (1 - Math.exp(-(v > c ? 24 : 7) * dt))
+                                    if (spectrum.shown[i] > 0.005) moving = true
+                                }
+                                spectrum.quiet = moving ? 0 : spectrum.quiet + dt
+                                if (spectrum.quiet < 1) spectrum.requestPaint()
+                            }
+                        }
+                        onVisibleChanged: if (!visible) { shown = []; target = [] }
+                        onPaint: {
+                            const ctx = getContext("2d")
+                            ctx.reset()
+                            const v = shown
+                            if (v.length !== 16) return
+                            const h = floorY - ceilY
+                            const pts = v.map((l, i) => [xOf(freqs[i]), floorY - Math.max(0, l) * h])
+                            const g = ctx.createLinearGradient(pts[0][0], 0, pts[15][0], 0)
+                            g.addColorStop(0, "rgba(139,92,255,0.55)")
+                            g.addColorStop(0.34, "rgba(91,140,255,0.5)")
+                            g.addColorStop(0.68, "rgba(34,211,238,0.45)")
+                            g.addColorStop(1, "rgba(61,220,132,0.4)")
+                            ctx.beginPath()
+                            ctx.moveTo(0, floorY)
+                            ctx.lineTo(0, pts[0][1])
+                            ctx.lineTo(pts[0][0], pts[0][1])
+                            for (let i = 0; i < 15; i++) {
+                                const mx = (pts[i][0] + pts[i + 1][0]) / 2
+                                ctx.bezierCurveTo(mx, pts[i][1], mx, pts[i + 1][1], pts[i + 1][0], pts[i + 1][1])
+                            }
+                            ctx.lineTo(width, pts[15][1]); ctx.lineTo(width, floorY); ctx.closePath()
+                            ctx.fillStyle = g
+                            ctx.globalAlpha = 0.35
+                            ctx.fill()
+                            ctx.globalAlpha = 0.7
+                            ctx.lineWidth = 1.5; ctx.strokeStyle = g; ctx.stroke()
+                        }
+                    }
 
                     // grid: +12, +6, 0, −6, −12
                     Repeater {

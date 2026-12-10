@@ -491,7 +491,8 @@ Item {
                 if (backend.resumeAt > 5) video.seekTo(backend.resumeAt)
             }
             meterOn: audioMeter.visible && audioMeter.hasSound && !player.casting
-            spectrumOn: musicViz.visible
+            // the music visualizer, or the faint spectrum behind the equalizer (EffectsPanel)
+            spectrumOn: musicViz.visible || effectsPanel.spectrumShown
             onErrorOccurred: (msg) => errorText.text = msg
             onEndReached: if (!player.casting && (player.cur.nextEpisode ?? -1) >= 0) {
                 if (player.album) player.playEpisode(player.cur.nextEpisode)       // music plays on, no countdown
@@ -1161,6 +1162,7 @@ Item {
             visible: player.effectsOpen
             z: 2
             casting: player.casting
+            mpv: video
             onClose: player.effectsOpen = false
         }
 

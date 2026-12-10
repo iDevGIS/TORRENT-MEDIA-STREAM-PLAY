@@ -505,7 +505,8 @@ input:focus{outline:none}
       </div>
 
       <div style="position: absolute; left: 0; right: 0; top: 285px; padding: 0 20px">
-        <div class="sora" style="font-size: 22px; font-weight: 700; line-height: 1.1">Tears of Steel</div>
+        <div class="sora" style="font-size: 22px; font-weight: 700; line-height: 1.1">{{playerTitle}}</div>
+        <sc-if value="{{seriesOn}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 3px; font-size: 12px; color: {{c.dim}}">{{playerSub}}</div></sc-if>
         <div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap">
           <sc-for list="{{chips}}" as="ch" hint-placeholder-count="4"><span class="glass" style="height: 22px; padding: 0 8px; border-radius: 11px; background: {{c.glass}}; border: 1px solid {{c.line}}; font-size: 10.5px; font-weight: 700; color: {{c.dim}}; display: inline-flex; align-items: center">{{ch}}</span></sc-for>
         </div>
@@ -522,11 +523,42 @@ input:focus{outline:none}
           </div>
         </div>
 
+        <sc-if value="{{notSeries}}" hint-placeholder-val="{{ true }}">
         <div style="margin-top: 14px; display: flex; align-items: baseline; justify-content: space-between">
           <span class="sora" style="font-size: 15px; font-weight: 700">Up next</span>
           <span style="font-size: 12px; color: {{c.dim}}">on the PC · sharing with 18 peers</span>
         </div>
+        </sc-if>
+        <sc-if value="{{seriesOn}}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 14px; display: flex; align-items: baseline; justify-content: space-between">
+          <span class="sora" style="font-size: 16px; font-weight: 700">Episodes</span>
+          <span style="font-size: 11.5px; color: {{c.dim}}">1 of 3 watched</span>
+        </div>
+        </sc-if>
       </div>
+      <sc-if value="{{seriesOn}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 12px; right: 12px; top: 512px; bottom: 0; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 3%); mask-image: linear-gradient(180deg, transparent, #000 3%)">
+        <sc-for list="{{epRows}}" as="e" hint-placeholder-count="3">
+          <button type="button" class="tap" style="width: 100%; margin-bottom: 4px; padding: 7px 10px 7px 8px; box-sizing: border-box; border-radius: 14px; border: 1px solid {{e.line}}; background: {{e.bg}}; color: {{c.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
+            <span style="position: relative; width: 44px; height: 44px; flex-shrink: 0; border-radius: 9px; overflow: hidden; display: block">
+              <dc-import name="Poster" art="{{e.art}}" uid="{{e.uid}}" hint-size="100%,100%"></dc-import>
+              <span style="position: absolute; inset: 0; background: rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center">
+                <sc-if value="{{e.showNo}}" hint-placeholder-val="{{ true }}"><span class="sora" style="font-size: 16px; font-weight: 700; color: #fff">{{e.no}}</span></sc-if>
+                <sc-if value="{{e.now}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: flex-end; gap: 3px; height: 16px"><span style="width: 3px; height: 10px; border-radius: 2px; background: #fff"></span><span style="width: 3px; height: 16px; border-radius: 2px; background: #fff"></span><span style="width: 3px; height: 7px; border-radius: 2px; background: #fff"></span></span></sc-if>
+              </span>
+              <sc-if value="{{e.part}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(0,0,0,.45); display: block"><span style="display: block; width: {{e.pct}}%; height: 100%; background: #fff"></span></span></sc-if>
+            </span>
+            <span style="flex: 1; min-width: 0; display: block">
+              <span style="display: block; font-size: 13.5px; font-weight: 700; color: {{e.ink}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.title}}</span>
+              <span style="display: block; margin-top: 2px; font-size: 11.5px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.sub}}</span>
+            </span>
+            <sc-if value="{{e.done}}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{c.green}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+            <sc-if value="{{e.stOn}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">{{e.state}}</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{notSeries}}" hint-placeholder-val="{{ true }}">
       <div class="rows" style="position: absolute; left: 0; right: 0; top: 498px; gap: 10px">
         <sc-for list="{{nextRows}}" as="v" hint-placeholder-count="3">
           <span style="width: 120px; flex-shrink: 0; display: block">
@@ -548,6 +580,7 @@ input:focus{outline:none}
           </button>
         </sc-for>
       </div>
+      </sc-if>
     </div>
   </sc-if>
 
@@ -1106,7 +1139,7 @@ class Component extends DCLogic {
       { i: 'M', name: 'Mai', text: 'wait, rewind that part?', tone: '#7CCFA2' },
       { i: 'A', name: 'Alex', text: 'joined from the office wifi', tone: '#E8BE72' }
     ];
-    const base = { all: 'library', details: 'library', phones: 'settings', paused: 'library', quality: 'player', limits: 'remote', pcs: 'library', lang: 'settings', about: 'settings' }[scr] || scr;
+    const base = { all: 'library', details: 'library', phones: 'settings', paused: 'library', quality: 'player', episodes: 'player', limits: 'remote', pcs: 'library', lang: 'settings', about: 'settings' }[scr] || scr;
 
     const filt = s.filter || 'all';
     const kinds = {
@@ -1153,7 +1186,7 @@ class Component extends DCLogic {
       open: go('details', { film: id, from: 'library' })
     }));
     const contRows = [['tos', 'Tears of Steel', 58, '7m left'], ['cosmos', 'Cosmos Laundromat', 30, '8m left'], ['camin', 'Caminandes · Ep 2', 72, '1m left']]
-      .map(([id, title, pct, left]) => ({ title, pct, left, art: ART[id], uid: 'cont-' + id, open: go('player') }));
+      .map(([id, title, pct, left]) => ({ title, pct, left, art: ART[id], uid: 'cont-' + id, open: go(id === 'camin' ? 'episodes' : 'player') }));
     const filters = [['all', 'All', 12], ['loading', 'Downloading', 2], ['ready', 'Ready', 9], ['series', 'Series', 1], ['paused', 'Paused', 1]].map(([id, label, n]) => {
       const on = id === filt;
       return { label, n, on, bg: on ? c.chipOn : c.glass, ink: on ? c.chipOnInk : c.text, line: on ? '0' : '1px solid ' + c.line, pick: () => this.setState({ filter: id }) };
@@ -1423,7 +1456,7 @@ class Component extends DCLogic {
       checkUpdates: () => { this.setState({ upd: 'checking' }); clearTimeout(this.updT); this.updT = setTimeout(() => this.setState({ upd: 'ok' }), 1400); },
       updText: upd === 'checking' ? 'Checking…' : 'Up to date', updIcon: upd === 'checking' ? I.sync : I.check, updSpin: upd === 'checking' ? 'tmspin 1s linear infinite' : 'none',
       updBg: dark ? 'rgba(155,227,190,.14)' : 'rgba(47,138,94,.1)', updInk: c.green,
-      hero: { art: ART.tos }, liveArt: ART.sintel, peersArt: ART.sintel, bbbArt: ART.bbb,
+      hero: { art: scr === 'episodes' ? ART.camin : ART.tos }, liveArt: ART.sintel, peersArt: ART.sintel, bbbArt: ART.bbb,
       roleName: remote ? 'Remote' : 'Viewer', roleIcon: remote ? I.remote : I.eye,
       libRows, contRows, filters, libCount: 12,
       goLive: go('live'), goPlayer: go('player'), goLib: go('library'), goQuality: go('quality'),
@@ -1463,7 +1496,18 @@ class Component extends DCLogic {
         { badge: 'BR', client: 'Transmission 4.0', addr: '203.0.113.150', have: '12%', rate: '↑ 220 KB/s', rateInk: c.green, tile: 'linear-gradient(135deg,#EE9A9A,#D97C7C)' }
       ],
       qualityChip: qChip, qualityRate: qRate, qualities, routes,
-      chips: ['Sci-fi', '2012', '12 min', 'Stereo', 'CC BY'],
+      chips: scr === 'episodes' ? ['Comedy', '2016', '3 episodes', 'Stereo', 'CC BY'] : ['Sci-fi', '2012', '12 min', 'Stereo', 'CC BY'],
+      // a series (04c): the picture, head and route stay put; every episode lists under them like an album's tracks
+      seriesOn: scr === 'episodes', notSeries: scr !== 'episodes',
+      playerTitle: scr === 'episodes' ? 'Caminandes · 2' : 'Tears of Steel',
+      playerSub: 'S01E02 · Caminandes',
+      epRows: [[1, 'Llama Drama', 1, 'Ready'], [2, 'Gran Dillama', 0.4, 'Ready'], [3, 'Llamigos', 0, '64%']].map(([no, name, w, st]) => {
+        const now = no === 2;
+        return { no, title: 'S01E0' + no, sub: '[' + name + '] · Caminandes', art: ART.camin, uid: 'ep-' + no, now,
+          bg: now ? c.tile : 'transparent', line: now ? c.line : 'transparent', ink: now ? c.accentInk : c.text,
+          watched: w >= 1, part: w > 0 && w < 1, pct: Math.round(w * 100), showNo: !now, done: w >= 1,
+          state: w >= 1 ? '' : st === 'Ready' ? '' : st, stOn: st !== 'Ready' };
+      }),
       playIcon: playing ? I.pause : I.play, playLabel: playing ? 'Pause' : 'Play',
       togglePlay: () => this.setState({ playing: !playing }),
       buffered: [{ l: 0, w: 63 }, { l: 70, w: 5 }, { l: 96, w: 4 }],

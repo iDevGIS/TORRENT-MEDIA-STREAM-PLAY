@@ -217,7 +217,7 @@ def probe(url: str, timeout: float = 25.0) -> dict | None:
                     fps = fps or getattr(p, name)
                 except Exception:
                     pass
-            return {"duration": float(dur), "video": has_video,
+            return {"duration": float(dur), "video": has_video, "tracks": tracks_of(tracks),
                     "audio": any(t.get("type") == "audio" for t in tracks),
                     "width": int(vp["w"]) if vp else 0, "height": int(vp["h"]) if vp else 0,
                     "fps": float(fps) if fps else 0.0,
@@ -229,6 +229,34 @@ def probe(url: str, timeout: float = 25.0) -> dict | None:
     finally:
         if p is not None:
             threading.Thread(target=p.terminate, daemon=True, name="hls-probe-quit").start()
+
+
+def tracks_of(tracks: list) -> dict:
+    """The file's own sound tracks and subtitles (mpv's track-list), for the phone's Sound & subtitles sheet."""
+    def row(t: dict) -> dict:
+        r = {"id": int(t.get("id") or 0), "lang": str(t.get("lang") or ""), "title": str(t.get("title") or ""),
+             "codec": str(t.get("codec") or ""), "default": bool(t.get("default"))}
+        if t.get("type") == "audio":
+            r["channels"] = int(t.get("demux-channel-count") or 0)
+        else:
+            r["forced"] = bool(t.get("forced"))
+        return r
+    own = [t for t in tracks if not t.get("external")]
+    return {"audio": [row(t) for t in own if t.get("type") == "audio"],
+            "subs": [row(t) for t in own if t.get("type") == "sub"]}
+
+
+def pick_track(rows: list[dict], want: int, lang: str) -> int:
+    """The track to use: the one asked for if the file has it, else the first in the language liked, else 0 (mpv's
+    own choice for sound, none for subtitles)."""
+    if want and any(r["id"] == want for r in rows):
+        return want
+    langs = [x.strip().lower() for x in lang.split(",") if x.strip()]
+    for code in langs:
+        for r in rows:
+            if r["lang"].lower() == code:
+                return r["id"]
+    return 0
 
 
 _ENCODER: str | None = None
@@ -304,7 +332,9 @@ class _Run:
                          f"output_ts_offset={start * hls.seg:.6f},segment_list={_esc(self.list)},"
                          f"segment_list_type=csv,segment_format_options={_esc('mpegts_flags=+initial_discontinuity')}"),
                  oac="aac", oacopts=f"b={AUDIO_BPS}", audio_samplerate=48000, audio_channels="stereo",
-                 vo="lavc", ao="lavc", start=f"{start * hls.seg:.6f}", hr_seek="yes", sub="no", hwdec="no",
+                 vo="lavc", ao="lavc", start=f"{start * hls.seg:.6f}", hr_seek="yes", hwdec="no",
+                 # the sound track picked on the phone, and its subtitle burned into the picture (vo_lavc draws it)
+                 aid=str(hls.aid) if hls.aid else "auto", sid=str(hls.sid) if hls.sid else "no",
                  network_timeout=600, demuxer_max_bytes="64MiB", ytdl=False, load_scripts=False, terminal=False)
         if level == AUDIO or not hls.info["video"]:
             o.update(video="no", ovc="libx264")
@@ -386,9 +416,10 @@ def _quiet(fn) -> None:
 class Hls:
     """One phone's transcoded viewing of one video (read from `src`, the Streamer's localhost URL)."""
 
-    def __init__(self, src: str, info: dict, work_dir: str, enc: str | None = None):
+    def __init__(self, src: str, info: dict, work_dir: str, enc: str | None = None, aid: int = 0, sid: int = 0):
         self.src = src
         self.info = info
+        self.aid, self.sid = aid, sid       # the file's sound track (0 = mpv's choice) and a subtitle to burn in (0 = none)
         self.dir = os.path.join(work_dir, secrets.token_hex(6))
         os.makedirs(self.dir, exist_ok=True)
         self.encoder = enc or (encoder() if info["video"] else "libx264")
@@ -411,6 +442,7 @@ class Hls:
         """What the phone needs to build its playlist and pick levels."""
         return {"base": base, "seg": round(self.seg, 6), "count": self.count, "duration": self.info["duration"],
                 "video": self.info["video"], "hdr": self.info["hdr"], "encoder": self.encoder,
+                "tracks": self.info.get("tracks") or {"audio": [], "subs": []}, "aid": self.aid, "sid": self.sid,
                 "levels": [{"id": lv[0], "height": lv[2], "bps": lv[3] + AUDIO_BPS} for lv in self.levels]
                           + ([{"id": AUDIO, "height": 0, "bps": AUDIO_BPS}] if self.info["audio"] else [])}
 
