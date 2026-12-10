@@ -1,3 +1,3 @@
 // Written by app/tools/version.py from app/p2pstream/__init__.py: do not edit.
-const String kAppVersion = '1.25.0';
-const int kAppBuild = 12500;
+const String kAppVersion = '1.26.0';
+const int kAppBuild = 12600;

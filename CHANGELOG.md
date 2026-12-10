@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.26.0] - 2026-12-10
+
+### Added
+- **TMSP Deck: a picture and a colour for your PC.** Phones ▸ Edit (it was Rename) picks one of eight pictures
+  (computer, TV, laptop, home, film, music, games, star) and eight colours, as the PC's logo next to its name, like a
+  channel. Phones show it on the PC chip, in Your PCs and in Settings, at once, and remember each PC's own, so a phone
+  paired with several PCs tells them apart at a glance. A PC from before keeps the app's logo.
+
 ## [1.25.0] - 2026-12-10
 
 ### Added

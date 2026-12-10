@@ -18,7 +18,7 @@ class SavedPc {
   final int port;
   final String token;
 
-  /// The PC's picture and colour (its `state.look`; "" = a PC from before 1.26: the app's logo), kept so the PC list
+  /// The PC's picture and colour (its `state.look`; "" = a PC from before 1.26.0: the app's logo), kept so the PC list
   /// shows every PC's own look, offline ones too.
   final String icon, color;
 
