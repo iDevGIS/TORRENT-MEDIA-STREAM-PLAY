@@ -34,6 +34,7 @@ html,body{margin:0;overflow:hidden}
       <div style="font-size: 15px; font-weight: 600">Phones</div>
       <div style="font-size: 12px; color: {{c.dim}}; margin-top: 2px">{{summary}}</div>
     </div>
+    <sc-if value="{{hasPhones}}" hint-placeholder-val="{{ true }}">
     <label style="width: 220px; height: 36px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; display: flex; align-items: center; gap: 8px; padding: 0 10px; box-sizing: border-box; color: {{c.faint}}">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="{{I.search}}"></path></svg>
       <input type="text" value="{{q}}" onChange="{{onQ}}" placeholder="Find a phone or a model" aria-label="Find a phone" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: {{c.text}}; font: inherit; font-size: 12.5px">
@@ -44,9 +45,11 @@ html,body{margin:0;overflow:hidden}
       </sc-for>
     </div>
     <button type="button" class="btn" onClick="{{openPair}}" style="height: 36px; padding: 0 14px 0 11px; border: 0; border-radius: 10px; background: {{c.primary}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.qr}}"></path></svg>Pair a phone</button>
+    </sc-if>
   </div>
 
   <div style="flex: 1; min-height: 0; display: flex">
+    <sc-if value="{{hasPhones}}" hint-placeholder-val="{{ true }}">
     <!-- the list -->
     <main style="flex: 1; min-width: 0; padding: 20px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
       <!-- this PC on phones, like a channel: its name and its picture on a colour (PcNameCard.qml, PcLook.qml) -->
@@ -176,6 +179,53 @@ html,body{margin:0;overflow:hidden}
         <button type="button" class="btn" onClick="{{askUnpair}}" style="flex: 1; height: 36px; border-radius: 10px; border: 1px solid {{c.errLine}}; background: transparent; color: {{c.err}}; font: inherit; font-size: 12.5px; font-weight: 600">Unpair</button>
       </div>
     </aside>
+    </sc-if>
+    <sc-if value="{{noPhones}}" hint-placeholder-val="{{ false }}">
+    <!-- nothing paired yet (PhonesPage.qml): what it is, Pair a phone, and the name / picture / colour card -->
+    <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px">
+      <div style="width: 460px; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 32px">
+        <span style="width: 64px; height: 64px; border-radius: 18px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.phone}}"></path></svg></span>
+        <div style="font-size: 18px; font-weight: 700; text-align: center">Watch this PC's videos on your phone</div>
+        <div style="font-size: 13px; color: {{c.dim}}; line-height: 1.45; text-align: center">Install TMSP Deck on a phone and pair it with this PC. It watches videos while they download, and every phone joins as a Viewer: you choose here which ones may also control this PC.</div>
+        <button type="button" class="btn" onClick="{{openPair}}" style="margin-top: 8px; height: 36px; padding: 0 14px 0 11px; border: 0; border-radius: 10px; background: {{c.primary}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.qr}}"></path></svg>Pair a phone</button>
+        <div style="align-self: stretch; margin-top: 18px; display: flex; flex-direction: column">
+          <!-- this PC on phones, like a channel: its name and its picture on a colour (PcNameCard.qml, PcLook.qml) -->
+          <div style="padding: 14px 14px 14px 16px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{nameLine}}; box-shadow: {{c.shadowSm}}; display: flex; gap: 14px; align-items: flex-start">
+            <span onClick="{{startName}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: {{lookBg}}; color: #1E1B33; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{lookPath}}"></path></svg></span>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{c.faint}}">PHONES SEE THIS PC AS</span>
+              <sc-if value="{{notNaming}}" hint-placeholder-val="{{ true }}"><span style="font-size: 20px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pcName}}</span></sc-if>
+              <sc-if value="{{naming}}" hint-placeholder-val="{{ false }}"><input type="text" value="{{nameDraft}}" onChange="{{onNameDraft}}" maxlength="40" placeholder="{{computer}}" aria-label="Name for phones" style="height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid {{c.accentLine}}; background: {{c.bg}}; color: {{c.text}}; font: inherit; font-size: 16px; font-weight: 600; outline: 0"></sc-if>
+              <span style="font-size: 12px; color: {{c.dim}}; line-height: 1.45">{{nameNote}}</span>
+              <sc-if value="{{naming}}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top: 8px; display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center">
+                  <span style="font-size: 12px; font-weight: 600; color: {{c.dim}}">Picture</span>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                    <sc-for list="{{pictures}}" as="pk" hint-placeholder-count="8">
+                      <button type="button" class="btn" onClick="{{pk.pick}}" aria-label="{{pk.name}}" aria-pressed="{{pk.on}}" style="width: 36px; height: 36px; padding: 0; border-radius: 10px; border: 1px solid {{pk.line}}; background: {{pk.bg}}; color: {{pk.ink}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pk.path}}"></path></svg></button>
+                    </sc-for>
+                  </div>
+                  <span style="font-size: 12px; font-weight: 600; color: {{c.dim}}">Colour</span>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                    <sc-for list="{{tints}}" as="tk" hint-placeholder-count="8">
+                      <button type="button" class="btn" onClick="{{tk.pick}}" aria-label="{{tk.name}}" aria-pressed="{{tk.on}}" style="width: 36px; height: 36px; padding: 0; border-radius: 18px; border: 2px solid {{tk.ring}}; background: transparent; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: {{tk.bg}}"></span></button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="margin-top: 10px; display: flex; gap: 8px; align-items: center">
+                  <button type="button" class="btn" onClick="{{saveName}}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 10px; background: {{c.primary}}; color: #fff; font: inherit; font-size: 12.5px; font-weight: 600">Save</button>
+                  <button type="button" class="btn" onClick="{{cancelName}}" style="height: 32px; padding: 0 14px; border: 1px solid {{c.line}}; border-radius: 10px; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 12.5px; font-weight: 600">Cancel</button>
+                  <span style="flex: 1"></span>
+                  <sc-if value="{{nameSet}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{useComputer}}" style="height: 32px; padding: 0 12px; border: 1px solid {{c.line}}; border-radius: 10px; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 12.5px; font-weight: 600">Use the computer's name</button></sc-if>
+                </div>
+              </sc-if>
+            </div>
+            <sc-if value="{{notNaming}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{startName}}" style="height: 34px; padding: 0 13px 0 11px; border: 1px solid {{c.line}}; border-radius: 10px; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3zM14.5 7.5l3 3"></path></svg>Edit</button></sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
   </div>
 
   <!-- toast -->
@@ -354,6 +404,7 @@ class Component extends DCLogic {
     const selId = s.sel || (s.joined ? 'nok' : 'pixel');
     const sd = all.find(d => d.id === selId) || all[0];
     const view = s.view || p.view || 'list';
+    const none = p.view === 'none';   // nothing paired yet (PhonesPage's empty page); the Pair dialog opens over it
     const pendId = s.pend || (p.view === 'remote' ? 'pixel' : '');
     const pend = all.find(d => d.id === pendId);
 
@@ -448,13 +499,14 @@ class Component extends DCLogic {
       saveName: () => save(s.nameDraft !== undefined ? s.nameDraft : pcSet), useComputer: () => save(''),
       c, I, theme, q, onQ: (e) => this.setState({ q: e.target.value }),
       backHref: theme === 'dark' ? 'MainDark.dc.html' : 'Main.dc.html',
-      summary: all.length + ' paired · ' + nOn + ' online · roles are set here, never on a phone',
+      summary: none ? '0 paired · 0 online · roles are set here, never on a phone' : all.length + ' paired · ' + nOn + ' online · roles are set here, never on a phone',
       cols: '1.5fr 1.35fr 1fr .9fr 150px 16px',
+      hasPhones: !none, noPhones: none,
       stats, tabs, rows, empty: rows.length === 0, sel,
       hasOld: all.some(d => d.old),
       openPair: () => this.setState({ view: 'pair', ask: false, copied: false }),
       closeDlg: () => this.setState({ view: 'list', pend: '', ask: false }),
-      dlgOn: dlg !== 'list', isPair: dlg === 'pair', isRemote: dlg === 'remote' && !!pend, isUnpair: dlg === 'unpair',
+      dlgOn: dlg !== 'list' && dlg !== 'none', isPair: dlg === 'pair', isRemote: dlg === 'remote' && !!pend, isUnpair: dlg === 'unpair',
       qrPath: QR, qrOp: askStep ? 0.15 : 1, left: Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0'),
       waiting: !askStep, asking: askStep,
       steps: [{ n: 1, text: 'Install TMSP Deck on the phone (App Store or Google Play).' }, { n: 2, text: 'Open it and tap Scan to pair.' }, { n: 3, text: 'Point the camera at this code.' }],

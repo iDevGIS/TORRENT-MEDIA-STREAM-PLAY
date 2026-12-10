@@ -737,6 +737,14 @@
    "title": "07 Phones · dark",
    "is_interactive": true
   },
+  "PhonesNone.dc.html": {
+   "x": 39520,
+   "y": 2400,
+   "w": 1280,
+   "h": 800,
+   "title": "07a Phones before any is paired · what it is, Pair a phone, and the name, picture and colour phones will see (Edit)",
+   "is_interactive": true
+  },
   "PhonesPair.dc.html": {
    "x": 40880,
    "y": 0,
@@ -1000,7 +1008,7 @@
    "w": 900,
    "size": "m",
    "fill": "blue",
-   "text": "07 Phones (TMSP Deck): the PC side of the mobile app\n\n• Sidebar → Phones (3 / 5 online). A full page like Peers: Back, search, All / Online / Offline, Pair a phone\n• Each phone: model · OS, what it does now, connection (Same Wi-Fi / Direct / Relay + ms), TMSP Deck build, role\n• PHONES SEE THIS PC AS: Edit gives this PC a name, a picture and a colour for phones, like a channel's name and logo (empty name = the computer's name; 8 pictures, 8 colours). Every connected phone shows them at once, on its PC chip, in its PC list and Settings; a PC from before shows the app's logo\n• Roles are set only here. Viewer → Remote asks first (07d); Remote → Viewer is instant and cuts its controls\n• Pair: a QR that changes every 5 min, or a one-use link (5 min). The PC asks before a phone joins; both show the same three words. New phones are Viewers\n• Unpair stops the phone at once and deletes its watch positions here\n• Mobile side: TMSP Deck canvas 07d/07e (a Viewer sees only its own phone)"
+   "text": "07 Phones (TMSP Deck): the PC side of the mobile app\n\n• Sidebar → Phones (3 / 5 online). A full page like Peers: Back, search, All / Online / Offline, Pair a phone\n• Each phone: model · OS, what it does now, connection (Same Wi-Fi / Direct / Relay + ms), TMSP Deck build, role\n• 07a: before any phone is paired the page is one centred block: what TMSP Deck does, Pair a phone, and the name card under it\n• PHONES SEE THIS PC AS: Edit gives this PC a name, a picture and a colour for phones, like a channel's name and logo (empty name = the computer's name; 8 pictures, 8 colours). Every connected phone shows them at once, on its PC chip, in its PC list and Settings; a PC from before shows the app's logo\n• Roles are set only here. Viewer → Remote asks first (07d); Remote → Viewer is instant and cuts its controls\n• Pair: a QR that changes every 5 min, or a one-use link (5 min). The PC asks before a phone joins; both show the same three words. New phones are Viewers\n• Unpair stops the phone at once and deletes its watch positions here\n• Mobile side: TMSP Deck canvas 07d/07e (a Viewer sees only its own phone)"
   },
   "liveNote": {
    "x": 43600,
@@ -1112,6 +1120,7 @@
   "MainWhatsNewDark.dc.html",
   "Phones.dc.html",
   "PhonesDark.dc.html",
+  "PhonesNone.dc.html",
   "PhonesPair.dc.html",
   "PhonesAskDark.dc.html",
   "PhonesRemote.dc.html",
