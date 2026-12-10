@@ -1,4 +1,4 @@
-# TORRENT-MEDIA-STREAM-PLAY app (v1.26.0)
+# TORRENT-MEDIA-STREAM-PLAY app (v1.27.0)
 
 The **P2P Stream Play** desktop app for Windows (macOS coming soon). Open a video with a magnet link or a
 `.torrent` file, watch it while it downloads, and keep sharing it with other peers from the tray.
@@ -87,14 +87,14 @@ Data: `%APPDATA%/P2P Stream Play/P2P Stream Play/` (`library.json`, `resume/*.re
 Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Stream Play`. `P2PSTREAM_PROFILE=<dir>` runs with a throwaway profile;
 `P2PSTREAM_SCREENSHOT=<png>` saves the window after `P2PSTREAM_SCREENSHOT_DELAY` ms and quits.
 
-## What the app does (1.26.0)
+## What the app does (1.27.0)
 
 - Library: paste a magnet (Enter, or "Open" pastes from the clipboard), open or drop a `.torrent`,
   cards with live status, filters, "Continue watching", right-click menu
   (watch, open folder, copy magnet, pause/resume, remove, delete files).
 - Player (mpv): play/pause, ±10 s, volume with boost to 200 %, speed, subtitle tracks
   (subtitles inside the torrent load by themselves, add `.srt`, size, timing), audio tracks and delay,
-  snapshot, fullscreen with auto-hiding controls, download drawer with a piece map.
+  snapshot (to Pictures, named after the video and the moment), fullscreen with auto-hiding controls, download drawer with a piece map.
   The seek bar shows what is downloaded. Seeking ahead fetches that part first.
   Watch position is saved and restored.
 - Episodes: a torrent with several videos (a series, a course) plays them in name order. Next episode (`N`/`P`),
