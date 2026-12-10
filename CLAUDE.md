@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.21.0)
+## The app (`app/`, v1.22.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.21.0   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.22.0   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -335,7 +335,8 @@ Not yet: the relay / P2P (WebRTC) path from outside the home, the pairing link f
   Album tracks carry `title` / `artist` from their tags (`epName`, "Tracks", "100 tracks") and `art`: their cover (tags'
   picture or the folder's cover.jpg) is served as `<lid>:<file index>` (`LibraryHost._art`, pictures only). An album opens
   straight on its player page (`PlayerScreen(start: false)`: idle until a track or Play; head + track list, no More on
-  your PC). **Visualizer on the phone**: its libmpv's ffmpeg is stripped (no astats, bandpass, pan, asplit, amerge, aformat: probed), so the PC works each finished track out (`deck/bands.py`: a second libmpv, ao=null untimed, the 16 bands into `ametadata=mode=print:file='C\:/...'`, ~5 s for 4 min) into 20 frames/s x 16 bytes, cached as `<covers>/<lid>/<index>.bands` and served at `/b/<key>/<lid>:<index>` (Info `bands`); `deck/spectrum.dart` plays it along with the position. Track rows carry `sound` (codec, rate, bits, channels, kb/s) for the tags. **Background play**: `deck/playback.dart` (audio_service: Android mediaPlayback service + notification, iOS
+  your PC). A series' player lists every episode the same way (`_TrackRow` with `cover`: the show's picture, its number,
+  this phone's watch progress from `me`; `video` rows carry `title` SxxEyy / `artist` the show from the PC). **Visualizer on the phone**: its libmpv's ffmpeg is stripped (no astats, bandpass, pan, asplit, amerge, aformat: probed), so the PC works each finished track out (`deck/bands.py`: a second libmpv, ao=null untimed, the 16 bands into `ametadata=mode=print:file='C\:/...'`, ~5 s for 4 min) into 20 frames/s x 16 bytes, cached as `<covers>/<lid>/<index>.bands` and served at `/b/<key>/<lid>:<index>` (Info `bands`); `deck/spectrum.dart` plays it along with the position. Track rows carry `sound` (codec, rate, bits, channels, kb/s) for the tags. **Background play**: `deck/playback.dart` (audio_service: Android mediaPlayback service + notification, iOS
   UIBackgroundModes audio); media_kit's `Video` pauses in the background unless `pauseUponEnteringBackgroundMode: false`.
 - **Its port** (`DeckServer.ports`, `PhoneBook.port` in phones.json, `test_deck_port_is_kept_and_moves_on_when_taken`):
   the port used last first (paired phones saved it), then 47295-47304 (`PORT_SPAN`), a random one only when all

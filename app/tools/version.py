@@ -4,7 +4,7 @@ The source is `__version__` in app/p2pstream/__init__.py. The build number comes
 1.19.0 -> 11900), so a version always has the same build everywhere and the build only goes up.
 
     python tools/version.py               # show the version and build
-    python tools/version.py --set 1.21.0  # change the version, then write it everywhere
+    python tools/version.py --set 1.22.0  # change the version, then write it everywhere
     python tools/version.py --sync        # write the version everywhere
     python tools/version.py --check       # fail if a place is out of step (tests/test_version.py does this too)
 

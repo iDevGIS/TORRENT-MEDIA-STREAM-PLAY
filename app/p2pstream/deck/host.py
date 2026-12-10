@@ -141,7 +141,8 @@ class LibraryHost(DeckHost):
                         "progress": round(e["progress"], 4), "current": e["current"],
                         "pc": {"p": e["position"], "d": e["duration"], "w": e["watched"]},
                         "me": self.book.position(device, f"{lid}:{e['index']}"),
-                        **(self._track(lid, e) if e.get("music") else {})})
+                        # an album track: tags, cover, sound; an episode: "S01E01" under the show (pretty_title)
+                        **(self._track(lid, e) if e.get("music") else {"title": e.get("title", ""), "artist": e.get("artist", "")})})
         row["list"] = eps
         return row
 

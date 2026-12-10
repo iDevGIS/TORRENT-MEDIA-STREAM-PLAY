@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-10
+
 ### Added
 - **TMSP Deck: Quality on the phone.** Tap the quality on the picture (or Settings ▸ Default quality): **Auto**,
   1080p, 720p, 480p, 360p, the sound alone, or the original file. Anything but Original is made on your PC just for that
@@ -17,6 +19,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **A series' episodes open on the right of the player**, like an album's tracks, instead of a pop-up over the picture:
   each episode's number with how much you have watched, its length and size, and a details card to play or download
   it. Long series get a search box. Fullscreen still shows the pop-up.
+- **TMSP Deck: a series on the phone lists every episode under the player**, like an album's tracks: the playing one
+  lit, the episode's number on the show's picture with how far you watched, a tick once watched, and a tap plays it
+  (it was a row of the next few episodes).
 
 ## [1.21.0] - 2026-12-09
 

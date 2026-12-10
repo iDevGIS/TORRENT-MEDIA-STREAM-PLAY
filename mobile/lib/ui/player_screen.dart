@@ -127,6 +127,14 @@ class _PlayerScreenState extends State<PlayerScreen> {
     );
   }
 
+  /// How much of an episode this phone has watched: 0..1, 1 once it was watched to the end.
+  double _watched(Map<String, dynamic> e) {
+    final m = (e['me'] as Map?)?.cast<String, dynamic>() ?? const {};
+    if (m['w'] == true) return 1;
+    final p = ((m['p'] as num?) ?? 0).toDouble(), d = ((m['d'] as num?) ?? 0).toDouble();
+    return d > 0 ? (p / d).clamp(0, 1).toDouble() : 0;
+  }
+
   Future<void> _loadEpisodes() async {
     final r = await deck.paged('video', 'list', {'id': id});
     if (mounted && r.ok) setState(() => eps = ((r.r['list'] as List?) ?? const []).cast<Map<String, dynamic>>());
@@ -671,10 +679,29 @@ class _PlayerScreenState extends State<PlayerScreen> {
         // an album track: its own title, then the artist and the album; else the video (and the episode's number)
         final title = track ? ep['title'] as String : ep != null && eps.length > 1 ? '${titleOf(v)} · ${ep['no']}' : titleOf(v);
         final sub = track ? [ep['artist'] as String? ?? '', titleOf(v)].where((s) => s.isNotEmpty).join(' · ') : ep?['name'] as String? ?? '';
-        final i = eps.indexWhere((e) => e['index'] == episode);
-        final nextEps = i >= 0 ? eps.skip(i + 1).take(6).toList() : const <Map<String, dynamic>>[];
         final nextVideos = deck.videos.where((o) => o['id'] != id && o['state'] == 'ready').take(6).toList();
         if (music) return _musicPage(context, v, ep, title, sub);
+        // the title, the chips and how the video gets here
+        final head = Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title, style: sora(22, color: t.text, height: 1.1)),
+            if (ep != null && (eps.length > 1 || track)) ...[
+              const SizedBox(height: 3),
+              Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(12, color: t.dim)),
+            ],
+            const SizedBox(height: 10),
+            Wrap(spacing: 6, runSpacing: 6, children: [
+              for (final c in chipsOf(v)) Pill(c, height: 22, size: 10.5, ink: t.dim, bg: t.glass, border: t.line),
+            ]),
+            const SizedBox(height: 12),
+            _RouteCard(
+              deck: deck,
+              big: hls == null ? _quality : mbps((_playing ?? hls!.levels.first).bps),
+              small: hls == null ? 'Original file' : _chip,
+            ),
+          ]),
+        );
         return Scaffold(
           body: Stack(children: [
             // the picture's colours behind the page
@@ -691,46 +718,58 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 ),
               ),
             ),
+            // a series: the picture, its head and the route stay put and only the episodes scroll, like an album's tracks
+            if (eps.length > 1)
+              Column(children: [
+                Container(height: top, color: Colors.black),
+                SizedBox(height: width * 9 / 16, child: _stage(fullScreen: false)),
+                head,
+                const SizedBox(height: 14),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Row(children: [
+                    Text('Episodes', style: sora(16, color: t.text)),
+                    const Spacer(),
+                    Text('${eps.where((e) => _watched(e) >= 1).length} of ${eps.length} watched', style: tx(11.5, color: t.dim)),
+                  ]),
+                ),
+                const SizedBox(height: 4),
+                Expanded(
+                  child: ShaderMask(
+                    shaderCallback: (r) => const LinearGradient(
+                        begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Colors.black], stops: [0, .03])
+                        .createShader(r),
+                    blendMode: BlendMode.dstIn,
+                    child: ListView.builder(
+                      padding: const EdgeInsets.fromLTRB(12, 6, 12, 40),
+                      itemCount: eps.length,
+                      itemBuilder: (_, k) => _TrackRow(
+                        deck: deck,
+                        id: id,
+                        e: eps[k],
+                        album: titleOf(v),
+                        now: eps[k]['index'] == episode,
+                        playing: playing,
+                        cover: coverOf(deck, v),
+                        watched: _watched(eps[k]),
+                        onTap: () => eps[k]['index'] == episode && phase == 'playing'
+                            ? player.playOrPause()
+                            : _switch(id, (eps[k]['index'] as num).toInt()),
+                      ),
+                    ),
+                  ),
+                ),
+              ])
+            else
             ListView(padding: EdgeInsets.zero, children: [
               Container(height: top, color: Colors.black),
               SizedBox(height: width * 9 / 16, child: _stage(fullScreen: false)),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(title, style: sora(22, color: t.text, height: 1.1)),
-                  if (ep != null && (eps.length > 1 || track)) ...[
-                    const SizedBox(height: 3),
-                    Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(12, color: t.dim)),
-                  ],
-                  const SizedBox(height: 10),
-                  Wrap(spacing: 6, runSpacing: 6, children: [
-                    for (final c in chipsOf(v)) Pill(c, height: 22, size: 10.5, ink: t.dim, bg: t.glass, border: t.line),
-                  ]),
-                  const SizedBox(height: 12),
-                  _RouteCard(
-                    deck: deck,
-                    big: hls == null ? _quality : mbps((_playing ?? hls!.levels.first).bps),
-                    small: hls == null ? 'Original file' : _chip,
-                  ),
-                ]),
-              ),
-              if (nextEps.isNotEmpty || nextVideos.isNotEmpty) ...[
+              head,
+              if (nextVideos.isNotEmpty) ...[
                 const SizedBox(height: 14),
-                SectionHead('Up next', trailing: nextEps.isNotEmpty ? (music ? 'tracks on the PC' : 'episodes on the PC') : 'ready on the PC', pad: 20),
+                SectionHead('Up next', trailing: 'ready on the PC', pad: 20),
                 const SizedBox(height: 10),
                 TileRow(gap: 10, pad: 20, children: [
-                  if (nextEps.isNotEmpty)
-                    for (final e in nextEps)
-                      _NextTile(
-                        deck: deck,
-                        id: id,
-                        cover: coverOf(deck, v), music: v['music'] == true,
-                        title: epName(e),
-                        status: ((e['progress'] as num?) ?? 0) >= 1 ? 'Ready' : '${(((e['progress'] as num?) ?? 0) * 100).floor()}% on the PC',
-                        ready: ((e['progress'] as num?) ?? 0) >= 1,
-                        onTap: () => _switch(id, (e['index'] as num).toInt()),
-                      )
-                  else
                     for (final o in nextVideos)
                       _NextTile(
                         deck: deck,
@@ -745,6 +784,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
               ],
               const SizedBox(height: 40),
             ]),
+            // the status bar keeps its black strip: the page scrolled under the clock and the battery
+            Positioned(left: 0, right: 0, top: 0, height: top, child: const ColoredBox(color: Colors.black)),
           ]),
         );
       },
@@ -754,18 +795,26 @@ class _PlayerScreenState extends State<PlayerScreen> {
 
 /// One row of the album on the player: its cover, title and artist; the one playing is lit, a tap plays another.
 class _TrackRow extends StatelessWidget {
-  const _TrackRow({required this.deck, required this.id, required this.e, required this.album, required this.now, required this.playing, required this.onTap});
+  const _TrackRow(
+      {required this.deck, required this.id, required this.e, required this.album, required this.now, required this.playing, required this.onTap, this.cover, this.watched = 0});
   final Deck deck;
   final String id, album;
   final Map<String, dynamic> e;
   final bool now, playing;
   final VoidCallback onTap;
+  /// An episode of a series (not an album track): the show's picture with the episode's number on it.
+  final String? cover;
+  /// An episode: how much of it this phone has watched (a bar under its number; 1 = a tick).
+  final double watched;
 
   @override
   Widget build(BuildContext context) {
     final t = Tok.of(context);
     final p = ((e['progress'] as num?) ?? 0).toDouble();
-    final title = ((e['title'] as String?) ?? '').isNotEmpty ? e['title'] as String : e['name'] as String? ?? '';
+    final name = e['name'] as String? ?? '';
+    // an episode from a PC before 1.22.0 has no title: its SxxEyy from the file name
+    final se = cover != null ? RegExp(r'S\d{1,2}E\d{1,3}', caseSensitive: false).firstMatch(name)?.group(0)?.toUpperCase() : null;
+    final title = ((e['title'] as String?) ?? '').isNotEmpty ? e['title'] as String : se ?? name;
     final artist = (e['artist'] as String?) ?? '';
     return Tap(
       onTap: onTap,
@@ -783,7 +832,26 @@ class _TrackRow extends StatelessWidget {
             width: 44,
             height: 44,
             child: Stack(fit: StackFit.expand, children: [
-              Poster(id: id, cover: trackCoverOf(deck, id, e), music: true, radius: 9),
+              if (cover == null)
+                Poster(id: id, cover: trackCoverOf(deck, id, e), music: true, radius: 9)
+              else ...[
+                Poster(id: id, cover: cover!, radius: 9),
+                DecoratedBox(
+                  decoration: BoxDecoration(color: const Color(0x66000000), borderRadius: BorderRadius.circular(9)),
+                  child: Center(child: Text('${e['no']}', style: sora(16, color: Colors.white))),
+                ),
+                if (watched > 0 && watched < 1)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: 3,
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(9)),
+                      child: LinearProgressIndicator(value: watched, backgroundColor: const Color(0x73000000), color: Colors.white, minHeight: 3),
+                    ),
+                  ),
+              ],
               if (now)
                 DecoratedBox(
                   decoration: BoxDecoration(color: const Color(0x47000000), borderRadius: BorderRadius.circular(9)),
@@ -802,7 +870,9 @@ class _TrackRow extends StatelessWidget {
           const SizedBox(width: 8),
           if (p < 1)
             Text('${(p * 100).floor()}%', style: mono(11, color: t.dim))
-          else
+          else if (cover != null && watched >= 1)
+            Ico('check', size: 15, color: t.green)
+          else if (cover == null)
             Text('${e['no']}', style: mono(11, color: t.dim)),
         ]),
       ),
@@ -1109,10 +1179,10 @@ class _Flow extends CustomPainter {
 
 class _NextTile extends StatelessWidget {
   const _NextTile(
-      {required this.deck, required this.id, required this.cover, required this.title, required this.status, required this.ready, required this.onTap, this.music = false});
+      {required this.deck, required this.id, required this.cover, required this.title, required this.status, required this.ready, required this.onTap});
   final Deck deck;
   final String id, cover, title, status;
-  final bool ready, music;
+  final bool ready;
   final VoidCallback onTap;
 
   @override
@@ -1124,7 +1194,7 @@ class _NextTile extends StatelessWidget {
       child: SizedBox(
         width: 120,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          SizedBox(width: 120, height: 68, child: Poster(id: id, cover: cover, music: music, radius: 11)),
+          SizedBox(width: 120, height: 68, child: Poster(id: id, cover: cover, radius: 11)),
           const SizedBox(height: 5),
           Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(12, w: 700, color: t.text)),
           Text(status, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(10.5, w: 600, color: ready ? t.green : t.accentInk)),
