@@ -2,9 +2,12 @@
 
 Handshake (plain JSON; a relay could see it, so no secrets):
     PC    -> {"t":"hello","proto":"tmsp/1","app":"TMSP","version","build","agent","home","nonce","via"}
-    phone -> {"t":"pair","code","device","cnonce"[,"manual":true]}  -> {"t":"paired","tokenx","smac"}
+    phone -> {"t":"pair","code","device","cnonce"[,"manual":true][,"name","kind","model","os","app","build"]}
+                                                                      -> {"t":"paired","tokenx","smac"}
+             over the relay the PC's owner allows the phone first: -> {"t":"asking"}, then paired, or error refused.
+             Both ends show words.check_words(k, nonce, cnonce) meanwhile, to check it is the friend's phone.
     phone -> {"t":"auth","device","cnonce","mac"}                     -> {"t":"authed","smac"}
-    errors: {"t":"error","code": bad_code | expired | scan_required | auth_failed | auth_required | self}
+    errors: {"t":"error","code": bad_code | expired | scan_required | refused | auth_failed | auth_required | self}
             {"t":"error","code":"blocked","until":<epoch s, 0 = until the PC unblocks it>}: still paired, keep the
             token and try again later. Sent only after the phone's MAC checked out, so nobody else learns of a block.
 Then every frame is sealed (crypto.Channel). The phone's first sealed frame is
@@ -29,7 +32,7 @@ import secrets
 import time
 from dataclasses import dataclass, field
 
-from . import crypto
+from . import crypto, words
 from .phones import REMOTE, VIEWER, PhoneBook
 
 log = logging.getLogger("p2pstream.deck")
@@ -37,6 +40,7 @@ log = logging.getLogger("p2pstream.deck")
 PAIR_TTL = 300.0
 PAIR_TRIES = 3
 HANDSHAKE_TIMEOUT = 15.0
+ASK_TIMEOUT = 120.0          # the PC's owner has this long to allow a phone pairing over the relay
 
 # action -> lowest role that may run it
 ACTIONS = {
@@ -106,7 +110,7 @@ class HostSession:
     (deck.server.DeckHost) in a worker thread."""
 
     def __init__(self, book: PhoneBook, info: Info, host, send, close, *, via: str = "lan",
-                 offer=lambda: None, on_paired=lambda device: None, local_ip: str = ""):
+                 offer=lambda: None, on_paired=lambda device: None, local_ip: str = "", ask=None):
         self.book = book
         self.info = info
         self.host = host
@@ -115,6 +119,8 @@ class HostSession:
         self.via = via
         self._offer = offer
         self._on_paired = on_paired
+        self._ask = ask                   # (request dict) -> awaitable bool: the PC's owner allows a relay pairing
+        self.asking = False
         self.local_ip = local_ip          # the PC address this phone reached (videos are served there)
         self.nonce = crypto.random_b64(crypto.NONCE_BYTES)
         self.ch: crypto.Channel | None = None
@@ -132,6 +138,8 @@ class HostSession:
 
     async def handshake_watchdog(self) -> None:
         await asyncio.sleep(HANDSHAKE_TIMEOUT)
+        while self.asking:                # waiting for the PC's owner (ASK_TIMEOUT ends it)
+            await asyncio.sleep(1)
         if self.ch is None:
             await self.close()
 
@@ -183,8 +191,12 @@ class HostSession:
         if t == "ping":
             await self._plain({"t": "pong"})
         elif t == "pair":
+            # a task, so the connection keeps being read while the PC's owner decides: a phone that leaves
+            # closes the session, which cancels this and takes the question off the PC's screen
             self._busy = True
-            await self._pair(m)
+            task = asyncio.ensure_future(self._pair(m))
+            self._tasks.add(task)
+            task.add_done_callback(self._tasks.discard)
         elif t == "auth":
             await self._auth(m)
         else:
@@ -205,12 +217,31 @@ class HostSession:
             offer.failures += 1
             return await self._error("bad_code" if offer.alive else "expired")
         offer.used = True
-        token = crypto.random_b64(crypto.TOKEN_BYTES)
         k = bytes(16) if manual else offer.k
+        intro = {f: m[f] for f in ("name", "kind", "model", "os", "app", "build") if f in m}
+        if self.via != "lan":
+            # the link may have travelled (a chat, a screenshot): the PC's owner says who joins
+            if self._ask is None:
+                return await self._error("refused")
+            self.asking = True
+            await self._plain({"t": "asking"})
+            try:
+                ok = await asyncio.wait_for(self._ask({**intro, "device": device, "via": self.via,
+                                                       "words": words.check_words(k, self.nonce, cnonce)}),
+                                            ASK_TIMEOUT)
+            except asyncio.TimeoutError:
+                ok = False
+            finally:
+                self.asking = False
+            if not ok:
+                return await self._error("refused")
+        token = crypto.random_b64(crypto.TOKEN_BYTES)
         self.book.add(device, token)          # every new phone is a Viewer
+        if intro:
+            self.book.intro(device, intro)
+        self._open(device, token, cnonce)      # before the reply: the phone's first sealed frame may come at once
         await self._plain({"t": "paired", "tokenx": crypto.mask_token(token, k, self.nonce, cnonce),
                            "smac": crypto.server_mac(token, self.nonce, cnonce)})
-        self._open(device, token, cnonce)
         log.info("deck: a phone paired (%s)", self.via)
         self._on_paired(device)
 
@@ -297,6 +328,8 @@ class HostSession:
             return await self._ack(cid, "bad_args")
         if _RANK[self.role()] < _RANK[need]:
             return await self._ack(cid, "not_allowed")
+        if a == "play" and self.via != "lan":
+            return await self._ack(cid, "away")   # 2a: the library and the Remote travel, videos play at home
         try:
             r = await asyncio.to_thread(self.host.run, self.device, self.role(), a, v, self)
         except Refused as e:

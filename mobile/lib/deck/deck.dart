@@ -50,6 +50,11 @@ class Deck extends ChangeNotifier {
 
   /// How long a ping to the PC takes (the "Direct · 18 ms" in the top bar); null until measured.
   Duration? rtt;
+
+  /// How the phone reaches the PC now: "lan", or "relay" from outside the home (the library and Remote work there;
+  /// videos play on the home Wi-Fi for now).
+  String via = 'lan';
+  bool get away => via == 'relay';
   DateTime? connectedAt;
   Timer? _poll;
   int _polls = 0;
@@ -85,8 +90,10 @@ class Deck extends ChangeNotifier {
   /// Short notices for a toast: "role:remote", "role:viewer".
   Stream<String> get notices => _notices.stream;
 
-  /// Covers come from a small HTTP server on the PC, under a key made for this connection.
-  String coverUrl(String id) => '${state['covers'] ?? ''}${Uri.encodeComponent(id)}';
+  /// Covers come from a small HTTP server on the PC, under a key made for this connection; on the LAN only ('' from
+  /// outside the home: the drawn posters stand in).
+  String coverUrl(String id) =>
+      (state['covers'] as String? ?? '').isEmpty ? '' : '${state['covers']}${Uri.encodeComponent(id)}';
   /// An album track's sound bands for the visualizer (`<id>:<file index>`); '' when the PC can't send them.
   String bandsUrl(String id) => (state['bands'] as String? ?? '').isEmpty ? '' : '${state['bands']}${Uri.encodeComponent(id)}';
 
@@ -136,9 +143,27 @@ class Deck extends ChangeNotifier {
 
   List<Uri> _uris(List<String> hosts, int port) => [for (final h in hosts) Uri(scheme: 'ws', host: h, port: port)];
 
+  /// Opens the LAN, or the relay when the PC is not on this network; the way it went is kept for [_attach].
+  String _opened = 'lan';
+  Future<FrameLink> _open(List<String> hosts, int port, Uri? relay) async {
+    final (link, how) = await openLink(_uris(hosts, port), relay);
+    _opened = how;
+    return link;
+  }
+
+  /// A relay with no PC behind it closes the socket at once: that is "can't reach the PC", not a protocol error.
+  static Future<T> _overRelay<T>(Future<T> Function() run) async {
+    try {
+      return await run();
+    } on TmspError catch (e) {
+      if (e.code == TmspError.closed || e.code == TmspError.timeout) throw const TmspError('unreachable');
+      rethrow;
+    }
+  }
+
   /// Pairs with the PC in [info] (a new one, or one paired before: its token is replaced); on success it is saved,
   /// becomes the current PC and this phone is a Viewer there. On failure the app goes back to the PC it had.
-  Future<String?> pair(PairInfo info) async {
+  Future<String?> pair(PairInfo info, {void Function(List<String> words)? onAsking}) async {
     _retry?.cancel();
     final gen = ++_gen;
     final old = session;
@@ -146,12 +171,16 @@ class Deck extends ChangeNotifier {
     await old?.close();
     _set(DeckStatus.connecting);
     try {
-      final link = await WebSocketLink.connectFirst(_uris(info.hosts, info.port));
-      final s = await TmspSession.pair(link, info: info, deviceId: _device, intro: _intro!);
+      final link = await _open(info.hosts, info.port, info.relayUri);
+      final how = _opened;
+      final s = await (how == 'relay'
+          ? _overRelay(() => TmspSession.pair(link, info: info, deviceId: _device, intro: _intro!, onAsking: onAsking))
+          : TmspSession.pair(link, info: info, deviceId: _device, intro: _intro!, onAsking: onAsking));
+      _opened = how;
       final look = s.state['look'] is Map ? s.state['look'] as Map : const {};
-      final next = SavedPc(agentId: s.agentId, homeId: s.homeId, name: (s.state['name'] as String?) ?? info.name ?? '',
+      final next = _learnRelay(SavedPc(agentId: s.agentId, homeId: s.homeId, name: (s.state['name'] as String?) ?? info.name ?? '',
           hosts: info.hosts, port: info.port, token: s.token, icon: look['icon'] as String? ?? '',
-          color: look['color'] as String? ?? '');
+          color: look['color'] as String? ?? '', rid: info.rid ?? '', relay: info.relay ?? ''), s.state);
       if (next.agentId != pc?.agentId) _clear();
       pc = next;
       _tries = 0;
@@ -273,9 +302,47 @@ class Deck extends ChangeNotifier {
     }
   }
 
-  Future<TmspSession> _authAt(SavedPc p, int port) async {
-    final link = await WebSocketLink.connectFirst(_uris(p.hosts, port));
-    return TmspSession.auth(link, agentId: p.agentId, deviceId: _device, token: p.token, intro: _intro!);
+  Future<TmspSession> _authAt(SavedPc p, int port, {bool lanOnly = false}) async {
+    final link = await _open(p.hosts, port, lanOnly ? null : relayUriOf(p.rid, p.relay));
+    final how = _opened;
+    final s = await (how == 'relay'
+        ? _overRelay(() => TmspSession.auth(link, agentId: p.agentId, deviceId: _device, token: p.token, intro: _intro!))
+        : TmspSession.auth(link, agentId: p.agentId, deviceId: _device, token: p.token, intro: _intro!));
+    _opened = how;
+    return s;
+  }
+
+  /// The PC tells its relay in its (sealed) state, so a phone paired at home learns the way in from outside; a PC
+  /// whose state says how it is reached (1.28+) but names no relay has "Reach from anywhere" off: forget it.
+  SavedPc _learnRelay(SavedPc p, Map<String, dynamic> st) {
+    final r = st['relay'];
+    if (r is Map && r['r'] is String && r['w'] is String && relayUriOf(r['r'] as String, r['w'] as String) != null) {
+      return r['r'] == p.rid && r['w'] == p.relay ? p : p.copyWith(rid: r['r'] as String, relay: r['w'] as String);
+    }
+    if (st.containsKey('via') && !st.containsKey('relay') && p.rid.isNotEmpty) return p.copyWith(rid: '', relay: '');
+    return p;
+  }
+
+  /// On the relay and a video won't play there: the phone may be home again. Tries the LAN alone and switches to
+  /// it when the PC answers; true when it did.
+  Future<bool> tryLan() async {
+    final p = pc;
+    if (p == null || !away) return false;
+    final gen = _gen;
+    try {
+      final s = await _authAt(p, p.port, lanOnly: true);
+      if (gen != _gen) {
+        await s.close();
+        return false;
+      }
+      final old = session;
+      session = null;
+      await old?.close();
+      _attach(s);
+      return true;
+    } on Object {
+      return false;
+    }
   }
 
   /// The saved port didn't answer: the PC may have moved to another port of its range because another app took
@@ -286,7 +353,7 @@ class Deck extends ChangeNotifier {
     final found = Completer<(TmspSession, int)>();
     var left = ports.length;
     for (final port in ports) {
-      _authAt(p, port).then((s) {
+      _authAt(p, port, lanOnly: true).then((s) {
         if (found.isCompleted) {
           unawaited(s.close());
         } else {
@@ -320,6 +387,14 @@ class Deck extends ChangeNotifier {
     session = s;
     state = s.state;
     error = '';
+    via = _opened;
+    if (pc != null) {
+      final learnt = _learnRelay(pc!, s.state);
+      if (!identical(learnt, pc)) {
+        pc = learnt;
+        unawaited(_keep(learnt));
+      }
+    }
     s.states.listen((st) {
       if (!identical(session, s)) return; // a PC switched away from
       final was = state['role'];
@@ -328,6 +403,11 @@ class Deck extends ChangeNotifier {
       if (pc != null && st['name'] is String && st['name'] != pc!.name) {
         pc = pc!.copyWith(name: st['name'] as String);
         unawaited(_keep(pc!));
+      }
+      final learnt = pc == null ? null : _learnRelay(pc!, st);
+      if (learnt != null && !identical(learnt, pc)) {
+        pc = learnt;
+        unawaited(_keep(learnt));
       }
       final icon = _look('icon'), color = _look('color');
       if (pc != null && icon != null && color != null && (icon != pc!.icon || color != pc!.color)) {
@@ -462,7 +542,9 @@ class Deck extends ChangeNotifier {
   Future<CmdResult> cmd(String action, [Map<String, dynamic> args = const {}]) async {
     final s = session;
     if (s == null || !s.isOpen) return const CmdResult(false, TmspError.closed);
-    return s.cmd(action, args);
+    final r = await s.cmd(action, args);
+    if (action == 'play' && r.err == 'away' && await tryLan()) return cmd(action, args);   // home again
+    return r;
   }
 
   /// Forgets the current PC on this phone (the PC still lists it until it is unpaired there). The next paired PC,
@@ -508,9 +590,11 @@ class Deck extends ChangeNotifier {
 String errorText(String code) => switch (code) {
       'bad_code' => 'That code is not the one on the PC. Try again.',
       'expired' => 'The code ran out. Open Pair a phone on the PC for a new one.',
-      'unreachable' => "Can't reach the PC. Check the phone is on the same Wi-Fi and the app is open on the PC.",
+      'unreachable' => "Can't reach the PC. Check the app is open on the PC, and the phone is on its Wi-Fi or the PC can be reached from anywhere.",
       'untrusted' => "The PC at that address isn't the one you paired with.",
-      'scan_required' => 'Scan the QR code on the PC.',
+      'scan_required' => 'Scan the QR code on the PC, or open the pairing link.',
+      'refused' => 'The PC said no. Ask its owner to pair you again.',
+      'away' => 'Videos play on your home Wi-Fi for now. From outside you can browse the library and use Remote.',
       'not_allowed' => 'Only a Remote can do that. The PC decides who is a Remote.',
       'not_ready' => 'Still getting the start of the video from peers. Try again in a moment.',
       'not_found' => 'That video is not on the PC any more.',

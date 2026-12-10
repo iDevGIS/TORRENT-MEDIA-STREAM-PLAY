@@ -29,6 +29,20 @@ Rectangle {
     readonly property int nRemote: phones.filter((p) => p.role === "remote").length
     readonly property var behind: phones.filter((p) => p.build && p.build !== deckBuild)
     readonly property int deckBuild: parseInt(deck.appVersion.split("(")[1])
+    // a phone pairing through the relay (a link sent to a friend), waiting for a yes here
+    readonly property var ask: deck.asking
+    readonly property bool asking: !!ask && ask.words !== undefined
+    property bool linkCopied: false
+    function relayText(state) {
+        switch (state) {
+        case "connecting": return qsTr("Connecting to the relay…")
+        case "disabled": return qsTr("Reach from anywhere is off. Phones can pair and watch on this Wi-Fi only.")
+        case "nokey": return qsTr("This copy of the app can't be reached from outside the home.")
+        case "refused": return qsTr("The relay turned this PC away. Try again after restarting the app.")
+        case "replaced": return qsTr("Another copy of this app is using the relay for this PC.")
+        default: return ""
+        }
+    }
 
     function phoneName(p) { return p.name || p.model || qsTr("A phone") }
     function version(p) { return p.app ? p.app + " (" + p.build + ")" : "–" }
@@ -61,7 +75,7 @@ Rectangle {
     function say(text) { toastText.text = text; toast.opacity = 1; toastTimer.restart() }
 
     function leave() { deck.stopPairing(); back() }
-    function openPair() { dialog = "pair"; deck.startPairing() }
+    function openPair() { dialog = "pair"; linkCopied = false; deck.startPairing() }
     function closeDialog() { if (dialog === "pair") deck.stopPairing(); dialog = ""; pendId = "" }
     function pickRole(p, role) {
         if (!p || p.role === role) return
@@ -512,7 +526,7 @@ Rectangle {
                                     [qsTr("TMSP Deck"), page.version(page.sel), true],
                                     [qsTr("System"), page.sel.os || "–", false],
                                     [qsTr("Model"), page.sel.model || "–", false],
-                                    [qsTr("Connection"), page.sel.online ? qsTr("Same Wi-Fi") : "–", false]].concat(page.sel.watching ? [
+                                    [qsTr("Connection"), !page.sel.online ? "–" : page.sel.link === "relay" ? qsTr("From outside, through the relay") : qsTr("Same Wi-Fi"), false]].concat(page.sel.watching ? [
                                     [qsTr("Streaming now"), Theme.rate(page.sel.rate), true],
                                     [qsTr("Sent this viewing"), Theme.bytes(page.sel.sent), true],
                                     [qsTr("The video"), page.videoText(page.sel), false]] : []).concat([
@@ -732,6 +746,7 @@ Rectangle {
                         Image {
                             anchors { fill: parent; margins: 16 }
                             source: deck.pairQr
+                            opacity: page.asking ? 0.15 : 1      // used: a phone is waiting for your answer
                             sourceSize: Qt.size(456, 456)
                             smooth: false
                             fillMode: Image.PreserveAspectFit
@@ -765,7 +780,7 @@ Rectangle {
                     Layout.alignment: Qt.AlignTop
                     spacing: 12
                     Repeater {
-                        model: [qsTr("Install TMSP Deck on the phone."), qsTr("Open it and tap Scan to pair."),
+                        model: page.asking ? [] : [qsTr("Install TMSP Deck on the phone."), qsTr("Open it and tap Scan to pair."),
                                 qsTr("Point the camera at this code. The phone must be on the same Wi-Fi as this PC.")]
                         delegate: RowLayout {
                             required property var modelData
@@ -788,7 +803,7 @@ Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: codeCol.implicitHeight + 24
                         radius: 12; color: Theme.tile
-                        visible: deck.pairCode !== ""
+                        visible: deck.pairCode !== "" && !page.asking
                         ColumnLayout {
                             id: codeCol
                             anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
@@ -800,9 +815,151 @@ Rectangle {
                             }
                         }
                     }
+                    // not next to the PC: a link to send (it carries the relay's way in; the owner still says yes)
+                    Rectangle {
+                        objectName: "pairLinkBox"
+                        Layout.fillWidth: true
+                        implicitHeight: linkCol.implicitHeight + 24
+                        radius: 12; color: Theme.tile
+                        visible: deck.pairQr !== "" && !page.asking && deck.relayState !== "nokey"
+                        ColumnLayout {
+                            id: linkCol
+                            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
+                            spacing: 8
+                            RowLayout {
+                                Layout.fillWidth: true
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: qsTr("Not next to the PC? Send a pairing link")
+                                    wrapMode: Text.Wrap
+                                    font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.text
+                                }
+                                Text { text: qsTr("Reach from anywhere"); font.family: Theme.font; font.pixelSize: 12; color: Theme.dim }
+                                Switch {
+                                    id: remoteSwitch
+                                    objectName: "remoteSwitch"
+                                    checked: deck.remoteOn
+                                    padding: 0
+                                    Accessible.name: qsTr("Reach from anywhere")
+                                    onToggled: deck.setRemote(checked)
+                                    indicator: Rectangle {
+                                        implicitWidth: 34; implicitHeight: 20; radius: 10
+                                        y: parent.height / 2 - height / 2
+                                        color: remoteSwitch.checked ? Theme.accent : Theme.line
+                                        Rectangle {
+                                            x: remoteSwitch.checked ? parent.width - width - 3 : 3
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            width: 14; height: 14; radius: 7; color: "white"
+                                            Behavior on x { NumberAnimation { duration: 120 } }
+                                        }
+                                    }
+                                }
+                            }
+                            RowLayout {
+                                Layout.fillWidth: true
+                                visible: deck.pairLinkReady
+                                spacing: 6
+                                Rectangle {
+                                    Layout.fillWidth: true
+                                    implicitHeight: 34; radius: 9; color: Theme.card
+                                    border.width: 1; border.color: Theme.line
+                                    clip: true
+                                    Text {
+                                        anchors { left: parent.left; right: parent.right; leftMargin: 10; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                                        text: deck.pairLinkShort; elide: Text.ElideRight
+                                        font.family: Theme.mono; font.pixelSize: 12; color: Theme.dim
+                                    }
+                                }
+                                AppButton {
+                                    objectName: "copyPairLink"
+                                    kind: "primary"; compact: true
+                                    iconName: page.linkCopied ? "check" : "link"; iconSize: 14
+                                    text: page.linkCopied ? qsTr("Copied") : qsTr("Copy link")
+                                    onClicked: { deck.copyPairLink(); page.linkCopied = true }
+                                }
+                            }
+                            Text {
+                                Layout.fillWidth: true
+                                text: deck.pairLinkReady
+                                      ? qsTr("Works once, for 5 minutes. Send it only to someone you'd let watch your videos. You allow the phone here before it joins.")
+                                      : page.relayText(deck.relayState)
+                                visible: text !== ""
+                                wrapMode: Text.Wrap
+                                font.family: Theme.font; font.pixelSize: 11; color: Theme.faint
+                            }
+                        }
+                    }
+                    // a phone came with the link: the owner checks it is the friend's and lets it in
+                    Rectangle {
+                        objectName: "pairAsk"
+                        Layout.fillWidth: true
+                        visible: page.asking
+                        implicitHeight: askCol.implicitHeight + 32
+                        radius: 14; color: Theme.accentSoft
+                        border.width: 1; border.color: Qt.alpha(Theme.accent, 0.35)
+                        ColumnLayout {
+                            id: askCol
+                            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 16 }
+                            spacing: 10
+                            Text {
+                                text: qsTr("A PHONE WANTS TO JOIN")
+                                font.family: Theme.font; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 0.4; color: Theme.accent
+                            }
+                            RowLayout {
+                                spacing: 12
+                                Rectangle {
+                                    width: 44; height: 44; radius: 12; color: Theme.greenSoft
+                                    Icon { anchors.centerIn: parent; name: "phone"; size: 20; color: Theme.green }
+                                }
+                                ColumnLayout {
+                                    spacing: 1
+                                    Text {
+                                        text: page.asking ? (page.ask.name || page.ask.model || qsTr("A phone")) : ""
+                                        font.family: Theme.font; font.pixelSize: 15; font.weight: Font.Bold; color: Theme.text
+                                    }
+                                    Text {
+                                        text: page.asking ? [page.ask.model, page.ask.os,
+                                                             page.ask.app ? "TMSP Deck " + page.ask.app + " (" + page.ask.build + ")" : ""]
+                                                            .filter((x) => !!x).join(" · ") : ""
+                                        font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
+                                    }
+                                }
+                            }
+                            Text { text: qsTr("Check the phone shows the same words:"); font.family: Theme.font; font.pixelSize: 13; color: Theme.text }
+                            Rectangle {
+                                implicitWidth: wordsText.implicitWidth + 24; implicitHeight: 32; radius: 8; color: Theme.card
+                                Text {
+                                    id: wordsText
+                                    anchors.centerIn: parent
+                                    text: page.asking ? page.ask.words.join(" · ") : ""
+                                    font.family: Theme.mono; font.pixelSize: 14; font.weight: Font.DemiBold; color: Theme.text
+                                }
+                            }
+                            Text {
+                                Layout.fillWidth: true
+                                text: qsTr("It joins as a Viewer. You can make it a Remote later.")
+                                wrapMode: Text.Wrap
+                                font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
+                            }
+                        }
+                    }
+                    RowLayout {
+                        Layout.alignment: Qt.AlignRight
+                        visible: page.asking
+                        spacing: 8
+                        AppButton {
+                            compact: true; text: qsTr("Refuse")
+                            onClicked: {
+                                const n = page.ask.name || qsTr("The phone")
+                                deck.answerPairing(false)
+                                page.say(qsTr("Refused · %1 was not paired").arg(n))
+                            }
+                        }
+                        AppButton { objectName: "allowPhone"; kind: "primary"; compact: true; text: qsTr("Allow as Viewer"); onClicked: deck.answerPairing(true) }
+                    }
                     Row {
                         spacing: 10
-                        visible: deck.pairQr !== ""
+                        visible: deck.pairQr !== "" && !page.asking
                         Item {
                             anchors.verticalCenter: parent.verticalCenter
                             width: 10; height: 10
@@ -827,6 +984,7 @@ Rectangle {
                     }
                     Text {
                         Layout.fillWidth: true
+                        visible: !page.asking
                         text: qsTr("It joins as a Viewer. You can make it a Remote later, here.")
                         wrapMode: Text.Wrap
                         font.family: Theme.font; font.pixelSize: 12; color: Theme.dim

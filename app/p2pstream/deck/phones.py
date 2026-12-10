@@ -148,6 +148,37 @@ class PhoneBook:
                 self._data["port"] = value
                 self._save()
 
+    # -- reach from anywhere (deck/relay.py) ----------------------------------------------------------------------------
+    @property
+    def relay_secret(self) -> bytes:
+        """This PC's relay secret `rs` (32 B, made once, kept encrypted like the tokens). The relay works the room id
+        out of it, so someone who saw the id in a QR can't take this PC's place. Never log it."""
+        with self._lock:
+            stored = self._data.get("rs")
+            if isinstance(stored, str):
+                try:
+                    rs = b64d(unprotect(stored))
+                    if len(rs) == 32:
+                        return rs
+                except (OSError, ValueError):
+                    pass
+            rs = secrets.token_bytes(32)
+            self._data["rs"] = protect(b64e(rs))
+            self._save()
+            return rs
+
+    @property
+    def remote(self) -> bool:
+        """Phones may reach this PC from outside the home through the relay (on unless turned off)."""
+        return self._data.get("remote") is not False
+
+    @remote.setter
+    def remote(self, value: bool) -> None:
+        with self._lock:
+            if bool(value) != self.remote:
+                self._data["remote"] = bool(value)
+                self._save()
+
     # -- pairing --------------------------------------------------------------------------------------------------------
     def add(self, device: str, token: str) -> None:
         with self._lock:
@@ -183,11 +214,14 @@ class PhoneBook:
             p["seen"] = time.time()
             self._save()
 
-    def seen(self, device: str) -> None:
+    def seen(self, device: str, via: str = "") -> None:
+        """The phone was here just now; `via` = how it came ("lan" / "relay"), shown on the Phones page."""
         with self._lock:
             p = self._data["phones"].get(device)
             if p:
                 p["seen"] = time.time()
+                if via:
+                    p["via"] = via
                 self._save()
 
     def remove(self, device: str) -> bool:

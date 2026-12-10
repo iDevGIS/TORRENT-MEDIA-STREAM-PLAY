@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.27.1)
+## The app (`app/`, v1.28.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 97 passed
+python -m pytest -q              # must print 105 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.27.1   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.28.0   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -330,7 +330,28 @@ python tools/version.py --set 1.27.1   # a new version: writes it for Windows, A
 ## TMSP Deck: phones (`app/p2pstream/deck/`, `deckbridge.py`, `PhonesPage.qml`, `mobile/`)
 Phones watch the PC's videos (concept: `docs/tmsp-deck-concept.md`; design: `DESIGN/project/Phones*.dc.html`, the
 phone app `DESIGN/tmsp-deck/`). Phase 1 is built: LAN pairing, roles, the library, direct play, and HLS with ABR.
-Not yet: the relay / P2P (WebRTC) path from outside the home, the pairing link for friends, Live.
+Phase 2a is built: the relay from outside the home and the pairing link for friends. Not yet: video from outside
+(2b: WebRTC P2P, TURN fallback), Live.
+- **From outside the home (2a, `deck/relay.py`, `tests/test_relay.py`, phone `core/link.dart openLink`,
+  `test/relay_test.dart`)**: PC-WRAP-LINK's `class Relay` (as Desktop Deck's D-124) on `link.desktop-deck.com`, shared
+  with Desktop Deck (เฮีย 2026-12-10), our own paths `/ws/tmsp-host` + `/ws/tmsp/<rid>` and key. The PC keeps one
+  WebSocket (`tmsp-hello` key + `rs`; rid = b64url(SHA-256("tmsp-rid"‖rs)[:16]), `rs` in phones.json DPAPI'd); each phone
+  is a `relay.Line` driven by the same `HostSession` (`via` "relay"), so the relay only forwards sealed frames. Over the
+  relay: no covers/bands (the cover server is LAN only; `covers` "" → the phone draws posters), `play` acks `away` (the
+  phone then tries the LAN alone, `Deck.tryLan`, and switches if home), max 4 phones per rid (the relay's cap).
+  **The key is not in the repo** (public): `P2PSTREAM_RELAY_KEY`, else the gitignored `deck/relay_key.py` that
+  `p2pstream.spec` writes from `~/.tmsp/relay_key` (= the server's `PCWRAP_LINK_TMSP_KEY` in `/etc/pcwrap-link.env`);
+  none = "nokey" (no link in the Pair dialog). Server side: PC-WRAP-LINK commit 38720bc (`TMSP = Relay("tmsp", …)`,
+  Caddy opens the two paths, `selftest.py tmsp_checks`), deployed 2026-12-10; changing it needs เฮีย's OK each time. `P2PSTREAM_RELAY_HOST=ws://127.0.0.1:<port>` points at a local
+  relay (`tests/test_relay.py FakeRelay`). **Pairing over the relay** needs the QR / link (`r=`/`w=` + `k`; a typed code is
+  `scan_required`) and the owner's yes: the session sends `{"t":"asking"}`, `DeckServer.ask_req` shows in the Pair dialog
+  with the phone's name (the `pair` frame carries its intro now) and `words.check_words(k, nonce, cnonce)` (3 of 256
+  words, `deck/words.py` = `mobile/lib/core/words.dart`), 120 s; refused / closed = `refused`, the code is spent and a new
+  one shows. A yes keeps `ask_req` until the phone is saved (`_paired`), or the GUI took a used code for a refusal.
+  `_pair` runs as a task so a phone that leaves cancels the question. State carries `relay {r, w}` (kept through
+  relay blips; absent with `via` set = Reach from anywhere off → the phone forgets it) so phones paired at home learn
+  the way in. The phone tries the LAN first and the relay 1.5 s later (`kLanHeadStart`), "Relay · ms" in the top bar.
+  Dev: `P2PSTREAM_DEV_OPEN=phones:link` opens Pair and copies the link (a dev phone script can pair from the clipboard).
 - **Protocol tmsp/1** = Desktop Deck's wrapdesk/1 (its ADR-0002) with the label swapped: QR pairing with a one-use
   6-digit code + 16-byte key (5 min, 3 wrong tries), a 32-byte token per phone, then every frame ChaCha20-Poly1305.
   `deck/crypto.py` and `mobile/lib/core/tmsp_crypto.dart` are checked against wrapdesk/1's vectors

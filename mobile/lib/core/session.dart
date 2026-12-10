@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'link.dart';
 import 'pair_uri.dart';
 import 'tmsp_crypto.dart';
+import 'words.dart';
 
 /// Why a connection could not be opened: a code from the PC (bad_code, expired, auth_failed, …) or a local one.
 class TmspError implements Exception {
@@ -61,6 +62,9 @@ class TmspSession {
   /// The PC's hello (version, build): read before anything is proven, for display only.
   final Map<String, dynamic> hello;
 
+  /// How this connection reaches the PC: "lan" or "relay" (from outside the home).
+  String get via => hello['via'] == 'relay' ? 'relay' : 'lan';
+
   final _states = StreamController<Map<String, dynamic>>.broadcast();
   final _events = StreamController<Map<String, dynamic>>.broadcast();
   final _done = Completer<void>();
@@ -77,19 +81,21 @@ class TmspSession {
   bool get isOpen => !_done.isCompleted;
   String get role => _state['role'] as String? ?? 'viewer';
 
+  /// Over the relay the PC's owner allows the phone first: [onAsking] gets the words both screens show meanwhile.
   static Future<TmspSession> pair(FrameLink link, {required PairInfo info, required String deviceId, required Intro intro,
-          Duration timeout = const Duration(seconds: 20)}) =>
-      _open(link, deviceId: deviceId, intro: intro, timeout: timeout, expectAgent: info.agentId, pair: info);
+          Duration timeout = const Duration(seconds: 20), void Function(List<String> words)? onAsking}) =>
+      _open(link, deviceId: deviceId, intro: intro, timeout: timeout, expectAgent: info.agentId, pair: info,
+          onAsking: onAsking);
 
   static Future<TmspSession> auth(FrameLink link, {required String agentId, required String deviceId, required String token,
           required Intro intro, Duration timeout = const Duration(seconds: 15)}) =>
       _open(link, deviceId: deviceId, intro: intro, timeout: timeout, expectAgent: agentId, token: token);
 
   static Future<TmspSession> _open(FrameLink link, {required String deviceId, required Intro intro, required Duration timeout,
-      String? expectAgent, PairInfo? pair, String? token}) async {
+      String? expectAgent, PairInfo? pair, String? token, void Function(List<String> words)? onAsking}) async {
     final frames = StreamIterator(link.incoming);
-    Future<Map<String, dynamic>> next() async {
-      if (!await frames.moveNext().timeout(timeout, onTimeout: () => throw const TmspError(TmspError.timeout))) {
+    Future<Map<String, dynamic>> next([Duration? wait]) async {
+      if (!await frames.moveNext().timeout(wait ?? timeout, onTimeout: () => throw const TmspError(TmspError.timeout))) {
         throw const TmspError(TmspError.closed);
       }
       final raw = frames.current;
@@ -111,9 +117,15 @@ class TmspSession {
       final cnonce = b64urlEncode(randomBytes(kNonceBytes));
       String tok;
       if (pair != null) {
+        final me = intro.toJson()..remove('t');
         link.send(jsonEncode(
-            {'t': 'pair', 'code': pair.code, 'device': deviceId, 'cnonce': cnonce, if (pair.manual) 'manual': true}));
-        final r = await next();
+            {'t': 'pair', 'code': pair.code, 'device': deviceId, 'cnonce': cnonce, if (pair.manual) 'manual': true, ...me}));
+        var r = await next();
+        if (r['t'] == 'asking') {
+          // through the relay: the PC's owner looks at this phone's name and the words (the PC waits 120 s)
+          if (pair.pairKey != null) onAsking?.call(checkWords(pair.pairKey!, nonce, cnonce));
+          r = await next(const Duration(seconds: 130));
+        }
         final tokenx = r['tokenx'];
         if (r['t'] != 'paired' || tokenx is! String || r['smac'] is! String) throw const TmspError(TmspError.protocol);
         tok = unmaskToken(tokenx, pair.pairKey ?? kManualPairKey, nonce, cnonce);

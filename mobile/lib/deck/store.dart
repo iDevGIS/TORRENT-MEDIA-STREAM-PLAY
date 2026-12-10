@@ -9,7 +9,7 @@ import '../core/tmsp_crypto.dart';
 
 class SavedPc {
   const SavedPc({required this.agentId, required this.homeId, required this.name, required this.hosts, required this.port,
-      required this.token, this.icon = '', this.color = ''});
+      required this.token, this.icon = '', this.color = '', this.rid = '', this.relay = ''});
 
   final String agentId;
   final String homeId;
@@ -22,18 +22,23 @@ class SavedPc {
   /// shows every PC's own look, offline ones too.
   final String icon, color;
 
-  SavedPc copyWith({String? name, List<String>? hosts, int? port, String? icon, String? color}) => SavedPc(
-      agentId: agentId, homeId: homeId, name: name ?? this.name, hosts: hosts ?? this.hosts, port: port ?? this.port,
-      token: token, icon: icon ?? this.icon, color: color ?? this.color);
+  /// The PC's room on the relay and the relay's host ("" = LAN only): from the pairing link or the PC's state.
+  final String rid, relay;
+
+  SavedPc copyWith({String? name, List<String>? hosts, int? port, String? icon, String? color, String? rid, String? relay}) =>
+      SavedPc(agentId: agentId, homeId: homeId, name: name ?? this.name, hosts: hosts ?? this.hosts, port: port ?? this.port,
+          token: token, icon: icon ?? this.icon, color: color ?? this.color, rid: rid ?? this.rid, relay: relay ?? this.relay);
 
   Map<String, dynamic> toJson() => {'agent': agentId, 'home': homeId, 'name': name, 'hosts': hosts, 'port': port,
-        'token': token, if (icon.isNotEmpty) 'icon': icon, if (color.isNotEmpty) 'color': color};
+        'token': token, if (icon.isNotEmpty) 'icon': icon, if (color.isNotEmpty) 'color': color,
+        if (rid.isNotEmpty) 'rid': rid, if (relay.isNotEmpty) 'relay': relay};
 
   static SavedPc? fromJson(Map<String, dynamic> j) {
     try {
       return SavedPc(agentId: j['agent'] as String, homeId: j['home'] as String? ?? '', name: j['name'] as String? ?? '',
           hosts: (j['hosts'] as List).cast<String>(), port: j['port'] as int, token: j['token'] as String,
-          icon: j['icon'] as String? ?? '', color: j['color'] as String? ?? '');
+          icon: j['icon'] as String? ?? '', color: j['color'] as String? ?? '', rid: j['rid'] as String? ?? '',
+          relay: j['relay'] as String? ?? '');
     } on Object {
       return null;
     }

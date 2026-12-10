@@ -216,9 +216,9 @@ class Logo extends StatelessWidget {
       ClipRRect(borderRadius: BorderRadius.circular(radius), child: Image.asset('assets/logo.png', width: size, height: size));
 }
 
-/// "Direct · 18 ms" / "Connecting…" / "Offline" under the PC's name.
+/// "Direct · 18 ms" (home Wi-Fi) / "Relay · 64 ms" (from outside) / "Connecting…" / "Offline" under the PC's name.
 String linkText(Deck deck) => switch (deck.status) {
-      DeckStatus.online => deck.rtt == null ? 'Direct' : 'Direct · ${deck.rtt!.inMilliseconds} ms',
+      DeckStatus.online => '${deck.away ? 'Relay' : 'Direct'}${deck.rtt == null ? '' : ' · ${deck.rtt!.inMilliseconds} ms'}',
       DeckStatus.connecting => 'Connecting…',
       DeckStatus.blocked => 'Blocked by the PC',
       _ => 'Offline · trying again',

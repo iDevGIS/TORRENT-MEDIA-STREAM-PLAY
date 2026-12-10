@@ -113,3 +113,46 @@ class WebSocketLink implements FrameLink {
     if (!_in.isClosed) unawaited(_in.close());
   }
 }
+
+/// How long the LAN gets before the relay is tried as well (Desktop Deck's connector: kLanHeadStart).
+const Duration kLanHeadStart = Duration(milliseconds: 1500);
+
+/// The PC's LAN addresses first; its relay room joins after [headStart], or at once when the LAN fails sooner.
+/// The first link to open wins (the other is closed); answers which way it went: "lan" or "relay".
+Future<(FrameLink, String)> openLink(List<Uri> lan, Uri? relay,
+    {Duration headStart = kLanHeadStart,
+    Future<FrameLink> Function(List<Uri> uris)? viaLan,
+    Future<FrameLink> Function(Uri uri)? viaRelay}) {
+  final lanOpen = viaLan ?? (u) => WebSocketLink.connectFirst(u);
+  if (relay == null) return lanOpen(lan).then((l) => (l, 'lan'));
+  final relayOpen = viaRelay ?? (u) => WebSocketLink.connect(u, timeout: const Duration(seconds: 10));
+  final c = Completer<(FrameLink, String)>();
+  var failed = 0;
+  var relayStarted = false;
+  Object? lastError;
+  Timer? head;
+  void win(FrameLink l, String via) => c.isCompleted ? l.close() : c.complete((l, via));
+  void fail(Object e) {
+    lastError = e;
+    if (++failed == 2 && !c.isCompleted) c.completeError(lastError!);
+  }
+
+  void startRelay() {
+    head?.cancel();
+    if (relayStarted || c.isCompleted) return;
+    relayStarted = true;
+    relayOpen(relay).then((l) => win(l, 'relay'), onError: fail);
+  }
+
+  if (lan.isEmpty) {
+    failed++;
+    startRelay();
+  } else {
+    head = Timer(headStart, startRelay);
+    lanOpen(lan).then((l) => win(l, 'lan'), onError: (Object e) {
+      fail(e);
+      startRelay();
+    });
+  }
+  return c.future;
+}

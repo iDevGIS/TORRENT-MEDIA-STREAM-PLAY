@@ -8,6 +8,19 @@ from PyInstaller.utils.hooks import collect_dynamic_libs, collect_submodules
 APP = os.path.abspath(SPECPATH)
 is_win = sys.platform == "win32"
 
+# TMSP Deck's relay key (deck/relay.py): the repository is public, so it lives in ~/.tmsp/relay_key and is written into
+# the gitignored deck/relay_key.py for the build. Without it the build still works, but phones can't reach this PC
+# from outside the home ("nokey").
+_key_src = os.path.expanduser(os.path.join("~", ".tmsp", "relay_key"))
+_key_py = os.path.join(APP, "p2pstream", "deck", "relay_key.py")
+if os.path.isfile(_key_src):
+    with open(_key_src, encoding="ascii") as f:
+        _key = f.read().strip()
+    with open(_key_py, "w", encoding="ascii", newline="\n") as f:
+        f.write('"""The relay key (deck/relay.py). Gitignored: written from ~/.tmsp/relay_key, never committed."""\nKEY = "%s"\n' % _key)
+else:
+    print("WARNING: no ~/.tmsp/relay_key: this build can't be reached from outside the home")
+
 datas = [
     (os.path.join(APP, "p2pstream", "qml"), os.path.join("p2pstream", "qml")),
     (os.path.join(APP, "p2pstream", "i18n", "*.qm"), os.path.join("p2pstream", "i18n")),
@@ -28,7 +41,7 @@ a = Analysis(
     binaries=binaries,
     datas=datas,
     # cast/: pyatv and pychromecast import their protocol modules by name
-    hiddenimports=["p2pstream.mpvitem", "websockets.asyncio.server", "segno", "PySide6.QtSvg", "PySide6.QtQuickControls2", "PySide6.QtOpenGL"]
+    hiddenimports=["p2pstream.mpvitem", "websockets.asyncio.server", "websockets.asyncio.client", "p2pstream.deck.relay_key", "segno", "PySide6.QtSvg", "PySide6.QtQuickControls2", "PySide6.QtOpenGL"]
     + collect_submodules("pyatv") + collect_submodules("pychromecast")
     # smtc.py: the Windows media controls (WinRT)
     + (["winrt.runtime", "winrt.system", "winrt.windows.foundation", "winrt.windows.media",

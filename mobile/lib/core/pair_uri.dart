@@ -1,6 +1,7 @@
-// The pairing QR the PC shows (app/p2pstream/deck/server.py pair_uri):
-//   tmsp://pair?v=1&h=<ip,ip>&p=<port>&c=<6 digits>&n=<PC name>&s=<agent>&m=<home>&k=<16 B base64url>
-// `k` masks the token in `paired` and lives only for this pairing (never stored). Adapted from Desktop Deck's
+// The pairing QR the PC shows (app/p2pstream/deck/server.py pair_uri), also sent to a friend as a link:
+//   tmsp://pair?v=1&h=<ip,ip>&p=<port>&c=<6 digits>&n=<PC name>&s=<agent>&m=<home>&k=<16 B base64url>[&r=<rid>&w=<relay>]
+// `k` masks the token in `paired` and lives only for this pairing (never stored). r/w = the PC is on the relay: the
+// phone may pair from anywhere (the PC's owner allows it first) and reaches the PC from outside the home. Adapted from Desktop Deck's
 // pair_uri.dart (desktopdeck://), so a Desktop Deck QR is never taken for ours.
 import 'dart:typed_data';
 
@@ -15,7 +16,8 @@ const int kDefaultPort = 47295;
 const int kPortSpan = 10;
 
 class PairInfo {
-  const PairInfo({required this.hosts, required this.port, required this.code, this.name, this.agentId, this.homeId, this.pairKey});
+  const PairInfo({required this.hosts, required this.port, required this.code, this.name, this.agentId, this.homeId, this.pairKey,
+      this.rid, this.relay});
 
   final List<String> hosts;
   final int port;
@@ -28,12 +30,26 @@ class PairInfo {
   final Uint8List? pairKey;
   bool get manual => pairKey == null;
 
+  /// The PC's room on the relay and the relay's host (null = LAN only).
+  final String? rid;
+  final String? relay;
+  Uri? get relayUri => relayUriOf(rid, relay);
+
   // never print k or the code
   @override
   String toString() => 'PairInfo(hosts: $hosts, port: $port, name: $name)';
 }
 
 final RegExp _code = RegExp(r'^\d{6}$');
+final RegExp _rid = RegExp(r'^[A-Za-z0-9_-]{22}$');
+
+/// `wss://<relay>/ws/tmsp/<rid>` (a relay given as `ws://host:port` is a test relay); null when either is missing.
+Uri? relayUriOf(String? rid, String? relay) {
+  if (rid == null || relay == null || !_rid.hasMatch(rid)) return null;
+  final origin = relay.contains('://') ? relay : 'wss://$relay';
+  final u = Uri.tryParse('$origin/ws/tmsp/$rid');
+  return u != null && (u.scheme == 'wss' || u.scheme == 'ws') && u.host.isNotEmpty ? u : null;
+}
 final RegExp _ipv4 = RegExp(r'^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$');
 
 bool isIPv4(String s) {
@@ -89,7 +105,10 @@ PairInfo parsePairUri(String raw) {
     return v == null || v.isEmpty ? null : v;
   }
 
-  return PairInfo(hosts: hosts, port: port, code: code, name: opt('n'), agentId: opt('s'), homeId: opt('m'), pairKey: k);
+  final rid = opt('r'), relay = opt('w');
+  final away = relayUriOf(rid, relay) != null;
+  return PairInfo(hosts: hosts, port: port, code: code, name: opt('n'), agentId: opt('s'), homeId: opt('m'), pairKey: k,
+      rid: away ? rid : null, relay: away ? relay : null);
 }
 
 /// A typed address and 6-digit code (no camera). LAN only.

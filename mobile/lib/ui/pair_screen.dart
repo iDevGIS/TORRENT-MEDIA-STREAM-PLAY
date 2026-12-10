@@ -1,8 +1,11 @@
-// Pairing (design 03a): scan the QR the PC shows (Phones › Pair a phone), or type its address and 6-digit code.
+// Pairing (design 03a): scan the QR the PC shows (Phones › Pair a phone), paste the pairing link a friend sent (it
+// works from anywhere: the PC's owner allows the phone first, both screens show the same three words meanwhile), or
+// type the PC's address and 6-digit code (same Wi-Fi only).
 // Always dark, whatever the theme: the camera's frame reads best on black. The camera starts only when you tap the
 // code card. A new phone joins as a Viewer; only the PC makes a Remote.
 import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/services.dart' show Clipboard;
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -28,6 +31,9 @@ class _PairScreenState extends State<PairScreen> with TickerProviderStateMixin {
   bool scanning = false;
   bool _done = false;
   String error = '';
+
+  /// Paired through the relay: the PC's owner is deciding; these words are on both screens.
+  List<String> words = const [];
   late final spin = AnimationController(vsync: this, duration: const Duration(seconds: 16))..repeat();
   late final sweep = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600))..repeat(reverse: true);
 
@@ -44,10 +50,13 @@ class _PairScreenState extends State<PairScreen> with TickerProviderStateMixin {
       scanning = false;
       error = '';
     });
-    final err = await widget.deck.pair(info);
+    final err = await widget.deck.pair(info, onAsking: (w) {
+      if (mounted) setState(() => words = w);
+    });
     if (!mounted) return;
     setState(() {
       busy = false;
+      words = const [];
       error = err == null ? '' : errorText(err);
     });
     if (err == null && widget.again) Navigator.of(context).pop();
@@ -66,6 +75,19 @@ class _PairScreenState extends State<PairScreen> with TickerProviderStateMixin {
     } finally {
       _done = false;
     }
+  }
+
+  /// A link from a friend (or from the PC's Copy link), read from the clipboard.
+  Future<void> _paste() async {
+    final raw = (await Clipboard.getData('text/plain'))?.text?.trim() ?? '';
+    if (!mounted) return;
+    final at = raw.toLowerCase().indexOf('tmsp://');
+    if (at < 0) {
+      setState(() => error = 'Copy the pairing link first (it starts with tmsp://), then tap Paste.');
+      return;
+    }
+    // the link may come inside a message: take it to the first space
+    _scanned(raw.substring(at).split(RegExp(r'\s')).first);
   }
 
   Future<void> _type() async {
@@ -126,8 +148,11 @@ class _PairScreenState extends State<PairScreen> with TickerProviderStateMixin {
                   const SizedBox(height: 26),
                   _scanCard(),
                   const SizedBox(height: 14),
-                  Text(scanning ? 'Hold the phone steady over the code' : busy ? 'Pairing…' : 'Tap to scan the code',
-                      style: tx(12.5, color: const Color(0x8CF5F6FA))),
+                  if (words.isEmpty)
+                    Text(scanning ? 'Hold the phone steady over the code' : busy ? 'Pairing…' : 'Tap to scan the code',
+                        style: tx(12.5, color: const Color(0x8CF5F6FA)))
+                  else
+                    _asking(),
                   if (why.isNotEmpty) ...[
                     const SizedBox(height: 14),
                     Container(
@@ -155,6 +180,35 @@ class _PairScreenState extends State<PairScreen> with TickerProviderStateMixin {
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(14),
                               gradient: const LinearGradient(colors: [Color(0x337C6EE6), Color(0x4D22D3EE)], begin: Alignment.topLeft, end: Alignment.bottomRight)),
+                          child: const Center(child: Ico('link', size: 20, color: Colors.white)),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text('Got a link from a friend?', style: tx(15, w: 700, color: Colors.white)),
+                            const SizedBox(height: 2),
+                            Text('It works once, for 5 minutes, from anywhere.', style: tx(12.5, color: const Color(0x9EF5F6FA))),
+                          ]),
+                        ),
+                      ]),
+                      const SizedBox(height: 14),
+                      Btn('Paste pairing link', icon: 'link', height: 52, size: 15, expand: true, onTap: busy ? null : _paste),
+                    ]),
+                  ),
+                  const SizedBox(height: 14),
+                  Glass(
+                    radius: 30,
+                    color: const Color(0x12FFFFFF),
+                    border: const Color(0x1FFFFFFF),
+                    padding: const EdgeInsets.all(18),
+                    child: Column(children: [
+                      Row(children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(14),
+                              gradient: const LinearGradient(colors: [Color(0x337C6EE6), Color(0x4D22D3EE)], begin: Alignment.topLeft, end: Alignment.bottomRight)),
                           child: const Center(child: Ico('keys', size: 20, color: Colors.white)),
                         ),
                         const SizedBox(width: 12),
@@ -167,7 +221,7 @@ class _PairScreenState extends State<PairScreen> with TickerProviderStateMixin {
                         ),
                       ]),
                       const SizedBox(height: 14),
-                      Btn('Type the code', height: 52, size: 15, expand: true, onTap: busy ? null : _type),
+                      Btn('Type the code', kind: 'glass', height: 52, size: 15, expand: true, onTap: busy ? null : _type),
                       const SizedBox(height: 12),
                       Text.rich(
                         TextSpan(children: [
@@ -190,6 +244,26 @@ class _PairScreenState extends State<PairScreen> with TickerProviderStateMixin {
       }),
     );
   }
+
+  /// Through the relay: the PC asks its owner, who checks these words with you.
+  Widget _asking() => Glass(
+        radius: 22,
+        color: const Color(0x14FFFFFF),
+        border: const Color(0x29FFFFFF),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+        child: Column(children: [
+          Text('Waiting for the PC to let you in', style: tx(14, w: 700, color: Colors.white)),
+          const SizedBox(height: 4),
+          Text("Its owner sees this phone's name and these words. Tell them the words match.",
+              textAlign: TextAlign.center, style: tx(12.5, color: const Color(0x9EF5F6FA), height: 1.4)),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(color: const Color(0x1FFFFFFF), borderRadius: BorderRadius.circular(10)),
+            child: Text(words.join(' · '), style: mono(17, w: 600, color: Colors.white)),
+          ),
+        ]),
+      );
 
   Widget _blob(Color c, double size) => IgnorePointer(
         child: Container(width: size, height: size, decoration: BoxDecoration(gradient: RadialGradient(colors: [c, c.withValues(alpha: 0)]))),

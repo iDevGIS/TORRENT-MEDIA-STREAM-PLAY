@@ -31,3 +31,6 @@ desktop.ini
 
 # Secrets (keys, tokens, passwords): never committed
 /.secret
+
+# the relay key (deck/relay.py): written for release builds only, never in the public repository
+app/p2pstream/deck/relay_key.py

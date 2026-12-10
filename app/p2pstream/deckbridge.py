@@ -2,6 +2,10 @@
 
 The server only listens while it has a reason to: a phone is paired, or the Pair dialog is open. Someone who never
 pairs a phone never has the port open. Roles are set here only (PhonesPage.qml), never by a phone.
+
+**Reach from anywhere** (deck/relay.py, `PhoneBook.remote`, on by default): while the server runs, this PC also keeps
+a connection to the relay, so paired phones reach it from outside the home and the Pair dialog can give a link to
+send a friend. A phone pairing that way waits in the dialog until the owner allows it (`asking`, `answerPairing`).
 """
 from __future__ import annotations
 
@@ -13,9 +17,11 @@ import tempfile
 import time
 
 from PySide6.QtCore import Property, QObject, Qt, QThread, QTimer, Signal, Slot
+from PySide6.QtGui import QGuiApplication
 
 from . import BUILD, __version__
 from .cast.net import local_ipv4s
+from .deck import relay
 from .deck.host import LibraryHost
 from .deck.phones import PhoneBook
 from .deck.server import DeckServer, clean_look, clean_name, local_name
@@ -72,6 +78,9 @@ class DeckBridge(QObject):
         self._pair_until = 0.0
         self._pair_err = ""
         self._just_paired = ""
+        self._known: set[str] = set()       # phones paired before the code was made: who is new after it is used
+        self._offer = None
+        self._relay_seen = ""               # relay state the QR was made with
         self._traffic: dict[str, dict] = {}
         self._changed = False
         self._timer = QTimer(self)        # online / now-watching and the code's countdown; cheap
@@ -92,26 +101,37 @@ class DeckBridge(QObject):
             log.warning("deck: could not listen: %s", self.server.error)
             self.server = None
             return False
+        self._start_relay()
         return True
+
+    def _start_relay(self):
+        key = relay.relay_key()
+        if self.server is not None and self.book.remote and key:
+            self.server.start_relay(relay.relay_host(), key)
 
     def _mark_changed(self):          # server thread
         self._changed = True
 
     def _tick(self):
-        if self.server is not None and self.server.offer is not None and self.server.offer.used:
-            # the code was used: who paired is the newest phone
-            phones = self.book.phones()
-            newest = max(phones, key=lambda p: p["paired"]) if phones else None
-            self.server.cancel_offer()
-            self._pair_uri = self._pair_qr = self._pair_code = ""
-            self.pairingChanged.emit()
-            if newest:
+        srv = self.server
+        if srv is not None and srv.offer is not None and srv.offer.used and srv.ask_req is None:
+            # the code was used: a phone that is new since it was made paired (none: refused, or it gave up)
+            new = [p for p in self.book.phones() if p["id"] not in self._known]
+            if new:
+                newest = max(new, key=lambda p: p["paired"])
+                srv.cancel_offer()
+                self._pair_uri = self._pair_qr = self._pair_code = ""
+                self.pairingChanged.emit()
                 self._just_paired = newest["id"]
                 self.paired.emit(newest["id"])
+            else:
+                self.startPairing()           # a new code for the next try
         elif self._pair_uri and time.time() > self._pair_until:
             self.startPairing()               # a new code every 5 minutes while the dialog is open
-        if self._pair_uri:
-            self.pairingChanged.emit()        # the countdown
+        elif self._pair_uri and self.relayState != self._relay_seen:
+            self._make_qr()                   # the relay came (or went): the same code, with or without the link
+        if self._pair_uri or (srv is not None and srv.ask_req is not None):
+            self.pairingChanged.emit()        # the countdown, the question
         self._changed = False
         self._traffic = self.host.traffic()
         self.phonesChanged.emit()
@@ -127,11 +147,13 @@ class DeckBridge(QObject):
     @Property("QVariantList", notify=phonesChanged)
     def phones(self):
         online = self.server.online() if self.server is not None else set()
+        links = self.server.links() if self.server is not None else {}
         watching = self.host.watching()
         out = []
         for p in self.book.phones():
             p = dict(p)
             p["online"] = p["id"] in online
+            p["link"] = links.get(p["id"], "")           # how it is connected now: lan | relay
             p["watching"] = watching.get(p["id"], "")
             tr = self._traffic.get(p["id"]) if p["watching"] else None
             p["rate"] = tr["rate"] if tr else 0           # bytes/s to the phone now
@@ -217,22 +239,82 @@ class DeckBridge(QObject):
             self.pairingChanged.emit()
             return
         self._pair_err = ""
+        self._offer = self.server.new_offer()
+        self._known = {p["id"] for p in self.book.phones()}
+        self._pair_code = self._offer.code
+        self._pair_until = self._offer.expires
+        self._make_qr()
+
+    def _make_qr(self):
         import segno
-        offer = self.server.new_offer()
-        hosts = local_ipv4s()
-        self._pair_uri = self.server.pair_uri(offer, hosts)
-        self._pair_code = offer.code
-        self._pair_until = offer.expires
+        if self.server is None or self._offer is None:
+            return
+        self._relay_seen = self.relayState
+        self._pair_uri = self.server.pair_uri(self._offer, local_ipv4s())
         self._pair_qr = segno.make(self._pair_uri, error="m").svg_data_uri(dark="#10131A", light=None, scale=8, border=0)
         self.pairingChanged.emit()
+
+    # -- reach from anywhere ------------------------------------------------------------------------------------------
+    @Property(str, notify=pairingChanged)
+    def relayState(self):
+        """off | connecting | online | refused | replaced | nokey (this copy has no relay key) | disabled (turned off)"""
+        if not relay.relay_key():
+            return relay.NO_KEY
+        if not self.book.remote:
+            return "disabled"
+        return self.server.relay_state if self.server is not None else relay.OFF
+
+    @Property(bool, notify=pairingChanged)
+    def remoteOn(self):
+        return self.book.remote
+
+    @Slot(bool)
+    def setRemote(self, on: bool):
+        self.book.remote = on
+        if self.server is not None:
+            if on:
+                self._start_relay()
+            else:
+                self.server.stop_relay()
+        self.pairingChanged.emit()
+
+    @Property(bool, notify=pairingChanged)
+    def pairLinkReady(self):
+        return "&r=" in self._pair_uri
+
+    @Property(str, notify=pairingChanged)
+    def pairLinkShort(self):
+        """The link as shown: enough to recognise, not enough to use (it is a secret like the QR)."""
+        return self._pair_uri.split("&k=")[0][:34] + "…" if self._pair_uri else ""
+
+    @Slot()
+    def copyPairLink(self):
+        if self._pair_uri:
+            QGuiApplication.clipboard().setText(self._pair_uri)
+
+    @Property("QVariantMap", notify=pairingChanged)
+    def asking(self):
+        """A phone pairing through the relay, waiting for the owner: name, kind, model, os, app, build, words."""
+        req = self.server.ask_req if self.server is not None else None
+        if not req:
+            return {}
+        return {k: req.get(k, "") for k in ("name", "kind", "model", "os", "app", "build", "words")}
+
+    @Slot(bool)
+    def answerPairing(self, allow: bool):
+        if self.server is not None:
+            self.server.answer(allow)
 
     @Slot()
     def stopPairing(self):
         if self.server is not None:
             self.server.cancel_offer()
+        if self.server is not None:
+            self.server.answer(False)         # a question still open: the dialog closed, so no
         self._pair_uri = self._pair_qr = self._pair_code = ""
         self._pair_until = 0.0
         self._pair_err = ""
+        self._offer = None
         self.pairingChanged.emit()
         if self.server is not None and not self.book.phones():
             self.stop_server()
