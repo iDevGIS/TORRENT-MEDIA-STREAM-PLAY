@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.24.0 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.25.0 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -21,14 +21,15 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
   This makes it a good fit for offices, schools and events.
 
-## Features (1.24.0)
+## Features (1.25.0)
 
 - **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
 - **Watch on your phone (TMSP Deck, Android).** Pair a phone on your home Wi-Fi with a QR code from **Phones** in the
   sidebar; it shows the PC's library and plays videos and albums straight from the PC, even mid-download. Each phone
   is a Viewer (watch only) or a Remote (also speeds, peers, pause and limits), set on the PC; block or unpair any time.
   Albums play with their covers, a live spectrum and the sound's details, and keep playing with the screen off.
-  A phone can be paired with several PCs and switch between them.
+  A phone can be paired with several PCs and switch between them. Give the PC a name of your own, like a channel
+  name ("Living-room PC"), and every phone shows it.
   Pick the quality on the phone (Auto, 1080p to 360p, sound only, or the original file): the PC makes a smaller copy
   just around where the phone watches, so a 4K HDR film plays smoothly on a weak Wi-Fi.
   Pick the soundtrack (a dub) and subtitles on the phone too, at any quality.
@@ -99,7 +100,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 
 <table>
 <tr>
-<td colspan="2" valign="top"><img src="docs/screenshots/phones.jpg" alt="Phones page"><br><b>Watch on your phones (TMSP Deck).</b> Pair a phone with the QR code under <b>Phones</b> in the sidebar and it plays this PC's videos and albums over your Wi-Fi. The Phones page lists every paired phone and sets each one's role here, never on the phone: a <b>Viewer</b> watches, a <b>Remote</b> also stops and starts videos and sets speed limits. Block a phone for a while, or unpair it.</td>
+<td colspan="2" valign="top"><img src="docs/screenshots/phones.jpg" alt="Phones page"><br><b>Watch on your phones (TMSP Deck).</b> Pair a phone with the QR code under <b>Phones</b> in the sidebar and it plays this PC's videos and albums over your Wi-Fi. The Phones page lists every paired phone and sets each one's role here, never on the phone: a <b>Viewer</b> watches, a <b>Remote</b> also stops and starts videos and sets speed limits. Block a phone for a while, or unpair it. Rename the PC for phones, like a channel name.</td>
 </tr>
 <tr>
 <td colspan="2" valign="top"><img src="docs/screenshots/deck.jpg" alt="TMSP Deck on a phone"><br><b>The phone app.</b> TMSP Deck shows what is on your PC and how much of it is there, plays a video or a whole album straight from the PC, and keeps watch positions per phone. Albums get their tags, the sound quality (Hi-Res, FLAC, 24-bit and so on) and a spectrum the PC works out, since the phone can't. Android for now.</td>
@@ -157,12 +158,12 @@ a source, so the more people watch a video, the faster it reaches the next perso
 ## Download
 
 - **Windows 10/11 (64-bit):** from the [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page get
-  - `TORRENT-MEDIA-STREAM-PLAY-1.24.0-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
+  - `TORRENT-MEDIA-STREAM-PLAY-1.25.0-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
     prompt), adds a Start menu shortcut and can open `.torrent` files and magnet links. Updating keeps your library,
     and uninstalling (Settings → Apps) keeps your library and downloaded videos.
-  - or `TORRENT-MEDIA-STREAM-PLAY-1.24.0-windows-x64.zip`, the portable version: unzip it anywhere and run
+  - or `TORRENT-MEDIA-STREAM-PLAY-1.25.0-windows-x64.zip`, the portable version: unzip it anywhere and run
     `TORRENT-MEDIA-STREAM-PLAY.exe`, keeping it next to its `_internal` folder.
-- **Android phone (TMSP Deck):** `TMSP-Deck-1.24.0-android.apk` from the same release. Allow installing from your
+- **Android phone (TMSP Deck):** `TMSP-Deck-1.25.0-android.apk` from the same release. Allow installing from your
   browser or file manager when Android asks, then pair it from **Phones › Pair a phone** on the PC.
 
   The build is not code-signed yet, so Windows SmartScreen may ask you to confirm (More info → Run anyway). Allow it

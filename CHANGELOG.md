@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.25.0] - 2026-12-10
+
+### Added
+- **TMSP Deck: name your PC for phones.** Phones used to see the computer's name (DESKTOP-7Q2KD4M). Phones ▸ Rename
+  gives it a name of your own, like a channel name: "Living-room PC". Every connected phone shows the new name at
+  once, a newly paired phone gets it from the QR code, and **Use the computer's name** goes back.
+
 ## [1.24.0] - 2026-12-10
 
 ### Added
