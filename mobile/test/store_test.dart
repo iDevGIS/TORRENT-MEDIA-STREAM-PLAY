@@ -33,4 +33,14 @@ void main() {
     await store.setCurrent(null);
     expect(await store.current(), isNull);
   });
+
+  test("each PC's picture and colour are kept, and a PC from before has none", () async {
+    FlutterSecureStorage.setMockInitialValues({});
+    final store = DeckStore();
+    await store.savePcs([pcNamed('pc-a', 47295).copyWith(icon: 'tv', color: 'coral'), pcNamed('pc-b', 47295)]);
+    final pcs = await store.pcs();
+    expect([pcs.first.icon, pcs.first.color], ['tv', 'coral']);
+    expect([pcs.last.icon, pcs.last.color], ['', '']);
+    expect(pcs.last.toJson().containsKey('icon'), isFalse);
+  });
 }

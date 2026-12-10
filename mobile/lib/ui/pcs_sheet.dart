@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../deck/deck.dart';
 import 'cards.dart';
 import 'kit.dart';
+import 'pc_look.dart';
 import 'pair_screen.dart';
 
 Future<void> showPcSwitcher(BuildContext context, Deck deck) => showDeckSheet<void>(context, (ctx) {
@@ -23,6 +24,9 @@ Future<void> showPcSwitcher(BuildContext context, Deck deck) => showDeckSheet<vo
           ),
           for (final p in deck.pcs) ...[
             _PcTile(
+              look: p.agentId == deck.pc?.agentId
+                  ? PcLook(icon: deck.pcIcon, color: deck.pcColor, size: 38, radius: 11)
+                  : PcLook(icon: p.icon, color: p.color, size: 38, radius: 11),
               name: p.agentId == deck.pc?.agentId ? (deck.pcName.isEmpty ? p.name : deck.pcName) : p.name,
               sub: p.agentId == deck.pc?.agentId ? linkText(deck) : p.hosts.isEmpty ? '' : p.hosts.first,
               dot: p.agentId == deck.pc?.agentId ? linkDot(deck) : null,
@@ -78,8 +82,9 @@ Future<void> _forget(BuildContext context, Deck deck) async {
 
 class _PcTile extends StatelessWidget {
   const _PcTile({required this.name, required this.onTap, this.sub = '', this.dot, this.current = false, this.icon = 'pc',
-      this.accent = false});
+      this.accent = false, this.look});
   final String name, sub, icon;
+  final Widget? look;
   final Color? dot;
   final bool current, accent;
   final VoidCallback onTap;
@@ -96,16 +101,17 @@ class _PcTile extends StatelessWidget {
         border: current ? t.accentInk.withValues(alpha: .6) : t.line,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         child: Row(children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              gradient: accent ? kGrad : null,
-              color: accent ? null : t.glass,
-              borderRadius: BorderRadius.circular(11),
-            ),
-            child: Center(child: Ico(icon, size: 19, color: accent ? Colors.white : t.accentInk)),
-          ),
+          look ??
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  gradient: accent ? kGrad : null,
+                  color: accent ? null : t.glass,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Center(child: Ico(icon, size: 19, color: accent ? Colors.white : t.accentInk)),
+              ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

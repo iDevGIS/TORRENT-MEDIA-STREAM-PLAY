@@ -74,6 +74,11 @@ class Deck extends ChangeNotifier {
 
   bool get isRemote => state['role'] == 'remote';
   String get pcName => (state['name'] as String?) ?? pc?.name ?? '';
+
+  /// The PC's picture and colour, set on the PC like a channel's logo ("" = a PC from before: the app's logo).
+  String get pcIcon => _look('icon') ?? pc?.icon ?? '';
+  String get pcColor => _look('color') ?? pc?.color ?? '';
+  String? _look(String k) => state['look'] is Map ? (state['look'] as Map)[k] as String? : null;
   String get pcVersion => state['version'] is String ? '${state['version']} (${state['build']})' : '';
   Stream<Map<String, dynamic>> get events => _events.stream;
 
@@ -143,8 +148,10 @@ class Deck extends ChangeNotifier {
     try {
       final link = await WebSocketLink.connectFirst(_uris(info.hosts, info.port));
       final s = await TmspSession.pair(link, info: info, deviceId: _device, intro: _intro!);
+      final look = s.state['look'] is Map ? s.state['look'] as Map : const {};
       final next = SavedPc(agentId: s.agentId, homeId: s.homeId, name: (s.state['name'] as String?) ?? info.name ?? '',
-          hosts: info.hosts, port: info.port, token: s.token);
+          hosts: info.hosts, port: info.port, token: s.token, icon: look['icon'] as String? ?? '',
+          color: look['color'] as String? ?? '');
       if (next.agentId != pc?.agentId) _clear();
       pc = next;
       _tries = 0;
@@ -320,6 +327,11 @@ class Deck extends ChangeNotifier {
       if (was != null && st['role'] != null && was != st['role']) _notices.add('role:${st['role']}');
       if (pc != null && st['name'] is String && st['name'] != pc!.name) {
         pc = pc!.copyWith(name: st['name'] as String);
+        unawaited(_keep(pc!));
+      }
+      final icon = _look('icon'), color = _look('color');
+      if (pc != null && icon != null && color != null && (icon != pc!.icon || color != pc!.color)) {
+        pc = pc!.copyWith(icon: icon, color: color);
         unawaited(_keep(pc!));
       }
       notifyListeners();

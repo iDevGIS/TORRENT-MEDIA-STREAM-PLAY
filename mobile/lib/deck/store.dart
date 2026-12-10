@@ -9,7 +9,7 @@ import '../core/tmsp_crypto.dart';
 
 class SavedPc {
   const SavedPc({required this.agentId, required this.homeId, required this.name, required this.hosts, required this.port,
-      required this.token});
+      required this.token, this.icon = '', this.color = ''});
 
   final String agentId;
   final String homeId;
@@ -18,17 +18,22 @@ class SavedPc {
   final int port;
   final String token;
 
-  SavedPc copyWith({String? name, List<String>? hosts, int? port}) => SavedPc(
-      agentId: agentId, homeId: homeId, name: name ?? this.name, hosts: hosts ?? this.hosts, port: port ?? this.port,
-      token: token);
+  /// The PC's picture and colour (its `state.look`; "" = a PC from before 1.26: the app's logo), kept so the PC list
+  /// shows every PC's own look, offline ones too.
+  final String icon, color;
 
-  Map<String, dynamic> toJson() =>
-      {'agent': agentId, 'home': homeId, 'name': name, 'hosts': hosts, 'port': port, 'token': token};
+  SavedPc copyWith({String? name, List<String>? hosts, int? port, String? icon, String? color}) => SavedPc(
+      agentId: agentId, homeId: homeId, name: name ?? this.name, hosts: hosts ?? this.hosts, port: port ?? this.port,
+      token: token, icon: icon ?? this.icon, color: color ?? this.color);
+
+  Map<String, dynamic> toJson() => {'agent': agentId, 'home': homeId, 'name': name, 'hosts': hosts, 'port': port,
+        'token': token, if (icon.isNotEmpty) 'icon': icon, if (color.isNotEmpty) 'color': color};
 
   static SavedPc? fromJson(Map<String, dynamic> j) {
     try {
       return SavedPc(agentId: j['agent'] as String, homeId: j['home'] as String? ?? '', name: j['name'] as String? ?? '',
-          hosts: (j['hosts'] as List).cast<String>(), port: j['port'] as int, token: j['token'] as String);
+          hosts: (j['hosts'] as List).cast<String>(), port: j['port'] as int, token: j['token'] as String,
+          icon: j['icon'] as String? ?? '', color: j['color'] as String? ?? '');
     } on Object {
       return null;
     }

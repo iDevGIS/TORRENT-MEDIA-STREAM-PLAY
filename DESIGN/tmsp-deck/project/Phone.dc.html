@@ -105,7 +105,7 @@ input:focus{outline:none}
 
       <div style="position: absolute; top: 52px; left: 14px; right: 14px; display: flex; align-items: center; gap: 6px">
         <button type="button" class="tap glass" onClick="{{goPcs}}" aria-label="{{pcName}}, switch PC" style="height: 38px; padding: 0 12px 0 5px; border-radius: 19px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,12,20,.38); color: #fff; display: inline-flex; align-items: center; gap: 8px">
-          <img src="{{logoSrc}}" width="28" height="28" alt="" style="border-radius: 9px; display: block">
+          <span style="width: 28px; height: 28px; border-radius: 9px; background: {{pcLookBg}}; color: #1E1B33; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pcLookPath}}"></path></svg></span>
           <span style="text-align: left">
             <span style="display: block; font-weight: 700; font-size: 12.5px; line-height: 1.15">{{pcName}}</span>
             <span style="display: flex; align-items: center; gap: 4px; font-size: 10px; opacity: .85"><span style="width: 5px; height: 5px; border-radius: 3px; background: #9BE3BE; display: inline-block"></span>Direct · 18 ms</span>
@@ -676,7 +676,7 @@ input:focus{outline:none}
         <!-- the PC this phone is paired with -->
         <div class="glass" style="padding: 12px; border-radius: 18px; background: {{c.glass}}; border: 1px solid {{c.line}}; box-shadow: {{c.cardShadow}}">
           <div style="display: flex; align-items: center; gap: 10px">
-            <img src="{{logoSrc}}" width="38" height="38" alt="" style="border-radius: 11px; display: block">
+            <span style="width: 38px; height: 38px; border-radius: 11px; background: {{pcLookBg}}; color: #1E1B33; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pcLookPath}}"></path></svg></span>
             <span style="flex: 1; min-width: 0">
               <span style="display: block; font-weight: 700; font-size: 14px">{{pcName}}</span>
               <span style="display: flex; align-items: center; gap: 5px; font-size: 11px; color: {{c.dim}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{c.green}}; display: inline-block"></span>Online · direct · paired 3 Dec</span>
@@ -1028,7 +1028,7 @@ input:focus{outline:none}
         <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px">
           <sc-for list="{{pcRows}}" as="r" hint-placeholder-count="2">
             <button type="button" class="tap" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="padding: 10px 12px; border-radius: 18px; border: 1px solid {{r.line}}; background: {{c.tile}}; color: {{c.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
-              <span style="width: 38px; height: 38px; border-radius: 11px; background: {{c.glass}}; color: {{c.accentInk}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.pc}}"></path></svg></span>
+              <span style="width: 38px; height: 38px; border-radius: 11px; background: {{r.bg}}; color: #1E1B33; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.path}}"></path></svg></span>
               <span style="flex: 1; min-width: 0">
                 <span style="display: block; font-weight: 700; font-size: 14.5px">{{r.name}}</span>
                 <span style="display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: {{c.dim}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{r.dot}}; display: {{r.dotShow}}"></span>{{r.sub}}</span>
@@ -1220,6 +1220,9 @@ class Component extends DCLogic {
     const remote = role === 'remote';
     const go = (screen, extra) => () => this.setState({ screen, toast: '', back: '', ...(extra || {}) });
     const pcNow = s.pc || 'Living-room PC';
+    const PC_LOOK = {
+      'Living-room PC': { bg: 'linear-gradient(135deg,#F09A8A,#EE7B8C)', path: 'M3.5 7.5h17a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1zM8 3l4 4.5L16 3' },
+      'Study PC': { bg: 'linear-gradient(135deg,#8AB8F2,#8FD6E3)', path: 'M5 6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5V15H5zM2.5 18.5h19' } };
     const quality = s.quality || 'auto';
     const playing = s.playing !== false;
     const paused = s.paused || { bbb: true };
@@ -1584,9 +1587,10 @@ class Component extends DCLogic {
       libRows, contRows, filters, libCount: 12,
       goLive: go('live'), goPlayer: go('player'), goLib: go('library'), goQuality: go('quality'),
       goRemote: go('remote'), goLimits: go('limits'), goPcs: go('pcs'),
-      // Your PCs: a phone paired with several PCs watches one at a time (as PC-WRAP Deck)
-      pcName: pcNow, forgetPc: go('library', { toast: 'Forgot ' + pcNow + ' · now on Study PC', pc: 'Study PC' }),
-      pcRows: ['Living-room PC', 'Study PC'].map((n) => ({ name: n, on: n === pcNow, line: n === pcNow ? 'rgba(155,140,242,.6)' : c.line,
+      // Your PCs: a phone paired with several PCs watches one at a time (as PC-WRAP Deck). Each PC has its own picture
+      // on a colour, set on the PC like a channel's logo (pc_look.dart; the PC's Phones page ▸ Edit)
+      pcName: pcNow, pcLookBg: PC_LOOK[pcNow].bg, pcLookPath: PC_LOOK[pcNow].path, forgetPc: go('library', { toast: 'Forgot ' + pcNow + ' · now on Study PC', pc: 'Study PC' }),
+      pcRows: ['Living-room PC', 'Study PC'].map((n) => ({ name: n, on: n === pcNow, bg: PC_LOOK[n].bg, path: PC_LOOK[n].path, line: n === pcNow ? 'rgba(155,140,242,.6)' : c.line,
         sub: n === pcNow ? 'Direct · 18 ms' : n === 'Study PC' ? '192.168.1.40' : '192.168.1.23', dot: c.green, dotShow: n === pcNow ? 'inline-block' : 'none',
         pick: n === pcNow ? go('library') : go('library', { pc: n, toast: 'Switched to ' + n }) })),
       closeSheet: s.back && scr === 'paused' ? go(s.back) : go(base),

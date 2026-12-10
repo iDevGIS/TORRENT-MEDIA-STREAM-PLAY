@@ -258,7 +258,7 @@ def main(argv: list[str] | None = None) -> int:
             return next((k for k, v in library.lessons.items() if part in v.name.lower()),
                         next(iter(library.lessons)))
 
-        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|about|updates|whatsnew:<v>|play|phones[:pair]: open a dialog/menu for the screenshot
+        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|about|updates|whatsnew:<v>|play|phones[:pair|:edit]: open a dialog/menu for the screenshot
             what = os.environ.get("P2PSTREAM_DEV_OPEN", "")
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
@@ -286,11 +286,14 @@ def main(argv: list[str] | None = None) -> int:
                 QMetaObject.invokeMethod(window.findChild(QObject, "onlineCard"), "openLimits")
             elif what == "play" and library.lessons:
                 backend.play(dev_video())
-            elif what.startswith("phones"):   # phones, or phones:pair (the Pair dialog with a real code)
+            elif what.startswith("phones"):   # phones, phones:pair (the Pair dialog with a real code), phones:edit
                 window.setProperty("phonesOpen", True)
                 if what.endswith(":pair"):
                     QTimer.singleShot(200, lambda: QMetaObject.invokeMethod(
                         window.findChild(QObject, "phonesPage"), "openPair"))
+                elif what.endswith(":edit"):      # the PC's name, picture and colour being edited
+                    QTimer.singleShot(400, lambda: QMetaObject.invokeMethod(
+                        window.findChild(QObject, "pcNameCard"), "begin"))
 
         def dev_show():   # P2PSTREAM_DEV_SHOW=subs|audio|picture|speed|more|info: a player menu or the info panel
             obj = window.findChild(QObject, "player")

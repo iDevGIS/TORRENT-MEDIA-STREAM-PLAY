@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../deck/deck.dart';
 import 'kit.dart';
+import 'pc_look.dart';
 import 'pcs_sheet.dart';
 
 /// This phone's own place in a video (`me` from the PC): position, length, watched.
@@ -253,7 +254,7 @@ class PcChip extends StatelessWidget {
           border: Border.all(color: overPicture ? const Color(0x2EFFFFFF) : t.line),
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          const Logo(),
+          PcLook(icon: deck.pcIcon, color: deck.pcColor),
           const SizedBox(width: 8),
           Flexible(
               child: ConstrainedBox(

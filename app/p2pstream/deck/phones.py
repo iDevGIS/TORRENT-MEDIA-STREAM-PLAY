@@ -123,6 +123,19 @@ class PhoneBook:
                 self._save()
 
     @property
+    def pc_look(self) -> dict:
+        """This PC's picture and colour on phones ({"icon", "color"}; unchecked, see server.clean_look)."""
+        v = self._data.get("look")
+        return dict(v) if isinstance(v, dict) else {}
+
+    @pc_look.setter
+    def pc_look(self, value: dict) -> None:
+        with self._lock:
+            if value != self.pc_look:
+                self._data["look"] = dict(value)
+                self._save()
+
+    @property
     def port(self) -> int:
         """The port the deck server last listened on (0 = none yet): paired phones know this one."""
         p = self._data.get("port")

@@ -187,7 +187,7 @@ class DeckServer:
         s.cover_key = secrets.token_urlsafe(16)
         s.cover_base = f"http://{local}:{self.cover_port}/c/{s.cover_key}/"
         s.info = Info(self.info.name, self.info.version, self.info.build,
-                      {"covers": s.cover_base, "bands": s.cover_base.replace("/c/", "/b/", 1)})
+                      {**self.info.extra, "covers": s.cover_base, "bands": s.cover_base.replace("/c/", "/b/", 1)})
         self._sessions.add(s)
         self._keys[s.cover_key] = s
         watchdog = asyncio.ensure_future(s.handshake_watchdog())
@@ -266,6 +266,18 @@ class DeckServer:
                     await s.push_state()
         self._call(go)
 
+    def set_look(self, look: dict) -> None:
+        """This PC's picture and colour on phones ({"icon", "color"}): every phone connected now gets it (state)."""
+        look = clean_look(look)
+        self.info.extra["look"] = look
+
+        async def go():
+            for s in list(self._sessions):
+                s.info.extra["look"] = look
+                if s.ready:
+                    await s.push_state()
+        self._call(go)
+
     def push_state(self, device: str | None = None) -> None:
         async def go():
             for s in list(self._sessions):
@@ -334,6 +346,20 @@ def clean_name(text: str) -> str:
     """A name for this PC as typed: no control characters, spaces collapsed, at most NAME_MAX characters."""
     s = "".join(c if c.isprintable() else " " for c in str(text or ""))
     return " ".join(s.split())[:NAME_MAX].strip()
+
+
+# This PC's picture and colour on phones, like a channel's logo. Ids only: the PC (PcLookCard.qml) and the phone
+# (pc_look.dart) each draw them, with the same paths and colours. The first of each is the default.
+LOOK_ICONS = ("screen", "tv", "laptop", "home", "film", "music", "game", "star")
+LOOK_COLORS = ("violet", "sky", "mint", "lime", "amber", "coral", "pink", "slate")
+
+
+def clean_look(look) -> dict:
+    """A known picture and colour, else the defaults."""
+    look = look if isinstance(look, dict) else {}
+    icon, color = look.get("icon"), look.get("color")
+    return {"icon": icon if icon in LOOK_ICONS else LOOK_ICONS[0],
+            "color": color if color in LOOK_COLORS else LOOK_COLORS[0]}
 
 
 def local_name() -> str:

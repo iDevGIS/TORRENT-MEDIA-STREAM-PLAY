@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 95 passed
+python -m pytest -q              # must print 96 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
@@ -395,6 +395,12 @@ Not yet: the relay / P2P (WebRTC) path from outside the home, the pairing link f
   like a channel name. `DeckServer.set_name` sets every live session's own `Info` copy and pushes `state` (the phone
   renames its saved PC from `state.name`, no phone change needed); the pair QR's `n=` carries it, so an open Pair dialog
   makes its code again. `test_the_pc_names_itself_for_phones_and_they_see_it_at_once`.
+  **Its picture and colour** (like a channel's logo; `PhoneBook.pc_look` = phones.json `look`, `server.LOOK_ICONS` /
+  `LOOK_COLORS` / `clean_look`, `DeckBridge.pcIcon` / `pcColor` / `setPcLook`, `PcLook.qml`, Edit on `PcNameCard`):
+  ids only, in `Info.extra["look"]` so `state` carries it (`DeckServer.set_look` updates each session's own copy and
+  pushes). The phone draws the same paths and colours (`mobile/lib/ui/pc_look.dart`; change both together), keeps each
+  PC's look in `SavedPc.icon` / `color` (the PC list shows offline PCs' too) and shows the app's logo for a PC that
+  sends none (older). Not in the QR (kept short): a new phone gets it with its first `state`. Dev: `P2PSTREAM_DEV_OPEN=phones:edit`.
 - **Traffic** (`LibraryHost.traffic`, once a second from `DeckBridge._tick`): `Streamer.lan_sent` counts what the LAN
   server sent; the rate is averaged over 5 s (players read in bursts). The page shows it per phone ("x to this
   phone", Streaming now / Sent this viewing / how much of the video the PC has); the sidebar's **Phones card** (its own

@@ -10,6 +10,7 @@ import '../deck/deck.dart';
 import '../version.dart';
 import 'cards.dart';
 import 'kit.dart';
+import 'pc_look.dart';
 import 'pair_screen.dart';
 import 'pcs_sheet.dart';
 import 'quality_sheet.dart';
@@ -69,7 +70,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             padding: const EdgeInsets.all(12),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
-                const Logo(size: 38, radius: 11),
+                PcLook(icon: deck.pcIcon, color: deck.pcColor, size: 38, radius: 11),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -334,11 +335,7 @@ class _AboutScreenState extends State<AboutScreen> with SingleTickerProviderStat
                   radius: 16,
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   child: Row(children: [
-                    Container(
-                        width: 30,
-                        height: 30,
-                        decoration: BoxDecoration(gradient: kGrad, borderRadius: BorderRadius.circular(9)),
-                        child: const Center(child: Ico('pc', size: 16, color: kInk))),
+                    PcLook(icon: deck.pcIcon.isEmpty ? 'screen' : deck.pcIcon, color: deck.pcColor, size: 30, radius: 9),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

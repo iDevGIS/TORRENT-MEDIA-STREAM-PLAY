@@ -900,47 +900,137 @@
 <context>
     <name>PcNameCard</name>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="41" />
+        <location filename="../qml/PcNameCard.qml" line="20" />
+        <source>Computer</source>
+        <translation>Komputer</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="20" />
+        <source>TV</source>
+        <translation>TV</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="20" />
+        <source>Laptop</source>
+        <translation>Laptop</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="21" />
+        <source>Home</source>
+        <translation>Rumah</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="21" />
+        <source>Film</source>
+        <translation>Film</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="21" />
+        <source>Music</source>
+        <translation>Musik</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="22" />
+        <source>Games</source>
+        <translation>Game</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="22" />
+        <source>Star</source>
+        <translation>Bintang</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="24" />
+        <source>Violet</source>
+        <translation>Ungu</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="24" />
+        <source>Sky</source>
+        <translation>Langit</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="24" />
+        <source>Mint</source>
+        <translation>Mint</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="25" />
+        <source>Lime</source>
+        <translation>Limau</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="25" />
+        <source>Amber</source>
+        <translation>Amber</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="25" />
+        <source>Coral</source>
+        <translation>Koral</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="26" />
+        <source>Pink</source>
+        <translation>Merah muda</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="26" />
+        <source>Slate</source>
+        <translation>Abu batu</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="67" />
         <source>PHONES SEE THIS PC AS</source>
         <translation>PONSEL MELIHAT PC INI SEBAGAI</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="62" />
+        <location filename="../qml/PcNameCard.qml" line="88" />
         <source>Name for phones</source>
         <translation>Nama untuk ponsel</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="70" />
+        <location filename="../qml/PcNameCard.qml" line="96" />
         <source>Like a channel name: every phone shows it in its PC list and on its library, at once. Leave it empty for the computer's name.</source>
         <translation>Seperti nama kanal: setiap ponsel langsung menampilkannya di daftar PC dan pustakanya. Kosongkan untuk nama komputer.</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="71" />
+        <location filename="../qml/PcNameCard.qml" line="97" />
         <source>Computer name: %1</source>
         <translation>Nama komputer: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="72" />
+        <location filename="../qml/PcNameCard.qml" line="98" />
         <source>The computer's name. Give it one your family knows, like a channel name.</source>
         <translation>Ini nama komputer. Beri nama yang dikenal keluarga, seperti nama kanal.</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="82" />
-        <source>Rename</source>
-        <translation>Ganti nama</translation>
+        <location filename="../qml/PcNameCard.qml" line="108" />
+        <source>Edit</source>
+        <translation>Ubah</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="91" />
+        <location filename="../qml/PcNameCard.qml" line="122" />
+        <source>Picture</source>
+        <translation>Gambar</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="153" />
+        <source>Colour</source>
+        <translation>Warna</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="194" />
         <source>Save</source>
         <translation>Simpan</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="92" />
+        <location filename="../qml/PcNameCard.qml" line="195" />
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="98" />
+        <location filename="../qml/PcNameCard.qml" line="201" />
         <source>Use the computer's name</source>
         <translation>Pakai nama komputer</translation>
     </message>

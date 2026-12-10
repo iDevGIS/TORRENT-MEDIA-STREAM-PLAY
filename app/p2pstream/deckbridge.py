@@ -18,7 +18,7 @@ from . import BUILD, __version__
 from .cast.net import local_ipv4s
 from .deck.host import LibraryHost
 from .deck.phones import PhoneBook
-from .deck.server import DeckServer, clean_name, local_name
+from .deck.server import DeckServer, clean_look, clean_name, local_name
 from .deck.session import Info
 
 log = logging.getLogger("p2pstream.deck")
@@ -85,7 +85,8 @@ class DeckBridge(QObject):
     def _ensure_server(self) -> bool:
         if self.server is not None and self.server.port:
             return True
-        self.server = DeckServer(self.book, Info(self._shown_name(), __version__, BUILD), self.host,
+        self.server = DeckServer(self.book, Info(self._shown_name(), __version__, BUILD,
+                                                    {"look": clean_look(self.book.pc_look)}), self.host,
                                  on_change=self._mark_changed)
         if not self.server.start():
             log.warning("deck: could not listen: %s", self.server.error)
@@ -185,6 +186,23 @@ class DeckBridge(QObject):
             self.startPairing()               # the QR carries the name too
         self.nameChanged.emit()
         return shown
+
+    @Property(str, notify=nameChanged)
+    def pcIcon(self):
+        return clean_look(self.book.pc_look)["icon"]
+
+    @Property(str, notify=nameChanged)
+    def pcColor(self):
+        return clean_look(self.book.pc_look)["color"]
+
+    @Slot(str, str)
+    def setPcLook(self, icon: str, color: str) -> None:
+        """This PC's picture and colour on phones (PcLookCard): saved, and sent to every phone connected now."""
+        look = clean_look({"icon": icon, "color": color})
+        self.book.pc_look = look
+        if self.server is not None:
+            self.server.set_look(look)
+        self.nameChanged.emit()
 
     @Property(str, constant=True)
     def appVersion(self):

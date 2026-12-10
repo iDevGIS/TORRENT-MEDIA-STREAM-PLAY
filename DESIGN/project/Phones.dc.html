@@ -49,16 +49,30 @@ html,body{margin:0;overflow:hidden}
   <div style="flex: 1; min-height: 0; display: flex">
     <!-- the list -->
     <main style="flex: 1; min-width: 0; padding: 20px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
-      <!-- this PC's name on phones, like a channel name (PcNameCard.qml) -->
+      <!-- this PC on phones, like a channel: its name and its picture on a colour (PcNameCard.qml, PcLook.qml) -->
       <div style="padding: 14px 14px 14px 16px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{nameLine}}; box-shadow: {{c.shadowSm}}; display: flex; gap: 14px; align-items: flex-start">
-        <span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM8 21h8M12 17.5V21"></path></svg></span>
+        <span onClick="{{startName}}" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: {{lookBg}}; color: #1E1B33; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{lookPath}}"></path></svg></span>
         <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
           <span style="font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{c.faint}}">PHONES SEE THIS PC AS</span>
           <sc-if value="{{notNaming}}" hint-placeholder-val="{{ true }}"><span style="font-size: 20px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pcName}}</span></sc-if>
           <sc-if value="{{naming}}" hint-placeholder-val="{{ false }}"><input type="text" value="{{nameDraft}}" onChange="{{onNameDraft}}" maxlength="40" placeholder="{{computer}}" aria-label="Name for phones" style="height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid {{c.accentLine}}; background: {{c.bg}}; color: {{c.text}}; font: inherit; font-size: 16px; font-weight: 600; outline: 0"></sc-if>
           <span style="font-size: 12px; color: {{c.dim}}; line-height: 1.45">{{nameNote}}</span>
           <sc-if value="{{naming}}" hint-placeholder-val="{{ false }}">
-            <div style="margin-top: 8px; display: flex; gap: 8px; align-items: center">
+            <div style="margin-top: 8px; display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center">
+              <span style="font-size: 12px; font-weight: 600; color: {{c.dim}}">Picture</span>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                <sc-for list="{{pictures}}" as="pk" hint-placeholder-count="8">
+                  <button type="button" class="btn" onClick="{{pk.pick}}" aria-label="{{pk.name}}" aria-pressed="{{pk.on}}" style="width: 36px; height: 36px; padding: 0; border-radius: 10px; border: 1px solid {{pk.line}}; background: {{pk.bg}}; color: {{pk.ink}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pk.path}}"></path></svg></button>
+                </sc-for>
+              </div>
+              <span style="font-size: 12px; font-weight: 600; color: {{c.dim}}">Colour</span>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                <sc-for list="{{tints}}" as="tk" hint-placeholder-count="8">
+                  <button type="button" class="btn" onClick="{{tk.pick}}" aria-label="{{tk.name}}" aria-pressed="{{tk.on}}" style="width: 36px; height: 36px; padding: 0; border-radius: 18px; border: 2px solid {{tk.ring}}; background: transparent; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: {{tk.bg}}"></span></button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="margin-top: 10px; display: flex; gap: 8px; align-items: center">
               <button type="button" class="btn" onClick="{{saveName}}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 10px; background: {{c.primary}}; color: #fff; font: inherit; font-size: 12.5px; font-weight: 600">Save</button>
               <button type="button" class="btn" onClick="{{cancelName}}" style="height: 32px; padding: 0 14px; border: 1px solid {{c.line}}; border-radius: 10px; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 12.5px; font-weight: 600">Cancel</button>
               <span style="flex: 1"></span>
@@ -66,7 +80,7 @@ html,body{margin:0;overflow:hidden}
             </div>
           </sc-if>
         </div>
-        <sc-if value="{{notNaming}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{startName}}" style="height: 34px; padding: 0 13px 0 11px; border: 1px solid {{c.line}}; border-radius: 10px; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3zM14.5 7.5l3 3"></path></svg>Rename</button></sc-if>
+        <sc-if value="{{notNaming}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{startName}}" style="height: 34px; padding: 0 13px 0 11px; border: 1px solid {{c.line}}; border-radius: 10px; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3zM14.5 7.5l3 3"></path></svg>Edit</button></sc-if>
       </div>
       <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
         <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
@@ -402,13 +416,34 @@ class Component extends DCLogic {
     const dlg = view === 'pair' || view === 'ask' ? 'pair' : view;
     // this PC's name on phones ("" = the computer's name), like a channel name
     const computer = 'DESKTOP-7Q2KD4M', pcSet = s.pcName !== undefined ? s.pcName : 'Living-room PC', naming = !!s.naming;
-    const save = (v) => { const n = (v || '').replace(/\s+/g, ' ').trim().slice(0, 40); this.setState({ pcName: n === computer ? '' : n, naming: false }); };
+    // and its picture on a colour (deck.server LOOK_ICONS / LOOK_COLORS; the phone draws the same, pc_look.dart)
+    const LOOK = { screen: ['Computer', 'M4.5 4.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM8 21h8M12 17.5V21'],
+      tv: ['TV', 'M3.5 7.5h17a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1zM8 3l4 4.5L16 3'],
+      laptop: ['Laptop', 'M5 6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5V15H5zM2.5 18.5h19'],
+      home: ['Home', 'M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z'],
+      film: ['Film', 'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4'],
+      music: ['Music', 'M9 18V5.5l11-2V16M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0zM20 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0z'],
+      game: ['Games', 'M7.5 8h9a4.5 4.5 0 0 1 4.4 5.5l-.8 3.4a2 2 0 0 1-3.4.9L14.5 15h-5l-2.2 2.8a2 2 0 0 1-3.4-.9l-.8-3.4A4.5 4.5 0 0 1 7.5 8zM8 10.5v3M6.5 12h3M15.5 11.5h.01M17.5 13h.01'],
+      star: ['Star', 'M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z'] };
+    const TINT = { violet: ['Violet', '#9B8CF2', '#8AA6F2'], sky: ['Sky', '#8AB8F2', '#8FD6E3'], mint: ['Mint', '#7FD6A8', '#6CCFC0'],
+      lime: ['Lime', '#C7E07A', '#8FD68A'], amber: ['Amber', '#F3C27A', '#EFA07A'], coral: ['Coral', '#F09A8A', '#EE7B8C'],
+      pink: ['Pink', '#F29AC8', '#C79BF2'], slate: ['Slate', '#A7B0C4', '#7E889E'] };
+    const grad = (k) => 'linear-gradient(135deg, ' + TINT[k][1] + ', ' + TINT[k][2] + ')';
+    const lookIcon = s.lookIcon || 'tv', lookColor = s.lookColor || 'coral';
+    const shownIcon = naming ? (s.draftIcon || lookIcon) : lookIcon, shownColor = naming ? (s.draftColor || lookColor) : lookColor;
+    const save = (v) => { const n = (v || '').replace(/\s+/g, ' ').trim().slice(0, 40); this.setState({ pcName: n === computer ? '' : n, naming: false, lookIcon: shownIcon, lookColor: shownColor }); };
     return {
       pcName: pcSet || computer, nameSet: !!pcSet, naming, notNaming: !naming, computer,
       nameLine: naming ? c.accentLine : c.line, nameDraft: s.nameDraft !== undefined ? s.nameDraft : pcSet,
       nameNote: naming ? "Like a channel name: every phone shows it in its PC list and on its library, at once. Leave it empty for the computer's name."
         : pcSet ? 'Computer name: ' + computer : "The computer's name. Give it one your family knows, like a channel name.",
-      startName: () => this.setState({ naming: true, nameDraft: pcSet }), cancelName: () => this.setState({ naming: false }),
+      lookBg: grad(shownColor), lookPath: LOOK[shownIcon][1],
+      pictures: Object.keys(LOOK).map((k) => ({ name: LOOK[k][0], path: LOOK[k][1], on: String(k === shownIcon),
+        line: k === shownIcon ? c.accent : c.line, bg: k === shownIcon ? c.accentSoft : 'transparent', ink: k === shownIcon ? c.accent : c.dim,
+        pick: () => this.setState({ draftIcon: k }) })),
+      tints: Object.keys(TINT).map((k) => ({ name: TINT[k][0], bg: grad(k), on: String(k === shownColor),
+        ring: k === shownColor ? c.text : 'transparent', pick: () => this.setState({ draftColor: k }) })),
+      startName: () => this.setState({ naming: true, nameDraft: pcSet, draftIcon: lookIcon, draftColor: lookColor }), cancelName: () => this.setState({ naming: false }),
       onNameDraft: (e) => this.setState({ nameDraft: e.target.value }),
       saveName: () => save(s.nameDraft !== undefined ? s.nameDraft : pcSet), useComputer: () => save(''),
       c, I, theme, q, onQ: (e) => this.setState({ q: e.target.value }),

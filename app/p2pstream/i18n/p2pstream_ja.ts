@@ -900,47 +900,137 @@
 <context>
     <name>PcNameCard</name>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="41" />
+        <location filename="../qml/PcNameCard.qml" line="20" />
+        <source>Computer</source>
+        <translation>コンピューター</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="20" />
+        <source>TV</source>
+        <translation>テレビ</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="20" />
+        <source>Laptop</source>
+        <translation>ノート PC</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="21" />
+        <source>Home</source>
+        <translation>ホーム</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="21" />
+        <source>Film</source>
+        <translation>映画</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="21" />
+        <source>Music</source>
+        <translation>音楽</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="22" />
+        <source>Games</source>
+        <translation>ゲーム</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="22" />
+        <source>Star</source>
+        <translation>スター</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="24" />
+        <source>Violet</source>
+        <translation>バイオレット</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="24" />
+        <source>Sky</source>
+        <translation>スカイ</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="24" />
+        <source>Mint</source>
+        <translation>ミント</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="25" />
+        <source>Lime</source>
+        <translation>ライム</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="25" />
+        <source>Amber</source>
+        <translation>アンバー</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="25" />
+        <source>Coral</source>
+        <translation>コーラル</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="26" />
+        <source>Pink</source>
+        <translation>ピンク</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="26" />
+        <source>Slate</source>
+        <translation>スレート</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="67" />
         <source>PHONES SEE THIS PC AS</source>
         <translation>スマホでのこの PC の名前</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="62" />
+        <location filename="../qml/PcNameCard.qml" line="88" />
         <source>Name for phones</source>
         <translation>スマホに見せる名前</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="70" />
+        <location filename="../qml/PcNameCard.qml" line="96" />
         <source>Like a channel name: every phone shows it in its PC list and on its library, at once. Leave it empty for the computer's name.</source>
         <translation>チャンネル名のように、すべてのスマホの PC 一覧とライブラリにすぐ表示されます。空欄にするとコンピューター名になります。</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="71" />
+        <location filename="../qml/PcNameCard.qml" line="97" />
         <source>Computer name: %1</source>
         <translation>コンピューター名: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="72" />
+        <location filename="../qml/PcNameCard.qml" line="98" />
         <source>The computer's name. Give it one your family knows, like a channel name.</source>
         <translation>コンピューター名のままです。家族にわかる名前を、チャンネル名のように付けられます。</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="82" />
-        <source>Rename</source>
-        <translation>名前を変更</translation>
+        <location filename="../qml/PcNameCard.qml" line="108" />
+        <source>Edit</source>
+        <translation>編集</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="91" />
+        <location filename="../qml/PcNameCard.qml" line="122" />
+        <source>Picture</source>
+        <translation>画像</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="153" />
+        <source>Colour</source>
+        <translation>色</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="194" />
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="92" />
+        <location filename="../qml/PcNameCard.qml" line="195" />
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="98" />
+        <location filename="../qml/PcNameCard.qml" line="201" />
         <source>Use the computer's name</source>
         <translation>コンピューター名に戻す</translation>
     </message>

@@ -900,47 +900,137 @@
 <context>
     <name>PcNameCard</name>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="41" />
+        <location filename="../qml/PcNameCard.qml" line="20" />
+        <source>Computer</source>
+        <translation>컴퓨터</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="20" />
+        <source>TV</source>
+        <translation>TV</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="20" />
+        <source>Laptop</source>
+        <translation>노트북</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="21" />
+        <source>Home</source>
+        <translation>집</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="21" />
+        <source>Film</source>
+        <translation>영화</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="21" />
+        <source>Music</source>
+        <translation>음악</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="22" />
+        <source>Games</source>
+        <translation>게임</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="22" />
+        <source>Star</source>
+        <translation>별</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="24" />
+        <source>Violet</source>
+        <translation>보라</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="24" />
+        <source>Sky</source>
+        <translation>하늘</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="24" />
+        <source>Mint</source>
+        <translation>민트</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="25" />
+        <source>Lime</source>
+        <translation>라임</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="25" />
+        <source>Amber</source>
+        <translation>호박색</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="25" />
+        <source>Coral</source>
+        <translation>코랄</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="26" />
+        <source>Pink</source>
+        <translation>분홍</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="26" />
+        <source>Slate</source>
+        <translation>슬레이트</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="67" />
         <source>PHONES SEE THIS PC AS</source>
         <translation>휴대폰에 보이는 이 PC 이름</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="62" />
+        <location filename="../qml/PcNameCard.qml" line="88" />
         <source>Name for phones</source>
         <translation>휴대폰에 보일 이름</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="70" />
+        <location filename="../qml/PcNameCard.qml" line="96" />
         <source>Like a channel name: every phone shows it in its PC list and on its library, at once. Leave it empty for the computer's name.</source>
         <translation>채널 이름처럼 모든 휴대폰의 PC 목록과 보관함에 바로 표시됩니다. 비워 두면 컴퓨터 이름을 씁니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="71" />
+        <location filename="../qml/PcNameCard.qml" line="97" />
         <source>Computer name: %1</source>
         <translation>컴퓨터 이름: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="72" />
+        <location filename="../qml/PcNameCard.qml" line="98" />
         <source>The computer's name. Give it one your family knows, like a channel name.</source>
         <translation>컴퓨터 이름입니다. 가족이 알아볼 이름을 채널 이름처럼 붙여 보세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="82" />
-        <source>Rename</source>
-        <translation>이름 바꾸기</translation>
+        <location filename="../qml/PcNameCard.qml" line="108" />
+        <source>Edit</source>
+        <translation>편집</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="91" />
+        <location filename="../qml/PcNameCard.qml" line="122" />
+        <source>Picture</source>
+        <translation>그림</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="153" />
+        <source>Colour</source>
+        <translation>색상</translation>
+    </message>
+    <message>
+        <location filename="../qml/PcNameCard.qml" line="194" />
         <source>Save</source>
         <translation>저장</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="92" />
+        <location filename="../qml/PcNameCard.qml" line="195" />
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../qml/PcNameCard.qml" line="98" />
+        <location filename="../qml/PcNameCard.qml" line="201" />
         <source>Use the computer's name</source>
         <translation>컴퓨터 이름 사용</translation>
     </message>
