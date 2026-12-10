@@ -489,6 +489,10 @@ input:focus{outline:none}
         <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55), transparent 30%, transparent 58%, rgba(0,0,0,.75))"></div>
         <button type="button" class="tap" onClick="{{goLib}}" aria-label="Back" style="position: absolute; left: 8px; top: 6px; width: 44px; height: 44px; border: 0; border-radius: 22px; background: transparent; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
         <button type="button" class="tap glass" onClick="{{goQuality}}" style="position: absolute; right: 12px; top: 12px; height: 30px; padding: 0 11px; border: 1px solid rgba(255,255,255,.2); border-radius: 15px; background: rgba(0,0,0,.35); color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{I.tune}}"></path></svg>{{qualityChip}}</button>
+        <button type="button" class="tap glass" onClick="{{goTracks}}" aria-label="Sound &amp; subtitles" style="position: absolute; right: 12px; top: 48px; height: 30px; padding: 0 11px; border: 1px solid rgba(255,255,255,.2); border-radius: 15px; background: rgba(0,0,0,.35); color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.cc}}"></path></svg>{{ccChip}}</button>
+        <sc-if value="{{subShown}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 0; right: 0; bottom: {{subBottom}}px; display: flex; justify-content: center; pointer-events: none"><span style="max-width: 86%; text-align: center; padding: {{subPad}}; border-radius: 3px; background: {{subBg}}; color: {{subInk}}; font-family: {{subFont}}; font-size: {{subPx}}px; line-height: 1.3; font-weight: {{subWeight}}; text-shadow: {{subShadow}}">It was already too late</span></div>
+        </sc-if>
         <div style="position: absolute; left: 50%; top: 50%; margin: -32px 0 0 -112px; width: 224px; display: flex; align-items: center; justify-content: space-between">
           <button type="button" class="tap" aria-label="Back 10 seconds" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: transparent; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.back10}}"></path></svg></button>
           <button type="button" class="tap glass" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="width: 64px; height: 64px; border: 1px solid rgba(255,255,255,.25); border-radius: 32px; background: rgba(255,255,255,.16); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{playIcon}}"></path></svg></button>
@@ -540,9 +544,11 @@ input:focus{outline:none}
       <div style="position: absolute; left: 12px; right: 12px; top: 512px; bottom: 0; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 3%); mask-image: linear-gradient(180deg, transparent, #000 3%)">
         <sc-for list="{{epRows}}" as="e" hint-placeholder-count="3">
           <button type="button" class="tap" style="width: 100%; margin-bottom: 4px; padding: 7px 10px 7px 8px; box-sizing: border-box; border-radius: 14px; border: 1px solid {{e.line}}; background: {{e.bg}}; color: {{c.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
-            <span style="position: relative; width: 44px; height: 44px; flex-shrink: 0; border-radius: 9px; overflow: hidden; display: block">
+            <span style="position: relative; width: {{e.w}}px; height: 44px; flex-shrink: 0; border-radius: 9px; overflow: hidden; display: block">
               <dc-import name="Poster" art="{{e.art}}" uid="{{e.uid}}" hint-size="100%,100%"></dc-import>
-              <span style="position: absolute; inset: 0; background: rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{e.still}}" hint-placeholder-val="{{ false }}"><img src="{{e.stillSrc}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+              <sc-if value="{{e.badge}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 3px; top: 3px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 5px; background: rgba(8,10,20,.72); color: #fff; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{e.no}}</span></sc-if>
+              <span style="position: absolute; inset: 0; background: {{e.shade}}; display: flex; align-items: center; justify-content: center">
                 <sc-if value="{{e.showNo}}" hint-placeholder-val="{{ true }}"><span class="sora" style="font-size: 16px; font-weight: 700; color: #fff">{{e.no}}</span></sc-if>
                 <sc-if value="{{e.now}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: flex-end; gap: 3px; height: 16px"><span style="width: 3px; height: 10px; border-radius: 2px; background: #fff"></span><span style="width: 3px; height: 16px; border-radius: 2px; background: #fff"></span><span style="width: 3px; height: 7px; border-radius: 2px; background: #fff"></span></span></sc-if>
               </span>
@@ -925,6 +931,69 @@ input:focus{outline:none}
         <div style="margin-top: 12px; font-size: 11.5px; line-height: 1.45; color: {{c.dim}}">Encrypted end to end. A relay is used only when no direct path works; it passes data along and keeps nothing.</div>
       </sc-if>
 
+      <sc-if value="{{isTracks}}" hint-placeholder-val="{{ false }}">
+        <div class="sora" style="font-size: 22px; font-weight: 700">Sound &amp; subtitles</div>
+        <div style="margin-top: 14px; display: flex; align-items: center; gap: 6px; color: {{c.dim}}; font-size: 13px; font-weight: 800"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.audio}}"></path></svg>Sound</div>
+        <sc-for list="{{audioPicks}}" as="r" hint-placeholder-count="2">
+          <button type="button" class="tap" onClick="{{r.pick}}" style="margin-top: 8px; width: 100%; padding: 10px 14px; border-radius: 18px; border: {{r.line}}; background: {{r.bg}}; color: {{r.ink}}; display: flex; align-items: center; gap: 10px; text-align: left">
+            <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14.5px; font-weight: 700">{{r.name}}</span><span style="display: block; font-size: 11.5px; opacity: .78">{{r.sub}}</span></span>
+            <sc-if value="{{r.on}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.check}}"></path></svg></sc-if>
+          </button>
+        </sc-for>
+        <div style="margin-top: 18px; display: flex; align-items: center; gap: 6px; color: {{c.dim}}; font-size: 13px; font-weight: 800"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.cc}}"></path></svg>Subtitles</div>
+        <sc-for list="{{subPicks}}" as="r" hint-placeholder-count="4">
+          <button type="button" class="tap" onClick="{{r.pick}}" style="margin-top: 8px; width: 100%; padding: 10px 14px; border-radius: 18px; border: {{r.line}}; background: {{r.bg}}; color: {{r.ink}}; display: flex; align-items: center; gap: 10px; text-align: left">
+            <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14.5px; font-weight: 700">{{r.name}}</span><sc-if value="{{r.hasSub}}" hint-placeholder-val="{{ true }}"><span style="display: block; font-size: 11.5px; opacity: .78">{{r.sub}}</span></sc-if></span>
+            <sc-if value="{{r.on}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.check}}"></path></svg></sc-if>
+          </button>
+        </sc-for>
+        <button type="button" class="tap" onClick="{{goSubStyle}}" style="margin-top: 10px; width: 100%; padding: 12px 14px; border-radius: 18px; border: 1px solid {{c.line}}; background: transparent; color: {{c.text}}; display: flex; align-items: center; gap: 10px; text-align: left">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{c.accentInk}}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{I.tune}}"></path></svg>
+          <span style="flex: 1; font-size: 14.5px; font-weight: 700">Subtitle style</span>
+          <span style="font-size: 11.5px; color: {{c.dim}}">{{ssName}}</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+        <div style="margin-top: 12px; font-size: 11.5px; line-height: 1.45; color: {{c.dim}}">Your PC makes this picture for the phone: a sound track or a subtitle from the video starts again from here, in a moment.</div>
+      </sc-if>
+
+      <sc-if value="{{isSubStyle}}" hint-placeholder-val="{{ false }}">
+        <div style="max-height: 520px; overflow: auto; margin: 0 -20px; padding: 0 20px">
+        <div class="sora" style="font-size: 22px; font-weight: 700">Subtitle style</div>
+        <div style="position: relative; margin-top: 12px; height: 96px; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #2B3A67, #8E5B7A 55%, #E0A26B 80%, #3A2E2A)">
+          <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: #2A2230; display: block"></span>
+          <span style="position: absolute; left: 0; right: 0; bottom: {{ssPrevBottom}}px; display: flex; justify-content: center"><span style="white-space: nowrap; text-align: center; padding: {{ssPrevPad}}; border-radius: 3px; background: {{ssPrevBg}}; color: {{ssPrevInk}}; font-family: {{ssPrevFont}}; font-size: {{ssPrevPx}}px; line-height: 1.3; font-weight: {{ssPrevWeight}}; text-shadow: {{ssPrevShadow}}">This is how subtitles will look<br>on every video you play</span></span>
+        </div>
+        <div style="margin: 16px 0 8px; font-size: 13px; font-weight: 800; color: {{c.dim}}">Presets</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ssChips}}" as="p" hint-placeholder-count="7"><button type="button" class="tap" onClick="{{p.pick}}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: {{p.line}}; background: {{p.bg}}; color: {{p.ink}}; font-weight: {{p.weight}}; font-size: 13px; display: inline-flex; align-items: center; gap: 6px">{{p.name}}<sc-if value="{{p.mine}}" hint-placeholder-val="{{ false }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-label="Delete"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if></button></sc-for>
+          <span style="height: 36px; padding: 0 14px; box-sizing: border-box; border-radius: 18px; border: 1px dashed {{c.line}}; color: {{c.accentInk}}; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Save as preset</span>
+        </div>
+        <div style="margin: 16px 0 8px; font-size: 13px; font-weight: 800; color: {{c.dim}}">Font</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ssFonts}}" as="p" hint-placeholder-count="4"><span style="height: 36px; padding: 0 14px; box-sizing: border-box; border-radius: 18px; border: {{p.line}}; background: {{p.bg}}; color: {{p.ink}}; font-family: {{p.family}}; font-weight: {{p.weight}}; font-size: 13px; display: inline-flex; align-items: center">{{p.name}}</span></sc-for>
+        </div>
+        <sc-for list="{{ssSliders}}" as="r" hint-placeholder-count="2">
+          <div style="margin-top: 14px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: {{c.dim}}"><span>{{r.label}}</span><span style="font-family: 'Geist Mono', monospace; font-weight: 600; color: {{c.text}}">{{r.value}}</span></div>
+          <div style="position: relative; height: 24px; margin-top: 4px"><span style="position: absolute; left: 0; right: 0; top: 10px; height: 4px; border-radius: 2px; background: {{c.track}}; display: block"></span><span style="position: absolute; left: 0; width: {{r.pct}}%; top: 10px; height: 4px; border-radius: 2px; background: {{grad}}; display: block"></span><span style="position: absolute; left: {{r.pct}}%; top: 3px; width: 18px; height: 18px; margin-left: -9px; border-radius: 9px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); display: block"></span></div>
+        </sc-for>
+        <div style="margin: 14px 0 8px; font-size: 13px; font-weight: 800; color: {{c.dim}}">Colour</div>
+        <div style="display: flex; align-items: center; gap: 8px">
+          <sc-for list="{{ssColors}}" as="w" hint-placeholder-count="7"><span style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 15px; border: 2px solid {{w.ring}}; padding: 3px; display: block"><span style="display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; background: {{w.col}}; border: 1px solid {{w.edge}}"></span></span></sc-for>
+          <span style="margin-left: auto; width: 36px; height: 36px; box-sizing: border-box; border-radius: 18px; border: {{ssBold.line}}; background: {{ssBold.bg}}; color: {{ssBold.ink}}; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; justify-content: center" aria-label="Bold">B</span>
+        </div>
+        <div style="margin: 16px 0 8px; font-size: 13px; font-weight: 800; color: {{c.dim}}">Behind the text</div>
+        <div style="display: flex; gap: 8px">
+          <sc-for list="{{ssBacks}}" as="p" hint-placeholder-count="3"><span style="height: 36px; padding: 0 16px; box-sizing: border-box; border-radius: 18px; border: {{p.line}}; background: {{p.bg}}; color: {{p.ink}}; font-weight: {{p.weight}}; font-size: 13px; display: inline-flex; align-items: center">{{p.name}}</span></sc-for>
+        </div>
+        <sc-for list="{{ssSliders2}}" as="r" hint-placeholder-count="2">
+          <div style="margin-top: 14px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: {{c.dim}}"><span>{{r.label}}</span><span style="font-family: 'Geist Mono', monospace; font-weight: 600; color: {{c.text}}">{{r.value}}</span></div>
+          <div style="position: relative; height: 24px; margin-top: 4px"><span style="position: absolute; left: 0; right: 0; top: 10px; height: 4px; border-radius: 2px; background: {{c.track}}; display: block"></span><span style="position: absolute; left: 0; width: {{r.pct}}%; top: 10px; height: 4px; border-radius: 2px; background: {{grad}}; display: block"></span><span style="position: absolute; left: {{r.pct}}%; top: 3px; width: 18px; height: 18px; margin-left: -9px; border-radius: 9px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); display: block"></span></div>
+        </sc-for>
+        <span style="margin-top: 14px; height: 36px; padding: 0 14px; box-sizing: border-box; border-radius: 18px; border: 1px solid {{c.line}}; color: {{c.text}}; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 6px">Back to default</span>
+        <div style="margin-top: 12px; font-size: 11.5px; line-height: 1.45; color: {{c.dim}}">The picture behind shows each change as you make it. With Auto or a size, a subtitle from the video is drawn by your PC in this style, from the next moment it starts again.</div>
+        </div>
+      </sc-if>
+
       <sc-if value="{{isLang}}" hint-placeholder-val="{{ false }}">
         <div class="sora" style="font-size: 20px; font-weight: 700">Language</div>
         <div style="margin-top: 2px; font-size: 12px; color: {{c.dim}}">The same languages as the desktop app.</div>
@@ -987,9 +1056,35 @@ input:focus{outline:none}
   <span style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: {{homeBar}}; z-index: 80; display: block"></span>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"dark"},"screen":{"editor":"enum","options":["pair","library","paused","player","quality","remote","peers","limits","pcs","all","details","live","stage","settings","lang","about","phones","banners"],"default":"library"},"role":{"editor":"enum","options":["viewer","remote"],"default":"viewer"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"dark"},"screen":{"editor":"enum","options":["pair","library","paused","player","quality","tracks","substyle","episodes","remote","peers","limits","pcs","all","details","live","stage","settings","lang","about","phones","banners"],"default":"library"},"role":{"editor":"enum","options":["viewer","remote"],"default":"viewer"},"$preview":{"width":390,"height":844}}'>
 const LOGO_SRC = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MUEzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwRiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjJEM0VFIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNDcyQjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDNEI1RkQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QjVDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJodWIiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQTc4QkZBIiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBNzhCRkEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0E1RjNGQyIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzIyRDNFRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4OTFCMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMjUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMC40OCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjEiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2wiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2IiIHgxPSIwIiB5MT0iMCIgeDI9IjAuMyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0Y1RjNGRiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDNEI1RkQiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JpbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC4yIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC40NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnc2giIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2NvcmUiIGN4PSIwLjQiIGN5PSIwLjUiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNndykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDgiIHN0cm9rZS13aWR0aD0iNC41Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3JpbmcpIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAwIDIwMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDMyIDMyKSIvPjxjaXJjbGUgY3g9IjMyLjUzIiBjeT0iMzIiIHI9IjE3LjY1IiBmaWxsPSJ1cmwoI2h1YikiLz48cGF0aCBkPSJNMjcuNDAgMjQuMjBMNDMuNDAgMzMuODBMMjcuNDAgNDMuNDBaIiBmaWxsPSIjMDIwNjE3IiBmaWxsLW9wYWNpdHk9Ii41IiBzdHJva2U9IiMwMjA2MTciIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnY29yZSkiIHN0cm9rZT0idXJsKCNnY29yZSkiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnYikiIHN0cm9rZT0idXJsKCNnYikiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIzLjU1TDI4LjE2IDIyLjk4TDM4LjcyIDI5LjMxTDI3LjIwIDMyLjAwWiIgZmlsbD0idXJsKCNnc2gpIiBzdHJva2U9InVybCgjZ3NoKSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjcuMjAgMjIuNDBMNDMuMjAgMzIuMDBMMjcuMjAgNDEuNjBaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ3JpbSkiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSIyMi40MCIgcj0iNC4zMCIgZmlsbD0iI0E3OEJGQSIgZmlsbC1vcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSIyNy4yMCIgY3k9IjIyLjQwIiByPSIzLjQwIiBmaWxsPSJ1cmwoI25kKSIvPjxjaXJjbGUgY3g9IjI2LjE4IiBjeT0iMjEuMjEiIHI9IjEuMDkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0My4yMCIgY3k9IjMyLjAwIiByPSI0LjMwIiBmaWxsPSIjQTc4QkZBIiBmaWxsLW9wYWNpdHk9Ii4yNSIvPjxjaXJjbGUgY3g9IjQzLjIwIiBjeT0iMzIuMDAiIHI9IjMuNDAiIGZpbGw9InVybCgjbmQpIi8+PGNpcmNsZSBjeD0iNDIuMTgiIGN5PSIzMC44MSIgcj0iMS4wOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI3LjIwIiBjeT0iNDEuNjAiIHI9IjQuMzAiIGZpbGw9IiNBNzhCRkEiIGZpbGwtb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSI0MS42MCIgcj0iMy40MCIgZmlsbD0idXJsKCNuZCkiLz48Y2lyY2xlIGN4PSIyNi4xOCIgY3k9IjQwLjQxIiByPSIxLjA5IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZ2wpIi8+PHJlY3QgeD0iLjc1IiB5PSIuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+';
 const GRAD = 'linear-gradient(135deg, #9B8CF2 0%, #8AA6F2 52%, #8FD6E3 100%)';
+// Subtitle style (sub_style.dart = the PC's subtitles.py): presets, the look as the phone draws it (SubtitleOverlay)
+const SUB_DEF = { font: '', size: 1, color: '#FFFFFF', bold: false, outline: 2, outlineColor: '#000000', back: 'none', backColor: '#000000', backOpacity: 0.6, lift: 0 };
+const SUB_PRESETS = [
+  ['default', 'Default', {}], ['large', 'Large', { size: 1.35, outline: 2.5 }], ['yellow', 'Yellow', { color: '#FFE14D', outline: 2.5 }],
+  ['box', 'Box', { back: 'box', backOpacity: 0.65, outline: 0 }], ['shadow', 'Soft shadow', { back: 'shadow', outline: 1, backOpacity: 0.8 }],
+  ['cinema', 'Cinema', { color: '#F2F2F2', size: 0.9, outline: 1.5, back: 'shadow', backOpacity: 0.5, lift: 4 }],
+  ['mine', 'In bed', { font: 'Sora', size: 1.3, color: '#FFF4B0', bold: true, outline: 0, back: 'box', backColor: '#1B2A6B', backOpacity: 0.7, lift: 6 }]
+].map(([id, name, v]) => ({ id, name, st: { ...SUB_DEF, ...v } }));
+const rgbaOf = (hex, a) => 'rgba(' + parseInt(hex.slice(1, 3), 16) + ',' + parseInt(hex.slice(3, 5), 16) + ',' + parseInt(hex.slice(5, 7), 16) + ',' + a + ')';
+function subLook(st, px) {
+  const o = st.back === 'box' ? 0 : st.outline * px / 26, sh = [];
+  if (o > 0) for (let a = 0; a < 8; a++) sh.push((Math.cos(a * Math.PI / 4) * o).toFixed(1) + 'px ' + (Math.sin(a * Math.PI / 4) * o).toFixed(1) + 'px 0 ' + st.outlineColor);
+  if (st.back === 'shadow') sh.push((px / 10).toFixed(1) + 'px ' + (px / 10).toFixed(1) + 'px ' + (px / 8).toFixed(1) + 'px ' + rgbaOf(st.backColor, st.backOpacity));
+  const fam = { '': 'Inter', Sora: 'Sora', serif: 'serif', GeistMono: 'Geist Mono' }[st.font] || 'Inter';
+  return { ink: st.color, weight: st.bold ? 800 : 600, font: "'" + fam + "', sans-serif", shadow: sh.length ? sh.join(', ') : 'none',
+    bg: st.back === 'box' ? rgbaOf(st.backColor, st.backOpacity) : 'transparent', pad: st.back === 'box' ? '1px 8px' : '0 3px', px: Math.round(px * st.size) };
+}
+// An episode's still (frames.py on the PC): a frame from the episode, drawn as a small scene for the design.
+function stillSvg(i) {
+  const SKY = [['#1F2A4D', '#C0706A'], ['#0E3B4A', '#7FC8C2'], ['#2B1B3D', '#E0A26B'], ['#14202E', '#5E7FA8']][i % 4];
+  const b = '<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + SKY[0] + '"/><stop offset="1" stop-color="' + SKY[1] + '"/></linearGradient></defs>'
+    + '<rect width="76" height="44" fill="url(#s)"/><circle cx="' + (20 + i * 12) + '" cy="15" r="5" fill="#FFE9C2" fill-opacity=".85"/>'
+    + '<path d="M0 32 L' + (14 + i * 4) + ' 23 L' + (28 + i * 3) + ' 30 L' + (46 - i * 2) + ' 19 L62 29 L76 24 V44 H0Z" fill="#141826" fill-opacity=".75"/>'
+    + '<path d="M0 38 L18 33 L40 37 L60 32 L76 36 V44 H0Z" fill="#0A0C14"/>';
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="76" height="44" viewBox="0 0 76 44">' + b + '</svg>');
+}
 const I = {
   play: 'M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z',
   pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',
@@ -1139,7 +1234,7 @@ class Component extends DCLogic {
       { i: 'M', name: 'Mai', text: 'wait, rewind that part?', tone: '#7CCFA2' },
       { i: 'A', name: 'Alex', text: 'joined from the office wifi', tone: '#E8BE72' }
     ];
-    const base = { all: 'library', details: 'library', phones: 'settings', paused: 'library', quality: 'player', episodes: 'player', limits: 'remote', pcs: 'library', lang: 'settings', about: 'settings' }[scr] || scr;
+    const base = { tracks: 'player', substyle: 'player', all: 'library', details: 'library', phones: 'settings', paused: 'library', quality: 'player', episodes: 'player', limits: 'remote', pcs: 'library', lang: 'settings', about: 'settings' }[scr] || scr;
 
     const filt = s.filter || 'all';
     const kinds = {
@@ -1237,6 +1332,33 @@ class Component extends DCLogic {
       ['audio', 'Audio', 'screen off', '128 kb/s', 'auto'],
       ['original', 'Original', 'the file as it is · 4K', 'no change', '1 / 3']
     ];
+    // Sound & subtitles (tracks_sheet.dart) and Subtitle style (sub_style_sheet.dart)
+    const subOn = s.sub || (scr === 'tracks' || scr === 'substyle' ? 'en' : 'off');
+    const ssId = s.ss || (scr === 'substyle' ? 'mine' : 'default');
+    const ssP = SUB_PRESETS.find((x) => x.id === ssId) || SUB_PRESETS[0], st = ssP.st;
+    const pickRow = (on) => ({ on, bg: on ? GRAD : c.tile, ink: on ? '#1E1B33' : c.text, line: on ? '0' : '1px solid ' + c.line });
+    const chipOf = (on) => ({ bg: on ? GRAD : 'transparent', ink: on ? '#1E1B33' : c.text, line: on ? '0' : '1px solid ' + c.line, weight: on ? 800 : 600 });
+    const look = subLook(st, 13), prev = subLook(st, 12);
+    const sw = (list, cur) => list.map((col) => ({ col, ring: col.toUpperCase() === cur.toUpperCase() ? c.accentInk : 'transparent', edge: 'rgba(127,127,127,.35)' }));
+    const sl = (label, value, v, lo, hi) => ({ label, value, pct: Math.round((v - lo) / (hi - lo) * 100) });
+    const subVals = {
+      ccChip: subOn === 'off' ? 'CC' : 'CC on', subShown: subOn !== 'off',
+      subBottom: 30 + Math.round(st.lift * 2), subPx: look.px, subInk: look.ink, subWeight: look.weight, subFont: look.font, subShadow: look.shadow, subBg: look.bg, subPad: look.pad,
+      ssPrevBottom: 8 + Math.round(st.lift * 0.8), ssPrevPx: prev.px, ssPrevInk: prev.ink, ssPrevWeight: prev.weight, ssPrevFont: prev.font, ssPrevShadow: prev.shadow, ssPrevBg: prev.bg, ssPrevPad: prev.pad,
+      ssName: ssP.name,
+      audioPicks: [['a1', 'English', '5.1 · E-AC-3 · 640 kb/s'], ['a2', "Director's commentary", 'English · Stereo · AAC']]
+        .map(([id, name, sub]) => ({ name, sub, ...pickRow(id === (s.aud || 'a1')), pick: () => this.setState({ aud: id }) })),
+      subPicks: [['off', 'Off', ''], ['en', 'English', 'From the video'], ['th', 'Thai', 'From the video'], ['sdh', 'English (SDH)', 'File · .srt']]
+        .map(([id, name, sub]) => ({ name, sub, hasSub: !!sub, ...pickRow(id === subOn), pick: () => this.setState({ sub: id }) })),
+      ssChips: SUB_PRESETS.map((x) => ({ name: x.name, mine: x.id === 'mine', ...chipOf(x.id === ssId), pick: () => this.setState({ ss: x.id }) })),
+      ssFonts: [['', 'Default', 'Inter'], ['Sora', 'Sora', 'Sora'], ['serif', 'Serif', 'serif'], ['GeistMono', 'Mono', 'Geist Mono']]
+        .map(([id, name, fam]) => ({ name, family: "'" + fam + "', sans-serif", ...chipOf(st.font === id) })),
+      ssSliders: [sl('Size', Math.round(st.size * 100) + ' %', st.size, 0.5, 2.5)].concat(st.back === 'box' ? [] : [sl('Outline', st.outline.toFixed(1), st.outline, 0, 5)]),
+      ssColors: sw(['#FFFFFF', '#FFE14D', '#FFF4B0', '#7FE3FF', '#8CF0A6', '#FF9ECF'], st.color), ssBold: chipOf(st.bold),
+      ssBacks: [['none', 'Nothing'], ['shadow', 'Shadow'], ['box', 'Box']].map(([id, name]) => ({ name, ...chipOf(st.back === id) })),
+      ssSliders2: (st.back === 'none' ? [] : [sl('Opacity', Math.round(st.backOpacity * 100) + ' %', st.backOpacity, 0.1, 1)])
+        .concat([sl('Height on the picture', st.lift > 0 ? '+' + st.lift + ' %' : 'Bottom', st.lift, 0, 40)])
+    };
     const qualities = Q.map(([id, name, sub, rate, span]) => {
       const on = id === quality;
       return { name, sub, rate, span, bg: on ? GRAD : c.tile, ink: on ? '#1E1B33' : c.text, line: on ? '0' : '1px solid ' + c.line,
@@ -1444,9 +1566,10 @@ class Component extends DCLogic {
       sortName: { recent: 'Recent', az: 'A–Z', size: 'Size' }[sort], nextSort: () => this.setState({ sort: { recent: 'az', az: 'size', size: 'recent' }[sort] }),
       goAll: go('all'), isRemote: base === 'remote', isPeers: scr === 'peers',
       isPlayer: base === 'player', isLive: base === 'live' || scr === 'stage',
-      sheetOpen: scr === 'paused' || scr === 'quality' || scr === 'limits' || scr === 'lang' || scr === 'pcs',
+      sheetOpen: scr === 'paused' || scr === 'quality' || scr === 'tracks' || scr === 'substyle' || scr === 'limits' || scr === 'lang' || scr === 'pcs',
       isLang: scr === 'lang', isSettings: base === 'settings' && scr !== 'about' && scr !== 'phones', isAbout: scr === 'about', isBanners: scr === 'banners',
-      isPausedSheet: scr === 'paused', isQuality: scr === 'quality', isLimits: scr === 'limits', isPcs: scr === 'pcs',
+      isPausedSheet: scr === 'paused', isQuality: scr === 'quality', isTracks: scr === 'tracks', isSubStyle: scr === 'substyle',
+      ...subVals, goTracks: go('tracks'), goSubStyle: go('substyle'), isLimits: scr === 'limits', isPcs: scr === 'pcs',
       showTabs: (base === 'library' || base === 'remote' || base === 'settings') && scr !== 'details' && !(scr === 'paused' && s.back === 'details'),
       barInk: (dark || ['pair', 'library', 'peers', 'live', 'stage', 'paused', 'player', 'quality', 'details'].includes(scr)) ? '#fff' : c.text,
       homeBar: dark || scr === 'pair' ? 'rgba(255,255,255,.6)' : 'rgba(13,15,26,.7)',
@@ -1505,7 +1628,8 @@ class Component extends DCLogic {
         const now = no === 2;
         return { no, title: 'S01E0' + no, sub: '[' + name + '] · Caminandes', art: ART.camin, uid: 'ep-' + no, now,
           bg: now ? c.tile : 'transparent', line: now ? c.line : 'transparent', ink: now ? c.accentInk : c.text,
-          watched: w >= 1, part: w > 0 && w < 1, pct: Math.round(w * 100), showNo: !now, done: w >= 1,
+          watched: w >= 1, part: w > 0 && w < 1, pct: Math.round(w * 100), showNo: !now && w === 0, done: w >= 1,
+          still: w > 0, badge: w > 0 && !now, stillSrc: w > 0 ? stillSvg(no) : '', w: w > 0 ? 76 : 44, shade: now || w === 0 ? 'rgba(0,0,0,.4)' : 'transparent',
           state: w >= 1 ? '' : st === 'Ready' ? '' : st, stOn: st !== 'Ready' };
       }),
       playIcon: playing ? I.pause : I.play, playLabel: playing ? 'Pause' : 'Play',

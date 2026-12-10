@@ -209,8 +209,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
         </sc-if>
 
         <sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}">
-          <div style="position: absolute; left: 0; right: 0; bottom: 36px; display: flex; justify-content: center; pointer-events: none">
-            <span style="max-width: 80%; text-align: center; padding: 4px 12px; border-radius: 6px; background: {{subBg}}; color: #FFFFFF; font-size: {{subPx}}px; line-height: 1.35; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,.9)">{{subText}}</span>
+          <div style="position: absolute; left: 0; right: 0; bottom: {{subBottom}}px; display: flex; justify-content: center; pointer-events: none">
+            <span style="max-width: 80%; text-align: center; padding: {{subPad}}; border-radius: 4px; background: {{subBg}}; color: {{subInk}}; font-family: {{subFont}}; font-size: {{subPx}}px; line-height: 1.35; font-weight: {{subWeight}}; text-shadow: {{subShadow}}">{{subText}}</span>
           </div>
         </sc-if>
 
@@ -411,10 +411,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
               <button type="button" class="cbtn" onClick="{{subLater}}" aria-label="Show subtitles 0.1 s later" style="width: 32px; height: 32px; border-radius: 8px; border: 0; background: {{k.hi}}; color: {{k.text}}; font-size: 16px">+</button>
             </div>
           </div>
-          <label style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; font-size: 13px; cursor: pointer">
-            Dark box behind text
-            <input type="checkbox" checked="{{subBox}}" onChange="{{toggleSubBox}}" style="width: 18px; height: 18px; accent-color: {{k.accent}}">
-          </label>
+          <div style="height: 1px; background: {{k.barLine}}; margin: 6px 4px"></div>
+          <button type="button" class="cbtn" onClick="{{openSubStyle}}" style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 10px; border: 0; background: transparent; color: {{k.text}}; font-size: 14px; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{k.accent}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"></path></svg>
+            <span style="flex: 1">Subtitle style…</span><span style="font-size: 12px; color: {{k.dim}}">{{ssName}}</span>
+          </button>
         </div>
       </sc-if>
 
@@ -617,8 +618,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
           <sc-for list="{{tkRows}}" as="t" hint-placeholder-count="8">
             <button type="button" class="cbtn" onClick="{{t.pick}}" style="position: relative; width: calc(100% - 16px); margin: 0 8px; height: 70px; box-sizing: border-box; padding: 0 12px; border: 0; border-radius: 12px; background: {{t.bg}}; color: {{c.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
               <sc-if value="{{t.cur}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: {{c.accent}}"></span></sc-if>
-              <span style="position: relative; width: 46px; height: 46px; flex-shrink: 0; border-radius: 8px; background: {{t.art}}; opacity: {{t.artOp}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
+              <span style="position: relative; width: {{t.artW}}px; height: 46px; flex-shrink: 0; border-radius: 8px; background: {{t.art}}; opacity: {{t.artOp}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
+                <sc-if value="{{t.still}}" hint-placeholder-val="{{ false }}"><img src="{{t.stillSrc}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if>
                 <span style="font-size: 17px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums">{{t.label}}</span>
+                <sc-if value="{{t.still}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 3px; top: 3px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 5px; background: rgba(8,10,20,.72); color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{t.no}}</span></sc-if>
                 <sc-if value="{{t.watchBar}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(0,0,0,.45)"><span style="display: block; width: {{t.watchPct}}%; height: 100%; background: #fff"></span></span></sc-if>
                 <sc-if value="{{t.cur}}" hint-placeholder-val="{{ false }}">
                   <span style="position: absolute; inset: 0; background: rgba(8,10,20,.55); display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding-bottom: 14px">
@@ -712,6 +715,58 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
             <p style="margin: 6px 18px 0; font-size: 11px; line-height: 1.5; color: {{c.dim}}">Double-click a slider to set it back to 0. Kept for every video, so the picture looks the same next time.</p>
           </div>
         </sc-if>
+        <sc-if value="{{fxSubs}}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; min-height: 0; overflow: auto">
+          <div style="padding: 14px 0 16px; display: flex; flex-direction: column; gap: 8px">
+            <div style="position: relative; margin: 0 18px; height: 118px; flex-shrink: 0; border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #2B3A67, #8E5B7A 55%, #E0A26B 80%, #3A2E2A)">
+              <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: #2A2230"></span>
+              <span style="position: absolute; left: 0; right: 0; bottom: {{ssPrevBottom}}px; display: flex; justify-content: center">
+                <span style="max-width: 94%; white-space: nowrap; text-align: center; padding: {{ssPrevPad}}; border-radius: 3px; background: {{ssPrevBg}}; color: {{ssPrevInk}}; font-family: {{ssPrevFont}}; font-size: {{ssPrevPx}}px; line-height: 1.3; font-weight: {{ssPrevWeight}}; text-shadow: {{ssPrevShadow}}">This is how subtitles will look<br>on every video you play</span>
+              </span>
+            </div>
+            <span style="margin: 6px 18px 0; font-size: 12px; font-weight: 600; color: {{c.dim}}">Presets</span>
+            <div style="margin: 0 18px; display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{ssChips}}" as="p" hint-placeholder-count="7">
+                <button type="button" class="cbtn" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="height: 32px; box-sizing: border-box; padding: 0 13px; border-radius: 16px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.ink}}; font-size: 12px; font-weight: {{p.weight}}; display: inline-flex; align-items: center; gap: 6px">{{p.name}}<sc-if value="{{p.mine}}" hint-placeholder-val="{{ false }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-label="Delete"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if></button>
+              </sc-for>
+              <span style="height: 32px; box-sizing: border-box; padding: 0 13px; border-radius: 16px; border: 1px dashed {{c.line}}; color: {{c.link}}; font-size: 12px; display: inline-flex; align-items: center; gap: 6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Save as preset…</span>
+            </div>
+            <span style="margin: 8px 18px 0; font-size: 12px; font-weight: 600; color: {{c.dim}}">Font</span>
+            <div style="margin: 0 18px; height: 36px; box-sizing: border-box; padding: 0 10px 0 12px; border-radius: 8px; border: 1px solid {{c.line}}; background: {{fxTile}}; display: flex; align-items: center; font-family: {{ssFontFamily}}; font-size: 13px">
+              <span style="flex: 1">{{ssFont}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.dim}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+            <div style="margin: 4px 18px 0; display: flex; align-items: center; font-size: 13px; font-weight: 600"><span style="flex: 1">Size</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 400; color: {{c.accent}}">{{ssSize}}</span></div>
+            <div style="position: relative; margin: 0 18px; height: 22px"><span style="position: absolute; left: 8px; right: 8px; top: 9px; height: 4px; border-radius: 2px; background: {{c.track}}"></span><span style="position: absolute; left: 8px; width: {{ssSizeL.fill}}; top: 9px; height: 4px; border-radius: 2px; background: {{c.accent}}"></span><span style="position: absolute; left: {{ssSizeL.at}}; top: 3px; width: 16px; height: 16px; margin-left: -8px; box-sizing: border-box; border-radius: 8px; background: #fff; border: 3px solid {{c.accent}}"></span></div>
+            <span style="margin: 4px 18px 0; font-size: 12px; font-weight: 600; color: {{c.dim}}">Colour</span>
+            <div style="margin: 0 18px; display: flex; align-items: center; gap: 8px">
+              <sc-for list="{{ssColors}}" as="w" hint-placeholder-count="7"><span style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 13px; border: 2px solid {{w.ring}}; padding: 2px"><span style="display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; background: {{w.col}}; border: 1px solid {{w.edge}}"></span></span></sc-for>
+              <span style="margin-left: auto; width: 32px; height: 28px; box-sizing: border-box; border-radius: 8px; border: 1px solid {{ssBold.border}}; background: {{ssBold.bg}}; color: {{ssBold.ink}}; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center" aria-label="Bold">B</span>
+            </div>
+            <sc-if value="{{ssOutlineOn}}" hint-placeholder-val="{{ true }}">
+              <div style="margin: 4px 18px 0; display: flex; align-items: center; font-size: 13px; font-weight: 600"><span style="flex: 1">Outline</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 400; color: {{c.accent}}">{{ssOutline}}</span></div>
+              <div style="position: relative; margin: 0 18px; height: 22px"><span style="position: absolute; left: 8px; right: 8px; top: 9px; height: 4px; border-radius: 2px; background: {{c.track}}"></span><span style="position: absolute; left: 8px; width: {{ssOutlineL.fill}}; top: 9px; height: 4px; border-radius: 2px; background: {{c.accent}}"></span><span style="position: absolute; left: {{ssOutlineL.at}}; top: 3px; width: 16px; height: 16px; margin-left: -8px; box-sizing: border-box; border-radius: 8px; background: #fff; border: 3px solid {{c.accent}}"></span></div>
+              <div style="margin: 0 18px; display: flex; gap: 8px"><sc-for list="{{ssOutlineColors}}" as="w" hint-placeholder-count="5"><span style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 13px; border: 2px solid {{w.ring}}; padding: 2px"><span style="display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; background: {{w.col}}; border: 1px solid {{w.edge}}"></span></span></sc-for></div>
+            </sc-if>
+            <span style="margin: 8px 18px 0; font-size: 12px; font-weight: 600; color: {{c.dim}}">Behind the text</span>
+            <div style="margin: 0 18px; display: flex; gap: 8px">
+              <sc-for list="{{ssBacks}}" as="p" hint-placeholder-count="3"><span style="height: 32px; box-sizing: border-box; padding: 0 14px; border-radius: 16px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.ink}}; font-size: 12px; font-weight: {{p.weight}}; display: inline-flex; align-items: center">{{p.name}}</span></sc-for>
+            </div>
+            <sc-if value="{{ssBackOn}}" hint-placeholder-val="{{ true }}">
+              <div style="margin: 0 18px; display: flex; gap: 8px"><sc-for list="{{ssBackColors}}" as="w" hint-placeholder-count="4"><span style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 13px; border: 2px solid {{w.ring}}; padding: 2px"><span style="display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; background: {{w.col}}; border: 1px solid {{w.edge}}"></span></span></sc-for></div>
+              <div style="margin: 2px 18px 0; display: flex; align-items: center; font-size: 13px; font-weight: 600"><span style="flex: 1">Opacity</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 400; color: {{c.accent}}">{{ssOpacity}}</span></div>
+              <div style="position: relative; margin: 0 18px; height: 22px"><span style="position: absolute; left: 8px; right: 8px; top: 9px; height: 4px; border-radius: 2px; background: {{c.track}}"></span><span style="position: absolute; left: 8px; width: {{ssOpacityL.fill}}; top: 9px; height: 4px; border-radius: 2px; background: {{c.accent}}"></span><span style="position: absolute; left: {{ssOpacityL.at}}; top: 3px; width: 16px; height: 16px; margin-left: -8px; box-sizing: border-box; border-radius: 8px; background: #fff; border: 3px solid {{c.accent}}"></span></div>
+            </sc-if>
+            <div style="margin: 6px 18px 0; display: flex; align-items: center; font-size: 13px; font-weight: 600"><span style="flex: 1">Height on the picture</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 400; color: {{c.accent}}">{{ssLift}}</span></div>
+            <div style="position: relative; margin: 0 18px; height: 22px"><span style="position: absolute; left: 8px; right: 8px; top: 9px; height: 4px; border-radius: 2px; background: {{c.track}}"></span><span style="position: absolute; left: 8px; width: {{ssLiftL.fill}}; top: 9px; height: 4px; border-radius: 2px; background: {{c.accent}}"></span><span style="position: absolute; left: {{ssLiftL.at}}; top: 3px; width: 16px; height: 16px; margin-left: -8px; box-sizing: border-box; border-radius: 8px; background: #fff; border: 3px solid {{c.accent}}"></span></div>
+            <div style="margin: 6px 18px 0; padding: 10px 12px; border-radius: 12px; border: 1px solid {{c.line}}; background: {{c.bg}}; display: flex; align-items: flex-start; gap: 10px">
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 13px; font-weight: 600">Also restyle styled subtitles</strong><span style="font-size: 11px; line-height: 1.5; color: {{c.dim}}">Anime and karaoke subtitles (.ass) bring their own fonts, colours and places. On: they look like the rest.</span></span>
+              <span style="position: relative; width: 36px; height: 20px; flex-shrink: 0; margin-top: 2px; border-radius: 10px; background: {{ssForceTrack}}"><span style="position: absolute; top: 2px; left: {{ssForceKnob}}; width: 16px; height: 16px; border-radius: 8px; background: #fff"></span></span>
+            </div>
+            <span style="margin: 4px 18px 0; align-self: flex-start; height: 34px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.pop}}; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"></path></svg>Back to default</span>
+            <p style="margin: 2px 18px 0; font-size: 11px; line-height: 1.5; color: {{c.dim}}">The video shows each change as you make it. Kept for every video. The phone draws its subtitles the same way.</p>
+          </div>
+          </div>
+        </sc-if>
       </aside>
     </sc-if>
     <sc-if value="{{showDrawer}}" hint-placeholder-val="{{ false }}">
@@ -783,7 +838,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"menu":{"editor":"enum","options":["none","subs","audio","speed","picture","settings","cast"],"default":"none"},"size":{"editor":"enum","options":["fit","crop","fill","stretch","original"],"default":"fit"},"casting":{"editor":"enum","options":["none","living","bed","atv","atvpin"],"default":"none"},"drawer":{"editor":"boolean","default":false},"sidebar":{"editor":"boolean","default":false},"sound":{"editor":"enum","options":["ddp-atmos","dtsx","aac","flac"],"default":"ddp-atmos"},"full":{"editor":"boolean","default":false},"music":{"editor":"enum","options":["none","spectrum","waveform","sine","ring","terrain"],"default":"none"},"effects":{"editor":"enum","options":["none","sound","picture"],"default":"none"},"$preview":{"width":1280,"height":800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"menu":{"editor":"enum","options":["none","subs","audio","speed","picture","settings","cast"],"default":"none"},"size":{"editor":"enum","options":["fit","crop","fill","stretch","original"],"default":"fit"},"casting":{"editor":"enum","options":["none","living","bed","atv","atvpin"],"default":"none"},"drawer":{"editor":"boolean","default":false},"sidebar":{"editor":"boolean","default":false},"sound":{"editor":"enum","options":["ddp-atmos","dtsx","aac","flac"],"default":"ddp-atmos"},"full":{"editor":"boolean","default":false},"music":{"editor":"enum","options":["none","spectrum","waveform","sine","ring","terrain"],"default":"none"},"effects":{"editor":"enum","options":["none","sound","picture","subs"],"default":"none"},"subpreset":{"editor":"enum","options":["default","large","yellow","box","shadow","cinema","mine"],"default":"default"},"$preview":{"width":1280,"height":800}}'>
 const LOGO_SRC = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MUEzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwRiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjJEM0VFIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNDcyQjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDNEI1RkQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QjVDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJodWIiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQTc4QkZBIiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBNzhCRkEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0E1RjNGQyIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzIyRDNFRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4OTFCMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMjUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMC40OCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjEiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2wiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2IiIHgxPSIwIiB5MT0iMCIgeDI9IjAuMyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0Y1RjNGRiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDNEI1RkQiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JpbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC4yIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC40NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnc2giIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2NvcmUiIGN4PSIwLjQiIGN5PSIwLjUiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNndykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDgiIHN0cm9rZS13aWR0aD0iNC41Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3JpbmcpIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAwIDIwMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDMyIDMyKSIvPjxjaXJjbGUgY3g9IjMyLjUzIiBjeT0iMzIiIHI9IjE3LjY1IiBmaWxsPSJ1cmwoI2h1YikiLz48cGF0aCBkPSJNMjcuNDAgMjQuMjBMNDMuNDAgMzMuODBMMjcuNDAgNDMuNDBaIiBmaWxsPSIjMDIwNjE3IiBmaWxsLW9wYWNpdHk9Ii41IiBzdHJva2U9IiMwMjA2MTciIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnY29yZSkiIHN0cm9rZT0idXJsKCNnY29yZSkiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnYikiIHN0cm9rZT0idXJsKCNnYikiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIzLjU1TDI4LjE2IDIyLjk4TDM4LjcyIDI5LjMxTDI3LjIwIDMyLjAwWiIgZmlsbD0idXJsKCNnc2gpIiBzdHJva2U9InVybCgjZ3NoKSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjcuMjAgMjIuNDBMNDMuMjAgMzIuMDBMMjcuMjAgNDEuNjBaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ3JpbSkiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSIyMi40MCIgcj0iNC4zMCIgZmlsbD0iI0E3OEJGQSIgZmlsbC1vcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSIyNy4yMCIgY3k9IjIyLjQwIiByPSIzLjQwIiBmaWxsPSJ1cmwoI25kKSIvPjxjaXJjbGUgY3g9IjI2LjE4IiBjeT0iMjEuMjEiIHI9IjEuMDkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0My4yMCIgY3k9IjMyLjAwIiByPSI0LjMwIiBmaWxsPSIjQTc4QkZBIiBmaWxsLW9wYWNpdHk9Ii4yNSIvPjxjaXJjbGUgY3g9IjQzLjIwIiBjeT0iMzIuMDAiIHI9IjMuNDAiIGZpbGw9InVybCgjbmQpIi8+PGNpcmNsZSBjeD0iNDIuMTgiIGN5PSIzMC44MSIgcj0iMS4wOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI3LjIwIiBjeT0iNDEuNjAiIHI9IjQuMzAiIGZpbGw9IiNBNzhCRkEiIGZpbGwtb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSI0MS42MCIgcj0iMy40MCIgZmlsbD0idXJsKCNuZCkiLz48Y2lyY2xlIGN4PSIyNi4xOCIgY3k9IjQwLjQxIiByPSIxLjA5IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZ2wpIi8+PHJlY3QgeD0iLjc1IiB5PSIuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+';
 // The sound panel (app: AudioMeter.qml + audio.py): system name from codec + profile, a speaker scope, a neon ribbon.
 const SOUND = {
@@ -889,12 +944,74 @@ const HDR_CHIP = { dv: 'linear-gradient(90deg, #FFFFFF, #C4B5FD)', hdr: 'linear-
 const PLACE = { fc: 0, fl: -30, fr: 30, sl: -105, sr: 105, bl: -145, br: 145 };
 const NEON = ['#38BDF8', '#8B93FF', '#E879F9'];
 function tone(t) { return t < 0.5 ? mix(NEON[0], NEON[1], t * 2) : mix(NEON[1], NEON[2], (t - 0.5) * 2); }
+// Subtitle style (subtitles.py, SubtitleStylePanel.qml): one style, six presets and your own.
+const SUB_DEF = { font: '', size: 1, color: '#FFFFFF', bold: false, outline: 2, outlineColor: '#000000', back: 'none', backColor: '#000000', backOpacity: 0.6, lift: 0, force: false };
+const SUB_PRESETS = [
+  ['default', 'Default', {}],
+  ['large', 'Large', { size: 1.35, outline: 2.5 }],
+  ['yellow', 'Yellow', { color: '#FFE14D', outline: 2.5 }],
+  ['box', 'Box', { back: 'box', backOpacity: 0.65, outline: 0 }],
+  ['shadow', 'Soft shadow', { back: 'shadow', outline: 1, backOpacity: 0.8 }],
+  ['cinema', 'Cinema', { color: '#F2F2F2', size: 0.9, outline: 1.5, back: 'shadow', backOpacity: 0.5, lift: 4 }],
+  ['mine', 'Night couch', { font: 'Segoe UI', size: 1.5, color: '#FFF4B0', bold: true, outline: 0, back: 'box', backColor: '#1B2A6B', backOpacity: 0.7, lift: 12 }]
+].map(([id, name, v]) => ({ id, name, st: { ...SUB_DEF, ...v } }));
+const rgba = (hex, a) => 'rgba(' + parseInt(hex.slice(1, 3), 16) + ',' + parseInt(hex.slice(3, 5), 16) + ',' + parseInt(hex.slice(5, 7), 16) + ',' + a + ')';
+// the text as mpv draws it: an outline all round (8 shadows), a soft shadow, or a box behind (the outline is its padding)
+function subLook(st, px) {
+  const o = st.back === 'box' ? 0 : st.outline * px / 24, sh = [];
+  if (o > 0) for (let a = 0; a < 8; a++) sh.push((Math.cos(a * Math.PI / 4) * o).toFixed(1) + 'px ' + (Math.sin(a * Math.PI / 4) * o).toFixed(1) + 'px 0 ' + st.outlineColor);
+  if (st.back === 'shadow') sh.push((px / 10).toFixed(1) + 'px ' + (px / 10).toFixed(1) + 'px ' + (px / 8).toFixed(1) + 'px ' + rgba(st.backColor, st.backOpacity));
+  return { ink: st.color, weight: st.bold ? 700 : 500, font: st.font ? "'" + st.font + "', Inter, sans-serif" : 'Inter, sans-serif', shadow: sh.length ? sh.join(', ') : 'none',
+    bg: st.back === 'box' ? rgba(st.backColor, st.backOpacity) : 'transparent', pad: st.back === 'box' ? '2px 10px' : '0 4px', px: Math.round(px * st.size) };
+}
+function subStyleVals(c, theme, ssId, pick, basePx) {
+  const p = SUB_PRESETS.find((x) => x.id === ssId) || SUB_PRESETS[0], st = p.st;
+  const stage = subLook(st, basePx), prev = subLook(st, 12);
+  const line = (v, lo, hi) => { const at = 8 + (v - lo) / (hi - lo) * 348; return { at: at + 'px', fill: (at - 8) + 'px' }; };
+  const sw = (list, cur) => list.map((col) => ({ col, ring: col.toUpperCase() === cur.toUpperCase() ? c.accent : 'transparent', edge: col === '#000000' || col === '#3A3A3A' || col === '#1B2A6B' || col === '#5A1A1A' ? 'rgba(255,255,255,.18)' : 'rgba(0,0,0,.15)' }));
+  const chip = (on) => ({ on, bg: on ? c.accentSoft : 'transparent', border: on ? c.accent : c.line, ink: on ? c.accent : c.text, weight: on ? 600 : 400 });
+  return {
+    subBottom: 36 + Math.round(st.lift * 4.6), subPx: stage.px, subInk: stage.ink, subWeight: stage.weight, subFont: stage.font, subShadow: stage.shadow, subBg: stage.bg, subPad: stage.pad,
+    ssName: p.name,
+    ssPrevInk: prev.ink, ssPrevWeight: prev.weight, ssPrevFont: prev.font, ssPrevShadow: prev.shadow, ssPrevBg: prev.bg, ssPrevPad: prev.pad, ssPrevPx: prev.px,
+    ssPrevBottom: 12 + Math.round(st.lift * 0.8),
+    ssChips: SUB_PRESETS.map((x) => ({ name: x.name, mine: x.id === 'mine', ...chip(x.id === p.id), pick: () => pick(x.id) })),
+    ssFont: st.font || 'Default', ssFontFamily: stage.font,
+    ssSize: Math.round(st.size * 100) + ' %', ssSizeL: line(st.size, 0.5, 2.5),
+    ssColors: sw(['#FFFFFF', '#FFE14D', '#FFF4B0', '#7FE3FF', '#8CF0A6', '#FF9ECF', '#C9C9C9'], st.color), ssBold: chip(st.bold),
+    ssOutlineOn: st.back !== 'box', ssOutline: st.outline.toFixed(1), ssOutlineL: line(st.outline, 0, 5),
+    ssOutlineColors: sw(['#000000', '#3A3A3A', '#1B2A6B', '#5A1A1A', '#FFFFFF'], st.outlineColor),
+    ssBacks: [['none', 'Nothing'], ['shadow', 'Shadow'], ['box', 'Box']].map(([id, name]) => ({ name, ...chip(st.back === id) })),
+    ssBackOn: st.back !== 'none', ssBackColors: sw(['#000000', '#1B2A6B', '#3A3A3A', '#FFFFFF'], st.backColor),
+    ssOpacity: Math.round(st.backOpacity * 100) + ' %', ssOpacityL: line(st.backOpacity, 0.1, 1),
+    ssLift: st.lift > 0 ? '+' + st.lift + ' %' : 'Bottom', ssLiftL: line(st.lift, 0, 40),
+    ssForceTrack: st.force ? c.primary : c.track, ssForceKnob: st.force ? '18px' : '2px'
+  };
+}
+// An episode's still (frames.py): a frame from the episode, drawn as a small scene for the design.
+function stillSvg(i) {
+  const SKY = [['#1F2A4D', '#C0706A'], ['#0E3B4A', '#7FC8C2'], ['#2B1B3D', '#E0A26B'], ['#14202E', '#5E7FA8']][i % 4];
+  const b = '<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + SKY[0] + '"/><stop offset="1" stop-color="' + SKY[1] + '"/></linearGradient></defs>'
+    + '<rect width="82" height="46" fill="url(#s)"/>'
+    + '<circle cx="' + (22 + i * 13) + '" cy="' + (16 + (i % 2) * 5) + '" r="5" fill="#FFE9C2" fill-opacity=".85"/>'
+    + '<path d="M0 34 L' + (14 + i * 4) + ' 24 L' + (30 + i * 3) + ' 31 L' + (48 - i * 2) + ' 20 L66 30 L82 25 V46 H0Z" fill="#141826" fill-opacity=".75"/>'
+    + '<path d="M0 40 L20 35 L44 39 L64 34 L82 38 V46 H0Z" fill="#0A0C14"/>'
+    + '<rect y="0" width="82" height="4" fill="#000" fill-opacity=".9"/><rect y="42" width="82" height="4" fill="#000" fill-opacity=".9"/>';
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="82" height="46" viewBox="0 0 82 46">' + b + '</svg>');
+}
 // The Effects panel's equalizer (EffectsPanel.qml): grid at ±12/±6/0 dB, a curve through the ten handles, labels.
 function eqSvg(g, c, theme) {
   const W = 372, H = 236, pad = 22, trackH = 180, colW = W / 10, R = 12;
   const y = (v) => pad + 8 + (1 - (v + R) / (2 * R)) * (trackH - 16), x = (i) => colW * (i + 0.5);
   const f = (n) => n.toFixed(1);
   let b = '<linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c.accent + '" stop-opacity=".30"/><stop offset=".5" stop-color="' + c.accent + '" stop-opacity=".04"/><stop offset="1" stop-color="' + c.accent + '" stop-opacity=".30"/></linearGradient>';
+  // the live spectrum, faintly behind (MpvVideo.bands: 16 bands 40 Hz-16 kHz placed on the EQ's log scale, column i = 31.25 Hz x 2^i)
+  const floorY = y(-R), ceilY = y(R), LV = [0.62, 0.78, 0.84, 0.7, 0.58, 0.66, 0.52, 0.47, 0.55, 0.42, 0.36, 0.4, 0.3, 0.24, 0.18, 0.12];
+  for (let j = 0; j < 16; j++) {
+    const hz = 40 * Math.pow(400, j / 15), col = Math.log2(hz / 31.25), cx = x(0) + col * colW, h = LV[j] * (floorY - ceilY);
+    b += '<rect x="' + f(cx - 7) + '" y="' + f(floorY - h) + '" width="14" height="' + f(h) + '" rx="3" fill="url(#sp)"/>';
+  }
+  b = '<linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E879F9" stop-opacity="' + (theme === 'dark' ? '.20' : '.16') + '"/><stop offset="1" stop-color="#38BDF8" stop-opacity="' + (theme === 'dark' ? '.10' : '.07') + '"/></linearGradient>' + b;
   for (const v of [12, 6, 0, -6, -12]) b += '<line x1="0" x2="' + W + '" y1="' + f(y(v)) + '" y2="' + f(y(v)) + '" stroke="' + (v ? c.line : c.dim) + '" stroke-opacity="' + (v ? 1 : 0.35) + '"/>';
   for (let i = 0; i < 10; i++) b += '<rect x="' + f(x(i) - 1.5) + '" y="' + (pad + 8) + '" width="3" height="' + (trackH - 16) + '" rx="1.5" fill="' + c.track + '"/>';
   let d = 'M' + f(x(0)) + ' ' + f(y(g[0]));
@@ -1069,6 +1186,7 @@ class Component extends DCLogic {
     const s = this.state;
     const menu = this.get('menu', 'menu', 'none');
     const fx = this.get('effects', 'effects', 'none');
+    const ssId = this.get('ss', 'subpreset', 'default');
     const size = this.get('size', 'size', 'fit');
     const full = !!this.get('full', 'full', false);
     const drawer = !!this.get('drawer', 'drawer', false);
@@ -1244,11 +1362,13 @@ class Component extends DCLogic {
         : [['Length', '44:12'], ['Size', '1.9 GB']]).map(([k, v]) => ({ k, v })),
       tkFile: music !== 'none' ? '[Album title]/04. [Paper Moons].flac' : '[Show title]/[Show.title].S01E04.1080p.mkv',
       // Effects panel (EffectsPanel.qml): sound = equalizer, picture = brightness, contrast, saturation, gamma, hue
-      showFx: fx !== 'none' && !full, fxSound: fx === 'sound', fxPicture: fx === 'picture',
+      showFx: fx !== 'none' && !full, fxSound: fx === 'sound', fxPicture: fx === 'picture', fxSubs: fx === 'subs', notFxSubs: fx !== 'subs',
+      ...subStyleVals(c, theme, ssId, (id) => this.setState({ ss: id }), subPx),
+      openSubStyle: () => this.setState({ effects: 'subs', menu: 'none' }),
       fxTile: theme === 'dark' ? '#1E232D' : '#EDEFF4',
       // one page at a time: Equalizer… in the Audio menu (Ctrl+E), Adjust picture… in the Picture quality menu
-      fxTitle: fx === 'picture' ? 'Adjust picture' : 'Sound effects',
-      fxIcon: fx === 'picture' ? 'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4' : 'M9 18V6l10-2v12M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M19 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+      fxTitle: fx === 'picture' ? 'Adjust picture' : fx === 'subs' ? 'Subtitle style' : 'Sound effects',
+      fxIcon: fx === 'subs' ? 'M4 7V5h16v2M12 5v14M9 19h6' : fx === 'picture' ? 'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4' : 'M9 18V6l10-2v12M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M19 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
       eqSrc: eqSvg([5, 4, 2, 0, -1, 0, 1, 3, 4, 5], c, theme),
       eqChips: ['Flat', 'Bass boost', 'Treble boost', 'Vocal', 'Speech', 'Rock', 'Pop', 'Jazz', 'Classical', 'Electronic', 'Hip-hop', 'Acoustic']
         .map((name) => ({ name, bg: 'transparent', border: c.line, ink: c.text, weight: 400 })),
@@ -1270,7 +1390,9 @@ class Component extends DCLogic {
         const no = i + 1, cur = no === epCur, played = no < epCur, RAMP = ['#8B5CFF', '#5B8CFF', '#22D3EE', '#3DDC84', '#F472B6'];
         const vid = music === 'none';   // an episode: SxxEyy under the show, its number on the tile with the watch progress
         return { title: vid ? 'S01E' + String(no).padStart(2, '0') : '[' + title + ']', artist: vid ? '[Show title] (2026)' : '[' + artist + ']', cur,
-          label: vid ? String(no) : '', watchBar: vid && cur, watchPct: 38,
+          label: vid && !(vid && no <= epCur) ? String(no) : '', watchBar: vid && cur, watchPct: 38,
+          // a still of the episode (frames.py): the first good frame the player grabbed, or one from the whole file on disk
+          still: vid && no <= epCur, stillSrc: vid && no <= epCur ? stillSvg(i) : '', no, artW: vid ? 82 : 46,
           art: 'linear-gradient(160deg, ' + RAMP[i % 5] + ', ' + RAMP[(i + 2) % 5] + ')',
           bg: cur ? (theme === 'dark' ? 'rgba(139,147,255,.14)' : 'rgba(79,91,213,.10)') : 'transparent',
           ink: cur ? c.accent : c.text, weight: cur ? 700 : 600,
@@ -1343,8 +1465,6 @@ class Component extends DCLogic {
       subIconInk: s.sub === 'off' ? k.dim : k.accent,
       showSub: s.sub !== 'off' && !casting && !musicOn && !(series && this.get('upNext', 'upnext', false)),
       subText: subTexts[s.sub] || '',
-      subPx, subBg: s.subBox ? 'rgba(0,0,0,.62)' : 'transparent',
-      subBox: s.subBox,
       subDelayLabel: sign(s.subDelay, 's', 1),
       audDelayLabel: sign(s.audDelay, 's', 1),
       volLabel: s.vol + '%',
@@ -1420,7 +1540,6 @@ class Component extends DCLogic {
       resetVol: () => this.setState({ vol: 100, muted: false }),
       openEq: () => this.setState({ effects: 'sound', menu: 'none' }),
       openAdjust: () => this.setState({ effects: 'picture', menu: 'none' }),
-      toggleSubBox: () => this.setState({ subBox: !s.subBox }),
       toggleBoost: () => this.setState({ boost: !s.boost }),
       toggleShare: () => this.setState({ share: !s.share })
     };

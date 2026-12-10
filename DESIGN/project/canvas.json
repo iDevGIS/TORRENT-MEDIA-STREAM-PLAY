@@ -453,7 +453,7 @@
   "PlayerEffectsDark.dc.html": {
    "h": 800,
    "is_interactive": true,
-   "title": "02q Sound effects · Equalizer… in the Audio menu (Ctrl+E): 10 bands and presets · dark",
+   "title": "02q Sound effects · Equalizer… in the Audio menu (Ctrl+E): 10 bands and presets, the live spectrum faintly behind · dark",
    "w": 1280,
    "x": 29960,
    "y": 1200
@@ -461,7 +461,7 @@
   "PlayerEpisodes.dc.html": {
    "h": 800,
    "is_interactive": true,
-   "title": "02j Episodes · a series' episodes on the right of the player, like an album's tracks (a pop-up in fullscreen)",
+   "title": "02j Episodes · a series' episodes on the right of the player, like an album's tracks (a pop-up in fullscreen) · a still of each episode watched or on disk",
    "w": 1280,
    "x": 16320,
    "y": 0
@@ -577,6 +577,22 @@
    "w": 1280,
    "x": 23120,
    "y": 1200
+  },
+  "PlayerSubStyle.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02s Subtitle style · from the Subtitles menu: presets (six built in + your own), font, size, colour, outline, shadow or box behind, height · the sample on the video changes as you go",
+   "w": 1280,
+   "x": 29960,
+   "y": 2400
+  },
+  "PlayerSubStyleDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "02s Subtitle style · your own preset (box, raised) · dark",
+   "w": 1280,
+   "x": 29960,
+   "y": 3600
   },
   "PlayerSubs.dc.html": {
    "h": 800,
@@ -993,6 +1009,14 @@
    "size": "m",
    "fill": "blue",
    "text": "08 Go live (TMSP Deck Live room): the PC hosts, phones watch together\n\n• Sidebar → Go live. Pick a video from this PC (or camera only), name the room, choose who can watch\n• One clock for the room: play / pause / seek here and every phone follows (WebRTC, ~0.4 s)\n• Stage = 4 seats with camera and voice, straight to this PC (you are seat 1). Everyone else watches through the broadcast relay: the PC sends once (about 6 Mb/s) whatever the audience size\n• Raised hands come to the host: Bring up takes a free seat; a full stage asks you to move someone down first\n• The film is lowered while someone on stage talks · chat and hearts are not kept after the room\n• Mobile side: TMSP Deck canvas 06a / 06b (audience, on stage)"
+  },
+  "substyle": {
+   "fill": "green",
+   "size": "m",
+   "text": "Subtitle style (1.24.0)\n\n• Subtitles menu ▸ Subtitle style… opens it in the Effects slot on the right; the subtitle on the video changes with every move\n• Presets: Default, Large, Yellow, Box, Soft shadow, Cinema, then your own (Save as preset…, × to delete, 24 at most)\n• Font, size (50–250 %), colour + Bold, outline (not with a box), behind the text: nothing / shadow / box with its colour and opacity, height on the picture\n• Also restyle styled subtitles = force the look on .ass too\n• The phone (TMSP Deck) keeps the same style and draws it the same way; the PC burns it in the same way when it re-encodes",
+   "w": 460,
+   "x": 31320,
+   "y": 2400
   }
  },
  "order": [
@@ -1069,6 +1093,8 @@
   "PlayerMusicDark.dc.html",
   "PlayerEffects.dc.html",
   "PlayerEffectsDark.dc.html",
+  "PlayerSubStyle.dc.html",
+  "PlayerSubStyleDark.dc.html",
   "PlayerPip.dc.html",
   "PeersList.dc.html",
   "Peers.dc.html",

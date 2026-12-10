@@ -20,7 +20,9 @@ SCREENS = [
     ("Pcs", "pcs", "viewer", "03f Your PCs · paired with several PCs, watch one at a time: switch, pair another, forget"),
     ("Player", "player", "viewer", "04a Player · watch while the PC downloads"),
     ("Quality", "quality", "viewer", "04b Quality (ABR) and route"),
-    ("Episodes", "episodes", "viewer", "04c Player · a series: every episode under the picture, like an album's tracks"),
+    ("Episodes", "episodes", "viewer", "04c Player · a series: every episode under the picture, like an album's tracks, with a still of each one watched"),
+    ("Tracks", "tracks", "viewer", "04d Sound & subtitles · CC on the picture: the video's sound tracks and subtitles, subtitle files, Subtitle style"),
+    ("SubStyle", "substyle", "viewer", "04e Subtitle style · the same style as the PC: presets and your own, font, size, colour, outline, shadow or box, height"),
     ("Remote", "remote", "remote", "05a Remote · Online card, stop/start, every video"),
     ("Peers", "peers", "remote", "05b Remote · one video's peers, live"),
     ("Limits", "limits", "remote", "05c Remote · speed limits on the PC"),
@@ -68,7 +70,7 @@ W, H, GAP = 390, 844, 90
 ROW_D = H + 360
 boards, order = {}, []
 for i, (name, screen, role, title) in enumerate(SCREENS):
-    x = i * (W + GAP) + (80 if i >= 6 else 0) + (80 if i >= 8 else 0) + (80 if i >= 11 else 0) + (80 if i >= 13 else 0) + (80 if i >= 19 else 0)
+    x = i * (W + GAP) + (80 if i >= 6 else 0) + (80 if i >= 11 else 0) + (80 if i >= 14 else 0) + (80 if i >= 16 else 0) + (80 if i >= 21 else 0)
     for theme, y, suffix in (("light", 0, ""), ("dark", ROW_D, "Dark")):
         fn = f"{name}{suffix}.dc.html"
         open(f"{OUT}/{fn}", "w", encoding="utf-8", newline="\n").write(
@@ -112,7 +114,9 @@ canvas = {
             "• 03e: tap any poster (or ⓘ on the banner) → details · Play / Resume / Watch anyway · Remote gets Stop/Start on the PC · More on your PC → another film · back\n"
             "• 03f: the PC chip (▾) on 03b or Settings ▸ Switch PC → Your PCs: pick the other PC (the chip and Settings follow, with a toast) · Pair another PC → 03a · Forget moves on to the next PC\n"
             "• 07d: Settings → Phones on this PC · All / Online / Offline · tap a phone to open its build, OS, model, connection · a Viewer sees only its own phone (07e)\n"
-            "• 04: play/pause · the quality chip → sheet (04b): Auto, the sizes, Audio, Original (the file as it is); the chip and rate follow · ⌄ back. Built: the PC transcodes only around where you watch and the phone picks each 4 s segment's size; Route comes with watching from outside the home · 04c (a series, from Continue ▸ Caminandes): the picture, head and route stay put and only the Episodes list scrolls, like an album's tracks; each row is the show's picture with the episode's number, how far this phone watched, a tick once watched\n"
+            "• 04: play/pause · the quality chip → sheet (04b): Auto, the sizes, Audio, Original (the file as it is); the chip and rate follow · ⌄ back. Built: the PC transcodes only around where you watch and the phone picks each 4 s segment's size; Route comes with watching from outside the home · 04c (a series, from Continue ▸ Caminandes): the picture, head and route stay put and only the Episodes list scrolls, like an album's tracks; each row is the show's picture with the episode's number, how far this phone watched, a tick once watched; one watched or whole on the PC shows its still (a frame the PC kept), its number in the corner\n"
+            "• 04d: CC on the picture → Sound & subtitles: pick a sound track or a subtitle (the PC starts its picture again from there; subtitle files show over the picture) · Subtitle style → 04e\n"
+            "• 04e: tap a preset: the subtitle on the picture above changes at once · your own presets have × · the same style as the PC, which draws a subtitle from the video in it when it re-encodes\n"
             "• 05a: big button stops/starts everything (amber + pulsing ring, numbers dimmed) · each video's round button · Limits → 05c, steps are tappable · a row → 05b peers\n"
             "• 06a: type and send, ♥, Raise → \"Try: host says yes\" → on stage (06b) · mic / camera toggle · Leave stage\n"
             "• 07a: System / Light / Dark switches the whole prototype · toggles flip · Language → 07b, pick one (the row shows it) · About → 07c, Check for updates\n\n"
