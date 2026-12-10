@@ -46,7 +46,8 @@ workflows:
       - name: Build the ipa
         script: flutter build ipa --release --export-options-plist=/Users/builder/export_options.plist
     artifacts:
-      - mobile/build/ios/ipa/*.ipa
+      # relative to working_directory (mobile/): the repo-root path found nothing and nothing was published
+      - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
     publishing:
       app_store_connect:
