@@ -2595,6 +2595,11 @@
         <translation>Âm thanh muộn hơn</translation>
     </message>
     <message>
+        <location filename="../qml/PlayerPage.qml" line="2039" />
+        <source>Snapshot saved to Pictures.</source>
+        <translation>Đã lưu ảnh vào thư mục Ảnh.</translation>
+    </message>
+    <message>
         <location filename="../qml/PlayerPage.qml" line="1677" />
         <source>Reset volume to 100%</source>
         <translation>Đặt lại âm lượng 100%</translation>
@@ -2726,17 +2731,12 @@
         <translation>Chỉ tải tập đang xem và tập tiếp theo. Muốn tải tập khác, hãy đánh dấu trong Chi tiết và tệp.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2038" />
-        <source>Snapshot saved to the downloads folder.</source>
-        <translation>Đã lưu ảnh vào thư mục tải xuống.</translation>
-    </message>
-    <message>
-        <location filename="../qml/PlayerPage.qml" line="2045" />
+        <location filename="../qml/PlayerPage.qml" line="2046" />
         <source>Add subtitle file</source>
         <translation>Thêm tệp phụ đề</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2046" />
+        <location filename="../qml/PlayerPage.qml" line="2047" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>Phụ đề (*.srt *.vtt *.ass *.ssa)</translation>
     </message>

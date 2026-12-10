@@ -2595,6 +2595,11 @@
         <translation>Audio later</translation>
     </message>
     <message>
+        <location filename="../qml/PlayerPage.qml" line="2039" />
+        <source>Snapshot saved to Pictures.</source>
+        <translation>Snapshot saved to Pictures.</translation>
+    </message>
+    <message>
         <location filename="../qml/PlayerPage.qml" line="1677" />
         <source>Reset volume to 100%</source>
         <translation>Reset volume to 100%</translation>
@@ -2726,17 +2731,12 @@
         <translation>Only the episode you watch and the next one download. Tick others in Details and files to get them too.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2038" />
-        <source>Snapshot saved to the downloads folder.</source>
-        <translation>Snapshot saved to the downloads folder.</translation>
-    </message>
-    <message>
-        <location filename="../qml/PlayerPage.qml" line="2045" />
+        <location filename="../qml/PlayerPage.qml" line="2046" />
         <source>Add subtitle file</source>
         <translation>Add subtitle file</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2046" />
+        <location filename="../qml/PlayerPage.qml" line="2047" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>Subtitles (*.srt *.vtt *.ass *.ssa)</translation>
     </message>

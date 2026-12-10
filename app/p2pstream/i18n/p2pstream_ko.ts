@@ -2595,6 +2595,11 @@
         <translation>오디오 늦추기</translation>
     </message>
     <message>
+        <location filename="../qml/PlayerPage.qml" line="2039" />
+        <source>Snapshot saved to Pictures.</source>
+        <translation>스냅샷을 사진 폴더에 저장했습니다.</translation>
+    </message>
+    <message>
         <location filename="../qml/PlayerPage.qml" line="1677" />
         <source>Reset volume to 100%</source>
         <translation>볼륨 100%로 재설정</translation>
@@ -2726,17 +2731,12 @@
         <translation>보고 있는 화와 다음 화만 다운로드합니다. 다른 화도 받으려면 '세부 정보 및 파일'에서 체크하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2038" />
-        <source>Snapshot saved to the downloads folder.</source>
-        <translation>스냅샷을 다운로드 폴더에 저장했습니다.</translation>
-    </message>
-    <message>
-        <location filename="../qml/PlayerPage.qml" line="2045" />
+        <location filename="../qml/PlayerPage.qml" line="2046" />
         <source>Add subtitle file</source>
         <translation>자막 파일 추가</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2046" />
+        <location filename="../qml/PlayerPage.qml" line="2047" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>자막 (*.srt *.vtt *.ass *.ssa)</translation>
     </message>

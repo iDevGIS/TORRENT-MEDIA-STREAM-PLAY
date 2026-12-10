@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 96 passed
+python -m pytest -q              # must print 97 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
@@ -319,6 +319,9 @@ python tools/version.py --set 1.26.0   # a new version: writes it for Windows, A
   with Effects (`openEffects("subs")`). The phone keeps the same shape (`mobile/lib/core/sub_style.dart`), draws
   subtitles itself (`SubtitleOverlay`; media_kit's view is off) and sends its style with `play`, so a subtitle the
   PC burns in (`hls.sub_options`) looks the same. QML: `top`/`bottom` are Item's own (FINAL) properties.
+- **Snapshots** (Shift+S, `snapshots.py`, `Backend.snapshotPath`, `tests/test_snapshots.py`): `Pictures/P2P Stream Play`
+  (a profile: `<profile>/Pictures`), named `<title> 00-12-34.png` (an episode by its `videoTitle`, the video position,
+  " (2)" on a clash); mpv's `screenshot-to-file` with subtitles. Never into the downloads folder (PRIVACY says so).
 - **Picture in picture** (`Main.enterPip` / `leavePip`, `PlayerPage.pip`): the same window turns frameless and on
   top (a second window would need a second GL context for mpv). **Hide the window while its flags change**, or
   Windows draws its title bar over the page when it comes back; set the geometry back **before** the 960×620

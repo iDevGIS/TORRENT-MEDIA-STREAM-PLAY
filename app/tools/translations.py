@@ -155,7 +155,7 @@ T = {
     "Audio later": ("เสียงช้าลง", "音声を遅らせる", "오디오 늦추기", "音频延后", "Âm thanh muộn hơn", "Audio lebih lambat"),
     "Reset volume to 100%": ("รีเซ็ตเสียงเป็น 100%", "音量を 100% に戻す", "볼륨 100%로 재설정", "音量重置为 100%", "Đặt lại âm lượng 100%", "Atur ulang volume ke 100%"),
     "Take a snapshot": ("ถ่ายภาพหน้าจอ", "スナップショットを撮る", "스냅샷 찍기", "截图", "Chụp ảnh màn hình", "Ambil cuplikan"),
-    "Snapshot saved to the downloads folder.": ("บันทึกภาพไว้ในโฟลเดอร์ดาวน์โหลดแล้ว", "スナップショットをダウンロードフォルダーに保存しました。", "스냅샷을 다운로드 폴더에 저장했습니다.", "截图已保存到下载文件夹。", "Đã lưu ảnh vào thư mục tải xuống.", "Cuplikan disimpan di folder unduhan."),
+    "Snapshot saved to Pictures.": ("บันทึกภาพไว้ในโฟลเดอร์รูปภาพแล้ว", "スナップショットをピクチャフォルダーに保存しました。", "스냅샷을 사진 폴더에 저장했습니다.", "截图已保存到“图片”文件夹。", "Đã lưu ảnh vào thư mục Ảnh.", "Cuplikan disimpan di folder Gambar."),
     "The sound output didn’t start, so the sound now plays through %1.": ("อุปกรณ์เสียงที่เลือกเปิดไม่ขึ้น เลยย้ายเสียงไปเล่นที่ %1", "選んだ音声出力を開始できなかったため、%1 で再生しています。", "선택한 오디오 출력을 시작하지 못해 %1(으)로 재생합니다.", "所选音频输出无法启动，声音已改由 %1 播放。", "Không khởi động được đầu ra âm thanh đã chọn, nên âm thanh giờ phát qua %1.", "Output suara yang dipilih tidak bisa dimulai, jadi suara kini diputar lewat %1."),
     "Add subtitle file": ("เพิ่มไฟล์คำบรรยาย", "字幕ファイルを追加", "자막 파일 추가", "添加字幕文件", "Thêm tệp phụ đề", "Tambah file subtitle"),
     "Subtitles (*.srt *.vtt *.ass *.ssa)": ("คำบรรยาย (*.srt *.vtt *.ass *.ssa)", "字幕 (*.srt *.vtt *.ass *.ssa)", "자막 (*.srt *.vtt *.ass *.ssa)", "字幕 (*.srt *.vtt *.ass *.ssa)", "Phụ đề (*.srt *.vtt *.ass *.ssa)", "Subtitle (*.srt *.vtt *.ass *.ssa)"),

@@ -2595,6 +2595,11 @@
         <translation>Audio lebih lambat</translation>
     </message>
     <message>
+        <location filename="../qml/PlayerPage.qml" line="2039" />
+        <source>Snapshot saved to Pictures.</source>
+        <translation>Cuplikan disimpan di folder Gambar.</translation>
+    </message>
+    <message>
         <location filename="../qml/PlayerPage.qml" line="1677" />
         <source>Reset volume to 100%</source>
         <translation>Atur ulang volume ke 100%</translation>
@@ -2726,17 +2731,12 @@
         <translation>Hanya episode yang ditonton dan berikutnya yang diunduh. Centang yang lain di Detail dan file untuk mengunduhnya juga.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2038" />
-        <source>Snapshot saved to the downloads folder.</source>
-        <translation>Cuplikan disimpan di folder unduhan.</translation>
-    </message>
-    <message>
-        <location filename="../qml/PlayerPage.qml" line="2045" />
+        <location filename="../qml/PlayerPage.qml" line="2046" />
         <source>Add subtitle file</source>
         <translation>Tambah file subtitle</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2046" />
+        <location filename="../qml/PlayerPage.qml" line="2047" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>Subtitle (*.srt *.vtt *.ass *.ssa)</translation>
     </message>

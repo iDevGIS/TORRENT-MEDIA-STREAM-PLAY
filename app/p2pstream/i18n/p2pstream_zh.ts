@@ -2595,6 +2595,11 @@
         <translation>音频延后</translation>
     </message>
     <message>
+        <location filename="../qml/PlayerPage.qml" line="2039" />
+        <source>Snapshot saved to Pictures.</source>
+        <translation>截图已保存到“图片”文件夹。</translation>
+    </message>
+    <message>
         <location filename="../qml/PlayerPage.qml" line="1677" />
         <source>Reset volume to 100%</source>
         <translation>音量重置为 100%</translation>
@@ -2726,17 +2731,12 @@
         <translation>只下载正在看的这一集和下一集。想要其他集，请在“详情和文件”中勾选。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2038" />
-        <source>Snapshot saved to the downloads folder.</source>
-        <translation>截图已保存到下载文件夹。</translation>
-    </message>
-    <message>
-        <location filename="../qml/PlayerPage.qml" line="2045" />
+        <location filename="../qml/PlayerPage.qml" line="2046" />
         <source>Add subtitle file</source>
         <translation>添加字幕文件</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2046" />
+        <location filename="../qml/PlayerPage.qml" line="2047" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>字幕 (*.srt *.vtt *.ass *.ssa)</translation>
     </message>

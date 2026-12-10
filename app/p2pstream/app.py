@@ -15,7 +15,7 @@ from PySide6.QtQuick import QQuickWindow, QSGRendererInterface  # noqa: E402
 from PySide6.QtQuickControls2 import QQuickStyle  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from . import APP_NAME, DISPLAY_NAME, ORG_NAME, TAGLINE, __version__, geo  # noqa: E402
+from . import APP_NAME, DISPLAY_NAME, ORG_NAME, TAGLINE, __version__, geo, snapshots  # noqa: E402
 from .backend import Backend  # noqa: E402
 from .caster import Caster  # noqa: E402
 from .deckbridge import DeckBridge  # noqa: E402
@@ -119,6 +119,10 @@ def main(argv: list[str] | None = None) -> int:
         os.makedirs(mpvitem.SHADER_CACHE, exist_ok=True)
     except OSError:
         mpvitem.SHADER_CACHE = ""
+    # Shift+S snapshots: Pictures/P2P Stream Play (a profile keeps its own)
+    snapshots.DIR = (os.path.join(profile, "Pictures") if profile else
+                     os.path.join(QStandardPaths.writableLocation(QStandardPaths.PicturesLocation)
+                                  or os.path.expanduser("~"), APP_NAME))
     if not profile and migrated:
         logging.getLogger("p2pstream").info("migrated from %s: %s", OLD_NAME, "; ".join(migrated))
 

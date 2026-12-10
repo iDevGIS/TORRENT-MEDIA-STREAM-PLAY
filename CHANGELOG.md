@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **Snapshots go to Pictures.** Take a snapshot (Shift+S) now saves to `Pictures\P2P Stream Play`, not among the
+  downloaded videos, and names the picture after the video and the moment in it (`Sintel 00-12-34.png`, an episode
+  by its SxxEyy title) instead of `snapshot-<UTC time>.png`.
+
 ## [1.26.0] - 2026-12-10
 
 ### Added

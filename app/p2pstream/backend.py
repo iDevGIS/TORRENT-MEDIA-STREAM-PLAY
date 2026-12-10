@@ -5,15 +5,18 @@ Backend: the one QObject the QML talks to. Wraps the engine Library, keeps UI st
 from __future__ import annotations
 
 import json
+import logging
 import os
 
 from PySide6.QtCore import (Property, QObject, QSettings, Qt, QTimer, QUrl, Signal, Slot)
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 
-from . import __version__, audio, geo, subtitles, video
+from . import __version__, audio, geo, snapshots, subtitles, video
 from .engine import Library, SourceError
 from .names import pretty_title
 from .mpvitem import upscalers_available
+
+log = logging.getLogger("p2pstream")
 
 LANGUAGES = [
     {"code": "th", "name": "ไทย", "short": "TH"},
@@ -406,6 +409,15 @@ class Backend(QObject):
     @Property(str, notify=settingsChanged)
     def downloadDir(self):
         return os.path.normpath(self.lib.download_dir)
+
+    @Slot(str, float, result=str)
+    def snapshotPath(self, title, seconds):
+        """Where the player saves a snapshot (Shift+S): Pictures/P2P Stream Play/<title> 00-12-34.png."""
+        try:
+            return snapshots.file_path(title, seconds)
+        except OSError as e:
+            log.warning("snapshot folder: %s", e)
+            return ""
 
     # -- storage: drive, folder and space limit ---------------------------------------
     @Slot(result="QVariantList")

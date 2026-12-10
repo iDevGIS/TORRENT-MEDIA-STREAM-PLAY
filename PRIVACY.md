@@ -24,7 +24,8 @@ It does not report crashes or count usage. From version 1.4.0 it checks GitHub f
 | Updates | `…\P2P Stream Play\updates\` and `…\P2P Stream Play\update-setup.log` | The Setup file of a new version while it downloads and until it is installed (deleted at the next start), and the log Setup wrote during the last update (file paths and what it installed) |
 | Phones (TMSP Deck) | `…\P2P Stream Play\deck\phones.json` | Only once you pair a phone: an id for this PC and its home, and for each paired phone its name, model, system, TMSP Deck version, role (Viewer or Remote), when it was paired and last seen, its key (encrypted for your Windows account) and how far it watched each video. Unpairing a phone deletes its row |
 | Shader cache | `%LOCALAPPDATA%\P2P Stream Play\P2P Stream Play\cache\shaders\` | Graphics shaders the video player compiled for your graphics card, so the next video starts sooner. Nothing about your videos. Safe to delete |
-| Videos | `Videos\P2P Stream Play\` by default, or the folder you choose | The downloaded files, and any snapshots you take (`snapshot-<time>.png`) |
+| Videos | `Videos\P2P Stream Play\` by default, or the folder you choose | The downloaded files |
+| Snapshots | `Pictures\P2P Stream Play\` | Pictures you take in the player (Shift+S), named after the video and the moment in it (`<title> 00-12-34.png`). Only when you take one |
 | Installed app (Setup only) | `%LOCALAPPDATA%\Programs\TORRENT-MEDIA-STREAM-PLAY\` (or `Program Files` when installed for all users), a Start menu shortcut, and, if you keep that option, registry keys under `HKEY_CURRENT_USER\Software\Classes` that open `.torrent` files and magnet links with the app | The app itself. Uninstalling removes these, and only these |
 
 macOS is coming soon. On macOS the same files will be in the standard Application Support folder and preferences.

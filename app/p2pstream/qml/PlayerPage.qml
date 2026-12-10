@@ -2032,10 +2032,11 @@ Item {
         }
     }
 
+    // Pictures/P2P Stream Play/<what is playing> 00-12-34.png (snapshots.py): an episode by its SxxEyy title
     function snapshot() {
-        const name = "snapshot-" + new Date().toISOString().replace(/[:.]/g, "-") + ".png"
-        const path = backend.downloadDir + "/" + name
-        if (video.screenshot(path)) toastSnap.text = qsTr("Snapshot saved to the downloads folder.")
+        const show = cur.title || cur.name || ""
+        const path = backend.snapshotPath(series && !album ? (cur.videoTitle || show) : show, video.position)
+        if (path && video.screenshot(path)) toastSnap.text = qsTr("Snapshot saved to Pictures.")
     }
     property alias toastSnapText: toastSnap.text
     Text { id: toastSnap; visible: false; onTextChanged: if (text) { backend.toast("info", text); text = "" } }
