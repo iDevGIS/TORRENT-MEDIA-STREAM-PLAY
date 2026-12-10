@@ -34,7 +34,10 @@ a source, so the more people watch a video, the faster it reaches the next perso
   Pick the soundtrack (a dub) and subtitles on the phone too, at any quality.
 - **VLC-style player**, built on libmpv:
   - subtitles (found in the torrent or added from `.srt`) and audio tracks, each with its own delay
-  - subtitle style: font, size, colour, outline, a shadow or a box, height, with presets and your own
+  - **subtitle style** (Subtitles ▸ Subtitle style…): font, size, colour and bold, an outline, a soft shadow or a box
+    behind the text with its own colour and opacity, and how high on the picture they sit. Six ready-made looks
+    (Default, Large, Yellow, Box, Soft shadow, Cinema), and **Save as preset** keeps your own. It can restyle anime and
+    karaoke subtitles (.ass) that bring their own look too. The phone uses the same style
   - volume boost up to 200 %, playback speed, screenshots, fullscreen
   - resume where you stopped
   - **series and courses**: a torrent with several videos becomes a list of episodes in order, with a next-episode
@@ -45,8 +48,12 @@ a source, so the more people watch a video, the faster it reaches the next perso
     (FLAC 24/96, MP3 320k), length and size
   - Windows media controls: what's playing shows in the media flyout and on the lock screen, and the media keys
     play, pause and skip
-  - a ten-band equalizer with presets (<kbd>Ctrl</kbd>+<kbd>E</kbd>, in the Audio menu), and brightness, contrast,
-    saturation, gamma and hue for the picture (in the Picture quality menu)
+  - **sound effects** (Audio ▸ Equalizer…, <kbd>Ctrl</kbd>+<kbd>E</kbd>): a ten-band equalizer from 31 Hz to 16 kHz
+    with twelve presets (Bass boost, Treble boost, Vocal, Speech, Rock, Jazz, Classical…). Drag a band and you hear it
+    at once, with no gap in the sound; the whole sound is turned down by the biggest boost, so it never clips. The live
+    spectrum of what is playing shows faintly behind the bands, so you can see what you are boosting
+  - **picture effects** (Picture quality ▸ Adjust picture…): brightness, contrast, saturation, gamma and hue, each
+    with its own reset, shown on the video as you drag. Both effects are kept for every video
   - **picture in picture** (<kbd>Ctrl</kbd>+<kbd>P</kbd>): a small always-on-top window in the corner
   - picture modes: Sharp upscaling and Smooth motion
   - **picture size** (<kbd>Z</kbd>): fit, fill, stretch, 1:1, or **crop black bars**: it finds the bars burned into the
@@ -99,7 +106,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/stream.jpg" alt="Stream while downloading"><br><b>Stream while downloading.</b> Playing at 4 % downloaded. The panel shows the speed, the peers and the file pieces (the piece the player needs next is rushed, in orange), and switches to pause this download or sharing, or to set speed limits, without leaving the video.</td>
-<td width="50%" valign="top"><img src="docs/screenshots/subs.jpg" alt="Subtitles"><br><b>Subtitles.</b> Found in the torrent, or added from your own <code>.srt</code>. Change the size, and show them earlier or later.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/substyle.jpg" alt="Subtitles and their style"><br><b>Subtitles and their style.</b> Found in the torrent, or added from your own <code>.srt</code>, shown earlier or later as you need. Subtitle style sets the font, size, colour, an outline, a shadow or a box behind, and the height on the picture, with six ready-made looks and your own presets. The subtitle on the video follows every change, and the phone uses the same style.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/picture.jpg" alt="Picture modes"><br><b>Picture modes.</b> Picture size (<kbd>Z</kbd>): fit, fill, stretch, 1:1, or crop the black bars burned into a film. Sharp upscaling, <b>HDR output</b> (<kbd>H</kbd>) with RTX Video Super Resolution and RTX Video HDR on NVIDIA RTX cards, and Smooth motion, which matches the video to your screen's refresh rate.</td>
@@ -108,6 +115,10 @@ a source, so the more people watch a video, the faster it reaches the next perso
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/details.png" alt="Details and files"><br><b>Details and files.</b> Size, speed, peers, how much you shared, and the files in the torrent. Untick the ones you don't need.</td>
 <td width="50%" valign="top"><img src="docs/screenshots/limits.png" alt="Speed limits"><br><b>Speed limits.</b> Separate download and upload limits, or don’t upload at all. Computers on the same LAN are never limited.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/equalizer.jpg" alt="Sound effects"><br><b>Sound effects.</b> A ten-band equalizer with presets (<kbd>Ctrl</kbd>+<kbd>E</kbd>). Changes are heard as you drag, with no gap, and nothing clips. Behind the bands, faintly, the live spectrum of what is playing.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/adjust.jpg" alt="Adjust picture"><br><b>Adjust picture.</b> Brightness, contrast, saturation, gamma and hue, in the Picture quality menu. The video changes as you drag; double-click a slider to set it back.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/sound.jpg" alt="Sound panel"><br><b>Sound panel.</b> The audio system of the playing track (Dolby Digital Plus, Atmos, DTS:X, AAC…), its channels and rate, a speaker scope with a beam per channel, and a live ribbon of the left and right sides.</td>
