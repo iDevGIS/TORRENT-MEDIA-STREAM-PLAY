@@ -375,6 +375,53 @@ class LibraryHost(DeckHost):
             out[d] = row
         return out
 
+    def live_source(self, lid: str, episode: int = -1) -> tuple[str, str, object]:
+        """A video for the live room (deck/live.py), on a worker thread: (localhost URL, title, cleanup).
+        The room reads it from the Streamer's own server, so pieces are rushed for it as for the player. A paused
+        video is resumed for the room and paused again when it ends, as for a phone (unless Pause all / full)."""
+        def start():
+            lesson = self.lib.lessons.get(lid)
+            h = self.lib.handles.get(lid)
+            if lesson is None or h is None or not h.is_valid():
+                raise Refused("not_found")
+            repause = False
+            if lesson.paused and not self.lib.all_paused and lid not in self.lib.full_paused:
+                self.lib.set_paused(lid, False)
+                repause = True
+            st = Streamer(h, lesson.save_path, host="127.0.0.1", file_index=episode if episode >= 0 else lesson.episode)
+            return lesson, st, repause
+
+        lesson, st, repause = self.gui(start)
+
+        def cleanup():
+            st.stop()
+            if repause:
+                def back():
+                    if lid in self.lib.lessons and self.lib.streaming_id != lid and \
+                            not any(o.lid == lid for o in self._streams.values()):
+                        self.lib.set_paused(lid, True)
+                self.gui(back)
+
+        try:
+            until = time.monotonic() + READY_WAIT
+            while not st.ready:
+                if st.has_metadata():
+                    st.setup()
+                    self.gui(lambda: self.lib.note_priorities(lid, st.priorities))
+                    break
+                if time.monotonic() > until or st.stopped:
+                    raise Refused("not_ready")
+                time.sleep(0.25)
+            while not st.head_ready():
+                if time.monotonic() > until or st.stopped:
+                    raise Refused("not_ready")
+                time.sleep(0.25)
+            url = st.url or st.serve()
+            return url, pretty_title(getattr(st, "name", "") or lesson.name), cleanup
+        except BaseException:
+            cleanup()
+            raise
+
     def phone_gone(self, device: str) -> None:
         self._stop(device)
 

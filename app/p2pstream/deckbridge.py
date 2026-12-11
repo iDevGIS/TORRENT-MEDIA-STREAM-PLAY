@@ -14,6 +14,7 @@ import hashlib
 import logging
 import os
 import tempfile
+import threading
 import time
 
 from PySide6.QtCore import Property, QObject, Qt, QThread, QTimer, Signal, Slot
@@ -61,6 +62,9 @@ class DeckBridge(QObject):
     pairingChanged = Signal()
     paired = Signal(str)                 # a phone just paired (its id): the dialog closes and says so
     nameChanged = Signal()
+    liveChanged = Signal()
+    liveEnded = Signal("QVariantMap")    # the end screen's numbers
+    liveFailed = Signal(str)             # the room could not open: not_found / not_ready / failed
 
     def __init__(self, library, data_dir: str, parent=None):
         super().__init__(parent)
@@ -88,6 +92,14 @@ class DeckBridge(QObject):
         self._timer.setInterval(1000)
         self._timer.timeout.connect(self._tick)
         self._timer.start()
+        self._live_dirty = False
+        self._live_starting = False
+        self._live_last: dict = {"on": False}
+        self._live_timer = QTimer(self)   # the room changes on the server thread: QML redraws from here
+        self._live_timer.setInterval(250)
+        self._live_timer.timeout.connect(self._live_tick)
+        self._live_timer.start()
+        self._ended = concurrent.futures.Future()
         if self.book.phones():
             self._ensure_server()
 
@@ -98,6 +110,7 @@ class DeckBridge(QObject):
         self.server = DeckServer(self.book, Info(self._shown_name(), __version__, BUILD,
                                                     {"look": clean_look(self.book.pc_look)}), self.host,
                                  on_change=self._mark_changed)
+        self.server.on_live = self._live_mark
         if not self.server.start():
             log.warning("deck: could not listen: %s", self.server.error)
             self.server = None
@@ -139,6 +152,7 @@ class DeckBridge(QObject):
 
     def stop(self) -> None:
         self._timer.stop()
+        self._live_timer.stop()
         if self.server is not None:
             self.host.stop_all()
             self.server.stop()
@@ -367,3 +381,89 @@ class DeckBridge(QObject):
         self.phonesChanged.emit()
         if not self.book.phones() and not self._pair_uri:
             self.stop_server()
+
+    # -- the live room (deck/live.py; LiveConsole.qml) ------------------------------------------------------------------
+    def _live_mark(self):            # server thread
+        self._live_dirty = True
+
+    def _live_tick(self):
+        srv = self.server
+        on = srv is not None and srv.live.on
+        if self._live_dirty or on:   # on air: the clock and the position move every tick
+            self._live_dirty = False
+            self._live_last = srv.live.summary() if srv is not None else {"on": False}
+            self.liveChanged.emit()
+        if self._ended.done():
+            summary = self._ended.result()
+            self._ended = concurrent.futures.Future()
+            if summary:
+                self.liveEnded.emit(summary)
+
+    @Property("QVariantMap", notify=liveChanged)
+    def live(self):
+        return self._live_last
+
+    @Property(bool, notify=liveChanged)
+    def liveStarting(self):
+        return self._live_starting
+
+    @Slot(str, int, str, str, "QVariantList", bool, bool)
+    def liveStart(self, lid: str, episode: int, name: str, who: str, allowed, chat: bool, hearts: bool):
+        """Opens the room on a video (the console's Go live). The video's head must be in first: that wait runs on a
+        worker thread; liveFailed says why it could not."""
+        if self._live_starting or not self._ensure_server():
+            return
+        self._live_starting = True
+        self.liveChanged.emit()
+        srv = self.server
+        allowed = [str(a) for a in (allowed or [])]
+
+        def go():
+            try:
+                url, title, cleanup = self.host.live_source(lid, episode)
+            except Exception as e:
+                code = getattr(e, "code", "failed")
+                if code == "failed":
+                    log.exception("live: open")
+                self._gui(lambda: self._live_failed(code))
+                return
+            srv.live_open(url, name=name, title=title, lid=lid, episode=episode, who=who, allowed=allowed,
+                          chat=chat, hearts=hearts, cleanup=cleanup)
+            self._gui(self._live_opened)
+
+        threading.Thread(target=go, name="live-open", daemon=True).start()
+
+    def _live_failed(self, code: str):
+        self._live_starting = False
+        self.liveChanged.emit()
+        self.liveFailed.emit(code)
+
+    def _live_opened(self):
+        self._live_starting = False
+        self._live_dirty = True
+
+    @Slot(bool)
+    def livePause(self, paused: bool):
+        if self.server is not None:
+            self.server.live.pause(paused)
+
+    @Slot(float)
+    def liveSeek(self, seconds: float):
+        if self.server is not None:
+            self.server.live.seek(seconds)
+
+    @Slot(str)
+    def liveKick(self, device: str):
+        if self.server is not None:
+            self.server.live.kick(device)
+
+    @Slot(str)
+    def liveSay(self, text: str):
+        if self.server is not None and text.strip():
+            self.server.live.say(text)
+
+    @Slot()
+    def liveEnd(self):
+        if self.server is not None:
+            fut = self._ended
+            self.server.live_close(lambda summary: fut.done() or fut.set_result(summary))
