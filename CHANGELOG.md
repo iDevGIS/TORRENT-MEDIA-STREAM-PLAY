@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **TMSP Deck Live: watch one video together.** **Go live** in the sidebar opens a live room: pick a video, name the
+  room, and choose who may watch (every paired phone, or the ones you tick), with chat and hearts on or off. Up to
+  4 phones join from their new **Live** tab and see the same second at once. Play, pause and seek on the PC move
+  everyone together. The picture is made once on this PC (on the graphics card when it can), however many watch.
+  The console shows the phones watching, with a button to move one out, and the room's chat; **End live** asks
+  first and shows the room's numbers. While the console is closed, a LIVE bar sits over every page.
+- **TMSP Deck: the Live tab** shows while your PC has a room open for this phone: join, then watch with the room's
+  chat and hearts. Needs TMSP Deck with Live on the phone.
+
 ## [1.29.1] - 2026-12-11
 
 ### Fixed

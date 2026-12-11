@@ -138,6 +138,12 @@ one-time address. It cannot be reached from other computers.
   along can't read it and keeps nothing. Covers, the spectrum and videos (including the smaller copies) go through it,
   so a phone can watch from anywhere. Without it (the switch off, or no way through), a phone outside your home gets
   only the library and, for a Remote, the controls.
+- **A live room** (**Go live**): only phones you allowed can see it and join. The PC sends each phone that joins the
+  picture and sound straight (WebRTC, encrypted with DTLS) on your network; a phone outside your home gets it peer to
+  peer as above, or through the TURN server when no direct way gets through (it can't read it and keeps nothing).
+  The room's chat and hearts go over the phones' encrypted connections, are shown on every phone in the room, and
+  are not kept anywhere after the room ends. The phones in the room see each other's names (the name each phone
+  gave when it paired).
 - Otherwise nothing goes through our servers or anyone else's: the phone and the PC talk directly on your network.
 
 **Updates** (on by default; turn off **Check for updates automatically** under **Version · Updates** in the sidebar):

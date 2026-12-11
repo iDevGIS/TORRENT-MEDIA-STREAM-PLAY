@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 113 passed
+python -m pytest -q              # must print 117 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
@@ -331,7 +331,21 @@ python tools/version.py --set 1.29.1   # a new version: writes it for Windows, A
 Phones watch the PC's videos (concept: `docs/tmsp-deck-concept.md`; design: `DESIGN/project/Phones*.dc.html`, the
 phone app `DESIGN/tmsp-deck/`). Phase 1 is built: LAN pairing, roles, the library, direct play, and HLS with ABR.
 Phase 2a is built: the relay from outside the home and the pairing link for friends. Phase 2b is built: video from
-outside over WebRTC (P2P, TURN when it must). Not yet: Live.
+outside over WebRTC (P2P, TURN when it must). Live A is built: a room for up to 4 phones straight to the PC. Not yet:
+Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs a media server: the owner's OK first).
+- **Live (`deck/live.py`, `tests/test_live.py`, `LiveConsole.qml`; phone `deck/live_rtc.dart`, `ui/live_screen.dart`,
+  design 06a/08)**: **encode once, send to all.** `Feed` (a worker thread, PyAV) reads the video from the Streamer's
+  loopback server (`LibraryHost.live_source`: head first, a paused video resumed for the room and paused again after),
+  decodes, scales to ≤ 720p (`out_size`) and encodes h264_nvenc (else libx264; GOP 2 s, 3.5 Mb/s) + Opus;
+  `Fanout` hands the same `av.Packet`s to every phone's `PacketTrack` (aiortc packs them as they are). Set H.264 as
+  the codec preference (`Fanout.add_to`) or aiortc picks VP8. **The room's clock is the wall clock**: packet times
+  never go back across pause and seek (a seek recreates the one `demux` generator and drops frames before the point;
+  a new generator per packet yielded flush packets forever, so the video never ended). A new phone asks a keyframe; a
+  lagging one skips to the next keyframe. Signaling: the PC offers (`live.join` answers the offer, the phone sends
+  `live.answer`; TURN from `p2p.ice` for phones away from home). `Room.public(device)` is in the `state` frame and the
+  `live` event (`here` = this phone has a seat; it lags the join's answer, so the phone leaves only after it was true),
+  plus `liveChat` / `liveHeart` events. Roles: every live.* is a Viewer action; `Room.may` checks who the room is for.
+  `DeckBridge.live*` slots drive the console; `P2PSTREAM_DEV_OPEN=live[:on]`. MAX_DIRECT = 4 (SEATS).
 - **From outside the home (2a, `deck/relay.py`, `tests/test_relay.py`, phone `core/link.dart openLink`,
   `test/relay_test.dart`)**: PC-WRAP-LINK's `class Relay` (as Desktop Deck's D-124) on `link.desktop-deck.com`, shared
   with Desktop Deck (เฮีย 2026-12-10), our own paths `/ws/tmsp-host` + `/ws/tmsp/<rid>` and key. The PC keeps one
@@ -465,7 +479,7 @@ outside over WebRTC (P2P, TURN when it must). Not yet: Live.
   `pcs_sheet.dart` opens from the PC chip (▾) and Settings ▸ Switch PC: pick one (`Deck.select`), Pair another PC,
   Forget (the next PC takes over). Pairing an already-paired PC replaces its token. `Deck._gen` drops a connect
   still running for the PC switched away from, and a failed pairing goes back to the current PC. Design board 03f.
-  `shell.dart` the floating tab bar (Remote only for a Remote; no Live tab until Live exists). The `phones` command gives
+  `shell.dart` the floating tab bar (Remote only for a Remote; Live only while the PC's room is open to this phone, the bar hidden in the room). The `phones` command gives
   the Phones screen (a Viewer gets its own row only); `limits` takes up -1 = don't upload. media_kit (libmpv) plays; Android needs `usesCleartextTraffic` and iOS `NSAllowsLocalNetworking` for the
   LAN HTTP. `flutter test` / `flutter analyze` must pass. `pubspec.yaml`'s version is written by `tools/version.py`.
 - **iPhone builds** (no Mac): Codemagic, `codemagic.yaml` at the repo root, workflow `ios-testflight`, started by hand.

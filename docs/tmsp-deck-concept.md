@@ -3,7 +3,7 @@
 Status: **concept agreed 2026-12-09.** Built: phase 1 (LAN pairing by QR, Viewer / Remote roles checked on the PC,
 the library and direct play, HLS with ABR, one version and build for Windows, Android and iOS) and watching from
 outside the home (2a relay + pairing links, 1.28.0; 2b peer to peer over WebRTC with TURN, 1.29.0).
-Code: `app/p2pstream/deck/` (PC), `mobile/` (phone). Not built yet: **Live**, partners.
+Code: `app/p2pstream/deck/` (PC), `mobile/` (phone). Not built yet: Live's stage (voice, camera, raised hands) and its broadcast for rooms over 4 phones, partners.
 
 > **Scope stays the same as the app's:** only content you own or are licensed to share. TMSP Deck watches,
 > controls and broadcasts the library that is already on your own PC. It has no search and no way to fetch
@@ -78,6 +78,11 @@ Rules:
 - The film's sound **ducks** when someone on stage speaks.
 - One shared transcode ladder for the whole room, never one encode per viewer.
 - Host side in Python: try ffmpeg's WHIP output (NVENC) for the broadcast and aiortc for the 4 seats (spike first).
+- **Built (Live A):** a room for up to 4 phones straight to the PC (`deck/live.py`): PyAV encodes once (h264_nvenc,
+  else libx264; Opus) and every phone's aiortc sender gets the same packets; the PC moves everyone (play, pause, seek);
+  chat and hearts. The spike: one 720p nvenc encode fed 4 phones at ~47 % of one CPU core.
+- **Not yet:** the stage (voice, camera, raised hands, ducking) and the broadcast (audience up to 30). The broadcast
+  needs a media server on the relay host and waits for the owner's OK to change the server.
 
 ## Engine partners (a cluster, later)
 

@@ -807,49 +807,396 @@
     </message>
 </context>
 <context>
-    <name>Main</name>
+    <name>LiveConsole</name>
     <message>
-        <location filename="../qml/Main.qml" line="205" />
+        <location filename="../qml/LiveConsole.qml" line="34" />
+        <source>A phone</source>
+        <translation>Một điện thoại</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="36" />
+        <source>Paused · %1%</source>
+        <translation>Đã tạm dừng · %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="37" />
+        <source>Ready</source>
+        <translation>Sẵn sàng</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="38" />
+        <source>Getting it · %1%</source>
+        <translation>Đang tải · %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="42" />
+        <source>The start of this video isn't here yet. Try again in a moment.</source>
+        <translation>Phần đầu video này chưa có. Thử lại sau giây lát.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="43" />
+        <source>This video isn't in the library any more.</source>
+        <translation>Video này không còn trong thư viện.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="44" />
+        <source>The room could not start.</source>
+        <translation>Không thể bắt đầu phòng.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="50" />
+        <location filename="../qml/LiveConsole.qml" line="233" />
+        <source>Movie night</source>
+        <translation>Đêm xem phim</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="75" />
+        <location filename="../qml/LiveConsole.qml" line="88" />
+        <source>Back</source>
+        <translation>Quay lại</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="100" />
+        <source>Live room ended</source>
+        <translation>Phòng live đã kết thúc</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="100" />
+        <location filename="../qml/LiveConsole.qml" line="344" />
+        <source>Go live</source>
+        <translation>Phát live</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="106" />
+        <source>On air %1 · %2 · Back keeps the room on air</source>
+        <translation>Đang phát %1 · %2 · Quay lại thì phòng vẫn phát</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="107" />
+        <source>%1 · %2 min</source>
+        <translation>%1 · %2 phút</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="108" />
+        <source>Watch one video together, at the same second on every phone</source>
+        <translation>Cùng xem một video, cùng một giây trên mọi điện thoại</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="113" />
+        <source>watching</source>
+        <translation>đang xem</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="113" />
+        <source>on the graphics card</source>
+        <translation>trên card đồ họa</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="113" />
+        <source>on the processor</source>
+        <translation>trên bộ xử lý</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="132" />
+        <location filename="../qml/LiveConsole.qml" line="600" />
+        <source>End live</source>
+        <translation>Kết thúc live</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="161" />
+        <source>Preview · what every phone will see</source>
+        <translation>Xem trước · mọi điện thoại sẽ thấy</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="165" />
+        <source>No video yet</source>
+        <translation>Chưa có video</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="168" />
+        <source>What to show</source>
+        <translation>Nội dung hiển thị</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="171" />
+        <source>Add a video to your library first.</source>
+        <translation>Hãy thêm video vào thư viện trước.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="227" />
+        <source>ROOM NAME</source>
+        <translation>TÊN PHÒNG</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="240" />
+        <source>WHO CAN WATCH</source>
+        <translation>AI ĐƯỢC XEM</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="245" />
+        <source>Every paired phone</source>
+        <translation>Mọi điện thoại đã ghép</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LiveConsole.qml" line="245" />
+        <source>%n phone(s) · Viewers too</source>
+        <translation><numerusform>%n điện thoại · cả Người xem</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="246" />
+        <source>Choose phones</source>
+        <translation>Chọn điện thoại</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="246" />
+        <source>Only the ones you tick</source>
+        <translation>Chỉ những máy bạn chọn</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="277" />
+        <source>No phone is paired yet.</source>
+        <translation>Chưa có điện thoại nào được ghép.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="302" />
+        <source>Chat</source>
+        <translation>Trò chuyện</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="302" />
+        <source>Shown on every phone; not kept after the room</source>
+        <translation>Hiện trên mọi điện thoại; không lưu sau khi phòng kết thúc</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="303" />
+        <source>Hearts</source>
+        <translation>Trái tim</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="303" />
+        <source>A tap sends a heart across the picture</source>
+        <translation>Chạm một lần, trái tim bay qua khung hình</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="317" />
+        <source>Up to 4 phones, straight to this PC</source>
+        <translation>Tối đa 4 điện thoại, thẳng tới PC này</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="322" />
+        <source>Each phone in the room takes about 4 Mb/s of your upload. The picture is made once on this PC, however many watch.</source>
+        <translation>Mỗi điện thoại trong phòng dùng khoảng 4 Mb/s băng thông tải lên của bạn. Hình ảnh chỉ được tạo một lần trên PC này, dù bao nhiêu người xem.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="344" />
+        <source>Getting the video ready…</source>
+        <translation>Đang chuẩn bị video…</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="364" />
+        <source>%1 · what everyone sees now</source>
+        <translation>%1 · mọi người đang thấy</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="371" />
+        <source>The video stopped: %1</source>
+        <translation>Video đã dừng: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="371" />
+        <source>The video has ended</source>
+        <translation>Video đã kết thúc</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="371" />
+        <source>Paused for everyone</source>
+        <translation>Đã tạm dừng cho mọi người</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="381" />
+        <source>Play for everyone</source>
+        <translation>Phát cho mọi người</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="381" />
+        <source>Pause for everyone</source>
+        <translation>Tạm dừng cho mọi người</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="412" />
+        <source>Watching · %1 of %2 · straight to this PC</source>
+        <translation>Đang xem · %1/%2 · thẳng tới PC này</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="440" />
+        <source>Watching</source>
+        <translation>Đang xem</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="440" />
+        <source>Connecting…</source>
+        <translation>Đang kết nối…</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="447" />
+        <source>Move %1 out of the room</source>
+        <translation>Đưa %1 ra khỏi phòng</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="458" />
+        <source>Free seat</source>
+        <translation>Chỗ trống</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="459" />
+        <source>Join from the phone's Live tab</source>
+        <translation>Tham gia từ thẻ Live trên điện thoại</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="476" />
+        <source>Chat %1</source>
+        <translation>Trò chuyện %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="490" />
+        <source>You</source>
+        <translation>Bạn</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="496" />
+        <source>Nobody has said anything yet</source>
+        <translation>Chưa ai nói gì</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="496" />
+        <source>Chat is off for this room</source>
+        <translation>Phòng này đã tắt trò chuyện</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="510" />
+        <source>Say something to the room</source>
+        <translation>Nói gì đó với phòng</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="521" />
+        <source>Send</source>
+        <translation>Gửi</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LiveConsole.qml" line="530" />
+        <source>%n heart(s) · chat isn't saved after the room ends</source>
+        <translation><numerusform>%n trái tim · trò chuyện không được lưu sau khi phòng kết thúc</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="544" />
+        <source>%1 has ended</source>
+        <translation>%1 đã kết thúc</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="545" />
+        <source>%1 stays on this PC. The phones went back to their libraries.</source>
+        <translation>%1 vẫn ở trên PC này. Các điện thoại đã quay lại thư viện của mình.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="550" />
+        <source>min on air</source>
+        <translation>phút phát</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="551" />
+        <source>watched at most</source>
+        <translation>xem cùng lúc nhiều nhất</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="551" />
+        <source>messages</source>
+        <translation>tin nhắn</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="552" />
+        <source>hearts</source>
+        <translation>trái tim</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="568" />
+        <source>Back to my videos</source>
+        <translation>Quay lại video của tôi</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="569" />
+        <source>Go live again</source>
+        <translation>Phát live lại</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="589" />
+        <source>End the live room?</source>
+        <translation>Kết thúc phòng live?</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LiveConsole.qml" line="592" />
+        <source>%n phone(s) are watching. The video stops for everyone; it stays on this PC.</source>
+        <translation><numerusform>%n điện thoại đang xem. Video sẽ dừng với mọi người; nó vẫn ở trên PC này.</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="599" />
+        <source>Keep going</source>
+        <translation>Tiếp tục</translation>
+    </message>
+</context>
+<context>
+    <name>Main</name>
+    <message numerus="yes">
+        <location filename="../qml/Main.qml" line="235" />
+        <source>%1 · %2 · %n watching</source>
+        <translation><numerusform>%1 · %2 · %n đang xem</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="238" />
+        <source>Open the room</source>
+        <translation>Mở phòng</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="244" />
         <source>Open a .torrent file</source>
         <translation>Mở tệp .torrent</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="206" />
+        <location filename="../qml/Main.qml" line="245" />
         <source>Torrent files (*.torrent)</source>
         <translation>Tệp torrent (*.torrent)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="250" />
+        <location filename="../qml/Main.qml" line="289" />
         <source>Drop to open</source>
         <translation>Thả để mở</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="269" />
+        <location filename="../qml/Main.qml" line="308" />
         <source>Link copied. Anyone with it can watch.</source>
         <translation>Đã sao chép liên kết. Ai có liên kết đều xem được.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="270" />
+        <location filename="../qml/Main.qml" line="309" />
         <source>Your videos are in the new folder.</source>
         <translation>Video đã ở thư mục mới.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="271" />
+        <location filename="../qml/Main.qml" line="310" />
         <source>The .torrent file is saved.</source>
         <translation>Đã lưu tệp .torrent.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="272" />
+        <location filename="../qml/Main.qml" line="311" />
         <source>The .torrent file couldn’t be saved.</source>
         <translation>Không lưu được tệp .torrent.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="273" />
+        <location filename="../qml/Main.qml" line="312" />
         <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
         <translation>Chưa nhận được thông tin video nên chưa có tệp .torrent để lưu.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="256" />
+        <location filename="../qml/Main.qml" line="295" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>Hỗ trợ tệp .torrent · Phát ngay khi tải xong phần đầu</translation>
     </message>
@@ -1425,7 +1772,7 @@
     <message>
         <location filename="../qml/PhonesPage.qml" line="47" />
         <location filename="../qml/PhonesPage.qml" line="94" />
-        <location filename="../qml/PhonesPage.qml" line="917" />
+        <location filename="../qml/PhonesPage.qml" line="919" />
         <source>A phone</source>
         <translation>Một điện thoại</translation>
     </message>
@@ -1539,14 +1886,14 @@
     <message>
         <location filename="../qml/PhonesPage.qml" line="189" />
         <location filename="../qml/PhonesPage.qml" line="508" />
-        <location filename="../qml/PhonesPage.qml" line="645" />
+        <location filename="../qml/PhonesPage.qml" line="647" />
         <source>Offline</source>
         <translation>Ngoại tuyến</translation>
     </message>
     <message>
         <location filename="../qml/PhonesPage.qml" line="215" />
         <location filename="../qml/PhonesPage.qml" line="252" />
-        <location filename="../qml/PhonesPage.qml" line="731" />
+        <location filename="../qml/PhonesPage.qml" line="733" />
         <source>Pair a phone</source>
         <translation>Ghép điện thoại</translation>
     </message>
@@ -1624,7 +1971,7 @@
     </message>
     <message>
         <location filename="../qml/PhonesPage.qml" line="360" />
-        <location filename="../qml/PhonesPage.qml" line="589" />
+        <location filename="../qml/PhonesPage.qml" line="591" />
         <source>ROLE</source>
         <translation>VAI TRÒ</translation>
     </message>
@@ -1709,264 +2056,264 @@
         <translation>Bây giờ</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="576" />
+        <location filename="../qml/PhonesPage.qml" line="578" />
         <source>It stays paired but this PC turns it away. It keeps its role and watch positions.</source>
         <translation>Vẫn giữ ghép đôi nhưng máy này sẽ từ chối nó. Vai trò và vị trí đang xem vẫn giữ nguyên.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="584" />
+        <location filename="../qml/PhonesPage.qml" line="586" />
         <source>Unblock</source>
         <translation>Bỏ chặn</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="585" />
+        <location filename="../qml/PhonesPage.qml" line="587" />
         <source>%1 can connect again</source>
         <translation>%1 có thể kết nối lại</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="595" />
+        <location filename="../qml/PhonesPage.qml" line="597" />
         <source>Viewer</source>
         <translation>Người xem</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="595" />
+        <location filename="../qml/PhonesPage.qml" line="597" />
         <source>Watches every video. Sees this PC, but changes nothing.</source>
         <translation>Xem mọi video. Thấy máy này nhưng không thay đổi được gì.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="596" />
+        <location filename="../qml/PhonesPage.qml" line="598" />
         <source>Remote</source>
         <translation>Điều khiển</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="596" />
+        <location filename="../qml/PhonesPage.qml" line="598" />
         <source>Also stops and starts videos and sets speed limits.</source>
         <translation>Còn dừng, chạy video và đặt giới hạn tốc độ.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="633" />
+        <location filename="../qml/PhonesPage.qml" line="635" />
         <source>A phone can never change a role, its own included. Changes reach it at once, without pairing again.</source>
         <translation>Điện thoại không bao giờ đổi được vai trò, kể cả của chính nó. Thay đổi ở đây có hiệu lực ngay, không cần ghép lại.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="645" />
+        <location filename="../qml/PhonesPage.qml" line="647" />
         <source>Disconnect now</source>
         <translation>Ngắt kết nối ngay</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="646" />
+        <location filename="../qml/PhonesPage.qml" line="648" />
         <source>%1 was disconnected · it can come back</source>
         <translation>Đã ngắt %1 · nó vẫn có thể kết nối lại</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="655" />
+        <location filename="../qml/PhonesPage.qml" line="657" />
         <source>Block</source>
         <translation>Chặn</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="661" />
+        <location filename="../qml/PhonesPage.qml" line="663" />
         <source>Turn this phone away</source>
         <translation>Từ chối điện thoại này</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="662" />
+        <location filename="../qml/PhonesPage.qml" line="664" />
         <source>For 15 minutes</source>
         <translation>Trong 15 phút</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="663" />
+        <location filename="../qml/PhonesPage.qml" line="665" />
         <source>For an hour</source>
         <translation>Trong một giờ</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="664" />
+        <location filename="../qml/PhonesPage.qml" line="666" />
         <source>For a day</source>
         <translation>Trong một ngày</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="666" />
+        <location filename="../qml/PhonesPage.qml" line="668" />
         <source>Until I unblock it</source>
         <translation>Cho đến khi tôi bỏ chặn</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="672" />
-        <location filename="../qml/PhonesPage.qml" line="1052" />
+        <location filename="../qml/PhonesPage.qml" line="674" />
+        <location filename="../qml/PhonesPage.qml" line="1054" />
         <source>Unpair</source>
         <translation>Bỏ ghép</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="732" />
+        <location filename="../qml/PhonesPage.qml" line="734" />
         <source>It can watch every video on this PC.</source>
         <translation>Nó xem được mọi video trên máy này.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="735" />
+        <location filename="../qml/PhonesPage.qml" line="737" />
         <source>Close</source>
         <translation>Đóng</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="754" />
+        <location filename="../qml/PhonesPage.qml" line="756" />
         <source>Pairing code</source>
         <translation>Mã ghép</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="762" />
+        <location filename="../qml/PhonesPage.qml" line="764" />
         <source>This PC could not open its port for phones. Close other copies of the app and try again.</source>
         <translation>Máy này không mở được cổng cho điện thoại. Hãy đóng các bản khác của ứng dụng rồi thử lại.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="773" />
+        <location filename="../qml/PhonesPage.qml" line="775" />
         <source>A new code in %1 · one phone per code</source>
         <translation>Mã mới sau %1 · mỗi mã một điện thoại</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="783" />
+        <location filename="../qml/PhonesPage.qml" line="785" />
         <source>Install TMSP Deck on the phone.</source>
         <translation>Cài TMSP Deck trên điện thoại.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="783" />
+        <location filename="../qml/PhonesPage.qml" line="785" />
         <source>Open it and tap Scan to pair.</source>
         <translation>Mở ứng dụng và chạm Scan to pair.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="784" />
+        <location filename="../qml/PhonesPage.qml" line="786" />
         <source>Point the camera at this code. The phone must be on the same Wi-Fi as this PC.</source>
         <translation>Hướng camera vào mã này. Điện thoại phải dùng cùng Wi-Fi với máy này.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="811" />
+        <location filename="../qml/PhonesPage.qml" line="813" />
         <source>No camera? Type this code on the phone</source>
         <translation>Không có camera? Nhập mã này trên điện thoại</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="833" />
+        <location filename="../qml/PhonesPage.qml" line="835" />
         <source>Not next to the PC? Send a pairing link</source>
         <translation>Không ở cạnh PC? Gửi liên kết ghép</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="837" />
-        <location filename="../qml/PhonesPage.qml" line="843" />
+        <location filename="../qml/PhonesPage.qml" line="839" />
+        <location filename="../qml/PhonesPage.qml" line="845" />
         <source>Reach from anywhere</source>
         <translation>Kết nối từ mọi nơi</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="877" />
+        <location filename="../qml/PhonesPage.qml" line="879" />
         <source>Copied</source>
         <translation>Đã sao chép</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="877" />
+        <location filename="../qml/PhonesPage.qml" line="879" />
         <source>Copy link</source>
         <translation>Sao chép liên kết</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="884" />
+        <location filename="../qml/PhonesPage.qml" line="886" />
         <source>Works once, for 5 minutes. Send it only to someone you'd let watch your videos. You allow the phone here before it joins.</source>
         <translation>Dùng một lần, trong 5 phút. Chỉ gửi cho người bạn cho phép xem video. Bạn cho phép điện thoại tại đây trước khi nó tham gia.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="905" />
+        <location filename="../qml/PhonesPage.qml" line="907" />
         <source>A PHONE WANTS TO JOIN</source>
         <translation>MỘT ĐIỆN THOẠI MUỐN THAM GIA</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="928" />
+        <location filename="../qml/PhonesPage.qml" line="930" />
         <source>Check the phone shows the same words:</source>
         <translation>Kiểm tra điện thoại hiện đúng các từ này:</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="940" />
+        <location filename="../qml/PhonesPage.qml" line="942" />
         <source>It joins as a Viewer. You can make it a Remote later.</source>
         <translation>Tham gia với vai trò Người xem. Bạn có thể đổi thành Điều khiển sau.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="951" />
+        <location filename="../qml/PhonesPage.qml" line="953" />
         <source>Refuse</source>
         <translation>Từ chối</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="953" />
+        <location filename="../qml/PhonesPage.qml" line="955" />
         <source>The phone</source>
         <translation>Điện thoại</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="955" />
+        <location filename="../qml/PhonesPage.qml" line="957" />
         <source>Refused · %1 was not paired</source>
         <translation>Đã từ chối · %1 chưa được ghép</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="958" />
+        <location filename="../qml/PhonesPage.qml" line="960" />
         <source>Allow as Viewer</source>
         <translation>Cho phép là Người xem</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="983" />
+        <location filename="../qml/PhonesPage.qml" line="985" />
         <source>Waiting for a phone…</source>
         <translation>Đang chờ điện thoại…</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="988" />
+        <location filename="../qml/PhonesPage.qml" line="990" />
         <source>It joins as a Viewer. You can make it a Remote later, here.</source>
         <translation>Nó tham gia với vai trò Người xem. Sau này bạn có thể đổi thành Điều khiển, ở đây.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1017" />
+        <location filename="../qml/PhonesPage.qml" line="1019" />
         <source>Make %1 a Remote?</source>
         <translation>Đặt %1 làm Điều khiển?</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1018" />
+        <location filename="../qml/PhonesPage.qml" line="1020" />
         <source>Unpair %1?</source>
         <translation>Bỏ ghép %1?</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1024" />
+        <location filename="../qml/PhonesPage.qml" line="1026" />
         <source>A Remote can control this PC:</source>
         <translation>Điều khiển có thể điều khiển máy này:</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1025" />
+        <location filename="../qml/PhonesPage.qml" line="1027" />
         <source>It stops at once and can't reach this PC again until it is paired anew. Its watch positions are deleted from this PC.</source>
         <translation>Nó dừng ngay và không vào được máy này cho đến khi được ghép lại. Vị trí đang xem của nó bị xóa khỏi máy này.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1029" />
+        <location filename="../qml/PhonesPage.qml" line="1031" />
         <source>Stop and start any video, or everything</source>
         <translation>Dừng và chạy bất kỳ video nào, hoặc tất cả</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1030" />
+        <location filename="../qml/PhonesPage.qml" line="1032" />
         <source>Change the speed limits of this PC</source>
         <translation>Đổi giới hạn tốc độ của máy này</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1031" />
+        <location filename="../qml/PhonesPage.qml" line="1033" />
         <source>See the peers, speeds and storage of this PC</source>
         <translation>Xem peer, tốc độ và dung lượng của máy này</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1032" />
+        <location filename="../qml/PhonesPage.qml" line="1034" />
         <source>Change roles or pair phones: that stays on this PC</source>
         <translation>Đổi vai trò hoặc ghép điện thoại: chỉ làm trên máy này</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1046" />
+        <location filename="../qml/PhonesPage.qml" line="1048" />
         <source>Cancel</source>
         <translation>Hủy</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1052" />
+        <location filename="../qml/PhonesPage.qml" line="1054" />
         <source>Make Remote</source>
         <translation>Đặt làm Điều khiển</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1058" />
+        <location filename="../qml/PhonesPage.qml" line="1060" />
         <source>%1 is a Remote now</source>
         <translation>%1 giờ là Điều khiển</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1061" />
+        <location filename="../qml/PhonesPage.qml" line="1063" />
         <source>%1 is unpaired</source>
         <translation>Đã bỏ ghép %1</translation>
     </message>
@@ -2854,255 +3201,260 @@
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../qml/Sidebar.qml" line="98" />
+        <location filename="../qml/Sidebar.qml" line="99" />
         <source>My library</source>
         <translation>Thư viện của tôi</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="133" />
+        <location filename="../qml/Sidebar.qml" line="134" />
         <source>All videos</source>
         <translation>Tất cả video</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="134" />
+        <location filename="../qml/Sidebar.qml" line="135" />
         <source>Downloading</source>
         <translation>Đang tải</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="135" />
+        <location filename="../qml/Sidebar.qml" line="136" />
         <source>Sharing</source>
         <translation>Đang chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="136" />
+        <location filename="../qml/Sidebar.qml" line="137" />
         <source>Watched</source>
         <translation>Đã xem xong</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="148" />
+        <location filename="../qml/Sidebar.qml" line="149" />
         <source>Phones</source>
         <translation>Điện thoại</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="156" />
-        <location filename="../qml/Sidebar.qml" line="184" />
-        <location filename="../qml/Sidebar.qml" line="289" />
+        <location filename="../qml/Sidebar.qml" line="157" />
+        <location filename="../qml/Sidebar.qml" line="185" />
+        <location filename="../qml/Sidebar.qml" line="290" />
         <source>Pair a phone</source>
         <translation>Ghép điện thoại</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="184" />
+        <location filename="../qml/Sidebar.qml" line="185" />
         <source>See the phones</source>
         <translation>Xem điện thoại</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="338" />
+        <location filename="../qml/Sidebar.qml" line="339" />
         <source>%1 phones watching</source>
         <translation>%1 điện thoại đang xem</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="318" />
+        <location filename="../qml/Sidebar.qml" line="319" />
         <source>Watch this PC's videos on it</source>
         <translation>Xem video của máy này trên điện thoại</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="382" />
+        <location filename="../qml/Sidebar.qml" line="406" />
         <source>Restart to update</source>
         <translation>Khởi động lại để cập nhật</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="382" />
+        <location filename="../qml/Sidebar.qml" line="406" />
         <source>Update available</source>
         <translation>Có bản cập nhật</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="389" />
+        <location filename="../qml/Sidebar.qml" line="413" />
         <source>Downloading %1%</source>
         <translation>Đang tải %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="390" />
-        <location filename="../qml/Sidebar.qml" line="752" />
+        <location filename="../qml/Sidebar.qml" line="414" />
+        <location filename="../qml/Sidebar.qml" line="776" />
         <source>Version %1</source>
         <translation>Phiên bản %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="439" />
+        <location filename="../qml/Sidebar.qml" line="463" />
         <source>Storage</source>
         <translation>Lưu trữ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="443" />
+        <location filename="../qml/Sidebar.qml" line="467" />
         <source>%1 of %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="459" />
+        <location filename="../qml/Sidebar.qml" line="483" />
         <source>Limit reached · downloads paused</source>
         <translation>Đã chạm giới hạn · tạm dừng tải</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="460" />
-        <location filename="../qml/Sidebar.qml" line="617" />
-        <location filename="../qml/Sidebar.qml" line="625" />
+        <location filename="../qml/Sidebar.qml" line="484" />
+        <location filename="../qml/Sidebar.qml" line="641" />
+        <location filename="../qml/Sidebar.qml" line="649" />
         <source>No limit</source>
         <translation>Không giới hạn</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="461" />
+        <location filename="../qml/Sidebar.qml" line="485" />
         <source>%1 free on %2</source>
         <translation>Còn trống %1 trên %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="546" />
+        <location filename="../qml/Sidebar.qml" line="570" />
         <source>Resume sharing</source>
         <translation>Tiếp tục chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="546" />
+        <location filename="../qml/Sidebar.qml" line="570" />
         <source>Pause sharing</source>
         <translation>Tạm dừng chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="560" />
+        <location filename="../qml/Sidebar.qml" line="584" />
         <source>See the peers</source>
         <translation>Xem các peer</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="535" />
+        <location filename="../qml/Sidebar.qml" line="559" />
         <source>Speed limits</source>
         <translation>Giới hạn tốc độ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="106" />
+        <location filename="../qml/Sidebar.qml" line="107" />
         <source>Add a video</source>
         <translation>Thêm video</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="282" />
+        <location filename="../qml/Sidebar.qml" line="283" />
         <source>online</source>
         <translation>trực tuyến</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="413" />
+        <location filename="../qml/Sidebar.qml" line="359" />
+        <source>Go live</source>
+        <translation>Phát live</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="437" />
         <source>This PC</source>
         <translation>Máy này</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="470" />
+        <location filename="../qml/Sidebar.qml" line="494" />
         <source>Network</source>
         <translation>Mạng</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="510" />
+        <location filename="../qml/Sidebar.qml" line="534" />
         <source>Sharing paused</source>
         <translation>Tạm dừng chia sẻ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="510" />
+        <location filename="../qml/Sidebar.qml" line="534" />
         <source>Online</source>
         <translation>Trực tuyến</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="519" />
+        <location filename="../qml/Sidebar.qml" line="543" />
         <source>Downloads too</source>
         <translation>Cả tải xuống</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="583" />
+        <location filename="../qml/Sidebar.qml" line="607" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="591" />
+        <location filename="../qml/Sidebar.qml" line="615" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 đang gửi · %2 đang nhận</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="625" />
+        <location filename="../qml/Sidebar.qml" line="649" />
         <source>Off</source>
         <translation>Tắt</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="648" />
-        <location filename="../qml/Sidebar.qml" line="668" />
+        <location filename="../qml/Sidebar.qml" line="672" />
+        <location filename="../qml/Sidebar.qml" line="692" />
         <source>Others can't connect to you</source>
         <translation>Người khác không kết nối được tới bạn</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="677" />
+        <location filename="../qml/Sidebar.qml" line="701" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>Nhà mạng của bạn dùng chung một địa chỉ cho nhiều nhà (CGNAT), nên các máy trên internet không thể chủ động kết nối tới bạn.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="679" />
+        <location filename="../qml/Sidebar.qml" line="703" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>Router của bạn chưa mở cổng cho ứng dụng, nên các máy trên internet không thể chủ động kết nối tới bạn.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="680" />
+        <location filename="../qml/Sidebar.qml" line="704" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>Có thứ gì đó giữa bạn và internet đang chặn kết nối tới bạn: tường lửa, hoặc một router khác đặt trước router của bạn.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="683" />
+        <location filename="../qml/Sidebar.qml" line="707" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>Video vẫn tải về được, nhưng bạn chỉ chia sẻ với các peer do bạn tự kết nối. Khi họ đều đã có video, sẽ không có gì được tải lên.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="690" />
+        <location filename="../qml/Sidebar.qml" line="714" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>Cách khắc phục: hãy xin nhà mạng một địa chỉ IP công cộng. Các peer dùng IPv6 vẫn có thể kết nối tới bạn nếu router cho phép.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="692" />
+        <location filename="../qml/Sidebar.qml" line="716" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>Cách khắc phục: bật UPnP trong cài đặt router, hoặc chuyển tiếp cổng %1 (TCP và UDP) tới máy này.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="693" />
+        <location filename="../qml/Sidebar.qml" line="717" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>Cách khắc phục: cho phép ứng dụng trong tường lửa, hoặc chuyển tiếp cổng %1 (TCP và UDP) tới máy này.</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="698" />
+        <location filename="../qml/Sidebar.qml" line="722" />
         <source>Got it</source>
         <translation>Đã hiểu</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="617" />
-        <location filename="../qml/Sidebar.qml" line="625" />
+        <location filename="../qml/Sidebar.qml" line="641" />
+        <location filename="../qml/Sidebar.qml" line="649" />
         <source>Limit</source>
         <translation>Giới hạn</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="715" />
+        <location filename="../qml/Sidebar.qml" line="739" />
         <source>Dark</source>
         <translation>Tối</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="715" />
+        <location filename="../qml/Sidebar.qml" line="739" />
         <source>Light</source>
         <translation>Sáng</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="715" />
+        <location filename="../qml/Sidebar.qml" line="739" />
         <source>Match system</source>
         <translation>Theo hệ thống</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="723" />
+        <location filename="../qml/Sidebar.qml" line="747" />
         <source>Language</source>
         <translation>Ngôn ngữ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="752" />
-        <location filename="../qml/Sidebar.qml" line="753" />
+        <location filename="../qml/Sidebar.qml" line="776" />
+        <location filename="../qml/Sidebar.qml" line="777" />
         <source>Updates</source>
         <translation>Cập nhật</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="759" />
+        <location filename="../qml/Sidebar.qml" line="783" />
         <source>About</source>
         <translation>Giới thiệu</translation>
     </message>
