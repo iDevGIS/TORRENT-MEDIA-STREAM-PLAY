@@ -104,6 +104,11 @@ class DeckServer:
         self.ask_req: dict | None = None    # a phone pairing over the relay, waiting for the PC's owner
         self._ask_fut: asyncio.Future | None = None
         self._peers: set = set()            # p2p.Peer: phones straight to this PC from outside
+        from . import live
+        self.on_live = lambda: None         # the live room changed (any thread): the PC's console redraws
+        self.live = live.Room(lambda: self._sessions,
+                              ice=lambda: p2p.ice_from_turn(self.relay.turn if self.relay is not None else None),
+                              on_change=lambda: self.on_live())
 
     # -- life -----------------------------------------------------------------------------------------------------------
     def start(self) -> bool:
@@ -164,6 +169,7 @@ class DeckServer:
             return
 
         async def down():
+            await self.live.close()
             if self.relay is not None:
                 await self.relay.stop()
             for peer in list(self._peers):
@@ -206,7 +212,8 @@ class DeckServer:
 
     def _session(self, send, close, via: str, local: str) -> HostSession:
         s = HostSession(self.book, self.info, self.host, send, close, via=via, offer=lambda: self.offer,
-                        on_paired=self._paired, local_ip=local, ask=self._ask, p2p=self._p2p)
+                        on_paired=self._paired, local_ip=local, ask=self._ask, p2p=self._p2p,
+                        live=self.live)
         s.online = self.online          # who else is connected (the phones command)
         s.cover_key = secrets.token_urlsafe(16)
         extra = dict(self.info.extra)
@@ -242,6 +249,9 @@ class DeckServer:
                     self.book.seen(s.device, s.via)
                 if not any(o.device == s.device for o in self._sessions):
                     await asyncio.to_thread(self.host.phone_gone, s.device)
+                    seat = self.live.seats.get(s.device)
+                    if seat is not None and seat.pc.connectionState != "connected":
+                        self.live.kick(s.device)    # a phone that is still watching keeps its picture
                 self.on_change()
 
     # -- straight to the phone (2b, deck/p2p.py) --------------------------------------------------------------------------
@@ -429,6 +439,18 @@ class DeckServer:
                 s.info.extra["look"] = look
                 if s.ready:
                     await s.push_state()
+        self._call(go)
+
+    # -- the live room (deck/live.py): the PC's console calls these from the GUI thread ---------------------------------------
+    def live_open(self, url: str, **kw) -> None:
+        async def go():
+            await p2p.load()
+            await self.live.open(url, **kw)
+        self._call(go)
+
+    def live_close(self, done=lambda summary: None) -> None:
+        async def go():
+            done(await self.live.close())
         self._call(go)
 
     def push_state(self, device: str | None = None) -> None:

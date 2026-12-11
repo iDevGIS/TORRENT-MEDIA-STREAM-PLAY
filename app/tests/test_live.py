@@ -125,3 +125,139 @@ def test_two_phones_get_the_same_encode(tmp_path):
     frames, sound = asyncio.run(run())
     assert all(f >= 40 for f in frames), frames      # ~3 s at 25 fps, decoded on both phones
     assert all(s >= 50 for s in sound), sound
+
+
+# -- the room through the deck server: phones join with live.join / live.answer --------------------------------------------
+class RtcViewer:
+    """A phone's receiving side, on its own loop: answers the PC's offer and counts what arrives."""
+
+    def __init__(self):
+        import threading
+        self.loop = asyncio.new_event_loop()
+        threading.Thread(target=self.loop.run_forever, daemon=True).start()
+        self.frames = self.sound = 0
+        self.size = None
+
+    def _run(self, coro, timeout=30):
+        return asyncio.run_coroutine_threadsafe(coro, self.loop).result(timeout)
+
+    def answer(self, offer):
+        return self._run(self._answer(offer))
+
+    async def _answer(self, offer):
+        from aiortc import RTCPeerConnection, RTCSessionDescription
+        from aiortc.mediastreams import MediaStreamError
+        self.pc = RTCPeerConnection()
+
+        @self.pc.on("track")
+        def on_track(track):
+            async def pull():
+                try:
+                    while True:
+                        f = await track.recv()
+                        if track.kind == "video":
+                            self.frames += 1
+                            self.size = (f.width, f.height)
+                        else:
+                            self.sound += 1
+                except MediaStreamError:
+                    pass
+            asyncio.ensure_future(pull())
+        await self.pc.setRemoteDescription(RTCSessionDescription(sdp=offer, type="offer"))
+        await self.pc.setLocalDescription(await self.pc.createAnswer())
+        return self.pc.localDescription.sdp
+
+    def close(self):
+        self._run(self.pc.close())
+        self.loop.call_soon_threadsafe(self.loop.stop)
+
+
+def _live_event(phone, on, timeout=15):
+    end = time.time() + timeout
+    while time.time() < end:
+        for e in list(phone.events):
+            if e["e"] == "live" and e.get("on") == on:
+                phone.events.remove(e)
+                return e
+        try:
+            m = phone.recv(0.5)
+        except Exception:
+            continue
+        if m["t"] == "event":
+            phone.events.append(m)
+    raise AssertionError(f"no live event on={on}")
+
+
+def test_phones_join_the_room_chat_and_see_it_end(tmp_path, monkeypatch):
+    pytest.importorskip("aiortc")
+    from p2pstream.deck.phones import PhoneBook
+    from p2pstream.deck.server import DeckServer
+    from p2pstream.deck.session import Info
+    from test_deck import FakeHost, Phone
+
+    clip = make_clip(tmp_path / "clip.mp4", secs=8)
+    srv = DeckServer(PhoneBook(str(tmp_path / "data")), Info("Test PC", "1.30.0", 13000), FakeHost(), port=0,
+                     bind="127.0.0.1")
+    assert srv.start(), srv.error
+    phones, viewers = [], []
+    try:
+        for name in ("phone-a", "phone-b", "phone-c"):
+            o = srv.new_offer()
+            p = Phone(srv.port, device=name)
+            assert p.pair(o.code, o.k)["t"] == "paired"
+            assert p.wait("state")["live"] == {"on": False}
+            phones.append(p)
+        a, b, c = phones
+        assert a.cmd("live.join")["err"] == "not_found"            # no room yet
+
+        monkeypatch.setattr(live, "MAX_DIRECT", 2)
+        srv.live_open(str(clip), name="Movie night", title="Clip", lid="clip", allowed=["phone-a", "phone-b"],
+                      who="chosen")
+        room = _live_event(a, True)
+        assert room["name"] == "Movie night" and room["title"] == "Clip" and room["watching"] == 0
+        assert c.cmd("live.state")["r"] == {"on": False}           # not one of the phones it is for
+        assert c.cmd("live.join")["err"] == "not_found"
+
+        for p in (a, b):
+            r = p.cmd("live.join")
+            assert r["ok"], r
+            v = RtcViewer()
+            viewers.append(v)
+            assert p.cmd("live.answer", sdp=v.answer(r["r"]["sdp"]))["ok"]
+        end = time.time() + 15
+        while time.time() < end and not all(v.frames > 20 and v.sound > 20 for v in viewers):
+            time.sleep(0.2)
+        assert all(v.frames > 20 and v.sound > 20 for v in viewers), [(v.frames, v.sound) for v in viewers]
+        assert viewers[0].size == (640, 360)
+        assert srv.live.public("phone-a")["watching"] == 2 and srv.live.public("phone-a")["full"]
+        srv.live.who = "all"                                      # now every phone may: no seat is left for c
+        assert c.cmd("live.join")["err"] == "full"
+
+        assert a.cmd("live.chat", text="  hello   room ")["ok"]
+        got = b.wait("event")
+        while got["e"] != "liveChat":
+            got = b.wait("event")
+        assert got["text"] == "hello room" and got["who"] == "Test phone" and not got["mine"]
+        assert a.cmd("live.heart")["ok"]
+        assert srv.live.summary()["hearts"] == 1 and srv.live.summary()["messages"] == 1
+
+        srv.live.pause(True)
+        time.sleep(0.8)
+        n = viewers[0].frames
+        time.sleep(1.0)
+        assert viewers[0].frames <= n + 3                         # paused for everyone
+        srv.live.pause(False)
+
+        done = []
+        srv.live_close(done.append)
+        _live_event(b, False)
+        end = time.time() + 10
+        while not done and time.time() < end:
+            time.sleep(0.1)
+        assert done and done[0]["messages"] == 1 and done[0]["joined"] >= 2
+    finally:
+        for v in viewers:
+            v.close()
+        for p in phones:
+            p.close()
+        srv.stop()

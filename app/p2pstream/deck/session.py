@@ -53,6 +53,13 @@ ACTIONS = {
     "phones": VIEWER,       # {} -> {"phones":[...]}: a Viewer gets its own phone only, a Remote every phone
     "p2p.ice": VIEWER,      # {} -> {"ice":[...]}: straight to the PC from outside (deck/p2p.py)
     "p2p.offer": VIEWER,    # {"sdp"} -> {"sdp"}: the PC's answer
+    # the live room (deck/live.py): only a phone the room is for; the PC alone opens, runs and ends it
+    "live.state": VIEWER,   # {} -> the room as this phone sees it ({"on": false} = none)
+    "live.join": VIEWER,    # {} -> {"sdp": the PC's offer (picture + sound), "room"}; err full / ended / not_found
+    "live.answer": VIEWER,  # {"sdp"} -> {}
+    "live.leave": VIEWER,   # {}
+    "live.chat": VIEWER,    # {"text"} -> {}; everyone in the room gets event liveChat {who, text, at, host, mine}
+    "live.heart": VIEWER,   # {} -> {}; everyone gets event liveHeart
     # running the PC: Remote phones only
     "pause": REMOTE,        # {"id","paused"}
     "pauseAll": REMOTE,     # {"paused"}
@@ -112,7 +119,7 @@ class HostSession:
     (deck.server.DeckHost) in a worker thread."""
 
     def __init__(self, book: PhoneBook, info: Info, host, send, close, *, via: str = "lan",
-                 offer=lambda: None, on_paired=lambda device: None, local_ip: str = "", ask=None, p2p=None):
+                 offer=lambda: None, on_paired=lambda device: None, local_ip: str = "", ask=None, p2p=None, live=None):
         self.book = book
         self.info = info
         self.host = host
@@ -125,6 +132,7 @@ class HostSession:
         self.asking = False
         self.local_ip = local_ip          # the PC address this phone reached (videos are served there)
         self._p2p = p2p                   # (session, action, v) -> awaitable dict: p2p.ice / p2p.offer
+        self.live = live                  # deck.live.Room: the live room, if this PC runs one
         self.expect: str | None = None    # p2p: only the phone that set the channel up may sign in on it
         self.ports: set[int] = set()      # p2p: the PC's loopback servers this phone was given (p2p.to_p2p)
         self.nonce = crypto.random_b64(crypto.NONCE_BYTES)
@@ -313,6 +321,7 @@ class HostSession:
         role = self.role()
         await self.send({"t": "state", "name": self.info.name, "version": self.info.version, "build": self.info.build,
                          "home": self.book.home_id, "role": role, **self.info.extra,
+                         **({"live": self.live.public(self.device)} if self.live is not None else {}),
                          **(await asyncio.to_thread(self.host.state_for, self.device, role))})
 
     async def event(self, e: str, **data) -> None:
@@ -349,6 +358,17 @@ class HostSession:
             try:
                 return await self._ack(cid, None, await self._p2p(self, a, v))
             except Refused as e:
+                return await self._ack(cid, e.code)
+            except Exception:
+                log.exception("deck: %s failed", a)
+                return await self._ack(cid, "failed")
+        if a.startswith("live."):
+            if self.live is None:
+                return await self._ack(cid, "not_found")
+            from .live import Refused as LiveRefused
+            try:
+                return await self._ack(cid, None, await self.live.run(self, a, v))
+            except LiveRefused as e:
                 return await self._ack(cid, e.code)
             except Exception:
                 log.exception("deck: %s failed", a)

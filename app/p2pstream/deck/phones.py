@@ -217,6 +217,12 @@ class PhoneBook:
             p["seen"] = time.time()
             self._save()
 
+    def name_of(self, device: str) -> str:
+        """The phone's own name (its intro), "" if it gave none."""
+        with self._lock:
+            p = self._data["phones"].get(device)
+            return (p or {}).get("name", "") or ""
+
     def seen(self, device: str, via: str = "") -> None:
         """The phone was here just now; `via` = how it came ("lan" / "relay"), shown on the Phones page."""
         with self._lock:

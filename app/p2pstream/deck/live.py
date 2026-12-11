@@ -367,3 +367,290 @@ class Fanout:
     def end(self) -> None:                   # the feed's thread: the video ended
         if self.loop is not None and not self.loop.is_closed():
             self.loop.call_soon_threadsafe(lambda: [t.put(None) for t in list(self.subs)])
+
+
+# -- the room ----------------------------------------------------------------------------------------------------------
+import asyncio  # noqa: E402
+
+MAX_DIRECT = SEATS     # phones straight to this PC; a bigger audience needs the broadcast (the relay's media server)
+CHAT_KEEP = 30         # messages a phone that joins late is shown
+CHAT_MAX = 300         # characters in one message
+SETUP = 20.0           # seconds for a phone's WebRTC to come up
+
+
+class Refused(Exception):
+    def __init__(self, code: str):
+        super().__init__(code)
+        self.code = code
+
+
+class Seat:
+    def __init__(self, device: str, name: str, pc):
+        self.device, self.name, self.pc = device, name, pc
+        self.since = time.time()
+        self.tracks: list[PacketTrack] = []
+        self.up = False
+
+
+class Room:
+    """One live room on the deck server's loop. The PC opens, pauses, seeks and ends it; phones join, chat and send
+    hearts. `notify()` (any thread) tells every phone and the PC's console what changed."""
+
+    def __init__(self, sessions, ice=lambda: [], on_change=lambda: None):
+        self._sessions = sessions        # () -> the deck server's live sessions
+        self._ice = ice                  # () -> ICE servers (the relay's TURN, for phones away from home)
+        self.on_change = on_change       # () -> None, any thread: the PC's console redraws
+        self.loop: asyncio.AbstractEventLoop | None = None
+        self.on = False
+        self.reset()
+
+    def reset(self) -> None:
+        self.name = self.title = self.lid = ""
+        self.episode = -1
+        self.who = "all"
+        self.allowed: set[str] = set()
+        self.chat_on = self.hearts_on = True
+        self.started = 0.0
+        self.seats: dict[str, Seat] = {}
+        self.chat: list[dict] = []
+        self.hearts = 0
+        self.peak = self.messages = self.joined = 0
+        self.feed: Feed | None = None
+        self.fan: Fanout | None = None
+        self._cleanup = lambda: None
+        self.error = ""
+
+    # -- the PC ---------------------------------------------------------------------------------------------------------
+    async def open(self, url: str, *, name: str, title: str, lid: str, episode: int = -1, who: str = "all",
+                   allowed=(), chat: bool = True, hearts: bool = True, start: float = 0.0,
+                   cleanup=lambda: None) -> None:
+        if self.on:
+            await self.close()
+        self.reset()
+        self.loop = asyncio.get_running_loop()
+        self.name, self.title, self.lid, self.episode = name.strip()[:60] or "Live", title, lid, episode
+        self.who, self.allowed = ("chosen" if who == "chosen" else "all"), set(allowed)
+        self.chat_on, self.hearts_on = chat, hearts
+        self._cleanup = cleanup
+        self.fan = Fanout()
+        self.feed = Feed(url, self.fan.put, start=start, on_end=self._ended)
+        self.fan.attach(self.loop, self.feed)
+        self.feed.start()
+        self.on = True
+        self.started = time.time()
+        await self.tell()
+
+    def _ended(self) -> None:          # the feed's thread: the video ran out (or broke)
+        if self.loop is not None and not self.loop.is_closed():
+            self.loop.call_soon_threadsafe(lambda: asyncio.ensure_future(self._after_end()))
+
+    async def _after_end(self) -> None:
+        if self.feed is not None:
+            self.error = self.feed.error
+        await self.tell()
+
+    async def close(self) -> dict:
+        """Ends the room for everyone; returns what the end screen shows."""
+        if not self.on:
+            return {}
+        out = self.summary()
+        self.on = False
+        for seat in list(self.seats.values()):
+            await self._drop(seat)
+        if self.feed is not None:
+            self.feed.stop()
+            await asyncio.to_thread(self.feed.join, 5)
+        try:
+            await asyncio.to_thread(self._cleanup)
+        except Exception:
+            log.exception("live: cleanup")
+        await self.tell()
+        self.feed = self.fan = None
+        return out
+
+    def pause(self, paused: bool) -> None:
+        if self.feed is not None:
+            self.feed.pause(paused)
+            self._soon()
+
+    def seek(self, seconds: float) -> None:
+        if self.feed is not None:
+            self.feed.seek(seconds)
+            self._soon()
+
+    def _soon(self) -> None:
+        if self.loop is not None and not self.loop.is_closed():
+            self.loop.call_soon_threadsafe(lambda: asyncio.ensure_future(self.tell()))
+
+    def kick(self, device: str) -> None:
+        async def go():
+            seat = self.seats.get(device)
+            if seat is not None:
+                await self._drop(seat)
+                await self.tell()
+        if self.loop is not None and not self.loop.is_closed():
+            asyncio.run_coroutine_threadsafe(go(), self.loop)
+
+    def say(self, text: str) -> None:
+        """The host's own message (the PC's console)."""
+        if self.loop is not None and not self.loop.is_closed():
+            asyncio.run_coroutine_threadsafe(self._chat("", "Host", text), self.loop)
+
+    # -- what everyone sees ----------------------------------------------------------------------------------------------
+    def may(self, device: str) -> bool:
+        return self.on and (self.who == "all" or device in self.allowed)
+
+    def public(self, device: str) -> dict:
+        """The room as one phone sees it ({"on": false} when it is closed or not for this phone)."""
+        if not self.may(device):
+            return {"on": False}
+        f = self.feed
+        return {"on": True, "name": self.name, "title": self.title, "id": self.lid, "since": int(self.started),
+                "paused": bool(f and f.paused), "pos": round(f.position, 1) if f else 0.0,
+                "dur": round(f.duration, 1) if f else 0.0, "ended": bool(f and f.ended),
+                "watching": len(self.seats), "seats": MAX_DIRECT, "full": len(self.seats) >= MAX_DIRECT,
+                "here": device in self.seats, "people": [{"name": s.name, "you": s.device == device}
+                                                         for s in self.seats.values()],
+                "chat": self.chat_on, "hearts": self.hearts_on}
+
+    def summary(self) -> dict:
+        """The PC's console."""
+        f = self.feed
+        return {"on": self.on, "name": self.name, "title": self.title, "id": self.lid, "since": self.started,
+                "paused": bool(f and f.paused), "pos": f.position if f else 0.0, "dur": f.duration if f else 0.0,
+                "ended": bool(f and f.ended), "error": self.error, "size": list(f.size) if f else [0, 0],
+                "encoder": f.encoder if f else "",
+                "people": [{"device": s.device, "name": s.name, "up": s.up, "since": s.since}
+                           for s in self.seats.values()],
+                "seats": MAX_DIRECT, "chat": self.chat[-CHAT_KEEP:], "hearts": self.hearts, "peak": self.peak,
+                "messages": self.messages, "joined": self.joined, "who": self.who, "allowed": sorted(self.allowed),
+                "chatOn": self.chat_on, "heartsOn": self.hearts_on}
+
+    async def tell(self) -> None:
+        for s in list(self._sessions()):
+            if s.ready and s.device:
+                try:
+                    await s.event("live", **self.public(s.device))
+                except Exception:
+                    pass
+        self.on_change()
+
+    # -- phones ---------------------------------------------------------------------------------------------------------
+    async def run(self, s, action: str, v: dict) -> dict:
+        device = s.device or ""
+        if action == "live.state":
+            return self.public(device)
+        if not self.may(device):
+            raise Refused("not_found")
+        if action == "live.join":
+            return await self._join(s)
+        if action == "live.answer":
+            return await self._answer(device, v.get("sdp"))
+        if action == "live.leave":
+            seat = self.seats.get(device)
+            if seat is not None:
+                await self._drop(seat)
+                await self.tell()
+            return {}
+        if action == "live.chat":
+            if not self.chat_on:
+                raise Refused("off")
+            text = v.get("text")
+            if not isinstance(text, str) or not text.strip():
+                raise Refused("bad_args")
+            await self._chat(device, s.book.name_of(device), text)
+            return {}
+        if action == "live.heart":
+            if not self.hearts_on:
+                raise Refused("off")
+            self.hearts += 1
+            for o in list(self._sessions()):
+                if o.ready and o.device and self.may(o.device):
+                    await o.event("liveHeart")
+            self.on_change()
+            return {}
+        raise Refused("unknown_action")
+
+    async def _chat(self, device: str, who: str, text: str) -> None:
+        text = " ".join(text.split())[:CHAT_MAX]
+        if not text:
+            return
+        m = {"who": who or "Phone", "text": text, "at": int(time.time()), "host": device == ""}
+        self.chat.append(m)
+        del self.chat[:-CHAT_KEEP]
+        self.messages += 1
+        for o in list(self._sessions()):
+            if o.ready and o.device and self.may(o.device):
+                await o.event("liveChat", **m, mine=o.device == device)
+        self.on_change()
+
+    async def _join(self, s) -> dict:
+        device = s.device
+        old = self.seats.get(device)
+        if old is not None:            # the same phone again (it reconnected): its new connection replaces the old
+            await self._drop(old)
+        if len(self.seats) >= MAX_DIRECT:
+            raise Refused("full")
+        if self.fan is None or (self.feed is not None and self.feed.ended):
+            raise Refused("ended")
+        from aiortc import RTCConfiguration, RTCIceServer, RTCPeerConnection
+        servers = [RTCIceServer(urls=i["urls"], username=i.get("username"), credential=i.get("credential"))
+                   for i in self._ice()]
+        pc = RTCPeerConnection(RTCConfiguration(iceServers=servers) if servers else None)
+        seat = Seat(device, s.book.name_of(device) or "Phone", pc)
+        self.seats[device] = seat
+        seat.tracks = self.fan.add_to(pc)
+
+        @pc.on("connectionstatechange")
+        async def on_state():
+            if pc.connectionState == "connected" and not seat.up:
+                seat.up = True
+                self.fan.keyframe()
+                await self.tell()
+            elif pc.connectionState in ("failed", "closed") and self.seats.get(device) is seat:
+                await self._drop(seat)
+                await self.tell()
+
+        try:
+            await pc.setLocalDescription(await pc.createOffer())   # aiortc gathers every candidate first
+        except Exception:
+            await self._drop(seat)
+            raise Refused("failed")
+        self.joined += 1
+        self.peak = max(self.peak, len(self.seats))
+        asyncio.ensure_future(self._deadline(seat))
+        await self.tell()
+        return {"sdp": pc.localDescription.sdp, "room": self.public(device)}
+
+    async def _answer(self, device: str, sdp) -> dict:
+        from aiortc import RTCSessionDescription
+        seat = self.seats.get(device)
+        if seat is None:
+            raise Refused("not_found")
+        if not isinstance(sdp, str) or not sdp.startswith("v=0") or len(sdp) > 64_000:
+            raise Refused("bad_args")
+        try:
+            await seat.pc.setRemoteDescription(RTCSessionDescription(sdp=sdp, type="answer"))
+        except Exception:
+            await self._drop(seat)
+            raise Refused("failed")
+        return {}
+
+    async def _deadline(self, seat: Seat) -> None:
+        await asyncio.sleep(SETUP)
+        if not seat.up and self.seats.get(seat.device) is seat:
+            await self._drop(seat)
+            await self.tell()
+
+    async def _drop(self, seat: Seat) -> None:
+        if self.seats.get(seat.device) is seat:
+            del self.seats[seat.device]
+        for t in seat.tracks:
+            t.stop()
+        try:
+            await seat.pc.close()
+        except Exception:
+            pass
+
+    def phone_gone(self, device: str) -> None:
+        self.kick(device)
