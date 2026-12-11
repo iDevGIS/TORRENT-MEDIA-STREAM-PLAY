@@ -1890,6 +1890,12 @@ Item {
             iconName: "camera"; text: qsTr("Take a snapshot"); hint: "Shift+S"
             onTriggered: player.snapshot()
         }
+        StyledMenuItem {
+            iconName: "pin"; text: qsTr("Always on top"); hint: "Ctrl+T"
+            tickable: true; ticked: backend.alwaysOnTop || player.pip
+            enabled: !player.pip                // picture in picture is on top anyway
+            onTriggered: backend.alwaysOnTop = !backend.alwaysOnTop
+        }
         StyledMenuItem { iconName: "info"; text: qsTr("Download details"); checkable: false; onTriggered: player.drawer = !player.drawer }
         StyledMenuItem { iconName: "folder"; text: qsTr("Open folder"); onTriggered: backend.openFolder(backend.lessonId) }
         StyledMenuItem { iconName: "link"; text: qsTr("Copy magnet link"); onTriggered: backend.copyLink(backend.lessonId) }

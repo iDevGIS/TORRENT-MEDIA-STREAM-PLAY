@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import sys
 
 from PySide6.QtCore import (Property, QObject, QSettings, Qt, QTimer, QUrl, Signal, Slot)
 from PySide6.QtGui import QDesktopServices, QGuiApplication
@@ -243,6 +244,33 @@ class Backend(QObject):
         self.settingsChanged.emit()
 
     smoothMotion = Property(bool, _get_smooth, _set_smooth, notify=settingsChanged)
+
+    def _get_on_top(self):
+        return self.settings.value("alwaysOnTop", False, type=bool)
+
+    def _set_on_top(self, v):
+        self.settings.setValue("alwaysOnTop", bool(v))
+        self.settingsChanged.emit()
+
+    # the app's window stays over other windows (Main.applyOnTop); picture in picture is on top whatever this says
+    alwaysOnTop = Property(bool, _get_on_top, _set_on_top, notify=settingsChanged)
+
+    @Slot(QObject, bool)
+    def keepOnTop(self, window, on):
+        """Put `window` over other windows, or back among them. On Windows this asks Windows itself: changing
+        Qt's WindowStaysOnTopHint on a shown window made it 1 x 25 px bigger each time (Qt works the frame out
+        again), and hiding it first, as PiP does, would blink."""
+        if window is None:
+            return
+        if sys.platform == "win32":
+            import ctypes
+            from ctypes import wintypes
+            swp = ctypes.windll.user32.SetWindowPos
+            swp.argtypes = [wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, wintypes.UINT]
+            # HWND_TOPMOST -1 / HWND_NOTOPMOST -2; SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE
+            swp(int(window.winId()), -1 if on else -2, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)
+        else:
+            window.setFlag(Qt.WindowStaysOnTopHint, bool(on))
 
     def _get_fit_mode(self):
         v = str(self.settings.value("pictureSize", "fit"))

@@ -15,6 +15,15 @@ ApplicationWindow {
     color: Theme.bg
     font.family: Theme.font
 
+    // Always on top (setting alwaysOnTop: the sidebar's pin, the player's menu, the tray menu, Ctrl+T).
+    // backend.keepOnTop asks Windows; the window's Qt flags stay Qt.Window (PiP sets its own and is on top anyway).
+    // Asked again whenever the window is shown or changes state: Qt sets its flags anew then (leavePip, fullscreen).
+    readonly property bool onTop: backend.alwaysOnTop
+    function applyOnTop() { if (!pipMode && win.visible) backend.keepOnTop(win, onTop) }
+    onOnTopChanged: applyOnTop()
+    onVisibilityChanged: applyOnTop()
+    Shortcut { sequence: "Ctrl+T"; context: Qt.ApplicationShortcut; onActivated: backend.alwaysOnTop = !backend.alwaysOnTop }
+
     property bool trayAvailable: false
     signal hiddenToTray()
 
@@ -84,6 +93,7 @@ ApplicationWindow {
         win.minimumWidth = 960
         win.minimumHeight = 620
         if (g && g.max) win.showMaximized(); else win.show()
+        applyOnTop()
         win.raise()
         win.requestActivate()
     }
@@ -93,11 +103,12 @@ ApplicationWindow {
     // Menus become windows of their own while it is on (else they open hidden under the video); a dialog as a window
     // gets a system title bar, so while one is open the player leaves HDR mode instead (PlayerPage, nativeOutput)
     readonly property int popupKind: playerLoader.item ? playerLoader.item.popupKind : Popup.Item
-    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible || peersOpen || phonesOpen || liveOpen
+    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible || peersOpen || phonesOpen || linksOpen || liveOpen
 
     // Peers: a page of its own over the library or the player (the player keeps playing under it). Opened from the
     // sidebar's Online card (every video) and the details dialog's Peers tile (that video).
     property bool peersOpen: false
+    property bool linksOpen: false                    // Link members (browsers): the Link page, over everything like Phones
     property bool phonesOpen: false                   // TMSP Deck's Phones page (sidebar), over everything like Peers
     property bool liveOpen: false                     // TMSP Deck's live room console (sidebar Go live, the LIVE bar)
     property string peersLesson: ""
@@ -115,7 +126,7 @@ ApplicationWindow {
         objectName: "sidebar"
         anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
         width: implicitWidth
-        visible: !win.peersOpen && !win.phonesOpen && !win.liveOpen && (!win.inPlayer || (backend.playerSidebar && !win.isFull && !win.pipMode))
+        visible: !win.peersOpen && !win.phonesOpen && !win.linksOpen && !win.liveOpen && (!win.inPlayer || (backend.playerSidebar && !win.isFull && !win.pipMode))
         popupKind: win.popupKind
         current: !win.inPlayer
         filter: library.filter
@@ -131,6 +142,7 @@ ApplicationWindow {
             win.phonesOpen = true
             if (pair) Qt.callLater(() => { if (phonesLoader.item) phonesLoader.item.openPair() })
         }
+        onOpenLinks: win.linksOpen = true
         onOpenLive: win.liveOpen = true
         onOpenTorrentFile: fileDialog.open()
         errorText: (code) => library.errorText(code)
@@ -139,7 +151,7 @@ ApplicationWindow {
     LibraryPage {
         id: library
         anchors { top: parent.top; bottom: parent.bottom; left: sidebar.right; right: parent.right }
-        visible: backend.page === "library" && !win.peersOpen && !win.phonesOpen && !win.liveOpen
+        visible: backend.page === "library" && !win.peersOpen && !win.phonesOpen && !win.linksOpen && !win.liveOpen
     }
 
     // Storage: drive, folder and space limit (sidebar card, or the player when the limit is reached)
@@ -204,6 +216,18 @@ ApplicationWindow {
     }
 
     Loader {
+        id: linksLoader
+        anchors.fill: parent
+        z: 5
+        active: win.linksOpen
+        sourceComponent: LinksPage {
+            objectName: "linksPage"
+            appWindow: win
+            onBack: win.linksOpen = false
+        }
+    }
+
+    Loader {
         id: liveLoader
         anchors.fill: parent
         z: 5
@@ -253,7 +277,7 @@ ApplicationWindow {
     DropArea {
         id: drop
         anchors.fill: parent
-        enabled: backend.page === "library" && !win.peersOpen && !win.phonesOpen
+        enabled: backend.page === "library" && !win.peersOpen && !win.phonesOpen && !win.linksOpen
         keys: ["text/uri-list", "text/plain"]
         onDropped: (ev) => {
             let src = ""

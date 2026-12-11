@@ -807,6 +807,451 @@
     </message>
 </context>
 <context>
+    <name>LinksPage</name>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="33" />
+        <source>A browser</source>
+        <translation>某个浏览器</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="42" />
+        <source>%1 h left</source>
+        <translation>剩余 %1 小时</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="42" />
+        <source>%1 min left</source>
+        <translation>剩余 %1 分钟</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="45" />
+        <source>Blocked until you unblock it</source>
+        <translation>屏蔽直到你解除</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="46" />
+        <source>Watching %1</source>
+        <translation>正在看 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="46" />
+        <source>Sound only</source>
+        <translation>仅声音</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="47" />
+        <source>In the library</source>
+        <translation>在片库中</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="48" />
+        <source>Last seen %1</source>
+        <translation>上次在线 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="52" />
+        <source>Straight to this PC</source>
+        <translation>直连本机</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="52" />
+        <source>Through the relay</source>
+        <translation>经由中继</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="56" />
+        <source>Used by %1 · %2</source>
+        <translation>已被 %1 使用 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="56" />
+        <source>Used · %1</source>
+        <translation>已使用 · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="57" />
+        <source>Ran out · %1</source>
+        <translation>已过期 · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="61" />
+        <source>Connecting to the relay…</source>
+        <translation>正在连接中继…</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="62" />
+        <source>The relay turned this PC away. Try again after restarting the app.</source>
+        <translation>中继拒绝了此电脑。请重新启动应用后再试。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="63" />
+        <source>Another copy of this app is using the relay for this PC.</source>
+        <translation>此应用的另一个副本正在为此电脑使用中继。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="77" />
+        <source>Too many invites are waiting. Cancel one first.</source>
+        <translation>待用的邀请太多了。请先取消一个。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="83" />
+        <source>This PC could not open its port for phones. Close other copies of the app and try again.</source>
+        <translation>这台电脑无法打开手机用的端口。请关闭本应用的其他副本后重试。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="109" />
+        <source>Back</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="137" />
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="140" />
+        <source>%1 Link members · %2 here now · they watch in a browser, nothing to install</source>
+        <translation>%1 位 Link 成员 · 当前 %2 位在线 · 用浏览器观看，无需安装</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="141" />
+        <source>Off · nobody can reach this PC from a browser</source>
+        <translation>已关闭 · 没有人能用浏览器访问本机</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="151" />
+        <location filename="../qml/LinksPage.qml" line="642" />
+        <source>Invite key</source>
+        <translation>邀请密钥</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="159" />
+        <location filename="../qml/LinksPage.qml" line="635" />
+        <location filename="../qml/LinksPage.qml" line="709" />
+        <source>Invite link</source>
+        <translation>邀请链接</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="181" />
+        <source>Let someone watch from a browser</source>
+        <translation>让别人用浏览器观看</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="189" />
+        <source>Link gives this PC a web address. People you invite open it on a phone, an iPad or a computer and watch your videos there: nothing to install. They can only watch; they never control this PC.</source>
+        <translation>Link 为本机提供一个网页地址。你邀请的人可在手机、iPad 或电脑上打开它观看你的视频，无需安装。他们只能观看，无法控制本机。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="199" />
+        <source>Make an invite link and send it to one person. It works once and lasts a day.</source>
+        <translation>生成邀请链接并发给一个人。只能用一次，有效期一天。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="200" />
+        <source>The first browser that opens it becomes a Link member and keeps its place.</source>
+        <translation>第一个打开它的浏览器成为 Link 成员，并一直保留资格。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="201" />
+        <source>Block or remove a member here at any time, or make a new address to start over.</source>
+        <translation>随时可在这里屏蔽或移除成员，或生成新地址重新开始。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="226" />
+        <source>Turn on Link</source>
+        <translation>开启 Link</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="233" />
+        <source>This copy of the app can't be reached from outside the home.</source>
+        <translation>此应用无法从家外连接。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="234" />
+        <source>The address is made on this PC. Video goes straight from this PC to the browser, encrypted.</source>
+        <translation>地址在本机生成。视频经加密后从本机直接发送到浏览器。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="269" />
+        <source>THIS PC'S ADDRESS</source>
+        <translation>本机地址</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="280" />
+        <source>It stays the same until you make a new one. Knowing it is not enough: a browser gets in only with an invite.</source>
+        <translation>在生成新地址之前保持不变。只知道地址还不够：浏览器必须有邀请才能进入。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="288" />
+        <location filename="../qml/LinksPage.qml" line="601" />
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="289" />
+        <source>Address copied</source>
+        <translation>已复制地址</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="295" />
+        <location filename="../qml/LinksPage.qml" line="891" />
+        <source>New address</source>
+        <translation>新地址</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="303" />
+        <source>Link is on</source>
+        <translation>Link 已开启</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="323" />
+        <source>Link members</source>
+        <translation>Link 成员</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="323" />
+        <source>browsers</source>
+        <translation>个浏览器</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="324" />
+        <source>Here now</source>
+        <translation>当前在线</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="324" />
+        <source>of 4 at once</source>
+        <translation>最多同时 4 位</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="325" />
+        <source>Watching</source>
+        <translation>正在观看</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="325" />
+        <source>right now</source>
+        <translation>此刻</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="326" />
+        <source>Invites waiting</source>
+        <translation>待用的邀请</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="326" />
+        <source>not opened yet</source>
+        <translation>尚未打开</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="371" />
+        <source>LINK MEMBER</source>
+        <translation>LINK 成员</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="371" />
+        <source>NOW</source>
+        <translation>当前</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="371" />
+        <source>CONNECTION</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="371" />
+        <source>JOINED</source>
+        <translation>加入时间</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="460" />
+        <source>%1 to this browser</source>
+        <translation>发往此浏览器 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="486" />
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="490" />
+        <source>%1 was removed · that browser needs a new invite</source>
+        <translation>已移除 %1 · 该浏览器需要新的邀请</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="497" />
+        <source>Unblock</source>
+        <translation>解除屏蔽</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="497" />
+        <source>Block</source>
+        <translation>屏蔽</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="501" />
+        <source>%1 can watch again</source>
+        <translation>%1 可以再次观看了</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="501" />
+        <source>%1 is blocked</source>
+        <translation>已屏蔽 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="513" />
+        <source>Nobody yet. Make an invite link and send it: the first browser that opens it becomes a Link member.</source>
+        <translation>还没有人。生成邀请链接并发出去：第一个打开它的浏览器成为 Link 成员。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="526" />
+        <source>Link members only watch. They see what is ready and what is downloading, never peers, speeds or limits. Up to 4 watch at once.</source>
+        <translation>Link 成员只能观看。他们能看到哪些已就绪、哪些在下载，看不到节点、速度或限制。最多 4 人同时观看。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="550" />
+        <source>Invites</source>
+        <translation>邀请</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="551" />
+        <source>Each works once and lasts a day.</source>
+        <translation>每个只能用一次，有效期一天。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="603" />
+        <source>Invite key copied</source>
+        <translation>已复制邀请密钥</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="603" />
+        <source>Invite link copied</source>
+        <translation>已复制邀请链接</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="611" />
+        <source>Cancel this invite</source>
+        <translation>取消此邀请</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="612" />
+        <source>Invite cancelled</source>
+        <translation>已取消邀请</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="619" />
+        <source>No invite waits.</source>
+        <translation>没有待用的邀请。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="635" />
+        <source>the first browser to open it becomes a member.</source>
+        <translation>第一个打开它的浏览器成为成员。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="642" />
+        <source>for someone whose link was already opened by another browser. The page asks them for it.</source>
+        <translation>用于链接已被其他浏览器打开过的人。页面会向对方索要密钥。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="714" />
+        <source>Or let them scan this</source>
+        <translation>或让对方扫描这个</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="724" />
+        <source>Send this link to one person</source>
+        <translation>把这个链接发给一个人</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="731" />
+        <source>The first browser that opens it becomes a Link member of this PC. After that the link is spent.</source>
+        <translation>第一个打开它的浏览器成为本机的 Link 成员。之后链接即失效。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="750" />
+        <source>Works once</source>
+        <translation>只能用一次</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="751" />
+        <source>Good for one day, until %1</source>
+        <translation>有效期一天，至 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="752" />
+        <source>They can watch, never control this PC</source>
+        <translation>只能观看，无法控制本机</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="768" />
+        <location filename="../qml/LinksPage.qml" line="837" />
+        <source>Done</source>
+        <translation>完成</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="772" />
+        <location filename="../qml/LinksPage.qml" line="840" />
+        <source>Copied</source>
+        <translation>已复制</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="772" />
+        <source>Copy link</source>
+        <translation>复制链接</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="801" />
+        <source>An invite key for one browser</source>
+        <translation>供一个浏览器使用的邀请密钥</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="808" />
+        <source>For someone who opened this PC's address, or a link that was already used: the page asks for a key. Tell them this one.</source>
+        <translation>用于打开了本机地址或已用过的链接的人：页面会要求输入密钥，把这个告诉对方。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="828" />
+        <source>Works once · good until %1</source>
+        <translation>只能用一次 · 有效至 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="840" />
+        <source>Copy key</source>
+        <translation>复制密钥</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="868" />
+        <source>Make a new address?</source>
+        <translation>生成新地址？</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="876" />
+        <source>The address in use now stops working at once.</source>
+        <translation>当前使用的地址会立即失效。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="877" />
+        <source>Every Link member is removed (%1 now)</source>
+        <translation>所有 Link 成员都会被移除（现有 %1 位）</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="878" />
+        <source>and the invites that wait are cancelled: everyone has to be invited again at the new address. Phones paired with TMSP Deck are not touched.</source>
+        <translation>待用的邀请也会被取消：所有人都要在新地址重新受邀。用 TMSP Deck 配对的手机不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="887" />
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="895" />
+        <source>New address · everyone needs a new invite</source>
+        <translation>新地址 · 所有人都需要新的邀请</translation>
+    </message>
+</context>
+<context>
     <name>LiveConsole</name>
     <message>
         <location filename="../qml/LiveConsole.qml" line="34" />
@@ -1279,57 +1724,57 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="235" />
+        <location filename="../qml/Main.qml" line="259" />
         <source>%1 · %2 · %n watching</source>
         <translation><numerusform>%1 · %2 · %n 台在看</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="238" />
+        <location filename="../qml/Main.qml" line="262" />
         <source>Back to the player</source>
         <translation>返回播放器</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="244" />
+        <location filename="../qml/Main.qml" line="268" />
         <source>Open a .torrent file</source>
         <translation>打开 .torrent 文件</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="245" />
+        <location filename="../qml/Main.qml" line="269" />
         <source>Torrent files (*.torrent)</source>
         <translation>种子文件 (*.torrent)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="289" />
+        <location filename="../qml/Main.qml" line="313" />
         <source>Drop to open</source>
         <translation>松开即可打开</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="308" />
+        <location filename="../qml/Main.qml" line="332" />
         <source>Link copied. Anyone with it can watch.</source>
         <translation>链接已复制，拿到链接的人都能观看。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="309" />
+        <location filename="../qml/Main.qml" line="333" />
         <source>Your videos are in the new folder.</source>
         <translation>视频已移到新文件夹。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="310" />
+        <location filename="../qml/Main.qml" line="334" />
         <source>The .torrent file is saved.</source>
         <translation>.torrent 文件已保存。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="311" />
+        <location filename="../qml/Main.qml" line="335" />
         <source>The .torrent file couldn’t be saved.</source>
         <translation>无法保存 .torrent 文件。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="312" />
+        <location filename="../qml/Main.qml" line="336" />
         <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
         <translation>视频信息尚未到达，所以还没有可保存的 .torrent 文件。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="295" />
+        <location filename="../qml/Main.qml" line="319" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>支持 .torrent 文件 · 开头下载完即可播放</translation>
     </message>
@@ -2460,7 +2905,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="439" />
-        <location filename="../qml/PlayerPage.qml" line="1893" />
+        <location filename="../qml/PlayerPage.qml" line="1899" />
         <source>Download details</source>
         <translation>下载详情</translation>
     </message>
@@ -2593,7 +3038,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="1315" />
-        <location filename="../qml/PlayerPage.qml" line="2101" />
+        <location filename="../qml/PlayerPage.qml" line="2107" />
         <source>Downloaded</source>
         <translation>已下载</translation>
     </message>
@@ -2833,20 +3278,20 @@
     <message>
         <location filename="../qml/PlayerPage.qml" line="1134" />
         <location filename="../qml/PlayerPage.qml" line="1876" />
-        <location filename="../qml/PlayerPage.qml" line="2034" />
+        <location filename="../qml/PlayerPage.qml" line="2040" />
         <source>Episodes</source>
         <translation>剧集</translation>
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="1134" />
-        <location filename="../qml/PlayerPage.qml" line="2034" />
+        <location filename="../qml/PlayerPage.qml" line="2040" />
         <source>Tracks</source>
         <translation>曲目</translation>
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="1189" />
         <location filename="../qml/PlayerPage.qml" line="1880" />
-        <location filename="../qml/PlayerPage.qml" line="1915" />
+        <location filename="../qml/PlayerPage.qml" line="1921" />
         <source>Cast to TV</source>
         <translation>投屏到电视</translation>
     </message>
@@ -2942,7 +3387,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="1410" />
-        <location filename="../qml/PlayerPage.qml" line="1894" />
+        <location filename="../qml/PlayerPage.qml" line="1900" />
         <source>Open folder</source>
         <translation>打开文件夹</translation>
     </message>
@@ -3177,7 +3622,12 @@
         <translation>音频延后</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2125" />
+        <location filename="../qml/PlayerPage.qml" line="1894" />
+        <source>Always on top</source>
+        <translation>窗口置顶</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="2131" />
         <source>Snapshot saved to Pictures.</source>
         <translation>截图已保存到“图片”文件夹。</translation>
     </message>
@@ -3237,88 +3687,88 @@
         <translation>截图</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1895" />
+        <location filename="../qml/PlayerPage.qml" line="1901" />
         <source>Copy magnet link</source>
         <translation>复制 magnet 链接</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1927" />
+        <location filename="../qml/PlayerPage.qml" line="1933" />
         <source>Searching this Wi-Fi…</source>
         <translation>正在搜索此 Wi-Fi…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1936" />
+        <location filename="../qml/PlayerPage.qml" line="1942" />
         <source>Search again</source>
         <translation>重新搜索</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1944" />
+        <location filename="../qml/PlayerPage.qml" line="1950" />
         <source>No TV found on this network.</source>
         <translation>此网络中未找到电视。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1973" />
-        <location filename="../qml/PlayerPage.qml" line="2099" />
+        <location filename="../qml/PlayerPage.qml" line="1979" />
+        <location filename="../qml/PlayerPage.qml" line="2105" />
         <source>Playing</source>
         <translation>正在播放</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1987" />
+        <location filename="../qml/PlayerPage.qml" line="1993" />
         <source>Stop casting · Play here</source>
         <translation>停止投屏 · 在此播放</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1997" />
+        <location filename="../qml/PlayerPage.qml" line="2003" />
         <source>The TV must be on the same Wi-Fi as this computer. Skip anywhere on the TV and that part still loads first.</source>
         <translation>电视必须与这台电脑连接同一 Wi-Fi。在电视上跳到任意位置，该部分都会优先加载。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2005" />
+        <location filename="../qml/PlayerPage.qml" line="2011" />
         <source>No TV found? Mirror your whole screen instead with &lt;b&gt;%1&lt;/b&gt;.</source>
         <translation>找不到电视？可用 &lt;b&gt;%1&lt;/b&gt; 镜像整个屏幕。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2005" />
+        <location filename="../qml/PlayerPage.qml" line="2011" />
         <source>Screen Mirroring</source>
         <translation>屏幕镜像</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2040" />
+        <location filename="../qml/PlayerPage.qml" line="2046" />
         <source>%1 of %2 watched</source>
         <translation>已看 %1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2040" />
+        <location filename="../qml/PlayerPage.qml" line="2046" />
         <source>%1 of %2 played</source>
         <translation>已播放 %1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2100" />
+        <location filename="../qml/PlayerPage.qml" line="2106" />
         <source>Watched</source>
         <translation>已看完</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2100" />
+        <location filename="../qml/PlayerPage.qml" line="2106" />
         <source>Played</source>
         <translation>已播放</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2114" />
+        <location filename="../qml/PlayerPage.qml" line="2120" />
         <source>Only the track you play and the next one download. Tick others in Details and files to get them too.</source>
         <translation>只下载正在播放的曲目和下一首。想要其他曲目，请在“详情与文件”中勾选。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2115" />
+        <location filename="../qml/PlayerPage.qml" line="2121" />
         <source>Only the episode you watch and the next one download. Tick others in Details and files to get them too.</source>
         <translation>只下载正在看的这一集和下一集。想要其他集，请在“详情和文件”中勾选。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2132" />
+        <location filename="../qml/PlayerPage.qml" line="2138" />
         <source>Add subtitle file</source>
         <translation>添加字幕文件</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2133" />
+        <location filename="../qml/PlayerPage.qml" line="2139" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>字幕 (*.srt *.vtt *.ass *.ssa)</translation>
     </message>
@@ -3339,260 +3789,276 @@
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../qml/Sidebar.qml" line="99" />
+        <location filename="../qml/Sidebar.qml" line="100" />
         <source>My library</source>
         <translation>我的资料库</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="134" />
+        <location filename="../qml/Sidebar.qml" line="135" />
         <source>All videos</source>
         <translation>全部视频</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="135" />
+        <location filename="../qml/Sidebar.qml" line="136" />
         <source>Downloading</source>
         <translation>下载中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="136" />
+        <location filename="../qml/Sidebar.qml" line="137" />
         <source>Sharing</source>
         <translation>分享中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="137" />
+        <location filename="../qml/Sidebar.qml" line="138" />
         <source>Watched</source>
         <translation>已看完</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="149" />
+        <location filename="../qml/Sidebar.qml" line="150" />
         <source>Phones</source>
         <translation>手机</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="157" />
-        <location filename="../qml/Sidebar.qml" line="185" />
-        <location filename="../qml/Sidebar.qml" line="290" />
+        <location filename="../qml/Sidebar.qml" line="158" />
+        <location filename="../qml/Sidebar.qml" line="186" />
+        <location filename="../qml/Sidebar.qml" line="291" />
         <source>Pair a phone</source>
         <translation>配对手机</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="185" />
+        <location filename="../qml/Sidebar.qml" line="186" />
         <source>See the phones</source>
         <translation>查看手机</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="339" />
+        <location filename="../qml/Sidebar.qml" line="340" />
         <source>%1 phones watching</source>
         <translation>%1 台手机在观看</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="319" />
+        <location filename="../qml/Sidebar.qml" line="320" />
         <source>Watch this PC's videos on it</source>
         <translation>在手机上看这台电脑的视频</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="406" />
+        <location filename="../qml/Sidebar.qml" line="357" />
+        <source>Watch together</source>
+        <translation>一起看</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="432" />
         <source>Restart to update</source>
         <translation>重启以更新</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="406" />
+        <location filename="../qml/Sidebar.qml" line="432" />
         <source>Update available</source>
         <translation>有可用更新</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="413" />
+        <location filename="../qml/Sidebar.qml" line="439" />
         <source>Downloading %1%</source>
         <translation>下载中 %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="414" />
-        <location filename="../qml/Sidebar.qml" line="776" />
+        <location filename="../qml/Sidebar.qml" line="440" />
+        <location filename="../qml/Sidebar.qml" line="811" />
         <source>Version %1</source>
         <translation>版本 %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="463" />
+        <location filename="../qml/Sidebar.qml" line="489" />
         <source>Storage</source>
         <translation>存储</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="467" />
+        <location filename="../qml/Sidebar.qml" line="493" />
         <source>%1 of %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="483" />
+        <location filename="../qml/Sidebar.qml" line="509" />
         <source>Limit reached · downloads paused</source>
         <translation>已达上限 · 下载已暂停</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="484" />
-        <location filename="../qml/Sidebar.qml" line="641" />
-        <location filename="../qml/Sidebar.qml" line="649" />
+        <location filename="../qml/Sidebar.qml" line="510" />
+        <location filename="../qml/Sidebar.qml" line="667" />
+        <location filename="../qml/Sidebar.qml" line="675" />
         <source>No limit</source>
         <translation>不限制</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="485" />
+        <location filename="../qml/Sidebar.qml" line="511" />
         <source>%1 free on %2</source>
         <translation>%2 可用 %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="570" />
+        <location filename="../qml/Sidebar.qml" line="596" />
         <source>Resume sharing</source>
         <translation>继续分享</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="570" />
+        <location filename="../qml/Sidebar.qml" line="596" />
         <source>Pause sharing</source>
         <translation>暂停分享</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="584" />
+        <location filename="../qml/Sidebar.qml" line="610" />
         <source>See the peers</source>
         <translation>查看节点</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="559" />
+        <location filename="../qml/Sidebar.qml" line="585" />
         <source>Speed limits</source>
         <translation>速度限制</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="107" />
+        <location filename="../qml/Sidebar.qml" line="108" />
         <source>Add a video</source>
         <translation>添加视频</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="283" />
+        <location filename="../qml/Sidebar.qml" line="284" />
         <source>online</source>
         <translation>在线</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="359" />
+        <location filename="../qml/Sidebar.qml" line="373" />
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="383" />
         <source>Go live</source>
         <translation>开始直播</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="437" />
+        <location filename="../qml/Sidebar.qml" line="463" />
         <source>This PC</source>
         <translation>这台电脑</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="494" />
+        <location filename="../qml/Sidebar.qml" line="520" />
         <source>Network</source>
         <translation>网络</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="534" />
+        <location filename="../qml/Sidebar.qml" line="560" />
         <source>Sharing paused</source>
         <translation>已暂停分享</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="534" />
+        <location filename="../qml/Sidebar.qml" line="560" />
         <source>Online</source>
         <translation>在线</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="543" />
+        <location filename="../qml/Sidebar.qml" line="569" />
         <source>Downloads too</source>
         <translation>下载也一样</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="607" />
+        <location filename="../qml/Sidebar.qml" line="633" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n 个节点</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="615" />
+        <location filename="../qml/Sidebar.qml" line="641" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 在发给你 · %2 在接收</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="649" />
+        <location filename="../qml/Sidebar.qml" line="375" />
+        <location filename="../qml/Sidebar.qml" line="675" />
         <source>Off</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="672" />
-        <location filename="../qml/Sidebar.qml" line="692" />
+        <location filename="../qml/Sidebar.qml" line="698" />
+        <location filename="../qml/Sidebar.qml" line="718" />
         <source>Others can't connect to you</source>
         <translation>其他人无法连接到你</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="701" />
+        <location filename="../qml/Sidebar.qml" line="727" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>你的网络运营商让多户人家共用一个地址 (CGNAT)，所以互联网上的电脑无法主动连接到你。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="703" />
+        <location filename="../qml/Sidebar.qml" line="729" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>你的路由器没有为本应用打开端口，所以互联网上的电脑无法主动连接到你。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="704" />
+        <location filename="../qml/Sidebar.qml" line="730" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>你和互联网之间有东西拒绝了连向你的连接：防火墙，或你的路由器前面的另一台路由器。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="707" />
+        <location filename="../qml/Sidebar.qml" line="733" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>视频仍能下载，但你只能与自己主动连接的节点分享。如果它们都已拥有该视频，就不会有任何上传。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="714" />
+        <location filename="../qml/Sidebar.qml" line="740" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>解决方法：向网络运营商申请公网 IP 地址。如果路由器允许，IPv6 节点仍可连接到你。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="716" />
+        <location filename="../qml/Sidebar.qml" line="742" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>解决方法：在路由器设置中打开 UPnP，或把端口 %1（TCP 和 UDP）转发到这台电脑。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="717" />
+        <location filename="../qml/Sidebar.qml" line="743" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>解决方法：在防火墙中允许本应用，或把端口 %1（TCP 和 UDP）转发到这台电脑。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="722" />
+        <location filename="../qml/Sidebar.qml" line="748" />
         <source>Got it</source>
         <translation>知道了</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="641" />
-        <location filename="../qml/Sidebar.qml" line="649" />
+        <location filename="../qml/Sidebar.qml" line="667" />
+        <location filename="../qml/Sidebar.qml" line="675" />
         <source>Limit</source>
         <translation>限速</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="739" />
+        <location filename="../qml/Sidebar.qml" line="765" />
         <source>Dark</source>
         <translation>深色</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="739" />
+        <location filename="../qml/Sidebar.qml" line="765" />
         <source>Light</source>
         <translation>浅色</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="739" />
+        <location filename="../qml/Sidebar.qml" line="765" />
         <source>Match system</source>
         <translation>跟随系统</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="747" />
+        <location filename="../qml/Sidebar.qml" line="772" />
+        <source>Always on top</source>
+        <translation>窗口置顶</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="782" />
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="776" />
-        <location filename="../qml/Sidebar.qml" line="777" />
+        <location filename="../qml/Sidebar.qml" line="811" />
+        <location filename="../qml/Sidebar.qml" line="812" />
         <source>Updates</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="783" />
+        <location filename="../qml/Sidebar.qml" line="818" />
         <source>About</source>
         <translation>关于</translation>
     </message>
@@ -4289,32 +4755,37 @@
         <translation>与其他人分享视频</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="84" />
+        <location filename="../qml/TrayMenu.qml" line="85" />
+        <source>Always on top</source>
+        <translation>窗口置顶</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayMenu.qml" line="88" />
         <source>Storage…</source>
         <translation>存储…</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="85" />
+        <location filename="../qml/TrayMenu.qml" line="89" />
         <source>Open downloads folder</source>
         <translation>打开下载文件夹</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="90" />
+        <location filename="../qml/TrayMenu.qml" line="94" />
         <source>Restart to update</source>
         <translation>重启以更新</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="90" />
+        <location filename="../qml/TrayMenu.qml" line="94" />
         <source>Update to %1</source>
         <translation>更新到 %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="93" />
+        <location filename="../qml/TrayMenu.qml" line="97" />
         <source>About %1</source>
         <translation>关于 %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="94" />
+        <location filename="../qml/TrayMenu.qml" line="98" />
         <source>Quit %1</source>
         <translation>退出 %1</translation>
     </message>

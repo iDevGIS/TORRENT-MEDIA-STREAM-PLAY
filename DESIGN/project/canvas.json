@@ -840,6 +840,62 @@
    "h": 800,
    "title": "08e Back while live · dark",
    "is_interactive": true
+  },
+  "Links.dc.html": {
+   "x": 49320,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "09 Link · people who watch this PC from a browser (Link members) · the address, members, invites that wait · sidebar → Link",
+   "is_interactive": true
+  },
+  "LinksDark.dc.html": {
+   "x": 49320,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "09 Link · dark",
+   "is_interactive": true
+  },
+  "LinksOff.dc.html": {
+   "x": 49320,
+   "y": 2400,
+   "w": 1280,
+   "h": 800,
+   "title": "09a Link before it is turned on · what it is",
+   "is_interactive": true
+  },
+  "LinksInvite.dc.html": {
+   "x": 50680,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "09b Invite link · works once, lasts a day: the first browser to open it becomes a member",
+   "is_interactive": true
+  },
+  "LinksKeyDark.dc.html": {
+   "x": 50680,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "09c Invite key · for a browser whose link was already used · dark",
+   "is_interactive": true
+  },
+  "LinksRegen.dc.html": {
+   "x": 52040,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "09d New address · the old one stops, every Link member has to be invited again (confirm)",
+   "is_interactive": true
+  },
+  "LinksRegenDark.dc.html": {
+   "x": 52040,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "09d New address · dark",
+   "is_interactive": true
   }
  },
  "createdOnFiles": {
@@ -1025,6 +1081,14 @@
    "w": 460,
    "x": 31320,
    "y": 2400
+  },
+  "linkNote": {
+   "x": 49320,
+   "y": -560,
+   "w": 900,
+   "size": "m",
+   "fill": "blue",
+   "text": "09 Link (Link members): people watch this PC's videos in a browser, nothing to install\n\n• Sidebar → Link. Turning it on gives this PC a web address: link.desktop-deck.com/{host-key}. It stays the same until New address\n• The address alone lets nobody in. Invite link: works once, lasts a day; the first browser that opens it becomes a Link member (a token kept in that browser). A second browser on the same link is asked for an Invite key, which the host makes here: once, a day\n• Link members are their own group, apart from Phones (TMSP Deck): always Viewer, never Remote; Block / Remove per member; up to 4 here at once\n• New address: the old one stops, every member is removed and waiting invites are cancelled; phones are not touched\n• The page itself is on the TMSP Deck canvas (10 Link on the web: phone and iPad)\n\nPlay: Invite link / Invite key open their dialogs and add a row under Invites · Copy · × cancels an invite · Block / Unblock · the bin removes a member · New address → confirm → a new key, lists emptied · the switch turns Link off (09a)"
   }
  },
  "order": [
@@ -1132,7 +1196,14 @@
   "LiveEnd.dc.html",
   "LiveEndedDark.dc.html",
   "MainLive.dc.html",
-  "MainLiveDark.dc.html"
+  "MainLiveDark.dc.html",
+  "Links.dc.html",
+  "LinksDark.dc.html",
+  "LinksOff.dc.html",
+  "LinksInvite.dc.html",
+  "LinksKeyDark.dc.html",
+  "LinksRegen.dc.html",
+  "LinksRegenDark.dc.html"
  ],
  "pages": [],
  "title": "P2P Stream Play — App Interface (Phase 1)"

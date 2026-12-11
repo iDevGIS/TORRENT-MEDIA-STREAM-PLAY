@@ -8,6 +8,9 @@ var paths = {
     // TMSP Deck Live: the same paths as DESIGN/project/LiveConsole.dc.html
     live: "M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14M12 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z",
     chat: "M4 5h16v11H9l-5 4z",
+    // the Link page: the same paths as DESIGN/project/Links.dc.html
+    key: "M8 19a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 12l9-9M17 6l3 3M14 9l2.5 2.5",
+    copy: "M9 9h10v11H9zM5 15V4h10",
     send: "M4 12l16-8-6 16-2.5-6.5z",
     downSeat: "M12 5v12M6 12l6 6 6-6",
     // TMSP Deck (Phones page): the same paths as DESIGN/project/Phones.dc.html
@@ -115,6 +118,7 @@ var paths = {
     vizWave: "M3 12h2l1.5-4 2 9 2-12 2 14 2-10 2 6 1.5-3H21",
     vizSine: "M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4 5-3",
     vizRing: O(12, 12, 4) + "M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1",
+    pin: "M9 3.5h6l-1 5.5 3 3v2H7v-2l3-3zM12 14v6.5",
     pip: "M21 11V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h7M13 14h8v6h-8z",
     pipExit: "M21 13v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h7M14 10l7-7M15 3h6v6",
     vizTerrain: "M2 19l5-8 4 5 3-4 3 3 5-6M2 15l4-5 4 4 3-5 4 3 5-5"

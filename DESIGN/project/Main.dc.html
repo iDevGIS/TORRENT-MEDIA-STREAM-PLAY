@@ -84,12 +84,23 @@ aside>*,aside .nav{flex-shrink:0}
         <span style="flex: 1">{{t.publish}}</span>
         <span style="font-size: 10px; font-weight: 600; padding: 3px 7px; border-radius: 999px; background: {{c.tile}}; color: {{c.dim}}">{{t.soon}}</span>
       </a>
-      <!-- Go live (TMSP Deck Live room): opens the Go live console (LiveConsole.dc.html) -->
-      <a class="nav" href="{{liveHref}}" style="display: flex; align-items: center; gap: 11px; height: 42px; padding: 0 8px; border-radius: 11px; color: {{c.text}}; text-decoration: none; font-size: 14px">
-        <span style="width: 28px; height: 28px; border-radius: 8px; background: {{c.tile}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14M12 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z"></path></svg></span>
-        <span style="flex: 1">{{liveLabel}}</span>
-        <sc-if value="{{liveOn}}" hint-placeholder-val="{{ false }}"><span style="height: 20px; padding: 0 7px; border-radius: 10px; background: {{liveRed}}; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .5px; display: inline-flex; align-items: center; gap: 5px"><span style="width: 5px; height: 5px; border-radius: 3px; background: #fff"></span>LIVE</span></sc-if>
-      </a>
+      <!-- Watch together: one card, as Storage and Online (Sidebar.qml togetherCard). Link = people watching in a browser
+           (Links.dc.html; the number is who is here now, "Off" while Link is off); Go live = TMSP Deck's live room
+           (LiveConsole.dc.html; a red LIVE tag while a room is on air) -->
+      <span style="padding: 18px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: {{c.dim}}">{{togetherLabel}}</span>
+      <div style="margin-bottom: 8px; padding: 4px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; display: flex; flex-direction: column; gap: 2px">
+        <a class="nav" href="{{linksHref}}" style="display: flex; align-items: center; gap: 11px; height: 42px; padding: 0 8px; border-radius: 11px; color: {{c.text}}; text-decoration: none; font-size: 14px">
+          <span style="width: 28px; height: 28px; border-radius: 8px; background: {{c.tile}}; color: {{c.dim}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.globe}}"></path></svg></span>
+          <span style="flex: 1">Link</span>
+          <span style="font-size: 12px; color: {{c.dim}}; font-family: 'Geist Mono', monospace">2</span>
+        </a>
+        <span style="height: 1px; margin: 0 10px; background: {{c.line}}"></span>
+        <a class="nav" href="{{liveHref}}" style="display: flex; align-items: center; gap: 11px; height: 42px; padding: 0 8px; border-radius: 11px; color: {{c.text}}; text-decoration: none; font-size: 14px">
+          <span style="width: 28px; height: 28px; border-radius: 8px; background: {{c.tile}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14M12 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z"></path></svg></span>
+          <span style="flex: 1">{{liveLabel}}</span>
+          <sc-if value="{{liveOn}}" hint-placeholder-val="{{ false }}"><span style="height: 20px; padding: 0 7px; border-radius: 10px; background: {{liveRed}}; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .5px; display: inline-flex; align-items: center; gap: 5px"><span style="width: 5px; height: 5px; border-radius: 3px; background: #fff"></span>LIVE</span></sc-if>
+        </a>
+      </div>
 
       <span style="flex: 1"></span>
 
@@ -171,6 +182,10 @@ aside>*,aside .nav{flex-shrink:0}
           <span style="width: 28px; height: 28px; border-radius: 8px; background: {{c.tile}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.settings}}"></path></svg></span>
           <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.settings}}</span>
         </a>
+        <!-- Always on top (setting alwaysOnTop; also in the player's menu and the tray menu, Ctrl+T): filled while it is on -->
+        <button type="button" class="btn" onClick="{{toggleOnTop}}" aria-pressed="{{onTop}}" aria-label="Always on top" style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid {{pinLine}}; background: {{pinBg}}; color: {{pinInk}}; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h6l-1 5.5 3 3v2H7v-2l3-3zM12 14v6.5"></path></svg>
+        </button>
         <button type="button" class="btn" onClick="{{toggleLang}}" aria-haspopup="menu" aria-expanded="{{langOpen}}" aria-label="{{t.lang}}: {{langName}}" title="{{t.lang}}" style="height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{langBtnBg}}; color: {{c.text}}; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; flex-shrink: 0">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.globe}}"></path></svg>
           {{langCode}}
@@ -682,6 +697,10 @@ class Component extends DCLogic {
       playerHref: theme === 'dark' ? 'PlayerDark.dc.html' : 'Player.dc.html',
       phonesHref: theme === 'dark' ? 'PhonesDark.dc.html' : 'Phones.dc.html',
       liveOn: !!this.props.live,
+      linksHref: theme === 'dark' ? 'LinksDark.dc.html' : 'Links.dc.html',
+      togetherLabel: { en: 'Watch together', th: 'ดูด้วยกัน', ja: 'いっしょに見る', ko: '함께 보기', zh: '一起看', vi: 'Xem cùng nhau', id: 'Nonton bareng' }[lang] || 'Watch together',
+      onTop: !!s.onTop, toggleOnTop: () => this.setState({ onTop: !s.onTop }),
+      pinBg: s.onTop ? c.primary : c.card, pinInk: s.onTop ? "#FFFFFF" : c.dim, pinLine: s.onTop ? "transparent" : c.line,
       liveHref: this.props.live ? (theme === 'dark' ? 'LiveOnAirDark.dc.html' : 'LiveOnAir.dc.html') : (theme === 'dark' ? 'LiveConsoleDark.dc.html' : 'LiveConsole.dc.html'),
       liveEndHref: theme === 'dark' ? 'LiveEndedDark.dc.html' : 'LiveEnd.dc.html',
       liveRed: theme === 'dark' ? '#E0475E' : '#D93B52', liveInk: theme === 'dark' ? '#FF9AA8' : '#B4233A',

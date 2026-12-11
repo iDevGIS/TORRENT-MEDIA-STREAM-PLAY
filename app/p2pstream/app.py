@@ -262,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
             return next((k for k, v in library.lessons.items() if part in v.name.lower()),
                         next(iter(library.lessons)))
 
-        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|about|updates|whatsnew:<v>|play|phones[:pair|:link|:edit]|live[:on]: open a dialog/menu for the screenshot
+        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|about|updates|whatsnew:<v>|play|phones[:pair|:link|:edit]|links[:link|:key|:new]|live[:on]: open a dialog/menu for the screenshot
             what = os.environ.get("P2PSTREAM_DEV_OPEN", "")
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
@@ -294,6 +294,14 @@ def main(argv: list[str] | None = None) -> int:
                 window.setProperty("liveOpen", True)
                 if what.endswith(":on") and library.lessons:
                     deck.liveStart(dev_video(), -1, "Movie night", "all", [], True, True)
+            elif what.startswith("links"):    # links (the Link page), links:link / :key (a new invite's dialog), :new
+                window.setProperty("linksOpen", True)
+                kind = what.partition(":")[2]
+                if kind in ("link", "key"):
+                    QTimer.singleShot(1500, lambda: QMetaObject.invokeMethod(
+                        window.findChild(QObject, "linksPage"), "invite", Q_ARG("QVariant", kind)))
+                elif kind == "new":
+                    QTimer.singleShot(400, lambda: window.findChild(QObject, "linksPage").setProperty("dialog", "regen"))
             elif what.startswith("phones"):   # phones, phones:pair (the Pair dialog with a real code), phones:edit
                 window.setProperty("phonesOpen", True)   # phones:link = :pair and its link copied (a dev phone pairs)
                 if what.endswith(":pair") or what.endswith(":link"):

@@ -17,6 +17,7 @@ Item {
     signal openAbout()
     signal openPeers()                   // the Online card: the Peers page (Main)
     signal openPhones(bool pair)         // the Phones card: TMSP Deck's phones (Main); pair = open the Pair dialog too
+    signal openLinks()                   // Link: the people who watch from a browser (Main)
     signal openLive()                    // Go live: TMSP Deck's live room console (Main)
     property bool phonesActive: false
     signal openTorrentFile()             // the "Open .torrent" link under the magnet field (Main's file dialog)
@@ -351,25 +352,50 @@ Item {
                     }
                 }
 
-                // Go live (TMSP Deck's live room): opens the console; a red LIVE tag while a room is on air
-                NavItem {
-                    objectName: "goLiveItem"
-                    Layout.topMargin: 6
-                    iconName: "live"
-                    text: qsTr("Go live")
-                    onClicked: page.openLive()
-                    Rectangle {
-                        visible: !!deck.live.on
-                        anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
-                        width: liveTag.implicitWidth + 22; height: 20; radius: 10
-                        color: Theme.live
-                        Rectangle { x: 7; anchors.verticalCenter: parent.verticalCenter; width: 5; height: 5; radius: 3; color: "white" }
-                        Text {
-                            id: liveTag
-                            x: 15; anchors.verticalCenter: parent.verticalCenter
-                            text: "LIVE"
-                            font.family: Theme.font; font.pixelSize: 10; font.weight: Font.ExtraBold; font.letterSpacing: 0.5
-                            color: "white"
+                // Watch together: one card, as Storage and Online have (เฮีย 2026-12-12: two loose rows under the Phones
+                // card read as part of nothing). Link = people watching in a browser; Go live = TMSP Deck's live room.
+                SectionLabel { text: qsTr("Watch together"); Layout.topMargin: 18 }
+                Rectangle {
+                    objectName: "togetherCard"
+                    Layout.fillWidth: true
+                    implicitHeight: togetherCol.implicitHeight + 8
+                    radius: 14
+                    color: Theme.card
+                    border.color: Theme.line
+                    ColumnLayout {
+                        id: togetherCol
+                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 4 }
+                        spacing: 2
+                        // Link: people who watch from a browser; the count is who is here now, while Link is on
+                        NavItem {
+                            objectName: "linkItem"
+                            iconName: "globe"
+                            text: qsTr("Link")
+                            count: deck.linkOn ? deck.linkMembers.filter((m) => m.online).length : -1
+                            badge: deck.linkOn ? "" : qsTr("Off")
+                            onClicked: page.openLinks()
+                        }
+                        Rectangle { Layout.fillWidth: true; Layout.leftMargin: 10; Layout.rightMargin: 10; implicitHeight: 1; color: Theme.line }
+                        // Go live (TMSP Deck's live room): opens the console; a red LIVE tag while a room is on air
+                        NavItem {
+                            objectName: "goLiveItem"
+                            iconName: "live"
+                            text: qsTr("Go live")
+                            onClicked: page.openLive()
+                            Rectangle {
+                                visible: !!deck.live.on
+                                anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                                width: liveTag.implicitWidth + 22; height: 20; radius: 10
+                                color: Theme.live
+                                Rectangle { x: 7; anchors.verticalCenter: parent.verticalCenter; width: 5; height: 5; radius: 3; color: "white" }
+                                Text {
+                                    id: liveTag
+                                    x: 15; anchors.verticalCenter: parent.verticalCenter
+                                    text: "LIVE"
+                                    font.family: Theme.font; font.pixelSize: 10; font.weight: Font.ExtraBold; font.letterSpacing: 0.5
+                                    color: "white"
+                                }
+                            }
                         }
                     }
                 }
@@ -738,6 +764,15 @@ Item {
                         iconName: backend.theme === "dark" ? "moon" : backend.theme === "light" ? "sun" : "settings"
                         text: backend.theme === "dark" ? qsTr("Dark") : backend.theme === "light" ? qsTr("Light") : qsTr("Match system")
                         onClicked: backend.theme = backend.theme === "system" ? "light" : backend.theme === "light" ? "dark" : "system"
+                    }
+                    AppButton {                 // always on top: the window stays over other windows (Ctrl+T)
+                        objectName: "onTopButton"
+                        kind: backend.alwaysOnTop ? "primary" : "soft"; compact: true      // filled while it is on
+                        iconName: "pin"
+                        Accessible.name: qsTr("Always on top")
+                        Accessible.checkable: true
+                        Accessible.checked: backend.alwaysOnTop
+                        onClicked: backend.alwaysOnTop = !backend.alwaysOnTop
                     }
                     AppButton {
                         id: langBtn

@@ -807,6 +807,451 @@
     </message>
 </context>
 <context>
+    <name>LinksPage</name>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="33" />
+        <source>A browser</source>
+        <translation>เบราว์เซอร์</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="42" />
+        <source>%1 h left</source>
+        <translation>เหลือ %1 ชม.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="42" />
+        <source>%1 min left</source>
+        <translation>เหลือ %1 นาที</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="45" />
+        <source>Blocked until you unblock it</source>
+        <translation>บล็อกจนกว่าจะปลดบล็อก</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="46" />
+        <source>Watching %1</source>
+        <translation>กำลังดู %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="46" />
+        <source>Sound only</source>
+        <translation>เสียงอย่างเดียว</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="47" />
+        <source>In the library</source>
+        <translation>อยู่ในคลัง</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="48" />
+        <source>Last seen %1</source>
+        <translation>เห็นล่าสุด %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="52" />
+        <source>Straight to this PC</source>
+        <translation>ตรงถึง PC นี้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="52" />
+        <source>Through the relay</source>
+        <translation>ผ่านรีเลย์</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="56" />
+        <source>Used by %1 · %2</source>
+        <translation>ใช้โดย %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="56" />
+        <source>Used · %1</source>
+        <translation>ใช้แล้ว · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="57" />
+        <source>Ran out · %1</source>
+        <translation>หมดอายุ · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="61" />
+        <source>Connecting to the relay…</source>
+        <translation>กำลังต่อ relay…</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="62" />
+        <source>The relay turned this PC away. Try again after restarting the app.</source>
+        <translation>relay ไม่รับพีซีเครื่องนี้ ลองเปิดแอปใหม่แล้วลองอีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="63" />
+        <source>Another copy of this app is using the relay for this PC.</source>
+        <translation>มีแอปอีกตัวใช้ relay ของพีซีเครื่องนี้อยู่</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="77" />
+        <source>Too many invites are waiting. Cancel one first.</source>
+        <translation>มีคำเชิญรออยู่มากเกินไป ยกเลิกสักอันก่อน</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="83" />
+        <source>This PC could not open its port for phones. Close other copies of the app and try again.</source>
+        <translation>เครื่องนี้เปิดพอร์ตสำหรับมือถือไม่ได้ ปิดแอปที่เปิดซ้อนอยู่แล้วลองใหม่</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="109" />
+        <source>Back</source>
+        <translation>กลับ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="137" />
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="140" />
+        <source>%1 Link members · %2 here now · they watch in a browser, nothing to install</source>
+        <translation>สมาชิก Link %1 คน · อยู่ตอนนี้ %2 · ดูผ่านเบราว์เซอร์ ไม่ต้องติดตั้งอะไร</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="141" />
+        <source>Off · nobody can reach this PC from a browser</source>
+        <translation>ปิดอยู่ · ไม่มีใครเข้าถึง PC นี้จากเบราว์เซอร์ได้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="151" />
+        <location filename="../qml/LinksPage.qml" line="642" />
+        <source>Invite key</source>
+        <translation>คีย์เชิญ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="159" />
+        <location filename="../qml/LinksPage.qml" line="635" />
+        <location filename="../qml/LinksPage.qml" line="709" />
+        <source>Invite link</source>
+        <translation>ลิงก์เชิญ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="181" />
+        <source>Let someone watch from a browser</source>
+        <translation>ให้คนอื่นดูผ่านเบราว์เซอร์</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="189" />
+        <source>Link gives this PC a web address. People you invite open it on a phone, an iPad or a computer and watch your videos there: nothing to install. They can only watch; they never control this PC.</source>
+        <translation>Link ให้ PC นี้มีที่อยู่เว็บ คนที่คุณเชิญเปิดได้จากมือถือ iPad หรือคอมพิวเตอร์ แล้วดูวิดีโอของคุณที่นั่น ไม่ต้องติดตั้งอะไร พวกเขาดูได้อย่างเดียว ควบคุม PC นี้ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="199" />
+        <source>Make an invite link and send it to one person. It works once and lasts a day.</source>
+        <translation>สร้างลิงก์เชิญแล้วส่งให้คนหนึ่งคน ใช้ได้ครั้งเดียว มีอายุหนึ่งวัน</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="200" />
+        <source>The first browser that opens it becomes a Link member and keeps its place.</source>
+        <translation>เบราว์เซอร์แรกที่เปิดจะได้เป็นสมาชิก Link และอยู่ต่อไปได้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="201" />
+        <source>Block or remove a member here at any time, or make a new address to start over.</source>
+        <translation>บล็อกหรือลบสมาชิกได้ที่นี่ทุกเมื่อ หรือสร้างที่อยู่ใหม่เพื่อเริ่มใหม่ทั้งหมด</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="226" />
+        <source>Turn on Link</source>
+        <translation>เปิด Link</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="233" />
+        <source>This copy of the app can't be reached from outside the home.</source>
+        <translation>แอปตัวนี้ต่อจากนอกบ้านไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="234" />
+        <source>The address is made on this PC. Video goes straight from this PC to the browser, encrypted.</source>
+        <translation>ที่อยู่ถูกสร้างบน PC นี้ วิดีโอส่งตรงจาก PC นี้ไปยังเบราว์เซอร์แบบเข้ารหัส</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="269" />
+        <source>THIS PC'S ADDRESS</source>
+        <translation>ที่อยู่ของ PC นี้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="280" />
+        <source>It stays the same until you make a new one. Knowing it is not enough: a browser gets in only with an invite.</source>
+        <translation>ที่อยู่นี้คงเดิมจนกว่าจะสร้างใหม่ แค่รู้ที่อยู่ยังเข้าไม่ได้ เบราว์เซอร์ต้องมีคำเชิญเท่านั้น</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="288" />
+        <location filename="../qml/LinksPage.qml" line="601" />
+        <source>Copy</source>
+        <translation>คัดลอก</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="289" />
+        <source>Address copied</source>
+        <translation>คัดลอกที่อยู่แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="295" />
+        <location filename="../qml/LinksPage.qml" line="891" />
+        <source>New address</source>
+        <translation>ที่อยู่ใหม่</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="303" />
+        <source>Link is on</source>
+        <translation>Link เปิดอยู่</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="323" />
+        <source>Link members</source>
+        <translation>สมาชิก Link</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="323" />
+        <source>browsers</source>
+        <translation>เบราว์เซอร์</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="324" />
+        <source>Here now</source>
+        <translation>อยู่ตอนนี้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="324" />
+        <source>of 4 at once</source>
+        <translation>จาก 4 พร้อมกัน</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="325" />
+        <source>Watching</source>
+        <translation>กำลังดู</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="325" />
+        <source>right now</source>
+        <translation>ตอนนี้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="326" />
+        <source>Invites waiting</source>
+        <translation>คำเชิญที่รออยู่</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="326" />
+        <source>not opened yet</source>
+        <translation>ยังไม่ถูกเปิด</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="371" />
+        <source>LINK MEMBER</source>
+        <translation>สมาชิก LINK</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="371" />
+        <source>NOW</source>
+        <translation>ตอนนี้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="371" />
+        <source>CONNECTION</source>
+        <translation>การเชื่อมต่อ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="371" />
+        <source>JOINED</source>
+        <translation>เข้าร่วม</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="460" />
+        <source>%1 to this browser</source>
+        <translation>%1 ไปยังเบราว์เซอร์นี้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="486" />
+        <source>Remove</source>
+        <translation>ลบ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="490" />
+        <source>%1 was removed · that browser needs a new invite</source>
+        <translation>ลบ %1 แล้ว · เบราว์เซอร์นั้นต้องได้คำเชิญใหม่</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="497" />
+        <source>Unblock</source>
+        <translation>ปลดบล็อก</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="497" />
+        <source>Block</source>
+        <translation>บล็อก</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="501" />
+        <source>%1 can watch again</source>
+        <translation>%1 ดูได้อีกครั้งแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="501" />
+        <source>%1 is blocked</source>
+        <translation>บล็อก %1 แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="513" />
+        <source>Nobody yet. Make an invite link and send it: the first browser that opens it becomes a Link member.</source>
+        <translation>ยังไม่มีใคร สร้างลิงก์เชิญแล้วส่งไป เบราว์เซอร์แรกที่เปิดจะได้เป็นสมาชิก Link</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="526" />
+        <source>Link members only watch. They see what is ready and what is downloading, never peers, speeds or limits. Up to 4 watch at once.</source>
+        <translation>สมาชิก Link ดูได้อย่างเดียว เห็นว่าอะไรพร้อมดูและอะไรกำลังดาวน์โหลด ไม่เห็นเพียร์ ความเร็ว หรือขีดจำกัด ดูพร้อมกันได้สูงสุด 4 คน</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="550" />
+        <source>Invites</source>
+        <translation>คำเชิญ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="551" />
+        <source>Each works once and lasts a day.</source>
+        <translation>แต่ละอันใช้ได้ครั้งเดียว มีอายุหนึ่งวัน</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="603" />
+        <source>Invite key copied</source>
+        <translation>คัดลอกคีย์เชิญแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="603" />
+        <source>Invite link copied</source>
+        <translation>คัดลอกลิงก์เชิญแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="611" />
+        <source>Cancel this invite</source>
+        <translation>ยกเลิกคำเชิญนี้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="612" />
+        <source>Invite cancelled</source>
+        <translation>ยกเลิกคำเชิญแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="619" />
+        <source>No invite waits.</source>
+        <translation>ไม่มีคำเชิญรออยู่</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="635" />
+        <source>the first browser to open it becomes a member.</source>
+        <translation>เบราว์เซอร์แรกที่เปิดจะได้เป็นสมาชิก</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="642" />
+        <source>for someone whose link was already opened by another browser. The page asks them for it.</source>
+        <translation>สำหรับคนที่ลิงก์ถูกเบราว์เซอร์อื่นเปิดไปแล้ว หน้าเว็บจะถามคีย์จากเขา</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="714" />
+        <source>Or let them scan this</source>
+        <translation>หรือให้เขาสแกนอันนี้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="724" />
+        <source>Send this link to one person</source>
+        <translation>ส่งลิงก์นี้ให้คนหนึ่งคน</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="731" />
+        <source>The first browser that opens it becomes a Link member of this PC. After that the link is spent.</source>
+        <translation>เบราว์เซอร์แรกที่เปิดจะได้เป็นสมาชิก Link ของ PC นี้ หลังจากนั้นลิงก์จะใช้ไม่ได้อีก</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="750" />
+        <source>Works once</source>
+        <translation>ใช้ได้ครั้งเดียว</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="751" />
+        <source>Good for one day, until %1</source>
+        <translation>ใช้ได้หนึ่งวัน ถึง %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="752" />
+        <source>They can watch, never control this PC</source>
+        <translation>ดูได้อย่างเดียว ควบคุม PC นี้ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="768" />
+        <location filename="../qml/LinksPage.qml" line="837" />
+        <source>Done</source>
+        <translation>เสร็จ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="772" />
+        <location filename="../qml/LinksPage.qml" line="840" />
+        <source>Copied</source>
+        <translation>คัดลอกแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="772" />
+        <source>Copy link</source>
+        <translation>คัดลอกลิงก์</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="801" />
+        <source>An invite key for one browser</source>
+        <translation>คีย์เชิญสำหรับเบราว์เซอร์หนึ่งตัว</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="808" />
+        <source>For someone who opened this PC's address, or a link that was already used: the page asks for a key. Tell them this one.</source>
+        <translation>สำหรับคนที่เปิดที่อยู่ของ PC นี้ หรือเปิดลิงก์ที่ถูกใช้ไปแล้ว หน้าเว็บจะถามคีย์ ให้บอกคีย์นี้</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="828" />
+        <source>Works once · good until %1</source>
+        <translation>ใช้ได้ครั้งเดียว · ถึง %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="840" />
+        <source>Copy key</source>
+        <translation>คัดลอกคีย์</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="868" />
+        <source>Make a new address?</source>
+        <translation>สร้างที่อยู่ใหม่?</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="876" />
+        <source>The address in use now stops working at once.</source>
+        <translation>ที่อยู่ที่ใช้อยู่ตอนนี้จะใช้ไม่ได้ทันที</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="877" />
+        <source>Every Link member is removed (%1 now)</source>
+        <translation>สมาชิก Link ทุกคนจะถูกลบ (ตอนนี้ %1 คน)</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="878" />
+        <source>and the invites that wait are cancelled: everyone has to be invited again at the new address. Phones paired with TMSP Deck are not touched.</source>
+        <translation>และคำเชิญที่รออยู่จะถูกยกเลิก ทุกคนต้องถูกเชิญใหม่ที่ที่อยู่ใหม่ มือถือที่จับคู่ด้วย TMSP Deck ไม่ได้รับผลกระทบ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="887" />
+        <source>Cancel</source>
+        <translation>ยกเลิก</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="895" />
+        <source>New address · everyone needs a new invite</source>
+        <translation>ที่อยู่ใหม่ · ทุกคนต้องได้คำเชิญใหม่</translation>
+    </message>
+</context>
+<context>
     <name>LiveConsole</name>
     <message>
         <location filename="../qml/LiveConsole.qml" line="34" />
@@ -1279,57 +1724,57 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="235" />
+        <location filename="../qml/Main.qml" line="259" />
         <source>%1 · %2 · %n watching</source>
         <translation><numerusform>%1 · %2 · ดูอยู่ %n เครื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="238" />
+        <location filename="../qml/Main.qml" line="262" />
         <source>Back to the player</source>
         <translation>กลับไปที่เครื่องเล่น</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="244" />
+        <location filename="../qml/Main.qml" line="268" />
         <source>Open a .torrent file</source>
         <translation>เปิดไฟล์ .torrent</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="245" />
+        <location filename="../qml/Main.qml" line="269" />
         <source>Torrent files (*.torrent)</source>
         <translation>ไฟล์ทอร์เรนต์ (*.torrent)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="289" />
+        <location filename="../qml/Main.qml" line="313" />
         <source>Drop to open</source>
         <translation>ปล่อยเพื่อเปิด</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="308" />
+        <location filename="../qml/Main.qml" line="332" />
         <source>Link copied. Anyone with it can watch.</source>
         <translation>คัดลอกลิงก์แล้ว ใครมีลิงก์นี้ก็ดูได้</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="309" />
+        <location filename="../qml/Main.qml" line="333" />
         <source>Your videos are in the new folder.</source>
         <translation>ย้ายวิดีโอไปโฟลเดอร์ใหม่แล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="310" />
+        <location filename="../qml/Main.qml" line="334" />
         <source>The .torrent file is saved.</source>
         <translation>บันทึกไฟล์ .torrent แล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="311" />
+        <location filename="../qml/Main.qml" line="335" />
         <source>The .torrent file couldn’t be saved.</source>
         <translation>บันทึกไฟล์ .torrent ไม่ได้</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="312" />
+        <location filename="../qml/Main.qml" line="336" />
         <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
         <translation>ยังไม่ได้ข้อมูลของวิดีโอ จึงยังไม่มีไฟล์ .torrent ให้บันทึก</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="295" />
+        <location filename="../qml/Main.qml" line="319" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>รับไฟล์ .torrent · เริ่มเล่นได้ทันทีที่โหลดหัวไฟล์เสร็จ</translation>
     </message>
@@ -2460,7 +2905,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="439" />
-        <location filename="../qml/PlayerPage.qml" line="1893" />
+        <location filename="../qml/PlayerPage.qml" line="1899" />
         <source>Download details</source>
         <translation>รายละเอียดการโหลด</translation>
     </message>
@@ -2593,7 +3038,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="1315" />
-        <location filename="../qml/PlayerPage.qml" line="2101" />
+        <location filename="../qml/PlayerPage.qml" line="2107" />
         <source>Downloaded</source>
         <translation>โหลดแล้ว</translation>
     </message>
@@ -2833,20 +3278,20 @@
     <message>
         <location filename="../qml/PlayerPage.qml" line="1134" />
         <location filename="../qml/PlayerPage.qml" line="1876" />
-        <location filename="../qml/PlayerPage.qml" line="2034" />
+        <location filename="../qml/PlayerPage.qml" line="2040" />
         <source>Episodes</source>
         <translation>ตอนทั้งหมด</translation>
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="1134" />
-        <location filename="../qml/PlayerPage.qml" line="2034" />
+        <location filename="../qml/PlayerPage.qml" line="2040" />
         <source>Tracks</source>
         <translation>รายการเพลง</translation>
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="1189" />
         <location filename="../qml/PlayerPage.qml" line="1880" />
-        <location filename="../qml/PlayerPage.qml" line="1915" />
+        <location filename="../qml/PlayerPage.qml" line="1921" />
         <source>Cast to TV</source>
         <translation>ส่งขึ้นทีวี</translation>
     </message>
@@ -2942,7 +3387,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="1410" />
-        <location filename="../qml/PlayerPage.qml" line="1894" />
+        <location filename="../qml/PlayerPage.qml" line="1900" />
         <source>Open folder</source>
         <translation>เปิดโฟลเดอร์</translation>
     </message>
@@ -3177,7 +3622,12 @@
         <translation>เสียงช้าลง</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2125" />
+        <location filename="../qml/PlayerPage.qml" line="1894" />
+        <source>Always on top</source>
+        <translation>อยู่บนสุดเสมอ</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="2131" />
         <source>Snapshot saved to Pictures.</source>
         <translation>บันทึกภาพไว้ในโฟลเดอร์รูปภาพแล้ว</translation>
     </message>
@@ -3237,88 +3687,88 @@
         <translation>ถ่ายภาพหน้าจอ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1895" />
+        <location filename="../qml/PlayerPage.qml" line="1901" />
         <source>Copy magnet link</source>
         <translation>คัดลอกลิงก์ magnet</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1927" />
+        <location filename="../qml/PlayerPage.qml" line="1933" />
         <source>Searching this Wi-Fi…</source>
         <translation>กำลังหาใน Wi-Fi นี้…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1936" />
+        <location filename="../qml/PlayerPage.qml" line="1942" />
         <source>Search again</source>
         <translation>ค้นหาอีกครั้ง</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1944" />
+        <location filename="../qml/PlayerPage.qml" line="1950" />
         <source>No TV found on this network.</source>
         <translation>ไม่พบทีวีในเครือข่ายนี้</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1973" />
-        <location filename="../qml/PlayerPage.qml" line="2099" />
+        <location filename="../qml/PlayerPage.qml" line="1979" />
+        <location filename="../qml/PlayerPage.qml" line="2105" />
         <source>Playing</source>
         <translation>กำลังเล่น</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1987" />
+        <location filename="../qml/PlayerPage.qml" line="1993" />
         <source>Stop casting · Play here</source>
         <translation>หยุดส่ง · เล่นที่เครื่องนี้</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1997" />
+        <location filename="../qml/PlayerPage.qml" line="2003" />
         <source>The TV must be on the same Wi-Fi as this computer. Skip anywhere on the TV and that part still loads first.</source>
         <translation>ทีวีต้องอยู่ใน Wi-Fi เดียวกับเครื่องนี้ ข้ามไปตรงไหนบนทีวี ส่วนนั้นก็ยังโหลดก่อน</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2005" />
+        <location filename="../qml/PlayerPage.qml" line="2011" />
         <source>No TV found? Mirror your whole screen instead with &lt;b&gt;%1&lt;/b&gt;.</source>
         <translation>ไม่เจอทีวี? สะท้อนทั้งหน้าจอแทนด้วย &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2005" />
+        <location filename="../qml/PlayerPage.qml" line="2011" />
         <source>Screen Mirroring</source>
         <translation>การสะท้อนหน้าจอ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2040" />
+        <location filename="../qml/PlayerPage.qml" line="2046" />
         <source>%1 of %2 watched</source>
         <translation>ดูแล้ว %1 จาก %2</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2040" />
+        <location filename="../qml/PlayerPage.qml" line="2046" />
         <source>%1 of %2 played</source>
         <translation>ฟังแล้ว %1 จาก %2</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2100" />
+        <location filename="../qml/PlayerPage.qml" line="2106" />
         <source>Watched</source>
         <translation>ดูจบแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2100" />
+        <location filename="../qml/PlayerPage.qml" line="2106" />
         <source>Played</source>
         <translation>ฟังแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2114" />
+        <location filename="../qml/PlayerPage.qml" line="2120" />
         <source>Only the track you play and the next one download. Tick others in Details and files to get them too.</source>
         <translation>โหลดแค่เพลงที่กำลังเล่นกับเพลงถัดไป อยากได้เพลงอื่นด้วยให้ติ๊กใน รายละเอียดและไฟล์</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2115" />
+        <location filename="../qml/PlayerPage.qml" line="2121" />
         <source>Only the episode you watch and the next one download. Tick others in Details and files to get them too.</source>
         <translation>จะโหลดแค่ตอนที่ดูอยู่กับตอนถัดไป อยากได้ตอนอื่นด้วยให้ติ๊กเลือกใน รายละเอียดและไฟล์</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2132" />
+        <location filename="../qml/PlayerPage.qml" line="2138" />
         <source>Add subtitle file</source>
         <translation>เพิ่มไฟล์คำบรรยาย</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2133" />
+        <location filename="../qml/PlayerPage.qml" line="2139" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>คำบรรยาย (*.srt *.vtt *.ass *.ssa)</translation>
     </message>
@@ -3339,260 +3789,276 @@
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../qml/Sidebar.qml" line="99" />
+        <location filename="../qml/Sidebar.qml" line="100" />
         <source>My library</source>
         <translation>คลังของฉัน</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="134" />
+        <location filename="../qml/Sidebar.qml" line="135" />
         <source>All videos</source>
         <translation>วิดีโอทั้งหมด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="135" />
+        <location filename="../qml/Sidebar.qml" line="136" />
         <source>Downloading</source>
         <translation>กำลังโหลด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="136" />
+        <location filename="../qml/Sidebar.qml" line="137" />
         <source>Sharing</source>
         <translation>แชร์อยู่</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="137" />
+        <location filename="../qml/Sidebar.qml" line="138" />
         <source>Watched</source>
         <translation>ดูจบแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="149" />
+        <location filename="../qml/Sidebar.qml" line="150" />
         <source>Phones</source>
         <translation>มือถือ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="157" />
-        <location filename="../qml/Sidebar.qml" line="185" />
-        <location filename="../qml/Sidebar.qml" line="290" />
+        <location filename="../qml/Sidebar.qml" line="158" />
+        <location filename="../qml/Sidebar.qml" line="186" />
+        <location filename="../qml/Sidebar.qml" line="291" />
         <source>Pair a phone</source>
         <translation>จับคู่มือถือ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="185" />
+        <location filename="../qml/Sidebar.qml" line="186" />
         <source>See the phones</source>
         <translation>ดูมือถือ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="339" />
+        <location filename="../qml/Sidebar.qml" line="340" />
         <source>%1 phones watching</source>
         <translation>มือถือ %1 เครื่องกำลังดู</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="319" />
+        <location filename="../qml/Sidebar.qml" line="320" />
         <source>Watch this PC's videos on it</source>
         <translation>ดูวิดีโอของเครื่องนี้บนมือถือ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="406" />
+        <location filename="../qml/Sidebar.qml" line="357" />
+        <source>Watch together</source>
+        <translation>ดูด้วยกัน</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="432" />
         <source>Restart to update</source>
         <translation>รีสตาร์ตเพื่ออัปเดต</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="406" />
+        <location filename="../qml/Sidebar.qml" line="432" />
         <source>Update available</source>
         <translation>มีอัปเดตใหม่</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="413" />
+        <location filename="../qml/Sidebar.qml" line="439" />
         <source>Downloading %1%</source>
         <translation>กำลังโหลด %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="414" />
-        <location filename="../qml/Sidebar.qml" line="776" />
+        <location filename="../qml/Sidebar.qml" line="440" />
+        <location filename="../qml/Sidebar.qml" line="811" />
         <source>Version %1</source>
         <translation>เวอร์ชัน %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="463" />
+        <location filename="../qml/Sidebar.qml" line="489" />
         <source>Storage</source>
         <translation>พื้นที่จัดเก็บ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="467" />
+        <location filename="../qml/Sidebar.qml" line="493" />
         <source>%1 of %2</source>
         <translation>%1 จาก %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="483" />
+        <location filename="../qml/Sidebar.qml" line="509" />
         <source>Limit reached · downloads paused</source>
         <translation>ถึงขีดจำกัด · หยุดดาวน์โหลดชั่วคราว</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="484" />
-        <location filename="../qml/Sidebar.qml" line="641" />
-        <location filename="../qml/Sidebar.qml" line="649" />
+        <location filename="../qml/Sidebar.qml" line="510" />
+        <location filename="../qml/Sidebar.qml" line="667" />
+        <location filename="../qml/Sidebar.qml" line="675" />
         <source>No limit</source>
         <translation>ไม่จำกัด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="485" />
+        <location filename="../qml/Sidebar.qml" line="511" />
         <source>%1 free on %2</source>
         <translation>ว่าง %1 ในไดรฟ์ %2</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="570" />
+        <location filename="../qml/Sidebar.qml" line="596" />
         <source>Resume sharing</source>
         <translation>แชร์ต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="570" />
+        <location filename="../qml/Sidebar.qml" line="596" />
         <source>Pause sharing</source>
         <translation>หยุดแชร์ชั่วคราว</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="584" />
+        <location filename="../qml/Sidebar.qml" line="610" />
         <source>See the peers</source>
         <translation>ดูเครื่องที่เชื่อมต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="559" />
+        <location filename="../qml/Sidebar.qml" line="585" />
         <source>Speed limits</source>
         <translation>จำกัดความเร็ว</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="107" />
+        <location filename="../qml/Sidebar.qml" line="108" />
         <source>Add a video</source>
         <translation>เพิ่มวิดีโอ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="283" />
+        <location filename="../qml/Sidebar.qml" line="284" />
         <source>online</source>
         <translation>ออนไลน์</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="359" />
+        <location filename="../qml/Sidebar.qml" line="373" />
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="383" />
         <source>Go live</source>
         <translation>เริ่มไลฟ์</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="437" />
+        <location filename="../qml/Sidebar.qml" line="463" />
         <source>This PC</source>
         <translation>เครื่องนี้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="494" />
+        <location filename="../qml/Sidebar.qml" line="520" />
         <source>Network</source>
         <translation>เครือข่าย</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="534" />
+        <location filename="../qml/Sidebar.qml" line="560" />
         <source>Sharing paused</source>
         <translation>หยุดแชร์ไว้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="534" />
+        <location filename="../qml/Sidebar.qml" line="560" />
         <source>Online</source>
         <translation>ออนไลน์</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="543" />
+        <location filename="../qml/Sidebar.qml" line="569" />
         <source>Downloads too</source>
         <translation>ดาวน์โหลดด้วย</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="607" />
+        <location filename="../qml/Sidebar.qml" line="633" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n เครื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="615" />
+        <location filename="../qml/Sidebar.qml" line="641" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 ส่งให้เรา · %2 รับจากเรา</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="649" />
+        <location filename="../qml/Sidebar.qml" line="375" />
+        <location filename="../qml/Sidebar.qml" line="675" />
         <source>Off</source>
         <translation>ปิด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="672" />
-        <location filename="../qml/Sidebar.qml" line="692" />
+        <location filename="../qml/Sidebar.qml" line="698" />
+        <location filename="../qml/Sidebar.qml" line="718" />
         <source>Others can't connect to you</source>
         <translation>คนอื่นต่อเข้ามาหาคุณไม่ได้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="701" />
+        <location filename="../qml/Sidebar.qml" line="727" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>ผู้ให้บริการอินเทอร์เน็ตของคุณใช้ IP เดียวร่วมกันหลายบ้าน (CGNAT) เครื่องอื่นบนอินเทอร์เน็ตจึงเริ่มเชื่อมต่อเข้ามาหาคุณไม่ได้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="703" />
+        <location filename="../qml/Sidebar.qml" line="729" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>เราเตอร์ไม่ได้เปิดพอร์ตให้แอป เครื่องอื่นบนอินเทอร์เน็ตจึงเริ่มเชื่อมต่อเข้ามาหาคุณไม่ได้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="704" />
+        <location filename="../qml/Sidebar.qml" line="730" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>มีบางอย่างระหว่างคุณกับอินเทอร์เน็ตปฏิเสธการเชื่อมต่อที่เข้ามา เช่น ไฟร์วอลล์ หรือเราเตอร์อีกตัวที่อยู่หน้าเราเตอร์ของคุณ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="707" />
+        <location filename="../qml/Sidebar.qml" line="733" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>วิดีโอยังโหลดได้ปกติ แต่คุณจะแชร์ได้เฉพาะกับเครื่องที่คุณต่อไปหาเอง ถ้าเครื่องเหล่านั้นมีวิดีโอครบแล้ว ก็จะไม่มีอะไรถูกส่งออกไป</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="714" />
+        <location filename="../qml/Sidebar.qml" line="740" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>วิธีแก้: ขอ public IP จากผู้ให้บริการอินเทอร์เน็ต ส่วนเครื่องที่ใช้ IPv6 ยังต่อเข้ามาหาคุณได้ ถ้าเราเตอร์ยอมให้ผ่าน</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="716" />
+        <location filename="../qml/Sidebar.qml" line="742" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>วิธีแก้: เปิด UPnP ในการตั้งค่าเราเตอร์ หรือ forward พอร์ต %1 (TCP และ UDP) มาที่เครื่องนี้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="717" />
+        <location filename="../qml/Sidebar.qml" line="743" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>วิธีแก้: อนุญาตแอปในไฟร์วอลล์ หรือ forward พอร์ต %1 (TCP และ UDP) มาที่เครื่องนี้</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="722" />
+        <location filename="../qml/Sidebar.qml" line="748" />
         <source>Got it</source>
         <translation>เข้าใจแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="641" />
-        <location filename="../qml/Sidebar.qml" line="649" />
+        <location filename="../qml/Sidebar.qml" line="667" />
+        <location filename="../qml/Sidebar.qml" line="675" />
         <source>Limit</source>
         <translation>จำกัด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="739" />
+        <location filename="../qml/Sidebar.qml" line="765" />
         <source>Dark</source>
         <translation>มืด</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="739" />
+        <location filename="../qml/Sidebar.qml" line="765" />
         <source>Light</source>
         <translation>สว่าง</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="739" />
+        <location filename="../qml/Sidebar.qml" line="765" />
         <source>Match system</source>
         <translation>ตามเครื่อง</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="747" />
+        <location filename="../qml/Sidebar.qml" line="772" />
+        <source>Always on top</source>
+        <translation>อยู่บนสุดเสมอ</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="782" />
         <source>Language</source>
         <translation>ภาษา</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="776" />
-        <location filename="../qml/Sidebar.qml" line="777" />
+        <location filename="../qml/Sidebar.qml" line="811" />
+        <location filename="../qml/Sidebar.qml" line="812" />
         <source>Updates</source>
         <translation>อัปเดต</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="783" />
+        <location filename="../qml/Sidebar.qml" line="818" />
         <source>About</source>
         <translation>เกี่ยวกับ</translation>
     </message>
@@ -4289,32 +4755,37 @@
         <translation>แชร์วิดีโอให้เครื่องอื่น</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="84" />
+        <location filename="../qml/TrayMenu.qml" line="85" />
+        <source>Always on top</source>
+        <translation>อยู่บนสุดเสมอ</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayMenu.qml" line="88" />
         <source>Storage…</source>
         <translation>พื้นที่จัดเก็บ…</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="85" />
+        <location filename="../qml/TrayMenu.qml" line="89" />
         <source>Open downloads folder</source>
         <translation>เปิดโฟลเดอร์ดาวน์โหลด</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="90" />
+        <location filename="../qml/TrayMenu.qml" line="94" />
         <source>Restart to update</source>
         <translation>รีสตาร์ตเพื่ออัปเดต</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="90" />
+        <location filename="../qml/TrayMenu.qml" line="94" />
         <source>Update to %1</source>
         <translation>อัปเดตเป็น %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="93" />
+        <location filename="../qml/TrayMenu.qml" line="97" />
         <source>About %1</source>
         <translation>เกี่ยวกับ %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="94" />
+        <location filename="../qml/TrayMenu.qml" line="98" />
         <source>Quit %1</source>
         <translation>ออกจาก %1</translation>
     </message>

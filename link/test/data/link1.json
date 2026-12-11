@@ -1,0 +1,24 @@
+{
+ "note": "Made by app/p2pstream/deck/links.py invite_keys; link/_/core/tmsp.js must match.",
+ "rid": "RfgLmm2jUANDDefeEbsn_w",
+ "cases": [
+  {
+   "kind": "link",
+   "secret": "MDEyMzQ1Njc4OTo7PD0-Pw",
+   "id": "Y0T_CPz7Tq75OlQb",
+   "k": "M6HmCHAFUEaufZIHmga4FQ"
+  },
+  {
+   "kind": "key",
+   "secret": "K7QM-3XPA",
+   "id": "NvoUdFYOebwMbU1c",
+   "k": "9u7BL8CLtgeBID9WjXNKXA"
+  },
+  {
+   "kind": "key",
+   "secret": "abcd efgh",
+   "id": "oxPYkniie5gODKrk",
+   "k": "jME4juqYqdiMjZAM4nZD1g"
+  }
+ ]
+}

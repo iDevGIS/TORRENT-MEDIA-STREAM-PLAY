@@ -27,3 +27,4 @@ def test_every_platform_has_the_same_version():
     info = open(version.VERSION_INFO, encoding="utf-8").read()
     assert f"filevers={tuple(map(int, __version__.split('.'))) + (BUILD,)}" in info
     assert f"const int kAppBuild = {BUILD};" in open(version.DART, encoding="utf-8").read()
+    assert f"export const BUILD = {BUILD};" in open(version.LINK_JS, encoding="utf-8").read()

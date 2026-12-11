@@ -79,8 +79,46 @@ for i, (name, screen, role, title) in enumerate(SCREENS):
         order.append(fn)
 
 span = x + W
+
+# -- 10 Link on the web: the browser viewer (Web.dc.html), a phone and an iPad -------------------------------------
+wp = OUT + "/Web.dc.html"
+web = open(wp, encoding="utf-8").read()
+if "__LOGO__" in web or "/*ART*/" in web:
+    phone = open(p, encoding="utf-8").read()
+    art = phone[phone.index("const tint = "):phone.index("function qr()")]
+    art = phone[phone.index("const ART = {"):phone.index("const tint = ")] + art
+    open(wp, "w", encoding="utf-8", newline="\n").write(web.replace("__LOGO__", logo).replace("/*ART*/", art.rstrip()))
+
+WEB = [
+    ("WebJoin", "join", "phone", "10a Link on the web · an invite link opened: name yourself, Join (the first browser becomes the member)"),
+    ("WebKey", "key", "phone", "10b The invite was already used · asks for an invite key (the host makes one on the PC)"),
+    ("WebGone", "gone", "phone", "10c The link no longer works · a new address on the PC, or this browser was removed"),
+    ("WebOffline", "offline", "phone", "10d The PC isn't online · keeps trying"),
+    ("WebLibrary", "library", "phone", "10e Library in a phone browser · hero, continue, rows by kind"),
+    ("WebPlayer", "player", "phone", "10f Player in a phone browser · the picture, quality, subtitles, episodes under it"),
+    ("WebMe", "me", "phone", "10g You · this browser's place: name, theme, Leave"),
+    ("WebLibraryPad", "library", "tablet", "10h Library on an iPad · the same page, wider: rows become a grid"),
+    ("WebPlayerPad", "player", "tablet", "10i Player on an iPad · episodes beside the picture"),
+    ("WebJoinPad", "join", "tablet", "10j An invite on an iPad"),
+]
+WEB_Y = 3 * ROW_D + 200
+wx = 0
+for name, screen, size, title in WEB:
+    w, h = (1024, 768) if size == "tablet" else (W, H)
+    for theme, y, suffix in (("light", WEB_Y, ""), ("dark", WEB_Y + ROW_D, "Dark")):
+        fn = f"{name}{suffix}.dc.html"
+        html = wrapper(f"{title} · {theme}", screen, "viewer", theme)
+        html = html.replace('<dc-import name="Phone" ', f'<dc-import name="Web" size="{size}" ').replace(' role="viewer"', "")
+        html = html.replace("390px", f"{w}px").replace("844px", f"{h}px").replace('"width":390,"height":844', f'"width":{w},"height":{h}')
+        open(f"{OUT}/{fn}", "w", encoding="utf-8", newline="\n").write(html)
+        boards[fn] = {"x": wx, "y": y, "w": w, "h": h, "title": title + ("" if theme == "light" else " · dark"), "is_interactive": True}
+        order.append(fn)
+    wx += w + GAP
+web_span = wx - GAP
 boards["Phone.dc.html"] = {"x": 0, "y": 2 * ROW_D, "w": W, "h": H, "title": "Component · Phone (Tweaks: theme, screen, role)", "is_interactive": True}
 order.append("Phone.dc.html")
+boards["Web.dc.html"] = {"x": W + GAP + 290, "y": 2 * ROW_D, "w": W, "h": H, "title": "Component · Web (Tweaks: theme, screen, size)", "is_interactive": True}
+order.append("Web.dc.html")
 boards["Poster.dc.html"] = {"x": W + GAP, "y": 2 * ROW_D, "w": 200, "h": 300, "title": "Component · Poster artwork (drawn per film)"}
 order.append("Poster.dc.html")
 canvas = {
@@ -94,6 +132,23 @@ canvas = {
     "designSystems": [],
     "notes": {
         "rowC": {"x": 0, "y": 2 * ROW_D - 250, "text": "Component", "kind": "title1", "maxW": 1200},
+        "rowWL": {"x": 0, "y": WEB_Y - 250, "text": "LIGHT — Link on the web · Link members watch in a browser (phone, iPad, computer), nothing to install", "kind": "title1", "maxW": web_span},
+        "rowWD": {"x": 0, "y": WEB_Y + ROW_D - 250, "text": "DARK — Link on the web", "kind": "title1", "maxW": web_span},
+        "webAssume": {"x": -560, "y": WEB_Y, "w": 460, "size": "m", "fill": "blue", "text":
+            "10 Link on the web — assumptions\n\n"
+            "• A web page at link.desktop-deck.com/{host-key}: the PC's address, fixed until the host makes a new one. Viewer only: no Remote tab, no Live room yet\n"
+            "• The address alone lets nobody in. An invite link (…#i=…, once, a day) makes the first browser a Link member: a token kept in that browser. A used link asks for an invite key the host makes on the PC (once, a day, 3 tries)\n"
+            "• New address on the PC = this link is dead (10c) and every member needs a new invite\n"
+            "• The same sealed tmsp/1 session as the phone app, through the relay; the picture comes straight from the PC (WebRTC, TURN when it must), as H.264 with Auto / 1080 / 720 / 480. No Original (a browser can't play every file)\n"
+            "• One responsive page: a phone in portrait (390), an iPad (1024), a computer. The grey bar on top is the browser's own\n"
+            "• The PC side is board 09 Link on the P2P Stream Play canvas"},
+        "webPlay": {"x": -560, "y": WEB_Y + ROW_D, "w": 460, "size": "m", "fill": "green", "text":
+            "Play — what works\n\n"
+            "• 10a: type a name → Join → library\n"
+            "• 10b: type 8 letters or digits → Join with the key → library; fewer shows the wrong-key line\n"
+            "• 10e / 10h: Resume or any tile → player · the round letter (top right) → You (10g)\n"
+            "• 10f / 10i: play / pause · back → library\n"
+            "• 10g: System / Light / Dark switch the page · Leave → 10c"},
         "rowL": {"x": 0, "y": -250, "text": "LIGHT — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)", "kind": "title1", "maxW": span},
         "rowD": {"x": 0, "y": ROW_D - 250, "text": "DARK — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)", "kind": "title1", "maxW": span},
         "assume": {"x": -560, "y": 0, "w": 460, "size": "m", "fill": "blue", "text":

@@ -1,0 +1,27 @@
+{
+ "protocol": "tmsp/1",
+ "note": "Made by app/p2pstream/deck/crypto.py from the wrapdesk1 inputs; the Dart side must match.",
+ "inputs": {
+  "token": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+  "nonce": "AAECAwQFBgcICQoLDA0ODw",
+  "cnonce": "EBESExQVFhcYGRobHB0eHw",
+  "k": "oKGio6SlpqeoqaqrrK2urw",
+  "rs": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8"
+ },
+ "key_c2s": "a4S3d91XGhryDBO7LeK6WKaDy_UcNQnE5KDq_TuPopE",
+ "key_s2c": "2MVJKFGGcmyv6ughy_0O2VRIfT_brhHOwUO8ZTE9068",
+ "frames": [
+  {
+   "dir": "C",
+   "q": 0,
+   "inner": "{\"t\":\"intro\",\"name\":\"Test\"}",
+   "x": "OGGLex1OlLZOfZW5i1KP01v3uKbmICFxRlt04VkTlb3OKOvlkTXyRzVVEg"
+  },
+  {
+   "dir": "S",
+   "q": 3,
+   "inner": "{\"t\":\"state\",\"role\":\"viewer\"}",
+   "x": "ViRCgaxXstLJxFdy1HTIS6bWKYflYlW_7nypa8h4JCePuWNT5miW8yppxKIN"
+  }
+ ]
+}

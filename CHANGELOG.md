@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.32.0] - 2026-12-12
+
+### Added
+- **Link: watch this PC's videos in a browser.** Turn **Link** on (sidebar) and this PC gets a web address,
+  `link.desktop-deck.com/…`, that stays the same until you make a new one. Make an invite link and send it to one
+  person: the first browser that opens it becomes a Link member, on a phone, an iPad or a computer, with nothing to
+  install. A browser that opens the bare address, or a link already used, is asked for an invite key you can tell
+  them. Invites work once and last a day. Link members only watch: the library, a player with quality (Auto, 1080p
+  to 360p), sound tracks and subtitles, episodes that play on, and their place in each video. Up to 4 watch at once.
+  Everything is encrypted from the browser to this PC, and video goes straight between the two, never through the
+  relay. The Link page lists the members (here now, what they watch, how much went to that browser), with Block and
+  Remove; **New address** stops the old one and removes everyone. In English and Thai.
+- **Always on top.** The window stays over other windows: the pin by the language button, **Always on top** in the
+  player's menu and the tray menu, or Ctrl+T.
+
+### Changed
+- **Sidebar: Link and Go live share a card**, "Watch together", like Storage and Online.
+
 ## [1.31.1] - 2026-12-12
 
 ### Fixed

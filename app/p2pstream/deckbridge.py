@@ -23,6 +23,7 @@ from PySide6.QtGui import QGuiApplication
 from . import BUILD, __version__
 from .cast.net import lan_ipv4s
 from .deck import relay
+from .deck import links as links_mod
 from .deck.host import LibraryHost
 from .deck.phones import PhoneBook
 from .deck.server import DeckServer, clean_look, clean_name, local_name
@@ -83,6 +84,7 @@ class DeckBridge(QObject):
     pairingChanged = Signal()
     paired = Signal(str)                 # a phone just paired (its id): the dialog closes and says so
     nameChanged = Signal()
+    linksChanged = Signal()
     liveChanged = Signal()
     liveEnded = Signal("QVariantMap")    # the end screen's numbers
     liveFailed = Signal(str)             # the room could not open: not_found / not_ready / failed
@@ -96,6 +98,8 @@ class DeckBridge(QObject):
         work = os.path.join(tempfile.gettempdir(),
                             "p2pstream-hls-" + hashlib.sha1(os.path.abspath(data_dir).encode()).hexdigest()[:8])
         self.host = LibraryHost(library, self.book, self._gui, work_dir=work)
+        self.links = links_mod.LinkBook(f"{data_dir}/deck", self.book.agent_id)   # Link members: browsers
+        self.host.links = self.links
         self.server: DeckServer | None = None
         self._pair_uri = ""
         self._pair_link = ""
@@ -123,7 +127,7 @@ class DeckBridge(QObject):
         self._live_timer.timeout.connect(self._live_tick)
         self._live_timer.start()
         self._ended = concurrent.futures.Future()
-        if self.book.phones():
+        if self.book.phones() or (self.links.on and relay.relay_key()):
             self._ensure_server()
 
     # -- server -------------------------------------------------------------------------------------------------------
@@ -139,6 +143,7 @@ class DeckBridge(QObject):
             self.server = None
             return False
         self._start_relay()
+        self._start_link()
         return True
 
     def _start_relay(self):
@@ -172,16 +177,15 @@ class DeckBridge(QObject):
         self._changed = False
         self._traffic = self.host.traffic()
         self.phonesChanged.emit()
+        self.linksChanged.emit()
 
     def stop(self) -> None:
         self._timer.stop()
         self._live_timer.stop()
         if self.server is not None:
             self.host.stop_all()
-            self._gui.close()
             self.server.stop()
             self.server = None
-        self._gui.close()
 
     # -- QML ----------------------------------------------------------------------------------------------------------
     @Property("QVariantList", notify=phonesChanged)
@@ -358,11 +362,16 @@ class DeckBridge(QObject):
         self._pair_err = ""
         self._offer = None
         self.pairingChanged.emit()
-        if self.server is not None and not self.book.phones():
+        self._idle()
+
+    def _idle(self):
+        """Nothing needs the server any more (no phone, no Pair dialog, Link off): stop listening."""
+        if self.server is not None and not self.book.phones() and not self._pair_uri and not self.links.on:
             self.stop_server()
 
     def stop_server(self):
         if self.server is not None:
+            self.host.stop_all()
             self.server.stop()
             self.server = None
 
@@ -404,8 +413,155 @@ class DeckBridge(QObject):
         if self._just_paired == device:
             self._just_paired = ""
         self.phonesChanged.emit()
-        if not self.book.phones() and not self._pair_uri:
-            self.stop_server()
+        self._idle()
+
+    # -- Link members: people who watch from a browser (deck/links.py; LinksPage.qml) ----------------------------------------
+    def _start_link(self):
+        key = relay.relay_key()
+        if self.server is not None and self.links.on and key:
+            self.server.link_gate(self.links).start(relay.relay_host(), key)
+
+    def _gate(self):
+        return self.server.gate if self.server is not None else None
+
+    @Property(bool, notify=linksChanged)
+    def linkOn(self):
+        return self.links.on and bool(relay.relay_key())
+
+    @Property(str, notify=linksChanged)
+    def linkState(self):
+        """nokey (this copy has no relay key) | off | connecting | online | refused | replaced"""
+        if not relay.relay_key():
+            return relay.NO_KEY
+        gate = self._gate()
+        return gate.state if gate is not None and self.links.on else relay.OFF
+
+    @Property(str, notify=linksChanged)
+    def linkKey(self):
+        """The host-key: the last part of this PC's address ("" while Link is off)."""
+        return self.links.rid if self.linkOn else ""
+
+    @Property(str, notify=linksChanged)
+    def linkBase(self):
+        """The address without the host-key, as shown: "link.desktop-deck.com/"."""
+        return links_mod.link_url(relay.relay_host(), "").split("://", 1)[1]
+
+    @Property("QVariantList", notify=linksChanged)
+    def linkMembers(self):
+        gate = self._gate()
+        online = gate.online() if gate is not None else set()
+        how = gate.links() if gate is not None else {}
+        watching = self.host.watching()
+        out = []
+        for m in self.links.members():
+            m["online"] = m["id"] in online
+            m["link"] = how.get(m["id"], "")                 # p2p (straight to this PC) | relay
+            m["watching"] = watching.get(m["id"], "")
+            tr = self._traffic.get(m["id"]) if m["watching"] else None
+            m["rate"] = tr["rate"] if tr else 0
+            m["level"] = tr["level"] if tr else ""
+            out.append(m)
+        return out
+
+    @Property("QVariantList", notify=linksChanged)
+    def linkInvites(self):
+        return self.links.invites()
+
+    @Slot(bool, result=bool)
+    def setLinkOn(self, on: bool) -> bool:
+        """Turns Link on (this PC gets its address on the relay) or off (members and invites are kept)."""
+        if on:
+            if not relay.relay_key():
+                return False
+            self.links.on = True
+            if not self._ensure_server():
+                self.links.on = False
+                return False
+            self._start_link()
+        else:
+            self.links.on = False
+            gate = self._gate()
+            if gate is not None:
+                gate.stop()
+                for m in self.links.members():
+                    self.host.phone_gone(m["id"])
+            self._idle()
+        self.linksChanged.emit()
+        return True
+
+    @Slot(str, result="QVariantMap")
+    def linkInvite(self, kind: str):
+        """A new invite: kind "link" -> {"id","kind","text": the whole link,"qr","expires"}; "key" -> the key as
+        "text". Empty = Link is off, or too many invites wait already."""
+        if not self.linkOn or kind not in (links_mod.LINK, links_mod.KEY):
+            return {}
+        inv = self.links.new_invite(kind)
+        if inv is None:
+            return {}
+        out = {"id": inv["id"], "kind": kind, "text": self._invite_text(kind, inv["secret"]), "qr": "",
+               "expires": inv["expires"]}
+        if kind == links_mod.LINK:
+            import segno
+            out["qr"] = segno.make(out["text"], error="m").svg_data_uri(dark="#10131A", light=None, scale=8, border=0)
+        self.linksChanged.emit()
+        return out
+
+    def _invite_text(self, kind: str, secret: str) -> str:
+        if kind == links_mod.KEY:
+            return secret
+        return links_mod.link_url(relay.relay_host(), self.links.rid) + "#i=" + secret
+
+    @Slot(str, result=bool)
+    def linkCopyInvite(self, iid: str) -> bool:
+        """Copies a waiting invite again (its link or its key)."""
+        kind = next((v["kind"] for v in self.links.invites() if v["id"] == iid), "")
+        secret = self.links.invite_secret(iid)
+        if not kind or not secret:
+            return False
+        QGuiApplication.clipboard().setText(self._invite_text(kind, secret))
+        return True
+
+    @Slot(str)
+    def copyText(self, text: str):
+        QGuiApplication.clipboard().setText(text)
+
+    @Slot()
+    def linkCopyAddress(self):
+        if self.linkOn:
+            QGuiApplication.clipboard().setText(links_mod.link_url(relay.relay_host(), self.links.rid))
+
+    @Slot(str)
+    def linkRevoke(self, iid: str):
+        self.links.revoke(iid)
+        self.linksChanged.emit()
+
+    @Slot(str, bool)
+    def linkBlock(self, device: str, on: bool):
+        gate = self._gate()
+        if gate is not None:
+            gate.block(device, on)
+        else:
+            self.links.block(device, on)
+        self.linksChanged.emit()
+
+    @Slot(str)
+    def linkRemove(self, device: str):
+        gate = self._gate()
+        if gate is not None:
+            gate.remove(device)
+        else:
+            self.links.remove(device)
+        self.linksChanged.emit()
+
+    @Slot()
+    def linkNewAddress(self):
+        """A new address: the old one stops, every Link member and waiting invite is removed. Phones stay."""
+        gate = self._gate()
+        if gate is not None:
+            gate.regenerate()
+        else:
+            self.links.regenerate()
+        self.linksChanged.emit()
 
     # -- the live room (deck/live.py; LiveConsole.qml) ------------------------------------------------------------------
     def _live_mark(self):            # server thread

@@ -1,0 +1,744 @@
+// TMSP Link: the page a Link member opens at link.desktop-deck.com/<the PC's address>. A viewer only: it lists what
+// is on the PC and plays it; it never runs the PC. Screens as DESIGN/tmsp-deck/project/Web.dc.html (board 10):
+// the door (an invite, an invite key, a dead link, a PC that is away), the library, the player, "you".
+// The connection is core/deck.js; this file only draws. Text from the PC goes in as text (art.js h()), never as HTML.
+import { h, ico, look, poster } from './art.js';
+import { Deck, KEY_TRIES, KEY_WAIT } from './core/deck.js';
+import { cleanKey } from './core/tmsp.js';
+import { t, setLang } from './i18n.js';
+import { Player } from './player.js';
+import { BUILD, VERSION } from './version.js';
+
+const root = document.getElementById('app');
+const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+
+// ---- what this browser keeps: its place on each PC (the token), and how it likes the page ----
+function saved(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v === null || v === undefined ? fallback : v; } catch { return fallback; }
+}
+function save(key, value) {
+  try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode: lives as long as the tab */ }
+}
+const prefs = saved('tmsp.link.prefs', {});
+const setPref = (k, v) => { prefs[k] = v; save('tmsp.link.prefs', prefs); };
+
+function applyTheme() {
+  const pick = prefs.theme === 'light' || prefs.theme === 'dark' ? prefs.theme : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  document.documentElement.dataset.theme = pick;
+  const meta = document.querySelector('meta[name=theme-color]');
+  if (meta) meta.content = pick === 'light' ? '#F7F6FA' : '#0E0F17';
+}
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme);
+applyTheme();
+setLang(navigator.language);
+document.documentElement.lang = navigator.language.toLowerCase().startsWith('th') ? 'th' : 'en';
+
+function browser() {
+  const ua = navigator.userAgent;
+  const name = /Edg\w*\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung Internet'
+    : /FxiOS|Firefox\//.test(ua) ? 'Firefox' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
+  const os = /iPhone|iPod/.test(ua) ? 'iPhone' : /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPad'
+    : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Macintosh/.test(ua) ? 'Mac' : /Linux|CrOS/.test(ua) ? 'Linux' : '';
+  return { name, os };
+}
+const me = () => (prefs.name || '').trim();
+const intro = () => ({ name: me().slice(0, 24) || browser().name, browser: browser().name, os: browser().os, app: VERSION, build: BUILD });
+
+// ---- the address: /<rid>, an invite in #i=, and (on a developer's own machine only) another relay ----
+const rid = (location.pathname.split('/')[1] || '');
+const hashInvite = (/^#i=([A-Za-z0-9_-]{22})$/.exec(location.hash) || [])[1] || '';
+let relay = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host;
+if (local) {
+  const dev = new URLSearchParams(location.search).get('relay') || sessionStorage.getItem('tmsp.link.relay');
+  if (dev && /^wss?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(dev)) { relay = dev; sessionStorage.setItem('tmsp.link.relay', dev); }
+}
+
+const ui = {
+  view: 'library',          // library | player  (when online)
+  sheet: '',                // '' | me | quality
+  videos: null,             // the library (null: not fetched yet)
+  search: null,             // null: closed; else the text
+  open: null,               // the player's video: {row, list (episodes / tracks, null while fetching)}
+  keyDraft: '', keyWrong: '', joining: false, renaming: false, leaveArmed: false,
+  drawn: '',                // what the screen under the sheets shows now (redrawn only when this changes)
+};
+
+if (!/^[A-Za-z0-9_-]{22}$/.test(rid)) {
+  root.replaceChildren(aurora(), gateCard({ icon: 'unlink', tone: 'err', over: t('No way in'), name: 'TMSP Link',
+    title: t("This link doesn't work"), text: t('The address is not complete. Open the link the owner of the PC sent you, whole.') }));
+  throw new Error('no address');
+}
+
+const storeKey = 'tmsp.link.' + rid;
+const deck = new Deck({ rid, relay, invite: hashInvite, intro,
+  store: { get: () => saved(storeKey, null), set: (v) => save(storeKey, v), clear: () => save(storeKey, null) } });
+
+const media = h('video', { playsinline: true, 'webkit-playsinline': true, preload: 'auto', disablepictureinpicture: true });
+const player = new Player(deck, media, (what) => {
+  if (what === 'ended') return void nextUp();
+  if (ui.view === 'player') drawStage();
+});
+
+// ---- covers: the PC's pictures, read through the tunnel once the browser is straight to the PC ----
+const covers = new Map();
+function cover(id, has) {
+  if (!has) return null;
+  if (covers.has(id)) return covers.get(id);
+  const tunnel = deck.tunnel, base = deck.state.covers;
+  if (!tunnel || !base) return null;
+  const p = tunnel.get(base + encodeURIComponent(id)).then(
+    (r) => (r.status === 200 && r.body.length ? URL.createObjectURL(new Blob([r.body], { type: r.headers['content-type'] || 'image/jpeg' })) : null),
+    () => { covers.delete(id); return null; });
+  covers.set(id, p);
+  return p;
+}
+
+// ---- words for numbers ----
+const two = (n) => String(n).padStart(2, '0');
+function clock(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  const hh = Math.floor(sec / 3600), mm = Math.floor((sec % 3600) / 60), ss = sec % 60;
+  return hh ? `${hh}:${two(mm)}:${two(ss)}` : `${two(mm)}:${two(ss)}`;
+}
+function size(bytes) {
+  if (!(bytes > 0)) return '';
+  return bytes >= 1e9 ? (bytes / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round(bytes / 1e6)) + ' MB';
+}
+function left(pos) {
+  const s = Math.max(0, (pos.d || 0) - (pos.p || 0));
+  return s >= 3600 ? t('{h} h {m} min left', { h: Math.floor(s / 3600), m: Math.round((s % 3600) / 60) }) : t('{n} min left', { n: Math.max(1, Math.round(s / 60)) });
+}
+const span = (sec) => (sec >= 3600 ? t('{h} h {m} min', { h: Math.floor(sec / 3600), m: Math.round((sec % 3600) / 60) }) : t('{n} min', { n: Math.max(1, Math.round(sec / 60)) }));
+const pct = (pos) => (pos && pos.d > 0 ? Math.min(100, Math.round((pos.p / pos.d) * 100)) : 0);
+const started = (pos) => !!pos && pos.p > 5 && !pos.w && pos.d > 0;
+function day(epoch) {
+  if (!(epoch > 0)) return '';
+  try { return new Date(epoch * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); } catch { return ''; }
+}
+
+// ---- pieces ----
+function aurora() { return h('div.aurora', { 'aria-hidden': 'true' }, h('i'), h('i')); }
+
+function toast(text) {
+  for (const old of root.querySelectorAll('.toast')) old.remove();
+  const el = h('div.toast', { role: 'status' }, text);
+  root.append(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+function gateCard(g) {
+  const tones = { err: 'var(--err)', amber: 'var(--amber)', accent: 'var(--accent-ink)' };
+  const tile = g.look
+    ? h('span.gate-tile', { style: 'background:none' }, look(g.look, 52, 16))
+    : h('span.gate-tile' + (g.spin ? '.spin' : ''), { style: `color:${tones[g.tone] || tones.accent}` }, ico(g.icon, 25, { stroke: 2 }));
+  return h('div.screen.gate', h('div.gate-card.glass',
+    h('div.gate-top', h('img', { src: '/_/logo.svg', width: 30, height: 30, alt: '' }), 'TMSP Link', h('span.grow'),
+      h('span.pill', ico('eye', 12, { stroke: 2.2 }), t('Watch only'))),
+    h('div.gate-who', tile, h('div.grow', h('div.over', g.over), h('div.gate-name.sora', g.name))),
+    h('div.gate-title.sora', g.title),
+    h('div.gate-text', g.text),
+    g.body || null,
+    g.foot ? h('div.gate-foot', g.foot) : null));
+}
+
+// ---- the door ----
+function keyState() {
+  const k = saved(storeKey + '.tries', { n: 0, until: 0 });
+  if (k.until && k.until <= Date.now() / 1000) return { n: 0, until: 0 };
+  return k;
+}
+
+function nameField() {
+  return h('label.field', t('Your name'),
+    h('input', { type: 'text', maxlength: 24, autocomplete: 'nickname', placeholder: t('So the owner knows who this is'), value: prefs.name || '',
+      oninput: (e) => setPref('name', e.target.value) }));
+}
+
+async function doJoin(kind, secret) {
+  if (ui.joining) return;
+  ui.joining = true; ui.keyWrong = '';
+  draw(true);
+  const why = await deck.join(kind, secret);
+  ui.joining = false;
+  if (!why) {
+    save(storeKey + '.tries', null);
+    ui.keyDraft = '';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);    // the invite is spent: out of the address bar
+    return;                                     // deck says "online": the library draws
+  }
+  if (kind === 'key') {
+    if (why === 'bad_invite' || why === 'used' || why === 'expired') {
+      const k = keyState();
+      k.n += 1;
+      if (k.n >= KEY_TRIES) { k.n = 0; k.until = Math.floor(Date.now() / 1000) + KEY_WAIT; }
+      save(storeKey + '.tries', k);
+      ui.keyWrong = why === 'bad_invite' ? 'wrong' : why;
+    } else ui.keyWrong = why;                   // locked | full | offline | …
+  } else if (!['used', 'expired', 'bad_invite'].includes(why)) {
+    toast(why === 'full' ? t('This PC has all the Link members it can take.') : t("Couldn't reach the PC. Try again."));
+  }
+  draw(true);
+}
+
+function keyAlert() {
+  const k = keyState(), w = ui.keyWrong;
+  const mins = (until) => Math.max(1, Math.ceil((until - Date.now() / 1000) / 60));
+  if (k.until) return t('Too many wrong keys. Try again in {n} min.', { n: mins(k.until) });
+  if (!w) return '';
+  if (w === 'wrong') return t("That key didn't work. {n} tries left.", { n: KEY_TRIES - k.n });
+  if (w === 'used') return t('That key was already used. Ask for a new one.');
+  if (w === 'expired') return t('That key has run out. Ask for a new one.');
+  if (w === 'locked') return t('Too many wrong keys were tried on this PC. Try again in {n} min.', { n: mins(deck.until) });
+  if (w === 'full') return t('This PC has all the Link members it can take.');
+  if (w === 'short') return t('A key is 8 letters and numbers, like K7QM-3XPA.');
+  return t("Couldn't reach the PC. Try again.");
+}
+
+function gate() {
+  const pc = deck.pc.name || t('a PC'), lk = deck.pc.name ? deck.pc.look : null;
+  const s = deck.status;
+  if (s === 'join') {
+    return gateCard({ look: lk || {}, over: t('An invite from'), name: pc, title: t('Watch its videos here'),
+      text: t('You are invited to watch what is on this PC, in this browser. Nothing to install.'),
+      body: [nameField(), h('button.cta.tap', { type: 'button', disabled: ui.joining, onclick: () => doJoin('link', deck.invite) }, ui.joining ? t('Joining…') : t('Join'))],
+      foot: t('The invite works once: this browser becomes the member. Use the same browser to come back.') });
+  }
+  if (s === 'key') {
+    const k = keyState(), alert = keyAlert();
+    const go = () => {
+      if (!cleanKey(ui.keyDraft)) { ui.keyWrong = 'short'; return draw(true); }
+      doJoin('key', ui.keyDraft);
+    };
+    const over = deck.why === 'used' ? t('This invite was already used for') : deck.why ? t("This invite doesn't work any more for") : t('To watch');
+    const text = deck.why === 'used' ? t('Another browser opened this link first. Ask the owner of the PC for an invite key: it works once.')
+      : deck.why ? t('The invite has run out or was cancelled. Ask the owner of the PC for an invite key: it works once.')
+        : t('This browser is not a member yet. Ask the owner of the PC for an invite key: it works once.');
+    return gateCard({ icon: 'key', over, name: pc, title: t('Enter an invite key'), text,
+      body: [
+        h('label.field.key' + (alert ? '.wrong' : ''), t('Invite key'),
+          h('input.mono', { type: 'text', maxlength: 9, placeholder: 'XXXX-XXXX', autocapitalize: 'characters', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false',
+            value: ui.keyDraft, disabled: !!k.until,
+            oninput: (e) => {
+              const raw = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+              ui.keyDraft = raw.length > 4 ? raw.slice(0, 4) + '-' + raw.slice(4) : raw;
+              e.target.value = ui.keyDraft;
+              if (ui.keyWrong) { ui.keyWrong = ''; draw(true); }
+            },
+            onkeydown: (e) => { if (e.key === 'Enter') go(); } })),
+        alert ? h('div.alert', { role: 'alert' }, alert) : null,
+        nameField(),
+        h('button.cta.tap', { type: 'button', disabled: ui.joining || !!k.until, onclick: go }, ui.joining ? t('Joining…') : t('Join with the key')),
+      ],
+      foot: t('Opened the link yourself, in another browser? Go back to that one: it is the member.') });
+  }
+  if (s === 'gone') {
+    return gateCard({ icon: 'unlink', tone: 'err', over: t('No way in to'), name: pc,
+      title: deck.why === 'left' ? t('This browser has left') : t("This link doesn't work any more"),
+      text: deck.why === 'left' ? t('It is no longer a member of this PC. To come back, ask the owner for a new invite.')
+        : t('The owner made a new address for the PC, or removed this browser. Ask them for a new invite.'),
+      foot: t('Nothing is kept here: your place and what you watched were on the PC.') });
+  }
+  if (s === 'blocked') {
+    return gateCard({ icon: 'hand', tone: 'amber', over: t('Paused by'), name: pc, title: t('The owner has paused this browser'),
+      text: t('You are still a member, but the owner of the PC has stopped this browser for now. This page opens by itself when they let it back in.'),
+      foot: t('Trying again every little while…') });
+  }
+  if (s === 'offline') {
+    return gateCard({ icon: 'wifiOff', tone: 'amber', spin: true, over: t('Waiting for'), name: pc, title: t("The PC isn't online"),
+      text: deck.member
+        ? t('Its app is closed, or the PC is asleep or has no internet. This page keeps trying and opens by itself when the PC is back.')
+        : t('Its app is closed, the PC is asleep or has no internet, or this address is not in use any more. This page keeps trying.'),
+      foot: t('Trying again every few seconds…') });
+  }
+  return gateCard({ look: lk, icon: 'telly', spin: true, over: t('Reaching'), name: pc, title: t('Connecting…'), text: t('Finding the way to the PC.') });
+}
+
+// ---- the library ----
+async function refresh() {
+  if (deck.status !== 'online') return;
+  const a = await deck.paged('library', {}, 'videos');
+  if (!a.ok) return;
+  ui.videos = a.r.videos;
+  if (ui.open) { const now = ui.videos.find((v) => v.id === ui.open.row.id); if (now) ui.open.row = now; }
+  if (ui.view === 'library') draw();
+}
+
+function stateWord(v) {
+  const p = Math.round(v.progress * 100);
+  if (v.state === 'ready') return '';
+  if (v.state === 'paused') return t('paused on the PC at {n}%', { n: p });
+  if (v.state === 'waiting') return t('getting ready on the PC');
+  if (v.state === 'error') return t('a problem on the PC');
+  return t('{n}% on the PC', { n: p });
+}
+
+function tile(v) {
+  const busy = v.state !== 'ready', many = v.episodes >= 2;
+  const sub = busy ? stateWord(v) : [many ? (v.music ? t('{n} tracks', { n: v.episodes }) : t('{n} episodes', { n: v.episodes })) : '', size(v.size)].filter(Boolean).join(' · ');
+  const shown = started(v.me) ? pct(v.me) : 0;
+  return h('button.tile.tap' + (v.music ? '.music' : ''), { type: 'button', onclick: () => openPlayer(v, true) },
+    h('span.frame', poster(v.id, { music: v.music, cover: cover(v.id, v.cover) }),
+      busy ? h('span.badge.glass', h('span.dot'), Math.round(v.progress * 100) + '%') : null,
+      many && !v.music ? h('span.eps', t('{n} EP', { n: v.episodes })) : null,
+      busy ? h('span.under', h('i', { style: `width:${Math.round(v.progress * 100)}%` })) : shown ? h('span.under', h('i', { style: `width:${shown}%` })) : null),
+    h('b.clip', v.title), h('small.clip', sub || ' '));
+}
+
+function contCard(v) {
+  return h('button.cont.tap', { type: 'button', onclick: () => openPlayer(v, true) },
+    poster(v.id, { music: v.music, cover: cover(v.id, v.cover) }), h('span.shade'),
+    h('span.row', h('span.play', ico('play', 17, { fill: true })), h('span.grow', h('b.clip', v.title), h('small', left(v.me)))),
+    h('span.under', h('i', { style: `width:${pct(v.me)}%` })));
+}
+
+function topbar() {
+  const direct = deck.via === 'p2p';
+  const line = direct ? t('Straight to the PC') : t('Through the relay');
+  const bar = h('div.topbar');
+  if (ui.search !== null) {
+    const input = h('input.search.glass', { type: 'search', placeholder: t('Search this PC'), value: ui.search, 'aria-label': t('Search'),
+      oninput: (e) => { ui.search = e.target.value; drawShelves(); } });
+    bar.append(input, h('button.round.tap.glass', { type: 'button', 'aria-label': t('Close search'), onclick: () => { ui.search = null; draw(true); } }, ico('close', 16, { stroke: 2.3 })));
+    setTimeout(() => input.focus(), 0);
+    return bar;
+  }
+  bar.append(
+    h('span.chip-pc.glass', look(deck.pc.look, 30, 10),
+      h('span.grow', h('b.clip', deck.pc.name || 'PC'), h('small', h('span.dot' + (direct ? '' : '.amber')), h('span#line', line + (deck.ms ? ` · ${deck.ms} ms` : ''))))),
+    h('span.grow'),
+    h('button.round.tap.glass', { type: 'button', 'aria-label': t('Search'), onclick: () => { ui.search = ''; draw(true); } }, ico('search', 16, { stroke: 2.2 })),
+    h('button.round.me-btn.tap', { type: 'button', 'aria-label': t('You: {name}', { name: me() || t('no name yet') }), onclick: () => { ui.sheet = 'me'; drawSheet(); } }, (me() || browser().name)[0].toUpperCase()));
+  return bar;
+}
+
+function shelves() {
+  const all = ui.videos || [], out = [];
+  const shelf = (title, rows, music) => {
+    if (!rows.length) return;
+    out.push(h('div.h2.sora', title, h('span.mono', rows.length)), h('div.rows.grid' + (music ? '.music' : ''), rows.map(tile)));
+  };
+  if (ui.search !== null) {
+    const q = ui.search.trim().toLowerCase();
+    const hits = q ? all.filter((v) => (v.title + ' ' + v.name).toLowerCase().includes(q)) : all;
+    if (!hits.length) return [h('div.empty', h('b', t('Nothing by that name')), t('Try fewer letters.'))];
+    shelf(q ? t('Found') : t('Everything'), hits);
+    return out;
+  }
+  const cont = all.filter((v) => started(v.me)).sort((a, b) => (b.me.t || 0) - (a.me.t || 0));
+  if (cont.length) out.push(h('div.h2.sora', t('Continue watching')), h('div.rows', cont.map(contCard)));
+  const ready = all.filter((v) => v.state === 'ready');
+  const newest = (a, b) => (b.added || 0) - (a.added || 0);
+  shelf(t('Getting ready on the PC'), all.filter((v) => v.state !== 'ready'));
+  shelf(t('Series'), ready.filter((v) => !v.music && v.episodes >= 2).sort(newest));
+  shelf(t('Movies'), ready.filter((v) => !v.music && v.episodes < 2).sort(newest));
+  shelf(t('Music'), ready.filter((v) => v.music).sort(newest), true);
+  return out;
+}
+
+function drawShelves() {
+  const box = root.querySelector('#shelves');
+  if (box) box.replaceChildren(...shelves(), h('div', { style: 'height:40px' }));
+}
+
+function library() {
+  const all = ui.videos;
+  const el = h('div.screen.lib');
+  if (all === null || !all.length || ui.search !== null) {
+    el.classList.add('plain');
+    el.append(topbar());
+    if (all === null) el.append(h('div.empty', t('Reading the library…')));
+    else if (!all.length) el.append(h('div.empty', h('b', t('Nothing here yet')), t('The owner of this PC has not added a video yet.')));
+    else el.append(h('div#shelves', shelves(), h('div', { style: 'height:40px' })));
+    return el;
+  }
+  const cont = all.filter((v) => started(v.me)).sort((a, b) => (b.me.t || 0) - (a.me.t || 0));
+  const ready = all.filter((v) => v.state === 'ready');
+  const top = cont[0] || [...(ready.length ? ready : all)].sort((a, b) => (b.added || 0) - (a.added || 0))[0];
+  const resume = top === cont[0];
+  el.append(h('div.hero',
+    h('div.hero-art', poster(top.id, { music: top.music, cover: cover(top.id, top.cover) }), h('div.hero-veil')),
+    topbar(),
+    h('div.hero-body',
+      h('span.tag', resume ? t('Continue watching') : t('New on this PC')),
+      h('div.hero-title.sora', top.title),
+      resume ? h('div.hero-left', h('span.bar', h('i', { style: `width:${pct(top.me)}%` })), left(top.me)) : null,
+      h('div.hero-meta', [top.episodes >= 2 ? (top.music ? t('{n} tracks', { n: top.episodes }) : t('{n} episodes', { n: top.episodes })) : '', size(top.size),
+        top.added ? t('added {date}', { date: day(top.added) }) : '', stateWord(top)].filter(Boolean).join('  ·  ')),
+      h('div.hero-go',
+        h('button.btn-main.tap', { type: 'button', onclick: () => openPlayer(top, true) }, ico('play', 15, { fill: true }), resume ? t('Resume') : t('Play')),
+        h('button.btn-round.tap.glass', { type: 'button', 'aria-label': t('Details'), onclick: () => openPlayer(top, false) }, ico('info', 18, { stroke: 2 }))))),
+    h('div#shelves', shelves(), h('div', { style: 'height:40px' })));
+  return el;
+}
+
+// ---- the player ----
+async function openPlayer(row, autoplay) {
+  ui.open = { row, list: null };
+  ui.view = 'player'; ui.sheet = '';
+  history.pushState({ v: 'player' }, '');
+  draw(true);
+  const many = row.episodes >= 2;
+  if (!many) { ui.open.list = []; if (autoplay) player.start(row); return; }
+  const a = await deck.paged('video', { id: row.id }, 'list');
+  if (!ui.open || ui.open.row.id !== row.id) return;
+  ui.open.list = a.ok ? a.r.list : [];
+  drawList();
+  if (autoplay && !row.music && ui.open.list.length) {
+    // a series: go on with the episode this browser was in, else the first not watched
+    const list = ui.open.list;
+    const going = [...list].filter((e) => started(e.me)).sort((x, y) => (y.me.t || 0) - (x.me.t || 0))[0];
+    const next = going || list.find((e) => !(e.me && e.me.w)) || list[0];
+    player.start(row, next.index);
+    drawList();
+  }
+}
+
+function closePlayer(fromHistory) {
+  if (ui.view !== 'player') return;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  player.stop();
+  ui.view = 'library'; ui.open = null; ui.sheet = '';
+  if (!fromHistory && history.state && history.state.v === 'player') history.back();
+  draw(true);
+  refresh();
+}
+addEventListener('popstate', () => closePlayer(true));
+
+function nextUp() {
+  const o = ui.open;
+  if (!o || !o.list || !o.list.length) return drawStage();
+  const i = o.list.findIndex((e) => e.index === player.episode);
+  const next = i >= 0 ? o.list[i + 1] : null;
+  if (!next) return drawStage();
+  player.start(o.row, next.index, { position: 0 });
+  drawList();
+}
+
+function episodeOf(index) { return ui.open && ui.open.list ? ui.open.list.find((e) => e.index === index) : null; }
+
+let idleTimer = 0;
+function wakeStage() {
+  const stage = root.querySelector('.stage');
+  if (!stage) return;
+  stage.classList.remove('idle');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => { if (player.playing && !ui.sheet) stage.classList.add('idle'); }, 3200);
+}
+
+function qualityWord() {
+  if (player.music) return '';
+  const lv = player.level ? player.level + 'p' : '';
+  return player.quality === 'auto' ? (lv ? t('Auto') + ' · ' + lv : t('Auto')) : player.quality + 'p';
+}
+
+const ERRORS = () => ({
+  direct: t("Couldn't get a line straight to the PC. Videos don't go through the relay. Check the connection and try again."),
+  not_ready: t('The PC is still fetching the start of this one. Try again in a moment.'),
+  not_found: t('This video is not on the PC any more.'),
+  format: t("The PC couldn't turn this file into something a browser plays."),
+  browser: t("This browser can't play the PC's video. On an iPhone it needs iOS 17.1 or newer; else try Chrome, Edge, Firefox or Safari."),
+  failed: t('The video stopped coming. Try again.'),
+});
+const NOTES = () => ({ reach: t('Reaching the PC…'), getting: t('The PC is getting it ready…'), starting: t('Starting…'), loading: t('Loading the track… {n}%', { n: Math.round(player.pct * 100) }) });
+
+/** The parts of the stage that change while it plays: the Play button, notes, the chip. */
+function drawStage() {
+  const stage = root.querySelector('.stage');
+  if (!stage || !ui.open) return;
+  const row = ui.open.row, ready = player.phase === 'ready', idle = player.phase === 'idle';
+  const waiting = player.phase === 'opening' || (ready && media.seeking) || (ready && !media.paused && media.readyState < 3);
+  const mid = stage.querySelector('.mid');
+  const parts = [];
+  if (player.phase === 'error') {
+    parts.push(h('div.stage-note.err', ERRORS()[player.err] || ERRORS().failed,
+      h('button.tap', { type: 'button', onclick: () => player.start(row, player.episode) }, t('Try again'))));
+  } else if (waiting) {
+    parts.push(h('div.busy'), player.phase === 'opening' ? h('div.stage-note', NOTES()[player.note] || '') : null);
+  } else if (idle || media.paused) {
+    parts.push(h('button.big-play.tap', { type: 'button', 'aria-label': t('Play'),
+      onclick: (e) => { e.stopPropagation(); if (idle) startDefault(); else player.toggle(); } }, ico('play', 26, { fill: true })));
+  } else {
+    parts.push(h('button.big-play.tap', { type: 'button', 'aria-label': t('Pause'), onclick: (e) => { e.stopPropagation(); player.toggle(); wakeStage(); } }, ico('pause', 26, { fill: true })));
+  }
+  mid.replaceChildren(...parts.filter(Boolean));
+  const chip = stage.querySelector('.q-chip');
+  chip.hidden = !ready || player.music;
+  chip.lastChild.textContent = qualityWord();
+  stage.querySelector('.stage-bottom').hidden = !ready;
+  // the picture hides the poster once it plays; a track keeps its cover
+  stage.querySelector('.poster').hidden = ready && !player.music && media.readyState >= 2;
+  const ep = episodeOf(player.episode);
+  const art = stage.querySelector('.poster');
+  const want = ep && (row.music || ep.art) ? row.id + ':' + ep.index : row.id;
+  if (art.dataset.id !== want) {
+    const fresh = poster(want, { artOf: row.id, music: row.music, album: row.music, cover: cover(want, want === row.id ? row.cover : ep.art) });
+    fresh.dataset.id = want; fresh.hidden = art.hidden;
+    art.replaceWith(fresh);
+  }
+  drawAbout();
+  drawTime();
+  if (ui.sheet === 'quality') drawSheet();
+  wakeStage();
+}
+
+function startDefault() {
+  const o = ui.open;
+  if (!o) return;
+  if (o.list && o.list.length) { player.start(o.row, o.list[0].index); drawList(); } else player.start(o.row);
+}
+
+function drawTime() {
+  const stage = root.querySelector('.stage');
+  if (!stage || player.phase !== 'ready') return;
+  const d = Number.isFinite(media.duration) ? media.duration : 0, at = scrubbing !== null ? scrubbing : media.currentTime;
+  let buf = 0;
+  for (let i = 0; i < media.buffered.length; i++) if (media.buffered.start(i) <= media.currentTime + 1) buf = Math.max(buf, media.buffered.end(i));
+  const p = d ? (at / d) * 100 : 0;
+  stage.querySelector('.done').style.width = p + '%';
+  stage.querySelector('.knob').style.left = p + '%';
+  stage.querySelector('.buf').style.width = (d ? Math.min(100, (buf / d) * 100) : 0) + '%';
+  stage.querySelector('.time').textContent = clock(at) + ' / ' + clock(d);
+  const rail = stage.querySelector('.scrub');
+  rail.setAttribute('aria-valuenow', Math.round(at));
+  rail.setAttribute('aria-valuemax', Math.round(d));
+  rail.setAttribute('aria-valuetext', clock(at));
+}
+
+let scrubbing = null;
+function scrubber() {
+  const el = h('div.scrub', { role: 'slider', tabindex: 0, 'aria-label': t('Position'), 'aria-valuemin': 0 },
+    h('div.rail', h('span.buf'), h('span.done'), h('span.knob')));
+  const at = (e) => {
+    const r = el.getBoundingClientRect();
+    return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (media.duration || 0);
+  };
+  el.addEventListener('pointerdown', (e) => { if (!Number.isFinite(media.duration)) return; el.setPointerCapture(e.pointerId); scrubbing = at(e); drawTime(); e.stopPropagation(); });
+  el.addEventListener('pointermove', (e) => { if (scrubbing !== null) { scrubbing = at(e); drawTime(); wakeStage(); } });
+  const done = (e) => { if (scrubbing === null) return; const to = at(e); scrubbing = null; player.seek(to); drawTime(); };
+  el.addEventListener('pointerup', done);
+  el.addEventListener('pointercancel', () => { scrubbing = null; drawTime(); });
+  el.addEventListener('click', (e) => e.stopPropagation());
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') player.seek(media.currentTime - 10); else if (e.key === 'ArrowRight') player.seek(media.currentTime + 10); else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  return el;
+}
+
+function fullscreen() {
+  const stage = root.querySelector('.stage');
+  if (document.fullscreenElement) return void document.exitFullscreen();
+  if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+  else if (media.webkitEnterFullscreen) media.webkitEnterFullscreen();       // an iPhone: its own full-screen player
+}
+
+function drawAbout() {
+  const box = root.querySelector('.about');
+  if (!box || !ui.open) return;
+  const row = ui.open.row, ep = episodeOf(player.episode), hls = player.info && player.info.hls;
+  const sub = [];
+  if (ep) sub.push(row.music ? [ep.title || ep.name, ep.artist].filter(Boolean).join(' · ') : [ep.title, ep.name !== ep.title ? ep.name : ''].filter(Boolean).join(' · ') || ep.name);
+  sub.push(row.state === 'ready' ? t('ready on {pc}', { pc: deck.pc.name || 'the PC' }) : stateWord(row));
+  const chips = [];
+  if (player.phase === 'ready') {
+    if (hls) chips.push(qualityWord(), 'H.264');
+    else if (ep && ep.sound && ep.sound.codec) chips.push([ep.sound.codec.toUpperCase(), ep.sound.rate ? (ep.sound.rate / 1000) + ' kHz' : '', ep.sound.bits ? ep.sound.bits + '-bit' : ''].filter(Boolean).join(' · '));
+    if (hls && hls.hdr) chips.push(t('HDR shown as SDR'));
+    const subOn = hls && (hls.tracks.subs || []).find((s) => s.id === hls.sid);
+    if (subOn) chips.push(t('Subtitles: {name}', { name: trackName(subOn) }));
+    chips.push(t('From the PC, encrypted'));
+  }
+  box.replaceChildren(h('h1.sora', row.title), h('p', sub.filter(Boolean).join('  ·  ')), h('div.chips', chips.map((c) => h('span', c))));
+}
+
+function drawList() {
+  const box = root.querySelector('.player-list');
+  if (!box || !ui.open) return;
+  const { row, list } = ui.open;
+  box.hidden = !(row.episodes >= 2);
+  if (box.hidden) return;
+  const rows = (list || []).map((e, i) => {
+    const on = e.index === player.episode && player.phase !== 'idle';
+    const no = row.music ? String(e.no || i + 1).padStart(2, '0') : (e.title || t('Episode {n}', { n: e.no || i + 1 }));
+    const over = on ? no + ' · ' + t('Now') : no;
+    const title = row.music ? (e.title || e.name) : (e.title && e.name && e.name !== e.title ? e.name : (e.title ? '' : e.name));
+    const length = e.me && e.me.d ? e.me.d : e.pc && e.pc.d ? e.pc.d : e.sound && e.sound.length ? e.sound.length : 0;
+    const sub = [row.music ? e.artist : '', length ? span(length) : size(e.size), e.me && e.me.w ? t('watched') : started(e.me) ? left(e.me) : '',
+      e.progress < 1 ? t('{n}% on the PC', { n: Math.round(e.progress * 100) }) : ''].filter(Boolean).join(' · ');
+    const id = row.id + ':' + e.index;
+    return h('button.ep.tap' + (on ? '.on' : '') + (row.music ? '.track' : ''), { type: 'button', 'aria-current': on ? 'true' : null,
+      onclick: () => { player.start(row, e.index); drawList(); } },
+      h('span.thumb', poster(id, { artOf: row.music ? row.id : id, music: row.music, cover: cover(id, e.art) || cover(row.id, row.cover) }),
+        h('span.under', h('i', { style: `width:${e.me && e.me.w ? 100 : pct(e.me)}%` }))),
+      h('span.grow', h('span.over', over), title ? h('b.clip', title) : null, h('small.clip', sub)));
+  });
+  box.replaceChildren(
+    h('div.h2.sora', row.music ? t('Tracks') : t('Episodes'), h('span.mono', list ? list.length : '')),
+    h('div.list', list === null ? h('div.empty', t('Reading…')) : rows));
+  const cur = box.querySelector('.ep.on');
+  if (cur) cur.scrollIntoView({ block: 'nearest' });
+}
+
+function playerScreen() {
+  const row = ui.open.row;
+  const art = poster(row.id, { music: row.music, album: row.music, cover: cover(row.id, row.cover) });
+  art.dataset.id = row.id;
+  const stage = h('div.stage', { onclick: () => { const s = root.querySelector('.stage'); if (s.classList.contains('idle')) wakeStage(); else if (player.playing) s.classList.add('idle'); }, onpointermove: wakeStage },
+    media, art, h('div.shade'),
+    h('div.ui',
+      h('div.stage-top',
+        h('button.round.tap.glass', { type: 'button', 'aria-label': t('Back to the library'), onclick: (e) => { e.stopPropagation(); closePlayer(); } }, ico('back', 17, { stroke: 2.3 })),
+        h('span.grow'),
+        h('button.q-chip.tap.glass', { type: 'button', hidden: true, onclick: (e) => { e.stopPropagation(); ui.sheet = 'quality'; drawSheet(); } }, h('span.dot'), h('span', ''))),
+      h('div.mid'),
+      h('div.stage-bottom', { hidden: true, onclick: (e) => e.stopPropagation() },
+        scrubber(),
+        h('div.stage-row', h('span.mono.time', '00:00 / 00:00'), h('span.grow'),
+          row.music ? null : h('button.icon-btn.tap', { type: 'button', 'aria-label': t('Subtitles'), onclick: () => { ui.sheet = 'quality'; drawSheet(); } }, ico('cc', 19, { stroke: 2 })),
+          row.music ? null : h('button.icon-btn.tap', { type: 'button', 'aria-label': t('Quality and sound'), onclick: () => { ui.sheet = 'quality'; drawSheet(); } }, ico('tune', 19, { stroke: 2 })),
+          row.music ? null : h('button.icon-btn.tap', { type: 'button', 'aria-label': t('Full screen'), onclick: fullscreen }, ico('full', 19))))));
+  return h('div.screen.player',
+    h('div.player-main', stage, h('div.about')),
+    h('div.player-list', { hidden: true }));
+}
+for (const ev of ['play', 'pause', 'playing', 'waiting', 'seeking', 'seeked', 'canplay', 'loadeddata', 'durationchange']) media.addEventListener(ev, () => { if (ui.view === 'player') drawStage(); });
+for (const ev of ['timeupdate', 'progress']) media.addEventListener(ev, drawTime);
+addEventListener('keydown', (e) => {
+  if (ui.view !== 'player' || ui.sheet || e.target.closest('input, button, .scrub')) return;
+  if (e.key === ' ' || e.key === 'k') { player.toggle(); e.preventDefault(); } else if (e.key === 'ArrowLeft') player.seek(media.currentTime - 10);
+  else if (e.key === 'ArrowRight') player.seek(media.currentTime + 10); else if (e.key === 'f') fullscreen(); else return;
+  wakeStage();
+});
+
+// ---- sheets ----
+function trackName(tr) {
+  let lang = tr.lang || '';
+  try { if (lang) lang = new Intl.DisplayNames([navigator.language], { type: 'language' }).of(lang) || lang; } catch { /* an odd code: as it is */ }
+  return [lang, tr.title && tr.title.toLowerCase() !== lang.toLowerCase() ? tr.title : '', tr.channels ? (tr.channels > 2 ? (tr.channels - 1) + '.1' : tr.channels === 2 ? t('Stereo') : t('Mono')) : '',
+    tr.forced ? t('forced') : ''].filter(Boolean).join(' · ') || t('Track {n}', { n: tr.id });
+}
+
+function choice(label, on, pick, value) {
+  return h('button' + (on ? '.on' : ''), { type: 'button', 'aria-pressed': String(on), onclick: pick },
+    h('span.k', label), value ? h('span.v', value) : null, on ? ico('check', 17, { stroke: 2.4 }) : null);
+}
+
+function qualitySheet() {
+  const hls = player.info && player.info.hls, close = () => { ui.sheet = ''; drawSheet(); };
+  const body = [h('div.sheet-head', h('span.grow', h('b.sora', t('Picture and sound'))), h('button.x.tap', { type: 'button', 'aria-label': t('Close'), onclick: close }, ico('close', 15, { stroke: 2.3 })))];
+  if (!hls) return body;
+  const rate = (bps) => (bps >= 1e6 ? (bps / 1e6).toFixed(1) + ' Mb/s' : Math.round(bps / 1000) + ' kb/s');
+  body.push(h('div.group-title', t('Quality')), h('div.group',
+    choice(t('Auto'), player.quality === 'auto', () => player.setQuality('auto'), player.quality === 'auto' && player.level ? player.level + 'p' : t('fits your connection')),
+    player.levels.map((l) => choice(l.id + 'p', player.quality === l.id, () => player.setQuality(l.id), rate(l.bps)))));
+  const { audio, subs } = player.tracks;
+  if (audio.length > 1) {
+    // aid 0 = the PC's player chose: the track marked default, else the first (as the phone app shows it)
+    const aOn = hls.aid || (audio.find((a) => a.default) || audio[0]).id;
+    body.push(h('div.group-title', t('Sound')), h('div.group', audio.map((a) => choice(trackName(a), a.id === aOn, () => { close(); player.setTracks({ audio: a.id }); }))));
+  }
+  if (subs.length) {
+    body.push(h('div.group-title', t('Subtitles')), h('div.group',
+      choice(t('Off'), !hls.sid, () => { close(); player.setTracks({ sub: -1 }); }),
+      subs.map((s) => choice(trackName(s), s.id === hls.sid, () => { close(); player.setTracks({ sub: s.id }); }))),
+    h('div.sheet-foot', t('The PC draws the subtitle into the picture: changing it starts the video again at this spot, after a moment.')));
+  }
+  return body;
+}
+
+function meSheet() {
+  const b = browser(), close = () => { ui.sheet = ''; ui.renaming = false; ui.leaveArmed = false; drawSheet(); };
+  const name = me() || t('No name yet');
+  const since = deck.member && deck.member.since ? day(deck.member.since) : '';
+  const themes = [['system', t('System')], ['light', t('Light')], ['dark', t('Dark')]], pick = prefs.theme || 'system';
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const rename = () => {
+    const v = root.querySelector('#rename');
+    if (v) { setPref('name', v.value.trim().slice(0, 24)); deck.rename(); }
+    ui.renaming = false;
+    draw(true);
+  };
+  return [
+    h('div.sheet-head', h('span.face', (me() || b.name)[0].toUpperCase()),
+      h('span.grow', h('b.sora.clip', name), h('small', t('Link member of {pc}', { pc: deck.pc.name || 'the PC' }) + (since ? ' · ' + t('since {date}', { date: since }) : ''))),
+      h('button.x.tap', { type: 'button', 'aria-label': t('Close'), onclick: close }, ico('close', 15, { stroke: 2.3 }))),
+    h('div.group',
+      ui.renaming
+        ? h('div', ico('pen', 17, { stroke: 2 }), h('input#rename', { type: 'text', maxlength: 24, value: prefs.name || '', 'aria-label': t('Your name'), autocomplete: 'nickname',
+          onkeydown: (e) => { if (e.key === 'Enter') rename(); }, onblur: rename }))
+        : h('button', { type: 'button', onclick: () => { ui.renaming = true; drawSheet(); setTimeout(() => { const i = root.querySelector('#rename'); if (i) i.focus(); }, 0); } },
+          ico('pen', 17, { stroke: 2 }), h('span.k', t('Name')), h('span.v', name)),
+      h('div', ico('globe', 17, { stroke: 2 }), h('span.k', t('This browser')), h('span.v', [b.name, b.os].filter(Boolean).join(' · '))),
+      h('div', ico('shield', 17, { stroke: 2 }), h('span.k', t('What you can do')), h('span.v', t('Watch only'))),
+      h('div', ico('telly', 17, { stroke: 2 }), h('span.k', t('The line to the PC')), h('span.v', deck.via === 'p2p' ? t('Straight, encrypted') : t('Through the relay, encrypted'))),
+      standalone ? null : h('div', ico('phone', 17, { stroke: 2 }), h('span.k', t('Add to Home Screen')), h('span.v', t("From the browser's Share or ⋮ menu")))),
+    h('div.seg', themes.map(([id, label]) => h('button.tap', { type: 'button', 'aria-pressed': String(id === pick), onclick: () => { setPref('theme', id); applyTheme(); drawSheet(); } }, label))),
+    h('button.leave.tap', { type: 'button', onclick: () => { if (!ui.leaveArmed) { ui.leaveArmed = true; return drawSheet(); } ui.sheet = ''; ui.leaveArmed = false; player.stop(); deck.leave(); } },
+      ui.leaveArmed ? t('Tap again to leave for good') : t('Leave: forget this browser')),
+    h('div.sheet-foot', t('Only this browser is the member. To come back after leaving, or in another browser, you need a new invite.')),
+    h('div.sheet-foot.mono', 'TMSP Link ' + VERSION),
+  ];
+}
+
+function drawSheet() {
+  for (const el of root.querySelectorAll('.scrim, .sheet')) el.remove();
+  if (!ui.sheet || deck.status !== 'online') return;
+  const close = () => { ui.sheet = ''; ui.renaming = false; ui.leaveArmed = false; drawSheet(); wakeStage(); };
+  const keep = root.dataset.sheet === ui.sheet;
+  root.dataset.sheet = ui.sheet;
+  const sheet = h('div.sheet.glass', { role: 'dialog', 'aria-label': ui.sheet === 'me' ? t('You') : t('Picture and sound') }, ui.sheet === 'me' ? meSheet() : qualitySheet());
+  if (keep) sheet.style.animation = 'none';
+  root.append(h('div.scrim', { onclick: close }), sheet);
+}
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.sheet) { ui.sheet = ''; root.dataset.sheet = ''; drawSheet(); } });
+
+// ---- drawing ----
+function draw(force) {
+  const online = deck.status === 'online';
+  const what = !online ? 'gate:' + deck.status + deck.why : ui.view === 'player' && ui.open ? 'player:' + ui.open.row.id
+    : 'lib:' + JSON.stringify([ui.videos, ui.search !== null, deck.via, !!deck.tunnel]);
+  if (!force && what === ui.drawn) return;
+  ui.drawn = what;
+  if (!ui.sheet) root.dataset.sheet = '';
+  const old = root.querySelector('.lib');
+  const scroll = old ? old.scrollTop : 0;
+  let screen;
+  if (!online) screen = gate();
+  else if (ui.view === 'player' && ui.open) screen = playerScreen();
+  else screen = library();
+  const focused = document.activeElement && document.activeElement.matches('.gate input') ? [...root.querySelectorAll('.gate input')].indexOf(document.activeElement) : -1;
+  root.replaceChildren(aurora(), screen);
+  if (screen.classList.contains('lib')) screen.scrollTop = scroll;
+  if (focused >= 0) { const again = root.querySelectorAll('.gate input')[focused]; if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } }
+  if (screen.classList.contains('player')) { drawStage(); drawList(); }
+  drawSheet();
+  document.title = online && ui.open ? ui.open.row.title + ' · TMSP Link' : (deck.pc.name ? deck.pc.name + ' · TMSP Link' : 'TMSP Link');
+}
+
+deck.on((what) => {
+  if (what === 'status') {
+    if (deck.status === 'online') refresh();
+    else if (deck.status !== 'connecting') { if (ui.view === 'player' && deck.status !== 'offline') { player.stop(); ui.view = 'library'; ui.open = null; } }
+    // a short drop while watching: stay on the player, it goes on when the line is back
+    if (deck.status === 'connecting' && ui.view === 'player') return;
+    if (deck.status === 'offline' && ui.view === 'player' && deck.member) return;
+    draw();
+  } else if (what === 'straight') {
+    if (ui.view === 'library') draw(); else player.resume();
+  } else if (what === 'ping') {
+    const line = root.querySelector('#line');
+    if (line) line.textContent = (deck.via === 'p2p' ? t('Straight to the PC') : t('Through the relay')) + (deck.ms ? ` · ${deck.ms} ms` : '');
+  } else if (what === 'lost') {
+    if (ui.view === 'player') { player.gen++; player._set('opening', { note: 'reach' }); }
+  } else if (what === 'state' || what === 'event') {
+    refresh();
+  }
+});
+
+setInterval(() => { if (!document.hidden && deck.status === 'online' && ui.view === 'library' && !ui.sheet) refresh(); }, 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { deck.wake(); refresh(); } });
+addEventListener('online', () => deck.wake());
+addEventListener('pagehide', () => { if (ui.view === 'player') player.stop(); });
+
+draw(true);
+deck.start();

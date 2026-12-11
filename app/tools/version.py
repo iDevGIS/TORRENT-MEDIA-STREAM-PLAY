@@ -1,4 +1,4 @@
-"""One version for Windows, Android and iOS.
+"""One version for Windows, Android, iOS and the web page.
 
 The source is `__version__` in app/p2pstream/__init__.py. The build number comes from it (`p2pstream.build_number`:
 1.19.0 -> 11900), so a version always has the same build everywhere and the build only goes up.
@@ -13,6 +13,7 @@ Places written:
   mobile/pubspec.yaml           `version: 1.19.0+11900`: Android versionName/versionCode, iOS CFBundleShortVersionString/
                                 CFBundleVersion (Flutter takes both from here)
   mobile/lib/version.dart       kAppVersion / kAppBuild for the app itself (About, and the intro it sends the PC)
+  link/_/version.js             VERSION / BUILD for the web page (its sheet, and the intro it sends the PC)
 The installer gets the version from tools/package.py (/DAppVersion).
 """
 from __future__ import annotations
@@ -27,6 +28,7 @@ INIT = os.path.join(APP, "p2pstream", "__init__.py")
 VERSION_INFO = os.path.join(APP, "assets", "version_info.txt")
 PUBSPEC = os.path.join(ROOT, "mobile", "pubspec.yaml")
 DART = os.path.join(ROOT, "mobile", "lib", "version.dart")
+LINK_JS = os.path.join(ROOT, "link", "_", "version.js")
 sys.path.insert(0, APP)
 
 
@@ -69,6 +71,9 @@ def wanted() -> dict[str, str]:
         out[PUBSPEC] = _pubspec(_read(PUBSPEC), v, b)
         out[DART] = ("// Written by app/tools/version.py from app/p2pstream/__init__.py: do not edit.\n"
                      f"const String kAppVersion = '{v}';\nconst int kAppBuild = {b};\n")
+    if os.path.isdir(os.path.dirname(LINK_JS)):
+        out[LINK_JS] = ("// Written by app/tools/version.py (one version for the PC app, the phone app and this page).\n"
+                        f"export const VERSION = '{v}';\nexport const BUILD = {b};\n")
     return out
 
 

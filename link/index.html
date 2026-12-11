@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TMSP Link</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0E0F17">
+<!-- Everything comes from this site; the video comes from the PC itself over WebRTC (blob:). ws://127.0.0.1 is for
+     development against a local relay (tools/serve.mjs). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src blob:; worker-src blob:; connect-src 'self' wss://link.desktop-deck.com ws://127.0.0.1:* ws://localhost:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TMSP Link">
+<link rel="manifest" href="/_/manifest.webmanifest">
+<link rel="icon" href="/_/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/_/icon-180.png">
+<link rel="stylesheet" href="/_/app.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="font: 16px system-ui; padding: 24px">TMSP Link needs JavaScript to reach the PC.</p></noscript>
+<script type="module" src="/_/app.js"></script>
+</body>
+</html>

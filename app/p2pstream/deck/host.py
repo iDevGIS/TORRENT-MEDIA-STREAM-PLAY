@@ -72,12 +72,17 @@ class LibraryHost(DeckHost):
         self.work_dir = work_dir or os.path.join(tempfile.gettempdir(), "p2pstream-hls")
         shutil.rmtree(self.work_dir, ignore_errors=True)
         self.book = book
+        self.links = None                   # links.LinkBook: Link members (browsers) keep their positions there
         self.gui = gui
         self._streams: dict[str, _PhoneStream] = {}
         self._lock = threading.Lock()
         self._art: dict[str, str] = {}      # "<lid>:<file index>" -> an album track's cover on disk (from `video`)
         self._src: dict[str, str] = {}      # "<lid>:<file index>" -> a downloaded album track (from `video`), for its bands
         self._bands = Bands()
+
+    def _book(self, device: str):
+        """Where this device's watch positions are kept: the phones' book, or the Link members'."""
+        return self.links if self.links is not None and self.links.has(device) else self.book
 
     # -- state --------------------------------------------------------------------------------------------------------
     def state_for(self, device: str, role: str) -> dict:
@@ -125,7 +130,7 @@ class LibraryHost(DeckHost):
                "opened": s["last_opened"], "episodes": int(s["episodes"]), "episodeNo": int(s["episodeNo"]),
                "cover": bool(self.cover(s["id"])), "music": self.lib.is_music(s["id"]),
                "pc": {"p": s["position"], "d": s["duration"], "w": bool(s["watched"])},
-               "me": self.book.position(device, s["id"])}
+               "me": self._book(device).position(device, s["id"])}
         if role == REMOTE:
             row["pcState"] = state
             row.update({k: s[k] for k in ("down", "up", "peers", "seeds", "done", "eta", "error")})
@@ -140,7 +145,7 @@ class LibraryHost(DeckHost):
             eps.append({"index": e["index"], "no": e["no"], "name": e["name"], "size": e["size"],
                         "progress": round(e["progress"], 4), "current": e["current"],
                         "pc": {"p": e["position"], "d": e["duration"], "w": e["watched"]},
-                        "me": self.book.position(device, f"{lid}:{e['index']}"),
+                        "me": self._book(device).position(device, f"{lid}:{e['index']}"),
                         # an album track: tags, cover, sound; an episode: "S01E01" under the show (pretty_title)
                         **(self._track(lid, e) if e.get("music") else {"title": e.get("title", ""), "artist": e.get("artist", ""),
                                                                          "art": self._track_art(lid, e)})})
@@ -195,7 +200,7 @@ class LibraryHost(DeckHost):
                 raise ValueError
             # per episode only for a series: a single video's file index (0) must land on the video itself
             multi = ep >= 0 and lid in self.lib.lessons and len(self.gui(lambda: self.lib._videos(lid))) >= 2
-            self.book.set_position(device, f"{lid}:{ep}" if multi else lid, pos, dur)
+            self._book(device).set_position(device, f"{lid}:{ep}" if multi else lid, pos, dur)
             return {}
         if action == "phones":
             return {"phones": self._phones(device, role, session)}
@@ -286,7 +291,7 @@ class LibraryHost(DeckHost):
                 raise Refused("not_ready")
             time.sleep(0.25)
         multi = len(self.gui(lambda: self.lib._videos(lid))) >= 2      # a series: positions per episode
-        me = self.book.position(device, f"{lid}:{st.file_index}" if multi else lid)
+        me = self._book(device).position(device, f"{lid}:{st.file_index}" if multi else lid)
         out = {"url": st.lan_url, "mime": st.mime, "name": st.name, "size": st.size, "episode": st.file_index,
                "resume": me.get("p", 0.0) if not me.get("w") else 0.0,
                "pc": self.gui(lambda: self.lib.episode_resume(lid))}

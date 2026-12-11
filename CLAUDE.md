@@ -12,26 +12,26 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.31.1)
+## The app (`app/`, v1.32.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 123 passed
+python -m pytest -q              # must print 134 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.31.1   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.32.0   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
   build only goes up). `tools/version.py --sync` writes the exe's resource (`assets/version_info.txt`, stuck at 1.5.2
   before), `mobile/pubspec.yaml` (`1.19.0+11900`: Android versionCode/Name, iOS CFBundleVersion/ShortVersionString)
-  and `mobile/lib/version.dart`. `tests/test_version.py` and `tools/package.py` refuse versions out of step. A phone-only
+  `mobile/lib/version.dart` and the web page's `link/_/version.js`. `tests/test_version.py` and `tools/package.py` refuse versions out of step. A phone-only
   fix still bumps the PC app too: that is the point (เฮีย: "คุมง่าย").
 - **UI text:** English source strings go in QML `qsTr()`. Translations for th, ja, ko, zh, vi and id live in
   `app/tools/translations.py`; Traditional Chinese (`zh_TW`, Taiwan wording) in `app/tools/translations_zh_tw.py`.
@@ -109,7 +109,8 @@ python tools/version.py --set 1.31.1   # a new version: writes it for Windows, A
   pauses the others one by one and lifts the global pause). **Adding a video** is the + by "My library" (`addVideoButton`), which
   slides `AddVideoPanel.qml` open under it (height animated, `clip`; not a popup: เฮีย chose a collapse over a pop;
   errors via `errorText` from Main = LibraryPage's wording); the library page has no command bar.
-  The sidebar is a `Flickable` (`sideScroll`): at the 620 px minimum it needs ~850 px.
+  The sidebar is a `Flickable` (`sideScroll`): at the 620 px minimum it needs ~850 px. Link and Go live sit in
+  one card, "Watch together" (`togetherCard`), like Storage and Online.
   The Online card has no click of its own: its pause button (`pauseAllButton`, `backend.setAllPaused` = `ses.pause()`,
   as in the tray; per-video pauses are kept; round, 32 px; paused = solid amber play with a pulsing ring, amber
   frame, peers and speeds at half opacity) stops every download and upload; its peers chip (`onlinePeersChip`) opens the page, its speeds and limits
@@ -322,6 +323,10 @@ python tools/version.py --set 1.31.1   # a new version: writes it for Windows, A
 - **Snapshots** (Shift+S, `snapshots.py`, `Backend.snapshotPath`, `tests/test_snapshots.py`): `Pictures/P2P Stream Play`
   (a profile: `<profile>/Pictures`), named `<title> 00-12-34.png` (an episode by its `videoTitle`, the video position,
   " (2)" on a clash); mpv's `screenshot-to-file` with subtitles. Never into the downloads folder (PRIVACY says so).
+- **Always on top** (setting `alwaysOnTop`, `Backend.keepOnTop`, `Main.applyOnTop`; the sidebar's pin, the player's
+  and the tray's menu, Ctrl+T): asks Windows (`SetWindowPos` HWND_TOPMOST), never Qt's `WindowStaysOnTopHint`: that
+  flag on a shown window made it 1 x 25 px bigger each time (Qt works the frame out again). Asked again on every
+  visibility change and after `leavePip` (Qt sets its own flags then).
 - **Picture in picture** (`Main.enterPip` / `leavePip`, `PlayerPage.pip`): the same window turns frameless and on
   top (a second window would need a second GL context for mpv). **Hide the window while its flags change**, or
   Windows draws its title bar over the page when it comes back; set the geometry back **before** the 960×620
@@ -523,6 +528,34 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   App Store Connect: "TMSP Deck", Apple ID 6845540792. The build number is pubspec's: one TestFlight upload per
   version (the workflow stops if it is already there). `ITSAppUsesNonExemptEncryption` = false, as Desktop Deck.
 - Tests: `tests/test_deck.py` (ports: random; the video test uses 46896/46897 like test_cast), `tests/test_version.py`.
+
+## Link members: browsers (`app/p2pstream/deck/links.py`, `LinksPage.qml`, `link/`, `tests/test_links.py`, `test_link_web.py`)
+People watch this PC's videos in a browser at `https://link.desktop-deck.com/<host-key>` (design: PC board 09 Link,
+TMSP Deck board 10 Link on the web). A Link member is **always a Viewer**; a separate group from phones
+(`<data>/deck/links.json`), because the way in is different. Not yet: Link members in a live room.
+- **The address** = a second room on the relay with its own `rs` (same `rid_of`), fixed until **New address**
+  (`LinkBook.regenerate`): a new `rs`, **every member and waiting invite removed**. A browser that was away sees the
+  old address as "offline" (nobody answers there): there is no way to tell it apart.
+- **The way in** (`links.py`'s docstring has the derivation): an invite link (`#i=` 16 bytes) or an invite key
+  (8 characters, PBKDF2 200 000 rounds), each one use, one day; the first browser is the member. No prompt on the PC
+  (เฮีย's call). Handshake = tmsp/1 with `join` in place of `pair`; the hello has `link: true`, the PC's `name` and
+  `look`. 10 wrong invites in 10 min (from anyone) lock invite keys for 10 min. MAX_PEERS 4 (the relay's cap).
+- **Video** needs the P2P line (`deck/p2p.py`): through the relay `play` answers `away`. HLS (`quality: "auto"`) for
+  video, the original file for music. A subtitle is burned in by the PC (`sub`, -1 = off).
+- **The page** (`link/`: plain ES modules, no build step, no dependencies but `_/vendor/hls.light.min.js`): `_/core/`
+  is the protocol (ChaCha20-Poly1305 written out in `chacha.js`, since WebCrypto has none; HMAC/HKDF/PBKDF2 are
+  WebCrypto's), `deck.js` the connection (relay, then P2P; the http tunnel takes 6 requests at once, the PC allows 8),
+  `player.js` (hls.js with a loader that reads from the tunnel; a level switch is `nextLevel`, seamless), `app.js`
+  the screens, `i18n.js` English + Thai (keyed by the English). `art.js h('tag#id.class')` parses the id itself:
+  Chrome accepts `createElement('div#x')`, Safari throws. CSP in `index.html`: nothing loads from another site.
+  `node --test "link/test/*.test.mjs"` (vectors shared with the PC: `link/test/data/`); `tests/test_link_web.py` runs
+  `link/test/e2e.mjs` in Node against a FakeRelay and the real LinkGate (skipped without Node).
+  Dev: `node link/tools/serve.mjs` + `?relay=ws://127.0.0.1:<port>` (taken only on localhost).
+- **The server**: Caddy on `link.desktop-deck.com` serves `/opt/tmsp-link/web` (`/<22 characters>` → index.html,
+  files under `/_/`; PC-WRAP-LINK `server/Caddyfile`, changing it needs เฮีย's OK each time). `link/tools/deploy.ps1
+  -Server <ssh host>` puts `index.html` + `_/` there (swapped in whole). **Deploy after every version bump**:
+  `tools/version.py` writes `link/_/version.js`.
+- iOS "Add to Home Screen" has its own storage: it is another browser to the PC and needs its own invite.
 
 ## Updates (`app/p2pstream/updater.py`)
 The app checks `api.github.com/repos/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/latest` 20 s after start and then

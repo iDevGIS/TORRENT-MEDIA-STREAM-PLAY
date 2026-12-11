@@ -104,6 +104,7 @@ class DeckServer:
         self.ask_req: dict | None = None    # a phone pairing over the relay, waiting for the PC's owner
         self._ask_fut: asyncio.Future | None = None
         self._peers: set = set()            # p2p.Peer: phones straight to this PC from outside
+        self.gate = None                    # links.LinkGate: browsers (Link members), once link_gate() made it
         from . import live
         self.on_live = lambda: None         # the live room changed (any thread): the PC's console redraws
         self.live = live.Room(lambda: self._sessions,
@@ -170,6 +171,8 @@ class DeckServer:
 
         async def down():
             await self.live.close()
+            if self.gate is not None:
+                await self.gate.down()
             if self.relay is not None:
                 await self.relay.stop()
             for peer in list(self._peers):
@@ -253,6 +256,18 @@ class DeckServer:
                     if seat is not None and seat.pc.connectionState != "connected":
                         self.live.kick(s.device)    # a phone that is still watching keeps its picture
                 self.on_change()
+
+    # -- Link members: browsers (deck/links.py) ---------------------------------------------------------------------------
+    def link_gate(self, book):
+        """The door for Link members, made once; `gate.start(host, key)` puts their address on the relay."""
+        if self.gate is None:
+            from .links import LinkGate
+            self.gate = LinkGate(self, book)
+        return self.gate
+
+    def _every(self) -> list:
+        """Every connection: the phones' and the browsers'."""
+        return list(self._sessions) + (list(self.gate._sessions) if self.gate is not None else [])
 
     # -- straight to the phone (2b, deck/p2p.py) --------------------------------------------------------------------------
     async def _p2p(self, s: HostSession, action: str, v: dict) -> dict:
@@ -423,7 +438,7 @@ class DeckServer:
         self.info.name = name
 
         async def go():
-            for s in list(self._sessions):
+            for s in self._every():
                 s.info.name = name
                 if s.ready:
                     await s.push_state()
@@ -435,7 +450,7 @@ class DeckServer:
         self.info.extra["look"] = look
 
         async def go():
-            for s in list(self._sessions):
+            for s in self._every():
                 s.info.extra["look"] = look
                 if s.ready:
                     await s.push_state()
@@ -462,14 +477,14 @@ class DeckServer:
 
     def push_state(self, device: str | None = None) -> None:
         async def go():
-            for s in list(self._sessions):
+            for s in self._every():
                 if s.ready and (device is None or s.device == device):
                     await s.push_state()
         self._call(go)
 
     def event(self, e: str, device: str | None = None, **data) -> None:
         async def go():
-            for s in list(self._sessions):
+            for s in self._every():
                 if s.ready and (device is None or s.device == device):
                     await s.event(e, **data)
         self._call(go)

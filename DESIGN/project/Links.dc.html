@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link · people who watch this PC from a browser</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+.btn{cursor:pointer;transition:filter .14s,transform .14s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+.row{cursor:pointer;transition:background .14s}
+.mono{font-family:'Geist Mono',monospace}
+@keyframes lkfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes lkpop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, sans-serif">
+  <dc-import name="WindowBar" theme="{{theme}}" os="windows" lang="en" label="TORRENT-MEDIA-STREAM-PLAY" hint-size="1280px,40px"></dc-import>
+
+  <!-- header: the same bar as the Phones page -->
+  <div style="height: 64px; flex-shrink: 0; background: {{c.side}}; border-bottom: 1px solid {{c.line}}; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-sizing: border-box">
+    <a class="btn" href="{{backHref}}" style="height: 36px; padding: 0 15px 0 5px; border-radius: 18px; border: 1px solid {{c.line}}; background: {{c.card}}; display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: {{c.text}}; text-decoration: none">
+      <span style="width: 26px; height: 26px; border-radius: 13px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>Back</a>
+    <span style="width: 1px; height: 26px; background: {{c.line}}"></span>
+    <div style="flex: 1; min-width: 0">
+      <div style="font-size: 15px; font-weight: 600">Link</div>
+      <div style="font-size: 12px; color: {{c.dim}}; margin-top: 2px">{{summary}}</div>
+    </div>
+    <sc-if value="{{isOn}}" hint-placeholder-val="{{ true }}">
+      <button type="button" class="btn" onClick="{{newKey}}" style="height: 36px; padding: 0 14px 0 11px; border: 1px solid {{c.line}}; border-radius: 10px; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.key}}"></path></svg>Invite key</button>
+      <button type="button" class="btn" onClick="{{newInvite}}" style="height: 36px; padding: 0 14px 0 11px; border: 0; border-radius: 10px; background: {{c.primary}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.link}}"></path></svg>Invite link</button>
+    </sc-if>
+  </div>
+
+  <!-- before Link is turned on: what it is -->
+  <sc-if value="{{isOff}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; animation: lkfade .3s">
+      <div style="width: 560px; text-align: center">
+        <span style="width: 76px; height: 76px; border-radius: 22px; background: {{c.accentSoft}}; color: {{c.accent}}; display: inline-flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.globe}}"></path></svg></span>
+        <div style="margin-top: 18px; font-size: 24px; font-weight: 700; letter-spacing: -.3px">Let someone watch from a browser</div>
+        <div style="margin-top: 10px; font-size: 14px; line-height: 1.6; color: {{c.dim}}">Link gives this PC a web address. People you invite open it on a phone, an iPad or a computer and watch your videos there: nothing to install. They can only watch; they never control this PC.</div>
+        <div style="margin: 22px auto 0; width: 440px; display: flex; flex-direction: column; gap: 10px; text-align: left">
+          <sc-for list="{{how}}" as="h" hint-placeholder-count="3">
+            <div style="display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.5"><span style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: {{c.tile}}; color: {{c.dim}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{h.n}}</span><span>{{h.text}}</span></div>
+          </sc-for>
+        </div>
+        <button type="button" class="btn" onClick="{{turnOn}}" style="margin-top: 26px; height: 44px; padding: 0 24px; border: 0; border-radius: 12px; background: {{c.primary}}; color: #fff; font: inherit; font-size: 14px; font-weight: 600">Turn on Link</button>
+        <div style="margin-top: 12px; font-size: 12px; color: {{c.faint}}">The address is made on this PC. Video goes straight from this PC to the browser, encrypted.</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isOn}}" hint-placeholder-val="{{ true }}">
+  <div style="flex: 1; min-height: 0; display: flex">
+    <main style="flex: 1; min-width: 0; padding: 20px 20px 20px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+      <!-- this PC's address -->
+      <div style="padding: 14px 14px 14px 16px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadowSm}}; display: flex; gap: 14px; align-items: center">
+        <span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.globe}}"></path></svg></span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: .4px; color: {{c.faint}}">THIS PC'S ADDRESS</span>
+          <span class="mono" style="font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="color: {{c.dim}}">link.desktop-deck.com/</span><b style="font-weight: 600">{{hostKey}}</b></span>
+          <span style="font-size: 12px; color: {{c.dim}}; line-height: 1.45">It stays the same until you make a new one. Knowing it is not enough: a browser gets in only with an invite.</span>
+        </div>
+        <button type="button" class="btn" onClick="{{copyAddr}}" style="height: 34px; padding: 0 13px; border: 1px solid {{c.line}}; border-radius: 10px; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.copy}}"></path></svg>Copy</button>
+        <button type="button" class="btn" onClick="{{askRegen}}" style="height: 34px; padding: 0 13px; border: 1px solid {{c.line}}; border-radius: 10px; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.sync}}"></path></svg>New address</button>
+        <button type="button" class="btn" role="switch" aria-checked="true" aria-label="Link is on" onClick="{{turnOff}}" style="width: 44px; height: 26px; padding: 0; border: 0; border-radius: 13px; background: {{c.primary}}; position: relative"><span style="position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 10px; background: #fff"></span></button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+          <div style="padding: 12px 14px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadowSm}}">
+            <div style="font-size: 11.5px; color: {{c.dim}}; font-weight: 500; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{s.dot}}"></span>{{s.k}}</div>
+            <div style="margin-top: 4px; display: flex; align-items: baseline; gap: 8px"><span style="font-size: 24px; font-weight: 700; letter-spacing: -.5px">{{s.v}}</span><span style="font-size: 11.5px; color: {{c.faint}}">{{s.sub}}</span></div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- Link members -->
+      <div style="flex: 1; min-height: 0; border-radius: 16px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadow}}; display: flex; flex-direction: column; overflow: hidden">
+        <div style="display: grid; grid-template-columns: {{cols}}; gap: 12px; align-items: center; height: 38px; padding: 0 16px; border-bottom: 1px solid {{c.line}}; font-size: 11px; font-weight: 600; letter-spacing: .3px; color: {{c.faint}}">
+          <span>LINK MEMBER</span><span>NOW</span><span>CONNECTION</span><span>JOINED</span><span></span>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow: hidden">
+          <sc-for list="{{rows}}" as="m" hint-placeholder-count="3">
+            <div class="row" onClick="{{m.pick}}" style="display: grid; grid-template-columns: {{cols}}; gap: 12px; align-items: center; height: 62px; padding: 0 16px; border-bottom: 1px solid {{c.line}}; background: {{m.bg}}; opacity: {{m.op}}">
+              <span style="display: flex; align-items: center; gap: 11px; min-width: 0">
+                <span style="position: relative; width: 36px; height: 36px; flex-shrink: 0; border-radius: 18px; background: {{m.tint}}; color: #1E1B33; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{m.initial}}<span style="position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 6px; background: {{m.dot}}; border: 2px solid {{c.card}}"></span></span>
+                <span style="min-width: 0">
+                  <span style="display: block; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.name}}</span>
+                  <span style="display: block; font-size: 11.5px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.device}}</span>
+                </span>
+              </span>
+              <span style="font-size: 12.5px; color: {{m.nowInk}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.now}}</span>
+              <span style="font-size: 12.5px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.link}}</span>
+              <span style="font-size: 12.5px; color: {{c.dim}}">{{m.joined}}</span>
+              <span style="display: flex; gap: 6px; justify-content: flex-end">
+                <button type="button" class="btn" onClick="{{m.block}}" style="height: 30px; padding: 0 11px; border: 1px solid {{c.line}}; border-radius: 9px; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 12px; font-weight: 600">{{m.blockLabel}}</button>
+                <button type="button" class="btn" onClick="{{m.remove}}" aria-label="Remove" style="width: 30px; height: 30px; padding: 0; border: 1px solid {{c.line}}; border-radius: 9px; background: {{c.card}}; color: {{c.err}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.trash}}"></path></svg></button>
+              </span>
+            </div>
+          </sc-for>
+          <sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 44px 0; text-align: center; font-size: 13px; color: {{c.dim}}">Nobody yet. Make an <b style="color: {{c.text}}">Invite link</b> and send it: the first browser that opens it becomes a Link member.</div>
+          </sc-if>
+        </div>
+        <div style="height: 40px; flex-shrink: 0; padding: 0 16px; border-top: 1px solid {{c.line}}; display: flex; align-items: center; gap: 8px; font-size: 12px; color: {{c.dim}}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.eye}}"></path></svg>
+          Link members only watch. They see what is ready and what is downloading, never peers, speeds or limits. Up to 4 watch at once.
+        </div>
+      </div>
+    </main>
+
+    <!-- invites that wait -->
+    <aside style="width: 348px; flex-shrink: 0; padding: 20px 24px 20px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+      <div style="flex: 1; min-height: 0; border-radius: 16px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadow}}; display: flex; flex-direction: column; overflow: hidden">
+        <div style="padding: 14px 16px 10px">
+          <div style="font-size: 14px; font-weight: 600">Invites</div>
+          <div style="margin-top: 3px; font-size: 12px; color: {{c.dim}}; line-height: 1.45">Each works once and lasts a day.</div>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow: hidden; padding: 0 10px">
+          <sc-for list="{{invites}}" as="v" hint-placeholder-count="4">
+            <div style="padding: 10px 8px; border-top: 1px solid {{c.line}}; display: flex; gap: 10px; align-items: center; opacity: {{v.op}}; animation: lkfade .25s">
+              <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 10px; background: {{v.bg}}; color: {{v.ink}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{v.icon}}"></path></svg></span>
+              <span style="flex: 1; min-width: 0">
+                <span class="mono" style="display: block; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.label}}</span>
+                <span style="display: block; margin-top: 1px; font-size: 11.5px; color: {{v.subInk}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.sub}}</span>
+              </span>
+              <sc-if value="{{v.live}}" hint-placeholder-val="{{ true }}">
+                <button type="button" class="btn" onClick="{{v.copy}}" aria-label="Copy" style="width: 30px; height: 30px; padding: 0; border: 1px solid {{c.line}}; border-radius: 9px; background: {{c.card}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.copy}}"></path></svg></button>
+                <button type="button" class="btn" onClick="{{v.revoke}}" aria-label="Cancel this invite" style="width: 30px; height: 30px; padding: 0; border: 1px solid {{c.line}}; border-radius: 9px; background: {{c.card}}; color: {{c.dim}}; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{I.no}}"></path></svg></button>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="padding: 12px 16px 14px; border-top: 1px solid {{c.line}}; background: {{c.side}}; font-size: 12px; line-height: 1.55; color: {{c.dim}}">
+          <b style="color: {{c.text}}">Invite link:</b> the first browser to open it becomes a member.<br>
+          <b style="color: {{c.text}}">Invite key:</b> for someone whose link was already opened by another browser. The page asks them for it.
+        </div>
+      </div>
+    </aside>
+  </div>
+  </sc-if>
+
+  <!-- toast -->
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 50; height: 40px; padding: 0 16px; border-radius: 20px; background: {{c.toast}}; color: {{c.toastInk}}; font-size: 13px; font-weight: 600; display: flex; align-items: center; box-shadow: 0 12px 32px rgba(0,0,0,.25); animation: lkfade .2s">{{toast}}</div>
+  </sc-if>
+
+  <sc-if value="{{dlgOn}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{closeDlg}}" style="position: absolute; inset: 40px 0 0 0; z-index: 40; background: {{c.scrim}}"></div>
+
+    <!-- a new invite link -->
+    <sc-if value="{{isInvite}}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-label="Invite link" style="position: absolute; left: 50%; top: 150px; width: 640px; margin-left: -320px; z-index: 41; padding: 24px; box-sizing: border-box; border-radius: 20px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: 0 30px 80px rgba(0,0,0,.35); display: flex; gap: 24px; animation: lkpop .22s">
+        <div style="width: 196px; flex-shrink: 0">
+          <div style="width: 196px; height: 196px; border-radius: 16px; background: #fff; padding: 14px; box-sizing: border-box"><svg viewBox="0 0 29 29" width="100%" height="100%" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0B0D12" d="{{qrPath}}"></path></svg></div>
+          <div style="margin-top: 10px; text-align: center; font-size: 12px; color: {{c.dim}}">Or let them scan this</div>
+        </div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 18px; font-weight: 700">Send this link to one person</div>
+          <div style="margin-top: 6px; font-size: 13px; line-height: 1.5; color: {{c.dim}}">The first browser that opens it becomes a Link member of this PC. After that the link is spent.</div>
+          <div class="mono" style="margin-top: 14px; padding: 11px 12px; border-radius: 10px; background: {{c.tile}}; font-size: 12px; line-height: 1.5; word-break: break-all">link.desktop-deck.com/{{hostKey}}<span style="color: {{c.accent}}">#i=Vq3n8Zr1LmXw2TdK</span></div>
+          <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: {{c.dim}}">
+            <span style="display: flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.green}}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.check}}"></path></svg>Works once</span>
+            <span style="display: flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.green}}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.check}}"></path></svg>Good for one day, until tomorrow 21:40</span>
+            <span style="display: flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.green}}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.check}}"></path></svg>They can watch, never control this PC</span>
+          </div>
+          <span style="flex: 1"></span>
+          <div style="margin-top: 16px; display: flex; gap: 8px; justify-content: flex-end">
+            <button type="button" class="btn" onClick="{{closeDlg}}" style="height: 38px; padding: 0 16px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600">Done</button>
+            <button type="button" class="btn" onClick="{{copyInvite}}" style="height: 38px; padding: 0 18px; border-radius: 10px; border: 0; background: {{c.primary}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600">{{copyLabel}}</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- a new invite key -->
+    <sc-if value="{{isKey}}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-label="Invite key" style="position: absolute; left: 50%; top: 190px; width: 460px; margin-left: -230px; z-index: 41; padding: 24px; box-sizing: border-box; border-radius: 20px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: 0 30px 80px rgba(0,0,0,.35); animation: lkpop .22s">
+        <span style="width: 44px; height: 44px; border-radius: 12px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.key}}"></path></svg></span>
+        <div style="margin-top: 14px; font-size: 18px; font-weight: 700">An invite key for one browser</div>
+        <div style="margin-top: 6px; font-size: 13px; line-height: 1.5; color: {{c.dim}}">For someone who opened this PC's address, or a link that was already used: the page asks for a key. Tell them this one.</div>
+        <div class="mono" style="margin-top: 16px; height: 64px; border-radius: 14px; background: {{c.tile}}; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 600; letter-spacing: 3px">K7QM-3XPA</div>
+        <div style="margin-top: 10px; text-align: center; font-size: 12px; color: {{c.dim}}">Works once · good until tomorrow 21:40</div>
+        <div style="margin-top: 18px; display: flex; gap: 8px; justify-content: flex-end">
+          <button type="button" class="btn" onClick="{{closeDlg}}" style="height: 38px; padding: 0 16px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600">Done</button>
+          <button type="button" class="btn" onClick="{{copyInvite}}" style="height: 38px; padding: 0 18px; border-radius: 10px; border: 0; background: {{c.primary}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600">{{copyKeyLabel}}</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- confirm: a new address -->
+    <sc-if value="{{isRegen}}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-label="New address" style="position: absolute; left: 50%; top: 210px; width: 470px; margin-left: -235px; z-index: 41; padding: 22px; box-sizing: border-box; border-radius: 20px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: 0 30px 80px rgba(0,0,0,.35); animation: lkpop .22s">
+        <span style="width: 44px; height: 44px; border-radius: 12px; background: {{c.amberSoft}}; color: {{c.amber}}; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.sync}}"></path></svg></span>
+        <div style="margin-top: 14px; font-size: 18px; font-weight: 700">Make a new address?</div>
+        <div style="margin-top: 8px; font-size: 13px; line-height: 1.55; color: {{c.dim}}">The address in use now stops working at once. <b style="color: {{c.text}}">All {{nMembers}} Link members are removed</b> and the invites that wait are cancelled: everyone has to be invited again at the new address. Phones paired with TMSP Deck are not touched.</div>
+        <div style="margin-top: 18px; display: flex; gap: 8px; justify-content: flex-end">
+          <button type="button" class="btn" onClick="{{closeDlg}}" style="height: 38px; padding: 0 16px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600">Cancel</button>
+          <button type="button" class="btn" onClick="{{regen}}" style="height: 38px; padding: 0 18px; border-radius: 10px; border: 0; background: {{c.errBtn}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600">New address</button>
+        </div>
+      </div>
+    </sc-if>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"view":{"editor":"enum","options":["list","off","invite","key","regen"],"default":"list"},"$preview":{"width":1280,"height":800}}'>
+const I = {
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.6 2.4 3.9 5.4 3.9 9s-1.3 6.6-3.9 9c-2.6-2.4-3.9-5.4-3.9-9S9.400 5.400 12 3z',
+  link: 'M10 14a4.500 4.500 0 0 0 6.400 0l3-3a4.500 4.500 0 0 0-6.400-6.400l-1 1M14 10a4.500 4.500 0 0 0-6.400 0l-3 3a4.500 4.500 0 0 0 6.400 6.400l1-1',
+  key: 'M8 19a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 12l9-9M17 6l3 3M14 9l2.500 2.500',
+  copy: 'M9 9h10v11H9zM5 15V4h10',
+  sync: 'M20 11a8 8 0 0 0-14.500-4.500L4 8M4 4v4h4M4 13a8 8 0 0 0 14.500 4.500L20 16M20 20v-4h-4',
+  eye: 'M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  trash: 'M4 7h16M9 7V4.500h6V7M6 7l1 13h10l1-13',
+  check: 'M5 12.500l4.500 4.500L19 7',
+  no: 'M6 6l12 12M18 6L6 18'
+};
+function qr() {
+  let d = '';
+  const box = (x, y) => { d += `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`; };
+  box(0, 0); box(22, 0); box(0, 22);
+  let s = 23;
+  for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) {
+    if ((x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20)) continue;
+    s = (s * 1103515245 + 12345) & 0x7fffffff;
+    if ((s >> 16) % 100 < 46) d += `M${x} ${y}h1v1h-1z`;
+  }
+  return d;
+}
+const QR = qr();
+// documentation data only: names are made up
+const MEMBERS = [
+  { id: 'ploy', name: 'Ploy', device: 'Safari · iPad', on: true, now: 'Watching Sintel · 720p', link: 'Straight to this PC · 31 ms', joined: '9 Dec', tint: '#E7A3C4' },
+  { id: 'ken', name: 'Ken', device: 'Chrome · Android phone', on: true, now: 'In the library', link: 'Through the relay · 74 ms', joined: '10 Dec', tint: '#A9DCE8' },
+  { id: 'mai', name: 'Mai', device: 'Edge · Windows', on: false, now: 'Last here yesterday 22:14', link: '—', joined: '2 Dec', tint: '#F3C27A' }
+];
+const KEYS = ['k7Qm2xPa9TfB', 'Zr4wLc8nHy3D', 'p9Vd6tQs1MbX'];
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this.tt); }
+  say(text) { clearTimeout(this.tt); this.setState({ toast: text }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  renderVals() {
+    const p = this.props, s = this.state || {};
+    const theme = p.theme === 'dark' ? 'dark' : 'light';
+    const T = {
+      light: { bg: '#F3F4F7', side: '#FAFAFC', card: '#FFFFFF', tile: '#EDEFF4', line: '#E4E7ED', text: '#0E1116', dim: '#5B6372', faint: '#6B7383',
+        accent: '#4F5BD5', accentSoft: '#ECEEFC', primary: '#4F5BD5',
+        shadow: '0 1px 2px rgba(14,17,22,.04), 0 12px 32px rgba(14,17,22,.07)', shadowSm: '0 1px 2px rgba(14,17,22,.05), 0 3px 10px rgba(14,17,22,.04)',
+        green: '#1E9E5A', greenSoft: '#E3F5EA', greenInk: '#146B3B', amber: '#8F5400', amberSoft: '#FFF0D6', err: '#B42318', errBtn: '#C8342A',
+        off: '#B9BFCB', rowOn: '#F4F5FD', toast: '#1B2029', toastInk: '#F1F3F7', scrim: 'rgba(14,17,22,.35)' },
+      dark: { bg: '#0B0D12', side: '#0F1218', card: '#151922', tile: '#1E232D', line: 'rgba(255,255,255,.07)', text: '#F1F3F7', dim: '#9CA4B3', faint: '#8A93A3',
+        accent: '#8B93FF', accentSoft: '#232853', primary: '#5A63E6',
+        shadow: '0 1px 0 rgba(255,255,255,.04) inset, 0 16px 40px rgba(0,0,0,.35)', shadowSm: '0 1px 0 rgba(255,255,255,.04) inset, 0 4px 14px rgba(0,0,0,.25)',
+        green: '#5FD39A', greenSoft: '#173326', greenInk: '#7EE2AE', amber: '#F5B64A', amberSoft: '#33270F', err: '#FFB4A8', errBtn: '#C8342A',
+        off: '#4A5060', rowOn: '#1A1F2B', toast: '#F1F3F7', toastInk: '#0E1116', scrim: 'rgba(0,0,0,.55)' }
+    };
+    const c = T[theme];
+    const view = s.view || p.view || 'list';
+    const off = s.off !== undefined ? s.off : view === 'off';
+    const gen = s.gen || 0;
+    const gone = s.gone || {}, blocked = s.blocked || {};
+    const members = gen ? [] : MEMBERS.filter(m => !gone[m.id]);
+    const base = gen ? [] : [
+      { id: 'a', kind: 'link', label: '#i=Vq3n…2TdK', sub: 'Made today 21:40 · 23 h left' },
+      { id: 'b', kind: 'key', label: 'K7QM-3XPA', sub: 'Made today 20:15 · 22 h left' },
+      { id: 'c', kind: 'link', label: '#i=b81R…tYq0', sub: 'Used by Ken · 10 Dec', used: true },
+      { id: 'd', kind: 'link', label: '#i=Mx07…pL4e', sub: 'Ran out · 8 Dec', used: true }
+    ];
+    const extra = (s.made || []).map((k, i) => ({ id: 'n' + i, kind: k, label: k === 'key' ? 'T4WN-8RJC' : '#i=Hc2f…9QaZ', sub: 'Made just now · 24 h left' }));
+    const revoked = s.revoked || {};
+    const invites = [...extra, ...base].filter(v => !revoked[v.id]).map(v => ({
+      ...v, live: !v.used, op: v.used ? 0.55 : 1, icon: v.kind === 'key' ? I.key : I.link,
+      bg: v.used ? c.tile : c.accentSoft, ink: v.used ? c.faint : c.accent, subInk: c.dim,
+      copy: () => this.say(v.kind === 'key' ? 'Invite key copied' : 'Invite link copied'),
+      revoke: () => { this.setState({ revoked: { ...revoked, [v.id]: true } }); this.say('Invite cancelled'); }
+    }));
+    const nOn = members.filter(m => m.on && !blocked[m.id]).length;
+    const waiting = invites.filter(v => v.live).length;
+    const rows = members.map(m => {
+      const b = !!blocked[m.id];
+      return { ...m, initial: m.name[0], bg: 'transparent', op: b ? 0.55 : 1, dot: b ? c.err : m.on ? c.green : c.off,
+        now: b ? 'Blocked until you unblock' : m.now, nowInk: b ? c.err : m.on ? c.text : c.dim, link: b ? '—' : m.link,
+        blockLabel: b ? 'Unblock' : 'Block', pick: () => {},
+        block: () => { this.setState({ blocked: { ...blocked, [m.id]: !b } }); this.say(b ? m.name + ' can watch again' : m.name + ' is blocked'); },
+        remove: () => { this.setState({ gone: { ...gone, [m.id]: true } }); this.say(m.name + ' was removed · that browser needs a new invite'); } };
+    });
+    const made = (k) => this.setState({ view: k, made: [k === 'key' ? 'key' : 'link', ...(s.made || [])], copied: false });
+    return {
+      c, I, theme, hostKey: KEYS[gen % KEYS.length], nMembers: members.length,
+      backHref: theme === 'dark' ? 'MainDark.dc.html' : 'Main.dc.html',
+      summary: off ? 'Off · nobody can reach this PC from a browser' : members.length + ' Link members · ' + nOn + ' here now · they watch in a browser, nothing to install',
+      isOff: off, isOn: !off,
+      how: [
+        { n: 1, text: 'Make an invite link and send it to one person. It works once and lasts a day.' },
+        { n: 2, text: 'The first browser that opens it becomes a Link member and keeps its place.' },
+        { n: 3, text: 'Block or remove a member here at any time, or make a new address to start over.' }
+      ],
+      turnOn: () => this.setState({ off: false, view: 'list' }),
+      turnOff: () => { this.setState({ off: true }); },
+      cols: '1.35fr 1.3fr 1.1fr 70px 118px',
+      stats: [
+        { k: 'Link members', v: members.length, sub: 'browsers', dot: c.accent },
+        { k: 'Here now', v: nOn, sub: 'of 4 at once', dot: c.green },
+        { k: 'Watching', v: members.filter(m => m.on && !blocked[m.id] && m.now.startsWith('Watching')).length, sub: 'right now', dot: c.green },
+        { k: 'Invites waiting', v: waiting, sub: 'not opened yet', dot: c.amber }
+      ],
+      rows, noRows: rows.length === 0, invites,
+      newInvite: () => made('invite'), newKey: () => made('key'),
+      askRegen: () => this.setState({ view: 'regen' }),
+      regen: () => { this.setState({ view: 'list', gen: gen + 1, made: [], gone: {}, blocked: {} }); this.say('New address · everyone needs a new invite'); },
+      closeDlg: () => this.setState({ view: 'list' }),
+      dlgOn: !off && (view === 'invite' || view === 'key' || view === 'regen'),
+      isInvite: view === 'invite', isKey: view === 'key', isRegen: view === 'regen',
+      qrPath: QR, copyLabel: s.copied ? 'Copied' : 'Copy link', copyKeyLabel: s.copied ? 'Copied' : 'Copy key',
+      copyInvite: () => this.setState({ copied: true }),
+      copyAddr: () => this.say('Address copied'),
+      hasToast: !!s.toast, toast: s.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

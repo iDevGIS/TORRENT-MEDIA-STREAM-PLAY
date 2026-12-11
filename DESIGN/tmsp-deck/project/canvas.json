@@ -362,12 +362,180 @@
    "title": "08 In-app banners · update, offline, relay, ready, live, role · dark",
    "is_interactive": true
   },
+  "WebJoin.dc.html": {
+   "x": 0,
+   "y": 3812,
+   "w": 390,
+   "h": 844,
+   "title": "10a Link on the web · an invite link opened: name yourself, Join (the first browser becomes the member)",
+   "is_interactive": true
+  },
+  "WebJoinDark.dc.html": {
+   "x": 0,
+   "y": 5016,
+   "w": 390,
+   "h": 844,
+   "title": "10a Link on the web · an invite link opened: name yourself, Join (the first browser becomes the member) · dark",
+   "is_interactive": true
+  },
+  "WebKey.dc.html": {
+   "x": 480,
+   "y": 3812,
+   "w": 390,
+   "h": 844,
+   "title": "10b The invite was already used · asks for an invite key (the host makes one on the PC)",
+   "is_interactive": true
+  },
+  "WebKeyDark.dc.html": {
+   "x": 480,
+   "y": 5016,
+   "w": 390,
+   "h": 844,
+   "title": "10b The invite was already used · asks for an invite key (the host makes one on the PC) · dark",
+   "is_interactive": true
+  },
+  "WebGone.dc.html": {
+   "x": 960,
+   "y": 3812,
+   "w": 390,
+   "h": 844,
+   "title": "10c The link no longer works · a new address on the PC, or this browser was removed",
+   "is_interactive": true
+  },
+  "WebGoneDark.dc.html": {
+   "x": 960,
+   "y": 5016,
+   "w": 390,
+   "h": 844,
+   "title": "10c The link no longer works · a new address on the PC, or this browser was removed · dark",
+   "is_interactive": true
+  },
+  "WebOffline.dc.html": {
+   "x": 1440,
+   "y": 3812,
+   "w": 390,
+   "h": 844,
+   "title": "10d The PC isn't online · keeps trying",
+   "is_interactive": true
+  },
+  "WebOfflineDark.dc.html": {
+   "x": 1440,
+   "y": 5016,
+   "w": 390,
+   "h": 844,
+   "title": "10d The PC isn't online · keeps trying · dark",
+   "is_interactive": true
+  },
+  "WebLibrary.dc.html": {
+   "x": 1920,
+   "y": 3812,
+   "w": 390,
+   "h": 844,
+   "title": "10e Library in a phone browser · hero, continue, rows by kind",
+   "is_interactive": true
+  },
+  "WebLibraryDark.dc.html": {
+   "x": 1920,
+   "y": 5016,
+   "w": 390,
+   "h": 844,
+   "title": "10e Library in a phone browser · hero, continue, rows by kind · dark",
+   "is_interactive": true
+  },
+  "WebPlayer.dc.html": {
+   "x": 2400,
+   "y": 3812,
+   "w": 390,
+   "h": 844,
+   "title": "10f Player in a phone browser · the picture, quality, subtitles, episodes under it",
+   "is_interactive": true
+  },
+  "WebPlayerDark.dc.html": {
+   "x": 2400,
+   "y": 5016,
+   "w": 390,
+   "h": 844,
+   "title": "10f Player in a phone browser · the picture, quality, subtitles, episodes under it · dark",
+   "is_interactive": true
+  },
+  "WebMe.dc.html": {
+   "x": 2880,
+   "y": 3812,
+   "w": 390,
+   "h": 844,
+   "title": "10g You · this browser's place: name, theme, Leave",
+   "is_interactive": true
+  },
+  "WebMeDark.dc.html": {
+   "x": 2880,
+   "y": 5016,
+   "w": 390,
+   "h": 844,
+   "title": "10g You · this browser's place: name, theme, Leave · dark",
+   "is_interactive": true
+  },
+  "WebLibraryPad.dc.html": {
+   "x": 3360,
+   "y": 3812,
+   "w": 1024,
+   "h": 768,
+   "title": "10h Library on an iPad · the same page, wider: rows become a grid",
+   "is_interactive": true
+  },
+  "WebLibraryPadDark.dc.html": {
+   "x": 3360,
+   "y": 5016,
+   "w": 1024,
+   "h": 768,
+   "title": "10h Library on an iPad · the same page, wider: rows become a grid · dark",
+   "is_interactive": true
+  },
+  "WebPlayerPad.dc.html": {
+   "x": 4474,
+   "y": 3812,
+   "w": 1024,
+   "h": 768,
+   "title": "10i Player on an iPad · episodes beside the picture",
+   "is_interactive": true
+  },
+  "WebPlayerPadDark.dc.html": {
+   "x": 4474,
+   "y": 5016,
+   "w": 1024,
+   "h": 768,
+   "title": "10i Player on an iPad · episodes beside the picture · dark",
+   "is_interactive": true
+  },
+  "WebJoinPad.dc.html": {
+   "x": 5588,
+   "y": 3812,
+   "w": 1024,
+   "h": 768,
+   "title": "10j An invite on an iPad",
+   "is_interactive": true
+  },
+  "WebJoinPadDark.dc.html": {
+   "x": 5588,
+   "y": 5016,
+   "w": 1024,
+   "h": 768,
+   "title": "10j An invite on an iPad · dark",
+   "is_interactive": true
+  },
   "Phone.dc.html": {
    "x": 0,
    "y": 2408,
    "w": 390,
    "h": 844,
    "title": "Component · Phone (Tweaks: theme, screen, role)",
+   "is_interactive": true
+  },
+  "Web.dc.html": {
+   "x": 770,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Component · Web (Tweaks: theme, screen, size)",
    "is_interactive": true
   },
   "Poster.dc.html": {
@@ -423,7 +591,28 @@
   "PhonesViewerDark.dc.html",
   "Banners.dc.html",
   "BannersDark.dc.html",
+  "WebJoin.dc.html",
+  "WebJoinDark.dc.html",
+  "WebKey.dc.html",
+  "WebKeyDark.dc.html",
+  "WebGone.dc.html",
+  "WebGoneDark.dc.html",
+  "WebOffline.dc.html",
+  "WebOfflineDark.dc.html",
+  "WebLibrary.dc.html",
+  "WebLibraryDark.dc.html",
+  "WebPlayer.dc.html",
+  "WebPlayerDark.dc.html",
+  "WebMe.dc.html",
+  "WebMeDark.dc.html",
+  "WebLibraryPad.dc.html",
+  "WebLibraryPadDark.dc.html",
+  "WebPlayerPad.dc.html",
+  "WebPlayerPadDark.dc.html",
+  "WebJoinPad.dc.html",
+  "WebJoinPadDark.dc.html",
   "Phone.dc.html",
+  "Web.dc.html",
   "Poster.dc.html"
  ],
  "designSystems": [],
@@ -434,6 +623,36 @@
    "text": "Component",
    "kind": "title1",
    "maxW": 1200
+  },
+  "rowWL": {
+   "x": 0,
+   "y": 3562,
+   "text": "LIGHT — Link on the web · Link members watch in a browser (phone, iPad, computer), nothing to install",
+   "kind": "title1",
+   "maxW": 6612
+  },
+  "rowWD": {
+   "x": 0,
+   "y": 4766,
+   "text": "DARK — Link on the web",
+   "kind": "title1",
+   "maxW": 6612
+  },
+  "webAssume": {
+   "x": -560,
+   "y": 3812,
+   "w": 460,
+   "size": "m",
+   "fill": "blue",
+   "text": "10 Link on the web — assumptions\n\n• A web page at link.desktop-deck.com/{host-key}: the PC's address, fixed until the host makes a new one. Viewer only: no Remote tab, no Live room yet\n• The address alone lets nobody in. An invite link (…#i=…, once, a day) makes the first browser a Link member: a token kept in that browser. A used link asks for an invite key the host makes on the PC (once, a day, 3 tries)\n• New address on the PC = this link is dead (10c) and every member needs a new invite\n• The same sealed tmsp/1 session as the phone app, through the relay; the picture comes straight from the PC (WebRTC, TURN when it must), as H.264 with Auto / 1080 / 720 / 480. No Original (a browser can't play every file)\n• One responsive page: a phone in portrait (390), an iPad (1024), a computer. The grey bar on top is the browser's own\n• The PC side is board 09 Link on the P2P Stream Play canvas"
+  },
+  "webPlay": {
+   "x": -560,
+   "y": 5016,
+   "w": 460,
+   "size": "m",
+   "fill": "green",
+   "text": "Play — what works\n\n• 10a: type a name → Join → library\n• 10b: type 8 letters or digits → Join with the key → library; fewer shows the wrong-key line\n• 10e / 10h: Resume or any tile → player · the round letter (top right) → You (10g)\n• 10f / 10i: play / pause · back → library\n• 10g: System / Light / Dark switch the page · Leave → 10c"
   },
   "rowL": {
    "x": 0,

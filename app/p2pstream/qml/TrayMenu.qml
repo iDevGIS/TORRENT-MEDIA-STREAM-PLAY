@@ -81,6 +81,10 @@ Window {
                 iconName: "share"; text: qsTr("Share videos with peers"); ticked: !backend.allPaused
                 onClicked: menu.pick(() => backend.setAllPaused(!backend.allPaused))
             }
+            Item_ {
+                iconName: "pin"; text: qsTr("Always on top"); ticked: backend.alwaysOnTop
+                onClicked: menu.pick(() => backend.alwaysOnTop = !backend.alwaysOnTop)
+            }
             Item_ { iconName: "settings"; text: qsTr("Storage…"); onClicked: menu.inWindow(() => menu.appWindow.openStorage()) }
             Item_ { iconName: "folder"; text: qsTr("Open downloads folder"); onClicked: menu.pick(() => backend.openDownloads()) }
             Sep {}

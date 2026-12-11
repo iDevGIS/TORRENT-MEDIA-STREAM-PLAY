@@ -23,6 +23,7 @@ It does not report crashes or count usage. From version 1.4.0 it checks GitHub f
 | Settings | Registry: `HKEY_CURRENT_USER\Software\P2P Stream Play\P2P Stream Play` | Theme, language, picture modes, the equalizer and picture adjustments, speed limits, the downloads folder and its space limit, whether closing the window keeps the app in the tray, whether to check for updates (with when it last checked, the last version it told you about and the version that ran last, for "What's new"), and the pairing keys of AirPlay TVs you paired with (so they don't ask for a code again) |
 | Updates | `…\P2P Stream Play\updates\` and `…\P2P Stream Play\update-setup.log` | The Setup file of a new version while it downloads and until it is installed (deleted at the next start), and the log Setup wrote during the last update (file paths and what it installed) |
 | Phones (TMSP Deck) | `…\P2P Stream Play\deck\phones.json` | Only once you pair a phone: an id for this PC and its home, and for each paired phone its name, model, system, TMSP Deck version, role (Viewer or Remote), when it was paired and last seen, its key (encrypted for your Windows account) and how far it watched each video. Unpairing a phone deletes its row |
+| Link | `…\P2P Stream Play\deck\links.json` | Only once you turn Link on: the secret behind this PC's web address, invites that still wait (each for a day at most), and for each Link member the name it gave, its browser and system, when it joined and was last seen, whether you blocked it, how far it watched each video, and its key. The secret, the invites and the keys are encrypted for your Windows account. **New address** empties it |
 | Shader cache | `%LOCALAPPDATA%\P2P Stream Play\P2P Stream Play\cache\shaders\` | Graphics shaders the video player compiled for your graphics card, so the next video starts sooner. Nothing about your videos. Safe to delete |
 | Videos | `Videos\P2P Stream Play\` by default, or the folder you choose | The downloaded files |
 | Snapshots | `Pictures\P2P Stream Play\` | Pictures you take in the player (Shift+S), named after the video and the moment in it (`<title> 00-12-34.png`). Only when you take one |
@@ -30,7 +31,7 @@ It does not report crashes or count usage. From version 1.4.0 it checks GitHub f
 
 macOS is coming soon. On macOS the same files will be in the standard Application Support folder and preferences.
 
-Nothing is encrypted by the app except the paired phones' keys; anyone with access to your user account can read these files.
+Nothing is encrypted by the app except the paired phones' keys and Link's secret, invites and keys; anyone with access to your user account can read these files.
 **To delete everything:** remove each video in the app (choose to delete its files), then delete the folder
 `%APPDATA%\P2P Stream Play`, the shader cache `%LOCALAPPDATA%\P2P Stream Play`, and the registry key `HKEY_CURRENT_USER\Software\P2P Stream Play`.
 Uninstalling or deleting the app folder alone does not remove them, so a reinstall finds your library again.
@@ -148,6 +149,31 @@ one-time address. It cannot be reached from other computers.
   while the phone is in a room, shown to the phones in that room, and dropped when the room ends. A text
   subtitle goes to the phones in the room as text, line by line, over the same encrypted connections.
 - Otherwise nothing goes through our servers or anyone else's: the phone and the PC talk directly on your network.
+
+**Link (watching in a browser)** (off until you turn **Link** on; nothing of it runs before that):
+
+- **This PC's address:** turning Link on makes a secret on this PC (stored in `links.json` in the app's data folder,
+  encrypted for your Windows account) and keeps one more connection to our relay, `link.desktop-deck.com`. The relay
+  sees your IP address and that secret, from which it works out the address `link.desktop-deck.com/<22 characters>`.
+  The address stays the same until you press **New address**; then the old one stops, and every Link member and
+  waiting invite is removed. Turning Link off closes the connection.
+- **The page:** a browser that opens the address gets the web page from the same server (static files; it is not told
+  who you are, and the server keeps no log of it). The page loads nothing from anywhere else. The part of an invite
+  link after `#` never leaves the browser.
+- **Invites:** knowing the address is not enough. A browser becomes a Link member with an invite link (one use, one
+  day) or an invite key you tell someone (one use, one day); you make both on this PC. Neither is sent anywhere: the
+  browser proves it has one, and the relay can't work it out or read what follows. Ten wrong tries in ten minutes,
+  from anyone, and no invite key is taken for ten minutes.
+- **A Link member:** the browser tells the PC the name the person typed, and which browser and system it is; the PC
+  keeps these with the member's key (encrypted for your Windows account), when it joined and was last seen, and how
+  far it watched each video. The browser keeps its key, the name and the theme in its own storage for that address.
+  The PC tells it this computer's name and picture, the videos in your library and whether each is ready: never
+  peers, speeds, limits or files. A member can only watch. **Remove** or **Block** on the Link page ends it.
+- **Watching:** everything between the browser and this PC is encrypted end to end (ChaCha20-Poly1305); the relay
+  passes it on and can't read it. Video never goes through the relay: the browser asks for a direct connection
+  (WebRTC, as a phone outside your home does, with the same STUN/TURN server and short-lived login), and covers and
+  video go through that, encrypted (DTLS). The PC makes smaller copies of the part being watched (a temporary folder,
+  deleted when the browser stops), as for a phone.
 
 **Updates** (on by default; turn off **Check for updates automatically** under **Version · Updates** in the sidebar):
 

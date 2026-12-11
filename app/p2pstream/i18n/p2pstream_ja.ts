@@ -807,6 +807,451 @@
     </message>
 </context>
 <context>
+    <name>LinksPage</name>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="33" />
+        <source>A browser</source>
+        <translation>ブラウザー</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="42" />
+        <source>%1 h left</source>
+        <translation>残り %1 時間</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="42" />
+        <source>%1 min left</source>
+        <translation>残り %1 分</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="45" />
+        <source>Blocked until you unblock it</source>
+        <translation>解除するまでブロック</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="46" />
+        <source>Watching %1</source>
+        <translation>%1 を視聴中</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="46" />
+        <source>Sound only</source>
+        <translation>音声のみ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="47" />
+        <source>In the library</source>
+        <translation>ライブラリを表示中</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="48" />
+        <source>Last seen %1</source>
+        <translation>最終接続 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="52" />
+        <source>Straight to this PC</source>
+        <translation>この PC に直接</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="52" />
+        <source>Through the relay</source>
+        <translation>リレー経由</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="56" />
+        <source>Used by %1 · %2</source>
+        <translation>%1 が使用 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="56" />
+        <source>Used · %1</source>
+        <translation>使用済み · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="57" />
+        <source>Ran out · %1</source>
+        <translation>期限切れ · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="61" />
+        <source>Connecting to the relay…</source>
+        <translation>リレーに接続中…</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="62" />
+        <source>The relay turned this PC away. Try again after restarting the app.</source>
+        <translation>リレーがこの PC を拒否しました。アプリを再起動してからもう一度お試しください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="63" />
+        <source>Another copy of this app is using the relay for this PC.</source>
+        <translation>このアプリの別のコピーがこの PC のリレーを使用しています。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="77" />
+        <source>Too many invites are waiting. Cancel one first.</source>
+        <translation>待機中の招待が多すぎます。先に 1 つ取り消してください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="83" />
+        <source>This PC could not open its port for phones. Close other copies of the app and try again.</source>
+        <translation>この PC はスマホ用のポートを開けませんでした。ほかに開いているアプリを閉じて、もう一度お試しください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="109" />
+        <source>Back</source>
+        <translation>戻る</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="137" />
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="140" />
+        <source>%1 Link members · %2 here now · they watch in a browser, nothing to install</source>
+        <translation>Link メンバー %1 人 · 今 %2 人 · ブラウザーで視聴、インストール不要</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="141" />
+        <source>Off · nobody can reach this PC from a browser</source>
+        <translation>オフ · ブラウザーからこの PC には誰もアクセスできません</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="151" />
+        <location filename="../qml/LinksPage.qml" line="642" />
+        <source>Invite key</source>
+        <translation>招待キー</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="159" />
+        <location filename="../qml/LinksPage.qml" line="635" />
+        <location filename="../qml/LinksPage.qml" line="709" />
+        <source>Invite link</source>
+        <translation>招待リンク</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="181" />
+        <source>Let someone watch from a browser</source>
+        <translation>ブラウザーから視聴してもらう</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="189" />
+        <source>Link gives this PC a web address. People you invite open it on a phone, an iPad or a computer and watch your videos there: nothing to install. They can only watch; they never control this PC.</source>
+        <translation>Link はこの PC に Web アドレスを与えます。招待した人はスマホ、iPad、パソコンで開いて動画を視聴できます。インストールは不要です。視聴のみで、この PC を操作することはできません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="199" />
+        <source>Make an invite link and send it to one person. It works once and lasts a day.</source>
+        <translation>招待リンクを作って 1 人に送ります。1 回限り、1 日間有効です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="200" />
+        <source>The first browser that opens it becomes a Link member and keeps its place.</source>
+        <translation>最初に開いたブラウザーが Link メンバーになり、そのまま使い続けられます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="201" />
+        <source>Block or remove a member here at any time, or make a new address to start over.</source>
+        <translation>メンバーのブロックや削除はいつでもここで。新しいアドレスを作ればやり直せます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="226" />
+        <source>Turn on Link</source>
+        <translation>Link をオンにする</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="233" />
+        <source>This copy of the app can't be reached from outside the home.</source>
+        <translation>このアプリは家の外からは接続できません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="234" />
+        <source>The address is made on this PC. Video goes straight from this PC to the browser, encrypted.</source>
+        <translation>アドレスはこの PC で作られます。動画は暗号化され、この PC からブラウザーへ直接送られます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="269" />
+        <source>THIS PC'S ADDRESS</source>
+        <translation>この PC のアドレス</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="280" />
+        <source>It stays the same until you make a new one. Knowing it is not enough: a browser gets in only with an invite.</source>
+        <translation>新しく作るまで変わりません。アドレスを知っているだけでは入れず、招待が必要です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="288" />
+        <location filename="../qml/LinksPage.qml" line="601" />
+        <source>Copy</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="289" />
+        <source>Address copied</source>
+        <translation>アドレスをコピーしました</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="295" />
+        <location filename="../qml/LinksPage.qml" line="891" />
+        <source>New address</source>
+        <translation>新しいアドレス</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="303" />
+        <source>Link is on</source>
+        <translation>Link はオンです</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="323" />
+        <source>Link members</source>
+        <translation>Link メンバー</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="323" />
+        <source>browsers</source>
+        <translation>ブラウザー</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="324" />
+        <source>Here now</source>
+        <translation>今ここに</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="324" />
+        <source>of 4 at once</source>
+        <translation>同時 4 人まで</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="325" />
+        <source>Watching</source>
+        <translation>視聴中</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="325" />
+        <source>right now</source>
+        <translation>現在</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="326" />
+        <source>Invites waiting</source>
+        <translation>待機中の招待</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="326" />
+        <source>not opened yet</source>
+        <translation>未使用</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="371" />
+        <source>LINK MEMBER</source>
+        <translation>LINK メンバー</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="371" />
+        <source>NOW</source>
+        <translation>現在</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="371" />
+        <source>CONNECTION</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="371" />
+        <source>JOINED</source>
+        <translation>参加日</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="460" />
+        <source>%1 to this browser</source>
+        <translation>このブラウザーへ %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="486" />
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="490" />
+        <source>%1 was removed · that browser needs a new invite</source>
+        <translation>%1 を削除しました · そのブラウザーには新しい招待が必要です</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="497" />
+        <source>Unblock</source>
+        <translation>ブロック解除</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="497" />
+        <source>Block</source>
+        <translation>ブロック</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="501" />
+        <source>%1 can watch again</source>
+        <translation>%1 は再び視聴できます</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="501" />
+        <source>%1 is blocked</source>
+        <translation>%1 をブロックしました</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="513" />
+        <source>Nobody yet. Make an invite link and send it: the first browser that opens it becomes a Link member.</source>
+        <translation>まだ誰もいません。招待リンクを作って送りましょう。最初に開いたブラウザーが Link メンバーになります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="526" />
+        <source>Link members only watch. They see what is ready and what is downloading, never peers, speeds or limits. Up to 4 watch at once.</source>
+        <translation>Link メンバーは視聴のみです。準備完了とダウンロード中は見えますが、ピア、速度、制限は見えません。同時視聴は 4 人まで。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="550" />
+        <source>Invites</source>
+        <translation>招待</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="551" />
+        <source>Each works once and lasts a day.</source>
+        <translation>それぞれ 1 回限り、1 日間有効です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="603" />
+        <source>Invite key copied</source>
+        <translation>招待キーをコピーしました</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="603" />
+        <source>Invite link copied</source>
+        <translation>招待リンクをコピーしました</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="611" />
+        <source>Cancel this invite</source>
+        <translation>この招待を取り消す</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="612" />
+        <source>Invite cancelled</source>
+        <translation>招待を取り消しました</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="619" />
+        <source>No invite waits.</source>
+        <translation>待機中の招待はありません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="635" />
+        <source>the first browser to open it becomes a member.</source>
+        <translation>最初に開いたブラウザーがメンバーになります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="642" />
+        <source>for someone whose link was already opened by another browser. The page asks them for it.</source>
+        <translation>リンクを別のブラウザーで先に開かれてしまった人向けです。ページがキーを求めます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="714" />
+        <source>Or let them scan this</source>
+        <translation>またはこれをスキャンしてもらう</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="724" />
+        <source>Send this link to one person</source>
+        <translation>このリンクを 1 人に送る</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="731" />
+        <source>The first browser that opens it becomes a Link member of this PC. After that the link is spent.</source>
+        <translation>最初に開いたブラウザーがこの PC の Link メンバーになります。その後リンクは無効になります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="750" />
+        <source>Works once</source>
+        <translation>1 回限り有効</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="751" />
+        <source>Good for one day, until %1</source>
+        <translation>1 日間有効（%1 まで）</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="752" />
+        <source>They can watch, never control this PC</source>
+        <translation>視聴のみ。この PC の操作はできません</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="768" />
+        <location filename="../qml/LinksPage.qml" line="837" />
+        <source>Done</source>
+        <translation>完了</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="772" />
+        <location filename="../qml/LinksPage.qml" line="840" />
+        <source>Copied</source>
+        <translation>コピーしました</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="772" />
+        <source>Copy link</source>
+        <translation>リンクをコピー</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="801" />
+        <source>An invite key for one browser</source>
+        <translation>ブラウザー 1 つ分の招待キー</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="808" />
+        <source>For someone who opened this PC's address, or a link that was already used: the page asks for a key. Tell them this one.</source>
+        <translation>この PC のアドレスや使用済みのリンクを開いた人向けです。ページがキーを求めるので、これを伝えてください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="828" />
+        <source>Works once · good until %1</source>
+        <translation>1 回限り · %1 まで有効</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="840" />
+        <source>Copy key</source>
+        <translation>キーをコピー</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="868" />
+        <source>Make a new address?</source>
+        <translation>新しいアドレスを作りますか？</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="876" />
+        <source>The address in use now stops working at once.</source>
+        <translation>現在のアドレスはすぐに使えなくなります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="877" />
+        <source>Every Link member is removed (%1 now)</source>
+        <translation>Link メンバーは全員削除されます（現在 %1 人）</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="878" />
+        <source>and the invites that wait are cancelled: everyone has to be invited again at the new address. Phones paired with TMSP Deck are not touched.</source>
+        <translation>待機中の招待も取り消されます。全員を新しいアドレスで招待し直す必要があります。TMSP Deck でペアリングしたスマホには影響しません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="887" />
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <location filename="../qml/LinksPage.qml" line="895" />
+        <source>New address · everyone needs a new invite</source>
+        <translation>新しいアドレス · 全員に新しい招待が必要です</translation>
+    </message>
+</context>
+<context>
     <name>LiveConsole</name>
     <message>
         <location filename="../qml/LiveConsole.qml" line="34" />
@@ -1279,57 +1724,57 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="235" />
+        <location filename="../qml/Main.qml" line="259" />
         <source>%1 · %2 · %n watching</source>
         <translation><numerusform>%1 · %2 · %n 台が視聴中</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="238" />
+        <location filename="../qml/Main.qml" line="262" />
         <source>Back to the player</source>
         <translation>プレーヤーに戻る</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="244" />
+        <location filename="../qml/Main.qml" line="268" />
         <source>Open a .torrent file</source>
         <translation>.torrent ファイルを開く</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="245" />
+        <location filename="../qml/Main.qml" line="269" />
         <source>Torrent files (*.torrent)</source>
         <translation>Torrent ファイル (*.torrent)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="289" />
+        <location filename="../qml/Main.qml" line="313" />
         <source>Drop to open</source>
         <translation>ドロップして開く</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="308" />
+        <location filename="../qml/Main.qml" line="332" />
         <source>Link copied. Anyone with it can watch.</source>
         <translation>リンクをコピーしました。リンクを持つ人なら誰でも視聴できます。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="309" />
+        <location filename="../qml/Main.qml" line="333" />
         <source>Your videos are in the new folder.</source>
         <translation>動画を新しいフォルダーに移動しました。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="310" />
+        <location filename="../qml/Main.qml" line="334" />
         <source>The .torrent file is saved.</source>
         <translation>.torrent ファイルを保存しました。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="311" />
+        <location filename="../qml/Main.qml" line="335" />
         <source>The .torrent file couldn’t be saved.</source>
         <translation>.torrent ファイルを保存できませんでした。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="312" />
+        <location filename="../qml/Main.qml" line="336" />
         <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
         <translation>動画の情報がまだ届いていないため、保存できる .torrent ファイルがありません。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="295" />
+        <location filename="../qml/Main.qml" line="319" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>.torrent ファイルに対応 · 先頭が届けばすぐ再生</translation>
     </message>
@@ -2460,7 +2905,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="439" />
-        <location filename="../qml/PlayerPage.qml" line="1893" />
+        <location filename="../qml/PlayerPage.qml" line="1899" />
         <source>Download details</source>
         <translation>ダウンロードの詳細</translation>
     </message>
@@ -2593,7 +3038,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="1315" />
-        <location filename="../qml/PlayerPage.qml" line="2101" />
+        <location filename="../qml/PlayerPage.qml" line="2107" />
         <source>Downloaded</source>
         <translation>取得済み</translation>
     </message>
@@ -2833,20 +3278,20 @@
     <message>
         <location filename="../qml/PlayerPage.qml" line="1134" />
         <location filename="../qml/PlayerPage.qml" line="1876" />
-        <location filename="../qml/PlayerPage.qml" line="2034" />
+        <location filename="../qml/PlayerPage.qml" line="2040" />
         <source>Episodes</source>
         <translation>エピソード</translation>
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="1134" />
-        <location filename="../qml/PlayerPage.qml" line="2034" />
+        <location filename="../qml/PlayerPage.qml" line="2040" />
         <source>Tracks</source>
         <translation>トラック</translation>
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="1189" />
         <location filename="../qml/PlayerPage.qml" line="1880" />
-        <location filename="../qml/PlayerPage.qml" line="1915" />
+        <location filename="../qml/PlayerPage.qml" line="1921" />
         <source>Cast to TV</source>
         <translation>テレビにキャスト</translation>
     </message>
@@ -2942,7 +3387,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="1410" />
-        <location filename="../qml/PlayerPage.qml" line="1894" />
+        <location filename="../qml/PlayerPage.qml" line="1900" />
         <source>Open folder</source>
         <translation>フォルダーを開く</translation>
     </message>
@@ -3177,7 +3622,12 @@
         <translation>音声を遅らせる</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2125" />
+        <location filename="../qml/PlayerPage.qml" line="1894" />
+        <source>Always on top</source>
+        <translation>常に手前に表示</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="2131" />
         <source>Snapshot saved to Pictures.</source>
         <translation>スナップショットをピクチャフォルダーに保存しました。</translation>
     </message>
@@ -3237,88 +3687,88 @@
         <translation>スナップショットを撮る</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1895" />
+        <location filename="../qml/PlayerPage.qml" line="1901" />
         <source>Copy magnet link</source>
         <translation>magnet リンクをコピー</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1927" />
+        <location filename="../qml/PlayerPage.qml" line="1933" />
         <source>Searching this Wi-Fi…</source>
         <translation>このWi-Fiを検索中…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1936" />
+        <location filename="../qml/PlayerPage.qml" line="1942" />
         <source>Search again</source>
         <translation>再検索</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1944" />
+        <location filename="../qml/PlayerPage.qml" line="1950" />
         <source>No TV found on this network.</source>
         <translation>このネットワークにテレビが見つかりません。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1973" />
-        <location filename="../qml/PlayerPage.qml" line="2099" />
+        <location filename="../qml/PlayerPage.qml" line="1979" />
+        <location filename="../qml/PlayerPage.qml" line="2105" />
         <source>Playing</source>
         <translation>再生中</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1987" />
+        <location filename="../qml/PlayerPage.qml" line="1993" />
         <source>Stop casting · Play here</source>
         <translation>キャスト停止 · ここで再生</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1997" />
+        <location filename="../qml/PlayerPage.qml" line="2003" />
         <source>The TV must be on the same Wi-Fi as this computer. Skip anywhere on the TV and that part still loads first.</source>
         <translation>テレビはこのPCと同じWi-Fiに接続してください。テレビでどこに飛んでも、その部分が先に読み込まれます。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2005" />
+        <location filename="../qml/PlayerPage.qml" line="2011" />
         <source>No TV found? Mirror your whole screen instead with &lt;b&gt;%1&lt;/b&gt;.</source>
         <translation>テレビが見つからない場合は &lt;b&gt;%1&lt;/b&gt; で画面全体をミラーリングできます。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2005" />
+        <location filename="../qml/PlayerPage.qml" line="2011" />
         <source>Screen Mirroring</source>
         <translation>画面ミラーリング</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2040" />
+        <location filename="../qml/PlayerPage.qml" line="2046" />
         <source>%1 of %2 watched</source>
         <translation>%2話中 %1話 視聴済み</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2040" />
+        <location filename="../qml/PlayerPage.qml" line="2046" />
         <source>%1 of %2 played</source>
         <translation>%2 曲中 %1 曲再生済み</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2100" />
+        <location filename="../qml/PlayerPage.qml" line="2106" />
         <source>Watched</source>
         <translation>視聴済み</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2100" />
+        <location filename="../qml/PlayerPage.qml" line="2106" />
         <source>Played</source>
         <translation>再生済み</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2114" />
+        <location filename="../qml/PlayerPage.qml" line="2120" />
         <source>Only the track you play and the next one download. Tick others in Details and files to get them too.</source>
         <translation>再生中のトラックと次のトラックだけをダウンロードします。ほかも欲しい場合は「詳細とファイル」でチェックしてください。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2115" />
+        <location filename="../qml/PlayerPage.qml" line="2121" />
         <source>Only the episode you watch and the next one download. Tick others in Details and files to get them too.</source>
         <translation>ダウンロードするのは視聴中と次のエピソードだけです。ほかも欲しい場合は「詳細とファイル」でチェックしてください。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2132" />
+        <location filename="../qml/PlayerPage.qml" line="2138" />
         <source>Add subtitle file</source>
         <translation>字幕ファイルを追加</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2133" />
+        <location filename="../qml/PlayerPage.qml" line="2139" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>字幕 (*.srt *.vtt *.ass *.ssa)</translation>
     </message>
@@ -3339,260 +3789,276 @@
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../qml/Sidebar.qml" line="99" />
+        <location filename="../qml/Sidebar.qml" line="100" />
         <source>My library</source>
         <translation>マイライブラリ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="134" />
+        <location filename="../qml/Sidebar.qml" line="135" />
         <source>All videos</source>
         <translation>すべての動画</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="135" />
+        <location filename="../qml/Sidebar.qml" line="136" />
         <source>Downloading</source>
         <translation>ダウンロード中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="136" />
+        <location filename="../qml/Sidebar.qml" line="137" />
         <source>Sharing</source>
         <translation>共有中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="137" />
+        <location filename="../qml/Sidebar.qml" line="138" />
         <source>Watched</source>
         <translation>視聴済み</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="149" />
+        <location filename="../qml/Sidebar.qml" line="150" />
         <source>Phones</source>
         <translation>スマホ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="157" />
-        <location filename="../qml/Sidebar.qml" line="185" />
-        <location filename="../qml/Sidebar.qml" line="290" />
+        <location filename="../qml/Sidebar.qml" line="158" />
+        <location filename="../qml/Sidebar.qml" line="186" />
+        <location filename="../qml/Sidebar.qml" line="291" />
         <source>Pair a phone</source>
         <translation>スマホをペアリング</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="185" />
+        <location filename="../qml/Sidebar.qml" line="186" />
         <source>See the phones</source>
         <translation>スマホを見る</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="339" />
+        <location filename="../qml/Sidebar.qml" line="340" />
         <source>%1 phones watching</source>
         <translation>%1 台のスマホが視聴中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="319" />
+        <location filename="../qml/Sidebar.qml" line="320" />
         <source>Watch this PC's videos on it</source>
         <translation>この PC の動画をスマホで見る</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="406" />
+        <location filename="../qml/Sidebar.qml" line="357" />
+        <source>Watch together</source>
+        <translation>いっしょに見る</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="432" />
         <source>Restart to update</source>
         <translation>再起動してアップデート</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="406" />
+        <location filename="../qml/Sidebar.qml" line="432" />
         <source>Update available</source>
         <translation>アップデートがあります</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="413" />
+        <location filename="../qml/Sidebar.qml" line="439" />
         <source>Downloading %1%</source>
         <translation>ダウンロード中 %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="414" />
-        <location filename="../qml/Sidebar.qml" line="776" />
+        <location filename="../qml/Sidebar.qml" line="440" />
+        <location filename="../qml/Sidebar.qml" line="811" />
         <source>Version %1</source>
         <translation>バージョン %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="463" />
+        <location filename="../qml/Sidebar.qml" line="489" />
         <source>Storage</source>
         <translation>保存先</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="467" />
+        <location filename="../qml/Sidebar.qml" line="493" />
         <source>%1 of %2</source>
         <translation>%2 中 %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="483" />
+        <location filename="../qml/Sidebar.qml" line="509" />
         <source>Limit reached · downloads paused</source>
         <translation>上限に達しました · ダウンロード一時停止</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="484" />
-        <location filename="../qml/Sidebar.qml" line="641" />
-        <location filename="../qml/Sidebar.qml" line="649" />
+        <location filename="../qml/Sidebar.qml" line="510" />
+        <location filename="../qml/Sidebar.qml" line="667" />
+        <location filename="../qml/Sidebar.qml" line="675" />
         <source>No limit</source>
         <translation>上限なし</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="485" />
+        <location filename="../qml/Sidebar.qml" line="511" />
         <source>%1 free on %2</source>
         <translation>%2 の空き %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="570" />
+        <location filename="../qml/Sidebar.qml" line="596" />
         <source>Resume sharing</source>
         <translation>共有を再開</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="570" />
+        <location filename="../qml/Sidebar.qml" line="596" />
         <source>Pause sharing</source>
         <translation>共有を一時停止</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="584" />
+        <location filename="../qml/Sidebar.qml" line="610" />
         <source>See the peers</source>
         <translation>ピアを見る</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="559" />
+        <location filename="../qml/Sidebar.qml" line="585" />
         <source>Speed limits</source>
         <translation>速度制限</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="107" />
+        <location filename="../qml/Sidebar.qml" line="108" />
         <source>Add a video</source>
         <translation>動画を追加</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="283" />
+        <location filename="../qml/Sidebar.qml" line="284" />
         <source>online</source>
         <translation>オンライン</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="359" />
+        <location filename="../qml/Sidebar.qml" line="373" />
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="383" />
         <source>Go live</source>
         <translation>ライブ開始</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="437" />
+        <location filename="../qml/Sidebar.qml" line="463" />
         <source>This PC</source>
         <translation>この PC</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="494" />
+        <location filename="../qml/Sidebar.qml" line="520" />
         <source>Network</source>
         <translation>ネットワーク</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="534" />
+        <location filename="../qml/Sidebar.qml" line="560" />
         <source>Sharing paused</source>
         <translation>共有を一時停止中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="534" />
+        <location filename="../qml/Sidebar.qml" line="560" />
         <source>Online</source>
         <translation>オンライン</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="543" />
+        <location filename="../qml/Sidebar.qml" line="569" />
         <source>Downloads too</source>
         <translation>ダウンロードも</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Sidebar.qml" line="607" />
+        <location filename="../qml/Sidebar.qml" line="633" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n ピア</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="615" />
+        <location filename="../qml/Sidebar.qml" line="641" />
         <source>%1 sending · %2 getting</source>
         <translation>%1 送信中 · %2 受信中</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="649" />
+        <location filename="../qml/Sidebar.qml" line="375" />
+        <location filename="../qml/Sidebar.qml" line="675" />
         <source>Off</source>
         <translation>オフ</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="672" />
-        <location filename="../qml/Sidebar.qml" line="692" />
+        <location filename="../qml/Sidebar.qml" line="698" />
+        <location filename="../qml/Sidebar.qml" line="718" />
         <source>Others can't connect to you</source>
         <translation>他の人があなたに接続できません</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="701" />
+        <location filename="../qml/Sidebar.qml" line="727" />
         <source>Your internet provider shares one address between many homes (CGNAT), so computers on the internet can't start a connection to you.</source>
         <translation>インターネットプロバイダーが 1 つのアドレスを複数の家庭で共有している (CGNAT) ため、インターネット上のコンピューターからあなたへ接続を始められません。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="703" />
+        <location filename="../qml/Sidebar.qml" line="729" />
         <source>Your router didn't open a port for the app, so computers on the internet can't start a connection to you.</source>
         <translation>ルーターがアプリ用のポートを開いていないため、インターネット上のコンピューターからあなたへ接続を始められません。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="704" />
+        <location filename="../qml/Sidebar.qml" line="730" />
         <source>Something between you and the internet turns away connections to you: a firewall, or a second router in front of yours.</source>
         <translation>あなたとインターネットの間にある何か (ファイアウォールや、手前にあるもう 1 台のルーター) が、あなたへの接続を拒否しています。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="707" />
+        <location filename="../qml/Sidebar.qml" line="733" />
         <source>Videos still download, but you share only with peers you connect to yourself. When they all have the video already, nothing goes up.</source>
         <translation>動画のダウンロードはできますが、共有できるのは自分から接続したピアだけです。その全員が動画をすでに持っていると、何も送信されません。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="714" />
+        <location filename="../qml/Sidebar.qml" line="740" />
         <source>To fix it, ask your internet provider for a public IP address. Peers on IPv6 can still reach you if your router lets them.</source>
         <translation>解決するには、プロバイダーにグローバル (パブリック) IP アドレスを申し込んでください。ルーターが許可していれば、IPv6 のピアは接続できます。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="716" />
+        <location filename="../qml/Sidebar.qml" line="742" />
         <source>To fix it, turn on UPnP in your router's settings, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>解決するには、ルーターの設定で UPnP をオンにするか、ポート %1 (TCP と UDP) をこのコンピューターに転送してください。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="717" />
+        <location filename="../qml/Sidebar.qml" line="743" />
         <source>To fix it, allow the app in your firewall, or forward port %1 (TCP and UDP) to this computer.</source>
         <translation>解決するには、ファイアウォールでアプリを許可するか、ポート %1 (TCP と UDP) をこのコンピューターに転送してください。</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="722" />
+        <location filename="../qml/Sidebar.qml" line="748" />
         <source>Got it</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="641" />
-        <location filename="../qml/Sidebar.qml" line="649" />
+        <location filename="../qml/Sidebar.qml" line="667" />
+        <location filename="../qml/Sidebar.qml" line="675" />
         <source>Limit</source>
         <translation>制限</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="739" />
+        <location filename="../qml/Sidebar.qml" line="765" />
         <source>Dark</source>
         <translation>ダーク</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="739" />
+        <location filename="../qml/Sidebar.qml" line="765" />
         <source>Light</source>
         <translation>ライト</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="739" />
+        <location filename="../qml/Sidebar.qml" line="765" />
         <source>Match system</source>
         <translation>システムに合わせる</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="747" />
+        <location filename="../qml/Sidebar.qml" line="772" />
+        <source>Always on top</source>
+        <translation>常に手前に表示</translation>
+    </message>
+    <message>
+        <location filename="../qml/Sidebar.qml" line="782" />
         <source>Language</source>
         <translation>言語</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="776" />
-        <location filename="../qml/Sidebar.qml" line="777" />
+        <location filename="../qml/Sidebar.qml" line="811" />
+        <location filename="../qml/Sidebar.qml" line="812" />
         <source>Updates</source>
         <translation>アップデート</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="783" />
+        <location filename="../qml/Sidebar.qml" line="818" />
         <source>About</source>
         <translation>このアプリについて</translation>
     </message>
@@ -4289,32 +4755,37 @@
         <translation>動画をほかの人と共有</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="84" />
+        <location filename="../qml/TrayMenu.qml" line="85" />
+        <source>Always on top</source>
+        <translation>常に手前に表示</translation>
+    </message>
+    <message>
+        <location filename="../qml/TrayMenu.qml" line="88" />
         <source>Storage…</source>
         <translation>保存先…</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="85" />
+        <location filename="../qml/TrayMenu.qml" line="89" />
         <source>Open downloads folder</source>
         <translation>ダウンロードフォルダーを開く</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="90" />
+        <location filename="../qml/TrayMenu.qml" line="94" />
         <source>Restart to update</source>
         <translation>再起動してアップデート</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="90" />
+        <location filename="../qml/TrayMenu.qml" line="94" />
         <source>Update to %1</source>
         <translation>%1 にアップデート</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="93" />
+        <location filename="../qml/TrayMenu.qml" line="97" />
         <source>About %1</source>
         <translation>%1 について</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="94" />
+        <location filename="../qml/TrayMenu.qml" line="98" />
         <source>Quit %1</source>
         <translation>%1 を終了</translation>
     </message>
