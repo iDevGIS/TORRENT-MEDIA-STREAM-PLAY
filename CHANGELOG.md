@@ -21,6 +21,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **End live could do nothing.** When a phone in the room had gone away without a word (out of Wi-Fi, the app
   killed), ending the room waited for that phone for ever and the room stayed on air. Ending no longer waits for
   anyone: the room closes on the PC at once and each phone gets a few seconds at most.
+- **Closing the app could leave a frozen picture on the screen.** The player's picture stayed up, with nothing
+  behind it, while the app finished closing (and for good if something in it was stuck). Every window goes off the
+  screen at once now, and the app leaves within a few seconds whatever happens.
 - **Live: phones didn't hear when the host changed the subtitle.** A phone that had joined kept its subtitle
   button (or the lack of one) from when it came in. Now the room tells every phone at once.
 - **Live: no way to see why a subtitle can't be restyled.** A picture subtitle (PGS, VobSub) is drawn into the

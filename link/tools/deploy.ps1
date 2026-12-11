@@ -10,7 +10,8 @@ if (-not $Server) { throw "which server? -Server <ssh host>, or set TMSP_LINK_SS
 $link = Split-Path $PSScriptRoot -Parent
 $version = (Select-String -Path "$link/_/version.js" -Pattern "VERSION = '([^']+)'").Matches[0].Groups[1].Value
 $tar = Join-Path ([IO.Path]::GetTempPath()) "tmsp-link-web.tar.gz"
-tar -czf $tar -C $link index.html _
+# Windows' own tar: started from Git Bash, "tar" is GNU tar, which takes C:\... for a remote host
+& "$env:SystemRoot\System32\tar.exe" -czf $tar -C $link index.html _
 if ($LASTEXITCODE -ne 0) { throw "tar failed" }
 scp -q -o BatchMode=yes $tar "${Server}:/tmp/tmsp-link-web.tar.gz"
 if ($LASTEXITCODE -ne 0) { throw "upload failed" }

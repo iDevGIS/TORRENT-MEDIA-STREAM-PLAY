@@ -4,6 +4,8 @@ from __future__ import annotations
 import logging
 import os
 import sys
+import threading
+import time
 
 from .platform import prepare_libmpv, resource_dir
 
@@ -200,6 +202,11 @@ def main(argv: list[str] | None = None) -> int:
             return
         quitting["done"] = True
         window.saveAndStop()                    # QML: save watch position, stop the player (and the TV)
+        # Off the screen now: what follows (phones, the live room, mpv, the torrents' resume data) can take seconds,
+        # and the player's own windows (HDR mode's picture, the layer over it) stayed up, frozen, all that time.
+        for w in app.topLevelWindows():
+            w.hide()
+        app.processEvents()
         caster.stop()
         deck.stop()
         media_controls.close()
@@ -353,6 +360,13 @@ def main(argv: list[str] | None = None) -> int:
             # still alive, and Setup gives a running app about 3 s before it gives up and rolls back.
             logging.shutdown()
             os._exit(code)
+
+    def leave_anyway():     # Python waits for every worker thread; one that is stuck must not keep the app alive
+        time.sleep(8)
+        logging.getLogger("p2pstream").warning("quit: a thread is still running, leaving anyway")
+        logging.shutdown()
+        os._exit(code)
+    threading.Thread(target=leave_anyway, name="leave-anyway", daemon=True).start()
     return code
 
 

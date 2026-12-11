@@ -302,6 +302,11 @@ python tools/version.py --set 1.33.0   # a new version: writes it for Windows, A
   torrent name (`name` stays the record and the details dialog's second line). It cuts at the first format word
   (resolution, source, codec, audio, HDR), keeps the year (the last year-like word: "Blade Runner 2049 2017") and
   SxxEyy, and leaves a name that doesn't look like a release name alone. QML uses `title || name`.
+- **Quitting** (`app.py really_quit`): after `saveAndStop` every top-level window is hidden first (the main window
+  and the player's `stageOverlay`; HDR mode's native picture goes with its parent): the stops that follow take
+  seconds, and those windows stayed on screen frozen, frameless. After `exec()` a daemon thread `os._exit`s 8 s later:
+  Python waits for every worker thread, and one stuck thread (the deck loop behind a dead phone) kept the process
+  and its windows alive for good.
 - **Fullscreen title vs. the Video info panel:** both sit top-left; the panel's `topMargin` is 64 in fullscreen.
 - **No tooltips anywhere** (the owner's call: they got in the way and looked cheap). Not `ToolTip.*`, not a hover
   hint: a control says what it does with its icon, its text or the place it sits in; icon-only buttons keep
