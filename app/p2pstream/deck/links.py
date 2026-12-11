@@ -26,7 +26,9 @@ Handshake (deck/session.py, with `join` in place of `pair`; plain JSON):
     browser -> {"t":"auth","device","cnonce","mac"}     -> {"t":"authed","smac"} (or blocked / auth_failed)
 Then the same sealed frames and commands as a phone. Video goes straight to the browser over WebRTC (deck/p2p.py:
 `p2p.ice` / `p2p.offer`, then the "deck" and "http" data channels), as for a phone away from home; through the relay
-alone a member gets the library but `play` answers `away`. The live room is not for Link members (yet).
+alone a member gets the library but `play` answers `away`. **The live room** (deck/live.py) takes a Link member as
+it takes a phone: the same `live.*` commands and events, a seat of the same four, its picture and sound over WebRTC
+(the PC offers, with the relay's TURN). The room's "who" decides: everyone, or the ticked phones and browsers.
 
 Never log a token, an invite, a key, rs or a frame.
 """
@@ -451,7 +453,7 @@ class LinkGate:
     def _session(self, send, close, via: str, local: str) -> LinkSession:
         srv = self.server
         s = LinkSession(self.book, srv.info, srv.host, send, close, via=via, on_paired=lambda d: srv.on_change(),
-                        local_ip=local, p2p=self._p2p)
+                        local_ip=local, p2p=self._p2p, live=srv.live)
         s.gate = self
         s.online = self.online
         s.cover_key = secrets.token_urlsafe(16)
@@ -492,6 +494,9 @@ class LinkGate:
                     self.book.seen(s.device, s.via)
                 if not any(o.device == s.device for o in self._sessions):
                     await asyncio.to_thread(srv.host.phone_gone, s.device)
+                    seat = srv.live.seats.get(s.device)
+                    if seat is not None and seat.pc.connectionState != "connected":
+                        srv.live.kick(s.device)     # a browser that is still watching keeps its picture
                 srv.on_change()
 
     async def _p2p(self, s: LinkSession, action: str, v: dict) -> dict:
@@ -577,11 +582,13 @@ class LinkGate:
         self.server._call(go)
         for device in gone:
             self.server.host.phone_gone(device)
+            self.server.live.kick(device)
 
     def remove(self, device: str) -> None:
         self.book.remove(device)
         self.server._call(self._drop, device)
         self.server.host.phone_gone(device)
+        self.server.live.kick(device)
         self.server.on_change()
 
     def block(self, device: str, on: bool) -> bool:
@@ -590,5 +597,6 @@ class LinkGate:
         if on:
             self.server._call(self._drop, device)
             self.server.host.phone_gone(device)
+            self.server.live.kick(device)
         self.server.on_change()
         return True

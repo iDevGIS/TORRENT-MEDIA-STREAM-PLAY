@@ -6,6 +6,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.0] - 2026-12-12
+
+### Added
+- **Link members can join the live room.** While this PC is live, the web page shows a LIVE card; one tap takes a
+  seat, like a phone: the PC's picture and sound, the chat, hearts, who is in the room, sound off for this browser
+  only, full screen. A text subtitle is drawn by the browser (it can be hidden there). In **Go live**, "Everyone"
+  now means paired phones and Link members, and **Choose who** lists both. The room still has 4 seats.
+- **Link: the system's media controls.** What plays in the web page shows in Windows' media panel, on a phone's
+  lock screen and on headset buttons, with its title and cover; the media keys pause, seek and go to the next or
+  previous episode or track.
+
+### Fixed
+- **End live could do nothing.** When a phone in the room had gone away without a word (out of Wi-Fi, the app
+  killed), ending the room waited for that phone for ever and the room stayed on air. Ending no longer waits for
+  anyone: the room closes on the PC at once and each phone gets a few seconds at most.
+- **Live: phones didn't hear when the host changed the subtitle.** A phone that had joined kept its subtitle
+  button (or the lack of one) from when it came in. Now the room tells every phone at once.
+- **Live: no way to see why a subtitle can't be restyled.** A picture subtitle (PGS, VobSub) is drawn into the
+  room's picture, so a phone can't hide or restyle it; the phone hid its subtitle button without a word. The
+  button now stays and says so.
+- **A blocked or removed phone could keep its seat in a live room** while its picture was up. It leaves the room
+  at once now, and so does a blocked or removed Link member.
+
 ## [1.32.0] - 2026-12-12
 
 ### Added

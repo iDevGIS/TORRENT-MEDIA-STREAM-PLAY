@@ -1254,336 +1254,351 @@
 <context>
     <name>LiveConsole</name>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="34" />
+        <location filename="../qml/LiveConsole.qml" line="37" />
         <source>A phone</source>
         <translation>A phone</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="36" />
+        <location filename="../qml/LiveConsole.qml" line="39" />
         <source>Paused · %1%</source>
         <translation>Paused · %1%</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="37" />
+        <location filename="../qml/LiveConsole.qml" line="40" />
         <source>Ready</source>
         <translation>Ready</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="38" />
+        <location filename="../qml/LiveConsole.qml" line="41" />
         <source>Getting it · %1%</source>
         <translation>Getting it · %1%</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="42" />
+        <location filename="../qml/LiveConsole.qml" line="45" />
         <source>The start of this video isn't here yet. Try again in a moment.</source>
         <translation>The start of this video isn't here yet. Try again in a moment.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="43" />
+        <location filename="../qml/LiveConsole.qml" line="46" />
         <source>This video isn't in the library any more.</source>
         <translation>This video isn't in the library any more.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="44" />
+        <location filename="../qml/LiveConsole.qml" line="47" />
         <source>The room could not start.</source>
         <translation>The room could not start.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="59" />
-        <location filename="../qml/LiveConsole.qml" line="242" />
+        <location filename="../qml/LiveConsole.qml" line="62" />
+        <location filename="../qml/LiveConsole.qml" line="245" />
         <source>Movie night</source>
         <translation>Movie night</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="84" />
-        <location filename="../qml/LiveConsole.qml" line="97" />
+        <location filename="../qml/LiveConsole.qml" line="87" />
+        <location filename="../qml/LiveConsole.qml" line="100" />
         <source>Back</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="109" />
+        <location filename="../qml/LiveConsole.qml" line="112" />
         <source>Live room ended</source>
         <translation>Live room ended</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="109" />
-        <location filename="../qml/LiveConsole.qml" line="353" />
+        <location filename="../qml/LiveConsole.qml" line="112" />
+        <location filename="../qml/LiveConsole.qml" line="357" />
         <source>Go live</source>
         <translation>Go live</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="115" />
+        <location filename="../qml/LiveConsole.qml" line="118" />
         <source>On air %1 · %2 · Back keeps the room on air</source>
         <translation>On air %1 · %2 · Back keeps the room on air</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="116" />
+        <location filename="../qml/LiveConsole.qml" line="119" />
         <source>%1 · %2 min</source>
         <translation>%1 · %2 min</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="117" />
+        <location filename="../qml/LiveConsole.qml" line="120" />
         <source>Watch one video together, at the same second on every phone</source>
         <translation>Watch one video together, at the same second on every phone</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="122" />
+        <location filename="../qml/LiveConsole.qml" line="125" />
         <source>watching</source>
         <translation>watching</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="122" />
+        <location filename="../qml/LiveConsole.qml" line="125" />
         <source>on the graphics card</source>
         <translation>on the graphics card</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="122" />
+        <location filename="../qml/LiveConsole.qml" line="125" />
         <source>on the processor</source>
         <translation>on the processor</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="141" />
-        <location filename="../qml/LiveConsole.qml" line="609" />
+        <location filename="../qml/LiveConsole.qml" line="144" />
+        <location filename="../qml/LiveConsole.qml" line="613" />
         <source>End live</source>
         <translation>End live</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="170" />
+        <location filename="../qml/LiveConsole.qml" line="173" />
         <source>Preview · what every phone will see</source>
         <translation>Preview · what every phone will see</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="174" />
+        <location filename="../qml/LiveConsole.qml" line="177" />
         <source>No video yet</source>
         <translation>No video yet</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="177" />
+        <location filename="../qml/LiveConsole.qml" line="180" />
         <source>What to show</source>
         <translation>What to show</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="180" />
+        <location filename="../qml/LiveConsole.qml" line="183" />
         <source>Add a video to your library first.</source>
         <translation>Add a video to your library first.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="236" />
+        <location filename="../qml/LiveConsole.qml" line="239" />
         <source>ROOM NAME</source>
         <translation>ROOM NAME</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="249" />
+        <location filename="../qml/LiveConsole.qml" line="252" />
         <source>WHO CAN WATCH</source>
         <translation>WHO CAN WATCH</translation>
     </message>
-    <message>
-        <location filename="../qml/LiveConsole.qml" line="254" />
-        <source>Every paired phone</source>
-        <translation>Every paired phone</translation>
-    </message>
     <message numerus="yes">
-        <location filename="../qml/LiveConsole.qml" line="254" />
+        <location filename="../qml/LiveConsole.qml" line="258" />
         <source>%n phone(s) · Viewers too</source>
         <translation><numerusform>%n phone · Viewers too</numerusform><numerusform>%n phones · Viewers too</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="255" />
-        <source>Choose phones</source>
-        <translation>Choose phones</translation>
+        <location filename="../qml/LiveConsole.qml" line="35" />
+        <source>A browser</source>
+        <translation>A browser</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="255" />
+        <location filename="../qml/LiveConsole.qml" line="257" />
+        <source>Everyone</source>
+        <translation>Everyone</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="257" />
+        <source>%1 phones · %2 browsers (Link)</source>
+        <translation>%1 phones · %2 browsers (Link)</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="259" />
         <source>Only the ones you tick</source>
         <translation>Only the ones you tick</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="286" />
+        <location filename="../qml/LiveConsole.qml" line="259" />
+        <source>Choose who</source>
+        <translation>Choose who</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="290" />
         <source>No phone is paired yet.</source>
         <translation>No phone is paired yet.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="311" />
+        <location filename="../qml/LiveConsole.qml" line="296" />
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="315" />
         <source>Chat</source>
         <translation>Chat</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="311" />
+        <location filename="../qml/LiveConsole.qml" line="315" />
         <source>Shown on every phone; not kept after the room</source>
         <translation>Shown on every phone; not kept after the room</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="312" />
+        <location filename="../qml/LiveConsole.qml" line="316" />
         <source>Hearts</source>
         <translation>Hearts</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="312" />
+        <location filename="../qml/LiveConsole.qml" line="316" />
         <source>A tap sends a heart across the picture</source>
         <translation>A tap sends a heart across the picture</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="326" />
+        <location filename="../qml/LiveConsole.qml" line="330" />
         <source>Up to 4 phones, straight to this PC</source>
         <translation>Up to 4 phones, straight to this PC</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="331" />
+        <location filename="../qml/LiveConsole.qml" line="335" />
         <source>Each phone in the room takes about 4 Mb/s of your upload. The picture is made once on this PC, however many watch.</source>
         <translation>Each phone in the room takes about 4 Mb/s of your upload. The picture is made once on this PC, however many watch.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="353" />
+        <location filename="../qml/LiveConsole.qml" line="357" />
         <source>Getting the video ready…</source>
         <translation>Getting the video ready…</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="373" />
+        <location filename="../qml/LiveConsole.qml" line="377" />
         <source>%1 · what everyone sees now</source>
         <translation>%1 · what everyone sees now</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="380" />
+        <location filename="../qml/LiveConsole.qml" line="384" />
         <source>The video stopped: %1</source>
         <translation>The video stopped: %1</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="380" />
+        <location filename="../qml/LiveConsole.qml" line="384" />
         <source>The video has ended</source>
         <translation>The video has ended</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="380" />
+        <location filename="../qml/LiveConsole.qml" line="384" />
         <source>Paused for everyone</source>
         <translation>Paused for everyone</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="390" />
+        <location filename="../qml/LiveConsole.qml" line="394" />
         <source>Play for everyone</source>
         <translation>Play for everyone</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="390" />
+        <location filename="../qml/LiveConsole.qml" line="394" />
         <source>Pause for everyone</source>
         <translation>Pause for everyone</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="421" />
+        <location filename="../qml/LiveConsole.qml" line="425" />
         <source>Watching · %1 of %2 · straight to this PC</source>
         <translation>Watching · %1 of %2 · straight to this PC</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="449" />
+        <location filename="../qml/LiveConsole.qml" line="453" />
         <source>Watching</source>
         <translation>Watching</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="449" />
+        <location filename="../qml/LiveConsole.qml" line="453" />
         <source>Connecting…</source>
         <translation>Connecting…</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="456" />
+        <location filename="../qml/LiveConsole.qml" line="460" />
         <source>Move %1 out of the room</source>
         <translation>Move %1 out of the room</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="467" />
+        <location filename="../qml/LiveConsole.qml" line="471" />
         <source>Free seat</source>
         <translation>Free seat</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="468" />
+        <location filename="../qml/LiveConsole.qml" line="472" />
         <source>Join from the phone's Live tab</source>
         <translation>Join from the phone's Live tab</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="485" />
+        <location filename="../qml/LiveConsole.qml" line="489" />
         <source>Chat %1</source>
         <translation>Chat %1</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="499" />
+        <location filename="../qml/LiveConsole.qml" line="503" />
         <source>You</source>
         <translation>You</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="505" />
+        <location filename="../qml/LiveConsole.qml" line="509" />
         <source>Nobody has said anything yet</source>
         <translation>Nobody has said anything yet</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="505" />
+        <location filename="../qml/LiveConsole.qml" line="509" />
         <source>Chat is off for this room</source>
         <translation>Chat is off for this room</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="519" />
+        <location filename="../qml/LiveConsole.qml" line="523" />
         <source>Say something to the room</source>
         <translation>Say something to the room</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="530" />
+        <location filename="../qml/LiveConsole.qml" line="534" />
         <source>Send</source>
         <translation>Send</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LiveConsole.qml" line="539" />
+        <location filename="../qml/LiveConsole.qml" line="543" />
         <source>%n heart(s) · chat isn't saved after the room ends</source>
         <translation><numerusform>%n heart · chat isn't saved after the room ends</numerusform><numerusform>%n hearts · chat isn't saved after the room ends</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="553" />
+        <location filename="../qml/LiveConsole.qml" line="557" />
         <source>%1 has ended</source>
         <translation>%1 has ended</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="554" />
+        <location filename="../qml/LiveConsole.qml" line="558" />
         <source>%1 stays on this PC. The phones went back to their libraries.</source>
         <translation>%1 stays on this PC. The phones went back to their libraries.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="559" />
+        <location filename="../qml/LiveConsole.qml" line="563" />
         <source>min on air</source>
         <translation>min on air</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="560" />
+        <location filename="../qml/LiveConsole.qml" line="564" />
         <source>watched at most</source>
         <translation>watched at most</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="560" />
+        <location filename="../qml/LiveConsole.qml" line="564" />
         <source>messages</source>
         <translation>messages</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="561" />
+        <location filename="../qml/LiveConsole.qml" line="565" />
         <source>hearts</source>
         <translation>hearts</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="577" />
+        <location filename="../qml/LiveConsole.qml" line="581" />
         <source>Back to my videos</source>
         <translation>Back to my videos</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="578" />
+        <location filename="../qml/LiveConsole.qml" line="582" />
         <source>Go live again</source>
         <translation>Go live again</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="598" />
+        <location filename="../qml/LiveConsole.qml" line="602" />
         <source>End the live room?</source>
         <translation>End the live room?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LiveConsole.qml" line="601" />
+        <location filename="../qml/LiveConsole.qml" line="605" />
         <source>%n phone(s) are watching. The video stops for everyone; it stays on this PC.</source>
         <translation><numerusform>%n phone is watching. The video stops for everyone; it stays on this PC.</numerusform><numerusform>%n phones are watching. The video stops for everyone; it stays on this PC.</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="608" />
+        <location filename="../qml/LiveConsole.qml" line="612" />
         <source>Keep going</source>
         <translation>Keep going</translation>
     </message>

@@ -100,6 +100,8 @@ WEB = [
     ("WebLibraryPad", "library", "tablet", "10h Library on an iPad · the same page, wider: rows become a grid"),
     ("WebPlayerPad", "player", "tablet", "10i Player on an iPad · episodes beside the picture"),
     ("WebJoinPad", "join", "tablet", "10j An invite on an iPad"),
+    ("WebLive", "live", "phone", "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts; the library shows a LIVE card while the room is on"),
+    ("WebLivePad", "live", "tablet", "10l The live room on an iPad · the chat beside the picture"),
 ]
 WEB_Y = 3 * ROW_D + 200
 wx = 0

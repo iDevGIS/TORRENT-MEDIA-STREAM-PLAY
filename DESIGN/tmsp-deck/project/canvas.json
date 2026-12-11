@@ -522,6 +522,38 @@
    "title": "10j An invite on an iPad · dark",
    "is_interactive": true
   },
+  "WebLive.dc.html": {
+   "x": 6702,
+   "y": 3812,
+   "w": 390,
+   "h": 844,
+   "title": "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts; the library shows a LIVE card while the room is on",
+   "is_interactive": true
+  },
+  "WebLiveDark.dc.html": {
+   "x": 6702,
+   "y": 5016,
+   "w": 390,
+   "h": 844,
+   "title": "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts; the library shows a LIVE card while the room is on · dark",
+   "is_interactive": true
+  },
+  "WebLivePad.dc.html": {
+   "x": 7182,
+   "y": 3812,
+   "w": 1024,
+   "h": 768,
+   "title": "10l The live room on an iPad · the chat beside the picture",
+   "is_interactive": true
+  },
+  "WebLivePadDark.dc.html": {
+   "x": 7182,
+   "y": 5016,
+   "w": 1024,
+   "h": 768,
+   "title": "10l The live room on an iPad · the chat beside the picture · dark",
+   "is_interactive": true
+  },
   "Phone.dc.html": {
    "x": 0,
    "y": 2408,
@@ -611,6 +643,10 @@
   "WebPlayerPadDark.dc.html",
   "WebJoinPad.dc.html",
   "WebJoinPadDark.dc.html",
+  "WebLive.dc.html",
+  "WebLiveDark.dc.html",
+  "WebLivePad.dc.html",
+  "WebLivePadDark.dc.html",
   "Phone.dc.html",
   "Web.dc.html",
   "Poster.dc.html"
@@ -629,14 +665,14 @@
    "y": 3562,
    "text": "LIGHT — Link on the web · Link members watch in a browser (phone, iPad, computer), nothing to install",
    "kind": "title1",
-   "maxW": 6612
+   "maxW": 8206
   },
   "rowWD": {
    "x": 0,
    "y": 4766,
    "text": "DARK — Link on the web",
    "kind": "title1",
-   "maxW": 6612
+   "maxW": 8206
   },
   "webAssume": {
    "x": -560,

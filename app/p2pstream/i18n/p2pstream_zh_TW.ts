@@ -1254,336 +1254,351 @@
 <context>
     <name>LiveConsole</name>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="34" />
+        <location filename="../qml/LiveConsole.qml" line="37" />
         <source>A phone</source>
         <translation>一台手機</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="36" />
+        <location filename="../qml/LiveConsole.qml" line="39" />
         <source>Paused · %1%</source>
         <translation>已暫停 · %1%</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="37" />
+        <location filename="../qml/LiveConsole.qml" line="40" />
         <source>Ready</source>
         <translation>就緒</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="38" />
+        <location filename="../qml/LiveConsole.qml" line="41" />
         <source>Getting it · %1%</source>
         <translation>取得中 · %1%</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="42" />
+        <location filename="../qml/LiveConsole.qml" line="45" />
         <source>The start of this video isn't here yet. Try again in a moment.</source>
         <translation>此影片的開頭還沒下載到。請稍後再試。</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="43" />
+        <location filename="../qml/LiveConsole.qml" line="46" />
         <source>This video isn't in the library any more.</source>
         <translation>此影片已不在媒體庫中。</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="44" />
+        <location filename="../qml/LiveConsole.qml" line="47" />
         <source>The room could not start.</source>
         <translation>房間無法啟動。</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="59" />
-        <location filename="../qml/LiveConsole.qml" line="242" />
+        <location filename="../qml/LiveConsole.qml" line="62" />
+        <location filename="../qml/LiveConsole.qml" line="245" />
         <source>Movie night</source>
         <translation>電影之夜</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="84" />
-        <location filename="../qml/LiveConsole.qml" line="97" />
+        <location filename="../qml/LiveConsole.qml" line="87" />
+        <location filename="../qml/LiveConsole.qml" line="100" />
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="109" />
+        <location filename="../qml/LiveConsole.qml" line="112" />
         <source>Live room ended</source>
         <translation>直播房間已結束</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="109" />
-        <location filename="../qml/LiveConsole.qml" line="353" />
+        <location filename="../qml/LiveConsole.qml" line="112" />
+        <location filename="../qml/LiveConsole.qml" line="357" />
         <source>Go live</source>
         <translation>開始直播</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="115" />
+        <location filename="../qml/LiveConsole.qml" line="118" />
         <source>On air %1 · %2 · Back keeps the room on air</source>
         <translation>直播中 %1 · %2 · 返回後房間仍在直播</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="116" />
+        <location filename="../qml/LiveConsole.qml" line="119" />
         <source>%1 · %2 min</source>
         <translation>%1 · %2 分鐘</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="117" />
+        <location filename="../qml/LiveConsole.qml" line="120" />
         <source>Watch one video together, at the same second on every phone</source>
         <translation>在每台手機上同一秒一起看同一部影片</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="122" />
+        <location filename="../qml/LiveConsole.qml" line="125" />
         <source>watching</source>
         <translation>在看</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="122" />
+        <location filename="../qml/LiveConsole.qml" line="125" />
         <source>on the graphics card</source>
         <translation>由顯示卡編碼</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="122" />
+        <location filename="../qml/LiveConsole.qml" line="125" />
         <source>on the processor</source>
         <translation>由處理器編碼</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="141" />
-        <location filename="../qml/LiveConsole.qml" line="609" />
+        <location filename="../qml/LiveConsole.qml" line="144" />
+        <location filename="../qml/LiveConsole.qml" line="613" />
         <source>End live</source>
         <translation>結束直播</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="170" />
+        <location filename="../qml/LiveConsole.qml" line="173" />
         <source>Preview · what every phone will see</source>
         <translation>預覽 · 每台手機將看到的畫面</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="174" />
+        <location filename="../qml/LiveConsole.qml" line="177" />
         <source>No video yet</source>
         <translation>還沒有影片</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="177" />
+        <location filename="../qml/LiveConsole.qml" line="180" />
         <source>What to show</source>
         <translation>顯示內容</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="180" />
+        <location filename="../qml/LiveConsole.qml" line="183" />
         <source>Add a video to your library first.</source>
         <translation>請先將影片加入媒體庫。</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="236" />
+        <location filename="../qml/LiveConsole.qml" line="239" />
         <source>ROOM NAME</source>
         <translation>房間名稱</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="249" />
+        <location filename="../qml/LiveConsole.qml" line="252" />
         <source>WHO CAN WATCH</source>
         <translation>誰可以觀看</translation>
     </message>
-    <message>
-        <location filename="../qml/LiveConsole.qml" line="254" />
-        <source>Every paired phone</source>
-        <translation>所有已配對的手機</translation>
-    </message>
     <message numerus="yes">
-        <location filename="../qml/LiveConsole.qml" line="254" />
+        <location filename="../qml/LiveConsole.qml" line="258" />
         <source>%n phone(s) · Viewers too</source>
         <translation><numerusform>%n 台手機 · 含觀眾</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="255" />
-        <source>Choose phones</source>
-        <translation>選擇手機</translation>
+        <location filename="../qml/LiveConsole.qml" line="35" />
+        <source>A browser</source>
+        <translation>某個瀏覽器</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="255" />
+        <location filename="../qml/LiveConsole.qml" line="257" />
+        <source>Everyone</source>
+        <translation>所有人</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="257" />
+        <source>%1 phones · %2 browsers (Link)</source>
+        <translation>%1 台手機 · %2 個瀏覽器（Link）</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="259" />
         <source>Only the ones you tick</source>
         <translation>僅勾選的</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="286" />
+        <location filename="../qml/LiveConsole.qml" line="259" />
+        <source>Choose who</source>
+        <translation>自行選擇</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="290" />
         <source>No phone is paired yet.</source>
         <translation>還沒有配對的手機。</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="311" />
+        <location filename="../qml/LiveConsole.qml" line="296" />
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="315" />
         <source>Chat</source>
         <translation>聊天</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="311" />
+        <location filename="../qml/LiveConsole.qml" line="315" />
         <source>Shown on every phone; not kept after the room</source>
         <translation>在每台手機上顯示；房間結束後不保留</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="312" />
+        <location filename="../qml/LiveConsole.qml" line="316" />
         <source>Hearts</source>
         <translation>愛心</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="312" />
+        <location filename="../qml/LiveConsole.qml" line="316" />
         <source>A tap sends a heart across the picture</source>
         <translation>輕點一下，愛心飄過畫面</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="326" />
+        <location filename="../qml/LiveConsole.qml" line="330" />
         <source>Up to 4 phones, straight to this PC</source>
         <translation>最多 4 台，直連這台電腦</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="331" />
+        <location filename="../qml/LiveConsole.qml" line="335" />
         <source>Each phone in the room takes about 4 Mb/s of your upload. The picture is made once on this PC, however many watch.</source>
         <translation>房間裡每台手機約占用你 4 Mb/s 的上傳頻寬。無論多少人觀看，畫面只在這台電腦上編碼一次。</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="353" />
+        <location filename="../qml/LiveConsole.qml" line="357" />
         <source>Getting the video ready…</source>
         <translation>正在準備影片…</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="373" />
+        <location filename="../qml/LiveConsole.qml" line="377" />
         <source>%1 · what everyone sees now</source>
         <translation>%1 · 大家現在看到的畫面</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="380" />
+        <location filename="../qml/LiveConsole.qml" line="384" />
         <source>The video stopped: %1</source>
         <translation>影片已停止：%1</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="380" />
+        <location filename="../qml/LiveConsole.qml" line="384" />
         <source>The video has ended</source>
         <translation>影片已結束</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="380" />
+        <location filename="../qml/LiveConsole.qml" line="384" />
         <source>Paused for everyone</source>
         <translation>已為所有人暫停</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="390" />
+        <location filename="../qml/LiveConsole.qml" line="394" />
         <source>Play for everyone</source>
         <translation>為所有人播放</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="390" />
+        <location filename="../qml/LiveConsole.qml" line="394" />
         <source>Pause for everyone</source>
         <translation>為所有人暫停</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="421" />
+        <location filename="../qml/LiveConsole.qml" line="425" />
         <source>Watching · %1 of %2 · straight to this PC</source>
         <translation>正在觀看 · %1/%2 · 直連這台電腦</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="449" />
+        <location filename="../qml/LiveConsole.qml" line="453" />
         <source>Watching</source>
         <translation>正在觀看</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="449" />
+        <location filename="../qml/LiveConsole.qml" line="453" />
         <source>Connecting…</source>
         <translation>正在連線…</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="456" />
+        <location filename="../qml/LiveConsole.qml" line="460" />
         <source>Move %1 out of the room</source>
         <translation>將 %1 移出房間</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="467" />
+        <location filename="../qml/LiveConsole.qml" line="471" />
         <source>Free seat</source>
         <translation>空位</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="468" />
+        <location filename="../qml/LiveConsole.qml" line="472" />
         <source>Join from the phone's Live tab</source>
         <translation>從手機的 Live 分頁加入</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="485" />
+        <location filename="../qml/LiveConsole.qml" line="489" />
         <source>Chat %1</source>
         <translation>聊天 %1</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="499" />
+        <location filename="../qml/LiveConsole.qml" line="503" />
         <source>You</source>
         <translation>你</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="505" />
+        <location filename="../qml/LiveConsole.qml" line="509" />
         <source>Nobody has said anything yet</source>
         <translation>還沒有人說話</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="505" />
+        <location filename="../qml/LiveConsole.qml" line="509" />
         <source>Chat is off for this room</source>
         <translation>此房間已關閉聊天</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="519" />
+        <location filename="../qml/LiveConsole.qml" line="523" />
         <source>Say something to the room</source>
         <translation>對房間說點什麼</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="530" />
+        <location filename="../qml/LiveConsole.qml" line="534" />
         <source>Send</source>
         <translation>傳送</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LiveConsole.qml" line="539" />
+        <location filename="../qml/LiveConsole.qml" line="543" />
         <source>%n heart(s) · chat isn't saved after the room ends</source>
         <translation><numerusform>%n 顆心 · 房間結束後不保存聊天</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="553" />
+        <location filename="../qml/LiveConsole.qml" line="557" />
         <source>%1 has ended</source>
         <translation>%1 已結束</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="554" />
+        <location filename="../qml/LiveConsole.qml" line="558" />
         <source>%1 stays on this PC. The phones went back to their libraries.</source>
         <translation>%1 仍保留在這台電腦上。手機已回到各自的媒體庫。</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="559" />
+        <location filename="../qml/LiveConsole.qml" line="563" />
         <source>min on air</source>
         <translation>分鐘直播</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="560" />
+        <location filename="../qml/LiveConsole.qml" line="564" />
         <source>watched at most</source>
         <translation>最多同時觀看</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="560" />
+        <location filename="../qml/LiveConsole.qml" line="564" />
         <source>messages</source>
         <translation>訊息</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="561" />
+        <location filename="../qml/LiveConsole.qml" line="565" />
         <source>hearts</source>
         <translation>愛心</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="577" />
+        <location filename="../qml/LiveConsole.qml" line="581" />
         <source>Back to my videos</source>
         <translation>返回我的影片</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="578" />
+        <location filename="../qml/LiveConsole.qml" line="582" />
         <source>Go live again</source>
         <translation>再次直播</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="598" />
+        <location filename="../qml/LiveConsole.qml" line="602" />
         <source>End the live room?</source>
         <translation>結束直播房間？</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LiveConsole.qml" line="601" />
+        <location filename="../qml/LiveConsole.qml" line="605" />
         <source>%n phone(s) are watching. The video stops for everyone; it stays on this PC.</source>
         <translation><numerusform>有 %n 台手機正在觀看。影片會為所有人停止，但仍保留在這台電腦上。</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="608" />
+        <location filename="../qml/LiveConsole.qml" line="612" />
         <source>Keep going</source>
         <translation>繼續</translation>
     </message>

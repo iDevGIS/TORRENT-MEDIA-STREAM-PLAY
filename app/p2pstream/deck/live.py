@@ -83,6 +83,11 @@ def text_subs(t: dict) -> bool:
     return bool(t["sid"] or t["file"]) and not t["image"]
 
 
+def burned_subs(t: dict) -> bool:
+    """A picture subtitle (PGS, VobSub) is on: it is drawn into the room's picture, so a phone can't restyle or hide it."""
+    return bool(t["sid"] or t["file"]) and bool(t["image"])
+
+
 def encode_options(encoder: str, fps: int) -> str:
     """Every phone decodes it in hardware: constrained baseline, no B-frames, a keyframe each second (a phone that
     joins waits at most that: an encode run by mpv can't be asked for one), constant bit rate for the TURN path."""
@@ -581,6 +586,8 @@ def clean_profile(v: dict) -> dict:
         color = 0
     return {"name": name, "face": face, "color": color}
 SETUP = 20.0           # seconds for a phone's WebRTC to come up
+DROP = 3.0             # seconds a seat's connection gets to close
+TELL = 3.0             # seconds a phone gets to take the room's news
 
 
 class Refused(Exception):
@@ -727,17 +734,25 @@ class Room:
             return {}
         out = self.summary()
         self.on = False
-        for seat in list(self.seats.values()):
-            await self._drop(seat)
-        if self.feed is not None:
-            self.feed.stop()
-            await asyncio.to_thread(self.feed.join, 5)
+        self.on_change()               # the PC's own screens first: nothing below may keep the room "on" there
+        seats = list(self.seats.values())
+        self.seats.clear()
         try:
-            await asyncio.to_thread(self._cleanup)
+            # every step is bounded: a phone that went away without a word (its WebRTC or its socket never
+            # answering) left End live waiting for ever, with the room still shown on air
+            await asyncio.gather(*(self._drop(seat) for seat in seats), return_exceptions=True)
+            if self.feed is not None:
+                self.feed.stop()
+                await asyncio.to_thread(self.feed.join, 5)
+            try:
+                await asyncio.wait_for(asyncio.to_thread(self._cleanup), 15)
+            except Exception:
+                log.exception("live: cleanup")
+            await self.tell()
         except Exception:
-            log.exception("live: cleanup")
-        await self.tell()
+            log.exception("live: close")
         self.feed = self.fan = None
+        log.info("live: ended")
         return out
 
     def pause(self, paused: bool) -> None:
@@ -778,6 +793,7 @@ class Room:
         if f is not None and not f.ended and f.retrack(tracks):
             log.info("live: tracks changed (sound %s, subtitle %s)", f.tracks["aid"] or "auto",
                      "file" if f.tracks["file"] else (f.tracks["sid"] or "off"))
+            self._soon()       # "subs" / "burned" changed for the phones: their subtitle button follows the host's pick
 
     def _soon(self) -> None:
         if self.loop is not None and not self.loop.is_closed():
@@ -814,7 +830,8 @@ class Room:
                 "people": [{"name": s.name, "face": s.face, "color": s.color, "pic": s.pic, "you": s.device == device}
                            for s in self.seats.values()],
                 "chat": self.chat_on, "hearts": self.hearts_on, "count": self.hearts,
-                "subs": bool(f and text_subs(f.tracks)), "sub": self.sub_now}
+                "subs": bool(f and text_subs(f.tracks)), "burned": bool(f and burned_subs(f.tracks)),
+                "sub": self.sub_now}
 
     def summary(self) -> dict:
         """The PC's console."""
@@ -830,13 +847,13 @@ class Room:
                 "chatOn": self.chat_on, "heartsOn": self.hearts_on, "lastHeart": self.last_heart, "pics": dict(self.pics)}
 
     async def tell(self) -> None:
-        for s in list(self._sessions()):
-            if s.ready and s.device:
-                try:
-                    await s.event("live", **self.public(s.device))
-                except Exception:
-                    pass
-        self.on_change()
+        async def one(s):
+            try:
+                await asyncio.wait_for(s.event("live", **self.public(s.device)), TELL)
+            except Exception:           # a dead line: its own connection notices and closes it
+                pass
+        self.on_change()                # the PC's screens don't wait for the phones
+        await asyncio.gather(*(one(s) for s in list(self._sessions()) if s.ready and s.device))
 
     # -- phones ---------------------------------------------------------------------------------------------------------
     async def run(self, s, action: str, v: dict) -> dict:
@@ -982,7 +999,7 @@ class Room:
         for t in seat.tracks:
             t.stop()
         try:
-            await seat.pc.close()
+            await asyncio.wait_for(seat.pc.close(), DROP)    # aiortc's close can wait on a peer that is gone
         except Exception:
             pass
 

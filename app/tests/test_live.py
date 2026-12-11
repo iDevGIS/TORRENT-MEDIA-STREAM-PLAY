@@ -337,6 +337,73 @@ def test_the_room_follows_the_hosts_player():
     assert len(f.seeks) == 2 and not f.paused
 
 
+def test_the_phones_hear_when_the_host_changes_the_subtitle():
+    class FakeFeed:
+        ended = False
+        def __init__(self):
+            self.tracks = live.clean_tracks({})
+        def retrack(self, t):
+            t = live.clean_tracks(t)
+            changed, self.tracks = t != self.tracks, t
+            return changed
+    room = live.Room(lambda: [])
+    room.feed = f = FakeFeed()
+    told = []
+    room._soon = lambda: told.append(1)
+    room.retrack({"aid": 1, "sid": 1})                      # a text subtitle: each phone draws it
+    assert len(told) == 1 and live.text_subs(f.tracks) and not live.burned_subs(f.tracks)
+    room.retrack({"aid": 1, "sid": 1})                      # the same again: nothing to tell
+    assert len(told) == 1
+    room.retrack({"aid": 1, "sid": 1, "image": True})       # a picture subtitle: burned into the room's picture
+    assert len(told) == 2 and live.burned_subs(f.tracks) and not live.text_subs(f.tracks)
+    room.retrack({"aid": 1})                                # off
+    assert len(told) == 3 and not live.burned_subs(f.tracks) and not live.text_subs(f.tracks)
+
+
+def test_end_live_does_not_wait_for_a_phone_that_went_silent(monkeypatch):
+    """A phone that left without a word (its WebRTC never closing, its line never taking the news) kept End live
+    waiting for ever, with the room still on air on the PC."""
+    monkeypatch.setattr(live, "DROP", 0.3)
+    monkeypatch.setattr(live, "TELL", 0.3)
+
+    class DeadPc:
+        connectionState = "connected"
+        async def close(self):
+            await asyncio.sleep(3600)
+
+    class DeadLine:
+        ready, device = True, "phone-1"
+        async def event(self, e, **data):
+            await asyncio.sleep(3600)
+
+    class FakeFeed:
+        ended = paused = False
+        position = duration = 0.0
+        size, encoder, tracks = (0, 0), "", live.clean_tracks({})
+        stopped = False
+        def stop(self):
+            self.stopped = True
+        def join(self, timeout=None):
+            pass
+
+    changes, freed = [], []
+    room = live.Room(lambda: [DeadLine()], on_change=lambda: changes.append(room.on))
+    room.on, room.feed, room._cleanup = True, FakeFeed(), lambda: freed.append(1)
+    feed = room.feed
+    room.seats["phone-1"] = live.Seat("phone-1", "Phone", DeadPc())
+    loop = asyncio.new_event_loop()
+    try:
+        t0 = time.monotonic()
+        out = loop.run_until_complete(asyncio.wait_for(room.close(), 10))
+        took = time.monotonic() - t0
+    finally:
+        loop.close()
+    assert out["on"] is True and len(out["people"]) == 1     # the end screen's numbers: the room as it was
+    assert not room.on and not room.seats and feed.stopped and freed == [1]
+    assert changes and changes[0] is False                   # the PC's screens heard first
+    assert took < 3
+
+
 def test_the_room_moves_to_the_episode_the_host_plays(tmp_path):
     """The host's player went to the next episode: the room follows on the same clock, the old video is let go."""
     ep1, ep2 = make_clip(tmp_path / "ep1.mp4", secs=4), make_clip(tmp_path / "ep2.mp4", secs=6, w=480, h=272)

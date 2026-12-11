@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.32.0)
+## The app (`app/`, v1.33.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 134 passed
+python -m pytest -q              # must print 136 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.32.0   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.0   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -350,7 +350,7 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   go out as `liveSub` events on the room's clock (observe `sub-text` + `sub-start`/`sub-end`: mpv reads ahead, so
   queue them by time; clear the queue before the run starts, not after: mpv had read the first line by then); each
   phone draws them in its own `subStyle` (a phone's screen is small). A picture one is **burned in** with the host's
-  style (`subtitles.mpv_options`). Python reads the TCP stream with PyAV and paces it at real time (TCP backpressure
+  style (`subtitles.mpv_options`). The room's state has `subs` / `burned`; `Room.retrack` tells the phones (a phone that had joined never heard of a subtitle change), and a phone shows its CC button for a burned one too, to say why it can't be restyled. Python reads the TCP stream with PyAV and paces it at real time (TCP backpressure
   holds mpv); **pace on video only** and release sound from a queue by its time (AAC comes in ~170 ms runs: waiting
   on sound sent the picture in bursts). mpv closes its output only when it quits: `end-file` terminates it, **once** (`quit_once`: that and the run's own
   end calling `terminate()` together hung both, and the test suite with them). A seek or
@@ -381,6 +381,9 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   `typing`). `P2PSTREAM_LIVE_STATS=1` logs pictures sent, the longest gap and the sync every 5 s.
   **A GPU driver reset (TDR, `nvlddmkm` 153) froze the app and later the PC** while HDR mode + RTX VSR + RTX True HDR
   played and the room encoded on NVENC (2026-12-11); with RTX off it ran clean. Not yet proven which one.
+  **Ending never waits on a phone** (`Room.close`: `on_change` first, seats dropped together with `DROP` 3 s each,
+  `tell` with `TELL` 3 s per line): a phone that vanished left aiortc's `pc.close()` or a send waiting for ever, End
+  live did nothing and logged nothing (`DeckServer._call` is fire and forget; it logs a failure now).
   `DeckBridge.live*` slots; `P2PSTREAM_DEV_OPEN=live[:on]`. MAX_DIRECT = 4 (SEATS).
 - **From outside the home (2a, `deck/relay.py`, `tests/test_relay.py`, phone `core/link.dart openLink`,
   `test/relay_test.dart`)**: PC-WRAP-LINK's `class Relay` (as Desktop Deck's D-124) on `link.desktop-deck.com`, shared
@@ -532,7 +535,7 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
 ## Link members: browsers (`app/p2pstream/deck/links.py`, `LinksPage.qml`, `link/`, `tests/test_links.py`, `test_link_web.py`)
 People watch this PC's videos in a browser at `https://link.desktop-deck.com/<host-key>` (design: PC board 09 Link,
 TMSP Deck board 10 Link on the web). A Link member is **always a Viewer**; a separate group from phones
-(`<data>/deck/links.json`), because the way in is different. Not yet: Link members in a live room.
+(`<data>/deck/links.json`), because the way in is different.
 - **The address** = a second room on the relay with its own `rs` (same `rid_of`), fixed until **New address**
   (`LinkBook.regenerate`): a new `rs`, **every member and waiting invite removed**. A browser that was away sees the
   old address as "offline" (nobody answers there): there is no way to tell it apart.
@@ -542,6 +545,20 @@ TMSP Deck board 10 Link on the web). A Link member is **always a Viewer**; a sep
   `look`. 10 wrong invites in 10 min (from anyone) lock invite keys for 10 min. MAX_PEERS 4 (the relay's cap).
 - **Video** needs the P2P line (`deck/p2p.py`): through the relay `play` answers `away`. HLS (`quality: "auto"`) for
   video, the original file for music. A subtitle is burned in by the PC (`sub`, -1 = off).
+- **The live room** takes a Link member as it takes a phone (`DeckServer.live = Room(self._every)`: phones' and
+  browsers' sessions; `LinkSession(live=srv.live)`): the same `live.*` commands and events, one of the same 4
+  seats. The console's audience is "Everyone" (phones + members) or "Choose who" (`LiveConsole.guests`). On the page:
+  `core/live.js LiveSeat` (ICE from `p2p.ice`; the PC offers, the answer carries its candidates; receive only, so no
+  permissions; a browser that refuses sound without a tap plays muted with a **Tap for sound** button), a LIVE card
+  in the library and the room screen in `app.js` (`ui.room` from `state.live` and `live` events; **the first
+  `state` comes before `deck.on` hears of it**, so the room is also read from `deck.state` when the status turns
+  online). A member sends a name and a colour, no photo. Removing or blocking a member (or a phone) kicks its seat:
+  a seat whose picture is up outlives its connection (`Room.kick`). Dev: `P2PSTREAM_DEV_OPEN` only runs in
+  screenshot mode (`P2PSTREAM_SCREENSHOT` + a long `_DELAY` and `P2PSTREAM_DEV_LEAD` to keep the app up).
+- **Media controls on the page** (`app.js mediaNow`, Media Session API): metadata (an episode: its title under the
+  show; a track: title, artist, album), the cover as the tunnel's blob URL, play / pause / seek / next / previous
+  (`stepEpisode`), position state; in the live room metadata only (the host leads). Called from `drawStage`,
+  `drawLive` and `draw`; the metadata is replaced only when its key changes.
 - **The page** (`link/`: plain ES modules, no build step, no dependencies but `_/vendor/hls.light.min.js`): `_/core/`
   is the protocol (ChaCha20-Poly1305 written out in `chacha.js`, since WebCrypto has none; HMAC/HKDF/PBKDF2 are
   WebCrypto's), `deck.js` the connection (relay, then P2P; the http tunnel takes 6 requests at once, the PC allows 8),

@@ -107,7 +107,7 @@ class DeckServer:
         self.gate = None                    # links.LinkGate: browsers (Link members), once link_gate() made it
         from . import live
         self.on_live = lambda: None         # the live room changed (any thread): the PC's console redraws
-        self.live = live.Room(lambda: self._sessions,
+        self.live = live.Room(self._every,           # phones and browsers (Link members) alike
                               ice=lambda: p2p.ice_from_turn(self.relay.turn if self.relay is not None else None),
                               on_change=lambda: self.on_live())
 
@@ -197,7 +197,10 @@ class DeckServer:
     def _call(self, coro_fn, *a):
         """Runs a coroutine on the server loop from any thread (fire and forget)."""
         if self._loop is not None and self._loop.is_running():
-            asyncio.run_coroutine_threadsafe(coro_fn(*a), self._loop)
+            def done(f):                # fire and forget must not mean silent: End live once failed without a line
+                if not f.cancelled() and f.exception() is not None:
+                    log.error("deck: %s failed", getattr(coro_fn, "__name__", "call"), exc_info=f.exception())
+            asyncio.run_coroutine_threadsafe(coro_fn(*a), self._loop).add_done_callback(done)
 
     # -- connections ----------------------------------------------------------------------------------------------------
     async def _handle(self, ws) -> None:
@@ -516,6 +519,7 @@ class DeckServer:
                     await s.close()
         self._call(go)
         self.host.phone_gone(device)
+        self.live.kick(device)      # out of the live room too: a seat whose picture is up outlives its connection
         self.on_change()
         return True
 
@@ -533,6 +537,7 @@ class DeckServer:
                     await s.close()
         self._call(go)
         self.host.phone_gone(device)
+        self.live.kick(device)      # out of the live room too: a seat whose picture is up outlives its connection
         self.on_change()
 
 

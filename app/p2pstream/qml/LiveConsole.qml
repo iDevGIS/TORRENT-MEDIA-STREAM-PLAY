@@ -30,6 +30,9 @@ Rectangle {
     readonly property var picked: videos.find((l) => l.id === pick) || (videos.length ? videos[0] : null)
     readonly property var onAirVideo: backend.lessons.find((l) => l.id === room.id) || null
     readonly property var phones: deck.phones
+    // who can be asked in: the phones, and the browsers (Link members) while Link is on
+    readonly property var browsers: deck.linkOn ? deck.linkMembers.filter((m) => !m.block) : []
+    readonly property var guests: phones.concat(browsers.map((m) => ({ id: m.id, name: m.name || qsTr("A browser"), browser: true })))
 
     function phoneName(p) { return p.name || p.model || qsTr("A phone") }
     function stateText(l) {
@@ -251,8 +254,9 @@ Rectangle {
                         Layout.fillWidth: true
                         spacing: 8
                         Repeater {
-                            model: [["all", qsTr("Every paired phone"), qsTr("%n phone(s) · Viewers too", "", page.phones.length)],
-                                    ["chosen", qsTr("Choose phones"), qsTr("Only the ones you tick")]]
+                            model: [["all", qsTr("Everyone"), page.browsers.length ? qsTr("%1 phones · %2 browsers (Link)").arg(page.phones.length).arg(page.browsers.length)
+                                                                                    : qsTr("%n phone(s) · Viewers too", "", page.phones.length)],
+                                    ["chosen", qsTr("Choose who"), qsTr("Only the ones you tick")]]
                             delegate: AbstractButton {
                                 id: whoBtn
                                 required property var modelData
@@ -283,13 +287,13 @@ Rectangle {
                         Column {
                             id: pickCol
                             x: 14; y: 4; width: parent.width - 28
-                            Text { visible: page.phones.length === 0; height: 40; verticalAlignment: Text.AlignVCenter; text: qsTr("No phone is paired yet."); font.family: Theme.font; font.pixelSize: 13; color: Theme.dim }
+                            Text { visible: page.guests.length === 0; height: 40; verticalAlignment: Text.AlignVCenter; text: qsTr("No phone is paired yet."); font.family: Theme.font; font.pixelSize: 13; color: Theme.dim }
                             Repeater {
-                                model: page.phones
+                                model: page.guests
                                 delegate: CheckBox {
                                     required property var modelData
                                     width: pickCol.width
-                                    text: page.phoneName(modelData)
+                                    text: modelData.browser ? modelData.name + "  ·  " + qsTr("Link") : page.phoneName(modelData)
                                     checked: page.chosen.indexOf(modelData.id) >= 0
                                     font.family: Theme.font; font.pixelSize: 13
                                     onToggled: {

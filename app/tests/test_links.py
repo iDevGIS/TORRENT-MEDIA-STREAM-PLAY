@@ -102,11 +102,24 @@ def test_the_first_browser_on_an_invite_link_is_the_member_and_the_next_needs_a_
     assert r["t"] == "joined" and r["device"].startswith("web-")
     state = a.wait("state")
     assert state["role"] == "viewer" and state["link"] is True and state["name"] == "Test PC"
-    assert state["look"] == {"icon": "tv", "color": "mint"} and "relay" not in state and "live" not in state
+    assert state["look"] == {"icon": "tv", "color": "mint"} and "relay" not in state
+    assert state["live"] == {"on": False}                          # no live room is open
     assert a.cmd("library")["ok"] and host.ran[-1] == (a.device, "viewer", "library")
     assert a.cmd("play", id="x")["err"] == "away"                  # video goes straight (p2p), not through the relay
     assert a.cmd("pauseAll", paused=True)["err"] == "not_allowed"  # never a Remote
-    assert a.cmd("live.state")["err"] == "not_found"               # the live room: not for Link members yet
+    # the live room takes a Link member as it takes a phone: while one is open for it, it sees it and may come in
+    assert a.cmd("live.state")["r"] == {"on": False} and a.cmd("live.join")["err"] == "not_found"
+    room = srv.live
+    room.on, room.who, room.name = True, "all", "Movie night"
+    seen = a.cmd("live.state")["r"]
+    assert seen["on"] and seen["name"] == "Movie night" and not seen["here"] and seen["people"] == []
+    assert a.cmd("live.join")["err"] == "ended"                    # in, but this test's room has no video running
+    assert a.cmd("live.chat", text="hi")["ok"] and room.messages == 1
+    room.who, room.allowed = "chosen", {"some-phone"}              # a room for chosen ones: not this browser
+    assert a.cmd("live.state")["r"] == {"on": False} and a.cmd("live.chat", text="hi")["err"] == "not_found"
+    room.allowed = {a.device}
+    assert a.cmd("live.state")["r"]["on"]
+    room.on = False
     [m] = book.members()
     assert (m["id"], m["name"], m["browser"], m["os"], m["block"]) == (a.device, "Ploy", "Safari", "iPad", False)
     assert "token" not in m and gate.online() == {a.device} and gate.links() == {a.device: "relay"}

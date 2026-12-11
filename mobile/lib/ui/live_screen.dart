@@ -279,6 +279,8 @@ class _LiveScreenState extends State<LiveScreen> with TickerProviderStateMixin {
     final videoH = math.max(w * 9 / 16, 220.0);
     final people = [for (final p in (room['people'] as List? ?? const [])) if (p is Map) p];
     final subsHere = room['subs'] == true;
+    // a picture subtitle (PGS, VobSub): the PC draws it into the room's picture; the button stays, to say so
+    final burned = room['burned'] == true;
     return Stack(children: [
       Positioned.fill(child: Container(color: t.bg.withValues(alpha: .35))),
       // the picture, and the room's subtitle drawn here in this phone's own style
@@ -358,8 +360,8 @@ class _LiveScreenState extends State<LiveScreen> with TickerProviderStateMixin {
             ]),
           ),
           const Spacer(),
-          if (subsHere) ...[
-            _Round(icon: 'cc', label: 'Subtitles', on: deck.liveSubs, onTap: () => _subsSheet(context)),
+          if (subsHere || burned) ...[
+            _Round(icon: 'cc', label: 'Subtitles', on: burned || deck.liveSubs, onTap: () => burned ? _burnedSheet(context) : _subsSheet(context)),
             const SizedBox(width: 8),
           ],
           _Round(icon: deck.liveMuted ? 'mute' : 'volume', label: deck.liveMuted ? 'Sound on' : 'Sound off', on: !deck.liveMuted, onTap: _mute),
@@ -434,6 +436,22 @@ class _LiveScreenState extends State<LiveScreen> with TickerProviderStateMixin {
       ),
     ]);
   }
+
+  Future<void> _burnedSheet(BuildContext context) => showDeckSheet<void>(
+        context,
+        (ctx) {
+          final t = Tok.of(ctx);
+          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text('Subtitles', style: sora(20, color: t.text)),
+            const SizedBox(height: 4),
+            Text(
+                "This video's subtitle is a picture, not text, so the PC draws it into the room's picture. "
+                'Its look and size are the same for everyone and can\'t be changed or hidden on this phone. '
+                'With a text subtitle, each phone draws it in its own style.',
+                style: tx(13, color: t.dim, height: 1.4)),
+          ]);
+        },
+      );
 
   Future<void> _subsSheet(BuildContext context) => showDeckSheet<void>(
         context,

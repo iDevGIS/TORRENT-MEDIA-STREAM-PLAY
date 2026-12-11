@@ -4,6 +4,7 @@
 // The connection is core/deck.js; this file only draws. Text from the PC goes in as text (art.js h()), never as HTML.
 import { h, ico, look, poster } from './art.js';
 import { Deck, KEY_TRIES, KEY_WAIT } from './core/deck.js';
+import { LiveSeat } from './core/live.js';
 import { cleanKey } from './core/tmsp.js';
 import { t, setLang } from './i18n.js';
 import { Player } from './player.js';
@@ -54,7 +55,9 @@ if (local) {
 }
 
 const ui = {
-  view: 'library',          // library | player  (when online)
+  view: 'library',          // library | player | live  (when online)
+  room: null,               // the PC's live room as this browser sees it (null: none, or not for this browser)
+  chat: [], liveHere: false, liveSub: '',
   sheet: '',                // '' | me | quality
   videos: null,             // the library (null: not fetched yet)
   search: null,             // null: closed; else the text
@@ -346,6 +349,7 @@ function library() {
   if (all === null || !all.length || ui.search !== null) {
     el.classList.add('plain');
     el.append(topbar());
+    if (ui.search === null) el.append(liveCard() || '');
     if (all === null) el.append(h('div.empty', t('Reading the library…')));
     else if (!all.length) el.append(h('div.empty', h('b', t('Nothing here yet')), t('The owner of this PC has not added a video yet.')));
     else el.append(h('div#shelves', shelves(), h('div', { style: 'height:40px' })));
@@ -367,6 +371,7 @@ function library() {
       h('div.hero-go',
         h('button.btn-main.tap', { type: 'button', onclick: () => openPlayer(top, true) }, ico('play', 15, { fill: true }), resume ? t('Resume') : t('Play')),
         h('button.btn-round.tap.glass', { type: 'button', 'aria-label': t('Details'), onclick: () => openPlayer(top, false) }, ico('info', 18, { stroke: 2 }))))),
+    liveCard() || '',
     h('div#shelves', shelves(), h('div', { style: 'height:40px' })));
   return el;
 }
@@ -402,7 +407,7 @@ function closePlayer(fromHistory) {
   draw(true);
   refresh();
 }
-addEventListener('popstate', () => closePlayer(true));
+addEventListener('popstate', () => { closePlayer(true); closeLive(true); });
 
 function nextUp() {
   const o = ui.open;
@@ -479,6 +484,7 @@ function drawStage() {
   drawTime();
   if (ui.sheet === 'quality') drawSheet();
   wakeStage();
+  mediaNow();
 }
 
 function startDefault() {
@@ -646,6 +652,243 @@ function qualitySheet() {
   return body;
 }
 
+// ---- the system's media controls (Media Session): the keyboard's media keys, Windows' media panel, a phone's lock
+// screen and headset buttons show what plays, with its cover, and can pause, seek and step through episodes ----
+const ms = navigator.mediaSession || null;
+let msKey = '';
+function stepEpisode(d) {
+  const o = ui.open;
+  if (!o || !o.list || !o.list.length) return;
+  const to = o.list[o.list.findIndex((e) => e.index === player.episode) + d];
+  if (!to || to.index === player.episode) return;
+  player.start(o.row, to.index, { position: 0 });
+  drawList();
+}
+if (ms) {
+  const on = (action, fn) => { try { ms.setActionHandler(action, fn); } catch (e) { /* this browser has no such button */ } };
+  const vod = (fn) => (d) => { if (ui.view === 'player' && player.phase === 'ready') fn(d || {}); };
+  on('play', vod(() => { if (media.paused) player.toggle(); }));
+  on('pause', vod(() => { if (!media.paused) player.toggle(); }));
+  on('seekbackward', vod((d) => player.seek(media.currentTime - (d.seekOffset || 10))));
+  on('seekforward', vod((d) => player.seek(media.currentTime + (d.seekOffset || 10))));
+  on('seekto', vod((d) => { if (typeof d.seekTime === 'number') player.seek(d.seekTime); }));
+  on('previoustrack', vod(() => stepEpisode(-1)));
+  on('nexttrack', vod(() => stepEpisode(1)));
+}
+function mediaNow() {
+  if (!ms || typeof MediaMetadata === 'undefined') return;
+  let meta = null, art = null, key = '';
+  const vod = ui.view === 'player' && ui.open && player.phase !== 'idle' && player.phase !== 'error';
+  if (vod) {
+    const row = ui.open.row, ep = episodeOf(player.episode);
+    const id = ep && (row.music || ep.art) ? row.id + ':' + ep.index : row.id;
+    meta = ep ? { title: ep.title || ep.name || row.title, artist: row.music ? ep.artist || '' : row.title, album: row.music ? row.title : '' }
+      : { title: row.title, artist: deck.pc.name || '', album: '' };
+    art = cover(id, id === row.id ? row.cover : ep.art);
+    key = id + '|' + meta.title;
+  } else if (ui.view === 'live' && ui.room) {
+    meta = { title: ui.room.title || ui.room.name || 'Live', artist: 'LIVE · ' + (deck.pc.name || 'PC'), album: '' };
+    key = 'live|' + meta.title;
+  }
+  if (key !== msKey) {
+    msKey = key;
+    ms.metadata = meta ? new MediaMetadata(meta) : null;
+    if (meta && art) Promise.resolve(art).then((url) => { if (url && msKey === key) ms.metadata = new MediaMetadata({ ...meta, artwork: [{ src: url, sizes: '512x512' }] }); });
+  }
+  ms.playbackState = !meta ? 'none' : vod && media.paused ? 'paused' : 'playing';
+  if (vod && player.phase === 'ready' && ms.setPositionState && isFinite(media.duration) && media.duration > 0) {
+    try { ms.setPositionState({ duration: media.duration, position: Math.min(Math.max(0, media.currentTime), media.duration), playbackRate: media.playbackRate || 1 }); } catch (e) { /* not ready */ }
+  }
+}
+
+// ---- the live room (core/live.js): the PC's player leads, this browser takes a seat and watches along ----
+const FACE_COLORS = ['#A78BFA', '#7FC8F8', '#8CF0A6', '#F5A98A', '#F2788C', '#FFD27A', '#5EEAD4', '#F0ABFC'];   // = the phone's kFaceColors
+if (!(prefs.color >= 0 && prefs.color < FACE_COLORS.length)) setPref('color', Math.floor(Math.random() * FACE_COLORS.length));
+const profile = () => ({ name: me().slice(0, 24) || browser().name, face: '', color: prefs.color });
+const liveMedia = h('video', { playsinline: true, 'webkit-playsinline': true, autoplay: true, disablepictureinpicture: true });
+const seat = new LiveSeat(deck, liveMedia, () => { if (ui.view === 'live') drawLive(); });
+const LIVE_ERRORS = () => ({
+  full: t('Every seat is taken. Try again when someone leaves.'),
+  ended: t('The room is between videos. Try again in a moment.'),
+  not_found: t('The room has closed.'),
+  lost: t('The line to the room dropped.'),
+  failed: t("Couldn't get into the room."),
+});
+
+function faceOf(p, size) {
+  const el = h('span.lface', { style: `background:${FACE_COLORS[p.color % FACE_COLORS.length] || FACE_COLORS[0]};width:${size}px;height:${size}px;font-size:${Math.round(size * 0.46)}px` },
+    p.host ? look(deck.pc.look, size, Math.round(size / 2)) : (p.face || (p.name || p.who || '?')[0].toUpperCase()));
+  return el;
+}
+
+function liveCard() {
+  const r = ui.room;
+  if (!r) return null;
+  const n = r.watching;
+  return h('button.live-card.tap', { type: 'button', onclick: openLive },
+    h('span.live-tag', h('i'), 'LIVE'),
+    h('span.grow', h('b.clip.sora', r.title || r.name || t('Live room')),
+      h('small.clip', t('{pc} is live', { pc: deck.pc.name || 'PC' }) + ' · ' + (n === 1 ? t('1 watching') : t('{n} watching', { n })))),
+    h('span.live-join', r.full && !r.here ? t('Full') : t('Join')));
+}
+
+function setRoom(room) {
+  ui.room = room && room.on === true ? room : null;
+  if (ui.view === 'live') {
+    if (!ui.room) { closeLive(false, false); return toast(t('The live has ended')); }
+    if (ui.room.here) ui.liveHere = true;
+    else if (ui.liveHere && seat.phase === 'live') { closeLive(false, false); return toast(t('You were moved out of the room')); }
+    drawLive();
+  } else if (ui.view === 'library') draw();
+}
+
+/** News from the room; false = not the room's. */
+function liveEvent(e) {
+  if (e.e === 'live') { setRoom(e); return true; }
+  if (e.e === 'liveSub') { ui.liveSub = typeof e.text === 'string' ? e.text : ''; drawLiveSub(); return true; }
+  if (e.e === 'liveChat') {
+    if (ui.view === 'live' && typeof e.text === 'string') { ui.chat.push(e); ui.chat.splice(0, ui.chat.length - 80); addChat(e); }
+    return true;
+  }
+  if (e.e === 'liveHeart') { if (ui.view === 'live') floatHeart(e); return true; }
+  return false;
+}
+
+function openLive() {
+  if (!ui.room) return;
+  if (ui.room.full && !ui.room.here) return toast(LIVE_ERRORS().full);
+  player.stop();
+  ui.view = 'live'; ui.open = null; ui.sheet = ''; ui.chat = []; ui.liveHere = false; ui.liveSub = ui.room.sub || '';
+  history.pushState({ v: 'live' }, '');
+  draw(true);
+  seat.join(profile());
+}
+
+function closeLive(fromHistory, tellPc = true) {
+  if (ui.view !== 'live') return;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  seat.leave(tellPc);
+  ui.view = 'library'; ui.chat = []; ui.liveHere = false;
+  if (!fromHistory && history.state && history.state.v === 'live') history.back();
+  draw(true);
+  refresh();
+}
+
+function sayLive(input) {
+  const text = input.value.trim().slice(0, 200);
+  if (!text) return;
+  input.value = '';
+  deck.cmd('live.chat', { text }).then((a) => { if (!a.ok) toast(a.err === 'off' ? t('The host turned the chat off') : t("Couldn't send that")); });
+}
+
+function addChat(m) {
+  const list = root.querySelector('.live-chat');
+  if (!list) return;
+  const near = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
+  const empty = list.querySelector('.empty');
+  if (empty) empty.remove();
+  list.append(h('div.msg' + (m.mine ? '.mine' : ''), faceOf(m, 30),
+    h('span.grow', h('b', m.host ? (deck.pc.name || t('Host')) : (m.who || ''), m.host ? h('i', t('Host')) : null), h('span', m.text))));
+  while (list.children.length > 80) list.firstChild.remove();
+  if (near || m.mine) list.scrollTop = list.scrollHeight;
+}
+
+function floatHeart(e) {
+  const box = root.querySelector('.live-hearts');
+  if (!box || box.children.length > 24) return;
+  const el = ico('heart', 22 + Math.round(Math.random() * 10), { fill: true });
+  el.style.color = e.host ? '#FF6B88' : FACE_COLORS[e.color % FACE_COLORS.length] || FACE_COLORS[0];
+  el.style.right = (6 + Math.random() * 34) + 'px';
+  el.style.setProperty('--sway', (Math.random() * 40 - 20) + 'px');
+  box.append(el);
+  setTimeout(() => el.remove(), 2600);
+}
+
+function drawLiveSub() {
+  const el = root.querySelector('.live-sub');
+  if (!el) return;
+  const on = ui.room && ui.room.subs && prefs.liveSubs !== false && ui.liveSub;
+  el.hidden = !on;
+  el.textContent = on ? ui.liveSub : '';
+}
+
+function drawLive() {
+  const stage = root.querySelector('.live-stage'), r = ui.room;
+  if (!stage || !r) return;
+  const parts = [];
+  if (seat.phase === 'error') {
+    parts.push(h('div.stage-note.err', LIVE_ERRORS()[seat.err] || LIVE_ERRORS().failed,
+      h('button.tap', { type: 'button', onclick: (e) => { e.stopPropagation(); ui.liveHere = false; seat.join(profile()); } }, t('Try again'))));
+  } else if (seat.phase !== 'live') {
+    parts.push(h('div.busy'), h('div.stage-note', t('Taking a seat…')));
+  } else if (seat.quiet) {
+    parts.push(h('button.sound-on.tap', { type: 'button', onclick: (e) => { e.stopPropagation(); seat.unquiet(); } }, ico('sound', 18, { stroke: 2 }), t('Tap for sound')));
+  } else if (r.ended) {
+    parts.push(h('div.stage-note.mid-note', t('This video is over. The host picks what is next.')));
+  } else if (r.paused) {
+    parts.push(h('div.stage-note.mid-note', ico('pause', 22, { fill: true }), t('The host paused')));
+  }
+  stage.querySelector('.mid').replaceChildren(...parts);
+  const n = r.watching;
+  stage.querySelector('.live-count').lastChild.textContent = String(n);
+  const mute = stage.querySelector('.live-mute');
+  mute.replaceChildren(ico(seat.muted ? 'mute' : 'sound', 18, { stroke: 2 }));
+  mute.setAttribute('aria-label', seat.muted ? t('Sound on') : t('Sound off'));
+  mute.setAttribute('aria-pressed', String(seat.muted));
+  const cc = stage.querySelector('.live-cc');
+  cc.hidden = !(r.subs || r.burned);
+  cc.setAttribute('aria-pressed', String(r.burned || prefs.liveSubs !== false));
+  root.querySelector('.live-title').textContent = r.title || r.name || t('Live room');
+  root.querySelector('.live-by').textContent = t('{pc} is live', { pc: deck.pc.name || 'PC' }) + ' · ' + (n === 1 ? t('1 watching') : t('{n} watching', { n }));
+  root.querySelector('.live-people').replaceChildren(...(r.people || []).map((p) =>
+    h('span.person', faceOf(p, 34), h('small.clip', p.you ? t('You') : p.name || ''))));
+  const say = root.querySelector('.live-say');
+  say.querySelector('input').disabled = !r.chat;
+  say.querySelector('input').placeholder = r.chat ? t('Say something…') : t('The host turned the chat off');
+  say.querySelector('.send').disabled = !r.chat;
+  say.querySelector('.heart').hidden = !r.hearts;
+  drawLiveSub();
+  document.title = (r.title || t('Live room')) + ' · LIVE · TMSP Link';
+  mediaNow();
+}
+
+function liveScreen() {
+  const full = () => {
+    const stage = root.querySelector('.live-stage');
+    if (document.fullscreenElement) return void document.exitFullscreen();
+    if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+    else if (liveMedia.webkitEnterFullscreen) liveMedia.webkitEnterFullscreen();
+  };
+  const stage = h('div.stage.live-stage', liveMedia, h('div.shade'),
+    h('div.live-sub', { hidden: true }), h('div.live-hearts', { 'aria-hidden': 'true' }),
+    h('div.ui',
+      h('div.stage-top',
+        h('button.round.tap.glass', { type: 'button', 'aria-label': t('Leave the room'), onclick: () => closeLive() }, ico('back', 17, { stroke: 2.3 })),
+        h('span.live-tag', h('i'), 'LIVE'),
+        h('span.q-chip.glass.live-count', ico('eye', 14, { stroke: 2 }), h('span', '0')),
+        h('span.grow'),
+        h('button.round.tap.glass.live-cc', { type: 'button', hidden: true, 'aria-label': t('Subtitles'), onclick: () => {
+          if (ui.room && ui.room.burned) return toast(t("This subtitle is part of the room's picture: it can't be hidden or restyled here."));
+          setPref('liveSubs', prefs.liveSubs === false); drawLive();
+        } }, ico('cc', 18, { stroke: 2 })),
+        h('button.round.tap.glass.live-mute', { type: 'button', onclick: () => seat.mute(!seat.muted) }),
+        h('button.round.tap.glass', { type: 'button', 'aria-label': t('Full screen'), onclick: full }, ico('full', 17))),
+      h('div.mid')));
+  const input = h('input', { type: 'text', maxlength: 200, enterkeyhint: 'send', autocomplete: 'off', 'aria-label': t('Say something…'),
+    onkeydown: (e) => { if (e.key === 'Enter') sayLive(input); } });
+  const el = h('div.screen.player.live',
+    h('div.player-main', stage,
+      h('div.live-head', h('b.live-title.sora.clip', ''), h('small.live-by', '')),
+      h('div.live-people')),
+    h('div.live-side',
+      h('div.live-chat', { role: 'log', 'aria-label': t('Chat') }, h('div.empty', t('Say hi: everyone in the room sees it.'))),
+      h('div.live-say',
+        input,
+        h('button.send.tap', { type: 'button', 'aria-label': t('Send'), onclick: () => sayLive(input) }, ico('send', 18, { stroke: 2 })),
+        h('button.heart.tap', { type: 'button', 'aria-label': t('Send a heart'), onclick: () => deck.cmd('live.heart') }, ico('heart', 20, { fill: true })))));
+  return el;
+}
+
 function meSheet() {
   const b = browser(), close = () => { ui.sheet = ''; ui.renaming = false; ui.leaveArmed = false; drawSheet(); };
   const name = me() || t('No name yet');
@@ -695,8 +938,9 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.sheet) { ui.sh
 // ---- drawing ----
 function draw(force) {
   const online = deck.status === 'online';
-  const what = !online ? 'gate:' + deck.status + deck.why : ui.view === 'player' && ui.open ? 'player:' + ui.open.row.id
-    : 'lib:' + JSON.stringify([ui.videos, ui.search !== null, deck.via, !!deck.tunnel]);
+  const r = ui.room;
+  const what = !online ? 'gate:' + deck.status + deck.why : ui.view === 'player' && ui.open ? 'player:' + ui.open.row.id : ui.view === 'live' && r ? 'live'
+    : 'lib:' + JSON.stringify([ui.videos, ui.search !== null, deck.via, !!deck.tunnel, r && [r.title, r.name, r.watching, r.full, r.here]]);
   if (!force && what === ui.drawn) return;
   ui.drawn = what;
   if (!ui.sheet) root.dataset.sheet = '';
@@ -705,40 +949,53 @@ function draw(force) {
   let screen;
   if (!online) screen = gate();
   else if (ui.view === 'player' && ui.open) screen = playerScreen();
+  else if (ui.view === 'live' && r) screen = liveScreen();
   else screen = library();
   const focused = document.activeElement && document.activeElement.matches('.gate input') ? [...root.querySelectorAll('.gate input')].indexOf(document.activeElement) : -1;
   root.replaceChildren(aurora(), screen);
   if (screen.classList.contains('lib')) screen.scrollTop = scroll;
   if (focused >= 0) { const again = root.querySelectorAll('.gate input')[focused]; if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } }
-  if (screen.classList.contains('player')) { drawStage(); drawList(); }
+  if (screen.classList.contains('live')) { for (const m of ui.chat) addChat(m); drawLive(); }
+  else if (screen.classList.contains('player')) { drawStage(); drawList(); }
   drawSheet();
+  mediaNow();
+  if (screen.classList.contains('live')) return;
   document.title = online && ui.open ? ui.open.row.title + ' · TMSP Link' : (deck.pc.name ? deck.pc.name + ' · TMSP Link' : 'TMSP Link');
 }
 
-deck.on((what) => {
+deck.on((what, data) => {
   if (what === 'status') {
-    if (deck.status === 'online') refresh();
-    else if (deck.status !== 'connecting') { if (ui.view === 'player' && deck.status !== 'offline') { player.stop(); ui.view = 'library'; ui.open = null; } }
+    if (deck.status === 'online') { setRoom(deck.state.live); refresh(); }
+    else if (deck.status !== 'connecting') {
+      if (ui.view === 'player' && deck.status !== 'offline') { player.stop(); ui.view = 'library'; ui.open = null; }
+      if (ui.view === 'live') { seat.leave(false); ui.view = 'library'; }
+      ui.room = null;
+    }
+    // in the room the picture has its own line: it goes on while the line for words comes back
+    if (deck.status === 'connecting' && ui.view === 'live') return;
     // a short drop while watching: stay on the player, it goes on when the line is back
     if (deck.status === 'connecting' && ui.view === 'player') return;
     if (deck.status === 'offline' && ui.view === 'player' && deck.member) return;
     draw();
   } else if (what === 'straight') {
-    if (ui.view === 'library') draw(); else player.resume();
+    if (ui.view === 'library') draw(); else if (ui.view === 'player') player.resume();
   } else if (what === 'ping') {
     const line = root.querySelector('#line');
     if (line) line.textContent = (deck.via === 'p2p' ? t('Straight to the PC') : t('Through the relay')) + (deck.ms ? ` · ${deck.ms} ms` : '');
   } else if (what === 'lost') {
     if (ui.view === 'player') { player.gen++; player._set('opening', { note: 'reach' }); }
-  } else if (what === 'state' || what === 'event') {
+  } else if (what === 'state') {
+    setRoom(data && data.live);
     refresh();
+  } else if (what === 'event') {
+    if (!liveEvent(data || {})) refresh();
   }
 });
 
 setInterval(() => { if (!document.hidden && deck.status === 'online' && ui.view === 'library' && !ui.sheet) refresh(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { deck.wake(); refresh(); } });
 addEventListener('online', () => deck.wake());
-addEventListener('pagehide', () => { if (ui.view === 'player') player.stop(); });
+addEventListener('pagehide', () => { if (ui.view === 'player') player.stop(); if (ui.view === 'live') seat.leave(); });
 
 draw(true);
 deck.start();

@@ -148,6 +148,9 @@ one-time address. It cannot be reached from other computers.
   also pick a photo from its gallery: it is shrunk on the phone to a small picture (at most 6 KB), sent to the PC only
   while the phone is in a room, shown to the phones in that room, and dropped when the room ends. A text
   subtitle goes to the phones in the room as text, line by line, over the same encrypted connections.
+  **Link members** (browsers, below) you allowed can join the same room: a browser gets the same picture, sound,
+  chat, hearts and subtitle text the same way (WebRTC straight to the PC, or through the TURN server when it must),
+  and shows in the room under the name typed on the web page. A browser sends no photo, camera or microphone.
 - Otherwise nothing goes through our servers or anyone else's: the phone and the PC talk directly on your network.
 
 **Link (watching in a browser)** (off until you turn **Link** on; nothing of it runs before that):
