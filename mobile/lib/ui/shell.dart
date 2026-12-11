@@ -1,6 +1,6 @@
 // The app once paired: Library, Remote (only for a phone the PC made a Remote) and Settings, under the design's
-// floating tab bar (the picked tab is a gradient pill with its name; the others are icons). Live is not built yet,
-// so it has no tab.
+// floating tab bar (the picked tab is a gradient pill with its name; the others are icons). Live shows only while
+// the PC has a live room open; the bar hides while you are in the room (its chat bar takes the bottom).
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../deck/deck.dart';
 import 'kit.dart';
 import 'library_screen.dart';
+import 'live_screen.dart';
 import 'remote_screen.dart';
 import 'settings_screen.dart';
 
@@ -23,6 +24,7 @@ class _ShellState extends State<Shell> {
   String tab = 'library';
   StreamSubscription<String>? _notes;
   DeckStatus _was = DeckStatus.starting;
+  bool _wasLive = false, inRoom = false;
 
   Deck get deck => widget.deck;
 
@@ -30,6 +32,7 @@ class _ShellState extends State<Shell> {
   void initState() {
     super.initState();
     _was = deck.status;
+    _wasLive = deck.liveOn;
     _notes = deck.notices.listen((n) {
       if (!mounted) return;
       if (n == 'role:remote') toast(context, 'The PC made this phone a Remote', icon: 'remote', grad: kGrad);
@@ -44,6 +47,12 @@ class _ShellState extends State<Shell> {
     if (deck.status == DeckStatus.online && _was == DeckStatus.offline) toast(context, 'Back in touch with ${deck.pcName}');
     _was = deck.status;
     if (tab == 'remote' && !deck.isRemote) tab = 'library';
+    if (deck.liveOn && !_wasLive) toast(context, '${deck.pcName} is live', icon: 'live', grad: kGrad);
+    if (!deck.liveOn && tab == 'live') {
+      tab = 'library';
+      inRoom = false;
+    }
+    _wasLive = deck.liveOn;
     setState(() {});
   }
 
@@ -58,6 +67,7 @@ class _ShellState extends State<Shell> {
   Widget build(BuildContext context) {
     final tabs = [
       ('library', 'home', 'Library'),
+      if (deck.liveOn) ('live', 'live', 'Live'),
       if (deck.isRemote) ('remote', 'remote', 'Remote'),
       ('settings', 'gear', 'Settings'),
     ];
@@ -67,10 +77,17 @@ class _ShellState extends State<Shell> {
         Positioned.fill(
           child: IndexedStack(index: tabs.indexWhere((x) => x.$1 == tab).clamp(0, tabs.length - 1), children: [
             LibraryScreen(deck: deck),
+            if (deck.liveOn)
+              LiveScreen(
+                deck: deck,
+                onRoom: (v) => setState(() => inRoom = v),
+                onLeave: () => setState(() => tab = 'library'),
+              ),
             if (deck.isRemote) RemoteScreen(deck: deck),
             SettingsScreen(deck: deck),
           ]),
         ),
+        if (!(tab == 'live' && inRoom))
         Positioned(
           left: 20,
           right: 20,

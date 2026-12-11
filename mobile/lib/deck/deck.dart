@@ -82,6 +82,10 @@ class Deck extends ChangeNotifier {
   List<SubPreset> subPresets = const [];
 
   bool get isRemote => state['role'] == 'remote';
+
+  /// The PC's live room as this phone sees it ({} or on: false = none): from the state frame, then its live events.
+  Map<String, dynamic> get live => state['live'] is Map ? Map<String, dynamic>.from(state['live'] as Map) : const {};
+  bool get liveOn => live['on'] == true;
   String get pcName => (state['name'] as String?) ?? pc?.name ?? '';
 
   /// The PC's picture and colour, set on the PC like a channel's logo ("" = a PC from before: the app's logo).
@@ -495,7 +499,12 @@ class Deck extends ChangeNotifier {
       notifyListeners();
     });
     s.events.listen((e) {
-      if (identical(session, s)) _events.add(e);
+      if (!identical(session, s)) return;
+      if (e['e'] == 'live') {
+        state = {...state, 'live': {for (final x in e.entries) if (x.key != 't' && x.key != 'e') x.key: x.value}};
+        notifyListeners();
+      }
+      _events.add(e);
     });
     s.done.then((_) {
       if (identical(session, s)) {

@@ -157,6 +157,10 @@ TextStyle mono(double size, {double w = 500, Color? color}) => tx(size, w: w, co
 
 // -- icons (24×24 stroke paths, the canvas's const I) ---------------------------------------------------------------
 const Map<String, String> kIcons = {
+  // Live room (06a): the design's paths
+  'heart': 'M12 20.5s-8-4.6-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 6-8 10.6-8 10.6z',
+  'send': 'M4 12l16-8-6 16-2.5-6.5z',
+  'live': 'M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14M12 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z',
   'play': 'M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z',
   'pause': 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',
   'close': 'M6 6l12 12M18 6L6 18',
@@ -218,7 +222,7 @@ const Map<String, String> kIcons = {
   'camera': 'M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
   'keys': 'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10',
 };
-const _filled = {'play', 'pause'};
+const _filled = {'play', 'pause', 'heart'};
 
 /// A stroke icon from the design (play and pause are filled).
 class Ico extends StatelessWidget {
