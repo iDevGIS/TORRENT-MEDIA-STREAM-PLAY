@@ -12,6 +12,7 @@ Item {
     signal keep()                            // Keep going: the host stays on air (and in the player)
     property bool asking: false              // End live asks first
     property bool leaving: false             // asked because the host left the player
+    property bool emojiOpen: false
     property var ended: null                 // the room's numbers once it ended
 
     readonly property var room: deck.live
@@ -79,21 +80,26 @@ Item {
                     Layout.fillWidth: true
                     implicitHeight: 46
                     radius: 12
-                    color: who ? Qt.alpha(Theme.tones[index % 4], 0.85) : "transparent"
-                    border.width: 1; border.color: who ? "transparent" : Theme.line
+                    readonly property color ink: who ? Theme.faceColors[(who.color || 0) % 8] : Theme.dim
+                    color: who ? Qt.alpha(ink, 0.16) : "transparent"
+                    border.width: 1; border.color: who ? Qt.alpha(ink, 0.5) : Theme.line
                     RowLayout {
                         anchors { fill: parent; leftMargin: 10; rightMargin: 8 }
                         spacing: 10
+                        LiveFace {
+                            visible: !!seat.who
+                            size: 30; name: seat.who ? seat.who.name : ""; emoji: seat.who ? seat.who.face || "" : ""
+                            tone: seat.who ? seat.who.color || 0 : 0
+                        }
                         Rectangle {
-                            implicitWidth: 28; implicitHeight: 28; radius: 14
-                            color: seat.who ? Qt.rgba(1, 1, 1, 0.35) : Theme.card
-                            Text { visible: !!seat.who; anchors.centerIn: parent; text: seat.who ? seat.who.name.charAt(0).toUpperCase() : ""; font.family: Theme.font; font.pixelSize: 13; font.weight: Font.Bold; color: Theme.inks[seat.index % 4] }
-                            Icon { visible: !seat.who; anchors.centerIn: parent; name: "phone"; size: 14; color: Theme.dim }
+                            visible: !seat.who
+                            implicitWidth: 30; implicitHeight: 30; radius: 15; color: Theme.card
+                            Icon { anchors.centerIn: parent; name: "phone"; size: 14; color: Theme.dim }
                         }
                         Column {
                             Layout.fillWidth: true
-                            Text { width: parent.width; elide: Text.ElideRight; text: seat.who ? seat.who.name : qsTr("Free seat"); font.family: Theme.font; font.pixelSize: 13; font.weight: Font.Bold; color: seat.who ? Theme.inks[seat.index % 4] : Theme.dim }
-                            Text { visible: !!seat.who; text: seat.who && seat.who.up ? qsTr("Watching") : qsTr("Connecting…"); font.family: Theme.font; font.pixelSize: 11; color: Theme.inks[seat.index % 4]; opacity: 0.8 }
+                            Text { width: parent.width; elide: Text.ElideRight; text: seat.who ? seat.who.name : qsTr("Free seat"); font.family: Theme.font; font.pixelSize: 13; font.weight: Font.Bold; color: seat.who ? Theme.text : Theme.dim }
+                            Text { visible: !!seat.who; text: seat.who && seat.who.up ? qsTr("Watching") : qsTr("Connecting…"); font.family: Theme.font; font.pixelSize: 11; color: Theme.dim }
                         }
                         AbstractButton {
                             id: outBtn
@@ -133,12 +139,40 @@ Item {
             spacing: 10
             model: room.chat || []
             onCountChanged: positionViewAtEnd()
-            delegate: Column {
+            delegate: Item {
+                id: msg
                 required property var modelData
+                readonly property bool mine: !!modelData.host
                 width: chatList.width
-                spacing: 2
-                Text { text: modelData.host ? qsTr("You") : modelData.who; font.family: Theme.font; font.pixelSize: 12; font.weight: Font.Bold; color: modelData.host ? Theme.accent : Theme.text }
-                Text { width: parent.width; wrapMode: Text.Wrap; text: modelData.text; font.family: Theme.font; font.pixelSize: 13; color: Theme.text }
+                height: Math.max(face.height, bubbleBox.height)
+                LiveFace {
+                    id: face
+                    visible: !msg.mine
+                    size: 28; name: msg.modelData.who || ""; emoji: msg.modelData.face || ""; tone: msg.modelData.color || 0
+                }
+                Rectangle {
+                    id: bubbleBox
+                    // the host's own words on the right, in the accent; the phones' on the left beside their face
+                    x: msg.mine ? msg.width - width : face.width + 8
+                    width: Math.min(msg.width - face.width - 30, inner.implicitWidth + 22)
+                    height: inner.implicitHeight + 14
+                    radius: 14
+                    color: msg.mine ? Theme.accent : Theme.card
+                    border.width: msg.mine ? 0 : 1; border.color: Theme.line
+                    Column {
+                        id: inner
+                        x: 11; y: 7
+                        width: parent.width - 22
+                        Text { visible: !msg.mine; text: msg.modelData.who || ""; font.family: Theme.font; font.pixelSize: 11; font.weight: Font.Bold; color: face.ink }
+                        Text {
+                            width: Math.min(implicitWidth, msg.width - face.width - 52)
+                            wrapMode: Text.Wrap
+                            text: msg.modelData.text
+                            font.family: Theme.font; font.pixelSize: 13
+                            color: msg.mine ? "white" : Theme.text
+                        }
+                    }
+                }
             }
             Text {
                 anchors.centerIn: parent
@@ -148,10 +182,25 @@ Item {
             }
         }
         Item { visible: !room.on; Layout.fillHeight: true }
+        EmojiStrip {
+            visible: !!room.on && !!room.chatOn && panel.emojiOpen
+            dark: false
+            Layout.alignment: Qt.AlignLeft
+            onPicked: (e) => { say.insert(say.cursorPosition, e); say.forceActiveFocus() }
+        }
         RowLayout {
             visible: !!room.on && !!room.chatOn
             Layout.fillWidth: true
             spacing: 8
+            AbstractButton {
+                id: emojiBtn
+                implicitWidth: 38; implicitHeight: 38
+                Accessible.name: qsTr("Emoji")
+                onClicked: panel.emojiOpen = !panel.emojiOpen
+                HoverHandler { cursorShape: Qt.PointingHandCursor }
+                background: Rectangle { radius: 19; color: panel.emojiOpen || emojiBtn.hovered ? Theme.hover : "transparent"; border.width: 1; border.color: Theme.line }
+                contentItem: Text { text: "😊"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font.family: "Segoe UI Emoji"; font.pixelSize: 18 }
+            }
             TextField {
                 id: say
                 objectName: "livePanelSay"
@@ -162,7 +211,7 @@ Item {
                 font.family: Theme.font; font.pixelSize: 13
                 color: Theme.text
                 leftPadding: 12
-                background: Rectangle { radius: 10; color: Theme.card; border.width: 1; border.color: say.activeFocus ? Theme.accent : Theme.line }
+                background: Rectangle { radius: 19; color: Theme.card; border.width: 1; border.color: say.activeFocus ? Theme.accent : Theme.line }
                 onAccepted: { deck.liveSay(text); text = "" }
             }
             AppButton {

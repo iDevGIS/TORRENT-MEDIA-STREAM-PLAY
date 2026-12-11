@@ -61,8 +61,12 @@ Item {
         const ts = video.tracks || []
         const a = ts.find((t) => t.type === "audio" && t.selected)
         const s = ts.find((t) => t.type === "sub" && t.selected)
+        // a picture subtitle (PGS, VobSub) is burned into the room's picture; a text one goes to each phone as text
+        const image = !!s && (["hdmv_pgs_subtitle", "dvd_subtitle", "dvb_subtitle", "xsub"].indexOf(s.codec) >= 0
+                              || /\.(sup|idx|sub)$/i.test(s.file || ""))
         deck.liveTracks({ aid: a ? a.id : 0, sid: s && !s.external ? s.id : 0, file: s && s.external ? s.file : "",
-                          subs: ts.filter((t) => t.type === "sub" && !t.external).length, style: video.subStyle })
+                          subs: ts.filter((t) => t.type === "sub" && !t.external).length, image: image,
+                          style: video.subStyle })
     }
     onLiveHereChanged: if (liveHere) Qt.callLater(liveTracks)
     Timer { interval: 1000; repeat: true; running: player.liveHere; onTriggered: player.liveFollow() }

@@ -29,7 +29,8 @@ Item {
         }
         if (!primed) { primed = true; return }    // what was said before this overlay: not news
         for (const m of fresh) {
-            msgs.append({ who: m.host ? qsTr("You") : m.who, text: m.text, host: !!m.host, born: Date.now() })
+            msgs.append({ who: m.host ? qsTr("You") : m.who, text: m.text, host: !!m.host, face: m.face || "",
+                          tone: m.color || 0, born: Date.now() })
             if (msgs.count > max) msgs.remove(0)
         }
     }
@@ -62,24 +63,40 @@ Item {
                 required property string who
                 required property string text
                 required property bool host
+                required property string face
+                required property int tone
                 required property double born
                 readonly property real age: ov.now - born
-                width: Math.min(chatCol.width, line.implicitWidth + 24)
-                height: line.implicitHeight + 12
-                radius: 15
-                color: Qt.rgba(0, 0, 0, 0.42)
+                width: Math.min(chatCol.width, row.implicitWidth + 16)
+                height: Math.max(40, body.implicitHeight + 12)
+                radius: 20
+                color: host ? Qt.rgba(0.36, 0.3, 0.72, 0.55) : Qt.rgba(0, 0, 0, 0.42)
                 // the oldest fade out in their last two seconds
                 opacity: age > ov.show - 2000 ? Math.max(0, (ov.show - age) / 2000) : 1
                 transformOrigin: Item.BottomLeft
-                Text {
-                    id: line
-                    x: 12; y: 6
-                    width: Math.min(chatCol.width - 24, implicitWidth)
-                    wrapMode: Text.Wrap
-                    textFormat: Text.StyledText
-                    text: "<b><font color=\"" + (bubble.host ? "#C9BCFF" : "#FFD27A") + "\">" + ov.esc(bubble.who) + "</font></b>&nbsp;&nbsp;" + ov.esc(bubble.text)
-                    font.family: Theme.font; font.pixelSize: 15; color: "white"
-                    style: Text.Raised; styleColor: Qt.rgba(0, 0, 0, 0.35)
+                Row {
+                    id: row
+                    x: 6; y: 6
+                    spacing: 8
+                    LiveFace { id: av; size: 28; name: bubble.who; emoji: bubble.face; tone: bubble.tone; host: bubble.host }
+                    Column {
+                        id: body
+                        width: Math.min(chatCol.width - av.width - 30, Math.max(nameLine.implicitWidth, said.implicitWidth))
+                        Text {
+                            id: nameLine
+                            text: bubble.who
+                            font.family: Theme.font; font.pixelSize: 12; font.weight: Font.Bold
+                            color: bubble.host ? "#D9CFFF" : av.ink
+                        }
+                        Text {
+                            id: said
+                            width: parent.width
+                            wrapMode: Text.Wrap
+                            text: bubble.text
+                            font.family: Theme.font; font.pixelSize: 15; color: "white"
+                            style: Text.Raised; styleColor: Qt.rgba(0, 0, 0, 0.35)
+                        }
+                    }
                 }
             }
         }
@@ -91,15 +108,15 @@ Item {
         id: field
         visible: ov.canType && !!room.chatOn
         anchors { left: parent.left; bottom: parent.bottom; leftMargin: 22; bottomMargin: 22 + ov.bottomGap }
-        width: Math.min(360, ov.width * 0.36)
-        height: 42
-        radius: 21
+        width: Math.min(400, ov.width * 0.4)
+        height: 44
+        radius: 22
         color: say.activeFocus ? Qt.rgba(0, 0, 0, 0.62) : Qt.rgba(0, 0, 0, 0.4)
         border.width: 1; border.color: say.activeFocus ? Qt.rgba(1, 1, 1, 0.45) : Qt.rgba(1, 1, 1, 0.18)
         TextField {
             id: say
             objectName: "liveOverlaySay"
-            anchors { left: parent.left; right: sendBtn.left; verticalCenter: parent.verticalCenter; leftMargin: 16 }
+            anchors { left: parent.left; right: emojiBtn.left; verticalCenter: parent.verticalCenter; leftMargin: 16 }
             placeholderText: qsTr("Say something to the room")
             placeholderTextColor: Qt.rgba(1, 1, 1, 0.6)
             maximumLength: 300
@@ -108,6 +125,16 @@ Item {
             background: null
             onAccepted: ov.send()
             Keys.onEscapePressed: focus = false
+        }
+        AbstractButton {
+            id: emojiBtn
+            anchors { right: sendBtn.left; rightMargin: 2; verticalCenter: parent.verticalCenter }
+            width: 34; height: 34
+            Accessible.name: qsTr("Emoji")
+            onClicked: ov.emojiOpen = !ov.emojiOpen
+            HoverHandler { cursorShape: Qt.PointingHandCursor }
+            background: Rectangle { radius: 17; color: ov.emojiOpen || emojiBtn.hovered ? Qt.rgba(1, 1, 1, 0.16) : "transparent" }
+            contentItem: Text { text: "😊"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font.family: "Segoe UI Emoji"; font.pixelSize: 18 }
         }
         AbstractButton {
             id: sendBtn
@@ -119,6 +146,31 @@ Item {
             HoverHandler { cursorShape: Qt.PointingHandCursor }
             background: Rectangle { radius: 17; color: sendBtn.enabled ? Theme.accent : Qt.rgba(1, 1, 1, 0.12) }
             contentItem: Item { Icon { anchors.centerIn: parent; name: "send"; size: 15; stroke: 2.2; color: "white" } }
+        }
+    }
+    property bool emojiOpen: false
+    EmojiStrip {
+        visible: field.visible && ov.emojiOpen
+        anchors { left: field.left; bottom: field.top; bottomMargin: 8 }
+        onPicked: (e) => { say.insert(say.cursorPosition, e); say.forceActiveFocus() }
+    }
+    // the host's own heart: every phone sees it
+    AbstractButton {
+        id: heartBtn
+        visible: ov.canType && !!room.heartsOn
+        anchors { left: field.right; leftMargin: 8; verticalCenter: field.verticalCenter }
+        width: 44; height: 44
+        Accessible.name: qsTr("Send a heart")
+        onClicked: { deck.liveHeart(); pop.restart() }
+        HoverHandler { cursorShape: Qt.PointingHandCursor }
+        background: Rectangle { radius: 22; color: heartBtn.hovered ? Qt.rgba(0, 0, 0, 0.62) : Qt.rgba(0, 0, 0, 0.4); border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.18) }
+        contentItem: Item {
+            Icon { id: heartIco; anchors.centerIn: parent; name: "heart"; filled: true; size: 20; stroke: 0; color: "#FF4D6D" }
+            SequentialAnimation {
+                id: pop
+                NumberAnimation { target: heartIco; property: "scale"; to: 1.35; duration: 90 }
+                NumberAnimation { target: heartIco; property: "scale"; to: 1; duration: 180; easing.type: Easing.OutBack }
+            }
         }
     }
     function send() {
@@ -133,7 +185,12 @@ Item {
         const n = room.hearts || 0
         const d = Math.min(12, n - hearts0)
         hearts0 = n
-        for (let i = 0; i < d; i++) heartMaker.createObject(heartLane, { delay: i * 140 })
+        // the newest is in its sender's colour (lastHeart); a burst between two redraws gets the palette
+        const last = room.lastHeart || {}
+        for (let i = 0; i < d; i++)
+            heartMaker.createObject(heartLane, { delay: i * 140,
+                tint: i === d - 1 && last.n === n ? (last.host ? Theme.accent : Theme.faceColors[(last.color || 0) % 8])
+                                                : ov.tints[Math.floor(Math.random() * ov.tints.length)] })
     }
     Item {
         id: heartLane
@@ -147,6 +204,7 @@ Item {
         Item {
             id: h
             property int delay: 0
+            property color tint: "#FF4D6D"
             readonly property real drift: (Math.random() - 0.5) * 50
             width: 34; height: 34
             x: (heartLane.width - width) / 2
@@ -156,7 +214,7 @@ Item {
             Icon {
                 anchors.centerIn: parent
                 name: "heart"; filled: true; size: 30; stroke: 0
-                color: ov.tints[Math.floor(Math.random() * ov.tints.length)]
+                color: h.tint
             }
             SequentialAnimation {
                 running: true

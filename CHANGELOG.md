@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.30.0] - 2026-12-11
+
 ### Added
 - **TMSP Deck Live: watch one video together.** **Go live** in the sidebar opens a live room: pick a video, name the
   room, and choose who may watch (every paired phone, or the ones you tick), with chat and hearts on or off. Up to
@@ -15,12 +17,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   first and shows the room's numbers. While the console is closed, a LIVE bar sits over every page.
 - **Live follows your player, like a live stream.** Go live opens the video in the player and the room follows it:
   phones join whenever they like and see the same second, within a few hundredths of a second of your picture.
-  Your sound track and subtitle (with its style) are what the phones get. Moving to another episode, or the next
+  Your sound track is what the phones hear; a text subtitle reaches each phone as text, drawn in that phone's own
+  style and size (a picture subtitle such as Blu-ray PGS is drawn into the picture). Moving to another episode, or the next
   one starting on its own, moves the room too; nobody has to join again. In the player a LIVE chip shows who
   watches, the Live panel holds the seats, the chat and End live, and the room's chat and hearts float over the
   picture, where you can write too. Leaving the player asks before it ends the room.
+- **Chat and hearts, like a live stream app.** Everyone's messages show with their face and colour, with a row of
+  emoji to add, on the PC (over the picture and in the Live panel) and on the phones. Hearts float up on every
+  screen in the colour of whoever sent them, and the host can send them too.
 - **TMSP Deck: the Live tab** shows while your PC has a room open for this phone: join, then watch with the room's
-  chat and hearts. Needs TMSP Deck with Live on the phone.
+  chat and hearts. Pick how you show in the room (a name, an emoji face and a colour), turn the room's sound off on
+  your phone only, and show its subtitles in your own style and size. Needs TMSP Deck 1.30.0 on the phone.
 
 ## [1.29.1] - 2026-12-11
 
@@ -862,7 +869,8 @@ A prototype in `POC/` that proves streaming over BitTorrent works.
 - `p2p_edu.py` is a Tk GUI with a *Watch* tab and a *Publish* tab.
 - `test_stream.py` is an offline end-to-end test: seeks at 3 % downloaded return the right bytes.
 
-[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.29.1...HEAD
+[Unreleased]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.30.0...HEAD
+[1.30.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.29.1...v1.30.0
 [1.29.1]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.29.0...v1.29.1
 [1.29.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.28.0...v1.29.0
 [1.28.0]: https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/compare/v1.27.1...v1.28.0

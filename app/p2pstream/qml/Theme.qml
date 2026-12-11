@@ -48,6 +48,8 @@ QtObject {
     readonly property color hover: dark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(14/255, 17/255, 22/255, 0.05)
     readonly property color pop: dark ? "#1A1E27" : "#FFFFFF"
     readonly property color bar: dark ? "#13161D" : "#FFFFFF"
+    // a live room's faces: the same 8 colours as the phone (live_screen.dart kFaceColors), by live.profile's index
+    readonly property var faceColors: ["#A78BFA", "#7FC8F8", "#8CF0A6", "#F5A98A", "#F2788C", "#FFD27A", "#5EEAD4", "#F0ABFC"]
     readonly property var tones: dark ? ["#262C66", "#4A2F1C", "#163A2C", "#35244D"] : ["#C9CFFF", "#FFD9BD", "#BFE8D3", "#E3D2F7"]
     readonly property var inks: dark ? ["#C7CCFF", "#FFD2AE", "#A6E8C7", "#DCC6FA"] : ["#26306E", "#6B3A12", "#174A33", "#4A2A6E"]
 

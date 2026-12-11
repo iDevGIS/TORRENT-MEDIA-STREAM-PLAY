@@ -514,6 +514,12 @@ class DeckBridge(QObject):
             self.server.live.say(text)
 
     @Slot()
+    def liveHeart(self):
+        """The host's own heart: every phone sees it float up."""
+        if self.server is not None:
+            self.server.live.heart()
+
+    @Slot()
     def liveEnd(self):
         if self.server is not None:
             fut = self._ended

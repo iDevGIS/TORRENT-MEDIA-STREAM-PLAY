@@ -55,11 +55,12 @@ ACTIONS = {
     "p2p.offer": VIEWER,    # {"sdp"} -> {"sdp"}: the PC's answer
     # the live room (deck/live.py): only a phone the room is for; the PC alone opens, runs and ends it
     "live.state": VIEWER,   # {} -> the room as this phone sees it ({"on": false} = none)
-    "live.join": VIEWER,    # {} -> {"sdp": the PC's offer (picture + sound), "room"}; err full / ended / not_found
+    "live.join": VIEWER,    # {"profile"?} -> {"sdp": the PC's offer (picture + sound), "room"}; err full / ended / not_found
     "live.answer": VIEWER,  # {"sdp"} -> {}
     "live.leave": VIEWER,   # {}
     "live.chat": VIEWER,    # {"text"} -> {}; everyone in the room gets event liveChat {who, text, at, host, mine}
-    "live.heart": VIEWER,   # {} -> {}; everyone gets event liveHeart
+    "live.heart": VIEWER,   # {} -> {}; everyone gets event liveHeart {who, face, color, host, mine, count}
+    "live.profile": VIEWER, # {"name", "face", "color"} -> {}: how this phone shows in the room (also live.join's "profile")
     # running the PC: Remote phones only
     "pause": REMOTE,        # {"id","paused"}
     "pauseAll": REMOTE,     # {"paused"}

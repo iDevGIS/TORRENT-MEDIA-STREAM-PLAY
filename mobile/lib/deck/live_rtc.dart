@@ -25,6 +25,10 @@ class LiveRtc {
       });
     };
     _pc.onTrack = (e) {
+      if (e.track.kind == 'audio') {
+        _sound = e.track;
+        e.track.enabled = !_muted;
+      }
       if (e.track.kind == 'video' && e.streams.isNotEmpty) {
         renderer.srcObject = e.streams.first;
         showing.value = true;
@@ -42,6 +46,14 @@ class LiveRtc {
   final RTCVideoRenderer renderer;
   final _gathered = Completer<void>();
   bool _relayed = false;
+  MediaStreamTrack? _sound;
+  bool _muted = false;
+
+  /// The room's sound off on this phone only (the picture goes on; the others still hear it).
+  set muted(bool v) {
+    _muted = v;
+    _sound?.enabled = !v;
+  }
   bool _closed = false;
   final _done = Completer<void>();
 
@@ -59,14 +71,14 @@ class LiveRtc {
       final r = await deck.cmd('p2p.ice');
       if (r.ok && r.r['ice'] is List) ice = [for (final x in r.r['ice'] as List) if (x is Map) Map<String, dynamic>.from(x)];
     }
-    final r = await deck.cmd('live.join');
+    final r = await deck.cmd('live.join', {'profile': deck.liveProfile});
     if (!r.ok) throw TmspError(r.err ?? 'failed');
     final offer = r.r['sdp'];
     if (offer is! String || !offer.startsWith('v=0')) throw const TmspError('failed');
     final renderer = RTCVideoRenderer();
     await renderer.initialize();
     final pc = await createPeerConnection({'iceServers': ice, 'sdpSemantics': 'unified-plan', 'bundlePolicy': 'max-bundle'});
-    final rtc = LiveRtc._(pc, renderer);
+    final rtc = LiveRtc._(pc, renderer).._muted = deck.liveMuted;
     try {
       await pc.setRemoteDescription(RTCSessionDescription(offer, 'offer'));
       await pc.setLocalDescription(await pc.createAnswer({}));

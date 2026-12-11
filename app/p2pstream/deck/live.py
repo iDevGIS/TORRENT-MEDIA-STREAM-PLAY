@@ -70,7 +70,14 @@ def clean_tracks(t: dict | None) -> dict:
     host's subtitle style (subtitles.py)}."""
     t = dict(t or {})
     return {"aid": int(t.get("aid") or 0), "sid": int(t.get("sid") or 0), "file": str(t.get("file") or ""),
-            "subs": int(t.get("subs") or 0), "style": subtitles.clean(dict(t.get("style") or {}))}
+            "subs": int(t.get("subs") or 0), "image": bool(t.get("image")),
+            "style": subtitles.clean(dict(t.get("style") or {}))}
+
+
+def text_subs(t: dict) -> bool:
+    """A text subtitle (SRT, ASS, WebVTT...) goes to the phones as text, each drawn in its own style (a phone's
+    screen is small: the host's size is unreadable there); a picture subtitle (PGS, VobSub) is burned in."""
+    return bool(t["sid"] or t["file"]) and not t["image"]
 
 
 def encode_options(encoder: str, fps: int) -> str:
@@ -90,10 +97,13 @@ class Feed:
 
     def __init__(self, url: str, on_packet: Callable[[str, av.Packet], None], *, start: float = 0.0,
                  on_end: Callable[[], None] = lambda: None, max_h: int = MAX_H, tracks: dict | None = None,
-                 t0: float | None = None):
+                 t0: float | None = None, on_sub: Callable[[str], None] = lambda text: None):
         self.url = url
         self.on_packet = on_packet
         self.on_end = on_end
+        self.on_sub = on_sub         # (text) on the room's clock: a text subtitle line shows ("" = it went)
+        self._cues: list = []        # (media time, text) not yet due, in time order (the encoder runs ahead)
+        self._said = ""              # the line last handed on
         self.max_h = max_h
         self.tracks = clean_tracks(tracks)
         self._lock = threading.Condition()
@@ -163,7 +173,9 @@ class Feed:
         """The host picked another sound track or subtitle (or restyled it): a new run from here. False: the same."""
         t = clean_tracks(tracks)
         with self._lock:
-            if t == self.tracks:
+            same = {k: v for k, v in t.items() if k != "style"} == {k: v for k, v in self.tracks.items() if k != "style"}
+            if same and (text_subs(t) or t["style"] == self.tracks["style"]):
+                self.tracks = t        # a text subtitle's style is each phone's own: no new run for it
                 return False
             self.tracks = t
             self._seek = self.position + self.startup
@@ -232,12 +244,21 @@ class Feed:
                  oac="libopus", oacopts=f"b={AUDIO_KBPS * 1000}", audio_samplerate=AUDIO_RATE, audio_channels="stereo",
                  start=f"{at:.3f}", hr_seek="yes", hwdec="no", network_timeout=600, demuxer_max_bytes="64MiB",
                  aid=str(tracks["aid"]) if tracks["aid"] else "auto", ytdl=False, load_scripts=False, terminal=False)
-        # the host's subtitle, burned into the picture as the host's player draws it (its style)
+        # the host's subtitle: a text one is hidden from the picture and its lines go out as text (on_sub); a picture
+        # one is burned in, as the host's player draws it (its style)
+        text = text_subs(tracks)
+        with self._lock:
+            self._cues = []    # a new run: the last one's lines are not due any more
+        if self._said:
+            self._said = ""
+            self.on_sub("")
         if tracks["file"]:
             o.update(sub_files=[tracks["file"]], sid=str(tracks["subs"] + 1))
         else:
             o["sid"] = str(tracks["sid"]) if tracks["sid"] else "no"
-        if tracks["sid"] or tracks["file"]:
+        if text:
+            o["sub_visibility"] = "no"
+        elif tracks["sid"] or tracks["file"]:
             o.update({k.replace("-", "_"): v for k, v in subtitles.mpv_options(tracks["style"]).items()})
         if not info["audio"]:
             o["audio"] = "no"
@@ -254,6 +275,20 @@ class Feed:
                 threading.Thread(target=lambda: _quiet(p.terminate), daemon=True, name=name).start()
         # the output is only finished (and the connection closed) when mpv quits: at the file's end, quit
         p.event_callback("end-file")(lambda _e: quit_once("live-run-end"))
+        if text:
+            def on_text(_name, value):
+                if not value:
+                    return
+                try:
+                    start, end = p._get_property("sub-start"), p._get_property("sub-end")
+                except Exception:
+                    return
+                if start is None:
+                    return
+                with self._lock:
+                    self._cues += [(float(start), str(value)), (float(end if end is not None else start + 4), "")]
+                    self._cues.sort(key=lambda c: c[0])
+            p.observe_property("sub-text", on_text)
         conn = box = None
         try:
             p.play(self.url)
@@ -279,6 +314,20 @@ class Feed:
                 except OSError:
                     pass
             quit_once("live-run-quit")
+
+    def _subs(self, base_media, base_out, everything: bool = False) -> None:
+        """Hands on the subtitle lines that are due on the room's clock."""
+        if not self._cues or base_media is None:
+            return
+        now = self.clock() + 0.02
+        while True:
+            with self._lock:
+                if not self._cues or not (everything or base_out + (self._cues[0][0] - base_media) <= now):
+                    return
+                _t, text = self._cues.pop(0)
+            if text != self._said:
+                self._said = text
+                self.on_sub(text)
 
     def _send(self, box, at: float) -> str:
         """Hands the run's packets on at real time. Only the picture is paced: sound comes in runs ahead of it, and
@@ -348,7 +397,9 @@ class Feed:
                 pkt.time_base = AUDIO_TB
                 held.append((out, pkt))
             self._release(held)
+            self._subs(base_media, base_out)
         self._release(held, everything=True)
+        self._subs(base_media, base_out, everything=True)
         return "end"
 
     def _release(self, held, everything: bool = False) -> None:
@@ -495,6 +546,20 @@ import asyncio  # noqa: E402
 MAX_DIRECT = SEATS     # phones straight to this PC; a bigger audience needs the broadcast (the relay's media server)
 CHAT_KEEP = 30         # messages a phone that joins late is shown
 CHAT_MAX = 300         # characters in one message
+NAME_MAX = 24          # a phone's name in the room
+FACE_MAX = 16          # its face: one emoji (a flag or a family is several code points)
+COLORS = 8             # its colour: an index into the same 8 colours on the phone (live_screen.dart) and the PC
+
+
+def clean_profile(v: dict) -> dict:
+    """What a phone calls itself in the room: {"name", "face" (an emoji or ""), "color" (0..COLORS-1)}."""
+    name = " ".join("".join(c for c in str(v.get("name") or "") if c.isprintable()).split())[:NAME_MAX]
+    face = "".join(c for c in str(v.get("face") or "") if c.isprintable() and not c.isspace())[:FACE_MAX]
+    try:
+        color = int(v.get("color") or 0) % COLORS
+    except (TypeError, ValueError):
+        color = 0
+    return {"name": name, "face": face, "color": color}
 SETUP = 20.0           # seconds for a phone's WebRTC to come up
 
 
@@ -507,9 +572,13 @@ class Refused(Exception):
 class Seat:
     def __init__(self, device: str, name: str, pc):
         self.device, self.name, self.pc = device, name, pc
+        self.face, self.color = "", 0
         self.since = time.time()
         self.tracks: list[PacketTrack] = []
         self.up = False
+
+    def set(self, p: dict) -> None:
+        self.name, self.face, self.color = p["name"], p["face"], p["color"]
 
 
 class Room:
@@ -534,6 +603,9 @@ class Room:
         self.seats: dict[str, Seat] = {}
         self.chat: list[dict] = []
         self.hearts = 0
+        self.faces: dict[str, dict] = {}     # device -> clean_profile, as the phone set it
+        self.sub_now = ""                    # the text subtitle line on screen now
+        self.last_heart: dict = {}           # the console's overlay floats hearts in their sender's colour
         self.peak = self.messages = self.joined = 0
         self.feed: Feed | None = None
         self.fan: Fanout | None = None
@@ -553,7 +625,7 @@ class Room:
         self.chat_on, self.hearts_on = chat, hearts
         self._cleanup = cleanup
         self.fan = Fanout()
-        self.feed = Feed(url, self.fan.put, start=start, on_end=self._ended)
+        self.feed = Feed(url, self.fan.put, start=start, on_end=self._ended, on_sub=self._sub)
         self.fan.attach(self.loop, self.feed)
         self.feed.start()
         self.on = True
@@ -573,7 +645,7 @@ class Room:
         self.title, self.episode, self.error = title, episode, ""
         self._cleanup = cleanup
         self.feed = Feed(url, self.fan.put, start=start, on_end=self._ended, tracks=tracks,
-                         t0=old._t0 if old is not None else None)
+                         t0=old._t0 if old is not None else None, on_sub=self._sub)
         self.fan.attach(self.loop, self.feed)
         if old is not None:
             old.stop()
@@ -585,6 +657,25 @@ class Room:
             log.exception("live: cleanup")
         log.info("live: the room moved to episode %d", episode)
         await self.tell()
+
+    def _sub(self, text: str) -> None:   # the feed's thread: a text subtitle line, on the room's clock
+        async def go():
+            self.sub_now = text
+            for o in list(self._sessions()):
+                if o.ready and o.device and o.device in self.seats:
+                    try:
+                        await o.event("liveSub", text=text)
+                    except Exception:
+                        pass
+        if self.loop is not None and not self.loop.is_closed():
+            self.loop.call_soon_threadsafe(lambda: asyncio.ensure_future(go()))
+
+    def profile(self, device: str, book=None) -> dict:
+        """A phone as the room shows it: its own name, face and colour, else its paired name."""
+        p = dict(self.faces.get(device) or {})
+        if not p.get("name"):
+            p["name"] = (book.name_of(device) if book is not None else "") or "Phone"
+        return {"name": p["name"], "face": p.get("face", ""), "color": p.get("color", 0)}
 
     def _ended(self) -> None:          # the feed's thread: the video ran out (or broke)
         if self.loop is not None and not self.loop.is_closed():
@@ -669,7 +760,7 @@ class Room:
     def say(self, text: str) -> None:
         """The host's own message (the PC's console)."""
         if self.loop is not None and not self.loop.is_closed():
-            asyncio.run_coroutine_threadsafe(self._chat("", "Host", text), self.loop)
+            asyncio.run_coroutine_threadsafe(self._chat("", {"name": "Host", "face": "", "color": 0}, text), self.loop)
 
     # -- what everyone sees ----------------------------------------------------------------------------------------------
     def may(self, device: str) -> bool:
@@ -684,9 +775,11 @@ class Room:
                 "paused": bool(f and f.paused), "pos": round(f.position, 1) if f else 0.0,
                 "dur": round(f.duration, 1) if f else 0.0, "ended": bool(f and f.ended),
                 "watching": len(self.seats), "seats": MAX_DIRECT, "full": len(self.seats) >= MAX_DIRECT,
-                "here": device in self.seats, "people": [{"name": s.name, "you": s.device == device}
-                                                         for s in self.seats.values()],
-                "chat": self.chat_on, "hearts": self.hearts_on}
+                "here": device in self.seats,
+                "people": [{"name": s.name, "face": s.face, "color": s.color, "you": s.device == device}
+                           for s in self.seats.values()],
+                "chat": self.chat_on, "hearts": self.hearts_on, "count": self.hearts,
+                "subs": bool(f and text_subs(f.tracks)), "sub": self.sub_now}
 
     def summary(self) -> dict:
         """The PC's console."""
@@ -695,11 +788,11 @@ class Room:
                 "paused": bool(f and f.paused), "pos": f.position if f else 0.0, "dur": f.duration if f else 0.0,
                 "ended": bool(f and f.ended), "error": self.error, "size": list(f.size) if f else [0, 0],
                 "encoder": f.encoder if f else "",
-                "people": [{"device": s.device, "name": s.name, "up": s.up, "since": s.since}
-                           for s in self.seats.values()],
+                "people": [{"device": s.device, "name": s.name, "face": s.face, "color": s.color, "up": s.up,
+                            "since": s.since} for s in self.seats.values()],
                 "seats": MAX_DIRECT, "chat": self.chat[-CHAT_KEEP:], "hearts": self.hearts, "peak": self.peak,
                 "messages": self.messages, "joined": self.joined, "who": self.who, "allowed": sorted(self.allowed),
-                "chatOn": self.chat_on, "heartsOn": self.hearts_on}
+                "chatOn": self.chat_on, "heartsOn": self.hearts_on, "lastHeart": self.last_heart}
 
     async def tell(self) -> None:
         for s in list(self._sessions()):
@@ -717,7 +810,16 @@ class Room:
             return self.public(device)
         if not self.may(device):
             raise Refused("not_found")
+        if action == "live.profile":
+            self.faces[device] = clean_profile(v)
+            seat = self.seats.get(device)
+            if seat is not None:
+                seat.set(self.profile(device, s.book))
+                await self.tell()
+            return {}
         if action == "live.join":
+            if isinstance(v.get("profile"), dict):
+                self.faces[device] = clean_profile(v["profile"])
             return await self._join(s)
         if action == "live.answer":
             return await self._answer(device, v.get("sdp"))
@@ -733,24 +835,39 @@ class Room:
             text = v.get("text")
             if not isinstance(text, str) or not text.strip():
                 raise Refused("bad_args")
-            await self._chat(device, s.book.name_of(device), text)
+            await self._chat(device, self.profile(device, s.book), text)
             return {}
         if action == "live.heart":
             if not self.hearts_on:
                 raise Refused("off")
-            self.hearts += 1
-            for o in list(self._sessions()):
-                if o.ready and o.device and self.may(o.device):
-                    await o.event("liveHeart")
-            self.on_change()
+            await self._heart(device, self.profile(device, s.book))
             return {}
         raise Refused("unknown_action")
 
-    async def _chat(self, device: str, who: str, text: str) -> None:
+    async def _heart(self, device: str, who: dict) -> None:
+        """A heart: every phone in the room and the PC see it float up, in the colour of whoever sent it."""
+        self.hearts += 1
+        self.last_heart = {"n": self.hearts, "color": who["color"], "face": who["face"], "host": device == ""}
+        for o in list(self._sessions()):
+            if o.ready and o.device and self.may(o.device):
+                try:
+                    await o.event("liveHeart", who=who["name"], face=who["face"], color=who["color"],
+                                  host=device == "", mine=o.device == device, count=self.hearts)
+                except Exception:
+                    pass
+        self.on_change()
+
+    def heart(self) -> None:
+        """The host's own heart (the PC's overlay)."""
+        if self.loop is not None and not self.loop.is_closed() and self.on and self.hearts_on:
+            asyncio.run_coroutine_threadsafe(self._heart("", {"name": "Host", "face": "", "color": 0}), self.loop)
+
+    async def _chat(self, device: str, who: dict, text: str) -> None:
         text = " ".join(text.split())[:CHAT_MAX]
         if not text:
             return
-        m = {"who": who or "Phone", "text": text, "at": int(time.time()), "host": device == ""}
+        m = {"who": who["name"] or "Phone", "face": who["face"], "color": who["color"], "text": text,
+             "at": int(time.time()), "host": device == ""}
         self.chat.append(m)
         del self.chat[:-CHAT_KEEP]
         self.messages += 1
@@ -772,7 +889,8 @@ class Room:
         servers = [RTCIceServer(urls=i["urls"], username=i.get("username"), credential=i.get("credential"))
                    for i in self._ice()]
         pc = RTCPeerConnection(RTCConfiguration(iceServers=servers) if servers else None)
-        seat = Seat(device, s.book.name_of(device) or "Phone", pc)
+        seat = Seat(device, "", pc)
+        seat.set(self.profile(device, s.book))
         self.seats[device] = seat
         seat.tracks = self.fan.add_to(pc)
 

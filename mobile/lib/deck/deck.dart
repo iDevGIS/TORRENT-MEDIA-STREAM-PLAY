@@ -83,6 +83,38 @@ class Deck extends ChangeNotifier {
 
   bool get isRemote => state['role'] == 'remote';
 
+  /// How this phone shows in a live room: its name ('' = the name it paired with), an emoji face ('' = its initial)
+  /// and one of 8 colours (live_screen.dart kFaceColors = the PC's Theme.faceColors). Sent with live.join and
+  /// live.profile.
+  String liveName = '', liveFace = '';
+  int liveColor = 0;
+
+  /// The room's sound off on this phone, and its subtitles (drawn here, in [subStyle]) on or off.
+  bool liveMuted = false, liveSubs = true;
+
+  Map<String, Object> get liveProfile => {'name': liveName, 'face': liveFace, 'color': liveColor};
+
+  Future<void> setLiveProfile({String? name, String? face, int? color}) async {
+    liveName = (name ?? liveName).trim();
+    liveFace = face ?? liveFace;
+    liveColor = color ?? liveColor;
+    notifyListeners();
+    await store.setPref('liveProfile', jsonEncode(liveProfile));
+    if (liveOn) unawaited(cmd('live.profile', liveProfile));
+  }
+
+  Future<void> setLiveMuted(bool v) async {
+    liveMuted = v;
+    notifyListeners();
+    await store.setPref('liveMuted', v ? '1' : '0');
+  }
+
+  Future<void> setLiveSubs(bool v) async {
+    liveSubs = v;
+    notifyListeners();
+    await store.setPref('liveSubs', v ? '1' : '0');
+  }
+
   /// The PC's live room as this phone sees it ({} or on: false = none): from the state frame, then its live events.
   Map<String, dynamic> get live => state['live'] is Map ? Map<String, dynamic>.from(state['live'] as Map) : const {};
   bool get liveOn => live['on'] == true;
@@ -116,6 +148,18 @@ class Deck extends ChangeNotifier {
     slang = await store.pref('slang') ?? '';
     subStyle = SubStyle.fromJson(await store.pref('subStyle'));
     subPresets = SubPreset.listFrom(await store.pref('subPresets'));
+    try {
+      final lp = jsonDecode(await store.pref('liveProfile') ?? '{}');
+      if (lp is Map) {
+        liveName = lp['name'] is String ? lp['name'] as String : '';
+        liveFace = lp['face'] is String ? lp['face'] as String : '';
+        liveColor = lp['color'] is int ? lp['color'] as int : 0;
+      }
+    } on FormatException {
+      // kept from an older build: start over
+    }
+    liveMuted = await store.pref('liveMuted') == '1';
+    liveSubs = await store.pref('liveSubs') != '0';
     _poll = Timer.periodic(const Duration(seconds: 3), (_) => _tick());
     pcs = await store.pcs();
     final cur = await store.current();

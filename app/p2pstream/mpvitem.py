@@ -395,7 +395,8 @@ class MpvVideo(QQuickFramebufferObject):
             self._tracks = [
                 {"id": t.get("id"), "type": t.get("type"), "title": t.get("title") or "",
                  "lang": t.get("lang") or "", "selected": bool(t.get("selected")),
-                 "external": bool(t.get("external")), "file": t.get("external-filename") or ""}
+                 "external": bool(t.get("external")), "file": t.get("external-filename") or "",
+                 "codec": t.get("codec") or ""}
                 for t in (value or [])
             ]
             self.tracksChanged.emit()

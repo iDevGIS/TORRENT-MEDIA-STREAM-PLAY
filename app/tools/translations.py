@@ -1208,6 +1208,8 @@ T = {
     'Leaving the player ends the live room.': ('ออกจากเครื่องเล่นแล้วห้องไลฟ์จะจบ', 'プレーヤーを離れるとライブルームは終了します。', '플레이어를 나가면 라이브 방이 끝납니다.', '离开播放器会结束直播房间。', 'Rời trình phát sẽ kết thúc phòng live.', 'Keluar dari pemutar akan mengakhiri ruang live.'),
     'Live room': ('ห้องไลฟ์', 'ライブルーム', '라이브 방', '直播房间', 'Phòng live', 'Ruang live'),
     'Phones join from their Live tab, whenever they like, and see this second.': ('มือถือเข้าได้จากแท็บ Live เมื่อไหร่ก็ได้ และเห็นวินาทีเดียวกับตอนนี้', 'スマホはいつでも Live タブから参加でき、今この瞬間を見られます。', '휴대폰은 언제든 Live 탭에서 참여해 지금 이 순간을 봅니다.', '手机随时可以从 Live 标签加入，看到的就是此刻。', 'Điện thoại vào từ tab Live bất cứ lúc nào và xem đúng giây này.', 'Ponsel bisa ikut dari tab Live kapan saja dan melihat detik ini juga.'),
+    'Emoji': ('อีโมจิ', '絵文字', '이모지', '表情', 'Biểu tượng cảm xúc', 'Emoji'),
+    'Send a heart': ('ส่งหัวใจ', 'ハートを送る', '하트 보내기', '送出爱心', 'Gửi tim', 'Kirim hati'),
     'Go live': ('เริ่มไลฟ์', 'ライブ開始', '라이브 시작', '开始直播', 'Phát live', 'Mulai live'),
     'Go live again': ('ไลฟ์อีกครั้ง', 'もう一度ライブ', '다시 라이브', '再次直播', 'Phát live lại', 'Live lagi'),
     'Hearts': ('หัวใจ', 'ハート', '하트', '爱心', 'Trái tim', 'Hati'),

@@ -248,8 +248,19 @@ def test_phones_join_the_room_chat_and_see_it_end(tmp_path, monkeypatch):
         while got["e"] != "liveChat":
             got = b.wait("event")
         assert got["text"] == "hello room" and got["who"] == "Test phone" and not got["mine"]
+        assert a.cmd("live.profile", name=" Tum\n the  Host ", face="🍿", color=11)["ok"]   # its own name and face
+        assert [p for p in srv.live.public("phone-b")["people"] if p["name"] == "Tum the Host"][0]["face"] == "🍿"
         assert a.cmd("live.heart")["ok"]
-        assert srv.live.summary()["hearts"] == 1 and srv.live.summary()["messages"] == 1
+        got = b.wait("event")
+        while got["e"] != "liveHeart":
+            got = b.wait("event")
+        assert got["who"] == "Tum the Host" and got["face"] == "🍿" and got["color"] == 3 and not got["mine"]
+        srv.live.heart()                                          # the host's own heart reaches the phones too
+        got = a.wait("event")
+        while got["e"] != "liveHeart":
+            got = a.wait("event")
+        assert got["host"] and got["count"] == 2
+        assert srv.live.summary()["hearts"] == 2 and srv.live.summary()["messages"] == 1
 
         srv.live.pause(True)
         time.sleep(0.8)
@@ -379,13 +390,38 @@ def make_two_track_clip(path, secs=5):
     return path
 
 
+def test_a_text_subtitle_goes_to_the_phones_as_text_on_the_rooms_clock(tmp_path):
+    """Each phone draws a text subtitle in its own style (a phone's screen is small), so it is not burned in."""
+    clip = make_clip(tmp_path / "clip.mp4", secs=5)
+    srt = tmp_path / "clip.srt"
+    srt.write_text("1\n00:00:01,000 --> 00:00:02,000\nFIRST <i>line</i>\n\n2\n00:00:03,000 --> 00:00:03,800\nsecond\n",
+                   encoding="utf-8")
+    lines, t0 = [], []
+    feed = live.Feed(str(clip), lambda k, p: t0.append(time.monotonic()) if not t0 else None,
+                     on_sub=lambda text: lines.append((time.monotonic(), text)),
+                     tracks={"file": str(srt), "subs": 0, "style": {}}).start()
+    try:
+        end = time.monotonic() + 15
+        while not feed.ended and time.monotonic() < end:
+            time.sleep(0.05)
+        assert not feed.error, feed.error
+    finally:
+        feed.stop()
+        feed.join(5)
+    said = [t for _, t in lines]
+    assert said == ["FIRST line", "", "second", ""], said
+    first = lines[0][0] - t0[0]
+    assert 0.8 < first < 1.4, first                 # shown when its picture goes out, not when mpv read it
+    assert not live.Feed("x", lambda k, p: None, tracks={"sid": 3}).retrack({"sid": 3, "style": {"size": 60}})
+
+
 def test_the_room_plays_the_hosts_sound_track_and_burns_in_its_subtitle(tmp_path):
     clip = make_two_track_clip(tmp_path / "two.mkv")
     srt = tmp_path / "two.srt"
     srt.write_text("1\n00:00:00,000 --> 00:00:05,000\nHELLO ROOM\n", encoding="utf-8")
     got = {"video": [], "audio": []}
     feed = live.Feed(str(clip), lambda k, p: got[k].append(p),
-                     tracks={"aid": 2, "file": str(srt), "subs": 0, "style": {}}).start()
+                     tracks={"aid": 2, "file": str(srt), "subs": 0, "image": True, "style": {}}).start()
     try:
         end = time.monotonic() + 20
         while (len(got["video"]) < 40 or len(got["audio"]) < 60) and time.monotonic() < end:

@@ -786,6 +786,8 @@ ZH_TW = {
     'Leaving the player ends the live room.': '離開播放器會結束直播房間。',
     'Live room': '直播房間',
     'Phones join from their Live tab, whenever they like, and see this second.': '手機隨時可以從 Live 分頁加入，看到的就是此刻。',
+    'Emoji': '表情符號',
+    'Send a heart': '送出愛心',
     'Go live': '開始直播',
     'Go live again': '再次直播',
     'Hearts': '愛心',
