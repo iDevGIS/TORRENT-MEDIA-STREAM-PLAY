@@ -154,7 +154,16 @@ class _LiveScreenState extends State<LiveScreen> with TickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) => rtc == null ? _card(context) : _room(context);
+  Widget build(BuildContext context) => rtc == null
+      ? _card(context)
+      // Back in the room leaves the room (Android's back closed the whole app: the shell is the first route)
+      : PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) unawaited(_leave());
+          },
+          child: _room(context),
+        );
 
   // -- before joining ---------------------------------------------------------------------------------------------------
   Widget _card(BuildContext context) {
