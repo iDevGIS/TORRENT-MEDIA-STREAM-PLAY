@@ -4,9 +4,12 @@
 // (live.profile), its sound can be off on this phone only, and every heart floats up on every screen in its sender's
 // colour. The PC runs the room (play, pause, seek, who may watch); this screen only watches and talks.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter_webrtc/flutter_webrtc.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/session.dart';
@@ -43,8 +46,8 @@ class LiveScreen extends StatefulWidget {
 }
 
 class _Msg {
-  const _Msg(this.who, this.text, {this.face = '', this.color = 0, this.host = false, this.mine = false});
-  final String who, text, face;
+  const _Msg(this.who, this.text, {this.face = '', this.pic = '', this.color = 0, this.host = false, this.mine = false});
+  final String who, text, face, pic;
   final int color;
   final bool host, mine;
 }
@@ -85,7 +88,7 @@ class _LiveScreenState extends State<LiveScreen> with TickerProviderStateMixin {
       case 'liveChat':
         setState(() {
           chat.add(_Msg(e['who'] as String? ?? '', e['text'] as String? ?? '',
-              face: e['face'] as String? ?? '', color: (e['color'] as num?)?.toInt() ?? 0,
+              face: e['face'] as String? ?? '', pic: e['pic'] as String? ?? '', color: (e['color'] as num?)?.toInt() ?? 0,
               host: e['host'] == true, mine: e['mine'] == true));
           if (chat.length > 30) chat.removeAt(0);
         });
@@ -385,6 +388,7 @@ class _LiveScreenState extends State<LiveScreen> with TickerProviderStateMixin {
                   name: p['name'] as String? ?? '',
                   face: p['face'] as String? ?? '',
                   color: (p['color'] as num?)?.toInt() ?? 0,
+                  img: p['you'] == true ? deck.livePicBytes : deck.picOf(p['pic'] as String? ?? ''),
                   you: p['you'] == true,
                   onTap: p['you'] == true ? () => showLiveProfileSheet(context, deck) : null,
                 ),
@@ -392,7 +396,7 @@ class _LiveScreenState extends State<LiveScreen> with TickerProviderStateMixin {
           ),
           Expanded(
             child: ListView(reverse: true, padding: const EdgeInsets.fromLTRB(14, 4, 14, 8), children: [
-              for (final m in chat.reversed.take(30)) _Bubble(m),
+              for (final m in chat.reversed.take(30)) _Bubble(m, img: m.mine ? deck.livePicBytes : deck.picOf(m.pic)),
             ]),
           ),
           if (room['chat'] != false || room['hearts'] != false) _bar(context),
@@ -498,7 +502,7 @@ class _LiveScreenState extends State<LiveScreen> with TickerProviderStateMixin {
                   Tap(
                     onTap: () => showLiveProfileSheet(context, deck),
                     label: 'How you show in the room',
-                    child: _Face(name: deck.liveName.isEmpty ? 'You' : deck.liveName, face: deck.liveFace, color: deck.liveColor, size: 34),
+                    child: _Face(name: deck.liveName.isEmpty ? 'You' : deck.liveName, face: deck.liveFace, color: deck.liveColor, size: 34, img: deck.livePicBytes),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -578,6 +582,29 @@ class _ProfileBodyState extends State<_ProfileBody> {
   late final name = TextEditingController(text: widget.deck.liveName);
   late String face = widget.deck.liveFace;
   late int color = widget.deck.liveColor;
+  late String pic = widget.deck.livePic;
+  Uint8List? get picBytes => pic.isEmpty ? null : base64Decode(pic);
+  String note = '';
+
+  /// A photo from the phone, made small enough for one frame (the PC refuses more than 6 KB).
+  Future<void> _choose() async {
+    try {
+      final f = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 96, maxHeight: 96, imageQuality: 70);
+      if (f == null || !mounted) return;
+      final b = await f.readAsBytes();
+      if (!mounted) return;
+      setState(() {
+        if (b.length > kLivePicMax) {
+          note = 'That picture is too big. Try another one.';
+        } else {
+          pic = base64Encode(b);
+          note = '';
+        }
+      });
+    } on Object {
+      if (mounted) setState(() => note = 'Couldn\'t open your photos.');
+    }
+  }
 
   @override
   void dispose() {
@@ -586,7 +613,7 @@ class _ProfileBodyState extends State<_ProfileBody> {
   }
 
   void _save() {
-    unawaited(widget.deck.setLiveProfile(name: name.text, face: face, color: color));
+    unawaited(widget.deck.setLiveProfile(name: name.text, face: face, color: color, pic: pic));
     Navigator.of(context).pop();
   }
 
@@ -597,10 +624,10 @@ class _ProfileBodyState extends State<_ProfileBody> {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text('You in the room', style: sora(20, color: t.text)),
       const SizedBox(height: 4),
-      Text('Your name, face and colour in live chat, on hearts and in the seats.', style: tx(13, color: t.dim, height: 1.4)),
+      Text('Your name, photo or face and colour in live chat, on hearts and in the seats.', style: tx(13, color: t.dim, height: 1.4)),
       const SizedBox(height: 16),
       Row(children: [
-        _Face(name: shown, face: face, color: color, size: 56),
+        _Face(name: shown, face: face, color: color, size: 56, img: picBytes),
         const SizedBox(width: 14),
         Expanded(
           child: Glass(
@@ -618,7 +645,21 @@ class _ProfileBodyState extends State<_ProfileBody> {
         ),
       ]),
       const SizedBox(height: 16),
-      Text('Face', style: tx(12.5, w: 800, color: t.dim)),
+      Text('Photo', style: tx(12.5, w: 800, color: t.dim)),
+      const SizedBox(height: 8),
+      Row(children: [
+        Expanded(child: Btn(pic.isEmpty ? 'Choose a photo' : 'Another photo', icon: 'camera', kind: 'glass', height: 42, onTap: _choose)),
+        if (pic.isNotEmpty) ...[
+          const SizedBox(width: 8),
+          Btn('Remove', icon: 'trash', kind: 'glass', height: 42, onTap: () => setState(() => pic = '')),
+        ],
+      ]),
+      if (note.isNotEmpty) ...[
+        const SizedBox(height: 6),
+        Text(note, style: tx(12, w: 600, color: t.amberInk)),
+      ],
+      const SizedBox(height: 16),
+      Text(pic.isEmpty ? 'Face' : 'Face (when there is no photo)', style: tx(12.5, w: 800, color: t.dim)),
       const SizedBox(height: 8),
       Wrap(spacing: 6, runSpacing: 6, children: [
         for (final f in ['', ...kFaces])
@@ -685,17 +726,26 @@ class _Round extends StatelessWidget {
       );
 }
 
-/// Someone's face: their emoji on their colour, else their initial.
+/// Someone's face: their picture, else their emoji on their colour, else their initial.
 class _Face extends StatelessWidget {
-  const _Face({required this.name, required this.face, required this.color, this.size = 30, this.host = false});
+  const _Face({required this.name, required this.face, required this.color, this.size = 30, this.host = false, this.img});
   final String name, face;
   final int color;
   final double size;
   final bool host;
+  final Uint8List? img;
 
   @override
   Widget build(BuildContext context) {
     final c = host ? Tok.of(context).accentInk : faceColor(color);
+    if (img != null) {
+      return Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+        child: ClipOval(child: Image.memory(img!, width: size, height: size, fit: BoxFit.cover, gaplessPlayback: true)),
+      );
+    }
     return Container(
       width: size,
       height: size,
@@ -727,7 +777,7 @@ class _Me extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(8, 8, 14, 8),
         decoration: BoxDecoration(color: t.card.withValues(alpha: .6), borderRadius: BorderRadius.circular(18)),
         child: Row(children: [
-          _Face(name: deck.liveName.isEmpty ? 'You' : deck.liveName, face: deck.liveFace, color: deck.liveColor, size: 38),
+          _Face(name: deck.liveName.isEmpty ? 'You' : deck.liveName, face: deck.liveFace, color: deck.liveColor, size: 38, img: deck.livePicBytes),
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -762,8 +812,9 @@ class _LiveChip extends StatelessWidget {
 }
 
 class _Person extends StatelessWidget {
-  const _Person({required this.name, required this.face, required this.color, required this.you, this.onTap});
+  const _Person({required this.name, required this.face, required this.color, required this.you, this.img, this.onTap});
   final String name, face;
+  final Uint8List? img;
   final int color;
   final bool you;
   final VoidCallback? onTap;
@@ -779,7 +830,7 @@ class _Person extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(2.5),
           decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: you ? c : Colors.transparent, width: 2)),
-          child: _Face(name: shown, face: face, color: color, size: 48),
+          child: _Face(name: shown, face: face, color: color, size: 48, img: img),
         ),
         const SizedBox(height: 4),
         Text(shown, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11, w: 700, color: you ? c : t.text)),
@@ -790,8 +841,9 @@ class _Person extends StatelessWidget {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble(this.m);
+  const _Bubble(this.m, {this.img});
   final _Msg m;
+  final Uint8List? img;
 
   @override
   Widget build(BuildContext context) {
@@ -819,7 +871,7 @@ class _Bubble extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 6, right: 40),
       child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        _Face(name: name, face: m.face, color: m.color, host: m.host, size: 32),
+        _Face(name: name, face: m.face, color: m.color, host: m.host, size: 32, img: img),
         const SizedBox(width: 8),
         Flexible(
           child: Container(

@@ -1151,22 +1151,22 @@
         <translation>나</translation>
     </message>
     <message>
-        <location filename="../qml/LiveOverlay.qml" line="120" />
+        <location filename="../qml/LiveOverlay.qml" line="121" />
         <source>Say something to the room</source>
         <translation>방에 한마디</translation>
     </message>
     <message>
-        <location filename="../qml/LiveOverlay.qml" line="133" />
+        <location filename="../qml/LiveOverlay.qml" line="134" />
         <source>Emoji</source>
         <translation>이모지</translation>
     </message>
     <message>
-        <location filename="../qml/LiveOverlay.qml" line="144" />
+        <location filename="../qml/LiveOverlay.qml" line="145" />
         <source>Send</source>
         <translation>보내기</translation>
     </message>
     <message>
-        <location filename="../qml/LiveOverlay.qml" line="163" />
+        <location filename="../qml/LiveOverlay.qml" line="164" />
         <source>Send a heart</source>
         <translation>하트 보내기</translation>
     </message>
@@ -1174,108 +1174,104 @@
 <context>
     <name>LivePanel</name>
     <message>
-        <location filename="../qml/LivePanel.qml" line="36" />
+        <location filename="../qml/LivePanel.qml" line="188" />
         <source>Ended</source>
         <translation>종료됨</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="44" />
+        <location filename="../qml/LivePanel.qml" line="197" />
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="52" />
+        <location filename="../qml/LivePanel.qml" line="228" />
         <source>Live room ended</source>
         <translation>라이브 방이 종료되었습니다</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="56" />
+        <location filename="../qml/LivePanel.qml" line="232" />
         <source>%1 min on air · %2 watched at most · %3 messages · %4 hearts</source>
         <translation>방송 %1분 · 최대 시청 %2 · 메시지 %3 · 하트 %4</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="67" />
+        <location filename="../qml/LivePanel.qml" line="244" />
         <source>Watching · %1 of %2 · straight to this PC</source>
         <translation>시청 중 · %2대 중 %1대 · 이 PC에 직접</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="101" />
+        <location filename="../qml/LivePanel.qml" line="305" />
         <source>Free seat</source>
         <translation>빈자리</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="102" />
-        <source>Watching</source>
-        <translation>시청 중</translation>
+        <location filename="../qml/LivePanel.qml" line="346" />
+        <source>Chat</source>
+        <translation>채팅</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="102" />
-        <source>Connecting…</source>
-        <translation>연결 중…</translation>
+        <location filename="../qml/LivePanel.qml" line="567" />
+        <source>Send a heart</source>
+        <translation>하트 보내기</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="108" />
+        <location filename="../qml/LivePanel.qml" line="589" />
+        <source>Chat isn't saved after the room ends</source>
+        <translation>채팅은 방이 끝나면 저장되지 않아요</translation>
+    </message>
+    <message>
+        <location filename="../qml/LivePanel.qml" line="314" />
         <source>Move %1 out of the room</source>
         <translation>%1을(를) 방에서 내보내기</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="122" />
+        <location filename="../qml/LivePanel.qml" line="328" />
         <source>Phones join from their Live tab, whenever they like, and see this second.</source>
         <translation>휴대폰은 언제든 Live 탭에서 참여해 지금 이 순간을 봅니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="130" />
-        <source>Chat %1</source>
-        <translation>채팅 %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/LivePanel.qml" line="180" />
+        <location filename="../qml/LivePanel.qml" line="461" />
         <source>Nobody has said anything yet</source>
         <translation>아직 아무도 말하지 않았습니다</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="180" />
+        <location filename="../qml/LivePanel.qml" line="461" />
         <source>Chat is off for this room</source>
         <translation>이 방은 채팅이 꺼져 있습니다</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="198" />
+        <location filename="../qml/LivePanel.qml" line="522" />
         <source>Emoji</source>
         <translation>이모지</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="209" />
+        <location filename="../qml/LivePanel.qml" line="533" />
         <source>Say something to the room</source>
         <translation>방에 한마디</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="220" />
+        <location filename="../qml/LivePanel.qml" line="546" />
         <source>Send</source>
         <translation>보내기</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../qml/LivePanel.qml" line="229" />
-        <source>%n heart(s) · chat isn't saved after the room ends</source>
-        <translation><numerusform>하트 %n개 · 채팅은 방이 끝나면 저장되지 않습니다</numerusform></translation>
-    </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="238" />
-        <location filename="../qml/LivePanel.qml" line="262" />
+        <location filename="../qml/LivePanel.qml" line="595" />
+        <location filename="../qml/LivePanel.qml" line="600" />
+        <location filename="../qml/LivePanel.qml" line="632" />
         <source>End live</source>
         <translation>라이브 종료</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="249" />
+        <location filename="../qml/LivePanel.qml" line="619" />
         <source>Leaving the player ends the live room.</source>
         <translation>플레이어를 나가면 라이브 방이 끝납니다.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LivePanel.qml" line="255" />
+        <location filename="../qml/LivePanel.qml" line="625" />
         <source>%n phone(s) are watching. The video stops for everyone; it stays on this PC.</source>
         <translation><numerusform>휴대폰 %n대가 보고 있습니다. 동영상은 모두에게서 멈추지만 이 PC에는 남아 있습니다.</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="261" />
+        <location filename="../qml/LivePanel.qml" line="631" />
         <source>Keep going</source>
         <translation>계속하기</translation>
     </message>

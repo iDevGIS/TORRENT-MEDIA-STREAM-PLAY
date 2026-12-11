@@ -86,7 +86,10 @@ class PosterTile extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 6),
                   decoration: BoxDecoration(color: const Color(0xE0FFFFFF), borderRadius: BorderRadius.circular(9)),
                   alignment: Alignment.center,
-                  child: Text(v['music'] == true ? '$eps ♪' : '$eps EP', style: tx(9, w: 800, color: kInk)),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Text(v['music'] == true ? '$eps' : '$eps EP', style: tx(9, w: 800, color: kInk)),
+                    if (v['music'] == true) ...[const SizedBox(width: 2), const Ico('note', size: 9, color: kInk, stroke: 2.4)],
+                  ]),
                 ),
               ),
             Positioned(

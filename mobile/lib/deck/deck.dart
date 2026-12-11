@@ -3,6 +3,7 @@
 // A phone may be paired with several PCs ("Your PCs", as in PC-WRAP Deck) and is connected to one at a time.
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
@@ -15,6 +16,9 @@ import '../core/sub_style.dart';
 import '../version.dart';
 import 'p2p.dart';
 import 'store.dart';
+
+/// The biggest picture a phone may show in a live room (the PC's live.PIC_MAX).
+const kLivePicMax = 6 * 1024;
 
 enum DeckStatus { starting, unpaired, connecting, online, offline, blocked }
 
@@ -89,18 +93,55 @@ class Deck extends ChangeNotifier {
   String liveName = '', liveFace = '';
   int liveColor = 0;
 
+  /// This phone's picture in the room: a small JPEG in base64 ('' = none; its emoji or initial shows instead).
+  /// It goes with live.profile (not live.join, kept small); others' pictures come once each by key (live.pic).
+  String livePic = '';
+  Uint8List? _livePicBytes;
+  Uint8List? get livePicBytes => livePic.isEmpty ? null : (_livePicBytes ??= base64Decode(livePic));
+  final _pics = <String, Uint8List>{};
+  final _picAsked = <String>{};
+
+  /// Someone's picture by the key seats, chat and hearts carry: null until it has come (then listeners hear).
+  Uint8List? picOf(String key) {
+    if (key.isEmpty) return null;
+    final got = _pics[key];
+    if (got != null || !liveOn || !_picAsked.add(key)) return got;
+    unawaited(cmd('live.pic', {'key': key}).then((r) {
+      final b = r.ok ? r.r['pic'] : null;
+      if (b is String) {
+        try {
+          _pics[key] = base64Decode(b);
+          notifyListeners();
+        } on FormatException {
+          // not a picture: the face stays
+        }
+      } else {
+        _picAsked.remove(key);
+      }
+    }));
+    return null;
+  }
+
+  /// The whole profile with the picture, for live.profile (after joining, and when it changes).
+  Map<String, Object> get liveProfileFull => {...liveProfile, 'pic': livePic};
+
   /// The room's sound off on this phone, and its subtitles (drawn here, in [subStyle]) on or off.
   bool liveMuted = false, liveSubs = true;
 
   Map<String, Object> get liveProfile => {'name': liveName, 'face': liveFace, 'color': liveColor};
 
-  Future<void> setLiveProfile({String? name, String? face, int? color}) async {
+  Future<void> setLiveProfile({String? name, String? face, int? color, String? pic}) async {
     liveName = (name ?? liveName).trim();
     liveFace = face ?? liveFace;
     liveColor = color ?? liveColor;
+    if (pic != null && pic != livePic) {
+      livePic = pic;
+      _livePicBytes = null;
+    }
     notifyListeners();
     await store.setPref('liveProfile', jsonEncode(liveProfile));
-    if (liveOn) unawaited(cmd('live.profile', liveProfile));
+    await store.setPref('livePic', livePic);
+    if (liveOn) unawaited(cmd('live.profile', liveProfileFull));
   }
 
   Future<void> setLiveMuted(bool v) async {
@@ -158,6 +199,7 @@ class Deck extends ChangeNotifier {
     } on FormatException {
       // kept from an older build: start over
     }
+    livePic = await store.pref('livePic') ?? '';
     liveMuted = await store.pref('liveMuted') == '1';
     liveSubs = await store.pref('liveSubs') != '0';
     _poll = Timer.periodic(const Duration(seconds: 3), (_) => _tick());

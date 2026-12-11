@@ -808,6 +808,7 @@ ZH_TW = {
     'Preview · what every phone will see': '預覽 · 每台手機將看到的畫面',
     'ROOM NAME': '房間名稱',
     'Ready': '就緒',
+    "Chat isn't saved after the room ends": '房間結束後聊天不會保存',
     'Say something to the room': '對房間說點什麼',
     'Send': '傳送',
     'Shown on every phone; not kept after the room': '在每台手機上顯示；房間結束後不保留',

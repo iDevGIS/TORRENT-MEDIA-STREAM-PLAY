@@ -1230,6 +1230,7 @@ T = {
     'Preview · what every phone will see': ('ตัวอย่าง · ที่มือถือทุกเครื่องจะเห็น', 'プレビュー · すべてのスマホに映るもの', '미리보기 · 모든 휴대폰에 보일 화면', '预览 · 每台手机将看到的画面', 'Xem trước · mọi điện thoại sẽ thấy', 'Pratinjau · yang akan dilihat setiap ponsel'),
     'ROOM NAME': ('ชื่อห้อง', 'ルーム名', '방 이름', '房间名称', 'TÊN PHÒNG', 'NAMA RUANG'),
     'Ready': ('พร้อม', '準備完了', '준비됨', '就绪', 'Sẵn sàng', 'Siap'),
+    "Chat isn't saved after the room ends": ('แชตไม่ถูกเก็บไว้หลังปิดห้อง', 'チャットはルーム終了後に残りません', '채팅은 방이 끝나면 저장되지 않아요', '房间结束后聊天不会保存', 'Trò chuyện không được lưu sau khi phòng kết thúc', 'Obrolan tidak disimpan setelah ruang berakhir'),
     'Say something to the room': ('พูดอะไรกับห้องหน่อย', 'ルームに一言', '방에 한마디', '对房间说点什么', 'Nói gì đó với phòng', 'Katakan sesuatu ke ruang'),
     'Send': ('ส่ง', '送信', '보내기', '发送', 'Gửi', 'Kirim'),
     'Shown on every phone; not kept after the room': ('แสดงบนมือถือทุกเครื่อง ไม่เก็บไว้หลังปิดห้อง', 'すべてのスマホに表示され、ルーム終了後は残りません', '모든 휴대폰에 표시되며 방이 끝나면 남지 않습니다', '在每台手机上显示；房间结束后不保留', 'Hiện trên mọi điện thoại; không lưu sau khi phòng kết thúc', 'Tampil di setiap ponsel; tidak disimpan setelah ruang'),

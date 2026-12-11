@@ -72,6 +72,8 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Pick a photo to show as you in a live room.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>The camera scans the pairing code your PC shows.</string>
 	<key>NSLocalNetworkUsageDescription</key>

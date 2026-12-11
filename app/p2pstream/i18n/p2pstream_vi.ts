@@ -1151,22 +1151,22 @@
         <translation>Bạn</translation>
     </message>
     <message>
-        <location filename="../qml/LiveOverlay.qml" line="120" />
+        <location filename="../qml/LiveOverlay.qml" line="121" />
         <source>Say something to the room</source>
         <translation>Nói gì đó với phòng</translation>
     </message>
     <message>
-        <location filename="../qml/LiveOverlay.qml" line="133" />
+        <location filename="../qml/LiveOverlay.qml" line="134" />
         <source>Emoji</source>
         <translation>Biểu tượng cảm xúc</translation>
     </message>
     <message>
-        <location filename="../qml/LiveOverlay.qml" line="144" />
+        <location filename="../qml/LiveOverlay.qml" line="145" />
         <source>Send</source>
         <translation>Gửi</translation>
     </message>
     <message>
-        <location filename="../qml/LiveOverlay.qml" line="163" />
+        <location filename="../qml/LiveOverlay.qml" line="164" />
         <source>Send a heart</source>
         <translation>Gửi tim</translation>
     </message>
@@ -1174,108 +1174,104 @@
 <context>
     <name>LivePanel</name>
     <message>
-        <location filename="../qml/LivePanel.qml" line="36" />
+        <location filename="../qml/LivePanel.qml" line="188" />
         <source>Ended</source>
         <translation>Đã kết thúc</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="44" />
+        <location filename="../qml/LivePanel.qml" line="197" />
         <source>Close</source>
         <translation>Đóng</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="52" />
+        <location filename="../qml/LivePanel.qml" line="228" />
         <source>Live room ended</source>
         <translation>Phòng live đã kết thúc</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="56" />
+        <location filename="../qml/LivePanel.qml" line="232" />
         <source>%1 min on air · %2 watched at most · %3 messages · %4 hearts</source>
         <translation>Phát %1 phút · tối đa %2 người xem · %3 tin nhắn · %4 tim</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="67" />
+        <location filename="../qml/LivePanel.qml" line="244" />
         <source>Watching · %1 of %2 · straight to this PC</source>
         <translation>Đang xem · %1/%2 · thẳng tới PC này</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="101" />
+        <location filename="../qml/LivePanel.qml" line="305" />
         <source>Free seat</source>
         <translation>Chỗ trống</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="102" />
-        <source>Watching</source>
-        <translation>Đang xem</translation>
+        <location filename="../qml/LivePanel.qml" line="346" />
+        <source>Chat</source>
+        <translation>Trò chuyện</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="102" />
-        <source>Connecting…</source>
-        <translation>Đang kết nối…</translation>
+        <location filename="../qml/LivePanel.qml" line="567" />
+        <source>Send a heart</source>
+        <translation>Gửi tim</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="108" />
+        <location filename="../qml/LivePanel.qml" line="589" />
+        <source>Chat isn't saved after the room ends</source>
+        <translation>Trò chuyện không được lưu sau khi phòng kết thúc</translation>
+    </message>
+    <message>
+        <location filename="../qml/LivePanel.qml" line="314" />
         <source>Move %1 out of the room</source>
         <translation>Đưa %1 ra khỏi phòng</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="122" />
+        <location filename="../qml/LivePanel.qml" line="328" />
         <source>Phones join from their Live tab, whenever they like, and see this second.</source>
         <translation>Điện thoại vào từ tab Live bất cứ lúc nào và xem đúng giây này.</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="130" />
-        <source>Chat %1</source>
-        <translation>Trò chuyện %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/LivePanel.qml" line="180" />
+        <location filename="../qml/LivePanel.qml" line="461" />
         <source>Nobody has said anything yet</source>
         <translation>Chưa ai nói gì</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="180" />
+        <location filename="../qml/LivePanel.qml" line="461" />
         <source>Chat is off for this room</source>
         <translation>Phòng này đã tắt trò chuyện</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="198" />
+        <location filename="../qml/LivePanel.qml" line="522" />
         <source>Emoji</source>
         <translation>Biểu tượng cảm xúc</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="209" />
+        <location filename="../qml/LivePanel.qml" line="533" />
         <source>Say something to the room</source>
         <translation>Nói gì đó với phòng</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="220" />
+        <location filename="../qml/LivePanel.qml" line="546" />
         <source>Send</source>
         <translation>Gửi</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../qml/LivePanel.qml" line="229" />
-        <source>%n heart(s) · chat isn't saved after the room ends</source>
-        <translation><numerusform>%n trái tim · trò chuyện không được lưu sau khi phòng kết thúc</numerusform></translation>
-    </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="238" />
-        <location filename="../qml/LivePanel.qml" line="262" />
+        <location filename="../qml/LivePanel.qml" line="595" />
+        <location filename="../qml/LivePanel.qml" line="600" />
+        <location filename="../qml/LivePanel.qml" line="632" />
         <source>End live</source>
         <translation>Kết thúc live</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="249" />
+        <location filename="../qml/LivePanel.qml" line="619" />
         <source>Leaving the player ends the live room.</source>
         <translation>Rời trình phát sẽ kết thúc phòng live.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LivePanel.qml" line="255" />
+        <location filename="../qml/LivePanel.qml" line="625" />
         <source>%n phone(s) are watching. The video stops for everyone; it stays on this PC.</source>
         <translation><numerusform>%n điện thoại đang xem. Video sẽ dừng với mọi người; nó vẫn ở trên PC này.</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="261" />
+        <location filename="../qml/LivePanel.qml" line="631" />
         <source>Keep going</source>
         <translation>Tiếp tục</translation>
     </message>

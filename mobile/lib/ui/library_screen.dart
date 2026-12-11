@@ -1,8 +1,7 @@
-// The PC's library on the phone (design 03b): a picture header that turns every 5 s (continue / new / downloading),
-// the filters, Continue watching, and On your PC (See all opens the grid). Every phone sees every video and whether
+// The PC's library on the phone (design 03b): a picture header you can swipe that turns every 7 s (continue / new /
+// downloading), the live room when it is open, Continue watching, then Series, Movies and Music in rows of wide frames
+// (what is still downloading gets its own row first); See all opens the grid with the filters. Every phone sees every video and whether
 // it is ready or how far it has downloaded; a Viewer never sees peers or speeds (the PC leaves them out).
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 
 import '../deck/deck.dart';
@@ -12,8 +11,10 @@ import 'kit.dart';
 import 'player_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
-  const LibraryScreen({super.key, required this.deck});
+  const LibraryScreen({super.key, required this.deck, this.onLive});
   final Deck deck;
+  /// Opens the Live tab (the LIVE NOW card).
+  final VoidCallback? onLive;
 
   @override
   State<LibraryScreen> createState() => _LibraryScreenState();
@@ -36,27 +37,16 @@ void openVideo(BuildContext context, Deck deck, Map<String, dynamic> v) => Navig
         : DetailsScreen(deck: deck, id: v['id'] as String)));
 
 class _LibraryScreenState extends State<LibraryScreen> {
-  String filter = 'all';
-  int slide = 0;
-  Timer? _turn;
-
+  final scroll = ScrollController();
   Deck get deck => widget.deck;
 
   @override
-  void initState() {
-    super.initState();
-    _turn = Timer.periodic(const Duration(seconds: 5), (_) {
-      if (mounted) setState(() => slide++);
-    });
-  }
-
-  @override
   void dispose() {
-    _turn?.cancel();
+    scroll.dispose();
     super.dispose();
   }
 
-  /// Up to three pictures for the header: what you were watching, the newest ready one, one still downloading.
+  /// Up to four pictures for the header: what you were watching, the newest ready one, one still downloading, more.
   List<(Map<String, dynamic>, String)> _slides(List<Map<String, dynamic>> vs) {
     final out = <(Map<String, dynamic>, String)>[];
     bool taken(Map<String, dynamic> v) => out.any((o) => o.$1['id'] == v['id']);
@@ -67,8 +57,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
     if (fresh.isNotEmpty) out.add((fresh.first, 'new'));
     final loading = vs.where((v) => v['state'] == 'downloading' && !taken(v)).toList();
     if (loading.isNotEmpty) out.add((loading.first, 'loading'));
+    for (final v in fresh) {
+      if (out.length >= 4) break;
+      if (!taken(v)) out.add((v, 'more'));
+    }
     for (final v in vs) {
-      if (out.length >= 3) break;
+      if (out.length >= 4) break;
       if (!taken(v)) out.add((v, 'more'));
     }
     return out;
@@ -76,7 +70,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = Tok.of(context);
     return ListenableBuilder(
       listenable: deck,
       builder: (context, _) {
@@ -85,112 +78,244 @@ class _LibraryScreenState extends State<LibraryScreen> {
         if (deck.status == DeckStatus.blocked) return _Blocked(deck: deck);
         if (!deck.loaded) return _Waiting(deck: deck);
         if (vs.isEmpty) return _Empty(deck: deck);
-        final slides = _slides(vs);
-        final cur = slides[slide % slides.length];
         final cont = vs.where((v) => Watch.of(v).started).toList()..sort((a, b) => Watch.of(b).at.compareTo(Watch.of(a).at));
-        final mine = vs.where((v) => keeps(filter, v)).toList()
-          ..sort((a, b) => ((b['added'] as num?) ?? 0).compareTo((a['added'] as num?) ?? 0));
-        final heroH = 300 + top - 47;
-        return RefreshIndicator(
+        final byAdded = [...vs]..sort((a, b) => ((b['added'] as num?) ?? 0).compareTo((a['added'] as num?) ?? 0));
+        bool busy(Map<String, dynamic> v) => v['state'] != 'ready';
+        int eps(Map<String, dynamic> v) => (v['episodes'] as num?)?.toInt() ?? 0;
+        final loading = byAdded.where(busy).toList();
+        final series = byAdded.where((v) => !busy(v) && v['music'] != true && eps(v) > 1).toList();
+        final movies = byAdded.where((v) => !busy(v) && v['music'] != true && eps(v) <= 1).toList();
+        final music = byAdded.where((v) => !busy(v) && v['music'] == true).toList();
+        final w = MediaQuery.sizeOf(context).width;
+        Widget row(List<Map<String, dynamic>> list, {bool square = false}) => TileRow(gap: 12, children: [
+              for (final v in list.take(20))
+                _LandTile(deck: deck, v: v, width: square ? 128 : 176, square: square, onTap: () => openVideo(context, deck, v)),
+            ]);
+        final heroH = top + 452;
+        final t = Tok.of(context);
+        return Stack(children: [
+          RefreshIndicator(
           onRefresh: deck.refresh,
           edgeOffset: top + 40,
-          child: ListView(padding: EdgeInsets.zero, physics: const AlwaysScrollableScrollPhysics(), children: [
-            SizedBox(
-              height: heroH + 30,
-              child: Stack(children: [
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: heroH,
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 600),
-                    child: FadeHero(
-                        key: ValueKey(cur.$1['id']), height: heroH, child: Poster(id: cur.$1['id'] as String, cover: coverOf(deck, cur.$1), music: cur.$1['music'] == true, blur: 7)),
-                  ),
-                ),
-                Positioned(
-                  top: top + 5,
-                  left: 14,
-                  right: 14,
-                  child: Row(children: [
-                    Expanded(child: Align(alignment: Alignment.centerLeft, child: PcChip(deck: deck))),
-                    const SizedBox(width: 6),
-                    RoundBtn('search', overPicture: true, label: 'Search your library', onTap: () => _all(context, search: true)),
-                    const SizedBox(width: 6),
-                    RoleChip(remote: deck.isRemote, overPicture: true),
-                  ]),
-                ),
-                Positioned(
-                  left: 16,
-                  right: 16,
-                  bottom: 44, // long titles grow upwards, never into the filters
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 450),
-                    child: _Slide(
-                        key: ValueKey('s${cur.$1['id']}'),
-                        deck: deck,
-                        v: cur.$1,
-                        kind: cur.$2,
-                        count: slides.length,
-                        index: slide % slides.length,
-                        onDot: (i) => setState(() => slide = i)),
-                  ),
-                ),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: SizedBox(
-                    height: 30,
-                    child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 16), children: [
-                      for (final (k, label) in kFilters) ...[
-                        FilterChipT(label, n: vs.where((v) => keeps(k, v)).length, on: filter == k, onTap: () => setState(() => filter = k)),
-                        const SizedBox(width: 6),
-                      ],
-                    ]),
-                  ),
-                ),
-              ]),
-            ),
+          child: ListView(controller: scroll, padding: EdgeInsets.zero, physics: const AlwaysScrollableScrollPhysics(), children: [
+            _Hero(deck: deck, slides: _slides(vs), height: heroH, onSearch: () => _all(context, search: true)),
             if (deck.status != DeckStatus.online) _OfflineStrip(deck: deck),
+            if (deck.liveOn) _LiveCard(deck: deck, onTap: widget.onLive),
             if (cont.isNotEmpty) ...[
-              const SizedBox(height: 18),
-              SectionHead('Continue watching', trailing: '${cont.length}'),
-              const SizedBox(height: 10),
-              TileRow(gap: 10, children: [for (final v in cont) ContinueTile(deck: deck, v: v, onTap: () => openVideo(context, deck, v))]),
+              const _Head('Continue watching'),
+              if (cont.length == 1)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: _ContinueCard(deck: deck, v: cont.first, width: w - 32, height: ((w - 32) * 9 / 16).clamp(0, 210)),
+                )
+              else
+                TileRow(gap: 12, children: [for (final v in cont) _ContinueCard(deck: deck, v: v, width: 250, height: 141)]),
             ],
-            const SizedBox(height: 18),
-            SectionHead('On your PC', trailing: 'See all ${vs.length}', onTrailing: () => _all(context)),
-            const SizedBox(height: 10),
-            if (mine.isEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text('Nothing ${kFilters.firstWhere((f) => f.$1 == filter).$2.toLowerCase()} on the PC right now.',
-                    style: tx(12.5, color: t.dim)),
-              )
-            else
-              TileRow(children: [for (final v in mine.take(20)) PosterTile(deck: deck, v: v, onTap: () => openVideo(context, deck, v))]),
-            const SizedBox(height: 110),
+            if (loading.isNotEmpty) ...[_Head('Getting ready on your PC', count: loading.length), row(loading)],
+            if (series.isNotEmpty) ...[_Head('Series', count: series.length), row(series)],
+            if (movies.isNotEmpty) ...[_Head('Movies', count: movies.length), row(movies)],
+            if (music.isNotEmpty) ...[_Head('Music', count: music.length), row(music, square: true)],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 26, 16, 0),
+              child: Btn('See all ${vs.length} on your PC', icon: 'grid', kind: 'glass', height: 46, expand: true, size: 13.5, onTap: () => _all(context)),
+            ),
+            const SizedBox(height: 120),
           ]),
-        );
+          ),
+          // past the header, a veil under the status bar so the rows don't run into the clock
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            height: top + 18,
+            child: IgnorePointer(
+              child: AnimatedBuilder(
+                animation: scroll,
+                builder: (_, _) => Opacity(
+                  opacity: scroll.hasClients ? ((scroll.offset - heroH + top + 80) / 60).clamp(0.0, 1.0) : 0,
+                  child: DecoratedBox(
+                      decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [t.bg, t.bg.withValues(alpha: .85), t.bg.withValues(alpha: 0)],
+                              stops: const [0, .6, 1]))),
+                ),
+              ),
+            ),
+          ),
+        ]);
       },
     );
   }
 
   void _all(BuildContext context, {bool search = false}) =>
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => AllScreen(deck: deck, search: search, filter: filter)));
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => AllScreen(deck: deck, search: search)));
+}
+
+/// A section's title and how many it holds.
+class _Head extends StatelessWidget {
+  const _Head(this.title, {this.count});
+  final String title;
+  final int? count;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 24, 18, 11),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+        Text(title, style: sora(17, color: t.text)),
+        if (count != null) ...[
+          const SizedBox(width: 8),
+          Padding(padding: const EdgeInsets.only(bottom: 2), child: Text('$count', style: mono(12, w: 600, color: t.dim))),
+        ],
+      ]),
+    );
+  }
+}
+
+/// The header (design 03b): sharp pictures you can swipe, each slowly drawing closer while it shows; the bars along
+/// the bottom fill with the time left on each, and turn by themselves every 7 s.
+class _Hero extends StatefulWidget {
+  const _Hero({required this.deck, required this.slides, required this.height, required this.onSearch});
+  final Deck deck;
+  final List<(Map<String, dynamic>, String)> slides;
+  final double height;
+  final VoidCallback onSearch;
+
+  @override
+  State<_Hero> createState() => _HeroState();
+}
+
+class _HeroState extends State<_Hero> with SingleTickerProviderStateMixin {
+  static const _start = 6000; // a multiple of 1-4 slides: page 0 is the first slide
+  late final AnimationController run = AnimationController(vsync: this, duration: const Duration(seconds: 7))
+    ..addStatusListener(_turned)
+    ..forward();
+  final PageController pages = PageController(initialPage: _start);
+  int page = _start;
+
+  void _turned(AnimationStatus s) {
+    if (s == AnimationStatus.completed && mounted && widget.slides.length > 1 && pages.hasClients) {
+      pages.nextPage(duration: const Duration(milliseconds: 700), curve: Curves.easeInOutCubic);
+    }
+  }
+
+  @override
+  void dispose() {
+    run.dispose();
+    pages.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final deck = widget.deck;
+    final top = MediaQuery.paddingOf(context).top;
+    final n = widget.slides.length;
+    return SizedBox(
+      height: widget.height,
+      child: Stack(children: [
+        Positioned.fill(
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (e) {
+              if (e is ScrollStartNotification && e.dragDetails != null) run.stop();
+              if (e is ScrollEndNotification && !run.isAnimating && run.value < 1) run.forward();
+              return false;
+            },
+            child: PageView.builder(
+              controller: pages,
+              onPageChanged: (i) {
+                setState(() => page = i);
+                run.forward(from: 0);
+              },
+              itemBuilder: (context, i) {
+                final (v, kind) = widget.slides[i % n];
+                return _HeroPage(deck: deck, v: v, kind: kind, height: widget.height, run: i == page ? run : null);
+              },
+            ),
+          ),
+        ),
+        Positioned(
+          top: top + 5,
+          left: 14,
+          right: 14,
+          child: Row(children: [
+            Expanded(child: Align(alignment: Alignment.centerLeft, child: PcChip(deck: deck))),
+            const SizedBox(width: 6),
+            RoundBtn('search', overPicture: true, label: 'Search your library', onTap: widget.onSearch),
+            const SizedBox(width: 6),
+            RoleChip(remote: deck.isRemote, overPicture: true),
+          ]),
+        ),
+        if (n > 1)
+          Positioned(
+            left: 18,
+            right: 18,
+            bottom: 2,
+            child: Row(children: [
+              for (var k = 0; k < n; k++) ...[
+                if (k > 0) const SizedBox(width: 5),
+                Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => pages.animateToPage(page - page % n + k,
+                        duration: const Duration(milliseconds: 500), curve: Curves.easeInOutCubic),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: _Segment(fill: k < page % n ? null : k == page % n ? run : const AlwaysStoppedAnimation(0.0)),
+                    ),
+                  ),
+                ),
+              ],
+            ]),
+          ),
+      ]),
+    );
+  }
+}
+
+/// One bar under the header: full (null), filling with the slide's time, or empty.
+class _Segment extends StatelessWidget {
+  const _Segment({required this.fill});
+  final Animation<double>? fill;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    final ink = t.dark ? Colors.white : t.text;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(2),
+      child: SizedBox(
+        height: 3,
+        child: Stack(fit: StackFit.expand, children: [
+          ColoredBox(color: ink.withValues(alpha: .18)),
+          if (fill == null)
+            ColoredBox(color: ink.withValues(alpha: .85))
+          else
+            AnimatedBuilder(
+              animation: fill!,
+              builder: (_, _) => FractionallySizedBox(
+                alignment: Alignment.centerLeft,
+                widthFactor: fill!.value,
+                child: const DecoratedBox(decoration: BoxDecoration(gradient: kGrad)),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
 }
 
 /// One picture of the header: its tag, title, what it is, and Play / Resume.
-class _Slide extends StatelessWidget {
-  const _Slide(
-      {super.key, required this.deck, required this.v, required this.kind, required this.count, required this.index, required this.onDot});
+class _HeroPage extends StatelessWidget {
+  const _HeroPage({required this.deck, required this.v, required this.kind, required this.height, this.run});
   final Deck deck;
   final Map<String, dynamic> v;
   final String kind;
-  final int count, index;
-  final ValueChanged<int> onDot;
+  final double height;
+  final Animation<double>? run; // the slide showing now: it draws closer as its time runs
 
   @override
   Widget build(BuildContext context) {
@@ -198,55 +323,317 @@ class _Slide extends StatelessWidget {
     final s = VState.of(context, v);
     final w = Watch.of(v);
     final pct = (((v['progress'] as num?) ?? 0) * 100).floor();
+    final eps = (v['episodes'] as num?)?.toInt() ?? 0;
     final tag = switch (kind) {
-      'continue' => 'CONTINUE · ${leftText(w.pos, w.dur).toUpperCase()}',
+      'continue' => 'CONTINUE WATCHING',
       'new' => 'NEW ON YOUR PC',
       'loading' => 'DOWNLOADING · $pct%',
-      _ => s.kind == 'paused' ? 'PAUSED ON THE PC' : 'ON YOUR PC',
+      _ => s.kind == 'paused' ? 'PAUSED ON THE PC' : v['music'] == true ? 'MUSIC ON YOUR PC' : eps > 1 ? 'SERIES ON YOUR PC' : 'ON YOUR PC',
     };
     final lit = kind == 'continue' || kind == 'new';
     final meta = [
-      s.label,
+      if (s.kind != 'ready') s.label,
+      if (eps > 1) countOf(v, eps),
       bytes((v['size'] as num?) ?? 0),
-      if (((v['episodes'] as num?) ?? 0) > 1) countOf(v, (v['episodes'] as num).toInt()),
       'added ${dayText((v['added'] as num?) ?? 0)}',
-    ].join(' · ');
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Container(
-        height: 20,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: BoxDecoration(
-          gradient: lit ? kGrad : null,
-          color: lit ? null : s.kind == 'paused' ? const Color(0x52F3C27A) : const Color(0x590A0C14),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: const Color(0x33FFFFFF)),
+    ].join('  ·  ');
+    final pic = Poster(id: v['id'] as String, cover: coverOf(deck, v), music: v['music'] == true);
+    return Stack(children: [
+      Positioned.fill(
+        child: FadeHero(
+          height: height,
+          fadeFrom: .6,
+          child: run == null
+              ? pic
+              : AnimatedBuilder(
+                  animation: run!,
+                  builder: (_, child) => Transform.scale(
+                      scale: 1 + .08 * Curves.easeOut.transform(run!.value), alignment: const Alignment(.15, -.2), child: child),
+                  child: pic,
+                ),
         ),
-        child: Center(widthFactor: 1, child: Text(tag, style: tx(9.5, w: 800, spacing: .8, color: lit ? kInk : Colors.white))),
       ),
-      const SizedBox(height: 6),
-      Text(titleOf(v), maxLines: 2, overflow: TextOverflow.ellipsis, style: sora(26, color: t.text, height: 1.05)),
-      const SizedBox(height: 4),
-      Text(meta, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11.5, w: 500, color: t.dim)),
-      const SizedBox(height: 10),
-      Row(children: [
-        Btn(kind == 'continue' ? 'Resume' : s.kind == 'paused' ? 'Watch anyway' : 'Play',
-            icon: 'play', kind: s.kind == 'paused' ? 'warm' : 'cta', height: 40, size: 13.5, onTap: () => playVideo(context, deck, v)),
-        const SizedBox(width: 8),
-        RoundBtn('info', size: 40, label: 'Details', onTap: () => openVideo(context, deck, v)),
-        const Spacer(),
-        for (var i = 0; i < count; i++)
-          GestureDetector(
-            onTap: () => onDot(i),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              width: i == index ? 18 : 6,
-              height: 6,
-              margin: const EdgeInsets.only(left: 5),
-              decoration: BoxDecoration(color: i == index ? t.text : t.text.withValues(alpha: .3), borderRadius: BorderRadius.circular(3)),
+      Positioned(
+        left: 18,
+        right: 18,
+        bottom: 30,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Container(
+            height: 22,
+            padding: const EdgeInsets.symmetric(horizontal: 9),
+            decoration: BoxDecoration(
+              gradient: lit ? kGrad : null,
+              color: lit ? null : s.kind == 'paused' ? const Color(0x52F3C27A) : const Color(0x660A0C14),
+              borderRadius: BorderRadius.circular(11),
+              border: Border.all(color: const Color(0x33FFFFFF)),
+            ),
+            child: Center(widthFactor: 1, child: Text(tag, style: tx(9.5, w: 800, spacing: 1, color: lit ? kInk : Colors.white))),
+          ),
+          const SizedBox(height: 8),
+          Text(titleOf(v),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: sora(31, color: t.text, height: 1.04).copyWith(shadows: [
+                if (t.dark) const Shadow(color: Color(0x66000000), blurRadius: 18, offset: Offset(0, 2)),
+              ])),
+          const SizedBox(height: 6),
+          if (kind == 'continue' && w.dur > 0) ...[
+            Row(children: [
+              SizedBox(width: 96, child: Bar(w.frac, height: 4, track: t.text.withValues(alpha: .2))),
+              const SizedBox(width: 9),
+              Flexible(child: Text(leftText(w.pos, w.dur), maxLines: 1, style: tx(12, w: 600, color: t.text))),
+            ]),
+            const SizedBox(height: 4),
+          ],
+          Text(meta, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11.5, w: 500, color: t.dim)),
+          const SizedBox(height: 14),
+          Row(children: [
+            Btn(kind == 'continue' ? 'Resume' : s.kind == 'paused' ? 'Watch anyway' : 'Play',
+                icon: 'play', kind: s.kind == 'paused' ? 'warm' : 'cta', height: 44, size: 14, onTap: () => playVideo(context, deck, v)),
+            const SizedBox(width: 10),
+            RoundBtn('info', size: 44, label: 'Details', onTap: () => openVideo(context, deck, v)),
+          ]),
+        ]),
+      ),
+    ]);
+  }
+}
+
+/// "LIVE NOW": the PC's room is open to this phone; a tap goes to the Live tab.
+class _LiveCard extends StatelessWidget {
+  const _LiveCard({required this.deck, this.onTap});
+  final Deck deck;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    final room = deck.live;
+    final id = room['id'] as String? ?? '';
+    final title = (room['title'] as String?)?.isNotEmpty == true ? room['title'] as String : (room['name'] as String? ?? 'Live');
+    final watching = (room['watching'] as num?)?.toInt() ?? 0;
+    final v = deck.videos.where((x) => x['id'] == id).firstOrNull;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+      child: Tap(
+        onTap: onTap,
+        label: 'Join the live room',
+        child: Container(
+          padding: const EdgeInsets.all(1.5),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            gradient: const LinearGradient(colors: [Color(0xFFF2788C), Color(0xFFF5A98A), Color(0xFFB8ACF5), Color(0xFFA9DCE8)]),
+          ),
+          child: Container(
+            height: 62,
+            padding: const EdgeInsets.symmetric(horizontal: 9),
+            decoration: BoxDecoration(color: t.cardSolid, borderRadius: BorderRadius.circular(18.5)),
+            child: Row(children: [
+              SizedBox(
+                width: 44,
+                height: 44,
+                child: Stack(clipBehavior: Clip.none, children: [
+                  Positioned.fill(child: Poster(id: id.isEmpty ? 'live' : id, cover: v == null ? '' : coverOf(deck, v), radius: 12)),
+                  Positioned(
+                    right: -3,
+                    top: -3,
+                    child: Container(
+                        width: 12,
+                        height: 12,
+                        decoration: BoxDecoration(color: kLive, shape: BoxShape.circle, border: Border.all(color: t.cardSolid, width: 2))),
+                  ),
+                ]),
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('LIVE NOW', style: tx(9.5, w: 800, spacing: 1, color: const Color(0xFFEE8696))),
+                  const SizedBox(height: 2),
+                  Text.rich(
+                    TextSpan(children: [
+                      TextSpan(text: title, style: tx(13.5, w: 700, color: t.text)),
+                      TextSpan(text: '  ·  $watching watching', style: tx(12, w: 500, color: t.dim)),
+                    ]),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                height: 32,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    gradient: const LinearGradient(colors: [Color(0xFFF2788C), Color(0xFFF5A98A)])),
+                child: Text('Join', style: tx(12.5, w: 700, color: kInk)),
+              ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A big "continue" card: the frame, a play button that resumes, the title and the time left over it.
+class _ContinueCard extends StatelessWidget {
+  const _ContinueCard({required this.deck, required this.v, required this.width, required this.height});
+  final Deck deck;
+  final Map<String, dynamic> v;
+  final double width, height;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    final w = Watch.of(v);
+    return Tap(
+      onTap: () => openVideo(context, deck, v),
+      label: titleOf(v),
+      child: Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), boxShadow: [
+          BoxShadow(color: t.dark ? const Color(0x66000000) : const Color(0x2E282846), blurRadius: 24, offset: const Offset(0, 10)),
+        ]),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: Stack(fit: StackFit.expand, children: [
+            Poster(id: v['id'] as String, cover: coverOf(deck, v), music: v['music'] == true),
+            const DecoratedBox(
+                decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Colors.transparent, Color(0xB3000000)],
+                        stops: [.35, 1]))),
+            Positioned(
+              left: 12,
+              right: 12,
+              bottom: 14,
+              child: Row(children: [
+                Tap(
+                  onTap: () => playVideo(context, deck, v),
+                  label: 'Resume',
+                  child: Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: const Color(0xF2FFFFFF),
+                      shape: BoxShape.circle,
+                      boxShadow: const [BoxShadow(color: Color(0x59000000), blurRadius: 14, offset: Offset(0, 4))],
+                    ),
+                    child: const Center(child: Padding(padding: EdgeInsets.only(left: 2), child: Ico('play', size: 18, color: kInk))),
+                  ),
+                ),
+                const SizedBox(width: 11),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                    Text(titleOf(v), maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(14, w: 700, color: Colors.white)),
+                    if (w.dur > 0)
+                      Text(leftText(w.pos, w.dur), maxLines: 1, style: tx(11.5, w: 500, color: const Color(0xCCFFFFFF))),
+                  ]),
+                ),
+              ]),
+            ),
+            Positioned(left: 0, right: 0, bottom: 0, child: Bar(w.frac, height: 4, track: const Color(0x40FFFFFF))),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// A video in the rows: its frame (16:9; square for an album), a badge only when it is not ready yet or new, the
+/// episode count, then the title and what it is.
+class _LandTile extends StatelessWidget {
+  const _LandTile({required this.deck, required this.v, required this.width, required this.onTap, this.square = false});
+  final Deck deck;
+  final Map<String, dynamic> v;
+  final double width;
+  final VoidCallback onTap;
+  final bool square;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    final s = VState.of(context, v);
+    final eps = (v['episodes'] as num?)?.toInt() ?? 0;
+    final music = v['music'] == true;
+    final watch = Watch.of(v);
+    final fresh = s.kind == 'ready' && s.label.endsWith('new');
+    final sub = s.kind != 'ready'
+        ? s.label
+        : [if (eps > 1) countOf(v, eps), bytes((v['size'] as num?) ?? 0)].join(' · ');
+    final bar = s.kind != 'ready' ? s.pct : watch.started ? watch.frac : null;
+    Widget chip(Widget child, {Color? bg, Gradient? grad}) => Container(
+          height: 19,
+          padding: const EdgeInsets.symmetric(horizontal: 7),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: bg, gradient: grad, borderRadius: BorderRadius.circular(10)),
+          child: child,
+        );
+    return Tap(
+      onTap: onTap,
+      label: titleOf(v),
+      child: SizedBox(
+        width: width,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          AspectRatio(
+            aspectRatio: square ? 1 : 16 / 9,
+            child: Container(
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(14), boxShadow: [
+                BoxShadow(color: t.dark ? const Color(0x59000000) : const Color(0x26282846), blurRadius: 18, offset: const Offset(0, 8)),
+              ]),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Stack(fit: StackFit.expand, children: [
+                  Poster(id: v['id'] as String, cover: coverOf(deck, v), music: music),
+                  if (s.kind != 'ready')
+                    Positioned(
+                      left: 6,
+                      top: 6,
+                      child: chip(
+                          Row(mainAxisSize: MainAxisSize.min, children: [
+                            Container(width: 5, height: 5, decoration: BoxDecoration(color: s.dot, shape: BoxShape.circle)),
+                            const SizedBox(width: 4),
+                            Text(s.badge, style: tx(9.5, w: 800, color: Colors.white)),
+                          ]),
+                          bg: const Color(0x99080A12)),
+                    )
+                  else if (fresh)
+                    Positioned(left: 6, top: 6, child: chip(Text('NEW', style: tx(9, w: 800, spacing: .8, color: kInk)), grad: kGrad)),
+                  if (eps > 1)
+                    Positioned(
+                      right: 6,
+                      bottom: 8,
+                      child: chip(
+                          Row(mainAxisSize: MainAxisSize.min, children: [
+                            Text(music ? '$eps' : '$eps EP', style: tx(9.5, w: 800, color: kInk)),
+                            if (music) ...[const SizedBox(width: 3), const Ico('note', size: 10, color: kInk, stroke: 2.4)],
+                          ]),
+                          bg: const Color(0xE6FFFFFF)),
+                    ),
+                  if (bar != null)
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: Bar(bar, height: 3, track: const Color(0x40FFFFFF), color: s.kind == 'ready' ? null : s.bar),
+                    ),
+                ]),
+              ),
             ),
           ),
-      ]),
-    ]);
+          const SizedBox(height: 8),
+          Text(titleOf(v), maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(12.5, w: 700, color: t.text)),
+          const SizedBox(height: 1),
+          Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: tx(11, w: s.kind == 'ready' ? 500 : 600, color: s.kind == 'ready' ? t.dim : s.ink)),
+        ]),
+      ),
+    );
   }
 }
 

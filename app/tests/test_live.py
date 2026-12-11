@@ -1,5 +1,6 @@
 """Live room (deck/live.py): one decode and one encode, the same packets to every phone, play / pause / seek for all."""
 import asyncio
+import base64
 import fractions
 import time
 
@@ -262,6 +263,21 @@ def test_phones_join_the_room_chat_and_see_it_end(tmp_path, monkeypatch):
         assert got["host"] and got["count"] == 2
         assert srv.live.summary()["hearts"] == 2 and srv.live.summary()["messages"] == 1
 
+        # a picture: phones get its key on seats and chat, and the picture itself once, from live.pic
+        jpeg = base64.b64encode(b"\xff\xd8\xff\xe0" + bytes(range(256)) * 8).decode()
+        assert a.cmd("live.profile", name="Tum the Host", face="🍿", color=3, pic=jpeg)["ok"]
+        key = [p for p in srv.live.public("phone-b")["people"] if p["name"] == "Tum the Host"][0]["pic"]
+        assert len(key) == 12 and b.cmd("live.pic", key=key)["r"]["pic"] == jpeg
+        assert srv.live.summary()["pics"][key] == jpeg
+        assert a.cmd("live.profile", name="Tum", face="", color=1)["ok"]      # no "pic": the picture stays
+        assert [p for p in srv.live.public("phone-b")["people"] if p["name"] == "Tum"][0]["pic"] == key
+        assert a.cmd("live.chat", text="pic")["ok"]
+        got = b.wait("event")
+        while got["e"] != "liveChat":
+            got = b.wait("event")
+        assert got["pic"] == key
+        assert b.cmd("live.pic", key="nope")["err"] == "not_found"
+
         srv.live.pause(True)
         time.sleep(0.8)
         n = viewers[0].frames
@@ -275,7 +291,7 @@ def test_phones_join_the_room_chat_and_see_it_end(tmp_path, monkeypatch):
         end = time.time() + 10
         while not done and time.time() < end:
             time.sleep(0.1)
-        assert done and done[0]["messages"] == 1 and done[0]["joined"] >= 2
+        assert done and done[0]["messages"] == 2 and done[0]["joined"] >= 2
     finally:
         for v in viewers:
             v.close()
@@ -437,3 +453,13 @@ def test_the_room_plays_the_hosts_sound_track_and_burns_in_its_subtitle(tmp_path
     finally:
         feed.stop()
         feed.join(5)
+
+
+def test_a_profile_picture_must_be_a_small_jpeg_or_png():
+    small = base64.b64encode(b"\xff\xd8\xff" + b"x" * 100).decode()
+    key, pic = live.clean_pic(small)
+    assert len(key) == 12 and pic == small
+    assert live.clean_pic(base64.b64encode(b"\x89PNG\r\n\x1a\n" + b"x" * 10).decode())
+    assert live.clean_pic(base64.b64encode(b"GIF89a" + b"x" * 10).decode()) is None             # not a JPEG or PNG
+    assert live.clean_pic(base64.b64encode(b"\xff\xd8\xff" + b"x" * live.PIC_MAX).decode()) is None  # too big
+    assert live.clean_pic("not base64!") is None and live.clean_pic("") is None and live.clean_pic(5) is None

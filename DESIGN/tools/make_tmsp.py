@@ -13,7 +13,7 @@ if "__LOGO__" in src:
 
 SCREENS = [
     ("Pair", "pair", "viewer", "03a Pair · scan the QR on your PC (tap the code)"),
-    ("Library", "library", "viewer", "03b Library · Viewer · banner carousel (continue / live tonight / new), continue, on this PC"),
+    ("Library", "library", "viewer", "03b Library · Viewer · swipeable hero (continue / new / downloading / series), live now, continue, rows by kind"),
     ("All", "all", "viewer", "03d See all · every video on the PC: grid / list, search, filter, sort"),
     ("Details", "details", "viewer", "03e Film details · play / resume, what the PC has, file, more"),
     ("Paused", "paused", "viewer", "03c Open a video that is paused on the PC"),
@@ -109,7 +109,7 @@ canvas = {
         "play": {"x": -560, "y": ROW_D, "w": 460, "size": "m", "fill": "green", "text":
             "Play — what works (every board is the same prototype)\n\n"
             "• 03a: tap the code or Paste pairing link → Library with a \"Paired\" toast\n"
-            "• 03b: the hero banner turns every 5 s (dots are tappable): Resume → player, Join the room → live · LIVE card → room · the big card → player · Big Buck Bunny (paused on the PC) → 03c sheet → Watch anyway → player · tabs\n"
+            "• 03b: the hero is a sharp picture drawing slowly closer; the bars under it fill and it turns every 7 s (tap a bar; swipe in the app): Resume → player · LIVE NOW card → room · a continue card → player · rows by kind (getting ready, series, movies; music as squares in the app), a badge only when not ready or new · Big Buck Bunny (paused on the PC) → 03c sheet → Watch anyway → player · See all → 03d · tabs\n"
             "• 03d: See all (from 03b) · Grid / List · type to search (empty state when nothing matches) · sort cycles Recent → A–Z → Size · chips filter\n"
             "• 03e: tap any poster (or ⓘ on the banner) → details · Play / Resume / Watch anyway · Remote gets Stop/Start on the PC · More on your PC → another film · back\n"
             "• 03f: the PC chip (▾) on 03b or Settings ▸ Switch PC → Your PCs: pick the other PC (the chip and Settings follow, with a toast) · Pair another PC → 03a · Forget moves on to the next PC · each PC shows the picture and colour set on it (PC Phones ▸ Edit, like a channel's logo) on the chip, in the list and in Settings; a PC from before shows the app's logo\n"

@@ -30,7 +30,7 @@ Item {
         if (!primed) { primed = true; return }    // what was said before this overlay: not news
         for (const m of fresh) {
             msgs.append({ who: m.host ? qsTr("You") : m.who, text: m.text, host: !!m.host, face: m.face || "",
-                          tone: m.color || 0, born: Date.now() })
+                          tone: m.color || 0, pic: m.pic || "", born: Date.now() })
             if (msgs.count > max) msgs.remove(0)
         }
     }
@@ -65,6 +65,7 @@ Item {
                 required property bool host
                 required property string face
                 required property int tone
+                required property string pic
                 required property double born
                 readonly property real age: ov.now - born
                 width: Math.min(chatCol.width, row.implicitWidth + 16)
@@ -78,7 +79,7 @@ Item {
                     id: row
                     x: 6; y: 6
                     spacing: 8
-                    LiveFace { id: av; size: 28; name: bubble.who; emoji: bubble.face; tone: bubble.tone; host: bubble.host }
+                    LiveFace { id: av; size: 28; name: bubble.who; emoji: bubble.face; tone: bubble.tone; host: bubble.host; pic: bubble.pic }
                     Column {
                         id: body
                         width: Math.min(chatCol.width - av.width - 30, Math.max(nameLine.implicitWidth, said.implicitWidth))

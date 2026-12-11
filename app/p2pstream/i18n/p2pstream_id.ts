@@ -1151,22 +1151,22 @@
         <translation>Kamu</translation>
     </message>
     <message>
-        <location filename="../qml/LiveOverlay.qml" line="120" />
+        <location filename="../qml/LiveOverlay.qml" line="121" />
         <source>Say something to the room</source>
         <translation>Katakan sesuatu ke ruang</translation>
     </message>
     <message>
-        <location filename="../qml/LiveOverlay.qml" line="133" />
+        <location filename="../qml/LiveOverlay.qml" line="134" />
         <source>Emoji</source>
         <translation>Emoji</translation>
     </message>
     <message>
-        <location filename="../qml/LiveOverlay.qml" line="144" />
+        <location filename="../qml/LiveOverlay.qml" line="145" />
         <source>Send</source>
         <translation>Kirim</translation>
     </message>
     <message>
-        <location filename="../qml/LiveOverlay.qml" line="163" />
+        <location filename="../qml/LiveOverlay.qml" line="164" />
         <source>Send a heart</source>
         <translation>Kirim hati</translation>
     </message>
@@ -1174,108 +1174,104 @@
 <context>
     <name>LivePanel</name>
     <message>
-        <location filename="../qml/LivePanel.qml" line="36" />
+        <location filename="../qml/LivePanel.qml" line="188" />
         <source>Ended</source>
         <translation>Selesai</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="44" />
+        <location filename="../qml/LivePanel.qml" line="197" />
         <source>Close</source>
         <translation>Tutup</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="52" />
+        <location filename="../qml/LivePanel.qml" line="228" />
         <source>Live room ended</source>
         <translation>Ruang live berakhir</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="56" />
+        <location filename="../qml/LivePanel.qml" line="232" />
         <source>%1 min on air · %2 watched at most · %3 messages · %4 hearts</source>
         <translation>Siaran %1 menit · paling banyak %2 penonton · %3 pesan · %4 hati</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="67" />
+        <location filename="../qml/LivePanel.qml" line="244" />
         <source>Watching · %1 of %2 · straight to this PC</source>
         <translation>Menonton · %1 dari %2 · langsung ke PC ini</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="101" />
+        <location filename="../qml/LivePanel.qml" line="305" />
         <source>Free seat</source>
         <translation>Kursi kosong</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="102" />
-        <source>Watching</source>
-        <translation>Menonton</translation>
+        <location filename="../qml/LivePanel.qml" line="346" />
+        <source>Chat</source>
+        <translation>Obrolan</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="102" />
-        <source>Connecting…</source>
-        <translation>Menghubungkan…</translation>
+        <location filename="../qml/LivePanel.qml" line="567" />
+        <source>Send a heart</source>
+        <translation>Kirim hati</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="108" />
+        <location filename="../qml/LivePanel.qml" line="589" />
+        <source>Chat isn't saved after the room ends</source>
+        <translation>Obrolan tidak disimpan setelah ruang berakhir</translation>
+    </message>
+    <message>
+        <location filename="../qml/LivePanel.qml" line="314" />
         <source>Move %1 out of the room</source>
         <translation>Keluarkan %1 dari ruang</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="122" />
+        <location filename="../qml/LivePanel.qml" line="328" />
         <source>Phones join from their Live tab, whenever they like, and see this second.</source>
         <translation>Ponsel bisa ikut dari tab Live kapan saja dan melihat detik ini juga.</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="130" />
-        <source>Chat %1</source>
-        <translation>Obrolan %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/LivePanel.qml" line="180" />
+        <location filename="../qml/LivePanel.qml" line="461" />
         <source>Nobody has said anything yet</source>
         <translation>Belum ada yang bicara</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="180" />
+        <location filename="../qml/LivePanel.qml" line="461" />
         <source>Chat is off for this room</source>
         <translation>Obrolan dimatikan untuk ruang ini</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="198" />
+        <location filename="../qml/LivePanel.qml" line="522" />
         <source>Emoji</source>
         <translation>Emoji</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="209" />
+        <location filename="../qml/LivePanel.qml" line="533" />
         <source>Say something to the room</source>
         <translation>Katakan sesuatu ke ruang</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="220" />
+        <location filename="../qml/LivePanel.qml" line="546" />
         <source>Send</source>
         <translation>Kirim</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../qml/LivePanel.qml" line="229" />
-        <source>%n heart(s) · chat isn't saved after the room ends</source>
-        <translation><numerusform>%n hati · obrolan tidak disimpan setelah ruang berakhir</numerusform></translation>
-    </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="238" />
-        <location filename="../qml/LivePanel.qml" line="262" />
+        <location filename="../qml/LivePanel.qml" line="595" />
+        <location filename="../qml/LivePanel.qml" line="600" />
+        <location filename="../qml/LivePanel.qml" line="632" />
         <source>End live</source>
         <translation>Akhiri live</translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="249" />
+        <location filename="../qml/LivePanel.qml" line="619" />
         <source>Leaving the player ends the live room.</source>
         <translation>Keluar dari pemutar akan mengakhiri ruang live.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LivePanel.qml" line="255" />
+        <location filename="../qml/LivePanel.qml" line="625" />
         <source>%n phone(s) are watching. The video stops for everyone; it stays on this PC.</source>
         <translation><numerusform>%n ponsel sedang menonton. Video berhenti untuk semua orang; tetap ada di PC ini.</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LivePanel.qml" line="261" />
+        <location filename="../qml/LivePanel.qml" line="631" />
         <source>Keep going</source>
         <translation>Lanjutkan</translation>
     </message>

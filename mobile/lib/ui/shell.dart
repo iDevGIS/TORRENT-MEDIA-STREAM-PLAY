@@ -76,7 +76,7 @@ class _ShellState extends State<Shell> {
         const Positioned.fill(child: Aurora()),
         Positioned.fill(
           child: IndexedStack(index: tabs.indexWhere((x) => x.$1 == tab).clamp(0, tabs.length - 1), children: [
-            LibraryScreen(deck: deck),
+            LibraryScreen(deck: deck, onLive: () => setState(() => tab = 'live')),
             if (deck.liveOn)
               LiveScreen(
                 deck: deck,

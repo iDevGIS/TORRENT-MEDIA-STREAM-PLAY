@@ -15,8 +15,11 @@ the relay's media server) is later and needs the server.
 """
 from __future__ import annotations
 
+import base64
+import binascii
 import collections
 import fractions
+import hashlib
 import logging
 import os
 import socket
@@ -549,10 +552,27 @@ CHAT_MAX = 300         # characters in one message
 NAME_MAX = 24          # a phone's name in the room
 FACE_MAX = 16          # its face: one emoji (a flag or a family is several code points)
 COLORS = 8             # its colour: an index into the same 8 colours on the phone (live_screen.dart) and the PC
+PIC_MAX = 6 * 1024     # its picture: a small JPEG (base64 in one frame: 11 KB of JSON at most)
+PICS_KEEP = 32         # pictures kept for the room (seats, and the chat of phones that left)
+
+
+def clean_pic(v) -> tuple[str, str] | None:
+    """A phone's picture as (key, base64): a JPEG or PNG of at most PIC_MAX bytes, else None. The key (a hash) is
+    what seats, chat and hearts carry; the picture itself goes once to each phone that asks (live.pic)."""
+    if not isinstance(v, str) or not v or len(v) > PIC_MAX * 4 // 3 + 8:
+        return None
+    try:
+        raw = base64.b64decode(v, validate=True)
+    except (ValueError, binascii.Error):
+        return None
+    if len(raw) > PIC_MAX or not (raw.startswith(b"\xff\xd8\xff") or raw.startswith(b"\x89PNG\r\n\x1a\n")):
+        return None
+    return hashlib.sha256(raw).hexdigest()[:12], base64.b64encode(raw).decode()
 
 
 def clean_profile(v: dict) -> dict:
-    """What a phone calls itself in the room: {"name", "face" (an emoji or ""), "color" (0..COLORS-1)}."""
+    """What a phone calls itself in the room: {"name", "face" (an emoji or ""), "color" (0..COLORS-1)}. Its picture
+    is clean_pic's (Room.run keeps it apart)."""
     name = " ".join("".join(c for c in str(v.get("name") or "") if c.isprintable()).split())[:NAME_MAX]
     face = "".join(c for c in str(v.get("face") or "") if c.isprintable() and not c.isspace())[:FACE_MAX]
     try:
@@ -572,13 +592,13 @@ class Refused(Exception):
 class Seat:
     def __init__(self, device: str, name: str, pc):
         self.device, self.name, self.pc = device, name, pc
-        self.face, self.color = "", 0
+        self.face, self.color, self.pic = "", 0, ""
         self.since = time.time()
         self.tracks: list[PacketTrack] = []
         self.up = False
 
     def set(self, p: dict) -> None:
-        self.name, self.face, self.color = p["name"], p["face"], p["color"]
+        self.name, self.face, self.color, self.pic = p["name"], p["face"], p["color"], p.get("pic", "")
 
 
 class Room:
@@ -603,7 +623,8 @@ class Room:
         self.seats: dict[str, Seat] = {}
         self.chat: list[dict] = []
         self.hearts = 0
-        self.faces: dict[str, dict] = {}     # device -> clean_profile, as the phone set it
+        self.faces: dict[str, dict] = {}     # device -> clean_profile, as the phone set it (+ "pic": its key)
+        self.pics: dict[str, str] = {}       # picture key -> base64 JPEG/PNG (live.pic hands them out)
         self.sub_now = ""                    # the text subtitle line on screen now
         self.last_heart: dict = {}           # the console's overlay floats hearts in their sender's colour
         self.peak = self.messages = self.joined = 0
@@ -675,7 +696,21 @@ class Room:
         p = dict(self.faces.get(device) or {})
         if not p.get("name"):
             p["name"] = (book.name_of(device) if book is not None else "") or "Phone"
-        return {"name": p["name"], "face": p.get("face", ""), "color": p.get("color", 0)}
+        return {"name": p["name"], "face": p.get("face", ""), "color": p.get("color", 0), "pic": p.get("pic", "")}
+
+    def _set_profile(self, device: str, v: dict) -> None:
+        """live.profile / live.join's profile. A "pic" sets the picture ("" takes it away); none keeps the one set."""
+        old = self.faces.get(device) or {}
+        p = clean_profile(v)
+        p["pic"] = old.get("pic", "")
+        if "pic" in v:
+            got = clean_pic(v["pic"])
+            p["pic"] = got[0] if got else ""
+            if got:
+                self.pics[got[0]] = got[1]
+                while len(self.pics) > PICS_KEEP:
+                    del self.pics[next(iter(self.pics))]
+        self.faces[device] = p
 
     def _ended(self) -> None:          # the feed's thread: the video ran out (or broke)
         if self.loop is not None and not self.loop.is_closed():
@@ -776,7 +811,7 @@ class Room:
                 "dur": round(f.duration, 1) if f else 0.0, "ended": bool(f and f.ended),
                 "watching": len(self.seats), "seats": MAX_DIRECT, "full": len(self.seats) >= MAX_DIRECT,
                 "here": device in self.seats,
-                "people": [{"name": s.name, "face": s.face, "color": s.color, "you": s.device == device}
+                "people": [{"name": s.name, "face": s.face, "color": s.color, "pic": s.pic, "you": s.device == device}
                            for s in self.seats.values()],
                 "chat": self.chat_on, "hearts": self.hearts_on, "count": self.hearts,
                 "subs": bool(f and text_subs(f.tracks)), "sub": self.sub_now}
@@ -788,11 +823,11 @@ class Room:
                 "paused": bool(f and f.paused), "pos": f.position if f else 0.0, "dur": f.duration if f else 0.0,
                 "ended": bool(f and f.ended), "error": self.error, "size": list(f.size) if f else [0, 0],
                 "encoder": f.encoder if f else "",
-                "people": [{"device": s.device, "name": s.name, "face": s.face, "color": s.color, "up": s.up,
+                "people": [{"device": s.device, "name": s.name, "face": s.face, "color": s.color, "pic": s.pic, "up": s.up,
                             "since": s.since} for s in self.seats.values()],
                 "seats": MAX_DIRECT, "chat": self.chat[-CHAT_KEEP:], "hearts": self.hearts, "peak": self.peak,
                 "messages": self.messages, "joined": self.joined, "who": self.who, "allowed": sorted(self.allowed),
-                "chatOn": self.chat_on, "heartsOn": self.hearts_on, "lastHeart": self.last_heart}
+                "chatOn": self.chat_on, "heartsOn": self.hearts_on, "lastHeart": self.last_heart, "pics": dict(self.pics)}
 
     async def tell(self) -> None:
         for s in list(self._sessions()):
@@ -810,8 +845,13 @@ class Room:
             return self.public(device)
         if not self.may(device):
             raise Refused("not_found")
+        if action == "live.pic":
+            pic = self.pics.get(str(v.get("key") or ""))
+            if pic is None:
+                raise Refused("not_found")
+            return {"pic": pic}
         if action == "live.profile":
-            self.faces[device] = clean_profile(v)
+            self._set_profile(device, v)
             seat = self.seats.get(device)
             if seat is not None:
                 seat.set(self.profile(device, s.book))
@@ -819,7 +859,7 @@ class Room:
             return {}
         if action == "live.join":
             if isinstance(v.get("profile"), dict):
-                self.faces[device] = clean_profile(v["profile"])
+                self._set_profile(device, v["profile"])
             return await self._join(s)
         if action == "live.answer":
             return await self._answer(device, v.get("sdp"))
@@ -847,11 +887,12 @@ class Room:
     async def _heart(self, device: str, who: dict) -> None:
         """A heart: every phone in the room and the PC see it float up, in the colour of whoever sent it."""
         self.hearts += 1
-        self.last_heart = {"n": self.hearts, "color": who["color"], "face": who["face"], "host": device == ""}
+        self.last_heart = {"n": self.hearts, "color": who["color"], "face": who["face"], "pic": who.get("pic", ""),
+                           "host": device == ""}
         for o in list(self._sessions()):
             if o.ready and o.device and self.may(o.device):
                 try:
-                    await o.event("liveHeart", who=who["name"], face=who["face"], color=who["color"],
+                    await o.event("liveHeart", who=who["name"], face=who["face"], color=who["color"], pic=who.get("pic", ""),
                                   host=device == "", mine=o.device == device, count=self.hearts)
                 except Exception:
                     pass
@@ -866,7 +907,7 @@ class Room:
         text = " ".join(text.split())[:CHAT_MAX]
         if not text:
             return
-        m = {"who": who["name"] or "Phone", "face": who["face"], "color": who["color"], "text": text,
+        m = {"who": who["name"] or "Phone", "face": who["face"], "color": who["color"], "pic": who.get("pic", ""), "text": text,
              "at": int(time.time()), "host": device == ""}
         self.chat.append(m)
         del self.chat[:-CHAT_KEEP]

@@ -143,7 +143,9 @@ one-time address. It cannot be reached from other computers.
   peer as above, or through the TURN server when no direct way gets through (it can't read it and keeps nothing).
   The room's chat and hearts go over the phones' encrypted connections, are shown on every phone in the room, and
   are not kept anywhere after the room ends. The phones in the room see each other's names (the name and emoji face
-  each phone picked for live rooms, else the name it gave when it paired); that choice stays on the phone. A text
+  each phone picked for live rooms, else the name it gave when it paired); that choice stays on the phone. A phone can
+  also pick a photo from its gallery: it is shrunk on the phone to a small picture (at most 6 KB), sent to the PC only
+  while the phone is in a room, shown to the phones in that room, and dropped when the room ends. A text
   subtitle goes to the phones in the room as text, line by line, over the same encrypted connections.
 - Otherwise nothing goes through our servers or anyone else's: the phone and the PC talk directly on your network.
 

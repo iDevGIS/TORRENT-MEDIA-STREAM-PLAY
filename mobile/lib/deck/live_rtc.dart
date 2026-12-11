@@ -87,6 +87,8 @@ class LiveRtc {
       if (!sdp.startsWith('v=0')) throw const TmspError('failed');
       final a = await deck.cmd('live.answer', {'sdp': sdp});
       if (!a.ok) throw TmspError(a.err ?? 'failed');
+      // the picture goes after the seat is taken (one frame of its own, ~8 KB)
+      if (deck.livePic.isNotEmpty) unawaited(deck.cmd('live.profile', deck.liveProfileFull));
       if (!kIsWeb) {
         try {
           await Helper.setSpeakerphoneOn(true); // a film, not a call: the loudspeaker, not the earpiece

@@ -60,7 +60,9 @@ ACTIONS = {
     "live.leave": VIEWER,   # {}
     "live.chat": VIEWER,    # {"text"} -> {}; everyone in the room gets event liveChat {who, text, at, host, mine}
     "live.heart": VIEWER,   # {} -> {}; everyone gets event liveHeart {who, face, color, host, mine, count}
-    "live.profile": VIEWER, # {"name", "face", "color"} -> {}: how this phone shows in the room (also live.join's "profile")
+    "live.profile": VIEWER, # {"name", "face", "color", "pic"?} -> {}: how this phone shows in the room (also live.join's
+                            # "profile"); "pic" = a JPEG/PNG ≤ 6 KB in base64 ("" = none, absent = keep)
+    "live.pic": VIEWER,     # {"key"} -> {"pic": base64}: someone's picture, by the key seats, chat and hearts carry
     # running the PC: Remote phones only
     "pause": REMOTE,        # {"id","paused"}
     "pauseAll": REMOTE,     # {"paused"}

@@ -6,6 +6,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.31.0] - 2026-12-11
+
+### Added
+- **TMSP Deck Live: a profile photo.** Besides an emoji face, a phone can pick a photo from its gallery to show as
+  itself in a live room. The phone shrinks it to a small picture before sending it; it shows round in the seats, the
+  chat and the hearts, on the PC and on every phone in the room, and is dropped when the room ends.
+
+### Changed
+- **The Live panel in the player, made over.** A header card with the room's viewers, hearts and time on air, seats
+  as tiles with a ring and a state dot, chat bubbles grouped by sender (yours on the right, emoji-only messages drawn
+  large), an emoji picker, a heart button that bursts, and End live at the bottom. It no longer runs off the right
+  edge.
+- **TMSP Deck: a new home screen.** The header is a sharp picture you can swipe, drawing slowly closer while bars under
+  it fill and turn to the next one; Resume shows how far you got. A LIVE NOW card shows while the PC's room is open.
+  Continue watching is a big card with a play button, and the library comes in rows by kind (still getting ready,
+  series, movies, music) as wide frames instead of cropped posters, with a badge only when a video isn't ready yet or
+  is new. The filters moved to See all.
+
+### Fixed
+- TMSP Deck: an album's track count showed "›" instead of a note.
+
 ## [1.30.0] - 2026-12-11
 
 ### Added
