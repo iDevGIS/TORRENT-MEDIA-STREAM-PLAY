@@ -982,6 +982,7 @@ class Library:
                 d["video"] = os.path.basename(fs.file_path(cur)) if cur >= 0 else ""
                 d["videoTitle"] = pretty_title(d["video"]) if d["video"] else ""
                 d["files"] = sum(1 for i in range(fs.num_files()) if not fs.file_flags(i) & lt.file_storage.flag_pad_file)
+                d["music"] = bool(videos) and fs.file_path(videos[0]).lower().endswith(AUDIO_EXT)   # an album
                 if len(videos) >= 2 and cur in videos:
                     k = videos.index(cur)
                     d.update(episodes=len(videos), episodeNo=k + 1,

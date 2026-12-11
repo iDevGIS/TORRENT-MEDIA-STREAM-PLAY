@@ -166,6 +166,7 @@ class Feed:
             self.size = (w, h)
             venc = video_encoder(w, h, fps)
             self.encoder = venc.name
+            log.info("live: %dx%d %d fps on %s, sound %s", w, h, fps, venc.name, "yes" if aus is not None else "no")
             aenc = audio_encoder() if aus is not None else None
             resampler = av.AudioResampler(format="s16", layout="stereo", rate=AUDIO_RATE, frame_size=960) if aus else None
             step = 1.0 / fps

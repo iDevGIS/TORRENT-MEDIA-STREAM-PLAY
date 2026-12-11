@@ -36,6 +36,11 @@ QtObject {
     readonly property color amber: dark ? "#F5B64A" : "#8F5400"
     readonly property color amberSoft: dark ? "#33270F" : "#FFF0D6"
     readonly property color amberDot: dark ? "#F5B64A" : "#E39A1B"
+    // Live (TMSP Deck's live room): DESIGN/project/LiveConsole.dc.html
+    readonly property color live: dark ? "#E0475E" : "#D93B52"
+    readonly property color liveInk: dark ? "#FF9AA8" : "#B4233A"
+    readonly property color liveSoft: dark ? Qt.rgba(224/255, 71/255, 94/255, 0.10) : "#FDECEF"
+    readonly property color liveLine: dark ? Qt.rgba(1, 154/255, 168/255, 0.3) : Qt.rgba(180/255, 35/255, 58/255, 0.25)
     readonly property color track: dark ? "#262B36" : "#E6E8EE"
     readonly property color have: dark ? "#5A6477" : "#A9B2C4"
     readonly property color err: dark ? "#FFB4A8" : "#B42318"

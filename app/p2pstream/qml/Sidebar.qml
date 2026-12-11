@@ -17,6 +17,7 @@ Item {
     signal openAbout()
     signal openPeers()                   // the Online card: the Peers page (Main)
     signal openPhones(bool pair)         // the Phones card: TMSP Deck's phones (Main); pair = open the Pair dialog too
+    signal openLive()                    // Go live: TMSP Deck's live room console (Main)
     property bool phonesActive: false
     signal openTorrentFile()             // the "Open .torrent" link under the magnet field (Main's file dialog)
     property var errorText: (code) => code   // Main gives the library page's wording for openSource's codes
@@ -346,6 +347,29 @@ Item {
                                     font.family: Theme.mono; font.pixelSize: 11; color: Theme.dim
                                 }
                             }
+                        }
+                    }
+                }
+
+                // Go live (TMSP Deck's live room): opens the console; a red LIVE tag while a room is on air
+                NavItem {
+                    objectName: "goLiveItem"
+                    Layout.topMargin: 6
+                    iconName: "live"
+                    text: qsTr("Go live")
+                    onClicked: page.openLive()
+                    Rectangle {
+                        visible: !!deck.live.on
+                        anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                        width: liveTag.implicitWidth + 22; height: 20; radius: 10
+                        color: Theme.live
+                        Rectangle { x: 7; anchors.verticalCenter: parent.verticalCenter; width: 5; height: 5; radius: 3; color: "white" }
+                        Text {
+                            id: liveTag
+                            x: 15; anchors.verticalCenter: parent.verticalCenter
+                            text: "LIVE"
+                            font.family: Theme.font; font.pixelSize: 10; font.weight: Font.ExtraBold; font.letterSpacing: 0.5
+                            color: "white"
                         }
                     }
                 }

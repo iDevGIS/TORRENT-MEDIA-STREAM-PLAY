@@ -262,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
             return next((k for k, v in library.lessons.items() if part in v.name.lower()),
                         next(iter(library.lessons)))
 
-        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|about|updates|whatsnew:<v>|play|phones[:pair|:link|:edit]: open a dialog/menu for the screenshot
+        def dev_open():   # P2PSTREAM_DEV_OPEN=details|limits|storage|about|updates|whatsnew:<v>|play|phones[:pair|:link|:edit]|live[:on]: open a dialog/menu for the screenshot
             what = os.environ.get("P2PSTREAM_DEV_OPEN", "")
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
@@ -290,6 +290,10 @@ def main(argv: list[str] | None = None) -> int:
                 QMetaObject.invokeMethod(window.findChild(QObject, "onlineCard"), "openLimits")
             elif what == "play" and library.lessons:
                 backend.play(dev_video())
+            elif what.startswith("live"):     # live (the Go live console), live:on (a room on air on the first video)
+                window.setProperty("liveOpen", True)
+                if what.endswith(":on") and library.lessons:
+                    deck.liveStart(dev_video(), -1, "Movie night", "all", [], True, True)
             elif what.startswith("phones"):   # phones, phones:pair (the Pair dialog with a real code), phones:edit
                 window.setProperty("phonesOpen", True)   # phones:link = :pair and its link copied (a dev phone pairs)
                 if what.endswith(":pair") or what.endswith(":link"):

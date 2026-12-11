@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Dialogs
 import QtQuick.Window
+import QtQuick.Layouts
 
 ApplicationWindow {
     id: win
@@ -92,12 +93,13 @@ ApplicationWindow {
     // Menus become windows of their own while it is on (else they open hidden under the video); a dialog as a window
     // gets a system title bar, so while one is open the player leaves HDR mode instead (PlayerPage, nativeOutput)
     readonly property int popupKind: playerLoader.item ? playerLoader.item.popupKind : Popup.Item
-    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible || peersOpen || phonesOpen
+    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible || peersOpen || phonesOpen || liveOpen
 
     // Peers: a page of its own over the library or the player (the player keeps playing under it). Opened from the
     // sidebar's Online card (every video) and the details dialog's Peers tile (that video).
     property bool peersOpen: false
     property bool phonesOpen: false                   // TMSP Deck's Phones page (sidebar), over everything like Peers
+    property bool liveOpen: false                     // TMSP Deck's live room console (sidebar Go live, the LIVE bar)
     property string peersLesson: ""
     property string peerView: "graph"                 // graph | list, kept for the session
     property var peerGraphCfg: ({})                  // what was changed from PeerGraph.defaults
@@ -113,7 +115,7 @@ ApplicationWindow {
         objectName: "sidebar"
         anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
         width: implicitWidth
-        visible: !win.peersOpen && !win.phonesOpen && (!win.inPlayer || (backend.playerSidebar && !win.isFull && !win.pipMode))
+        visible: !win.peersOpen && !win.phonesOpen && !win.liveOpen && (!win.inPlayer || (backend.playerSidebar && !win.isFull && !win.pipMode))
         popupKind: win.popupKind
         current: !win.inPlayer
         filter: library.filter
@@ -129,6 +131,7 @@ ApplicationWindow {
             win.phonesOpen = true
             if (pair) Qt.callLater(() => { if (phonesLoader.item) phonesLoader.item.openPair() })
         }
+        onOpenLive: win.liveOpen = true
         onOpenTorrentFile: fileDialog.open()
         errorText: (code) => library.errorText(code)
     }
@@ -136,7 +139,7 @@ ApplicationWindow {
     LibraryPage {
         id: library
         anchors { top: parent.top; bottom: parent.bottom; left: sidebar.right; right: parent.right }
-        visible: backend.page === "library" && !win.peersOpen && !win.phonesOpen
+        visible: backend.page === "library" && !win.peersOpen && !win.phonesOpen && !win.liveOpen
     }
 
     // Storage: drive, folder and space limit (sidebar card, or the player when the limit is reached)
@@ -197,6 +200,42 @@ ApplicationWindow {
             objectName: "phonesPage"
             appWindow: win
             onBack: win.phonesOpen = false
+        }
+    }
+
+    Loader {
+        id: liveLoader
+        anchors.fill: parent
+        z: 5
+        active: win.liveOpen
+        sourceComponent: LiveConsole {
+            objectName: "liveConsole"
+            appWindow: win
+            onBack: win.liveOpen = false
+        }
+    }
+
+    // A live room is on air and its console is closed: one bar to get back to it, over every page (design 08e)
+    Rectangle {
+        objectName: "liveBar"
+        visible: !!deck.live.on && !win.liveOpen && !win.isFull && !win.pipMode
+        z: 6
+        anchors { right: parent.right; bottom: parent.bottom; margins: 14 }
+        width: liveBarRow.implicitWidth + 22; height: 50; radius: 14
+        color: Theme.liveSoft; border.width: 1; border.color: Theme.liveLine
+        RowLayout {
+            id: liveBarRow
+            anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
+            spacing: 12
+            Rectangle {
+                implicitWidth: liveBarTag.implicitWidth + 18; implicitHeight: 24; radius: 12; color: Theme.live
+                Text { id: liveBarTag; anchors.centerIn: parent; text: "● LIVE"; font.family: Theme.font; font.pixelSize: 11; font.weight: Font.ExtraBold; color: "white" }
+            }
+            Text {
+                text: qsTr("%1 · %2 · %n watching", "", deck.live.people ? deck.live.people.length : 0).arg(deck.live.name || "").arg(deck.live.title || "")
+                font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+            }
+            AppButton { compact: true; kind: "primary"; danger: true; text: qsTr("Open the room"); onClicked: win.liveOpen = true }
         }
     }
 
