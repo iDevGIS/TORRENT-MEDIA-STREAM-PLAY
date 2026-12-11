@@ -340,6 +340,11 @@ def main(argv: list[str] | None = None) -> int:
             run_setup(pending_setup["path"], installed_dir())
         except OSError as e:
             logging.getLogger("p2pstream").error("update: could not start Setup: %r", e)
+        else:
+            # Everything is saved and Setup is running: leave now. Python would first wait for every worker thread
+            # still alive, and Setup gives a running app about 3 s before it gives up and rolls back.
+            logging.shutdown()
+            os._exit(code)
     return code
 
 

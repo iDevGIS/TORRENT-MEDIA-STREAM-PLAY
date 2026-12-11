@@ -507,3 +507,39 @@ def test_deck_port_is_kept_and_moves_on_when_taken(tmp_path, monkeypatch):
                        bind="127.0.0.1")
     assert again.ports()[0] == book.port            # the saved port first, before the default
     assert DeckServer(book, Info("T", "1", 1), DeckHost(), port=0).ports() == [0]   # tests: random only
+
+
+def test_quitting_lets_go_of_threads_waiting_for_the_gui():
+    """A worker thread asks the GUI thread for the library and waits up to 10 s. Once the app quits nobody answers:
+    that wait kept the process alive after "Restart to update" started Setup, which gave up on the running app."""
+    import concurrent.futures
+    import threading
+
+    from PySide6.QtGui import QGuiApplication
+
+    from p2pstream import deckbridge
+
+    # a QGuiApplication, as the tests after this one need (the first one made is the one they all get)
+    app = QGuiApplication.instance() or QGuiApplication([])
+    gui = deckbridge._Gui()
+    assert gui(lambda: 7) == 7                              # on the GUI thread: at once
+    got = []
+
+    def ask():
+        t0 = time.time()
+        try:
+            gui(lambda: 1)
+        except BaseException as e:
+            got.append((type(e), time.time() - t0))
+
+    t = threading.Thread(target=ask)
+    t.start()
+    time.sleep(0.2)                                         # it waits: the event loop is not running
+    gui.close()
+    t.join(3)
+    assert not t.is_alive() and got and got[0][0] is concurrent.futures.CancelledError and got[0][1] < 2
+    with pytest.raises(RuntimeError):                       # and later calls from a worker don't wait at all
+        concurrent.futures.ThreadPoolExecutor(1).submit(gui, lambda: 1).result(3)
+    import shiboken6
+    shiboken6.delete(gui)
+    assert app is not None

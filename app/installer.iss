@@ -111,6 +111,35 @@ begin
   Result := ExpandConstant('{param:relaunch|0}') = '1';
 end;
 
+// A running program's file can't be opened for writing (appending nothing changes nothing).
+function AppBusy(Exe: String): Boolean;
+begin
+  Result := FileExists(Exe) and not SaveStringToFile(Exe, '', True);
+end;
+
+// An update from inside the app: the app starts Setup as it quits, and an older version can take up to 10 s to
+// leave (1.29-1.31 with a phone connected). Setup would find it running, fail to close it and, being silent, give
+// up. So wait for it here, before anything else, for at most 30 s.
+function InitializeSetup(): Boolean;
+var
+  Exe: String;
+  I: Integer;
+begin
+  Result := True;
+  if Relaunch() and (ExpandConstant('{param:DIR|}') <> '') then
+  begin
+    Exe := AddBackslash(ExpandConstant('{param:DIR|}')) + '{#AppExe}';
+    I := 0;
+    while (I < 120) and AppBusy(Exe) do
+    begin
+      Sleep(250);
+      I := I + 1;
+    end;
+    if I > 0 then
+      Log(Format('Waited %d ms for the app to quit.', [I * 250]));
+  end;
+end;
+
 // True when no app handles this key yet, or when it is ours (an update or a reinstall).
 function Unclaimed(Key: String): Boolean;
 var

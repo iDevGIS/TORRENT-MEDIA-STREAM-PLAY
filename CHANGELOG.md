@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.31.1] - 2026-12-12
+
+### Fixed
+- **"Restart to update" failed while a phone was connected.** The app took up to 10 seconds to leave after it had
+  started Setup, Setup found it still running and gave up, and the old version came back. The app now leaves at once,
+  and Setup waits for an older version that is still closing, so updating from 1.29 - 1.31 works too. If the update
+  keeps failing on one of those versions, close TMSP Deck on your phones first, or run the Setup file yourself.
+
 ## [1.31.0] - 2026-12-11
 
 ### Added

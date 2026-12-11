@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.31.0)
+## The app (`app/`, v1.31.1)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 122 passed
+python -m pytest -q              # must print 123 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.31.0   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.31.1   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -535,6 +535,12 @@ once a day (setting `checkUpdates`, on by default). PRIVACY.md describes exactly
   Updates dialog checks again in every state but checking/downloading, the daily check runs in "ready" too, and
   **Restart to update** looks once more first (offline: installs what it has). An offer that never re-checked made
   people install 1.6.2 and then 1.7.0. `test_updater_offers_the_latest_not_the_next`.
+- **The app must be gone within ~3 s of starting Setup**, or Setup (silent, `/CLOSEAPPLICATIONS`) finds it running,
+  can't close it, takes "Abort" and rolls back (`update-setup.log` in the data folder says so). 1.29 - 1.31 failed
+  that way with a phone connected: a deck worker thread waited 10 s (`GUI_WAIT`) for a GUI thread that had quit, and
+  Python waits for its threads. Now `DeckBridge.stop` closes `_Gui` (waiters are cancelled, later calls refused),
+  `app.py` leaves with `os._exit` once Setup is started, and `installer.iss InitializeSetup` waits up to 30 s for the
+  exe to be free when `/relaunch=1` is given (that helps the older versions: the waiting Setup is the new one).
 - Only an installed copy (`unins000.exe` next to the exe) updates itself. Portable and dev runs open the release page.
 - The release body is shown as the notes, cut at `## Download`. **What's new** after an update reads the bundled
   `CHANGELOG.md` (added to the exe in `p2pstream.spec`), so every release needs its CHANGELOG section.

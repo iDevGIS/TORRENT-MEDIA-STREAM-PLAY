@@ -39,6 +39,9 @@ class _Gui(QObject):
     def __init__(self):
         super().__init__()
         self.call.connect(self._run, Qt.QueuedConnection)
+        self._lock = threading.Lock()
+        self._waiting: set = set()
+        self._closed = False
 
     @Slot(object)
     def _run(self, job):
@@ -53,8 +56,26 @@ class _Gui(QObject):
         if QThread.currentThread() is self.thread():
             return fn()                         # already on the GUI thread (quitting: stop_all)
         fut = concurrent.futures.Future()
-        self.call.emit((fn, fut))
-        return fut.result(GUI_WAIT)
+        with self._lock:
+            if self._closed:
+                raise RuntimeError("the app is quitting")
+            self._waiting.add(fut)
+        try:
+            self.call.emit((fn, fut))
+            return fut.result(GUI_WAIT)
+        finally:
+            with self._lock:
+                self._waiting.discard(fut)
+
+    def close(self):
+        """The app is quitting: the GUI thread will run nothing more, so nobody waits for it. A worker thread left
+        waiting its 10 s kept the process alive after "Restart to update" had started Setup, which found the app
+        still running, could not close it and gave up (1.29.0 -> 1.31.0, with a phone connected)."""
+        with self._lock:
+            self._closed = True
+            waiting, self._waiting = list(self._waiting), set()
+        for fut in waiting:
+            fut.cancel()
 
 
 class DeckBridge(QObject):
@@ -157,8 +178,10 @@ class DeckBridge(QObject):
         self._live_timer.stop()
         if self.server is not None:
             self.host.stop_all()
+            self._gui.close()
             self.server.stop()
             self.server = None
+        self._gui.close()
 
     # -- QML ----------------------------------------------------------------------------------------------------------
     @Property("QVariantList", notify=phonesChanged)
