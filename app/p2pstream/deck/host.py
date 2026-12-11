@@ -375,8 +375,8 @@ class LibraryHost(DeckHost):
             out[d] = row
         return out
 
-    def live_source(self, lid: str, episode: int = -1) -> tuple[str, str, object]:
-        """A video for the live room (deck/live.py), on a worker thread: (localhost URL, title, cleanup).
+    def live_source(self, lid: str, episode: int = -1) -> tuple[str, str, object, int]:
+        """A video for the live room (deck/live.py), on a worker thread: (localhost URL, title, cleanup, file index).
         The room reads it from the Streamer's own server, so pieces are rushed for it as for the player. A paused
         video is resumed for the room and paused again when it ends, as for a phone (unless Pause all / full)."""
         def start():
@@ -417,7 +417,7 @@ class LibraryHost(DeckHost):
                     raise Refused("not_ready")
                 time.sleep(0.25)
             url = st.url or st.serve()
-            return url, pretty_title(getattr(st, "name", "") or lesson.name), cleanup
+            return url, pretty_title(getattr(st, "name", "") or lesson.name), cleanup, st.file_index
         except BaseException:
             cleanup()
             raise

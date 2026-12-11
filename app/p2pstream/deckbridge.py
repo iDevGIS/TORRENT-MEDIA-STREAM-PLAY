@@ -94,6 +94,8 @@ class DeckBridge(QObject):
         self._timer.start()
         self._live_dirty = False
         self._live_starting = False
+        self._live_switching = False
+        self._live_seen = None           # (file index, position, when, paused): the player's last report on a new episode
         self._live_last: dict = {"on": False}
         self._live_timer = QTimer(self)   # the room changes on the server thread: QML redraws from here
         self._live_timer.setInterval(250)
@@ -420,14 +422,14 @@ class DeckBridge(QObject):
 
         def go():
             try:
-                url, title, cleanup = self.host.live_source(lid, episode)
+                url, title, cleanup, index = self.host.live_source(lid, episode)
             except Exception as e:
                 code = getattr(e, "code", "failed")
                 if code == "failed":
                     log.exception("live: open")
                 self._gui(lambda: self._live_failed(code))
                 return
-            srv.live_open(url, name=name, title=title, lid=lid, episode=episode, who=who, allowed=allowed,
+            srv.live_open(url, name=name, title=title, lid=lid, episode=index, who=who, allowed=allowed,
                           chat=chat, hearts=hearts, cleanup=cleanup)
             self._gui(self._live_opened)
 
@@ -446,6 +448,55 @@ class DeckBridge(QObject):
     def livePause(self, paused: bool):
         if self.server is not None:
             self.server.live.pause(paused)
+
+    @Slot(float, bool)
+    def liveFollow(self, position: float, paused: bool):
+        """The host's player, about once a second and on every pause / play: the room follows it."""
+        if self.server is None or not self.server.live.on or self._live_switching:
+            return
+        room, st = self.server.live, self.lib.streamer
+        if room.lid == self.lib.streaming_id and st is not None and st.ready and st.file_index >= 0 \
+                and st.file_index != room.episode:
+            # the player went to another episode: move the room once the player plays on steadily (it opens the
+            # file at 0, then jumps to where this episode was left; following both opened the room twice)
+            now, seen = time.monotonic(), self._live_seen
+            self._live_seen = (st.file_index, position, now, paused)
+            if seen is not None and seen[0] == st.file_index and \
+                    abs(position - (seen[1] + (0.0 if paused or seen[3] else now - seen[2]))) < 1.0:
+                self._live_seen = None
+                self._live_switch(room.lid, st.file_index, position)
+            return
+        self._live_seen = None
+        room.follow(position, paused)
+
+    def _live_switch(self, lid: str, index: int, position: float):
+        """The room moves to the episode the host's player is on, at its position; the phones stay seated."""
+        self._live_switching = True
+        srv = self.server
+
+        def go():
+            try:
+                url, title, cleanup, got = self.host.live_source(lid, index)
+                srv.live_switch(url, title=title, episode=got, start=position, cleanup=cleanup)
+            except Exception as e:
+                if getattr(e, "code", "failed") == "failed":
+                    log.exception("live: switch")
+                else:
+                    log.info("live: episode %d not ready (%s)", index, e.code)
+            finally:
+                self._gui(self._live_switched)
+
+        threading.Thread(target=go, name="live-switch", daemon=True).start()
+
+    def _live_switched(self):
+        self._live_switching = False
+        self._live_dirty = True
+
+    @Slot("QVariantMap")
+    def liveTracks(self, tracks):
+        """The host's sound track and subtitle (with its style), whenever the player's change."""
+        if self.server is not None and self.server.live.on:
+            self.server.live.retrack(dict(tracks or {}))
 
     @Slot(float)
     def liveSeek(self, seconds: float):

@@ -1,8 +1,12 @@
-"""Live room (TMSP Deck phase 2): one video, every phone at the same moment, over WebRTC.
+"""Live room (TMSP Deck phase 2): the host watches a video as usual and phones join it like a live stream, over WebRTC.
 
-The PC reads the video once (PyAV, from the Streamer's own localhost URL, so pieces are rushed as for the player) and
-encodes it once (h264_nvenc, else libx264; Opus for the sound). Every phone's sender gets the same packets: aiortc's
-`RTCRtpSender` packs an `av.Packet` it is handed instead of encoding a frame (`pack()`), so ten phones cost one encode.
+The host's player leads (PlayerPage calls `deck.liveFollow` / `deck.liveTracks`): the room pauses, seeks and changes
+its sound track and subtitle with it. The picture and sound phones get are made by a second libmpv in encoding mode,
+as for HLS (deck/hls.py): it reads the Streamer's own localhost URL (pieces are rushed as for the player), plays the
+host's sound track, burns the host's subtitle in with the host's subtitle style, tone-maps HDR, and encodes once
+(h264_nvenc, else libx264; Opus) into MPEG-TS over a loopback TCP connection. `Feed` reads that at real time (mpv
+waits while it is not read) and every phone's sender gets the same packets: aiortc's `RTCRtpSender` packs an
+`av.Packet` it is handed instead of encoding a frame (`pack()`), so ten phones cost one encode.
 
 The room's clock is the wall clock: packets are stamped with the time they go out, not the file's time, so a pause,
 a seek or a new phone never makes timestamps jump back (receivers' jitter buffers and lip sync follow RTCP SR, which
@@ -11,13 +15,18 @@ the relay's media server) is later and needs the server.
 """
 from __future__ import annotations
 
+import collections
 import fractions
 import logging
+import os
+import socket
 import threading
 import time
 from typing import Callable
 
 import av
+
+from .. import subtitles
 
 log = logging.getLogger("p2pstream.deck.live")
 
@@ -28,8 +37,20 @@ AUDIO_TB = fractions.Fraction(1, AUDIO_RATE)
 MAX_H = 720            # one ladder for the room: 720p is clear on a phone and fits a TURN path
 VIDEO_KBPS = 3500
 AUDIO_KBPS = 128
-GOP_S = 2              # a phone that joins (or lost a packet) waits at most this for a picture without a PLI
 MAX_FPS = 30
+# Keeping the room on the host's second: the phones show a picture ~LEAD after the PC sends it (network, jitter
+# buffer), so the room runs LEAD ahead of the player. Ahead by more than AHEAD_SLACK, it slows down a little
+# (SLEW: each picture comes that much later) until it is back: the player's clock runs ~0.7 % slower than the room's
+# (its sound card), and holding still for the whole gap froze the phones for 0.3 s every 40 s. Behind by more than BEHIND_SLACK (or far ahead), it starts a run where the player will be
+# once the run is up (Feed.startup, measured). While a run starts (`settling`) it is left alone: asking again each
+# second restarted it forever and the room never caught up.
+LEAD = 0.3
+AHEAD_SLACK = 0.08
+SLEW = 0.004        # seconds added per picture while the room is ahead: 10 % slower at 25 fps, never a freeze
+BEHIND_SLACK = 0.5
+HOLD_MAX = 3.0
+STATS = bool(os.environ.get("P2PSTREAM_LIVE_STATS"))   # dev: log the pictures sent every 5 s and the longest gap
+RUN_SETUP = 30.0       # seconds a new run may take to send its first packet (the head over the network, the probe)
 
 
 def even(n: float) -> int:
@@ -43,64 +64,59 @@ def out_size(w: int, h: int, max_h: int = MAX_H) -> tuple[int, int]:
     return even(w * max_h / h), even(max_h)
 
 
-def video_encoder(w: int, h: int, fps: int) -> av.CodecContext:
-    """h264_nvenc on an NVIDIA card, else libx264. Constrained baseline (every phone decodes it in hardware), no
-    B-frames, a keyframe every GOP_S and on request (forced-idr), SPS/PPS before each keyframe for late joiners."""
-    last = None
-    for name, opts in (("h264_nvenc", {"preset": "p4", "tune": "ll", "rc": "cbr", "zerolatency": "1", "forced-idr": "1",
-                                        "profile": "baseline", "repeat-headers": "1"}),
-                       ("libx264", {"preset": "veryfast", "tune": "zerolatency", "profile": "baseline",
-                                    "x264-params": "repeat-headers=1:scenecut=0"})):
-        try:
-            c = av.CodecContext.create(name, "w")
-            c.width, c.height, c.pix_fmt = w, h, "yuv420p"
-            c.time_base = VIDEO_TB
-            c.framerate = fps
-            c.bit_rate = VIDEO_KBPS * 1000
-            c.gop_size = fps * GOP_S
-            c.max_b_frames = 0
-            c.options = opts
-            c.open()
-            return c
-        except Exception as e:   # no NVIDIA card / driver: the next one
-            last = e
-    raise RuntimeError(f"no H.264 encoder: {last}")
+def clean_tracks(t: dict | None) -> dict:
+    """What the host plays: {"aid": sound track id (0 = mpv's choice), "sid": subtitle id (0 = none), "file": an
+    external subtitle's path (it then gets the id after the file's own subtitles: "subs" of them), "style": the
+    host's subtitle style (subtitles.py)}."""
+    t = dict(t or {})
+    return {"aid": int(t.get("aid") or 0), "sid": int(t.get("sid") or 0), "file": str(t.get("file") or ""),
+            "subs": int(t.get("subs") or 0), "style": subtitles.clean(dict(t.get("style") or {}))}
 
 
-def audio_encoder() -> av.CodecContext:
-    c = av.CodecContext.create("libopus", "w")
-    c.sample_rate = AUDIO_RATE
-    c.layout = "stereo"
-    c.format = "s16"
-    c.time_base = AUDIO_TB
-    c.bit_rate = AUDIO_KBPS * 1000
-    c.options = {"application": "audio", "frame_duration": "20"}
-    c.open()
-    return c
+def encode_options(encoder: str, fps: int) -> str:
+    """Every phone decodes it in hardware: constrained baseline, no B-frames, a keyframe each second (a phone that
+    joins waits at most that: an encode run by mpv can't be asked for one), constant bit rate for the TURN path."""
+    bps = VIDEO_KBPS * 1000
+    common = f"b={bps},maxrate={bps},bufsize={bps},g={fps},bf=0,profile=baseline"
+    if encoder == "h264_nvenc":
+        return f"preset=p4,tune=ll,rc=cbr,zerolatency=1,forced-idr=1,no-scenecut=1,{common}"
+    return f"preset=veryfast,tune=zerolatency,{common},keyint_min={fps},sc_threshold=0"
 
 
 class Feed:
-    """Reads one video in a worker thread at its own speed and hands encoded packets to `on_packet(kind, packet)`
-    (kind "video" | "audio"; called on the worker thread). play / pause / seek are for everyone."""
+    """The live stream of one video, on a worker thread: hands encoded packets to `on_packet(kind, packet)` (kind
+    "video" | "audio"; called on the worker thread) at real time. pause / seek / retrack follow the host's player:
+    a seek or other tracks start a new encode run there."""
 
     def __init__(self, url: str, on_packet: Callable[[str, av.Packet], None], *, start: float = 0.0,
-                 on_end: Callable[[], None] = lambda: None, max_h: int = MAX_H):
+                 on_end: Callable[[], None] = lambda: None, max_h: int = MAX_H, tracks: dict | None = None,
+                 t0: float | None = None):
         self.url = url
         self.on_packet = on_packet
         self.on_end = on_end
         self.max_h = max_h
+        self.tracks = clean_tracks(tracks)
         self._lock = threading.Condition()
         self._paused = False
-        self._seek: float | None = start if start > 0 else None
+        self._seek: float | None = None
+        self._start = max(0.0, start)
         self._stop = False
-        self._idr = False
-        self.position = start      # seconds into the video of the last frame sent
+        self.position = self._start  # seconds into the video of the last picture sent
         self.duration = 0.0
         self.size = (0, 0)
         self.encoder = ""
         self.error = ""
         self.ended = False
-        self._t0 = time.monotonic()  # the room's clock starts here
+        self.sent_n = 0              # pictures sent, and the longest wait between two (P2PSTREAM_LIVE_STATS)
+        self.gap_max = 0.0
+        self._sent_at = 0.0
+        self._stat_at, self._stat_n = time.monotonic(), 0
+        self._t0 = time.monotonic() if t0 is None else t0   # the room's clock starts here (a new episode keeps it)
+        self._resumed = False
+        self.startup = 1.0           # seconds from asking a run to its first picture (measured, smoothed)
+        self._settle_from: float | None = 0.0   # the clock when a run was asked; None once its first picture went
+        self._shift = 0.0            # seconds to add to the room's clock base
+        self._owed = 0.0             # hold(): seconds still to add, SLEW per picture
         self._thread = threading.Thread(target=self._run, name="live-feed", daemon=True)
 
     # -- control (any thread) ------------------------------------------------------------------------------------------
@@ -128,11 +144,35 @@ class Feed:
     def seek(self, seconds: float) -> None:
         with self._lock:
             self._seek = max(0.0, seconds)
+            self._settle_from = self.clock()
+            self._owed = 0.0
             self._lock.notify_all()
 
+    @property
+    def settling(self) -> bool:
+        """A run is starting (a seek, other tracks, the first one): its position is the old one until it sends."""
+        return self._seek is not None or self._settle_from is not None
+
+    def hold(self, seconds: float) -> None:
+        """The room is `seconds` ahead of the host: slow down until it is back (cheaper than a new run, and no
+        freeze). It replaces what is still owed: `seconds` is measured afresh each time."""
+        with self._lock:
+            self._owed = max(0.0, seconds)
+
+    def retrack(self, tracks: dict | None) -> bool:
+        """The host picked another sound track or subtitle (or restyled it): a new run from here. False: the same."""
+        t = clean_tracks(tracks)
+        with self._lock:
+            if t == self.tracks:
+                return False
+            self.tracks = t
+            self._seek = self.position + self.startup
+            self._settle_from = self.clock()
+            self._lock.notify_all()
+        return True
+
     def keyframe(self) -> None:
-        """The next picture is a keyframe (a phone joined, or asked with a PLI)."""
-        self._idr = True
+        """A phone joined or asked (PLI): the encode makes one each second anyway."""
 
     def clock(self) -> float:
         return time.monotonic() - self._t0
@@ -151,102 +191,174 @@ class Feed:
                 self.on_end()
 
     def _play(self) -> None:
-        box = av.open(self.url, options={"rw_timeout": "30000000"}, timeout=30)
+        from . import hls
+        info = hls.probe(self.url)
+        if not info or not info["video"]:
+            raise RuntimeError("no picture in this video")
+        self.duration = info["duration"]
+        fps = hls.frame_rate(info["fps"])
+        if fps > MAX_FPS:
+            fps = fps / 2 if fps / 2 >= 23 else fractions.Fraction(MAX_FPS)
+        self.size = out_size(info["width"], info["height"], self.max_h)
+        self.encoder = hls.encoder()
+        log.info("live: %dx%d -> %dx%d %.3g fps on %s, sound %s%s", info["width"], info["height"], *self.size,
+                 float(fps), self.encoder, "yes" if info["audio"] else "no", ", HDR" if info["hdr"] else "")
+        at, placebo = self._start, True
+        while True:
+            why = self._one_run(info, fps, at, placebo)
+            if why == "placebo":           # libplacebo couldn't start (no Vulkan): zscale + tonemap
+                placebo = False
+                continue
+            if why != "seek":
+                return
+            with self._lock:
+                at, self._seek = self._seek if self._seek is not None else self.position, None
+
+    def _one_run(self, info: dict, fps: fractions.Fraction, at: float, placebo: bool) -> str:
+        """One encode from `at` on. Returns "seek" (a seek or other tracks), "end", "stop" or "placebo"."""
+        from . import hls
+        mpv = hls._mpv()
+        tracks = self.tracks
+        srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        srv.bind(("127.0.0.1", 0))
+        srv.listen(1)
+        srv.settimeout(RUN_SETUP)
+        port = srv.getsockname()[1]
+        failed = threading.Event()
+        w, h = self.size
+        o = dict(o=f"tcp://127.0.0.1:{port}", of="mpegts", vo="lavc", ao="lavc",
+                 ovc=self.encoder, ovcopts=encode_options(self.encoder, max(1, round(float(fps)))),
+                 vf=hls.video_filter(w, h, fps, info["hdr"], placebo),
+                 oac="libopus", oacopts=f"b={AUDIO_KBPS * 1000}", audio_samplerate=AUDIO_RATE, audio_channels="stereo",
+                 start=f"{at:.3f}", hr_seek="yes", hwdec="no", network_timeout=600, demuxer_max_bytes="64MiB",
+                 aid=str(tracks["aid"]) if tracks["aid"] else "auto", ytdl=False, load_scripts=False, terminal=False)
+        # the host's subtitle, burned into the picture as the host's player draws it (its style)
+        if tracks["file"]:
+            o.update(sub_files=[tracks["file"]], sid=str(tracks["subs"] + 1))
+        else:
+            o["sid"] = str(tracks["sid"]) if tracks["sid"] else "no"
+        if tracks["sid"] or tracks["file"]:
+            o.update({k.replace("-", "_"): v for k, v in subtitles.mpv_options(tracks["style"]).items()})
+        if not info["audio"]:
+            o["audio"] = "no"
+
+        def on_log(lvl, comp, msg):
+            if lvl in ("fatal", "error") and ("filter" in comp or "lavfi" in comp or "Creating filter" in msg):
+                failed.set()
+        p = mpv.MPV(log_handler=on_log, loglevel="error", **o)
+        ending = threading.Lock()
+
+        def quit_once(name: str) -> None:
+            # once only: two terminate() calls at once (the file's end and the run's end) hung both for good
+            if ending.acquire(blocking=False):
+                threading.Thread(target=lambda: _quiet(p.terminate), daemon=True, name=name).start()
+        # the output is only finished (and the connection closed) when mpv quits: at the file's end, quit
+        p.event_callback("end-file")(lambda _e: quit_once("live-run-end"))
+        conn = box = None
         try:
-            vs = next((s for s in box.streams.video if not s.disposition & av.stream.Disposition.attached_pic), None)
-            if vs is None:
-                raise RuntimeError("no picture in this video")
-            aus = box.streams.audio[0] if box.streams.audio else None
-            vs.thread_type = "AUTO"
-            if box.duration:
-                self.duration = box.duration / av.time_base
-            rate = vs.average_rate or vs.guessed_rate or 30
-            fps = max(1, min(MAX_FPS, round(float(rate))))
-            w, h = out_size(vs.codec_context.width, vs.codec_context.height, self.max_h)
-            self.size = (w, h)
-            venc = video_encoder(w, h, fps)
-            self.encoder = venc.name
-            log.info("live: %dx%d %d fps on %s, sound %s", w, h, fps, venc.name, "yes" if aus is not None else "no")
-            aenc = audio_encoder() if aus is not None else None
-            resampler = av.AudioResampler(format="s16", layout="stereo", rate=AUDIO_RATE, frame_size=960) if aus else None
-            step = 1.0 / fps
-
-            # media time t (seconds into the video) goes out at room time base_out + (t - base_media)
-            base_media = base_out = None
-            next_video = -1.0          # media time of the next frame to keep (drops to the room's fps)
-            last_vpts = -1
-            apts = None                # audio samples sent, on the room's clock
-            skip_until = -1.0          # after a seek: frames decoded from the keyframe before it are not shown
-
-            streams = [s for s in (vs, aus) if s is not None]
-            packets = box.demux(*streams)
-            while True:
-                with self._lock:
-                    if self._stop:
-                        return
-                    seek = self._seek
-                    self._seek = None
-                if seek is not None:
-                    box.seek(int(seek / vs.time_base), stream=vs, backward=True, any_frame=False)
-                    packets = box.demux(*streams)
-                    for s in streams:
-                        s.codec_context.flush_buffers()
-                    base_media = None
-                    next_video = seek
-                    skip_until = seek - 0.05
-                    self._idr = True
-                    if resampler:
-                        resampler = av.AudioResampler(format="s16", layout="stereo", rate=AUDIO_RATE, frame_size=960)
-                    apts = None
-                try:
-                    packet = next(packets)
-                except StopIteration:
-                    return
-                if packet.dts is None:     # the demuxer's flush packet at the end
-                    continue
-                for frame in packet.decode():
-                    if frame.time is None:
-                        continue
-                    t = float(frame.time)
-                    if t < skip_until:
-                        continue            # decoded from the keyframe before the seek point
-                    if not self._wait(t, base_media, base_out):
-                        return
-                    if self._seek is not None:
-                        break
-                    if base_media is None or self._resumed:
-                        self._resumed = False
-                        base_media, base_out = t, self.clock()
-                    out = base_out + (t - base_media)
-                    if isinstance(frame, av.VideoFrame):
-                        if t + 1e-6 < next_video:
-                            continue
-                        next_video = max(next_video + step, t + step / 2) if next_video >= 0 else t + step
-                        pic = frame.reformat(width=w, height=h, format="yuv420p")
-                        vpts = max(last_vpts + 1, int(out * 90000))
-                        last_vpts = vpts
-                        pic.pts, pic.time_base = vpts, VIDEO_TB
-                        if self._idr:
-                            self._idr = False
-                            pic.pict_type = av.video.frame.PictureType.I
-                        for p in venc.encode(pic):
-                            self.on_packet("video", p)
-                        self.position = t
-                    elif aenc is not None:
-                        for chunk in resampler.resample(frame):
-                            if apts is None:
-                                apts = int(out * AUDIO_RATE)
-                            chunk.pts, chunk.time_base = apts, AUDIO_TB
-                            apts += chunk.samples
-                            for p in aenc.encode(chunk):
-                                self.on_packet("audio", p)
+            p.play(self.url)
+            try:
+                conn, _ = srv.accept()
+            except socket.timeout:
+                if failed.is_set() and info["hdr"] and placebo:
+                    return "placebo"
+                raise RuntimeError("the encoder did not start")
+            conn.settimeout(None)
+            box = av.open(conn.makefile("rb"), format="mpegts")
+            return self._send(box, at)
         finally:
-            box.close()
+            srv.close()
+            if box is not None:
+                try:
+                    box.close()
+                except Exception:
+                    pass
+            if conn is not None:
+                try:
+                    conn.close()
+                except OSError:
+                    pass
+            quit_once("live-run-quit")
 
-    _resumed = False
+    def _send(self, box, at: float) -> str:
+        """Hands the run's packets on at real time. Only the picture is paced: sound comes in runs ahead of it, and
+        waits in `held` for its time on the room's clock (waiting on it held the picture back and sent it in bursts)."""
+        held: collections.deque = collections.deque()
+        first = None                 # the run's first timestamp (its stream time for `at`)
+        base_media = base_out = None # media time t goes out at room time base_out + (t - base_media)
+        last_vpts = -1
+        for pkt in box.demux():
+            with self._lock:
+                if self._stop:
+                    return "stop"
+                if self._seek is not None:
+                    return "seek"
+            if pkt.dts is None or pkt.size == 0:
+                continue
+            ts = pkt.pts if pkt.pts is not None else pkt.dts
+            t = float(ts * pkt.time_base)
+            if first is None:
+                first = t
+            media = at + (t - first)
+            video = pkt.stream.type == "video"
+            if video:
+                if not self._wait(media, base_media, base_out):
+                    return "stop"
+                with self._lock:
+                    if self._seek is not None:
+                        return "seek"
+            if base_media is None or self._resumed:
+                self._resumed = False
+                base_media, base_out = media, self.clock()
+                held.clear()         # sound timed on the clock before a pause
+            if video and self._owed > 0:
+                with self._lock:
+                    step = min(self._owed, SLEW)
+                    self._owed -= step
+                    self._shift += step
+            if self._shift:
+                with self._lock:
+                    base_out += self._shift
+                    self._shift = 0.0
+            out = base_out + (media - base_media)
+            if video:
+                vpts = max(last_vpts + 1, int(out * 90000))
+                last_vpts = vpts
+                pkt.pts = pkt.dts = vpts
+                pkt.time_base = VIDEO_TB
+                self.on_packet("video", pkt)
+                self.position = media
+                if self._settle_from is not None:
+                    took = self.clock() - self._settle_from
+                    self._settle_from = None
+                    if took < 10:
+                        self.startup = 0.6 * self.startup + 0.4 * took
+                now = time.monotonic()
+                if self._sent_at:
+                    self.gap_max = max(self.gap_max, now - self._sent_at)
+                self._sent_at = now
+                self.sent_n += 1
+                if STATS and now - self._stat_at >= 5:
+                    log.info("live stats: %d pictures in %.1f s, longest gap %d ms", self.sent_n - self._stat_n,
+                             now - self._stat_at, self.gap_max * 1000)
+                    self._stat_at, self._stat_n, self.gap_max = now, self.sent_n, 0.0
+            elif pkt.stream.type == "audio":
+                apts = int(out * AUDIO_RATE)
+                pkt.pts = pkt.dts = apts
+                pkt.time_base = AUDIO_TB
+                held.append((out, pkt))
+            self._release(held)
+        self._release(held, everything=True)
+        return "end"
+
+    def _release(self, held, everything: bool = False) -> None:
+        """Hands on the sound that is due on the room's clock (all of it at the end of the video)."""
+        now = self.clock() + 0.02
+        while held and (everything or held[0][0] <= now):
+            self.on_packet("audio", held.popleft()[1])
 
     def _wait(self, t: float, base_media: float | None, base_out: float | None) -> bool:
-        """Sleep until media time t is due on the room's clock; hold while paused. False = stop."""
+        """Sleep until media time t is due on the room's clock; hold while paused (mpv waits for us). False = stop."""
         with self._lock:
             while self._paused and not self._stop and self._seek is None:
                 self._lock.wait(0.25)
@@ -255,15 +367,22 @@ class Feed:
                 return False
             if self._seek is not None or base_media is None or self._resumed:
                 return True
-            due = base_out + (t - base_media) - self.clock()
+            due = base_out + self._shift + (t - base_media) - self.clock()
             if due > 0.002:
                 self._lock.wait(min(due, 0.5))
                 if self._paused or self._seek is not None:
                     return self._wait(t, base_media, base_out)
-                due = base_out + (t - base_media) - self.clock()
+                due = base_out + self._shift + (t - base_media) - self.clock()
                 if due > 0.002:
                     return self._wait(t, base_media, base_out)
             return not self._stop
+
+
+def _quiet(fn) -> None:
+    try:
+        fn()
+    except Exception:
+        pass
 
 
 # -- handing the packets to every phone ---------------------------------------------------------------------------------
@@ -441,6 +560,32 @@ class Room:
         self.started = time.time()
         await self.tell()
 
+    async def switch(self, url: str, *, title: str, episode: int, start: float = 0.0, cleanup=lambda: None) -> None:
+        """Another video for the same room (the host's player went to another episode): the phones stay seated and
+        their tracks go on, the new feed keeps the room's clock so packet times never go back."""
+        if not self.on:
+            await asyncio.to_thread(cleanup)
+            return
+        old, old_cleanup = self.feed, self._cleanup
+        tracks = dict(old.tracks) if old is not None else None
+        if tracks is not None:          # the new file's own tracks: the player sends them again once it has them
+            tracks.update(aid=0, sid=0, file="", subs=0)
+        self.title, self.episode, self.error = title, episode, ""
+        self._cleanup = cleanup
+        self.feed = Feed(url, self.fan.put, start=start, on_end=self._ended, tracks=tracks,
+                         t0=old._t0 if old is not None else None)
+        self.fan.attach(self.loop, self.feed)
+        if old is not None:
+            old.stop()
+            await asyncio.to_thread(old.join, 5)
+        self.feed.start()
+        try:
+            await asyncio.to_thread(old_cleanup)
+        except Exception:
+            log.exception("live: cleanup")
+        log.info("live: the room moved to episode %d", episode)
+        await self.tell()
+
     def _ended(self) -> None:          # the feed's thread: the video ran out (or broke)
         if self.loop is not None and not self.loop.is_closed():
             self.loop.call_soon_threadsafe(lambda: asyncio.ensure_future(self._after_end()))
@@ -478,6 +623,35 @@ class Room:
         if self.feed is not None:
             self.feed.seek(seconds)
             self._soon()
+
+    def follow(self, position: float, paused: bool) -> None:
+        """The host's player leads (like a live stream): the room pauses with it, holds when it is ahead and starts
+        a run where the player will be when it is behind (see LEAD). Both run on real time otherwise."""
+        f = self.feed
+        if f is None or f.ended:
+            return
+        if paused != f.paused:
+            self.pause(paused)
+        if paused or f.settling:
+            return
+        ahead = f.position - (position + LEAD)
+        if STATS and time.monotonic() - getattr(self, "_sync_at", 0) >= 5:
+            self._sync_at = time.monotonic()
+            log.info("live sync: room %+.2f s from the player (+LEAD %.1f), startup %.2f s", ahead, LEAD, f.startup)
+        if AHEAD_SLACK < ahead <= HOLD_MAX:
+            if STATS:
+                log.info("live: room %.2f s ahead of the player, slowing down", ahead)
+            f.hold(ahead)
+        elif ahead < -BEHIND_SLACK or ahead > HOLD_MAX:
+            log.info("live: room %+.2f s from the player, starting again at %.1f", ahead, position + LEAD + f.startup)
+            self.seek(position + LEAD + f.startup)
+
+    def retrack(self, tracks: dict) -> None:
+        """The host's sound track, subtitle and subtitle style: the room's picture and sound change with them."""
+        f = self.feed
+        if f is not None and not f.ended and f.retrack(tracks):
+            log.info("live: tracks changed (sound %s, subtitle %s)", f.tracks["aid"] or "auto",
+                     "file" if f.tracks["file"] else (f.tracks["sid"] or "off"))
 
     def _soon(self) -> None:
         if self.loop is not None and not self.loop.is_closed():

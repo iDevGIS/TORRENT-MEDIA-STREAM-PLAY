@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 117 passed
+python -m pytest -q              # must print 120 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
@@ -333,19 +333,38 @@ phone app `DESIGN/tmsp-deck/`). Phase 1 is built: LAN pairing, roles, the librar
 Phase 2a is built: the relay from outside the home and the pairing link for friends. Phase 2b is built: video from
 outside over WebRTC (P2P, TURN when it must). Live A is built: a room for up to 4 phones straight to the PC. Not yet:
 Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs a media server: the owner's OK first).
-- **Live (`deck/live.py`, `tests/test_live.py`, `LiveConsole.qml`; phone `deck/live_rtc.dart`, `ui/live_screen.dart`,
-  design 06a/08)**: **encode once, send to all.** `Feed` (a worker thread, PyAV) reads the video from the Streamer's
-  loopback server (`LibraryHost.live_source`: head first, a paused video resumed for the room and paused again after),
-  decodes, scales to ≤ 720p (`out_size`) and encodes h264_nvenc (else libx264; GOP 2 s, 3.5 Mb/s) + Opus;
-  `Fanout` hands the same `av.Packet`s to every phone's `PacketTrack` (aiortc packs them as they are). Set H.264 as
-  the codec preference (`Fanout.add_to`) or aiortc picks VP8. **The room's clock is the wall clock**: packet times
-  never go back across pause and seek (a seek recreates the one `demux` generator and drops frames before the point;
-  a new generator per packet yielded flush packets forever, so the video never ended). A new phone asks a keyframe; a
-  lagging one skips to the next keyframe. Signaling: the PC offers (`live.join` answers the offer, the phone sends
-  `live.answer`; TURN from `p2p.ice` for phones away from home). `Room.public(device)` is in the `state` frame and the
-  `live` event (`here` = this phone has a seat; it lags the join's answer, so the phone leaves only after it was true),
-  plus `liveChat` / `liveHeart` events. Roles: every live.* is a Viewer action; `Room.may` checks who the room is for.
-  `DeckBridge.live*` slots drive the console; `P2PSTREAM_DEV_OPEN=live[:on]`. MAX_DIRECT = 4 (SEATS).
+- **Live (`deck/live.py`, `tests/test_live.py`, `LiveConsole.qml`, `LivePanel.qml`, `LiveOverlay.qml`; phone
+  `deck/live_rtc.dart`, `ui/live_screen.dart`, design 06a/08)**: **like a live stream: the host's player leads.** Go live
+  (console) opens the room, then the video in the player; phones join whenever they like and see that second. The
+  player sends `deck.liveFollow(position, paused)` every second and `deck.liveTracks` (aid, sid or an external
+  subtitle file, subtitle style) when they change; leaving the player ends the room (asks first, in the Live panel).
+  **`Feed` = a second libmpv in encoding mode** (as `deck/hls.py`): `o=tcp://127.0.0.1:<port>`, `of=mpegts`,
+  `hls.video_filter` to ≤ 720p (`out_size`), h264_nvenc (else libx264; baseline, no B-frames, a keyframe each second,
+  CBR 3.5 Mb/s, nvenc `tune=ll`/`zerolatency`) + Opus 48 kHz, the host's `aid`, its subtitle **burned in** with its
+  style (`subtitles.mpv_options`). Python reads the TCP stream with PyAV and paces it at real time (TCP backpressure
+  holds mpv); **pace on video only** and release sound from a queue by its time (AAC comes in ~170 ms runs: waiting
+  on sound sent the picture in bursts). mpv closes its output only when it quits: `end-file` terminates it, **once** (`quit_once`: that and the run's own
+  end calling `terminate()` together hung both, and the test suite with them). A seek or
+  a track change is a new run; HDR tries libplacebo, then zscale. **Sync** (`Room.follow`): the room runs LEAD 0.3 s
+  ahead of the player (the phone's delay); > 0.08 s further ahead = `hold`: 4 ms later per picture until back (the
+  player's sound-card clock runs ~0.7 % slow; holding still for the gap froze phones 0.3 s every 40 s), behind by > 0.5 s or
+  ahead by > 3 s = a new run at position + LEAD + `startup` (measured, smoothed); never ask again while a run starts
+  (`settling`: asking every second never caught up). Measured: within ±0.03 s. **Episodes**: `DeckBridge.liveFollow`
+  sees the player's Streamer on another file and moves the room (`Room.switch`: a new Feed on the same clock, the
+  phones keep their seats and tracks) only once the player plays on steadily (it opens at 0 then jumps to where the
+  episode was left: following both opened the room twice). `Fanout` hands the same `av.Packet`s to every phone's
+  `PacketTrack`. Set H.264 as the codec preference (`Fanout.add_to`) or aiortc picks VP8. **The room's clock is the
+  wall clock**: packet times never go back across pause, seek and episodes. Signaling: the PC offers (`live.join`
+  answers the offer, the phone sends `live.answer`; TURN from `p2p.ice` for phones away from home).
+  `Room.public(device)` is in the `state` frame and the `live` event (`here` = this phone has a seat; it lags the
+  join's answer, so the phone leaves only after it was true), plus `liveChat` / `liveHeart` events. Roles: every
+  live.* is a Viewer action; `Room.may` checks who the room is for. **In the player**: a LIVE chip (viewers), the Live
+  panel in the drawer slot (seats, chat, End live) and `LiveOverlay` (TikTok-style: new messages fade in 12 s, hearts
+  float up the right; the host types there, not in HDR mode: the overlay window takes no focus; `keysOn` checks
+  `typing`). `P2PSTREAM_LIVE_STATS=1` logs pictures sent, the longest gap and the sync every 5 s.
+  **A GPU driver reset (TDR, `nvlddmkm` 153) froze the app and later the PC** while HDR mode + RTX VSR + RTX True HDR
+  played and the room encoded on NVENC (2026-12-11); with RTX off it ran clean. Not yet proven which one.
+  `DeckBridge.live*` slots; `P2PSTREAM_DEV_OPEN=live[:on]`. MAX_DIRECT = 4 (SEATS).
 - **From outside the home (2a, `deck/relay.py`, `tests/test_relay.py`, phone `core/link.dart openLink`,
   `test/relay_test.dart`)**: PC-WRAP-LINK's `class Relay` (as Desktop Deck's D-124) on `link.desktop-deck.com`, shared
   with Desktop Deck (เฮีย 2026-12-10), our own paths `/ws/tmsp-host` + `/ws/tmsp/<rid>` and key. The PC keeps one

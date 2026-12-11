@@ -215,10 +215,10 @@ ApplicationWindow {
         }
     }
 
-    // A live room is on air and its console is closed: one bar to get back to it, over every page (design 08e)
+    // A live room is on air and the host is away from its player: one bar back to it (the player has its LIVE chip)
     Rectangle {
         objectName: "liveBar"
-        visible: !!deck.live.on && !win.liveOpen && !win.isFull && !win.pipMode
+        visible: !!deck.live.on && !win.liveOpen && !win.inPlayer && !win.isFull && !win.pipMode
         z: 6
         anchors { right: parent.right; bottom: parent.bottom; margins: 14 }
         width: liveBarRow.implicitWidth + 22; height: 50; radius: 14
@@ -235,7 +235,7 @@ ApplicationWindow {
                 text: qsTr("%1 · %2 · %n watching", "", deck.live.people ? deck.live.people.length : 0).arg(deck.live.name || "").arg(deck.live.title || "")
                 font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
             }
-            AppButton { compact: true; kind: "primary"; danger: true; text: qsTr("Open the room"); onClicked: win.liveOpen = true }
+            AppButton { compact: true; kind: "primary"; danger: true; text: qsTr("Back to the player"); onClicked: backend.play(deck.live.id) }
         }
     }
 

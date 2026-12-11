@@ -448,6 +448,13 @@ class DeckServer:
             await self.live.open(url, **kw)
         self._call(go)
 
+    def live_switch(self, url: str, **kw) -> None:
+        """Waits (a worker thread) until the room is on the new video."""
+        if self._loop is not None and self._loop.is_running():
+            asyncio.run_coroutine_threadsafe(self.live.switch(url, **kw), self._loop).result(20)
+        else:
+            kw.get("cleanup", lambda: None)()
+
     def live_close(self, done=lambda summary: None) -> None:
         async def go():
             done(await self.live.close())

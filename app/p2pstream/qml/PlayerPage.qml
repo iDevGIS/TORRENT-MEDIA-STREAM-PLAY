@@ -11,7 +11,7 @@ Item {
     objectName: "player"
     property var appWindow
     // the keys are the player's only while it is in front (not under the Peers page: Main.peersOpen)
-    readonly property bool keysOn: !(appWindow && appWindow.peersOpen)
+    readonly property bool keysOn: !(appWindow && appWindow.peersOpen) && !liveOverlay.typing
 
     // Dev aid for screenshots (P2PSTREAM_DEV_SHOW): open one menu or the info panel.
     function devShow(what) {
@@ -49,6 +49,34 @@ Item {
     }
     property bool drawer: false
     property bool videoPanel: false     // the Video info panel (V)
+    // Live (TMSP Deck): the host watches here as usual and the room follows this player, like a live stream
+    readonly property bool liveHere: !!deck.live.on && deck.live.id === backend.lessonId
+    property bool liveOpen: false       // the Live panel (LivePanel.qml) in the drawer slot
+    property bool leaveAfterEnd: false  // Back while live asked to end it: leave once it has ended
+    onLiveOpenChanged: if (liveOpen) { drawer = false; tracksOpen = false; effectsOpen = false }
+    function liveFollow() { if (liveHere && !casting) deck.liveFollow(video.position, video.paused) }
+    // the host's sound track and subtitle (and its style) go to the room: phones hear and see what the host does
+    function liveTracks() {
+        if (!liveHere) return
+        const ts = video.tracks || []
+        const a = ts.find((t) => t.type === "audio" && t.selected)
+        const s = ts.find((t) => t.type === "sub" && t.selected)
+        deck.liveTracks({ aid: a ? a.id : 0, sid: s && !s.external ? s.id : 0, file: s && s.external ? s.file : "",
+                          subs: ts.filter((t) => t.type === "sub" && !t.external).length, style: video.subStyle })
+    }
+    onLiveHereChanged: if (liveHere) Qt.callLater(liveTracks)
+    Timer { interval: 1000; repeat: true; running: player.liveHere; onTriggered: player.liveFollow() }
+    Connections {
+        target: video
+        enabled: player.liveHere
+        function onPausedChanged() { player.liveFollow() }
+        function onTracksChanged() { player.liveTracks() }
+        function onSubStyleChanged() { player.liveTracks() }
+    }
+    Connections {
+        target: deck
+        function onLiveEnded(summary) { if (player.leaveAfterEnd) player.leave(true) }
+    }
     property bool controlsShown: true
     readonly property var cur: backend.current
     readonly property bool ready: backend.phase === "ready"
@@ -61,7 +89,15 @@ Item {
         backend.savePosition(player.pos, player.dur)
         video.paused = true
     }
-    function leave() {
+    function leave(force) {
+        if (liveHere && force !== true) {     // leaving the player ends the live room: ask first (in the Live panel)
+            if (full) appWindow.showNormal()
+            if (pip) appWindow.leavePip()
+            liveOpen = true
+            livePanel.asking = true
+            leaveAfterEnd = true
+            return
+        }
         if (full) appWindow.showNormal()
         const p = player.pos, d = player.dur
         if (casting) caster.stop()
@@ -146,11 +182,11 @@ Item {
         } else episodesPopup.open()
     }
     property bool tracksOpen: false
-    onDrawerChanged: if (drawer) { tracksOpen = false; effectsOpen = false }
-    onTracksOpenChanged: if (tracksOpen) { effectsOpen = false; episodeList = backend.episodes(backend.lessonId) }
+    onDrawerChanged: if (drawer) { tracksOpen = false; effectsOpen = false; liveOpen = false }
+    onTracksOpenChanged: if (tracksOpen) { effectsOpen = false; liveOpen = false; episodeList = backend.episodes(backend.lessonId) }
     // the Effects panel (EffectsPanel.qml): equalizer and picture adjustments, in the same right-hand slot
     property bool effectsOpen: false
-    onEffectsOpenChanged: if (effectsOpen) { drawer = false; tracksOpen = false }
+    onEffectsOpenChanged: if (effectsOpen) { drawer = false; tracksOpen = false; liveOpen = false }
     function openEffects(tab) {
         if (effectsOpen && effectsPanel.tab === tab) { effectsOpen = false; return }
         effectsPanel.tab = tab
@@ -362,6 +398,33 @@ Item {
                     }
                 }
             }
+            // on air: the LIVE chip opens the Live panel (who is watching, the chat, End live)
+            AbstractButton {
+                id: liveChip
+                objectName: "playerLiveChip"
+                visible: player.liveHere
+                implicitHeight: 36
+                implicitWidth: liveChipRow.implicitWidth + 26
+                hoverEnabled: true
+                Accessible.name: qsTr("Live room")
+                onClicked: player.liveOpen = !player.liveOpen
+                HoverHandler { cursorShape: Qt.PointingHandCursor }
+                background: Rectangle {
+                    radius: 18
+                    color: player.liveOpen || liveChip.hovered ? Theme.live : Theme.liveSoft
+                    border.width: 1; border.color: Theme.liveLine
+                }
+                contentItem: Item {
+                    Row {
+                        id: liveChipRow
+                        anchors.centerIn: parent
+                        spacing: 8
+                        Text { anchors.verticalCenter: parent.verticalCenter; text: "● LIVE"; font.family: Theme.font; font.pixelSize: 11; font.weight: Font.ExtraBold; color: player.liveOpen || liveChip.hovered ? "white" : Theme.live }
+                        Icon { anchors.verticalCenter: parent.verticalCenter; name: "eye"; size: 13; color: player.liveOpen || liveChip.hovered ? "white" : Theme.text }
+                        Text { anchors.verticalCenter: parent.verticalCenter; text: (deck.live.people || []).length; font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: player.liveOpen || liveChip.hovered ? "white" : Theme.text }
+                    }
+                }
+            }
             // status pill -> opens the download drawer
             AbstractButton {
                 id: pill
@@ -516,6 +579,15 @@ Item {
                 onPressed: if (video.nativeActive) player.appWindow.requestActivate()   // the overlay never takes focus
                 onClicked: { player.poke(); if (player.ready && !player.casting) video.togglePause() }
                 onDoubleClicked: if (player.pip) player.togglePip(); else player.toggleFull()
+            }
+
+            // on air: the room's chat and the phones' hearts over the video, and the host's own line
+            LiveOverlay {
+                id: liveOverlay
+                anchors.fill: parent
+                visible: player.liveHere && !player.pip
+                canType: !video.nativeActive          // HDR mode's overlay window takes no keyboard: the Live panel's
+                bottomGap: player.full && player.controlsShown ? 128 : 0
             }
 
             // Picture in picture: drag the video to move the window, the corners resize it; on hover, play/pause,
@@ -1133,11 +1205,21 @@ Item {
     // ------------------------------------------------------------------ drawer
     Rectangle {
         id: drawerPane
-        visible: (player.drawer || player.tracksOpen || player.effectsOpen) && !player.full && !player.pip
-        width: player.tracksOpen || player.effectsOpen ? 400 : 340
+        visible: (player.drawer || player.tracksOpen || player.effectsOpen || player.liveOpen) && !player.full && !player.pip
+        width: player.tracksOpen || player.effectsOpen || player.liveOpen ? 400 : 340
         anchors { top: topBar.bottom; bottom: parent.bottom; right: parent.right }
         color: Theme.side
         Rectangle { anchors { top: parent.top; bottom: parent.bottom; left: parent.left } width: 1; color: Theme.line }
+
+        LivePanel {
+            id: livePanel
+            anchors.fill: parent
+            visible: player.liveOpen
+            z: 3
+            leaving: player.leaveAfterEnd
+            onClose: { player.liveOpen = false; player.leaveAfterEnd = false; asking = false }
+            onKeep: player.leaveAfterEnd = false
+        }
 
         TrackPanel {
             id: trackPanel
@@ -1176,7 +1258,7 @@ Item {
         }
 
         Flickable {
-            visible: !player.tracksOpen && !player.effectsOpen
+            visible: !player.tracksOpen && !player.effectsOpen && !player.liveOpen
             anchors.fill: parent
             anchors.margins: 20
             contentHeight: dcol.implicitHeight

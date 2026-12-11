@@ -13,6 +13,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   everyone together. The picture is made once on this PC (on the graphics card when it can), however many watch.
   The console shows the phones watching, with a button to move one out, and the room's chat; **End live** asks
   first and shows the room's numbers. While the console is closed, a LIVE bar sits over every page.
+- **Live follows your player, like a live stream.** Go live opens the video in the player and the room follows it:
+  phones join whenever they like and see the same second, within a few hundredths of a second of your picture.
+  Your sound track and subtitle (with its style) are what the phones get. Moving to another episode, or the next
+  one starting on its own, moves the room too; nobody has to join again. In the player a LIVE chip shows who
+  watches, the Live panel holds the seats, the chat and End live, and the room's chat and hearts float over the
+  picture, where you can write too. Leaving the player asks before it ends the room.
 - **TMSP Deck: the Live tab** shows while your PC has a room open for this phone: join, then watch with the room's
   chat and hearts. Needs TMSP Deck with Live on the phone.
 

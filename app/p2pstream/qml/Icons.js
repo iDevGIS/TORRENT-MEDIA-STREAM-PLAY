@@ -8,6 +8,7 @@ var paths = {
     // TMSP Deck Live: the same paths as DESIGN/project/LiveConsole.dc.html
     live: "M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14M12 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z",
     chat: "M4 5h16v11H9l-5 4z",
+    send: "M4 12l16-8-6 16-2.5-6.5z",
     downSeat: "M12 5v12M6 12l6 6 6-6",
     // TMSP Deck (Phones page): the same paths as DESIGN/project/Phones.dc.html
     phone: "M7 2.5h10a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V4A1.5 1.5 0 0 1 7 2.5zM10.5 18.5h3",

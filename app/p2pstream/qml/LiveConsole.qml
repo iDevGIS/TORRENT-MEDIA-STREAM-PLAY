@@ -44,15 +44,24 @@ Rectangle {
         default: return qsTr("The room could not start.")
         }
     }
+    // Go live = watch it as usual: once the room is on air the video opens in the player, and the room follows it
+    property string launching: ""
+    onOnAirChanged: if (onAir && launching) {
+        const lid = launching
+        launching = ""
+        page.back()
+        backend.play(lid)
+    }
     function goLive() {
         if (!picked) return
         failed = ""
+        launching = picked.id
         deck.liveStart(picked.id, -1, nameField.text.trim() || qsTr("Movie night"), who, who === "chosen" ? chosen : [],
                        chatOn, heartsOn)
     }
     Connections {
         target: deck
-        function onLiveFailed(code) { page.failed = page.failText(code) }
+        function onLiveFailed(code) { page.failed = page.failText(code); page.launching = "" }
         function onLiveEnded(summary) { page.ended = summary; page.confirmEnd = false }
     }
 

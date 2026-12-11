@@ -60,8 +60,18 @@ def test_feed_paces_to_real_time_and_pauses_and_seeks(tmp_path):
         time.sleep(1.2)
         n = sum(1 for t, _ in got["video"] if t <= t0 + 1.0)
         assert 20 <= n <= 32, n                     # ~25 fps in real time, not as fast as it decodes
+        sent = [t for t, _ in got["video"] if t <= t0 + 1.0]
+        gaps = [b - a for a, b in zip(sent, sent[1:])]
+        assert max(gaps) < 0.09, gaps               # evenly, not in bursts behind runs of sound
         assert len(got["audio"]) >= 50              # 20 ms Opus packets
         assert feed.size == (640, 360) and feed.encoder in ("h264_nvenc", "libx264")
+        n, t1 = len(got["video"]), time.monotonic()
+        feed.hold(0.2)                              # ahead of the host: slower for a while, never a freeze
+        time.sleep(1.0)
+        sent = [t for t, _ in got["video"] if t >= t1]
+        gaps = [b - a for a, b in zip(sent, sent[1:])]
+        assert max(gaps) < 0.09, gaps
+        assert 18 <= len(sent) <= 25, len(sent)       # ~10 % fewer pictures than 25 in that second
         feed.pause()
         time.sleep(0.4)
         n = len(got["video"])
@@ -261,3 +271,133 @@ def test_phones_join_the_room_chat_and_see_it_end(tmp_path, monkeypatch):
         for p in phones:
             p.close()
         srv.stop()
+
+
+def test_the_room_follows_the_hosts_player():
+    class FakeFeed:
+        ended = False
+        settling = False
+        startup = 1.5
+        def __init__(self):
+            self.position, self.paused, self.seeks, self.holds = 10.3, False, [], []
+        def pause(self, p=True):
+            self.paused = p
+        def seek(self, s):
+            self.seeks.append(s)
+        def hold(self, s):
+            self.holds.append(s)
+    room = live.Room(lambda: [])
+    room.feed = f = FakeFeed()
+    room.follow(10.0, False)                    # LEAD (0.3) ahead of the host: as it should be
+    assert f.seeks == [] and f.holds == []
+    f.position = 10.9
+    room.follow(10.0, False)                    # 0.6 s too far ahead: hold that long, no new run
+    assert f.seeks == [] and abs(f.holds[0] - 0.6) < 1e-6
+    f.position = 9.0
+    room.follow(10.0, False)                    # behind: a run where the host will be once it is up
+    assert f.seeks == [10.0 + live.LEAD + 1.5]
+    f.settling = True
+    room.follow(20.0, False)                    # the run is starting: not asked again (that looped forever)
+    assert len(f.seeks) == 1
+    f.settling = False
+    room.follow(10.0, True)                     # the host paused
+    assert f.paused and len(f.seeks) == 1
+    f.position = 60.0
+    room.follow(10.0, False)                    # far ahead (the host went back): a new run, not a long freeze
+    assert not f.paused and len(f.seeks) == 2
+    f.ended = True
+    room.follow(99.0, True)                     # a room whose video ended stays as it is
+    assert len(f.seeks) == 2 and not f.paused
+
+
+def test_the_room_moves_to_the_episode_the_host_plays(tmp_path):
+    """The host's player went to the next episode: the room follows on the same clock, the old video is let go."""
+    ep1, ep2 = make_clip(tmp_path / "ep1.mp4", secs=4), make_clip(tmp_path / "ep2.mp4", secs=6, w=480, h=272)
+    loop = asyncio.new_event_loop()
+    got, freed = [], []
+    room = live.Room(lambda: [])
+    try:
+        loop.run_until_complete(room.open(str(ep1), name="Series night", title="Ep 1", lid="show", episode=0,
+                                          cleanup=lambda: freed.append(1)))
+        room.fan.put = lambda kind, p: got.append((kind, p))
+        room.feed.on_packet = room.fan.put
+        async def wait(cond, secs=10):
+            end = time.monotonic() + secs
+            while not cond() and time.monotonic() < end:
+                await asyncio.sleep(0.02)
+        loop.run_until_complete(wait(lambda: any(k == "video" for k, _ in got)))
+        loop.run_until_complete(wait(lambda: False, 0.5))
+        last = max(float(p.pts * p.time_base) for k, p in got if k == "video")
+        old = room.feed
+        loop.run_until_complete(room.switch(str(ep2), title="Ep 2", episode=1, start=1.0,
+                                            cleanup=lambda: freed.append(2)))
+        assert room.episode == 1 and room.title == "Ep 2" and freed == [1] and old.ended
+        n = len(got)
+        room.fan.put = lambda kind, p: got.append((kind, p))
+        room.feed.on_packet = room.fan.put
+        loop.run_until_complete(wait(lambda: room.feed.size != (0, 0) and len(got) > n + 10))
+        assert room.feed.size == (480, 272)
+        times = [float(p.pts * p.time_base) for k, p in got[n:] if k == "video"]
+        assert times and min(times) > last          # the room's clock went on: no packet time went back
+        assert room.feed.position >= 1.0            # the new episode from where the host was
+    finally:
+        loop.run_until_complete(room.close())
+        loop.close()
+    assert freed == [1, 2]
+
+
+def make_two_track_clip(path, secs=5):
+    """A dark picture with two sound tracks (440 Hz, then 880 Hz) in MKV."""
+    box = av.open(str(path), "w")
+    vs = box.add_stream("libx264", rate=25)
+    vs.width, vs.height, vs.pix_fmt = 640, 360, "yuv420p"
+    tracks = []
+    for _ in range(2):
+        a = box.add_stream("aac", rate=48000)
+        a.layout = "stereo"
+        tracks.append(a)
+    for i in range(secs * 25):
+        f = av.VideoFrame.from_ndarray(np.full((360, 640, 3), 30, np.uint8), format="rgb24")
+        f.pts = i
+        for p in vs.encode(f):
+            box.mux(p)
+    t = np.arange(secs * 48000) / 48000
+    for st, hz in zip(tracks, (440, 880)):
+        tone = (np.sin(2 * np.pi * hz * t) * 8000).astype(np.int16)
+        for k in range(0, len(tone), 1024):
+            a = tone[k:k + 1024]
+            fr = av.AudioFrame.from_ndarray(np.stack([a, a]).reshape(1, -1), format="s16", layout="stereo")
+            fr.sample_rate = 48000
+            fr.pts = k
+            fr.time_base = fractions.Fraction(1, 48000)
+            for p in st.encode(fr):
+                box.mux(p)
+    for s in (vs, *tracks):
+        for p in s.encode():
+            box.mux(p)
+    box.close()
+    return path
+
+
+def test_the_room_plays_the_hosts_sound_track_and_burns_in_its_subtitle(tmp_path):
+    clip = make_two_track_clip(tmp_path / "two.mkv")
+    srt = tmp_path / "two.srt"
+    srt.write_text("1\n00:00:00,000 --> 00:00:05,000\nHELLO ROOM\n", encoding="utf-8")
+    got = {"video": [], "audio": []}
+    feed = live.Feed(str(clip), lambda k, p: got[k].append(p),
+                     tracks={"aid": 2, "file": str(srt), "subs": 0, "style": {}}).start()
+    try:
+        end = time.monotonic() + 20
+        while (len(got["video"]) < 40 or len(got["audio"]) < 60) and time.monotonic() < end:
+            time.sleep(0.05)
+        assert not feed.error, feed.error
+        dec = av.CodecContext.create("libopus", "r")
+        pcm = np.concatenate([f.to_ndarray()[0] for p in got["audio"][10:60] for f in dec.decode(p)]).astype(float)
+        hz = np.argmax(np.abs(np.fft.rfft(pcm))) * 48000 / len(pcm)
+        assert 860 < hz < 900, hz                   # the host's track (the second), not the first (440 Hz)
+        vdec = av.CodecContext.create("h264", "r")
+        pics = [f.to_ndarray(format="gray") for p in got["video"][:40] for f in vdec.decode(p)]
+        assert pics and max(int((g > 200).sum()) for g in pics) > 100   # white letters on the dark picture
+    finally:
+        feed.stop()
+        feed.join(5)
