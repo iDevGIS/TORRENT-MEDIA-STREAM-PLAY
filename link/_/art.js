@@ -3,6 +3,36 @@
 const SVG = 'http://www.w3.org/2000/svg';
 
 /** h('div#id.a.b', {onclick, style, …}, ...children): text goes in as text, never as HTML. */
+// One listener per element and event; what it calls is in el._on, so morph() can hand an element new handlers.
+function dispatch(e) { const fn = this._on && this._on[e.type]; if (fn) return fn.call(this, e); }
+
+/**
+ * Makes `a` (on the page) look like `b` (just built) without replacing what is the same: nothing flickers, pictures
+ * are not loaded again, animations do not start over, the scroll and the focus stay. An element with data-keep is
+ * kept whole while its key is the same (a poster). Returns the element now on the page.
+ */
+export function morph(a, b) {
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return b; }
+  if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; return a; }
+  if (a.nodeType !== 1) return a;
+  const ka = a.getAttribute('data-keep'), kb = b.getAttribute('data-keep');
+  if (ka !== kb) { a.replaceWith(b); return b; }
+  if (ka !== null) return a;
+  if (a.namespaceURI !== 'http://www.w3.org/1999/xhtml') {          // an icon: small, compared whole
+    if (a.outerHTML !== b.outerHTML) { a.replaceWith(b); return b; }
+    return a;
+  }
+  for (const { name } of [...a.attributes]) if (!b.hasAttribute(name)) a.removeAttribute(name);
+  for (const { name, value } of [...b.attributes]) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+  for (const type of Object.keys(b._on || {})) if (!a._on || !a._on[type]) a.addEventListener(type, dispatch);
+  a._on = b._on || null;
+  if (a.nodeName === 'INPUT') { if (document.activeElement !== a && a.value !== b.value) a.value = b.value; return a; }
+  const old = [...a.childNodes], fresh = [...b.childNodes];
+  for (let i = 0; i < fresh.length; i++) { if (i < old.length) morph(old[i], fresh[i]); else a.append(fresh[i]); }
+  for (let i = fresh.length; i < old.length; i++) old[i].remove();
+  return a;
+}
+
 export function h(spec, attrs, ...kids) {
   const [head, ...classes] = spec.split('.');
   const [tag, id] = head.split('#');
@@ -12,7 +42,7 @@ export function h(spec, attrs, ...kids) {
   if (attrs && (typeof attrs !== 'object' || attrs instanceof Node || Array.isArray(attrs))) { kids.unshift(attrs); attrs = null; }
   for (const [k, v] of Object.entries(attrs || {})) {
     if (v === null || v === undefined || v === false) continue;
-    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    if (k.startsWith('on')) { (el._on || (el._on = {}))[k.slice(2)] = v; el.addEventListener(k.slice(2), dispatch); }
     else if (k === 'style') el.style.cssText = v;
     else if (k === 'value') el.value = v;
     else el.setAttribute(k, v === true ? '' : v);
@@ -58,6 +88,12 @@ export const I = {
   send: 'M4 12l16-7.5-5.5 15.5-3.2-6.3zM11.3 13.7L20 4.5',
   sound: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11',
   mute: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9.5l5 5M20.5 9.5l-5 5',
+  down: 'M6 9l6 6 6-6',
+  live: 'M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14M12 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z',
+  gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7.6 7.6 0 0 1-2.2 1.3L14.5 21h-4l-.4-2.3a7.6 7.6 0 0 1-2.2-1.3l-1.9.7-2-3.4 1.6-1.2a7.7 7.7 0 0 1 0-3l-1.6-1.2 2-3.4 1.9.7a7.6 7.6 0 0 1 2.2-1.3L10.5 3h4l.4 2.3a7.6 7.6 0 0 1 2.2 1.3l1.9-.7 2 3.4-1.6 1.2a7.7 7.7 0 0 1 0 3z',
+  back10: 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4h4M10 10v5M13 10h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2z',
+  fwd10: 'M20 12a8 8 0 1 1-2.6-5.9M20 4v4h-4M9 10v5M12 10h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2z',
+  plus: 'M12 6v12M6 12h12',
   hand: 'M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5v-5a1.5 1.5 0 0 1 3 0V10m0-3.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7 6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.4-1.8L8 14.5',
   // a PC's picture (deck/server.py LOOK_ICONS; the same paths as the PC's PcLook.qml and the phone's pc_look.dart)
   screen: 'M4.5 4.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM8 21h8M12 17.5V21',
@@ -76,6 +112,13 @@ export function ico(name, size = 18, opts = {}) {
   if (!opts.fill) for (const [k, v] of [['stroke', 'currentColor'], ['stroke-width', opts.stroke || 2.1], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']]) svg.setAttribute(k, v);
   if (opts.label) svg.setAttribute('aria-label', opts.label); else svg.setAttribute('aria-hidden', 'true');
   svg.append(s('path', { d: I[name] || I.info }));
+  return svg;
+}
+
+/** The line of a route card: dashes that run from the PC to this browser. */
+export function flow() {
+  const svg = s('svg', { viewBox: '0 0 120 20', width: '100%', height: 20, preserveAspectRatio: 'none', 'aria-hidden': 'true', class: 'flow' });
+  svg.append(s('path', { d: 'M2 10H118', class: 'rail' }), s('path', { d: 'M2 10H118', class: 'dash' }));
   return svg;
 }
 
@@ -164,6 +207,7 @@ function drawn(id, music) {
  */
 export function poster(id, opts = {}) {
   const el = h('span.poster' + (opts.album ? '.album' : ''));
+  el.setAttribute('data-keep', [id, opts.artOf || '', opts.music ? 1 : 0, opts.album ? 1 : 0, opts.cover ? 1 : 0].join('|'));
   el.append(drawn(opts.artOf || id, opts.music));
   if (opts.cover) {
     opts.cover.then((url) => {

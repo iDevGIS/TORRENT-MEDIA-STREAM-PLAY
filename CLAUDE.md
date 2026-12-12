@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.0)
+## The app (`app/`, v1.33.1)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.0   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.1   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -572,6 +572,15 @@ TMSP Deck board 10 Link on the web). A Link member is **always a Viewer**; a sep
   Chrome accepts `createElement('div#x')`, Safari throws. CSP in `index.html`: nothing loads from another site.
   `node --test "link/test/*.test.mjs"` (vectors shared with the PC: `link/test/data/`); `tests/test_link_web.py` runs
   `link/test/e2e.mjs` in Node against a FakeRelay and the real LinkGate (skipped without Node).
+  **It looks like the phone app** (`mobile/lib/ui`, `Phone.dc.html`; เฮีย: the first look was "ไม่น่าใช้"): a hero with
+  slides and story bars (`slides()`, `ui.hero`; the bar's `animationend` brings the next slide, so reduced motion
+  stops it), a Viewer chip, LIVE NOW, the floating bar (`tabs()`: a zero-height sticky `.dock` at the end of the
+  scroller), `.ambient` (the poster blurred behind the player and the room), the route card, the phone's episode rows
+  and seats. **Never rebuild what is on screen** (`art.js morph(a, b)`): the library is fetched every 5 s and
+  `replaceChildren` made the page blink (covers faded in again, animations restarted). `draw()` morphs the library;
+  `drawStage`'s `.mid`, `drawAbout`, `drawList` and the room's seats build a fresh element and morph it in.
+  Handlers live in `el._on` behind one `dispatch` listener so morph can hand them over; `data-keep` keeps a poster
+  whole while its key is the same; an svg is compared by `outerHTML`.
   Dev: `node link/tools/serve.mjs` + `?relay=ws://127.0.0.1:<port>` (taken only on localhost).
 - **The server**: Caddy on `link.desktop-deck.com` serves `/opt/tmsp-link/web` (`/<22 characters>` → index.html,
   files under `/_/`; PC-WRAP-LINK `server/Caddyfile`, changing it needs เฮีย's OK each time). `link/tools/deploy.ps1

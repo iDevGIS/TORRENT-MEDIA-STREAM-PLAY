@@ -2,7 +2,7 @@
 // is on the PC and plays it; it never runs the PC. Screens as DESIGN/tmsp-deck/project/Web.dc.html (board 10):
 // the door (an invite, an invite key, a dead link, a PC that is away), the library, the player, "you".
 // The connection is core/deck.js; this file only draws. Text from the PC goes in as text (art.js h()), never as HTML.
-import { h, ico, look, poster } from './art.js';
+import { flow, h, ico, look, morph, poster } from './art.js';
 import { Deck, KEY_TRIES, KEY_WAIT } from './core/deck.js';
 import { LiveSeat } from './core/live.js';
 import { cleanKey } from './core/tmsp.js';
@@ -61,6 +61,7 @@ const ui = {
   sheet: '',                // '' | me | quality
   videos: null,             // the library (null: not fetched yet)
   search: null,             // null: closed; else the text
+  hero: 0,                  // the hero's slide
   open: null,               // the player's video: {row, list (episodes / tracks, null while fetching)}
   keyDraft: '', keyWrong: '', joining: false, renaming: false, leaveArmed: false,
   drawn: '',                // what the screen under the sheets shows now (redrawn only when this changes)
@@ -306,11 +307,11 @@ function topbar() {
     return bar;
   }
   bar.append(
-    h('span.chip-pc.glass', look(deck.pc.look, 30, 10),
+    h('span.chip-pc.glass', look(deck.pc.look, 28, 9),
       h('span.grow', h('b.clip', deck.pc.name || 'PC'), h('small', h('span.dot' + (direct ? '' : '.amber')), h('span#line', line + (deck.ms ? ` · ${deck.ms} ms` : ''))))),
     h('span.grow'),
     h('button.round.tap.glass', { type: 'button', 'aria-label': t('Search'), onclick: () => { ui.search = ''; draw(true); } }, ico('search', 16, { stroke: 2.2 })),
-    h('button.round.me-btn.tap', { type: 'button', 'aria-label': t('You: {name}', { name: me() || t('no name yet') }), onclick: () => { ui.sheet = 'me'; drawSheet(); } }, (me() || browser().name)[0].toUpperCase()));
+    h('span.role.glass', ico('eye', 12, { stroke: 2.2 }), t('Viewer')));
   return bar;
 }
 
@@ -340,9 +341,28 @@ function shelves() {
 
 function drawShelves() {
   const box = root.querySelector('#shelves');
-  if (box) box.replaceChildren(...shelves(), h('div', { style: 'height:40px' }));
+  if (box) box.replaceChildren(...shelves());
 }
 
+/** The floating bar, as the phone's: the library, the live room while it is on, you. */
+function tabs() {
+  return h('div.dock', h('nav.tabs.glass',
+    h('button.on.tap', { type: 'button', 'aria-current': 'page', onclick: () => { const l = root.querySelector('.lib'); if (l) l.scrollTo({ top: 0, behavior: 'smooth' }); } },
+      ico('home', 18, { stroke: 2 }), h('span', t('Library'))),
+    ui.room ? h('button.tap', { type: 'button', 'aria-label': t('Live room'), onclick: openLive }, ico('live', 18, { stroke: 2 }), h('i')) : null,
+    h('button.tap', { type: 'button', 'aria-label': t('You: {name}', { name: me() || t('no name yet') }), onclick: () => { ui.sheet = 'me'; drawSheet(); } }, ico('gear', 18, { stroke: 2 }))));
+}
+
+/** The hero's slides: what this browser was watching, then the newest on the PC. */
+function slides() {
+  const all = ui.videos || [];
+  const cont = all.filter((v) => started(v.me)).sort((a, b) => (b.me.t || 0) - (a.me.t || 0)).slice(0, 2);
+  const ready = all.filter((v) => v.state === 'ready');
+  const fresh = [...(ready.length ? ready : all)].sort((a, b) => (b.added || 0) - (a.added || 0)).filter((v) => !cont.includes(v));
+  return [...cont.map((v) => ({ v, resume: true })), ...fresh.map((v) => ({ v, resume: false }))].slice(0, 4);
+}
+
+let swipeX = null;
 function library() {
   const all = ui.videos;
   const el = h('div.screen.lib');
@@ -352,14 +372,17 @@ function library() {
     if (ui.search === null) el.append(liveCard() || '');
     if (all === null) el.append(h('div.empty', t('Reading the library…')));
     else if (!all.length) el.append(h('div.empty', h('b', t('Nothing here yet')), t('The owner of this PC has not added a video yet.')));
-    else el.append(h('div#shelves', shelves(), h('div', { style: 'height:40px' })));
+    else el.append(h('div#shelves', shelves()));
+    el.append(tabs());
     return el;
   }
-  const cont = all.filter((v) => started(v.me)).sort((a, b) => (b.me.t || 0) - (a.me.t || 0));
-  const ready = all.filter((v) => v.state === 'ready');
-  const top = cont[0] || [...(ready.length ? ready : all)].sort((a, b) => (b.added || 0) - (a.added || 0))[0];
-  const resume = top === cont[0];
-  el.append(h('div.hero',
+  const list = slides();
+  if (!(ui.hero < list.length)) ui.hero = 0;
+  const { v: top, resume } = list[ui.hero];
+  const step = (d) => { ui.hero = (ui.hero + d + list.length) % list.length; draw(true); };
+  el.append(h('div.hero', {
+    onpointerdown: (e) => { swipeX = e.clientX; }, onpointercancel: () => { swipeX = null; },
+    onpointerup: (e) => { const d = swipeX === null ? 0 : e.clientX - swipeX; swipeX = null; if (list.length > 1 && Math.abs(d) > 48) step(d < 0 ? 1 : -1); } },
     h('div.hero-art', poster(top.id, { music: top.music, cover: cover(top.id, top.cover) }), h('div.hero-veil')),
     topbar(),
     h('div.hero-body',
@@ -370,9 +393,14 @@ function library() {
         top.added ? t('added {date}', { date: day(top.added) }) : '', stateWord(top)].filter(Boolean).join('  ·  ')),
       h('div.hero-go',
         h('button.btn-main.tap', { type: 'button', onclick: () => openPlayer(top, true) }, ico('play', 15, { fill: true }), resume ? t('Resume') : t('Play')),
-        h('button.btn-round.tap.glass', { type: 'button', 'aria-label': t('Details'), onclick: () => openPlayer(top, false) }, ico('info', 18, { stroke: 2 }))))),
+        h('button.btn-round.tap.glass', { type: 'button', 'aria-label': t('Details'), onclick: () => openPlayer(top, false) }, ico('info', 18, { stroke: 2 })))),
+    // the bars fill with the slide's time, as stories do; the one that has filled brings the next slide
+    list.length > 1 ? h('div.story', list.map((sl, i) => h('button' + (i < ui.hero ? '.past' : i === ui.hero ? '.now' : ''),
+      { type: 'button', 'aria-label': sl.v.title, 'aria-current': i === ui.hero ? 'true' : null, onclick: () => { ui.hero = i; draw(true); } },
+      h('span', h('i', { onanimationend: () => { if (ui.view === 'library' && !ui.sheet) step(1); } }))))) : null),
     liveCard() || '',
-    h('div#shelves', shelves(), h('div', { style: 'height:40px' })));
+    h('div#shelves', shelves()),
+    tabs());
   return el;
 }
 
@@ -452,23 +480,26 @@ function drawStage() {
   if (!stage || !ui.open) return;
   const row = ui.open.row, ready = player.phase === 'ready', idle = player.phase === 'idle';
   const waiting = player.phase === 'opening' || (ready && media.seeking) || (ready && !media.paused && media.readyState < 3);
-  const mid = stage.querySelector('.mid');
-  const parts = [];
+  const mid = h('div.mid');
+  const jump = (d) => (e) => { e.stopPropagation(); player.seek(media.currentTime + d); wakeStage(); };
   if (player.phase === 'error') {
-    parts.push(h('div.stage-note.err', ERRORS()[player.err] || ERRORS().failed,
+    mid.append(h('div.stage-note.err', ERRORS()[player.err] || ERRORS().failed,
       h('button.tap', { type: 'button', onclick: () => player.start(row, player.episode) }, t('Try again'))));
   } else if (waiting) {
-    parts.push(h('div.busy'), player.phase === 'opening' ? h('div.stage-note', NOTES()[player.note] || '') : null);
-  } else if (idle || media.paused) {
-    parts.push(h('button.big-play.tap', { type: 'button', 'aria-label': t('Play'),
-      onclick: (e) => { e.stopPropagation(); if (idle) startDefault(); else player.toggle(); } }, ico('play', 26, { fill: true })));
+    mid.append(h('div.busy'), player.phase === 'opening' ? h('div.stage-note', NOTES()[player.note] || '') : '');
   } else {
-    parts.push(h('button.big-play.tap', { type: 'button', 'aria-label': t('Pause'), onclick: (e) => { e.stopPropagation(); player.toggle(); wakeStage(); } }, ico('pause', 26, { fill: true })));
+    const paused = idle || media.paused;
+    mid.append(h('div.trio',
+      ready ? h('button.jump.tap', { type: 'button', 'aria-label': t('Back 10 seconds'), onclick: jump(-10) }, ico('back10', 26, { stroke: 2 })) : '',
+      h('button.big-play.tap.glass', { type: 'button', 'aria-label': paused ? t('Play') : t('Pause'),
+        onclick: (e) => { e.stopPropagation(); if (idle) startDefault(); else player.toggle(); wakeStage(); } }, ico(paused ? 'play' : 'pause', 26, { fill: true })),
+      ready ? h('button.jump.tap', { type: 'button', 'aria-label': t('Forward 10 seconds'), onclick: jump(10) }, ico('fwd10', 26, { stroke: 2 })) : ''));
   }
-  mid.replaceChildren(...parts.filter(Boolean));
+  morph(stage.querySelector('.mid'), mid);
   const chip = stage.querySelector('.q-chip');
   chip.hidden = !ready || player.music;
   chip.lastChild.textContent = qualityWord();
+  stage.querySelector('.cc-chip').hidden = !ready || player.music || !(player.tracks.subs.length || player.tracks.audio.length > 1);
   stage.querySelector('.stage-bottom').hidden = !ready;
   // the picture hides the poster once it plays; a track keeps its cover
   stage.querySelector('.poster').hidden = ready && !player.music && media.readyState >= 2;
@@ -503,7 +534,8 @@ function drawTime() {
   stage.querySelector('.done').style.width = p + '%';
   stage.querySelector('.knob').style.left = p + '%';
   stage.querySelector('.buf').style.width = (d ? Math.min(100, (buf / d) * 100) : 0) + '%';
-  stage.querySelector('.time').textContent = clock(at) + ' / ' + clock(d);
+  stage.querySelector('.t-at').textContent = clock(at);
+  stage.querySelector('.t-dur').textContent = clock(d);
   const rail = stage.querySelector('.scrub');
   rail.setAttribute('aria-valuenow', Math.round(at));
   rail.setAttribute('aria-valuemax', Math.round(d));
@@ -538,49 +570,62 @@ function fullscreen() {
   else if (media.webkitEnterFullscreen) media.webkitEnterFullscreen();       // an iPhone: its own full-screen player
 }
 
+const rate = (bps) => (bps >= 1e6 ? (bps / 1e6).toFixed(1) + ' Mb/s' : Math.round(bps / 1000) + ' kb/s');
+
 function drawAbout() {
   const box = root.querySelector('.about');
   if (!box || !ui.open) return;
-  const row = ui.open.row, ep = episodeOf(player.episode), hls = player.info && player.info.hls;
+  const row = ui.open.row, ep = episodeOf(player.episode), hls = player.info && player.info.hls, ready = player.phase === 'ready';
   const sub = [];
   if (ep) sub.push(row.music ? [ep.title || ep.name, ep.artist].filter(Boolean).join(' · ') : [ep.title, ep.name !== ep.title ? ep.name : ''].filter(Boolean).join(' · ') || ep.name);
   sub.push(row.state === 'ready' ? t('ready on {pc}', { pc: deck.pc.name || 'the PC' }) : stateWord(row));
-  const chips = [];
-  if (player.phase === 'ready') {
-    if (hls) chips.push(qualityWord(), 'H.264');
-    else if (ep && ep.sound && ep.sound.codec) chips.push([ep.sound.codec.toUpperCase(), ep.sound.rate ? (ep.sound.rate / 1000) + ' kHz' : '', ep.sound.bits ? ep.sound.bits + '-bit' : ''].filter(Boolean).join(' · '));
+  const chips = [row.episodes >= 2 ? (row.music ? t('{n} tracks', { n: row.episodes }) : t('{n} episodes', { n: row.episodes })) : '', size(row.size)];
+  const sound = ep && ep.sound && ep.sound.codec ? ep.sound : null;
+  if (ready) {
+    if (hls) chips.push('H.264');
+    else if (sound) chips.push([sound.codec.toUpperCase(), sound.rate ? (sound.rate / 1000) + ' kHz' : '', sound.bits ? sound.bits + '-bit' : ''].filter(Boolean).join(' · '));
     if (hls && hls.hdr) chips.push(t('HDR shown as SDR'));
-    const subOn = hls && (hls.tracks.subs || []).find((s) => s.id === hls.sid);
+    const subOn = hls && (hls.tracks.subs || []).find((x) => x.id === hls.sid);
     if (subOn) chips.push(t('Subtitles: {name}', { name: trackName(subOn) }));
-    chips.push(t('From the PC, encrypted'));
   }
-  box.replaceChildren(h('h1.sora', row.title), h('p', sub.filter(Boolean).join('  ·  ')), h('div.chips', chips.map((c) => h('span', c))));
+  // the route card, as the phone's: the PC, the line, this browser; what comes over it
+  const direct = deck.via === 'p2p', lv = hls && player.levels.find((l) => String(l.id) === String(player.level));
+  const big = !ready ? '' : hls ? (lv ? rate(lv.bps) : '') : sound && sound.bitrate ? sound.bitrate + ' kb/s' : '';
+  const small = !ready ? '' : hls ? qualityWord() : sound ? sound.codec.toUpperCase() : '';
+  morph(box, h('div.about',
+    h('h1.sora', row.title), h('p', sub.filter(Boolean).join('  ·  ')), h('div.chips', chips.filter(Boolean).map((c) => h('span.glass', c))),
+    h('div.route.glass',
+      h('div.route-line', look(deck.pc.look, 36, 12), flow(), h('span.route-me', ico(matchMedia('(pointer: coarse)').matches ? 'phone' : 'laptop', 20, { stroke: 2 }))),
+      h('div.route-row',
+        h('span.grow', h('b.clip', direct ? t('Straight to the PC') : t('Through the relay')), h('small.clip', t('From the PC, encrypted') + (deck.ms ? ` · ${deck.ms} ms` : ''))),
+        big || small ? h('span.right', h('b.sora', big), h('small', small)) : ''))));
 }
 
 function drawList() {
   const box = root.querySelector('.player-list');
   if (!box || !ui.open) return;
   const { row, list } = ui.open;
-  box.hidden = !(row.episodes >= 2);
-  if (box.hidden) return;
+  if (!(row.episodes >= 2)) return void morph(box, h('div.player-list', { hidden: true }));
   const rows = (list || []).map((e, i) => {
-    const on = e.index === player.episode && player.phase !== 'idle';
-    const no = row.music ? String(e.no || i + 1).padStart(2, '0') : (e.title || t('Episode {n}', { n: e.no || i + 1 }));
-    const over = on ? no + ' · ' + t('Now') : no;
-    const title = row.music ? (e.title || e.name) : (e.title && e.name && e.name !== e.title ? e.name : (e.title ? '' : e.name));
+    const on = e.index === player.episode && player.phase !== 'idle', no = e.no || i + 1;
+    const title = row.music ? (e.title || e.name) : (e.title || t('Episode {n}', { n: no }));
     const length = e.me && e.me.d ? e.me.d : e.pc && e.pc.d ? e.pc.d : e.sound && e.sound.length ? e.sound.length : 0;
-    const sub = [row.music ? e.artist : '', length ? span(length) : size(e.size), e.me && e.me.w ? t('watched') : started(e.me) ? left(e.me) : '',
-      e.progress < 1 ? t('{n}% on the PC', { n: Math.round(e.progress * 100) }) : ''].filter(Boolean).join(' · ');
+    const done = !!(e.me && e.me.w), part = !done && started(e.me);
+    const sub = [row.music ? e.artist : (e.name && e.name !== title ? e.name : ''), length ? span(length) : size(e.size), part ? left(e.me) : ''].filter(Boolean).join(' · ');
     const id = row.id + ':' + e.index;
     return h('button.ep.tap' + (on ? '.on' : '') + (row.music ? '.track' : ''), { type: 'button', 'aria-current': on ? 'true' : null,
       onclick: () => { player.start(row, e.index); drawList(); } },
       h('span.thumb', poster(id, { artOf: row.music ? row.id : id, music: row.music, cover: cover(id, e.art) || cover(row.id, row.cover) }),
-        h('span.under', h('i', { style: `width:${e.me && e.me.w ? 100 : pct(e.me)}%` }))),
-      h('span.grow', h('span.over', over), title ? h('b.clip', title) : null, h('small.clip', sub)));
+        on ? h('span.now', h('i'), h('i'), h('i')) : h('span.no', String(no)),
+        part ? h('span.under', h('i', { style: `width:${pct(e.me)}%` })) : ''),
+      h('span.grow', h('b.clip', title), h('small.clip', sub)),
+      done ? ico('check', 15, { stroke: 2.4 }) : e.progress < 1 ? h('span.mono.st', Math.round(e.progress * 100) + '%') : '');
   });
-  box.replaceChildren(
-    h('div.h2.sora', row.music ? t('Tracks') : t('Episodes'), h('span.mono', list ? list.length : '')),
-    h('div.list', list === null ? h('div.empty', t('Reading…')) : rows));
+  const seen = (list || []).filter((e) => e.me && e.me.w).length;
+  morph(box, h('div.player-list',
+    h('div.h2.sora', row.music ? t('Tracks') : t('Episodes'), h('span.grow'),
+      h('small', !list ? '' : row.music ? t('{n} tracks', { n: list.length }) : t('{n} of {m} watched', { n: seen, m: list.length }))),
+    h('div.list', list === null ? h('div.empty', t('Reading…')) : rows)));
   const cur = box.querySelector('.ep.on');
   if (cur) cur.scrollIntoView({ block: 'nearest' });
 }
@@ -589,21 +634,21 @@ function playerScreen() {
   const row = ui.open.row;
   const art = poster(row.id, { music: row.music, album: row.music, cover: cover(row.id, row.cover) });
   art.dataset.id = row.id;
+  const sheet = (e) => { e.stopPropagation(); ui.sheet = 'quality'; drawSheet(); };
   const stage = h('div.stage', { onclick: () => { const s = root.querySelector('.stage'); if (s.classList.contains('idle')) wakeStage(); else if (player.playing) s.classList.add('idle'); }, onpointermove: wakeStage },
     media, art, h('div.shade'),
     h('div.ui',
-      h('div.stage-top',
-        h('button.round.tap.glass', { type: 'button', 'aria-label': t('Back to the library'), onclick: (e) => { e.stopPropagation(); closePlayer(); } }, ico('back', 17, { stroke: 2.3 })),
-        h('span.grow'),
-        h('button.q-chip.tap.glass', { type: 'button', hidden: true, onclick: (e) => { e.stopPropagation(); ui.sheet = 'quality'; drawSheet(); } }, h('span.dot'), h('span', ''))),
+      h('button.stage-back.tap', { type: 'button', 'aria-label': t('Back to the library'), onclick: (e) => { e.stopPropagation(); closePlayer(); } }, ico('down', 22, { stroke: 2.2 })),
+      h('div.stage-chips',
+        h('button.q-chip.tap.glass', { type: 'button', hidden: true, onclick: sheet }, ico('tune', 13, { stroke: 2.2 }), h('span', '')),
+        h('button.q-chip.cc-chip.tap.glass', { type: 'button', hidden: true, 'aria-label': t('Subtitles'), onclick: sheet }, ico('cc', 13, { stroke: 2.2 }), 'CC')),
       h('div.mid'),
       h('div.stage-bottom', { hidden: true, onclick: (e) => e.stopPropagation() },
         scrubber(),
-        h('div.stage-row', h('span.mono.time', '00:00 / 00:00'), h('span.grow'),
-          row.music ? null : h('button.icon-btn.tap', { type: 'button', 'aria-label': t('Subtitles'), onclick: () => { ui.sheet = 'quality'; drawSheet(); } }, ico('cc', 19, { stroke: 2 })),
-          row.music ? null : h('button.icon-btn.tap', { type: 'button', 'aria-label': t('Quality and sound'), onclick: () => { ui.sheet = 'quality'; drawSheet(); } }, ico('tune', 19, { stroke: 2 })),
-          row.music ? null : h('button.icon-btn.tap', { type: 'button', 'aria-label': t('Full screen'), onclick: fullscreen }, ico('full', 19))))));
+        h('div.stage-row', h('span.mono.t-at', '00:00'), h('span.grow'), h('span.mono.t-dur', '00:00'),
+          row.music ? null : h('button.icon-btn.tap', { type: 'button', 'aria-label': t('Full screen'), onclick: fullscreen }, ico('full', 16))))));
   return h('div.screen.player',
+    h('div.ambient', { 'aria-hidden': 'true' }, poster(row.id, { music: row.music, cover: cover(row.id, row.cover) })),
     h('div.player-main', stage, h('div.about')),
     h('div.player-list', { hidden: true }));
 }
@@ -633,7 +678,6 @@ function qualitySheet() {
   const hls = player.info && player.info.hls, close = () => { ui.sheet = ''; drawSheet(); };
   const body = [h('div.sheet-head', h('span.grow', h('b.sora', t('Picture and sound'))), h('button.x.tap', { type: 'button', 'aria-label': t('Close'), onclick: close }, ico('close', 15, { stroke: 2.3 })))];
   if (!hls) return body;
-  const rate = (bps) => (bps >= 1e6 ? (bps / 1e6).toFixed(1) + ' Mb/s' : Math.round(bps / 1000) + ' kb/s');
   body.push(h('div.group-title', t('Quality')), h('div.group',
     choice(t('Auto'), player.quality === 'auto', () => player.setQuality('auto'), player.quality === 'auto' && player.level ? player.level + 'p' : t('fits your connection')),
     player.levels.map((l) => choice(l.id + 'p', player.quality === l.id, () => player.setQuality(l.id), rate(l.bps)))));
@@ -724,12 +768,14 @@ function faceOf(p, size) {
 function liveCard() {
   const r = ui.room;
   if (!r) return null;
-  const n = r.watching;
+  const n = r.watching, v = (ui.videos || []).find((x) => x.id === r.id);
   return h('button.live-card.tap', { type: 'button', onclick: openLive },
-    h('span.live-tag', h('i'), 'LIVE'),
-    h('span.grow', h('b.clip.sora', r.title || r.name || t('Live room')),
-      h('small.clip', t('{pc} is live', { pc: deck.pc.name || 'PC' }) + ' · ' + (n === 1 ? t('1 watching') : t('{n} watching', { n })))),
-    h('span.live-join', r.full && !r.here ? t('Full') : t('Join')));
+    h('span.spin'),
+    h('span.in',
+      h('span.thumb', h('span.pic', poster(r.id || 'live', { music: !!(v && v.music), cover: v ? cover(v.id, v.cover) : null })), h('i')),
+      h('span.grow', h('span.over', 'LIVE NOW'),
+        h('span.line', h('b.clip', [...new Set([r.name, r.title].filter(Boolean))].join(' · ') || t('Live room')), h('small', '· ' + (n === 1 ? t('1 watching') : t('{n} watching', { n }))))),
+      h('span.live-join', r.full && !r.here ? t('Full') : t('Join'))));
 }
 
 function setRoom(room) {
@@ -788,7 +834,8 @@ function addChat(m) {
   const empty = list.querySelector('.empty');
   if (empty) empty.remove();
   list.append(h('div.msg' + (m.mine ? '.mine' : ''), faceOf(m, 30),
-    h('span.grow', h('b', m.host ? (deck.pc.name || t('Host')) : (m.who || ''), m.host ? h('i', t('Host')) : null), h('span', m.text))));
+    h('span.bubble.glass', h('b', { style: `--tone:${m.host ? '#F2788C' : FACE_COLORS[m.color % FACE_COLORS.length] || FACE_COLORS[0]}` },
+      m.host ? (deck.pc.name || t('Host')) : (m.who || ''), m.host ? h('i', t('Host')) : null), m.text)));
   while (list.children.length > 80) list.firstChild.remove();
   if (near || m.mine) list.scrollTop = list.scrollHeight;
 }
@@ -815,20 +862,20 @@ function drawLiveSub() {
 function drawLive() {
   const stage = root.querySelector('.live-stage'), r = ui.room;
   if (!stage || !r) return;
-  const parts = [];
+  const mid = h('div.mid');
   if (seat.phase === 'error') {
-    parts.push(h('div.stage-note.err', LIVE_ERRORS()[seat.err] || LIVE_ERRORS().failed,
+    mid.append(h('div.stage-note.err', LIVE_ERRORS()[seat.err] || LIVE_ERRORS().failed,
       h('button.tap', { type: 'button', onclick: (e) => { e.stopPropagation(); ui.liveHere = false; seat.join(profile()); } }, t('Try again'))));
   } else if (seat.phase !== 'live') {
-    parts.push(h('div.busy'), h('div.stage-note', t('Taking a seat…')));
+    mid.append(h('div.busy'), h('div.stage-note', t('Taking a seat…')));
   } else if (seat.quiet) {
-    parts.push(h('button.sound-on.tap', { type: 'button', onclick: (e) => { e.stopPropagation(); seat.unquiet(); } }, ico('sound', 18, { stroke: 2 }), t('Tap for sound')));
+    mid.append(h('button.sound-on.tap', { type: 'button', onclick: (e) => { e.stopPropagation(); seat.unquiet(); } }, ico('sound', 18, { stroke: 2 }), t('Tap for sound')));
   } else if (r.ended) {
-    parts.push(h('div.stage-note.mid-note', t('This video is over. The host picks what is next.')));
+    mid.append(h('div.stage-note.mid-note', t('This video is over. The host picks what is next.')));
   } else if (r.paused) {
-    parts.push(h('div.stage-note.mid-note', ico('pause', 22, { fill: true }), t('The host paused')));
+    mid.append(h('div.stage-note.mid-note', ico('pause', 22, { fill: true }), t('The host paused')));
   }
-  stage.querySelector('.mid').replaceChildren(...parts);
+  morph(stage.querySelector('.mid'), mid);
   const n = r.watching;
   stage.querySelector('.live-count').lastChild.textContent = String(n);
   const mute = stage.querySelector('.live-mute');
@@ -838,10 +885,15 @@ function drawLive() {
   const cc = stage.querySelector('.live-cc');
   cc.hidden = !(r.subs || r.burned);
   cc.setAttribute('aria-pressed', String(r.burned || prefs.liveSubs !== false));
-  root.querySelector('.live-title').textContent = r.title || r.name || t('Live room');
-  root.querySelector('.live-by').textContent = t('{pc} is live', { pc: deck.pc.name || 'PC' }) + ' · ' + (n === 1 ? t('1 watching') : t('{n} watching', { n }));
-  root.querySelector('.live-people').replaceChildren(...(r.people || []).map((p) =>
-    h('span.person', faceOf(p, 34), h('small.clip', p.you ? t('You') : p.name || ''))));
+  const pc = deck.pc.name || 'PC';
+  root.querySelector('.live-title').textContent = r.name || r.title || t('Live room');
+  root.querySelector('.live-by').textContent = [r.title && r.title !== r.name ? r.title : '', t('hosted by {pc}', { pc })].filter(Boolean).join(' · ');
+  // the seats, as the phone's: the host, who is here, the seats still free
+  const people = r.people || [];
+  morph(root.querySelector('.live-people'), h('div.live-people',
+    h('span.person.host', h('span.ring', look(deck.pc.look, 52, 26)), h('small.clip', t('Host'))),
+    people.map((p) => h('span.person' + (p.you ? '.you' : ''), h('span.ring', faceOf(p, 52)), h('small.clip', p.you ? t('You') : p.name || ''))),
+    Array.from({ length: Math.max(0, (r.seats || 0) - people.length) }, () => h('span.person.free', h('span.ring', ico('plus', 18, { stroke: 2.2 })), h('small.clip', t('Free seat'))))));
   const say = root.querySelector('.live-say');
   say.querySelector('input').disabled = !r.chat;
   say.querySelector('input').placeholder = r.chat ? t('Say something…') : t('The host turned the chat off');
@@ -859,13 +911,14 @@ function liveScreen() {
     if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
     else if (liveMedia.webkitEnterFullscreen) liveMedia.webkitEnterFullscreen();
   };
+  const r = ui.room, v = (ui.videos || []).find((x) => x.id === r.id);
   const stage = h('div.stage.live-stage', liveMedia, h('div.shade'),
     h('div.live-sub', { hidden: true }), h('div.live-hearts', { 'aria-hidden': 'true' }),
     h('div.ui',
       h('div.stage-top',
-        h('button.round.tap.glass', { type: 'button', 'aria-label': t('Leave the room'), onclick: () => closeLive() }, ico('back', 17, { stroke: 2.3 })),
+        h('button.round.tap.glass', { type: 'button', 'aria-label': t('Leave the room'), onclick: () => closeLive() }, ico('down', 20, { stroke: 2.2 })),
         h('span.live-tag', h('i'), 'LIVE'),
-        h('span.q-chip.glass.live-count', ico('eye', 14, { stroke: 2 }), h('span', '0')),
+        h('span.q-chip.glass.live-count', ico('eye', 13, { stroke: 2.2 }), h('span', '0')),
         h('span.grow'),
         h('button.round.tap.glass.live-cc', { type: 'button', hidden: true, 'aria-label': t('Subtitles'), onclick: () => {
           if (ui.room && ui.room.burned) return toast(t("This subtitle is part of the room's picture: it can't be hidden or restyled here."));
@@ -877,15 +930,16 @@ function liveScreen() {
   const input = h('input', { type: 'text', maxlength: 200, enterkeyhint: 'send', autocomplete: 'off', 'aria-label': t('Say something…'),
     onkeydown: (e) => { if (e.key === 'Enter') sayLive(input); } });
   const el = h('div.screen.player.live',
+    h('div.ambient', { 'aria-hidden': 'true' }, poster(r.id || 'live', { music: !!(v && v.music), cover: v ? cover(v.id, v.cover) : null })),
     h('div.player-main', stage,
-      h('div.live-head', h('b.live-title.sora.clip', ''), h('small.live-by', '')),
+      h('div.live-head', h('b.live-title.sora.clip', ''), h('small.live-by.clip', '')),
       h('div.live-people')),
     h('div.live-side',
       h('div.live-chat', { role: 'log', 'aria-label': t('Chat') }, h('div.empty', t('Say hi: everyone in the room sees it.'))),
       h('div.live-say',
-        input,
-        h('button.send.tap', { type: 'button', 'aria-label': t('Send'), onclick: () => sayLive(input) }, ico('send', 18, { stroke: 2 })),
-        h('button.heart.tap', { type: 'button', 'aria-label': t('Send a heart'), onclick: () => deck.cmd('live.heart') }, ico('heart', 20, { fill: true })))));
+        h('span.say.glass', input,
+          h('button.send.tap', { type: 'button', 'aria-label': t('Send'), onclick: () => sayLive(input) }, ico('send', 16, { stroke: 2.2 }))),
+        h('button.heart.tap.glass', { type: 'button', 'aria-label': t('Send a heart'), onclick: () => deck.cmd('live.heart') }, ico('heart', 21, { fill: true })))));
   return el;
 }
 
@@ -952,7 +1006,11 @@ function draw(force) {
   else if (ui.view === 'live' && r) screen = liveScreen();
   else screen = library();
   const focused = document.activeElement && document.activeElement.matches('.gate input') ? [...root.querySelectorAll('.gate input')].indexOf(document.activeElement) : -1;
-  root.replaceChildren(aurora(), screen);
+  const cur = root.querySelector(':scope > .screen');
+  // the library is kept and only what changed is touched: it is asked again every few seconds, and building the
+  // page anew each time made it blink (pictures loading again, every animation starting over)
+  if (cur && cur.classList.contains('lib') && screen.classList.contains('lib')) screen = morph(cur, screen);
+  else root.replaceChildren(aurora(), screen);
   if (screen.classList.contains('lib')) screen.scrollTop = scroll;
   if (focused >= 0) { const again = root.querySelectorAll('.gate input')[focused]; if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } }
   if (screen.classList.contains('live')) { for (const m of ui.chat) addChat(m); drawLive(); }
@@ -982,6 +1040,7 @@ deck.on((what, data) => {
   } else if (what === 'ping') {
     const line = root.querySelector('#line');
     if (line) line.textContent = (deck.via === 'p2p' ? t('Straight to the PC') : t('Through the relay')) + (deck.ms ? ` · ${deck.ms} ms` : '');
+    if (ui.view === 'player') drawAbout();
   } else if (what === 'lost') {
     if (ui.view === 'player') { player.gen++; player._set('opening', { note: 'reach' }); }
   } else if (what === 'state') {

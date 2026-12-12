@@ -94,13 +94,13 @@ WEB = [
     ("WebKey", "key", "phone", "10b The invite was already used · asks for an invite key (the host makes one on the PC)"),
     ("WebGone", "gone", "phone", "10c The link no longer works · a new address on the PC, or this browser was removed"),
     ("WebOffline", "offline", "phone", "10d The PC isn't online · keeps trying"),
-    ("WebLibrary", "library", "phone", "10e Library in a phone browser · hero, continue, rows by kind"),
-    ("WebPlayer", "player", "phone", "10f Player in a phone browser · the picture, quality, subtitles, episodes under it"),
+    ("WebLibrary", "library", "phone", "10e Library in a phone browser · the phone app's look: a hero whose slides fill story bars, the role chip, LIVE NOW, rows by kind, the floating bar"),
+    ("WebPlayer", "player", "phone", "10f Player in a phone browser · the phone app's player: the picture blurred behind, quality and CC chips, back and forward 10 s, the route card, episode rows"),
     ("WebMe", "me", "phone", "10g You · this browser's place: name, theme, Leave"),
     ("WebLibraryPad", "library", "tablet", "10h Library on an iPad · the same page, wider: rows become a grid"),
     ("WebPlayerPad", "player", "tablet", "10i Player on an iPad · episodes beside the picture"),
     ("WebJoinPad", "join", "tablet", "10j An invite on an iPad"),
-    ("WebLive", "live", "phone", "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts; the library shows a LIVE card while the room is on"),
+    ("WebLive", "live", "phone", "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts; the host and the seats in a row, glass chat; the library shows LIVE NOW while the room is on"),
     ("WebLivePad", "live", "tablet", "10l The live room on an iPad · the chat beside the picture"),
 ]
 WEB_Y = 3 * ROW_D + 200
@@ -148,7 +148,7 @@ canvas = {
             "Play — what works\n\n"
             "• 10a: type a name → Join → library\n"
             "• 10b: type 8 letters or digits → Join with the key → library; fewer shows the wrong-key line\n"
-            "• 10e / 10h: Resume or any tile → player · the round letter (top right) → You (10g)\n"
+            "• 10e / 10h: Resume or any tile → player · the bar's gear → You (10g) · the bar's Live or LIVE NOW → the room (10k)\n"
             "• 10f / 10i: play / pause · back → library\n"
             "• 10g: System / Light / Dark switch the page · Leave → 10c"},
         "rowL": {"x": 0, "y": -250, "text": "LIGHT — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)", "kind": "title1", "maxW": span},

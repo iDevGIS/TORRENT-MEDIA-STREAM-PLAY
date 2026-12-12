@@ -431,7 +431,7 @@
    "y": 3812,
    "w": 390,
    "h": 844,
-   "title": "10e Library in a phone browser · hero, continue, rows by kind",
+   "title": "10e Library in a phone browser · the phone app's look: a hero whose slides fill story bars, the role chip, LIVE NOW, rows by kind, the floating bar",
    "is_interactive": true
   },
   "WebLibraryDark.dc.html": {
@@ -439,7 +439,7 @@
    "y": 5016,
    "w": 390,
    "h": 844,
-   "title": "10e Library in a phone browser · hero, continue, rows by kind · dark",
+   "title": "10e Library in a phone browser · the phone app's look: a hero whose slides fill story bars, the role chip, LIVE NOW, rows by kind, the floating bar · dark",
    "is_interactive": true
   },
   "WebPlayer.dc.html": {
@@ -447,7 +447,7 @@
    "y": 3812,
    "w": 390,
    "h": 844,
-   "title": "10f Player in a phone browser · the picture, quality, subtitles, episodes under it",
+   "title": "10f Player in a phone browser · the phone app's player: the picture blurred behind, quality and CC chips, back and forward 10 s, the route card, episode rows",
    "is_interactive": true
   },
   "WebPlayerDark.dc.html": {
@@ -455,7 +455,7 @@
    "y": 5016,
    "w": 390,
    "h": 844,
-   "title": "10f Player in a phone browser · the picture, quality, subtitles, episodes under it · dark",
+   "title": "10f Player in a phone browser · the phone app's player: the picture blurred behind, quality and CC chips, back and forward 10 s, the route card, episode rows · dark",
    "is_interactive": true
   },
   "WebMe.dc.html": {
@@ -527,7 +527,7 @@
    "y": 3812,
    "w": 390,
    "h": 844,
-   "title": "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts; the library shows a LIVE card while the room is on",
+   "title": "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts; the host and the seats in a row, glass chat; the library shows LIVE NOW while the room is on",
    "is_interactive": true
   },
   "WebLiveDark.dc.html": {
@@ -535,7 +535,7 @@
    "y": 5016,
    "w": 390,
    "h": 844,
-   "title": "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts; the library shows a LIVE card while the room is on · dark",
+   "title": "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts; the host and the seats in a row, glass chat; the library shows LIVE NOW while the room is on · dark",
    "is_interactive": true
   },
   "WebLivePad.dc.html": {
@@ -688,7 +688,7 @@
    "w": 460,
    "size": "m",
    "fill": "green",
-   "text": "Play — what works\n\n• 10a: type a name → Join → library\n• 10b: type 8 letters or digits → Join with the key → library; fewer shows the wrong-key line\n• 10e / 10h: Resume or any tile → player · the round letter (top right) → You (10g)\n• 10f / 10i: play / pause · back → library\n• 10g: System / Light / Dark switch the page · Leave → 10c"
+   "text": "Play — what works\n\n• 10a: type a name → Join → library\n• 10b: type 8 letters or digits → Join with the key → library; fewer shows the wrong-key line\n• 10e / 10h: Resume or any tile → player · the bar's gear → You (10g) · the bar's Live or LIVE NOW → the room (10k)\n• 10f / 10i: play / pause · back → library\n• 10g: System / Light / Dark switch the page · Leave → 10c"
   },
   "rowL": {
    "x": 0,

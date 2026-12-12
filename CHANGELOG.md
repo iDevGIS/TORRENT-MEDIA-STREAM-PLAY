@@ -4,7 +4,21 @@ All notable changes to TORRENT-MEDIA-STREAM-PLAY, the **P2P Stream Play** app (f
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.33.1] - 2026-12-12
+
+### Changed
+- **Link: the web page looks like the phone app.** The library has the phone's hero (its slides change by themselves
+  and fill story bars; swipe or tap a bar to move), a Viewer chip, the **LIVE NOW** card and the floating bar at the
+  bottom (Library, the live room while it is on, you). The player has the video's own picture blurred behind the
+  page, quality and CC chips, back and forward 10 seconds beside the pause button, a route card (the PC, the line,
+  this browser, the bit rate) and compact episode rows with their number, what plays now and what is watched. The
+  live room shows the room's name, the host and every seat (free ones too), glass chat bubbles with each person's
+  colour, and the phone's message bar.
+
+### Fixed
+- **Link: the page blinked while it sat open.** The library is asked from the PC every few seconds, and the page was
+  built again each time: pictures loaded again and every animation started over. Now only what changed is touched;
+  the player's and the room's parts that update while playing are changed in place too.
 
 ## [1.33.0] - 2026-12-12
 
