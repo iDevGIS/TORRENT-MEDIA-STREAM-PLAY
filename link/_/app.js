@@ -286,6 +286,9 @@ function follow() {
     return;
   }
   if (ui.open) { player.stop(); ui.open = null; ui.view = 'library'; }
+  // the page under the player is the library: its address loses the link, or going back to it (the Library
+  // button does) would read the link again and open the player once more
+  history.replaceState(history.state, '', location.pathname + location.search);
   openPlayer(row, true, g);
 }
 

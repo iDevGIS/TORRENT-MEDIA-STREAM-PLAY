@@ -571,7 +571,8 @@ TMSP Deck board 10 Link on the web). A Link member is **always a Viewer**; a sep
   with `replaceState(history.state, …)` (the state is what `closePlayer` checks before `history.back()`). A link
   pasted into an open tab comes as `popstate` (setting only the # fires it: closing the player there first wiped the
   target), so that handler follows a target before it closes anything. Share = `navigator.share` on touch, else the
-  clipboard. The Library pill (`.back-pill`) sits outside the stage's `.ui` so it can stay over an album (`.stay`).
+  clipboard. `follow` strips the # from the entry under the player before `openPlayer` pushes: left there, the Library
+  button's `history.back()` read the link again and opened the player once more. The Library pill (`.back-pill`) sits outside the stage's `.ui` so it can stay over an album (`.stay`).
   The music bars set `--beat` (0..1, the bass) on the stage; CSS scales the cover with it.
 - **Media controls on the page** (`app.js mediaNow`, Media Session API): metadata (an episode: its title under the
   show; a track: title, artist, album), the cover as the tunnel's blob URL, play / pause / seek / next / previous
