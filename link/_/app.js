@@ -8,6 +8,7 @@ import { LiveSeat } from './core/live.js';
 import { cleanKey } from './core/tmsp.js';
 import { t, setLang } from './i18n.js';
 import { Player } from './player.js';
+import { Spectrum } from './spectrum.js';
 import { BUILD, VERSION } from './version.js';
 
 const root = document.getElementById('app');
@@ -482,6 +483,14 @@ function drawStage() {
   const waiting = player.phase === 'opening' || (ready && media.seeking) || (ready && !media.paused && media.readyState < 3);
   const mid = h('div.mid');
   const jump = (d) => (e) => { e.stopPropagation(); player.seek(media.currentTime + d); wakeStage(); };
+  // an album steps through its tracks instead (Previous goes to the start of this one first, as players do)
+  const list = ui.open.list || [], album = player.music && list.length > 1;
+  const last = album && list.findIndex((e) => e.index === player.episode) >= list.length - 1;
+  const skip = (d) => (e) => {
+    e.stopPropagation();
+    if (d < 0 && (media.currentTime > 3 || list.findIndex((x) => x.index === player.episode) <= 0)) player.seek(0); else stepEpisode(d);
+    wakeStage();
+  };
   if (player.phase === 'error') {
     mid.append(h('div.stage-note.err', ERRORS()[player.err] || ERRORS().failed,
       h('button.tap', { type: 'button', onclick: () => player.start(row, player.episode) }, t('Try again'))));
@@ -490,10 +499,12 @@ function drawStage() {
   } else {
     const paused = idle || media.paused;
     mid.append(h('div.trio',
-      ready ? h('button.jump.tap', { type: 'button', 'aria-label': t('Back 10 seconds'), onclick: jump(-10) }, ico('back10', 26, { stroke: 2 })) : '',
+      !ready ? '' : album ? h('button.jump.tap', { type: 'button', 'aria-label': t('Previous track'), onclick: skip(-1) }, ico('prev', 26, { fill: true }))
+        : h('button.jump.tap', { type: 'button', 'aria-label': t('Back 10 seconds'), onclick: jump(-10) }, ico('back10', 26, { stroke: 2 })),
       h('button.big-play.tap.glass', { type: 'button', 'aria-label': paused ? t('Play') : t('Pause'),
         onclick: (e) => { e.stopPropagation(); if (idle) startDefault(); else player.toggle(); wakeStage(); } }, ico(paused ? 'play' : 'pause', 26, { fill: true })),
-      ready ? h('button.jump.tap', { type: 'button', 'aria-label': t('Forward 10 seconds'), onclick: jump(10) }, ico('fwd10', 26, { stroke: 2 })) : ''));
+      !ready ? '' : album ? h('button.jump.tap', { type: 'button', 'aria-label': t('Next track'), disabled: last ? '' : null, onclick: skip(1) }, ico('next', 26, { fill: true }))
+        : h('button.jump.tap', { type: 'button', 'aria-label': t('Forward 10 seconds'), onclick: jump(10) }, ico('fwd10', 26, { stroke: 2 }))));
   }
   morph(stage.querySelector('.mid'), mid);
   const chip = stage.querySelector('.q-chip');
@@ -511,11 +522,34 @@ function drawStage() {
     fresh.dataset.id = want; fresh.hidden = art.hidden;
     art.replaceWith(fresh);
   }
+  drawViz();
   drawAbout();
   drawTime();
   if (ui.sheet === 'quality') drawSheet();
   wakeStage();
   mediaNow();
+}
+
+// The visualizer of the track that plays (spectrum.js): its bands come from the PC, next to the covers.
+let viz = null, vizKey = '';
+function drawViz() {
+  const canvas = root.querySelector('.stage canvas.viz');
+  const key = canvas && ui.open && player.music && player.phase === 'ready' && player.episode >= 0 ? ui.open.row.id + ':' + player.episode : '';
+  if (key === vizKey && (!viz || viz.canvas === canvas)) return;
+  if (viz) viz.stop();
+  viz = null; vizKey = key;
+  if (!key) return;
+  const id = ui.open.row.id;
+  viz = new Spectrum(canvas, media, async () => {
+    const tunnel = deck.tunnel, base = deck.state.bands;
+    if (!tunnel || !base) return null;
+    const r = await tunnel.get(base + encodeURIComponent(key));
+    return r.status === 200 ? r.body : null;
+  }, async () => {
+    // a track that finished downloading after the PC listed the album: listing it again tells the PC it is whole
+    const a = await deck.paged('video', { id }, 'list');
+    if (a.ok && ui.open && ui.open.row.id === id) { ui.open.list = a.r.list; drawList(); }
+  });
 }
 
 function startDefault() {
@@ -636,7 +670,7 @@ function playerScreen() {
   art.dataset.id = row.id;
   const sheet = (e) => { e.stopPropagation(); ui.sheet = 'quality'; drawSheet(); };
   const stage = h('div.stage', { onclick: () => { const s = root.querySelector('.stage'); if (s.classList.contains('idle')) wakeStage(); else if (player.playing) s.classList.add('idle'); }, onpointermove: wakeStage },
-    media, art, h('div.shade'),
+    media, art, h('div.shade'), row.music ? h('canvas.viz', { 'aria-hidden': 'true' }) : null,
     h('div.ui',
       h('button.stage-back.tap', { type: 'button', 'aria-label': t('Back to the library'), onclick: (e) => { e.stopPropagation(); closePlayer(); } }, ico('down', 22, { stroke: 2.2 })),
       h('div.stage-chips',

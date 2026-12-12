@@ -94,6 +94,8 @@ export const I = {
   back10: 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4h4M10 10v5M13 10h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2z',
   fwd10: 'M20 12a8 8 0 1 1-2.6-5.9M20 4v4h-4M9 10v5M12 10h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2z',
   plus: 'M12 6v12M6 12h12',
+  prev: 'M18.5 5.7v12.6a.8.8 0 0 1-1.25.66l-9-6.3a.8.8 0 0 1 0-1.32l9-6.3a.8.8 0 0 1 1.25.66zM5 5h2.2v14H5z',
+  next: 'M5.5 5.7v12.6a.8.8 0 0 0 1.25.66l9-6.3a.8.8 0 0 0 0-1.32l-9-6.3a.8.8 0 0 0-1.25.66zM16.8 5H19v14h-2.2z',
   hand: 'M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5v-5a1.5 1.5 0 0 1 3 0V10m0-3.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7 6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.4-1.8L8 14.5',
   // a PC's picture (deck/server.py LOOK_ICONS; the same paths as the PC's PcLook.qml and the phone's pc_look.dart)
   screen: 'M4.5 4.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM8 21h8M12 17.5V21',

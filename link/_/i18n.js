@@ -185,6 +185,8 @@ export const WORDS = {
     'Library': 'คลัง',
     'Back 10 seconds': 'ถอยหลัง 10 วินาที',
     'Forward 10 seconds': 'ไปข้างหน้า 10 วินาที',
+    'Previous track': 'เพลงก่อนหน้า',
+    'Next track': 'เพลงถัดไป',
     '{n} of {m} watched': 'ดูแล้ว {n} จาก {m}',
     'hosted by {pc}': 'จัดโดย {pc}',
     'Free seat': 'ที่ว่าง',

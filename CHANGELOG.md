@@ -4,6 +4,15 @@ All notable changes to TORRENT-MEDIA-STREAM-PLAY, the **P2P Stream Play** app (f
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.33.2] - 2026-12-12
+
+### Added
+- **Link: music has its visualizer in the web page.** While a track plays, its sound rises as bars over the cover,
+  as in the phone app (the PC works each finished track out once; the page plays that along with the track). The
+  sides of the cover are dimmed so the bars show.
+- **Link: previous and next track.** An album's player has the two buttons beside pause (Previous goes back to the
+  start of the track first).
+
 ## [1.33.1] - 2026-12-12
 
 ### Changed

@@ -177,7 +177,7 @@ svg { display: block; flex-shrink: 0; }
 .stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; flex-shrink: 0; background: #000; overflow: hidden; margin-top: env(safe-area-inset-top); user-select: none; -webkit-user-select: none; }
 .stage video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
 .stage .poster { position: absolute; inset: 0; }
-.stage .poster.album svg { filter: blur(26px) saturate(1.2); transform: scale(1.25); }
+.stage .poster.album svg { filter: blur(26px) saturate(1.2) brightness(.55); transform: scale(1.25); }
 .stage .poster.album img { object-fit: contain; }
 .stage .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, transparent 28%, transparent 60%, rgba(0,0,0,.72) 100%); pointer-events: none; transition: opacity .25s; }
 .stage .ui { position: absolute; inset: 0; color: #fff; transition: opacity .25s; }
@@ -191,6 +191,8 @@ svg { display: block; flex-shrink: 0; }
 .big-play { width: 64px; height: 64px; flex-shrink: 0; padding: 0; border: 1px solid rgba(255,255,255,.25); border-radius: 32px; background: rgba(255,255,255,.16); color: #fff; display: flex; align-items: center; justify-content: center; }
 .trio { position: absolute; left: 50%; top: 50%; width: 224px; margin: -32px 0 0 -112px; display: flex; align-items: center; justify-content: center; gap: 32px; }
 .jump { width: 48px; height: 48px; flex-shrink: 0; padding: 0; border: 0; border-radius: 24px; background: transparent; color: #fff; display: flex; align-items: center; justify-content: center; }
+.jump:disabled { opacity: .35; }
+.stage canvas.viz { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 56%; pointer-events: none; }
 .busy { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 3px solid rgba(255,255,255,.22); border-top-color: #fff; animation: spin 1s linear infinite; pointer-events: none; }
 .stage-note { position: absolute; left: 20px; right: 20px; top: calc(50% + 46px); text-align: center; font-size: 12.5px; font-weight: 600; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.7); pointer-events: none; }
 .stage-note.err { top: 50%; transform: translateY(-50%); font-size: 14px; line-height: 1.5; pointer-events: auto; }
