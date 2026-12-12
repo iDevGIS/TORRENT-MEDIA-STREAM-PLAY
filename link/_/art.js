@@ -86,6 +86,7 @@ export const I = {
   check: 'M5 12.5l4.5 4.5L19 7',
   heart: 'M12 20.5s-8-4.9-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 9.5c0 6.1-8 11-8 11z',
   send: 'M4 12l16-7.5-5.5 15.5-3.2-6.3zM11.3 13.7L20 4.5',
+  share: 'M12 15V3.5M7.5 8L12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5',
   sound: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11',
   mute: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9.5l5 5M20.5 9.5l-5 5',
   down: 'M6 9l6 6 6-6',
@@ -119,9 +120,10 @@ export function ico(name, size = 18, opts = {}) {
 
 /** The line of a route card: dashes that run from the PC to this browser. */
 export function flow() {
-  const svg = s('svg', { viewBox: '0 0 120 20', width: '100%', height: 20, preserveAspectRatio: 'none', 'aria-hidden': 'true', class: 'flow' });
-  svg.append(s('path', { d: 'M2 10H118', class: 'rail' }), s('path', { d: 'M2 10H118', class: 'dash' }));
-  return svg;
+  // a beam from the PC to this browser: light runs along it, and a lock sits on it (the line is encrypted)
+  return h('span.flow', { 'aria-hidden': 'true' },
+    h('i.rail'), h('i.comet'), h('i.comet.b'), h('i.comet.c'),
+    h('span.seal', ico('lock', 11, { stroke: 2.4 })));
 }
 
 const LOOK_ICONS = { screen: 'screen', tv: 'telly', laptop: 'laptop', home: 'home', film: 'film', music: 'note', game: 'gamepad', star: 'star' };

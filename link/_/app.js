@@ -8,6 +8,7 @@ import { LiveSeat } from './core/live.js';
 import { cleanKey } from './core/tmsp.js';
 import { t, setLang } from './i18n.js';
 import { Player } from './player.js';
+import { parseInvite, parseTarget, targetHash } from './share.js';
 import { Spectrum } from './spectrum.js';
 import { BUILD, VERSION } from './version.js';
 
@@ -48,7 +49,7 @@ const intro = () => ({ name: me().slice(0, 24) || browser().name, browser: brows
 
 // ---- the address: /<rid>, an invite in #i=, and (on a developer's own machine only) another relay ----
 const rid = (location.pathname.split('/')[1] || '');
-const hashInvite = (/^#i=([A-Za-z0-9_-]{22})$/.exec(location.hash) || [])[1] || '';
+const hashInvite = parseInvite(location.hash);
 let relay = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host;
 if (local) {
   const dev = new URLSearchParams(location.search).get('relay') || sessionStorage.getItem('tmsp.link.relay');
@@ -66,6 +67,7 @@ const ui = {
   open: null,               // the player's video: {row, list (episodes / tracks, null while fetching)}
   keyDraft: '', keyWrong: '', joining: false, renaming: false, leaveArmed: false,
   drawn: '',                // what the screen under the sheets shows now (redrawn only when this changes)
+  goto: parseTarget(location.hash),   // a share link's video, track and second: opened once the library is here
 };
 
 if (!/^[A-Za-z0-9_-]{22}$/.test(rid)) {
@@ -168,7 +170,7 @@ async function doJoin(kind, secret) {
   if (!why) {
     save(storeKey + '.tries', null);
     ui.keyDraft = '';
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);    // the invite is spent: out of the address bar
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);    // the invite is spent: out of the address bar
     return;                                     // deck says "online": the library draws
   }
   if (kind === 'key') {
@@ -266,7 +268,54 @@ async function refresh() {
   ui.videos = a.r.videos;
   if (ui.open) { const now = ui.videos.find((v) => v.id === ui.open.row.id); if (now) ui.open.row = now; }
   if (ui.view === 'library') draw();
+  follow();
 }
+
+// ---- share links: #/<video>/<track>/<seconds> ----
+/** Opens what the address asked for, once: the library has to be here first (and the way in, for a new member). */
+function follow() {
+  const g = ui.goto;
+  if (!g || !ui.videos || deck.status !== 'online') return;
+  ui.goto = null;
+  const row = ui.videos.find((v) => v.id === g.id);
+  if (!row) { address(); return toast(t("The video in this link isn't in this library.")); }
+  if (ui.view === 'live') return;
+  if (ui.open && ui.open.row.id === row.id) {
+    if (g.track >= 0 && row.episodes >= 2 && g.track !== player.episode) { player.start(row, g.track, g.t >= 0 ? { position: g.t } : {}); drawList(); }
+    else if (g.t >= 0) player.seek(g.t);
+    return;
+  }
+  if (ui.open) { player.stop(); ui.open = null; ui.view = 'library'; }
+  openPlayer(row, true, g);
+}
+
+/** The link to what plays now (`at`: with the second it is at). */
+function shareUrl(at) {
+  const o = ui.open;
+  if (!o) return location.origin + '/' + rid;
+  const many = o.row.episodes >= 2;
+  return location.origin + '/' + rid + targetHash({ id: o.row.id, track: many ? player.episode : -1, t: at && player.phase === 'ready' ? media.currentTime || 0 : -1 });
+}
+
+/** The address bar says what is open (the video and its track), so the address itself can be passed on. */
+function address() {
+  if (deck.status !== 'online' || ui.goto) return;
+  const want = ui.view === 'player' && ui.open ? shareUrl(false).slice((location.origin + '/' + rid).length) : '';
+  if (want === location.hash) return;
+  if (!want && !parseTarget(location.hash)) return;            // an invite still being used stays
+  history.replaceState(history.state, '', location.pathname + location.search + want);
+}
+
+async function share() {
+  const url = shareUrl(true), title = ui.open ? ui.open.row.title : 'TMSP Link';
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title, url }); } catch { /* closed without sharing */ }
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); toast(t('Link copied. Whoever opens it starts where you are.')); }
+  catch { toast(t("The link couldn't be copied.")); }
+}
+
 
 function stateWord(v) {
   const p = Math.round(v.progress * 100);
@@ -318,25 +367,28 @@ function topbar() {
 
 function shelves() {
   const all = ui.videos || [], out = [];
-  const shelf = (title, rows, music) => {
+  // a group's heading: its own picture and colour, its name, how many, and a line to the edge (the groups ran together)
+  const head = (title, icon, tone, n) => h('div.h2.sect.sora.' + tone, h('span.g-ico', ico(icon, 16, { stroke: 2.2 })), h('span.g-name', title),
+    n ? h('span.g-n.mono', n) : '', h('i.g-line'));
+  const shelf = (title, icon, tone, rows, music) => {
     if (!rows.length) return;
-    out.push(h('div.h2.sora', title, h('span.mono', rows.length)), h('div.rows.grid' + (music ? '.music' : ''), rows.map(tile)));
+    out.push(head(title, icon, tone, rows.length), h('div.rows.grid' + (music ? '.music' : ''), rows.map(tile)));
   };
   if (ui.search !== null) {
     const q = ui.search.trim().toLowerCase();
     const hits = q ? all.filter((v) => (v.title + ' ' + v.name).toLowerCase().includes(q)) : all;
     if (!hits.length) return [h('div.empty', h('b', t('Nothing by that name')), t('Try fewer letters.'))];
-    shelf(q ? t('Found') : t('Everything'), hits);
+    shelf(q ? t('Found') : t('Everything'), 'search', 'violet', hits);
     return out;
   }
   const cont = all.filter((v) => started(v.me)).sort((a, b) => (b.me.t || 0) - (a.me.t || 0));
-  if (cont.length) out.push(h('div.h2.sora', t('Continue watching')), h('div.rows', cont.map(contCard)));
+  if (cont.length) out.push(head(t('Continue watching'), 'play', 'violet', 0), h('div.rows', cont.map(contCard)));
   const ready = all.filter((v) => v.state === 'ready');
   const newest = (a, b) => (b.added || 0) - (a.added || 0);
-  shelf(t('Getting ready on the PC'), all.filter((v) => v.state !== 'ready'));
-  shelf(t('Series'), ready.filter((v) => !v.music && v.episodes >= 2).sort(newest));
-  shelf(t('Movies'), ready.filter((v) => !v.music && v.episodes < 2).sort(newest));
-  shelf(t('Music'), ready.filter((v) => v.music).sort(newest), true);
+  shelf(t('Getting ready on the PC'), 'down', 'amber', all.filter((v) => v.state !== 'ready'));
+  shelf(t('Series'), 'telly', 'sky', ready.filter((v) => !v.music && v.episodes >= 2).sort(newest));
+  shelf(t('Movies'), 'film', 'pink', ready.filter((v) => !v.music && v.episodes < 2).sort(newest));
+  shelf(t('Music'), 'note', 'mint', ready.filter((v) => v.music).sort(newest), true);
   return out;
 }
 
@@ -406,18 +458,22 @@ function library() {
 }
 
 // ---- the player ----
-async function openPlayer(row, autoplay) {
+async function openPlayer(row, autoplay, at) {
+  const from = at && at.t >= 0 ? { position: at.t } : {};
   ui.open = { row, list: null };
   ui.view = 'player'; ui.sheet = '';
   history.pushState({ v: 'player' }, '');
   draw(true);
   const many = row.episodes >= 2;
-  if (!many) { ui.open.list = []; if (autoplay) player.start(row); return; }
+  if (!many) { ui.open.list = []; if (autoplay) player.start(row, -1, from); return; }
   const a = await deck.paged('video', { id: row.id }, 'list');
   if (!ui.open || ui.open.row.id !== row.id) return;
   ui.open.list = a.ok ? a.r.list : [];
   drawList();
-  if (autoplay && !row.music && ui.open.list.length) {
+  if (at && at.track >= 0 && ui.open.list.some((e) => e.index === at.track)) {      // a share link's track
+    player.start(row, at.track, from);
+    drawList();
+  } else if (autoplay && !row.music && ui.open.list.length) {
     // a series: go on with the episode this browser was in, else the first not watched
     const list = ui.open.list;
     const going = [...list].filter((e) => started(e.me)).sort((x, y) => (y.me.t || 0) - (x.me.t || 0))[0];
@@ -436,7 +492,12 @@ function closePlayer(fromHistory) {
   draw(true);
   refresh();
 }
-addEventListener('popstate', () => { closePlayer(true); closeLive(true); });
+addEventListener('popstate', () => {
+  // a share link pasted into this tab's address bar lands here too (only its # changed)
+  const g = parseTarget(location.hash);
+  if (g && deck.status === 'online') { ui.goto = g; return follow(); }
+  closePlayer(true); closeLive(true);
+});
 
 function nextUp() {
   const o = ui.open;
@@ -627,12 +688,18 @@ function drawAbout() {
   const big = !ready ? '' : hls ? (lv ? rate(lv.bps) : '') : sound && sound.bitrate ? sound.bitrate + ' kb/s' : '';
   const small = !ready ? '' : hls ? qualityWord() : sound ? sound.codec.toUpperCase() : '';
   morph(box, h('div.about',
-    h('h1.sora', row.title), h('p', sub.filter(Boolean).join('  ·  ')), h('div.chips', chips.filter(Boolean).map((c) => h('span.glass', c))),
-    h('div.route.glass',
-      h('div.route-line', look(deck.pc.look, 36, 12), flow(), h('span.route-me', ico(matchMedia('(pointer: coarse)').matches ? 'phone' : 'laptop', 20, { stroke: 2 }))),
+    h('div.about-top', h('h1.sora.grow', row.title),
+      h('button.share.tap', { type: 'button', onclick: share }, ico('share', 15, { stroke: 2.2 }), h('span', t('Share')))),
+    h('p', sub.filter(Boolean).join('  ·  ')), h('div.chips', chips.filter(Boolean).map((c) => h('span.glass', c))),
+    h('div.route' + (direct ? '' : '.relay') + (ready ? '.live' : ''),
+      h('div.route-line',
+        h('span.node', look(deck.pc.look, 40, 13)), flow(),
+        h('span.node.route-me', ico(matchMedia('(pointer: coarse)').matches ? 'phone' : 'laptop', 20, { stroke: 2 }))),
       h('div.route-row',
-        h('span.grow', h('b.clip', direct ? t('Straight to the PC') : t('Through the relay')), h('small.clip', t('From the PC, encrypted') + (deck.ms ? ` · ${deck.ms} ms` : ''))),
+        h('span.grow', h('b.clip', h('i.dot'), direct ? t('Straight to the PC') : t('Through the relay')),
+          h('small.clip', t('From the PC, encrypted'), deck.ms ? h('span.ms.mono', `${deck.ms} ms`) : '')),
         big || small ? h('span.right', h('b.sora', big), h('small', small)) : ''))));
+  address();
 }
 
 function drawList() {
@@ -671,8 +738,9 @@ function playerScreen() {
   const sheet = (e) => { e.stopPropagation(); ui.sheet = 'quality'; drawSheet(); };
   const stage = h('div.stage', { onclick: () => { const s = root.querySelector('.stage'); if (s.classList.contains('idle')) wakeStage(); else if (player.playing) s.classList.add('idle'); }, onpointermove: wakeStage },
     media, art, h('div.shade'), row.music ? h('canvas.viz', { 'aria-hidden': 'true' }) : null,
+    h('button.back-pill.stage-back.tap' + (row.music ? '.stay' : ''), { type: 'button', 'aria-label': t('Back to the library'), onclick: (e) => { e.stopPropagation(); closePlayer(); } },
+      ico('back', 16, { stroke: 2.6 }), h('span', t('Library'))),
     h('div.ui',
-      h('button.stage-back.tap', { type: 'button', 'aria-label': t('Back to the library'), onclick: (e) => { e.stopPropagation(); closePlayer(); } }, ico('down', 22, { stroke: 2.2 })),
       h('div.stage-chips',
         h('button.q-chip.tap.glass', { type: 'button', hidden: true, onclick: sheet }, ico('tune', 13, { stroke: 2.2 }), h('span', '')),
         h('button.q-chip.cc-chip.tap.glass', { type: 'button', hidden: true, 'aria-label': t('Subtitles'), onclick: sheet }, ico('cc', 13, { stroke: 2.2 }), 'CC')),
@@ -950,7 +1018,7 @@ function liveScreen() {
     h('div.live-sub', { hidden: true }), h('div.live-hearts', { 'aria-hidden': 'true' }),
     h('div.ui',
       h('div.stage-top',
-        h('button.round.tap.glass', { type: 'button', 'aria-label': t('Leave the room'), onclick: () => closeLive() }, ico('down', 20, { stroke: 2.2 })),
+        h('button.back-pill.tap', { type: 'button', 'aria-label': t('Leave the room'), onclick: () => closeLive() }, ico('back', 16, { stroke: 2.6 }), h('span', t('Library'))),
         h('span.live-tag', h('i'), 'LIVE'),
         h('span.q-chip.glass.live-count', ico('eye', 13, { stroke: 2.2 }), h('span', '0')),
         h('span.grow'),
@@ -1051,6 +1119,7 @@ function draw(force) {
   else if (screen.classList.contains('player')) { drawStage(); drawList(); }
   drawSheet();
   mediaNow();
+  address();
   if (screen.classList.contains('live')) return;
   document.title = online && ui.open ? ui.open.row.title + ' · TMSP Link' : (deck.pc.name ? deck.pc.name + ' · TMSP Link' : 'TMSP Link');
 }

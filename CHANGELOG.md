@@ -4,6 +4,27 @@ All notable changes to TORRENT-MEDIA-STREAM-PLAY, the **P2P Stream Play** app (f
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+Link's web page only (nothing to install: the page updates itself).
+
+### Added
+- **Share what you are watching.** The player has a **Share** button: it copies a link to this video, this track
+  and this second (a phone opens its share sheet). A member who opens it lands there and plays on from that second.
+  The address bar shows the same link while something plays, so copying the address works too. The link looks like
+  `link.idevgis.com/<address>#/<video>/<track>/<seconds>`: the part after `#` never leaves the browser, so the
+  server does not learn what anyone watches. Someone who is not a member yet still needs an invite first.
+
+### Changed
+- **A clear way back.** The player and the live room have a **Library** button at the top left in place of the small
+  arrow; over an album's cover it stays on screen.
+- **The library's groups are easy to tell apart.** Continue watching, Getting ready, Series, Movies and Music each
+  have a heading with their own picture and colour, a bigger name, how many, and a line to the edge.
+- **The music picture** is new: 72 mirrored bars (bass in the middle) in a cyan-violet-pink sweep with a glow, caps
+  that hang and fall, two slow waves behind them, and the cover breathes with the bass.
+- **The route card** shows the line as a beam with light running from the PC to you, a lock on it, rings around
+  both ends and a lit border; amber when the line goes through the relay.
+
 ## [1.33.4] - 2026-12-12
 
 ### Changed
