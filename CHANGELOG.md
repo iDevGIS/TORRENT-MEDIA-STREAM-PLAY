@@ -4,6 +4,17 @@ All notable changes to TORRENT-MEDIA-STREAM-PLAY, the **P2P Stream Play** app (f
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.33.4] - 2026-12-12
+
+### Changed
+- **The sidebar's name and foot stay put.** The app's name at the top and the theme, pin, language and version at the
+  bottom no longer scroll away: only the groups between them scroll when the window is short. The update card sits
+  with the foot.
+- **Groups fold.** Click a group's name (My library, Phones, Link, Watch together, This PC, Network) to fold it or
+  open it; the app remembers.
+- **Link is a group of its own**, next to Phones, with who is here now of its members; **Watch together** keeps
+  **Go live**.
+
 ## [1.33.3] - 2026-12-12
 
 ### Changed

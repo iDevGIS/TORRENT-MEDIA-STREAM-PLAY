@@ -25,6 +25,15 @@ Item {
 
     function openAdd() { addPanel.open = !addPanel.open }
 
+    // Groups fold (setting sideFolds: the ids of the folded ones); a click on a group's name folds or opens it
+    readonly property var folds: { try { return JSON.parse(backend.sideFolds || "[]") } catch (e) { return [] } }
+    function isOpen(id) { return folds.indexOf(id) < 0 }
+    function toggleFold(id) {
+        const f = folds.filter((x) => x !== id)
+        if (f.length === folds.length) f.push(id)
+        backend.sideFolds = JSON.stringify(f)
+    }
+
     function inFilter(l, f) {
         if (f === "downloading") return ["metadata", "checking", "downloading", "full", "moving"].indexOf(l.state) >= 0
         if (f === "sharing") return l.state === "seeding"
@@ -43,52 +52,181 @@ Item {
         color: Theme.side
         Rectangle { anchors { top: parent.top; bottom: parent.bottom; right: parent.right } width: 1; color: Theme.line }
 
-        // Everything scrolls when the window is short (at the 620 px minimum the cards ran off the bottom); when
-        // there is room, the spacer keeps the cards at the bottom as before
+        // The name stays at the top and the foot (update card, theme, language, version) at the bottom; the groups
+        // between them scroll when the window is short (เฮีย 2026-12-12: the whole column used to scroll, name and all)
+        Item {
+            id: sideTop
+            anchors { left: parent.left; right: parent.right; top: parent.top; leftMargin: 16; rightMargin: 16; topMargin: 20 }
+            height: sideHead.implicitHeight + 16
+            RowLayout {
+                id: sideHead
+                spacing: 12
+                anchors { left: parent.left; right: parent.right; leftMargin: 4 }
+                Image {
+                    // the app icon itself (same file as the window / tray / .exe icon)
+                    width: 40; height: 40
+                    source: "logo.svg"
+                    sourceSize: Qt.size(80, 80)
+                    smooth: true
+                    layer.enabled: true
+                    layer.effect: MultiEffect { shadowEnabled: true; shadowColor: Theme.glow; shadowBlur: 0.7; shadowVerticalOffset: 4; autoPaddingEnabled: true }
+                }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 1
+                    Text {
+                        // long product name: wraps after a hyphen (TORRENT-MEDIA- / STREAM-PLAY) instead of being cut off
+                        Layout.fillWidth: true
+                        text: appName
+                        font.family: Theme.font; font.pixelSize: 14; font.weight: Font.Bold; color: Theme.text
+                        wrapMode: Text.Wrap; lineHeight: 0.95
+                    }
+                    Text { text: appTagline; font.family: Theme.font; font.pixelSize: 12; color: Theme.dim }
+                }
+            }
+
+        }
+        ColumnLayout {
+            id: sideFoot
+            anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 16; rightMargin: 16; bottomMargin: 14 }
+            spacing: 4
+            // Update card: only while a new version is found, downloading or ready (click: the Updates dialog)
+            Rectangle {
+                id: updateCard
+                objectName: "updateCard"
+                readonly property string st: updater.state
+                visible: st === "available" || st === "downloading" || st === "ready"
+                Layout.fillWidth: true
+                Layout.bottomMargin: 6
+                implicitHeight: updRow.implicitHeight + 22
+                radius: 14
+                color: updHover.hovered ? Qt.lighter(Theme.accentSoft, Theme.dark ? 1.15 : 0.98) : Theme.accentSoft
+                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, updHover.hovered ? 0.7 : 0.35)
+                HoverHandler { id: updHover; cursorShape: Qt.PointingHandCursor }
+                TapHandler { onTapped: page.openUpdates() }
+                RowLayout {
+                    id: updRow
+                    anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 14; rightMargin: 12 }
+                    spacing: 10
+                    Icon { name: updateCard.st === "ready" ? "sparkle" : "update"; size: 16; color: Theme.accent }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 1
+                        Text {
+                            Layout.fillWidth: true
+                            text: updateCard.st === "ready" ? qsTr("Restart to update") : qsTr("Update available")
+                            elide: Text.ElideRight
+                            font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            text: updateCard.st === "downloading"
+                                  ? qsTr("Downloading %1%").arg(Math.floor(100 * updater.done / Math.max(1, updater.total)))
+                                  : qsTr("Version %1").arg(updater.version)
+                            elide: Text.ElideRight
+                            font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
+                            font.features: { "tnum": 1 }
+                        }
+                        Rectangle {
+                            // how far the download is (only while downloading)
+                            visible: updateCard.st === "downloading"
+                            Layout.fillWidth: true
+                            Layout.topMargin: 5
+                            height: 4; radius: 2; color: Theme.track
+                            Rectangle {
+                                height: parent.height; radius: 2; color: Theme.accent
+                                width: parent.width * Math.min(1, updater.done / Math.max(1, updater.total))
+                                Behavior on width { NumberAnimation { duration: 200 } }
+                            }
+                        }
+                    }
+                    Icon { name: "chevron"; size: 14; color: Theme.accent }
+                }
+            }
+
+            // Theme + language
+            RowLayout {
+                Layout.topMargin: 8
+                spacing: 6
+                AppButton {
+                    kind: "ghost"; compact: true
+                    Layout.fillWidth: true
+                    iconName: backend.theme === "dark" ? "moon" : backend.theme === "light" ? "sun" : "settings"
+                    text: backend.theme === "dark" ? qsTr("Dark") : backend.theme === "light" ? qsTr("Light") : qsTr("Match system")
+                    onClicked: backend.theme = backend.theme === "system" ? "light" : backend.theme === "light" ? "dark" : "system"
+                }
+                AppButton {                 // always on top: the window stays over other windows (Ctrl+T)
+                    objectName: "onTopButton"
+                    kind: backend.alwaysOnTop ? "primary" : "soft"; compact: true      // filled while it is on
+                    iconName: "pin"
+                    Accessible.name: qsTr("Always on top")
+                    Accessible.checkable: true
+                    Accessible.checked: backend.alwaysOnTop
+                    onClicked: backend.alwaysOnTop = !backend.alwaysOnTop
+                }
+                AppButton {
+                    id: langBtn
+                    kind: "soft"; compact: true
+                    iconName: "globe"
+                    text: backend.languages.find(l => l.code === backend.lang).short
+                    Accessible.name: qsTr("Language")
+                    onClicked: langMenu.open()
+                    StyledMenu {
+                        id: langMenu
+                        popupType: page.popupKind
+                        y: -implicitHeight - 6
+                        Repeater {
+                            model: backend.languages
+                            StyledMenuItem {
+                                text: modelData.name
+                                tickable: true
+                                ticked: modelData.code === backend.lang
+                                font.family: Theme.font
+                                onTriggered: backend.lang = modelData.code
+                            }
+                        }
+                    }
+                }
+            }
+
+            // This version (click: Updates and what's new) · About (the people who make the app)
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.topMargin: 2
+                spacing: 0
+                Item { Layout.fillWidth: true }
+                FootLink {
+                    id: versionBtn
+                    objectName: "versionButton"
+                    text: qsTr("Version %1").arg(backend.version) + "  ·  " + qsTr("Updates")
+                    Accessible.name: qsTr("Updates")
+                    onClicked: page.openUpdates()
+                }
+                Text { text: "  ·  "; font.family: Theme.font; font.pixelSize: 11; color: Theme.faint }
+                FootLink {
+                    objectName: "aboutButton"
+                    text: qsTr("About")
+                    onClicked: page.openAbout()
+                }
+                Item { Layout.fillWidth: true }
+            }
+        }
         Flickable {
             id: sideFlick
             objectName: "sideScroll"
-            anchors.fill: parent
+            anchors { left: parent.left; right: parent.right; top: sideTop.bottom; bottom: sideFoot.top; bottomMargin: 6 }
             contentWidth: width
-            contentHeight: sideCol.implicitHeight + 36
+            contentHeight: sideCol.implicitHeight + 12
             interactive: contentHeight > height
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             ScrollBar.vertical: ScrollBar { policy: sideFlick.interactive ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff }
             ColumnLayout {
                 id: sideCol
-                x: 16; y: 20
+                x: 16; y: 4
                 width: sideFlick.width - 32
-                height: Math.max(implicitHeight, sideFlick.height - 36)
+                height: Math.max(implicitHeight, sideFlick.height - 12)
                 spacing: 4
-
-                RowLayout {
-                    spacing: 12
-                    Layout.fillWidth: true
-                    Layout.bottomMargin: 20
-                    Layout.leftMargin: 4
-                    Image {
-                        // the app icon itself (same file as the window / tray / .exe icon)
-                        width: 40; height: 40
-                        source: "logo.svg"
-                        sourceSize: Qt.size(80, 80)
-                        smooth: true
-                        layer.enabled: true
-                        layer.effect: MultiEffect { shadowEnabled: true; shadowColor: Theme.glow; shadowBlur: 0.7; shadowVerticalOffset: 4; autoPaddingEnabled: true }
-                    }
-                    ColumnLayout {
-                        Layout.fillWidth: true
-                        spacing: 1
-                        Text {
-                            // long product name: wraps after a hyphen (TORRENT-MEDIA- / STREAM-PLAY) instead of being cut off
-                            Layout.fillWidth: true
-                            text: appName
-                            font.family: Theme.font; font.pixelSize: 14; font.weight: Font.Bold; color: Theme.text
-                            wrapMode: Text.Wrap; lineHeight: 0.95
-                        }
-                        Text { text: appTagline; font.family: Theme.font; font.pixelSize: 12; color: Theme.dim }
-                    }
-                }
 
                 // "My library" with its + : add a video (a magnet link or a .torrent file) in a panel that slides open below
                 Item {
@@ -97,7 +235,7 @@ Item {
                     implicitHeight: 26
                     SectionHead {
                         anchors { left: parent.left; leftMargin: 8; right: addBtn.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
-                        text: qsTr("My library")
+                        text: qsTr("My library"); foldId: "library"
                     }
                     AbstractButton {
                         id: addBtn
@@ -132,10 +270,13 @@ Item {
                     errorText: page.errorText
                     onOpenTorrentFile: page.openTorrentFile()
                 }
+                Fold {
+                    open: page.isOpen("library")
                 NavItem { iconName: "library"; text: qsTr("All videos"); count: page.count("all"); active: page.current &&  page.filter === "all"; onClicked: page.navigate("all") }
                 NavItem { iconName: "down"; text: qsTr("Downloading"); count: page.count("downloading"); active: page.current &&  page.filter === "downloading"; onClicked: page.navigate("downloading") }
                 NavItem { iconName: "share"; text: qsTr("Sharing"); count: page.count("sharing"); active: page.current &&  page.filter === "sharing"; onClicked: page.navigate("sharing") }
                 NavItem { iconName: "done"; text: qsTr("Watched"); count: page.count("watched"); active: page.current &&  page.filter === "watched"; onClicked: page.navigate("watched") }
+                }
                 // TMSP Deck: a compact card of its own (the Online card's look). One row: the phones as small stacked tiles
                 // (a dot each: green online, accent watching, red blocked), "x of y online" over the members by role, and
                 // the pair QR. While a phone watches, a slim strip under it: the title and what this PC sends the phones.
@@ -147,7 +288,7 @@ Item {
                     implicitHeight: 26
                     SectionHead {
                         anchors { left: parent.left; leftMargin: 8; right: pairBtn.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
-                        text: qsTr("Phones")
+                        text: qsTr("Phones"); foldId: "phones"
                     }
                     AbstractButton {
                         id: pairBtn
@@ -168,6 +309,8 @@ Item {
                         }
                     }
                 }
+                Fold {
+                    open: page.isOpen("phones")
                 AbstractButton {
                     id: phonesCard
                     objectName: "phonesCard"
@@ -352,33 +495,45 @@ Item {
                     }
                 }
 
-                // Watch together: one card, as Storage and Online have (เฮีย 2026-12-12: two loose rows under the Phones
-                // card read as part of nothing). Link = people watching in a browser; Go live = TMSP Deck's live room.
-                SectionLabel { text: qsTr("Watch together"); Layout.topMargin: 18 }
-                Rectangle {
-                    objectName: "togetherCard"
-                    Layout.fillWidth: true
-                    implicitHeight: togetherCol.implicitHeight + 8
-                    radius: 14
-                    color: Theme.card
-                    border.color: Theme.line
-                    ColumnLayout {
-                        id: togetherCol
-                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 4 }
-                        spacing: 2
-                        // Link: people who watch from a browser; the count is who is here now, while Link is on
+                }
+                // Link: a group of its own, like Phones (เฮีย 2026-12-12: it does what Phones does, for browsers). The card
+                // opens the Link page; the count is who is here now of the members, while Link is on.
+                SectionLabel { text: qsTr("Link"); foldId: "link"; Layout.topMargin: 18 }
+                Fold {
+                    open: page.isOpen("link")
+                    Rectangle {
+                        objectName: "linkCard"
+                        Layout.fillWidth: true
+                        implicitHeight: 50
+                        radius: 14
+                        color: Theme.card
+                        border.color: Theme.line
                         NavItem {
                             objectName: "linkItem"
+                            anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 4 }
                             iconName: "globe"
-                            text: qsTr("Link")
-                            count: deck.linkOn ? deck.linkMembers.filter((m) => m.online).length : -1
+                            text: qsTr("Link members")
+                            tail: deck.linkOn ? deck.linkMembers.filter((m) => m.online).length + "/" + deck.linkMembers.length : ""
                             badge: deck.linkOn ? "" : qsTr("Off")
                             onClicked: page.openLinks()
                         }
-                        Rectangle { Layout.fillWidth: true; Layout.leftMargin: 10; Layout.rightMargin: 10; implicitHeight: 1; color: Theme.line }
-                        // Go live (TMSP Deck's live room): opens the console; a red LIVE tag while a room is on air
+                    }
+                }
+
+                // Watch together: Go live (TMSP Deck's live room) opens the console; a red LIVE tag while a room is on air
+                SectionLabel { text: qsTr("Watch together"); foldId: "together"; Layout.topMargin: 18 }
+                Fold {
+                    open: page.isOpen("together")
+                    Rectangle {
+                        objectName: "togetherCard"
+                        Layout.fillWidth: true
+                        implicitHeight: 50
+                        radius: 14
+                        color: Theme.card
+                        border.color: Theme.line
                         NavItem {
                             objectName: "goLiveItem"
+                            anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 4 }
                             iconName: "live"
                             text: qsTr("Go live")
                             onClicked: page.openLive()
@@ -405,62 +560,10 @@ Item {
 
                 Item { Layout.fillHeight: true }
 
-                // Update card: only while a new version is found, downloading or ready (click: the Updates dialog)
-                Rectangle {
-                    id: updateCard
-                    objectName: "updateCard"
-                    readonly property string st: updater.state
-                    visible: st === "available" || st === "downloading" || st === "ready"
-                    Layout.fillWidth: true
-                    Layout.bottomMargin: 6
-                    implicitHeight: updRow.implicitHeight + 22
-                    radius: 14
-                    color: updHover.hovered ? Qt.lighter(Theme.accentSoft, Theme.dark ? 1.15 : 0.98) : Theme.accentSoft
-                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, updHover.hovered ? 0.7 : 0.35)
-                    HoverHandler { id: updHover; cursorShape: Qt.PointingHandCursor }
-                    TapHandler { onTapped: page.openUpdates() }
-                    RowLayout {
-                        id: updRow
-                        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 14; rightMargin: 12 }
-                        spacing: 10
-                        Icon { name: updateCard.st === "ready" ? "sparkle" : "update"; size: 16; color: Theme.accent }
-                        ColumnLayout {
-                            Layout.fillWidth: true
-                            spacing: 1
-                            Text {
-                                Layout.fillWidth: true
-                                text: updateCard.st === "ready" ? qsTr("Restart to update") : qsTr("Update available")
-                                elide: Text.ElideRight
-                                font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
-                            }
-                            Text {
-                                Layout.fillWidth: true
-                                text: updateCard.st === "downloading"
-                                      ? qsTr("Downloading %1%").arg(Math.floor(100 * updater.done / Math.max(1, updater.total)))
-                                      : qsTr("Version %1").arg(updater.version)
-                                elide: Text.ElideRight
-                                font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
-                                font.features: { "tnum": 1 }
-                            }
-                            Rectangle {
-                                // how far the download is (only while downloading)
-                                visible: updateCard.st === "downloading"
-                                Layout.fillWidth: true
-                                Layout.topMargin: 5
-                                height: 4; radius: 2; color: Theme.track
-                                Rectangle {
-                                    height: parent.height; radius: 2; color: Theme.accent
-                                    width: parent.width * Math.min(1, updater.done / Math.max(1, updater.total))
-                                    Behavior on width { NumberAnimation { duration: 200 } }
-                                }
-                            }
-                        }
-                        Icon { name: "chevron"; size: 14; color: Theme.accent }
-                    }
-                }
-
                 // This PC: its storage (the Online card has its own heading, Network)
-                SectionLabel { text: qsTr("This PC"); Layout.topMargin: 14 }
+                SectionLabel { text: qsTr("This PC"); foldId: "pc"; Layout.topMargin: 14 }
+                Fold {
+                    open: page.isOpen("pc")
                 // Storage card (click: drive, folder and space limit)
                 Rectangle {
                     id: storageCard
@@ -517,7 +620,10 @@ Item {
                     }
                 }
 
-                SectionLabel { text: qsTr("Network"); Layout.topMargin: 14 }
+                }
+                SectionLabel { text: qsTr("Network"); foldId: "network"; Layout.topMargin: 14 }
+                Fold {
+                    open: page.isOpen("network")
                 // Online card. Two clear targets, no click on the card itself: the peers chip opens the Peers page, the
                 // speeds and limits (and the gauge in the corner) open the speed limits.
                 Rectangle {
@@ -754,71 +860,6 @@ Item {
                     }
                 }
 
-                // Theme + language
-                RowLayout {
-                    Layout.topMargin: 8
-                    spacing: 6
-                    AppButton {
-                        kind: "ghost"; compact: true
-                        Layout.fillWidth: true
-                        iconName: backend.theme === "dark" ? "moon" : backend.theme === "light" ? "sun" : "settings"
-                        text: backend.theme === "dark" ? qsTr("Dark") : backend.theme === "light" ? qsTr("Light") : qsTr("Match system")
-                        onClicked: backend.theme = backend.theme === "system" ? "light" : backend.theme === "light" ? "dark" : "system"
-                    }
-                    AppButton {                 // always on top: the window stays over other windows (Ctrl+T)
-                        objectName: "onTopButton"
-                        kind: backend.alwaysOnTop ? "primary" : "soft"; compact: true      // filled while it is on
-                        iconName: "pin"
-                        Accessible.name: qsTr("Always on top")
-                        Accessible.checkable: true
-                        Accessible.checked: backend.alwaysOnTop
-                        onClicked: backend.alwaysOnTop = !backend.alwaysOnTop
-                    }
-                    AppButton {
-                        id: langBtn
-                        kind: "soft"; compact: true
-                        iconName: "globe"
-                        text: backend.languages.find(l => l.code === backend.lang).short
-                        Accessible.name: qsTr("Language")
-                        onClicked: langMenu.open()
-                        StyledMenu {
-                            id: langMenu
-                            popupType: page.popupKind
-                            y: -implicitHeight - 6
-                            Repeater {
-                                model: backend.languages
-                                StyledMenuItem {
-                                    text: modelData.name
-                                    tickable: true
-                                    ticked: modelData.code === backend.lang
-                                    font.family: Theme.font
-                                    onTriggered: backend.lang = modelData.code
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // This version (click: Updates and what's new) · About (the people who make the app)
-                RowLayout {
-                    Layout.fillWidth: true
-                    Layout.topMargin: 2
-                    spacing: 0
-                    Item { Layout.fillWidth: true }
-                    FootLink {
-                        id: versionBtn
-                        objectName: "versionButton"
-                        text: qsTr("Version %1").arg(backend.version) + "  ·  " + qsTr("Updates")
-                        Accessible.name: qsTr("Updates")
-                        onClicked: page.openUpdates()
-                    }
-                    Text { text: "  ·  "; font.family: Theme.font; font.pixelSize: 11; color: Theme.faint }
-                    FootLink {
-                        objectName: "aboutButton"
-                        text: qsTr("About")
-                        onClicked: page.openAbout()
-                    }
-                    Item { Layout.fillWidth: true }
                 }
             }
         }
@@ -872,7 +913,13 @@ Item {
     component SectionHead: RowLayout {
         id: head
         property string text
+        property string foldId: ""           // set: the name folds and opens its group
         spacing: 8
+        Accessible.role: Accessible.Button
+        Accessible.name: text
+        Accessible.onPressAction: if (foldId) page.toggleFold(foldId)
+        TapHandler { enabled: head.foldId !== ""; onTapped: page.toggleFold(head.foldId) }
+        HoverHandler { id: headHover; enabled: head.foldId !== ""; cursorShape: Qt.PointingHandCursor }
         Rectangle {
             implicitWidth: 3; implicitHeight: 12; radius: 1.5
             gradient: Gradient {
@@ -895,6 +942,30 @@ Item {
                 GradientStop { position: 1; color: Qt.alpha(Theme.accent, 0) }
             }
         }
+        Icon {
+            visible: head.foldId !== ""
+            name: "chevron"; size: 12
+            color: headHover.hovered ? Theme.accent : Theme.faint
+            rotation: page.isOpen(head.foldId) ? 90 : 0
+            Behavior on rotation { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
+        }
+    }
+
+    // A group's body: slides shut and open under its name
+    component Fold: Item {
+        id: fold
+        property bool open: true
+        default property alias content: foldCol.data
+        Layout.fillWidth: true
+        implicitHeight: open ? foldCol.implicitHeight : 0
+        visible: implicitHeight > 0.5
+        clip: implicitHeight < foldCol.implicitHeight - 0.5
+        Behavior on implicitHeight { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+        ColumnLayout {
+            id: foldCol
+            width: fold.width
+            spacing: 4
+        }
     }
 
     component SectionLabel: SectionHead {
@@ -909,6 +980,7 @@ Item {
         property string iconName: ""
         property int count: -1
         property string badge: ""
+        property string tail: ""             // in place of the count: "1/3"
         property bool active: false
         Layout.fillWidth: true
         implicitHeight: 42
@@ -941,6 +1013,11 @@ Item {
             Text {
                 visible: nav.count >= 0
                 text: nav.count
+                font.family: Theme.mono; font.pixelSize: 12; color: Theme.faint
+            }
+            Text {
+                visible: nav.tail !== ""
+                text: nav.tail
                 font.family: Theme.mono; font.pixelSize: 12; color: Theme.faint
             }
             Rectangle {

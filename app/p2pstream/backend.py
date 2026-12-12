@@ -255,6 +255,16 @@ class Backend(QObject):
     # the app's window stays over other windows (Main.applyOnTop); picture in picture is on top whatever this says
     alwaysOnTop = Property(bool, _get_on_top, _set_on_top, notify=settingsChanged)
 
+    def _get_side_folds(self):
+        return str(self.settings.value("sideFolds", "[]"))
+
+    def _set_side_folds(self, v):
+        self.settings.setValue("sideFolds", str(v)[:200])
+        self.settingsChanged.emit()
+
+    # the sidebar's folded groups: a JSON list of their ids (Sidebar.folds)
+    sideFolds = Property(str, _get_side_folds, _set_side_folds, notify=settingsChanged)
+
     @Slot(QObject, bool)
     def keepOnTop(self, window, on):
         """Put `window` over other windows, or back among them. On Windows this asks Windows itself: changing

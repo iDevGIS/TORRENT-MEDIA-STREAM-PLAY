@@ -84,17 +84,21 @@ aside>*,aside .nav{flex-shrink:0}
         <span style="flex: 1">{{t.publish}}</span>
         <span style="font-size: 10px; font-weight: 600; padding: 3px 7px; border-radius: 999px; background: {{c.tile}}; color: {{c.dim}}">{{t.soon}}</span>
       </a>
-      <!-- Watch together: one card, as Storage and Online (Sidebar.qml togetherCard). Link = people watching in a browser
-           (Links.dc.html; the number is who is here now, "Off" while Link is off); Go live = TMSP Deck's live room
-           (LiveConsole.dc.html; a red LIVE tag while a room is on air) -->
-      <span style="padding: 18px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: {{c.dim}}">{{togetherLabel}}</span>
-      <div style="margin-bottom: 8px; padding: 4px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; display: flex; flex-direction: column; gap: 2px">
+      <!-- The name at the top and the foot (update card, theme, pin, language, version) stay; the groups between them
+           scroll (Sidebar.qml sideTop / sideScroll / sideFoot). A group's name folds its group and opens it again (the
+           chevron; the app remembers). Link is a group of its own, like Phones (linkCard: who is here now / members,
+           "Off" while Link is off; Links.dc.html); Watch together keeps Go live (togetherCard; LiveConsole.dc.html;
+           a red LIVE tag while a room is on air) -->
+      <span style="padding: 18px 10px 6px; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: {{c.dim}}"><span style="flex: 1">Link</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{c.faint}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+      <div style="margin-bottom: 2px; padding: 4px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; display: flex; flex-direction: column">
         <a class="nav" href="{{linksHref}}" style="display: flex; align-items: center; gap: 11px; height: 42px; padding: 0 8px; border-radius: 11px; color: {{c.text}}; text-decoration: none; font-size: 14px">
           <span style="width: 28px; height: 28px; border-radius: 8px; background: {{c.tile}}; color: {{c.dim}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.globe}}"></path></svg></span>
-          <span style="flex: 1">Link</span>
-          <span style="font-size: 12px; color: {{c.dim}}; font-family: 'Geist Mono', monospace">2</span>
+          <span style="flex: 1">Link members</span>
+          <span style="font-size: 12px; color: {{c.dim}}; font-family: 'Geist Mono', monospace">2/3</span>
         </a>
-        <span style="height: 1px; margin: 0 10px; background: {{c.line}}"></span>
+      </div>
+      <span style="padding: 18px 10px 6px; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: {{c.dim}}"><span style="flex: 1">{{togetherLabel}}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{c.faint}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+      <div style="margin-bottom: 8px; padding: 4px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; display: flex; flex-direction: column">
         <a class="nav" href="{{liveHref}}" style="display: flex; align-items: center; gap: 11px; height: 42px; padding: 0 8px; border-radius: 11px; color: {{c.text}}; text-decoration: none; font-size: 14px">
           <span style="width: 28px; height: 28px; border-radius: 8px; background: {{c.tile}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14M12 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z"></path></svg></span>
           <span style="flex: 1">{{liveLabel}}</span>
