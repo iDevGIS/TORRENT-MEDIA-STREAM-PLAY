@@ -95,12 +95,12 @@ WEB = [
     ("WebGone", "gone", "phone", "10c The link no longer works · a new address on the PC, or this browser was removed"),
     ("WebOffline", "offline", "phone", "10d The PC isn't online · keeps trying"),
     ("WebLibrary", "library", "phone", "10e Library in a phone browser · the phone app's look: a hero whose slides fill story bars, the role chip, LIVE NOW, rows by kind under headings with their own picture and colour, the floating bar"),
-    ("WebPlayer", "player", "phone", "10f Player in a phone browser · the phone app's player: the picture blurred behind, a Library pill, quality and CC chips, back and forward 10 s, Share (a link to this video, track and second), the route card as a beam of light, episode rows; an album shows mirrored sound bars over its cover"),
+    ("WebPlayer", "player", "phone", "10f Player in a phone browser · the phone app's player: the picture blurred behind, a Library pill, quality and CC chips, back and forward 10 s, Share (a link to this video, track and second), the route card as a beam of light, episode rows; an album shows mirrored sound bars over its cover; on a phone the whole page scrolls under the picture, which stays at the top"),
     ("WebMe", "me", "phone", "10g You · this browser's place: name, theme, Leave"),
     ("WebLibraryPad", "library", "tablet", "10h Library on an iPad · the same page, wider: rows become a grid"),
     ("WebPlayerPad", "player", "tablet", "10i Player on an iPad · episodes beside the picture"),
     ("WebJoinPad", "join", "tablet", "10j An invite on an iPad"),
-    ("WebLive", "live", "phone", "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts; the host and the seats in a row, glass chat; the library shows LIVE NOW while the room is on"),
+    ("WebLive", "live", "phone", "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts (the heart button, or two taps on the picture: a double tap never zooms the page); the host and the seats in a row, glass chat; the library shows LIVE NOW while the room is on"),
     ("WebLivePad", "live", "tablet", "10l The live room on an iPad · the chat beside the picture"),
 ]
 WEB_Y = 3 * ROW_D + 200
@@ -149,7 +149,8 @@ canvas = {
             "• 10a: type a name → Join → library\n"
             "• 10b: type 8 letters or digits → Join with the key → library; fewer shows the wrong-key line\n"
             "• 10e / 10h: Resume or any tile → player · the bar's gear → You (10g) · the bar's Live or LIVE NOW → the room (10k)\n"
-            "• 10f / 10i: play / pause · back → library\n"
+            "• 10f / 10i: play / pause · Library → library · Share copies a link to this video, track and second (#/video/track/seconds)\n"
+            "• 10k / 10l: Library → library · two taps on the picture = a heart\n"
             "• 10g: System / Light / Dark switch the page · Leave → 10c"},
         "rowL": {"x": 0, "y": -250, "text": "LIGHT — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)", "kind": "title1", "maxW": span},
         "rowD": {"x": 0, "y": ROW_D - 250, "text": "DARK — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)", "kind": "title1", "maxW": span},
