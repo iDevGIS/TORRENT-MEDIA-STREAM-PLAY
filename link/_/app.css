@@ -323,6 +323,20 @@ svg { display: block; flex-shrink: 0; }
   .list { padding: 0 12px 20px; }
   .sheet { left: auto; right: 24px; bottom: auto; top: 64px; width: 380px; }
 }
+/* a phone held upright: the whole player scrolls under the picture, which stays at the top. The list used to scroll
+   alone in what was left under the title and the route card: two rows on a small phone */
+@media (max-width: 759px) and (min-height: 501px) {
+  .player { display: block; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+  .player::-webkit-scrollbar { display: none; }
+  .player-main { display: contents; }
+  .stage { position: sticky; top: 0; z-index: 3; margin-top: 0; padding-top: env(safe-area-inset-top); box-sizing: content-box; box-shadow: 0 10px 28px rgba(0,0,0,.28); }
+  .stage-back { top: calc(10px + env(safe-area-inset-top)); }
+  .stage-chips { top: calc(12px + env(safe-area-inset-top)); }
+  .player-list { display: block; }
+  .player-list[hidden] { display: none; }
+  .list { overflow: visible; }
+  .about h1 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
 /* a phone on its side: the picture takes the screen */
 @media (orientation: landscape) and (max-height: 500px) {
   .player { flex-direction: row; }

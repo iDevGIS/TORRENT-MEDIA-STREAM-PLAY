@@ -20,6 +20,9 @@ Link's web page only (nothing to install: the page updates itself).
   arrow; over an album's cover it stays on screen.
 - **The library's groups are easy to tell apart.** Continue watching, Getting ready, Series, Movies and Music each
   have a heading with their own picture and colour, a bigger name, how many, and a line to the edge.
+- **On a phone the whole player scrolls.** The picture stays at the top and the title, the route card and the
+  track or episode list scroll under it; the list used to scroll alone in the little room left at the bottom.
+  A long title takes two lines at most.
 - **The music picture** is new: 72 mirrored bars (bass in the middle) in a cyan-violet-pink sweep with a glow, caps
   that hang and fall, two slow waves behind them, and the cover breathes with the bass.
 - **The route card** shows the line as a beam with light running from the PC to you, a lock on it, rings around

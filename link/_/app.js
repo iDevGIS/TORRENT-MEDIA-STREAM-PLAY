@@ -731,7 +731,10 @@ function drawList() {
       h('small', !list ? '' : row.music ? t('{n} tracks', { n: list.length }) : t('{n} of {m} watched', { n: seen, m: list.length }))),
     h('div.list', list === null ? h('div.empty', t('Reading…')) : rows)));
   const cur = box.querySelector('.ep.on');
-  if (cur) cur.scrollIntoView({ block: 'nearest' });
+  // only where the list scrolls by itself (wide screens): on a phone the whole page scrolls, and following the
+  // track there would pull the page away from what is being read
+  const sc = box.querySelector('.list');
+  if (cur && sc && sc.scrollHeight > sc.clientHeight + 1 && getComputedStyle(sc).overflowY === 'auto') cur.scrollIntoView({ block: 'nearest' });
 }
 
 function playerScreen() {
