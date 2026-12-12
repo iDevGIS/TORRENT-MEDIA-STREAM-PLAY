@@ -23,6 +23,8 @@ Link's web page only (nothing to install: the page updates itself).
 - **On a phone the whole player scrolls.** The picture stays at the top and the title, the route card and the
   track or episode list scroll under it; the list used to scroll alone in the little room left at the bottom.
   A long title takes two lines at most.
+- **Hearts in the live room on a phone.** Tapping the heart fast no longer zooms the page (a phone's browser took
+  two quick taps for a zoom), and two taps on the picture send a heart too, one more for each tap that follows.
 - **The music picture** is new: 72 mirrored bars (bass in the middle) in a cyan-violet-pink sweep with a glow, caps
   that hang and fall, two slow waves behind them, and the cover breathes with the bass.
 - **The route card** shows the line as a beam with light running from the PC to you, a lock on it, rings around

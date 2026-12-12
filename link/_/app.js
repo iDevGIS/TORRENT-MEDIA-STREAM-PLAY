@@ -1020,7 +1020,16 @@ function liveScreen() {
     else if (liveMedia.webkitEnterFullscreen) liveMedia.webkitEnterFullscreen();
   };
   const r = ui.room, v = (ui.videos || []).find((x) => x.id === r.id);
-  const stage = h('div.stage.live-stage', liveMedia, h('div.shade'),
+  // two taps on the picture send a heart, and again for every tap that follows fast (the page's
+  // `touch-action: manipulation` keeps a phone's browser from zooming on them)
+  let tapped = 0;
+  const tap = (e) => {
+    if (e.target.closest('button, input, a')) return;
+    const now = performance.now(), fast = now - tapped < 380;
+    tapped = now;
+    if (fast) deck.cmd('live.heart');
+  };
+  const stage = h('div.stage.live-stage', { onclick: tap }, liveMedia, h('div.shade'),
     h('div.live-sub', { hidden: true }), h('div.live-hearts', { 'aria-hidden': 'true' }),
     h('div.ui',
       h('div.stage-top',

@@ -33,7 +33,8 @@
   color-scheme: light;
 }
 
-* { box-sizing: border-box; }
+/* no zoom on a double tap (hearts are tapped fast); pinch still zooms */
+* { box-sizing: border-box; touch-action: manipulation; }
 html, body { margin: 0; height: 100%; }
 body {
   background: var(--bg); color: var(--text); font: 14px/1.4 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
