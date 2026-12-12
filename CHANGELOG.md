@@ -4,6 +4,14 @@ All notable changes to TORRENT-MEDIA-STREAM-PLAY, the **P2P Stream Play** app (f
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.33.3] - 2026-12-12
+
+### Changed
+- **Link has a new address: `link.idevgis.com/…`** in place of `link.desktop-deck.com/…`. The part after the slash is
+  the same, and the old address keeps working: people who joined there stay members there, and invites already sent
+  still open. A browser that opens the new address for the first time needs an invite, as any new browser does.
+  Phones away from home use the new name too (they learn it from the PC).
+
 ## [1.33.2] - 2026-12-12
 
 ### Added

@@ -138,7 +138,7 @@ canvas = {
         "rowWD": {"x": 0, "y": WEB_Y + ROW_D - 250, "text": "DARK — Link on the web", "kind": "title1", "maxW": web_span},
         "webAssume": {"x": -560, "y": WEB_Y, "w": 460, "size": "m", "fill": "blue", "text":
             "10 Link on the web — assumptions\n\n"
-            "• A web page at link.desktop-deck.com/{host-key}: the PC's address, fixed until the host makes a new one. Viewer only: no Remote tab, no Live room yet\n"
+            "• A web page at link.idevgis.com/{host-key}: the PC's address, fixed until the host makes a new one. Viewer only: no Remote tab, no Live room yet\n"
             "• The address alone lets nobody in. An invite link (…#i=…, once, a day) makes the first browser a Link member: a token kept in that browser. A used link asks for an invite key the host makes on the PC (once, a day, 3 tries)\n"
             "• New address on the PC = this link is dead (10c) and every member needs a new invite\n"
             "• The same sealed tmsp/1 session as the phone app, through the relay; the picture comes straight from the PC (WebRTC, TURN when it must), as H.264 with Auto / 1080 / 720 / 480. No Original (a browser can't play every file)\n"

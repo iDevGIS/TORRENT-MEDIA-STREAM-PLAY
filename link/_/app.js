@@ -1,4 +1,4 @@
-// TMSP Link: the page a Link member opens at link.desktop-deck.com/<the PC's address>. A viewer only: it lists what
+// TMSP Link: the page a Link member opens at link.idevgis.com/<the PC's address>. A viewer only: it lists what
 // is on the PC and plays it; it never runs the PC. Screens as DESIGN/tmsp-deck/project/Web.dc.html (board 10):
 // the door (an invite, an invite key, a dead link, a PC that is away), the library, the player, "you".
 // The connection is core/deck.js; this file only draws. Text from the PC goes in as text (art.js h()), never as HTML.

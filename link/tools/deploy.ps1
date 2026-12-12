@@ -1,4 +1,4 @@
-# Put the page on the server: index.html and _/ go to /opt/tmsp-link/web (Caddy serves it at link.desktop-deck.com,
+# Put the page on the server: index.html and _/ go to /opt/tmsp-link/web (Caddy serves it at link.idevgis.com,
 # see PC-WRAP-LINK server/Caddyfile). Tests, tools and this README stay here.
 #
 #   pwsh link/tools/deploy.ps1 -Server <ssh host>      # or set TMSP_LINK_SSH

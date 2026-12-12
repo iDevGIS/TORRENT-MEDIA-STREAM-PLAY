@@ -1,6 +1,6 @@
 # TMSP Link: the web viewer
 
-The page a **Link member** opens at `https://link.desktop-deck.com/<the PC's address>`: a browser that was invited
+The page a **Link member** opens at `https://link.idevgis.com/<the PC's address>`: a browser that was invited
 to watch the videos on one PC running TORRENT-MEDIA-STREAM-PLAY. It is a viewer only. It lists what is on the PC and
 plays it; it never runs the PC (no pause, no limits, no peers). The PC's side is `app/p2pstream/deck/links.py`, the
 PC's page for it is **Link** in the sidebar, and the design is board 10 (`DESIGN/tmsp-deck/project/Web.dc.html`).

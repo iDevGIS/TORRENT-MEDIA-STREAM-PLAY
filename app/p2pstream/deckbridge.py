@@ -443,7 +443,7 @@ class DeckBridge(QObject):
 
     @Property(str, notify=linksChanged)
     def linkBase(self):
-        """The address without the host-key, as shown: "link.desktop-deck.com/"."""
+        """The address without the host-key, as shown: "link.idevgis.com/"."""
         return links_mod.link_url(relay.relay_host(), "").split("://", 1)[1]
 
     @Property("QVariantList", notify=linksChanged)

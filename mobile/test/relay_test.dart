@@ -23,17 +23,17 @@ void main() {
 
   test('a pairing link carries the way in through the relay', () {
     const base = 'tmsp://pair?v=1&h=192.168.1.20&p=47295&c=123456&n=PC&s=pc-x&m=home-y&k=AAECAwQFBgcICQoLDA0ODw';
-    final p = parsePairUri('$base&r=uveYYyoGzSF8xEj-QA4GFQ&w=link.desktop-deck.com');
-    expect(p.relayUri.toString(), 'wss://link.desktop-deck.com/ws/tmsp/uveYYyoGzSF8xEj-QA4GFQ');
+    final p = parsePairUri('$base&r=uveYYyoGzSF8xEj-QA4GFQ&w=link.idevgis.com');
+    expect(p.relayUri.toString(), 'wss://link.idevgis.com/ws/tmsp/uveYYyoGzSF8xEj-QA4GFQ');
     expect(parsePairUri(base).relayUri, isNull);
-    expect(parsePairUri('$base&r=short&w=link.desktop-deck.com').relayUri, isNull); // a bad room is ignored
+    expect(parsePairUri('$base&r=short&w=link.idevgis.com').relayUri, isNull); // a bad room is ignored
     expect(relayUriOf('uveYYyoGzSF8xEj-QA4GFQ', 'ws://127.0.0.1:8797').toString(), 'ws://127.0.0.1:8797/ws/tmsp/uveYYyoGzSF8xEj-QA4GFQ');
     expect(relayUriOf('uveYYyoGzSF8xEj-QA4GFQ', 'https://evil.example'), isNull);
   });
 
   test("a friend's link has no addresses of the house: it pairs through the relay", () {
     const link = 'tmsp://pair?v=1&p=47295&c=123456&n=PC&s=pc-x&m=home-y&k=AAECAwQFBgcICQoLDA0ODw';
-    final p = parsePairUri('$link&r=uveYYyoGzSF8xEj-QA4GFQ&w=link.desktop-deck.com');
+    final p = parsePairUri('$link&r=uveYYyoGzSF8xEj-QA4GFQ&w=link.idevgis.com');
     expect(p.hosts, isEmpty);
     expect(p.relayUri, isNotNull);
     expect(() => parsePairUri(link), throwsFormatException); // no address and no relay: nowhere to go
@@ -89,7 +89,7 @@ void main() {
 
   group('LAN first, then the relay', () {
     final lan = [Uri.parse('ws://192.168.1.20:47295')];
-    final relay = Uri.parse('wss://link.desktop-deck.com/ws/tmsp/uveYYyoGzSF8xEj-QA4GFQ');
+    final relay = Uri.parse('wss://link.idevgis.com/ws/tmsp/uveYYyoGzSF8xEj-QA4GFQ');
 
     test('home: the LAN answers and the relay is never tried', () async {
       var relayTried = false;

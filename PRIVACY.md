@@ -123,7 +123,8 @@ one-time address. It cannot be reached from other computers.
   watches. With a quality other than Original, the app also makes smaller copies of the part being watched on this
   computer (a temporary folder, deleted when the phone stops) and serves them the same way.
 - **Reach from anywhere** (on by default; the switch is in **Phones › Pair a phone**). While a phone is paired (or the
-  Pair dialog is open), the app keeps one connection to our relay, `link.desktop-deck.com` (shared with Desktop Deck),
+  Pair dialog is open), the app keeps one connection to our relay, `link.idevgis.com` (the same server as Desktop Deck's relay; versions up to 1.33.2 call it
+  `link.desktop-deck.com`),
   so your phones can reach this PC from outside your home. The relay sees your IP address and a secret this PC made
   for it (stored in `phones.json`, encrypted for your Windows account), from which it works out the PC's room. A phone
   outside your home connects to that room and the relay passes the messages between them: everything after the
@@ -156,8 +157,8 @@ one-time address. It cannot be reached from other computers.
 **Link (watching in a browser)** (off until you turn **Link** on; nothing of it runs before that):
 
 - **This PC's address:** turning Link on makes a secret on this PC (stored in `links.json` in the app's data folder,
-  encrypted for your Windows account) and keeps one more connection to our relay, `link.desktop-deck.com`. The relay
-  sees your IP address and that secret, from which it works out the address `link.desktop-deck.com/<22 characters>`.
+  encrypted for your Windows account) and keeps one more connection to our relay, `link.idevgis.com`. The relay
+  sees your IP address and that secret, from which it works out the address `link.idevgis.com/<22 characters>`.
   The address stays the same until you press **New address**; then the old one stops, and every Link member and
   waiting invite is removed. Turning Link off closes the connection.
 - **The page:** a browser that opens the address gets the web page from the same server (static files; it is not told

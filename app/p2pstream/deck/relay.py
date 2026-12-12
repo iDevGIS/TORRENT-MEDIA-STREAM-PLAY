@@ -25,7 +25,8 @@ from . import crypto
 
 log = logging.getLogger("p2pstream.deck")
 
-RELAY_HOST = "link.desktop-deck.com"      # shared with Desktop Deck (เฮีย 2026-12-10); its own paths and key
+RELAY_HOST = "link.idevgis.com"      # Desktop Deck's relay server under our own name (เฮีย 2026-12-12; the first name,
+                                     # link.desktop-deck.com, still answers: older versions and saved phones use it)
 HOST_PATH = "/ws/tmsp-host"
 PHONE_PATH = "/ws/tmsp/"
 RID_LABEL = b"tmsp-rid"

@@ -85,7 +85,7 @@ def test_an_invite_gives_an_id_and_a_key_and_neither_is_the_invite():
     assert links.clean_key("K7QM-3XP") == "" and links.clean_key("K7QM-3XP0") == ""            # 0, 1, I, O: not used
     with pytest.raises(ValueError):
         links.invite_keys(links.KEY, "nope", rid)
-    assert links.link_url("link.desktop-deck.com", rid) == f"https://link.desktop-deck.com/{rid}"
+    assert links.link_url("link.idevgis.com", rid) == f"https://link.idevgis.com/{rid}"
     assert links.link_url("ws://127.0.0.1:8797", rid) == f"http://127.0.0.1:8797/{rid}"
 
 

@@ -1,4 +1,4 @@
-"""Link members: people who watch this PC from a browser, at https://link.desktop-deck.com/<host-key>.
+"""Link members: people who watch this PC from a browser, at https://link.idevgis.com/<host-key>.
 
 Apart from the phones (deck/phones.py): their own file (<data>/deck/links.json), their own address on the relay and
 their own way in. A Link member is **always a Viewer**; nothing here or in a browser can make one a Remote.
