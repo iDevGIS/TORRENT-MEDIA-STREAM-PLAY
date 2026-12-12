@@ -1,5 +1,5 @@
 """P2P Stream Play: watch videos while they download over BitTorrent, then keep sharing them."""
-__version__ = "1.33.4"
+__version__ = "1.33.5"
 
 
 def build_number(version: str = __version__) -> int:

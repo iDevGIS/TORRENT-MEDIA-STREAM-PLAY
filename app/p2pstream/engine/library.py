@@ -174,6 +174,33 @@ def fetch_torrent(url: str, want: lt.info_hash_t | None = None, timeout: float =
     return "ok", ti
 
 
+def _words(get) -> str:
+    """An alert's text. Windows gives its own error messages in the system's language and code page (Thai:
+    cp874), and the bindings read them as UTF-8: `message()` raised UnicodeDecodeError, and one such alert
+    (a tracker that could not be reached) stopped the whole poll, the alerts after it lost."""
+    try:
+        return get() or ""
+    except UnicodeDecodeError:
+        return ""
+    except Exception:
+        return ""
+
+
+def _error_text(ec) -> str:
+    """An error code's message; a system error whose text can't be read is asked from Windows as Unicode."""
+    text = _words(ec.message)
+    if text:
+        return text
+    try:
+        code = ec.value()
+        if os.name == "nt" and ec.category().name() == "system":
+            import ctypes
+            return ctypes.FormatError(code).strip() or f"error {code}"
+        return f"error {code}"
+    except Exception:
+        return "error"
+
+
 def hash_id(atp: lt.add_torrent_params) -> str:
     ih = atp.ti.info_hashes() if atp.ti is not None else atp.info_hashes
     return str(ih.get_best())
@@ -882,7 +909,7 @@ class Library:
                 lid = self._id_of(a.handle)
                 if lid:
                     self.moving.discard(lid)
-                    events.append(("error", lid, a.message()))
+                    events.append(("error", lid, _words(a.message) or _error_text(a.error)))
             elif isinstance(a, lt.url_seed_alert):
                 # its message says little (an HTTP 404 comes as "completed successfully"): check the URL
                 # ourselves for the reason, at most once a minute
@@ -907,14 +934,14 @@ class Library:
                         # tracker waits for its next try: it isn't news, keep the reason it failed for
                         skipped = a.error.value() == ANNOUNCE_SKIPPED and a.error.category().name() == "libtorrent"
                         if not (skipped and e.get("error")):
-                            e.update(error=a.failure_reason() or a.error.message(), err_at=time.monotonic())
+                            e.update(error=_words(a.failure_reason) or _error_text(a.error), err_at=time.monotonic())
                     else:                    # the bindings give the text only inside message()
-                        e["warning"] = a.message().split("warning: ", 1)[-1]
+                        e["warning"] = _words(a.message).split("warning: ", 1)[-1]
             elif isinstance(a, (lt.torrent_error_alert, lt.file_error_alert)):
                 lid = self._id_of(a.handle)
                 if lid:
-                    self.errors[lid] = a.message()
-                    events.append(("error", lid, a.message()))
+                    self.errors[lid] = _words(a.message) or _error_text(a.error)
+                    events.append(("error", lid, self.errors[lid]))
         self._enforce_storage()
         if time.monotonic() - self._last_save > SAVE_EVERY:
             self._last_save = time.monotonic()

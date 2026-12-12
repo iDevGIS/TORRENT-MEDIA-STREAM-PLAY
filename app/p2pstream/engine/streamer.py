@@ -338,10 +338,16 @@ class Streamer:
 
         libtorrent 2.x can report have_piece() while the blocks are still in its store
         buffer, so the file on disk may still hold zeros. Verify before serving.
+
+        A piece at the edge of the file also holds bytes of the file before or after it (a v1 torrent has
+        no padding). When that file is not downloaded, libtorrent keeps those bytes in its .parts file, not
+        in the file: the piece can't be read back whole, and its hash can't be checked here. Then the
+        video's own part is served once the piece has been "have" for a moment, as for v2.
         """
         start = p * self.plen
         end = start + self.ti.piece_size(p)
         buf = bytearray()
+        whole = True                 # every byte of the piece was read from the files
         for off, size, path in self._files:
             a, b = max(start, off), min(end, off + size)
             if a >= b:
@@ -349,19 +355,27 @@ class Streamer:
             if path is None:
                 buf += bytes(b - a)
                 continue
+            chunk = b""
             try:
                 with open(path, "rb") as f:
                     f.seek(a - off)
                     chunk = f.read(b - a)
             except OSError:
-                return None
+                pass
             if len(chunk) < b - a:
-                return None
+                if off == self.base:             # the video itself is not there yet
+                    return None
+                whole = False
+                chunk = bytes(b - a)
             buf += chunk
-        if self.v1:
-            if hashlib.sha1(buf).digest() != bytes(self.ti.hash_for_piece(p)):
+        ok = whole and self.v1 and hashlib.sha1(buf).digest() == bytes(self.ti.hash_for_piece(p))
+        if not ok:
+            # v2 has no SHA-1 per piece. A v1 piece shared with a file that is not downloaded fails its
+            # check for good (that file's bytes are zeros or missing here); one inside the video fails only
+            # until its blocks are written
+            shared = start < self.base or end > self.base + self.size
+            if self.v1 and not shared:
                 return None
-        else:
             seen = self._have_since.setdefault(p, time.monotonic())
             if time.monotonic() - seen < V2_SETTLE:
                 return None

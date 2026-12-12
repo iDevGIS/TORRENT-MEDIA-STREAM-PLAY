@@ -1,3 +1,3 @@
 // Written by app/tools/version.py (one version for the PC app, the phone app and this page).
-export const VERSION = '1.33.4';
-export const BUILD = 13304;
+export const VERSION = '1.33.5';
+export const BUILD = 13305;

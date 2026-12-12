@@ -128,3 +128,23 @@ def test_trackers_of_a_video(tmp_path, teacher, trackers):
     lib.remove(lid, True)
     assert lid not in lib.tracker_log
     lib.shutdown()
+
+
+def test_an_error_in_the_systems_own_language_does_not_stop_the_poll():
+    """Windows words its errors in the system's language and code page (Thai: cp874); the bindings read them
+    as UTF-8 and `message()` raised. One tracker that could not be reached stopped every poll it was in."""
+    from p2pstream.engine.library import _error_text, _words
+
+    def thai():
+        raise UnicodeDecodeError("utf-8", b"\xa4", 0, 1, "invalid start byte")
+
+    class Code:
+        message = staticmethod(thai)
+        def value(self): return 10060
+        def category(self): return type("C", (), {"name": staticmethod(lambda: "system")})()
+
+    assert _words(thai) == "" and _words(lambda: "unregistered torrent") == "unregistered torrent"
+    text = _error_text(Code())
+    assert text and "�" not in text
+    Code.category = lambda self: type("C", (), {"name": staticmethod(lambda: "libtorrent")})()
+    assert _error_text(Code()) == "error 10060"

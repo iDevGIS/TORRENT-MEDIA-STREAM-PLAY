@@ -4,9 +4,15 @@ All notable changes to TORRENT-MEDIA-STREAM-PLAY, the **P2P Stream Play** app (f
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.33.5] - 2026-12-12
 
-Link's web page only (nothing to install: the page updates itself).
+### Fixed
+- **A track or an episode opened out of order plays.** In an older torrent without padding (many albums, some
+  series) a file's first and last pieces also hold the end of the file before it and the start of the one after.
+  When those were not downloaded, the app could not check such a piece and waited for ever: the player opened and
+  nothing played. Seen with an album of three folders opened at a track in the middle.
+- **An error message in Windows' own language no longer stops the app's updates.** A tracker that could not be
+  reached gave a message in Thai that the app failed to read; everything else in that update was dropped.
 
 ### Added
 - **Share what you are watching.** The player has a **Share** button: it copies a link to this video, this track

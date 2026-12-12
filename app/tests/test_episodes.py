@@ -142,3 +142,55 @@ def test_the_episode_you_watch_comes_first(tmp_path):
     lib.stop_stream()
     lib.shutdown()
     seeder.remove_torrent(sh)
+
+
+def test_a_track_plays_when_its_neighbours_are_not_downloaded(tmp_path):
+    """An older (v1) torrent has no padding: a track's first and last pieces also hold the end of the track
+    before it and the start of the one after. libtorrent keeps the bytes of files that are not downloaded in
+    its own .parts file, not in theirs, so reading the whole piece back to check it found nothing there and
+    the track never played (an album in three folders, opened at a track in the middle)."""
+    import threading
+    album = tmp_path / "teacher" / "VA - Songs 1-3"
+    data = {}
+    for a in (1, 2, 3):
+        d = album / f"VA - Songs {a} (2010)"
+        d.mkdir(parents=True)
+        (d / "cover.jpg").write_bytes(os.urandom(300_011))
+        for n in range(1, 5):
+            data[(a, n)] = os.urandom(900_000 + 1013 * (4 * a + n))
+            (d / f"{n:02d}. เพลงที่ {n}.flac").write_bytes(data[(a, n)])
+    t = lt.create_torrent(lt.list_files(str(album)), 256 * 1024, lt.create_torrent.v1_only)
+    lt.set_piece_hashes(t, str(album.parent))
+    ti = lt.torrent_info(t.generate())
+    seeder = make_session(TEACHER_PORT, **OFF)
+    pc = seeder.get_peer_class(lt.session.local_peer_class_id)
+    pc["upload_limit"] = 1024 * 1024          # slow: the plan lands before the other tracks arrive
+    seeder.set_peer_class(lt.session.local_peer_class_id, pc)
+    p = lt.add_torrent_params()
+    p.ti = ti
+    p.save_path = str(album.parent)
+    sh = seeder.add_torrent(p)
+    wait(lambda: sh.status().is_seeding, 60, "seeder ready")
+
+    lib = student_library(tmp_path, limit=0)
+    lesson, _ = lib.add(lt.make_magnet_uri(ti))
+    h = lib.handles[lesson.id]
+    h.connect_peer(("127.0.0.1", TEACHER_PORT))
+    wait(lambda: (lib.poll(), h.status().has_metadata)[1], 30, "metadata")
+    fs = h.torrent_file().layout()
+    tracks = video_files(fs)
+    assert len(tracks) == 12
+    pick = tracks[6]                                   # album 2, track 3: nothing around it is wanted yet
+    assert fs.file_offset(pick) % (256 * 1024) and (fs.file_offset(pick) + fs.file_size(pick)) % (256 * 1024)
+    lib.set_episode(lesson.id, pick)
+    st = lib.start_stream(lesson.id)
+    st.setup()
+    got = bytearray()
+    reader = threading.Thread(target=lambda: [got.extend(c) for c in st.read(0, st.size - 1)], daemon=True)
+    reader.start()
+    wait(lambda: (lib.poll(), not reader.is_alive())[1], 40, "the track read to its end")
+    assert bytes(got) == data[(2, 3)]
+    assert h.file_progress()[tracks[5]] < fs.file_size(tracks[5])      # the track before it was not fetched
+    lib.stop_stream()
+    lib.shutdown()
+    seeder.remove_torrent(sh)
