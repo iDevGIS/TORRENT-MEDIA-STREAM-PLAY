@@ -324,6 +324,10 @@ input:focus{outline:none}
             <button type="button" class="tap glass" onClick="{{goPlayer}}" aria-label="Start over" style="width: 46px; height: 46px; border-radius: 23px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.restart}}"></path></svg></button>
           </sc-if>
         </div>
+        <!-- a Remote sends the PC live on this video (the PC's player opens it and leads the room) -->
+        <sc-if value="{{film.canLive}}" hint-placeholder-val="{{ false }}">
+          <button type="button" class="tap glass" onClick="{{film.liveGo}}" style="margin-top: 8px; width: 100%; height: 40px; border: {{film.liveLine}}; border-radius: 20px; background: {{film.liveBg}}; color: {{film.liveInk}}; opacity: {{film.liveOp}}; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: {{film.liveShadow}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.live}}"></path></svg>{{film.liveLabel}}</button>
+        </sc-if>
 
         <div style="margin-top: 14px; font-size: 13px; line-height: 1.55">{{film.line}}</div>
 
@@ -419,6 +423,15 @@ input:focus{outline:none}
           412 GB of 1 TB · {{limitsLine}}
         </div>
       </div>
+
+      <!-- a Remote adds videos and runs Phones and Link (remote_screen.dart) -->
+      <div style="margin: 10px 14px 0; display: flex; gap: 8px">
+        <button type="button" class="tap glass" onClick="{{goAddVideo}}" style="flex: 1; height: 44px; padding: 0; border-radius: 22px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; justify-content: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{I.plus}}"></path></svg>Add a video</button>
+        <button type="button" class="tap glass" onClick="{{goPeople}}" style="flex: 1; height: 44px; padding: 0; border-radius: 22px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; justify-content: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.phone}}"></path></svg>Phones and Link</button>
+      </div>
+      <sc-if value="{{liveOnAir}}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="tap" onClick="{{endLive}}" style="display: flex; margin: 8px 14px 0; width: calc(100% - 28px); height: 42px; border: 0; border-radius: 21px; background: linear-gradient(135deg,#F3C27A,#EFA07A); color: #1E1B33; font-weight: 700; font-size: 13.5px; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 10px 26px rgba(230,150,110,.2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.live}}"></path></svg>End live</button>
+      </sc-if>
 
       <div style="margin: 14px 16px 6px; display: flex; align-items: baseline; justify-content: space-between">
         <span class="sora" style="font-size: 15px; font-weight: 700">Videos <span style="font-size: 12px; color: {{c.dim}}">· 12</span></span>
@@ -888,7 +901,116 @@ input:focus{outline:none}
           </div>
         </sc-if>
 
-        <div style="margin-top: 14px; padding: 10px 12px; border-radius: 14px; background: {{c.tile}}; display: flex; gap: 8px; font-size: 11px; line-height: 1.45; color: {{c.dim}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px" aria-hidden="true"><path d="{{I.info}}"></path></svg><span>Roles and unpairing are done on the PC: Phones in the app's sidebar.</span></div>
+        <div style="margin-top: 14px; padding: 10px 12px; border-radius: 14px; background: {{c.tile}}; display: flex; gap: 8px; font-size: 11px; line-height: 1.45; color: {{c.dim}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px" aria-hidden="true"><path d="{{I.info}}"></path></svg><span>{{phonesNote}}</span></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= 05e-05g PHONES AND LINK (a Remote; people_screen.dart) ================= -->
+  <sc-if value="{{isPeople}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; padding-top: 50px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column">
+      <div style="padding: 2px 12px 0 6px; display: flex; align-items: center; gap: 4px; flex-shrink: 0">
+        <button type="button" class="tap" onClick="{{goRemote}}" aria-label="Back" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <span style="flex: 1; min-width: 0">
+          <span class="sora" style="display: block; font-size: 19px; font-weight: 700; line-height: 1.15">Phones and Link</span>
+          <span style="display: block; font-size: 11px; color: {{c.dim}}">{{pcName}}</span>
+        </span>
+      </div>
+
+      <!-- the two groups, each with its count: the tiles are the tabs -->
+      <div style="padding: 12px 14px 4px; display: flex; gap: 8px; flex-shrink: 0">
+        <sc-for list="{{pp.tabs}}" as="t" hint-placeholder-count="2">
+          <button type="button" class="tap glass" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="flex: 1; min-width: 0; padding: 11px 12px; box-sizing: border-box; border-radius: 18px; border: {{t.line}}; background: {{t.bg}}; color: {{c.text}}; display: flex; align-items: center; gap: 10px; text-align: left; transition: background .18s, border-color .18s">
+            <span style="width: 36px; height: 36px; border-radius: 12px; background: {{t.tileBg}}; color: {{t.tileInk}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+            <span style="flex: 1; min-width: 0">
+              <span style="display: block; font-size: 14.5px; font-weight: 800; color: {{t.ink}}">{{t.label}}</span>
+              <span style="display: block; font-size: 11.5px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.sub}}</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 8px 14px 40px; box-sizing: border-box">
+
+        <!-- Phones: the main thing to do -->
+        <sc-if value="{{pp.isPhones}}" hint-placeholder-val="{{ true }}">
+          <button type="button" class="tap glass" onClick="{{goPairPhone}}" style="width: 100%; padding: 12px; box-sizing: border-box; border-radius: 22px; border: 1px solid {{pp.actionLine}}; background: {{c.glass}}; color: {{c.text}}; box-shadow: {{c.cardShadow}}; display: flex; align-items: center; gap: 12px; text-align: left">
+            <span style="width: 46px; height: 46px; border-radius: 15px; background: {{grad}}; color: #1E1B33; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.qr}}"></path></svg></span>
+            <span style="flex: 1; min-width: 0">
+              <span style="display: block; font-size: 15px; font-weight: 800">Pair another phone</span>
+              <span style="display: block; font-size: 12px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">A QR to scan, a code, or a link to send</span>
+            </span>
+            <span style="color: {{c.dim}}; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.chevR}}"></path></svg></span>
+          </button>
+        </sc-if>
+
+        <!-- Link is off -->
+        <sc-if value="{{pp.linkOff}}" hint-placeholder-val="{{ false }}">
+          <div class="glass" style="padding: 22px 18px 18px; border-radius: 22px; background: {{c.glass}}; border: 1px solid {{c.line}}; box-shadow: {{c.cardShadow}}; text-align: center">
+            <span style="width: 52px; height: 52px; margin: 0 auto; border-radius: 16px; background: {{c.tile}}; color: {{c.dim}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.globe}}"></path></svg></span>
+            <div class="sora" style="margin-top: 12px; font-size: 17px; font-weight: 700">Link is off</div>
+            <div style="margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: {{c.dim}}">Link lets people you invite watch this PC in a browser, with nothing to install.</div>
+            <button type="button" class="tap" onClick="{{pp.linkTurnOn}}" style="margin-top: 16px; width: 100%; height: 46px; border: 0; border-radius: 23px; background: {{grad}}; color: #1E1B33; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 10px 26px rgba(124,110,230,.2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.globe}}"></path></svg>Turn Link on</button>
+          </div>
+        </sc-if>
+
+        <!-- Link is on: the address and the two ways to let someone in, as one card -->
+        <sc-if value="{{pp.linkCard}}" hint-placeholder-val="{{ false }}">
+          <div class="glass" style="padding: 14px; border-radius: 22px; background: {{c.glass}}; border: 1px solid {{c.line}}; box-shadow: {{c.cardShadow}}">
+            <div style="display: flex; align-items: center">
+              <span style="flex: 1; font-size: 12px; font-weight: 800; color: {{c.dim}}">This PC's address</span>
+              <span style="height: 24px; padding: 0 9px; border-radius: 12px; background: {{c.tile}}; font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px"><span style="width: 5px; height: 5px; border-radius: 3px; background: #9BE3BE; display: inline-block"></span>Online</span>
+            </div>
+            <button type="button" class="tap" onClick="{{pp.shareAddress}}" aria-label="Share the address" style="margin-top: 8px; width: 100%; padding: 10px 12px 10px 12px; box-sizing: border-box; border: 0; border-radius: 14px; background: {{c.tile}}; color: {{c.text}}; display: flex; align-items: center; gap: 8px; text-align: left">
+              <span style="flex: 1; min-width: 0; font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pp.address}}</span>
+              <span style="color: {{c.accentInk}}; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.send}}"></path></svg></span>
+            </button>
+            <div style="margin-top: 6px; font-size: 11.5px; line-height: 1.4; color: {{c.dim}}">The address alone lets nobody in: each person needs an invite.</div>
+            <span style="display: block; height: 1px; margin: 14px 0; background: {{c.line}}"></span>
+            <div style="font-size: 14.5px; font-weight: 800">Invite someone</div>
+            <div style="margin-top: 2px; font-size: 11.5px; color: {{c.dim}}">Works once, for one browser, for a day.</div>
+            <div style="margin-top: 10px; display: flex; gap: 8px">
+              <button type="button" class="tap" onClick="{{pp.inviteLink}}" style="flex: 1; height: 44px; padding: 0; border: 0; border-radius: 22px; background: {{grad}}; color: #1E1B33; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 10px 26px rgba(124,110,230,.2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.link}}"></path></svg>Invite link</button>
+              <button type="button" class="tap" onClick="{{pp.inviteKey}}" style="flex: 1; height: 44px; padding: 0; border-radius: 22px; border: 1px solid {{c.line}}; background: {{c.tile}}; color: {{c.text}}; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; justify-content: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.keys}}"></path></svg>Invite key</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- named groups: the lines of one share a card, with a hairline between them -->
+        <sc-for list="{{pp.groups}}" as="g" hint-placeholder-count="2">
+          <div style="padding: 20px 6px 8px; display: flex; align-items: flex-end; gap: 6px">
+            <span style="font-size: 11px; font-weight: 800; letter-spacing: .8px; color: {{c.dim}}">{{g.title}}</span>
+            <span style="flex: 1; min-width: 0; font-size: 11px; color: {{c.dim}}; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{g.note}}</span>
+          </div>
+          <div class="glass" style="border-radius: 20px; background: {{c.glass}}; border: 1px solid {{c.line}}; overflow: hidden">
+            <sc-for list="{{g.lines}}" as="l" hint-placeholder-count="2">
+              <div style="position: relative; display: flex; align-items: center; padding-right: 12px">
+                <span style="position: absolute; left: 64px; right: 0; top: 0; height: 1px; background: {{l.sep}}; display: block"></span>
+                <button type="button" class="tap" onClick="{{l.tap}}" style="flex: 1; min-width: 0; padding: 10px 0 10px 12px; border: 0; background: transparent; color: {{c.text}}; display: flex; align-items: center; gap: 10px; text-align: left; cursor: {{l.cursor}}">
+                  <span style="position: relative; width: 42px; height: 42px; flex-shrink: 0; display: block">
+                    <span style="width: 40px; height: 40px; border-radius: 13px; background: {{l.tileBg}}; color: {{l.tileInk}}; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{l.icon}}"></path></svg></span>
+                    <sc-if value="{{l.hasDot}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; box-sizing: border-box; border-radius: 6px; background: {{l.dot}}; border: 2px solid {{c.cardSolid}}; display: block"></span></sc-if>
+                  </span>
+                  <span style="flex: 1; min-width: 0">
+                    <span style="display: block; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.title}}</span>
+                    <span style="display: block; font-size: 11.5px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.sub}}</span>
+                  </span>
+                  <sc-if value="{{l.hasPill}}" hint-placeholder-val="{{ false }}"><span style="height: 24px; padding: 0 9px; border-radius: 12px; background: {{c.tile}}; color: {{l.pillInk}}; font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; flex-shrink: 0">{{l.pill}}</span></sc-if>
+                  <sc-if value="{{l.chev}}" hint-placeholder-val="{{ true }}"><span style="color: {{c.dim}}; display: flex; flex-shrink: 0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.chevR}}"></path></svg></span></sc-if>
+                </button>
+                <sc-if value="{{l.hasClose}}" hint-placeholder-val="{{ false }}"><button type="button" class="tap glass" onClick="{{l.close}}" aria-label="Cancel this invite" style="margin-left: 8px; width: 32px; height: 32px; padding: 0; border-radius: 16px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.close}}"></path></svg></button></sc-if>
+                <sc-if value="{{l.hasToggle}}" hint-placeholder-val="{{ false }}"><button type="button" class="tap" onClick="{{l.toggle}}" role="switch" aria-checked="true" aria-label="Link" style="margin-left: 8px; position: relative; width: 40px; height: 24px; padding: 0; border: 0; border-radius: 12px; background: linear-gradient(135deg,#7FD6A8,#6CCFC0); flex-shrink: 0; display: block"><span style="position: absolute; top: 3px; left: 19px; width: 18px; height: 18px; border-radius: 9px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); display: block"></span></button></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+
+        <sc-if value="{{pp.noMembers}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 18px; text-align: center; font-size: 12px; line-height: 1.45; color: {{c.dim}}">Nobody has joined yet. Send an invite to let someone watch in a browser.</div>
+        </sc-if>
+        <sc-if value="{{pp.isPhones}}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top: 12px; text-align: center; font-size: 11.5px; color: {{c.dim}}">Tap a phone to block or unpair it. Roles are set on the PC.</div>
+        </sc-if>
       </div>
     </div>
   </sc-if>
@@ -1059,6 +1181,82 @@ input:focus{outline:none}
         </div>
         <button type="button" class="tap" onClick="{{forgetPc}}" style="margin-top: 10px; width: 100%; height: 42px; border: 0; border-radius: 21px; background: transparent; color: {{c.dim}}; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.unlink}}"></path></svg>Forget {{pcName}}</button>
       </sc-if>
+
+      <!-- 05d Add a video: a Remote's sheet (remote_screen.dart showAddVideo) -->
+      <sc-if value="{{isAddVideo}}" hint-placeholder-val="{{ false }}">
+        <div class="sora" style="font-size: 22px; font-weight: 700">Add a video</div>
+        <div style="margin-top: 2px; font-size: 12.5px; color: {{c.dim}}">To {{pcName}}'s library · it downloads there</div>
+        <div style="margin: 16px 0 6px; font-size: 12.5px; font-weight: 800; color: {{c.dim}}">Magnet link</div>
+        <div style="display: flex; gap: 8px; align-items: center">
+          <label class="glass" style="flex: 1; min-width: 0; height: 44px; padding: 0 14px; box-sizing: border-box; border-radius: 16px; background: {{c.glass}}; border: 1px solid {{c.line}}; display: flex; align-items: center">
+            <input type="text" placeholder="magnet:?xt=…" aria-label="Magnet link" value="{{add.link}}" onChange="{{add.onLink}}" autocomplete="off" spellcheck="false" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: {{c.text}}; font: inherit; font-size: 14px; font-weight: 600; text-overflow: ellipsis">
+          </label>
+          <button type="button" class="tap" onClick="{{add.paste}}" style="height: 44px; padding: 0 17px; border-radius: 22px; border: 1px solid {{c.line}}; background: {{c.tile}}; color: {{c.text}}; font-weight: 700; font-size: 13px">Paste</button>
+        </div>
+        <button type="button" class="tap" onClick="{{add.send}}" aria-disabled="{{add.off}}" style="margin-top: 10px; width: 100%; height: 46px; border: 0; border-radius: 23px; background: {{grad}}; color: #1E1B33; opacity: {{add.op}}; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: {{add.shadow}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.link}}"></path></svg>Add this link</button>
+        <div style="margin: 16px 0 6px; font-size: 12.5px; font-weight: 800; color: {{c.dim}}">Or a .torrent file on this phone</div>
+        <button type="button" class="tap glass" onClick="{{add.pick}}" style="width: 100%; height: 46px; border-radius: 23px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.plus}}"></path></svg>Choose a .torrent file</button>
+        <div style="margin-top: 10px; font-size: 11.5px; color: {{c.dim}}">Only add what you own or may share.</div>
+      </sc-if>
+
+      <!-- 05h Pair another phone: the QR it scans, the code, the link for a friend; yes or no when it asks (showPairPhone) -->
+      <sc-if value="{{isPairPhone}}" hint-placeholder-val="{{ false }}">
+        <div class="sora" style="font-size: 22px; font-weight: 700">Pair another phone</div>
+        <div style="margin-top: 2px; font-size: 12.5px; color: {{c.dim}}">With {{pcName}} · it joins as a Viewer</div>
+        <sc-if value="{{pair.showing}}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{pair.asks}}" aria-label="The code to scan" style="display: block; margin: 16px auto 0; padding: 0; border: 0; background: transparent; cursor: pointer"><span style="display: block; width: 220px; height: 220px; margin: 0 auto; padding: 13px; box-sizing: border-box; border-radius: 18px; background: #fff"><svg viewBox="0 0 29 29" width="100%" height="100%" shape-rendering="crispEdges" aria-hidden="true" style="display: block"><path fill="#10131A" d="{{qrPair}}"></path></svg></span></button>
+          <div style="margin-top: 12px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 26px; font-weight: 700; line-height: 1.2">{{pair.code}}</div>
+          <div style="text-align: center; font-size: 11.5px; color: {{c.dim}}">Scan it in TMSP Deck, or type the code at home · 5 min left</div>
+          <div style="margin-top: 14px"><button type="button" class="tap" onClick="{{pair.share}}" style="width: 100%; height: 46px; border: 0; border-radius: 23px; background: {{grad}}; color: #1E1B33; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 10px 26px rgba(124,110,230,.2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.send}}"></path></svg>Share the pairing link</button></div>
+          <div style="margin-top: 8px; display: flex; gap: 8px"><button type="button" class="tap glass" onClick="{{pair.shareQr}}" style="flex: 1; height: 42px; padding: 0; border-radius: 21px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.qr}}"></path></svg>Share the QR</button><button type="button" class="tap" onClick="{{pair.copy}}" style="flex: 1; height: 42px; padding: 0; border-radius: 21px; border: 1px solid {{c.line}}; background: {{c.tile}}; color: {{c.text}}; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 7px">Copy the link</button></div>
+          <div style="margin-top: 10px; font-size: 11.5px; line-height: 1.45; color: {{c.dim}}">From outside the home the phone asks first, and you say yes here. The code works once.</div>
+        </sc-if>
+        <sc-if value="{{pair.asking}}" hint-placeholder-val="{{ false }}">
+          <div class="glass" style="margin-top: 16px; padding: 14px; border-radius: 20px; background: {{c.glass}}; border: 1px solid {{c.line}}; animation: tmfade .25s">
+            <div style="font-size: 15px; font-weight: 800">Nok's iPhone wants to pair</div>
+            <div style="font-size: 12px; color: {{c.dim}}">iPhone 14 · iOS 18.1</div>
+            <div style="margin-top: 12px; font-size: 12px; font-weight: 700; color: {{c.dim}}">It must show these same words:</div>
+            <div class="sora" style="margin-top: 4px; font-size: 20px; font-weight: 700; color: {{c.accentInk}}">amber · bridge · cello</div>
+          </div>
+          <div style="margin-top: 12px; display: flex; gap: 8px">
+            <button type="button" class="tap" onClick="{{pair.refuse}}" style="flex: 1; height: 46px; padding: 0; border-radius: 23px; border: 1px solid {{c.line}}; background: {{c.tile}}; color: {{c.text}}; font-weight: 700; font-size: 14px">Refuse</button>
+            <button type="button" class="tap" onClick="{{pair.allow}}" style="flex: 1; height: 46px; padding: 0; border: 0; border-radius: 23px; background: linear-gradient(135deg,#7FD6A8,#6CCFC0); color: #1E1B33; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 10px 26px rgba(110,200,170,.22)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.check}}"></path></svg>Allow</button>
+          </div>
+          <div style="margin-top: 10px; font-size: 11.5px; line-height: 1.45; color: {{c.dim}}">Ask the person to read the words to you. If they differ, refuse.</div>
+        </sc-if>
+      </sc-if>
+
+      <!-- 05i An invite (a new one, or a waiting one again): the link with its QR, or the key, to share (showInvite) -->
+      <sc-if value="{{isInvite}}" hint-placeholder-val="{{ false }}">
+        <div class="sora" style="font-size: 22px; font-weight: 700">{{inv.title}}</div>
+        <div style="margin-top: 2px; font-size: 12.5px; color: {{c.dim}}">One browser, once · {{inv.left}}</div>
+        <sc-if value="{{inv.isLink}}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top: 16px"><span style="display: block; width: 220px; height: 220px; margin: 0 auto; padding: 13px; box-sizing: border-box; border-radius: 18px; background: #fff"><svg viewBox="0 0 29 29" width="100%" height="100%" shape-rendering="crispEdges" aria-hidden="true" style="display: block"><path fill="#10131A" d="{{qrInvite}}"></path></svg></span></div>
+          <div style="margin-top: 10px; text-align: center; font-size: 12px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pp.address}}</div>
+        </sc-if>
+        <sc-if value="{{inv.isKey}}" hint-placeholder-val="{{ false }}">
+          <div class="glass" style="margin-top: 16px; padding: 18px 0; border-radius: 18px; background: {{c.glass}}; border: 1px solid {{c.line}}; text-align: center; font-family: 'Geist Mono', monospace; font-size: 28px; font-weight: 700; line-height: 1.2">{{inv.key}}</div>
+        </sc-if>
+        <div style="margin-top: 14px"><button type="button" class="tap" onClick="{{inv.share}}" style="width: 100%; height: 46px; border: 0; border-radius: 23px; background: {{grad}}; color: #1E1B33; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 10px 26px rgba(124,110,230,.2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.send}}"></path></svg>{{inv.shareLabel}}</button></div>
+        <div style="margin-top: 8px; display: flex; gap: 8px"><sc-if value="{{inv.isLink}}" hint-placeholder-val="{{ true }}"><button type="button" class="tap glass" onClick="{{inv.shareQr}}" style="flex: 1; height: 42px; padding: 0; border-radius: 21px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.qr}}"></path></svg>Share the QR</button></sc-if><button type="button" class="tap" onClick="{{inv.copy}}" style="flex: 1; height: 42px; padding: 0; border-radius: 21px; border: 1px solid {{c.line}}; background: {{c.tile}}; color: {{c.text}}; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 7px">Copy</button></div>
+        <div style="margin-top: 10px; font-size: 11.5px; line-height: 1.45; color: {{c.dim}}">{{inv.note}}</div>
+      </sc-if>
+
+      <!-- a phone or a Link member, tapped: block, unpair / remove (people_screen.dart _phoneSheet, _memberSheet) -->
+      <sc-if value="{{isWho}}" hint-placeholder-val="{{ false }}">
+        <div class="sora" style="font-size: 20px; font-weight: 700">{{who.name}}</div>
+        <div style="font-size: 12.5px; color: {{c.dim}}">{{who.sub}}</div>
+        <sc-if value="{{who.blockRow}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 16px; font-size: 12.5px; font-weight: 800; color: {{c.dim}}">Block: it stays paired but is turned away</div>
+          <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{who.blocks}}" as="b" hint-placeholder-count="4"><button type="button" class="tap" onClick="{{b.go}}" style="height: 40px; padding: 0 15px; border-radius: 20px; border: 1px solid {{c.line}}; background: {{c.tile}}; color: {{c.text}}; font-weight: 700; font-size: 13px">{{b.label}}</button></sc-for>
+          </div>
+        </sc-if>
+        <sc-for list="{{who.acts}}" as="a" hint-placeholder-count="2">
+          <button type="button" class="tap" onClick="{{a.go}}" style="margin-top: {{a.mt}}px; width: 100%; height: 46px; border: {{a.line}}; border-radius: 23px; background: {{a.bg}}; color: {{a.ink}}; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: {{a.shadow}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"></path></svg>{{a.label}}</button>
+        </sc-for>
+        <div style="margin-top: 8px; font-size: 11.5px; line-height: 1.45; color: {{c.dim}}">{{who.note}}</div>
+      </sc-if>
     </div>
   </sc-if>
 
@@ -1072,7 +1270,7 @@ input:focus{outline:none}
   <span style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: {{homeBar}}; z-index: 80; display: block"></span>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"dark"},"screen":{"editor":"enum","options":["pair","library","paused","player","quality","tracks","substyle","episodes","remote","peers","limits","pcs","all","details","live","stage","settings","lang","about","phones","banners"],"default":"library"},"role":{"editor":"enum","options":["viewer","remote"],"default":"viewer"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"dark"},"screen":{"editor":"enum","options":["pair","library","paused","player","quality","tracks","substyle","episodes","remote","peers","limits","addvideo","people","link","linkoff","pairphone","invite","pcs","all","details","live","stage","settings","lang","about","phones","banners"],"default":"library"},"role":{"editor":"enum","options":["viewer","remote"],"default":"viewer"},"$preview":{"width":390,"height":844}}'>
 const LOGO_SRC = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MUEzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwRiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjJEM0VFIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNDcyQjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDNEI1RkQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QjVDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJodWIiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQTc4QkZBIiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBNzhCRkEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0E1RjNGQyIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzIyRDNFRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4OTFCMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMjUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMC40OCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjEiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2wiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2IiIHgxPSIwIiB5MT0iMCIgeDI9IjAuMyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0Y1RjNGRiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDNEI1RkQiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JpbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC4yIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC40NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnc2giIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2NvcmUiIGN4PSIwLjQiIGN5PSIwLjUiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNndykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDgiIHN0cm9rZS13aWR0aD0iNC41Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3JpbmcpIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAwIDIwMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDMyIDMyKSIvPjxjaXJjbGUgY3g9IjMyLjUzIiBjeT0iMzIiIHI9IjE3LjY1IiBmaWxsPSJ1cmwoI2h1YikiLz48cGF0aCBkPSJNMjcuNDAgMjQuMjBMNDMuNDAgMzMuODBMMjcuNDAgNDMuNDBaIiBmaWxsPSIjMDIwNjE3IiBmaWxsLW9wYWNpdHk9Ii41IiBzdHJva2U9IiMwMjA2MTciIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnY29yZSkiIHN0cm9rZT0idXJsKCNnY29yZSkiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnYikiIHN0cm9rZT0idXJsKCNnYikiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIzLjU1TDI4LjE2IDIyLjk4TDM4LjcyIDI5LjMxTDI3LjIwIDMyLjAwWiIgZmlsbD0idXJsKCNnc2gpIiBzdHJva2U9InVybCgjZ3NoKSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjcuMjAgMjIuNDBMNDMuMjAgMzIuMDBMMjcuMjAgNDEuNjBaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ3JpbSkiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSIyMi40MCIgcj0iNC4zMCIgZmlsbD0iI0E3OEJGQSIgZmlsbC1vcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSIyNy4yMCIgY3k9IjIyLjQwIiByPSIzLjQwIiBmaWxsPSJ1cmwoI25kKSIvPjxjaXJjbGUgY3g9IjI2LjE4IiBjeT0iMjEuMjEiIHI9IjEuMDkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0My4yMCIgY3k9IjMyLjAwIiByPSI0LjMwIiBmaWxsPSIjQTc4QkZBIiBmaWxsLW9wYWNpdHk9Ii4yNSIvPjxjaXJjbGUgY3g9IjQzLjIwIiBjeT0iMzIuMDAiIHI9IjMuNDAiIGZpbGw9InVybCgjbmQpIi8+PGNpcmNsZSBjeD0iNDIuMTgiIGN5PSIzMC44MSIgcj0iMS4wOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI3LjIwIiBjeT0iNDEuNjAiIHI9IjQuMzAiIGZpbGw9IiNBNzhCRkEiIGZpbGwtb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSI0MS42MCIgcj0iMy40MCIgZmlsbD0idXJsKCNuZCkiLz48Y2lyY2xlIGN4PSIyNi4xOCIgY3k9IjQwLjQxIiByPSIxLjA5IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZ2wpIi8+PHJlY3QgeD0iLjc1IiB5PSIuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+';
 const GRAD = 'linear-gradient(135deg, #9B8CF2 0%, #8AA6F2 52%, #8FD6E3 100%)';
 // Subtitle style (sub_style.dart = the PC's subtitles.py): presets, the look as the phone draws it (SubtitleOverlay)
@@ -1156,7 +1354,15 @@ const I = {
   restart: 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4h4',
   tablet: 'M5 2.5h14a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 20V4A1.5 1.5 0 0 1 5 2.5zM10.5 18.5h3',
   audio: 'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11',
-  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  plus: 'M12 5v14M5 12h14',
+  iphone: 'M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM10.6 5.3h2.8',
+  android: 'M7.5 2.5h9a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM12 5.4h.01M10 18.6h4',
+  laptop: 'M5 6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5V15H5zM2.5 18.5h19',
+  chevR: 'M9 6l6 6-6 6',
+  block: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM5.6 5.6l12.8 12.8',
+  qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z',
+  keys: 'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10'
 };
 const T = {
   dark: { bg: '#0E0F17', text: '#EEEEF6', dim: 'rgba(245,246,250,.64)', glass: 'rgba(255,255,255,.06)', card: 'rgba(16,18,28,.9)', cardSolid: '#10121C',
@@ -1202,19 +1408,21 @@ Object.assign(ART, {
   camin: tint('bbb', { s1: '#F2C9A0', s2: '#F7E4C2', sun: '#FFF4DE', bf: '#C99A6B', ff: '#8C6440' }),
   wing: tint('spring', { s1: '#CFE3FF', s2: '#9BB8F0', sun: '#FFF3C4', bf: '#7E9BD6', ff: '#3E5A99', cx: 140 })
 });
-function qr() {
+function qr(seed = 7, hole = true) {
   let d = '';
   const box = (x, y) => { d += `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`; };
   box(0, 0); box(22, 0); box(0, 22);
-  let s = 7;
+  let s = seed;
   for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) {
-    if ((x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20) || (x > 10 && x < 18 && y > 10 && y < 18)) continue;
+    if ((x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20) || (hole && x > 10 && x < 18 && y > 10 && y < 18)) continue;
     s = (s * 1103515245 + 12345) & 0x7fffffff;
     if ((s >> 16) % 100 < 46) d += `M${x} ${y}h1v1h-1z`;
   }
   return d;
 }
 const QR = qr();
+// the codes a Remote shows (people_screen.dart QrBox): plain, no logo in the middle
+const QR_PAIR = qr(23, false), QR_INVITE = qr(41, false);
 // the swarm around your PC (centre 195,118): [x, y, r, kind] g = sending to you, s = you send, i = idle
 const SWARM = [[60, 40, 6, 'g'], [110, 190, 5, 'g'], [330, 52, 7, 'g'], [300, 196, 5, 's'], [40, 150, 4, 's'], [250, 24, 4, 'i'], [350, 150, 5, 'i'], [150, 30, 3, 'i'], [80, 100, 3, 'i'], [365, 100, 3, 'g']];
 const circ = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
@@ -1232,7 +1440,7 @@ class Component extends DCLogic {
     const c = T[theme];
     const dark = theme === 'dark';
     const scr = s.screen || p.screen || 'library';
-    const role = (['remote', 'peers', 'limits'].includes(p.screen) ? 'remote' : p.role) || 'viewer';
+    const role = (['remote', 'peers', 'limits', 'addvideo', 'people', 'link', 'linkoff', 'pairphone', 'invite'].includes(p.screen) ? 'remote' : p.role) || 'viewer';
     const remote = role === 'remote';
     const go = (screen, extra) => () => this.setState({ screen, toast: '', back: '', ...(extra || {}) });
     const pcNow = s.pc || 'Living-room PC';
@@ -1253,7 +1461,7 @@ class Component extends DCLogic {
       { i: 'M', name: 'Mai', text: 'wait, rewind that part?', tone: '#7CCFA2' },
       { i: 'A', name: 'Alex', text: 'joined from the office wifi', tone: '#E8BE72' }
     ];
-    const base = { tracks: 'player', substyle: 'player', all: 'library', details: 'library', phones: 'settings', paused: 'library', quality: 'player', episodes: 'player', limits: 'remote', pcs: 'library', lang: 'settings', about: 'settings' }[scr] || scr;
+    const base = { tracks: 'player', substyle: 'player', all: 'library', details: 'library', phones: 'settings', paused: 'library', quality: 'player', episodes: 'player', limits: 'remote', addvideo: 'remote', link: 'people', linkoff: 'people', pairphone: 'people', invite: 'people', who: 'people', pcs: 'library', lang: 'settings', about: 'settings' }[scr] || scr;
 
     const filt = s.filter || 'all';
     const kinds = {
@@ -1324,8 +1532,7 @@ class Component extends DCLogic {
       ['bbb', 'Big Buck Bunny', 18, '0 peers', '—'],
       ['tos', 'Tears of Steel', 100, '18 peers · sharing', '↑1.2M'],
       ['sprite', 'Sprite Fright', 8, '11 peers · 2 seeds', '↓890K'],
-      ['cosmos', 'Cosmos Laundromat', 100, '6 peers · sharing', '↑210K'],
-      ['agent', 'Agent 327', 100, '4 peers · sharing', '↑96K']
+      ['cosmos', 'Cosmos Laundromat', 100, '6 peers · sharing', '↑210K']
     ];
     const remoteRows = REM.map(([id, title, pct, peers, rates]) => {
       const off = !!paused[id];
@@ -1516,6 +1723,7 @@ class Component extends DCLogic {
     };
     const GENRE = { tos: 'Sci-fi', sintel: 'Fantasy', bbb: 'Comedy', cosmos: 'Drama', spring: 'Fantasy', agent: 'Action comedy', sprite: 'Horror comedy', coffee: 'Comedy', ed: 'Surreal', charge: 'Action', camin: 'Comedy · series', wing: 'Comedy' };
     const fid = s.film || 'tos';
+    const liveOn = s.liveOn || '';   // the video a Remote sent the PC live on
     const fRow = ALL.find(r => r[0] === fid) || ALL[0];
     const [, fTitle, fKind, , fPct] = fRow;
     const [fYear, fMin, fGb] = MORE[fid];
@@ -1537,6 +1745,13 @@ class Component extends DCLogic {
       pieces: fPct >= 100 ? [{ l: 0, w: 100 }] : [{ l: 0, w: fPct }, { l: fPct + 6, w: 3 }, { l: 97, w: 3 }],
       stats: [{ k: 'Size', v: fGb.toFixed(1) + ' GB' }, { k: 'Peers', v: fOff ? '0' : fKind === 'loading' ? '24' : '18' }, { k: fKind === 'loading' && !fOff ? '↓ now' : '↑ now', v: fOff ? '—' : fKind === 'loading' ? '3.1 MB/s' : '1.2 MB/s' }],
       canControl: remote, readOnly: !remote,
+      // a Remote sends the PC live on this video; End live while the room is on it; dimmed while the room is on another
+      canLive: remote, liveLabel: liveOn === fid ? 'End live' : 'Go live on the PC',
+      liveBg: liveOn === fid ? 'linear-gradient(135deg,#F3C27A,#EFA07A)' : c.glass, liveInk: liveOn === fid ? '#1E1B33' : c.text,
+      liveLine: liveOn === fid ? '0' : '1px solid ' + c.line, liveShadow: liveOn === fid ? '0 10px 26px rgba(230,150,110,.2)' : 'none',
+      liveOp: liveOn && liveOn !== fid ? 0.5 : 1,
+      liveGo: liveOn === fid ? () => this.setState({ liveOn: '', toast: 'The live room has ended' })
+        : liveOn ? () => {} : () => this.setState({ liveOn: fid, toast: 'The PC is going live. Join from the Live tab.' }),
       btnLabel: fOff ? 'Start on the PC' : 'Stop on the PC', btnIcon: fOff ? I.play : I.pause,
       btnBg: fOff ? 'linear-gradient(135deg,#F3C27A,#EFA07A)' : c.tile, btnInk: fOff ? '#1E1B33' : c.text, btnLine: fOff ? '0' : '1px solid ' + c.line,
       toggle: () => this.setState({ paused: { ...paused, [fid]: !fOff } }),
@@ -1589,6 +1804,103 @@ class Component extends DCLogic {
       hidden: !remote, hiddenText: (DEV.length - 1) + ' other phones · ' + (nOn - 1) + ' online'
     };
 
+    // Phones and Link (people_screen.dart): a Remote runs the PC's Phones and Link pages. Roles stay the PC's.
+    const ptab = s.ptab || (['link', 'linkoff', 'invite'].includes(p.screen) ? 'link' : 'phones');
+    const linkOn = s.linkOn !== undefined ? s.linkOn : p.screen !== 'linkoff';
+    const goP = (screen, extra) => go(screen, { ptab, ...(extra || {}) });
+    const sayP = (toast, extra) => () => this.setState({ screen: 'people', ptab, toast, ...(extra || {}) });
+    const blockedNow = s.blocked || { office: true };
+    const goneNow = s.gone || {};
+    const APPLE = 'linear-gradient(135deg,#B8ACF5,#A9DCE8)', DROID = 'linear-gradient(135deg,#9BE3BE,#6CCFC0)';
+    const PPL = [
+      { id: 'me', name: 'This iPhone', ios: true, role: 'remote', on: true, you: true, model: 'iPhone 15 Pro', os: 'iOS 18.2' },
+      { id: 'ipad', name: 'Living-room iPad', ios: true, role: 'remote', on: true, model: 'iPad Air (M2)', os: 'iPadOS 18.1' },
+      { id: 'pixel', name: "Mai's Pixel", role: 'viewer', on: true, watching: true, model: 'Pixel 8', os: 'Android 15' },
+      ...(s.nok ? [{ id: 'nok', name: "Nok's iPhone", ios: true, role: 'viewer', on: true, model: 'iPhone 14', os: 'iOS 18.1' }] : []),
+      { id: 'galaxy', name: "Ken's Galaxy", role: 'viewer', seen: '2 h ago', model: 'Galaxy S24', os: 'Android 14' },
+      { id: 'office', name: 'Office iPhone', ios: true, role: 'viewer', seen: 'Yesterday', model: 'iPhone 13', os: 'iOS 17.6' }
+    ].filter((x) => !goneNow[x.id]);
+    const MEM = [
+      { id: 'ploy', name: 'Ploy', on: true, watching: true, joined: '2 Dec' },
+      { id: 'alex', name: 'Alex', seen: '3 h ago', joined: 'Yesterday' }
+    ].filter((x) => !goneNow[x.id]);
+    const invites = s.invites || [{ id: 'k1', kind: 'key', key: 'K7M2-QX4P', left: '21 h left' }];
+    const stateOf = (x) => [blockedNow[x.id] ? 'Turned away' : x.on ? 'Online now' : 'Seen ' + x.seen].concat(x.watching && !blockedNow[x.id] ? ['watching'] : []).join(' · ');
+    const lineOf = (o, i) => ({ icon: o.icon, tileBg: o.tile || c.tile, tileInk: o.tile ? '#1E1B33' : c.text, hasDot: !!o.dot, dot: o.dot || 'transparent',
+      title: o.title, sub: o.sub, hasPill: !!o.pill, pill: o.pill || '', pillInk: o.pillInk || c.dim,
+      hasClose: !!o.close, close: o.close || (() => {}), hasToggle: !!o.toggle, toggle: o.toggle || (() => {}),
+      chev: !!o.tap && !o.close, tap: o.tap || (() => {}), cursor: o.tap ? 'pointer' : 'default', sep: i ? c.line : 'transparent' });
+    const phoneLine = (x) => {
+      const off = !!blockedNow[x.id];
+      return { icon: x.ios ? I.iphone : I.android, tile: x.ios ? APPLE : DROID, dot: off ? c.amber : x.on ? '#9BE3BE' : '', title: x.name, sub: stateOf(x),
+        pill: x.you ? 'This phone' : off ? 'Blocked' : '', pillInk: off ? c.amber : c.dim,
+        tap: x.you ? null : goP('who', { who: { kind: 'phone', id: x.id, name: x.name, sub: [x.model, x.os, x.role === 'remote' ? 'Remote' : 'Viewer'].join(' · ') } }) };
+    };
+    const group = (title, note, list) => ({ title: title.toUpperCase(), note: (list.length > 1 ? [list.length] : []).concat(note ? [note] : []).join(' · '), lines: list.map(lineOf) });
+    const newInvite = (kind) => () => {
+      const one = { id: kind + (invites.length + 1), kind, key: 'T4WN-8HRC', left: '24 h left' };
+      this.setState({ screen: 'invite', ptab: 'link', toast: '', invites: [one, ...invites].slice(0, 4), inv: one });
+    };
+    const remotes = PPL.filter((x) => x.role === 'remote').map(phoneLine), viewers = PPL.filter((x) => x.role !== 'remote').map(phoneLine);
+    const phonesOn = PPL.filter((x) => x.on && !blockedNow[x.id]).length, membersOn = MEM.filter((x) => x.on && !blockedNow[x.id]).length;
+    const linkTab = ptab === 'link';
+    const pp = {
+      isPhones: !linkTab, linkOff: linkTab && !linkOn, linkCard: linkTab && linkOn, noMembers: linkTab && linkOn && MEM.length === 0,
+      actionLine: dark ? 'rgba(193,184,245,.45)' : 'rgba(94,80,184,.45)',
+      address: 'link.idevgis.com/Xk3vQ9aTz7LmWp2RdN8cYf',
+      tabs: [['phones', I.phone, 'Phones', phonesOn + ' of ' + PPL.length + ' online'], ['link', I.globe, 'Link', linkOn ? membersOn + ' of ' + MEM.length + ' online' : 'Link is off']].map(([id, icon, label, sub]) => {
+        const on = id === ptab;
+        return { icon, label, sub, on, bg: on ? c.cardSolid : c.glass, line: on ? '1.5px solid ' + c.accentInk : '1px solid ' + c.line,
+          tileBg: on ? GRAD : c.tile, tileInk: on ? '#1E1B33' : c.dim, ink: on ? c.text : c.dim, pick: go('people', { ptab: id }) };
+      }),
+      groups: !linkTab ? [['Remotes', 'watch and control the PC', remotes], ['Viewers', 'watch only', viewers]].filter((g) => g[2].length).map((g) => group(...g))
+        : !linkOn ? [] : [
+          ...(invites.length ? [group('Waiting invites', 'not used yet', invites.map((v) => ({ icon: v.kind === 'key' ? I.keys : I.link,
+            title: v.kind === 'key' ? 'Invite key ' + v.key : 'Invite link', sub: v.left + ' · tap to show it again',
+            tap: goP('invite', { inv: v }), close: sayP('Invite cancelled', { invites: invites.filter((w) => w.id !== v.id) }) })))] : []),
+          ...(MEM.length ? [group('Members', 'people watching in a browser', MEM.map((m) => ({ icon: I.laptop, dot: blockedNow[m.id] ? c.amber : m.on ? '#9BE3BE' : '',
+            title: m.name, sub: stateOf(m), pill: blockedNow[m.id] ? 'Blocked' : '', pillInk: c.amber,
+            tap: goP('who', { who: { kind: 'member', id: m.id, name: m.name, sub: 'Watches in a browser · joined ' + m.joined } }) })))] : []),
+          group('Link', '', [{ icon: I.globe, title: 'Link is on', sub: 'Off closes the address; members stay', toggle: sayP('Link is off', { linkOn: false }) }])
+        ],
+      linkTurnOn: sayP('', { linkOn: true }), shareAddress: sayP('Copied'),
+      inviteLink: newInvite('link'), inviteKey: newInvite('key')
+    };
+    // the sheets of that page
+    const pairAsk = !!s.pairAsk;
+    const pair = { showing: !pairAsk, asking: pairAsk, code: s.pairCode || '482 913',
+      asks: () => this.setState({ pairAsk: true }), refuse: () => this.setState({ pairAsk: false, pairCode: '705 264' }),
+      allow: sayP("Nok's iPhone is paired as a Viewer", { pairAsk: false, nok: true }),
+      share: () => {}, shareQr: () => {}, copy: () => this.setState({ toast: 'Copied' }) };
+    const invNow = s.inv || { kind: 'link', left: '24 h left' };
+    const invKey = invNow.kind === 'key';
+    const inv = { title: invKey ? 'Invite key' : 'Invite link', left: invNow.left, isKey: invKey, isLink: !invKey, key: invNow.key || '',
+      shareLabel: invKey ? 'Share the key' : 'Share the link',
+      note: invKey ? "They open this PC's address in a browser and type the key." : 'Whoever opens it first becomes the member: send it to one person.',
+      share: () => {}, shareQr: () => {}, copy: () => this.setState({ toast: 'Copied' }) };
+    const w = s.who || { kind: 'phone', id: 'pixel', name: "Mai's Pixel", sub: 'Pixel 8 · Android 15 · Viewer' };
+    const wOff = !!blockedNow[w.id], wPhone = w.kind === 'phone';
+    const actOf = (label, icon, kind, mt, go2) => ({ label, icon, mt, go: go2,
+      bg: { warm: 'linear-gradient(135deg,#F3C27A,#EFA07A)', mint: 'linear-gradient(135deg,#7FD6A8,#6CCFC0)', tile: c.tile }[kind], ink: kind === 'tile' ? c.text : '#1E1B33',
+      line: kind === 'tile' ? '1px solid ' + c.line : '0', shadow: kind === 'warm' ? '0 10px 26px rgba(230,150,110,.2)' : kind === 'mint' ? '0 10px 26px rgba(110,200,170,.22)' : 'none' });
+    const setBlock = (on, said) => sayP(w.name + said, { blocked: { ...blockedNow, [w.id]: on } });
+    const who = { name: w.name, sub: w.sub, blockRow: wPhone && !wOff,
+      blocks: ['15 minutes', '1 hour', '1 day', 'Until unblocked'].map((label) => ({ label, go: setBlock(true, ' is blocked') })),
+      acts: wPhone
+        ? (wOff ? [actOf('Unblock', I.check, 'mint', 16, setBlock(false, ' can connect again'))] : [])
+          .concat([actOf('Unpair this phone', I.unlink, 'warm', 14, sayP(w.name + ' is unpaired', { gone: { ...goneNow, [w.id]: true } }))])
+        : [actOf(wOff ? 'Unblock' : 'Block', wOff ? I.check : I.block, wOff ? 'mint' : 'tile', 16, setBlock(!wOff, wOff ? ' can watch again' : ' is blocked')),
+          actOf('Remove', I.trash, 'warm', 8, sayP(w.name + ' is removed', { gone: { ...goneNow, [w.id]: true } }))],
+      note: wPhone ? 'Unpairing forgets it on the PC: it needs a new code to come back. Roles are set on the PC.' : 'A removed browser needs a new invite to come back.' };
+    // Add a video (remote_screen.dart showAddVideo): a magnet link, or a .torrent file on this phone
+    const magnet = s.magnet || '';
+    const magnetOk = magnet.trim().toLowerCase().startsWith('magnet:');
+    const added = go('remote', { magnet: '', toast: 'Added. The PC is getting it now.' });
+    const add = { link: magnet, onLink: (e) => this.setState({ magnet: e.target.value }),
+      paste: () => this.setState({ magnet: 'magnet:?xt=urn:btih:3f9a1c5e7b2d4a6f8091a2b3c4d5e6f708192a3b&dn=Spring' }),
+      off: String(!magnetOk), op: magnetOk ? 1 : 0.5, shadow: magnetOk ? '0 10px 26px rgba(124,110,230,.2)' : 'none',
+      send: magnetOk ? added : () => {}, pick: added };
+
     const hearts = (s.hearts || []).slice(-8).map((n) => ({ x: (n * 13) % 22 - 10, fill: ['#F2788C', '#F0A6C8', '#F5B48F', '#B8ACF5'][n % 4] }));
     const toast = s.toast || '';
     const dialFrac = allPaused ? 0.02 : 0.62;
@@ -1600,9 +1912,12 @@ class Component extends DCLogic {
       allCount: shown.length === ALL.length ? ALL.length + ' videos' : shown.length + ' of ' + ALL.length + ' videos',
       q, hasQ: !!q, onQ: (e) => this.setState({ q: e.target.value }), clearQ: () => this.setState({ q: '' }),
       sortName: { recent: 'Recent', az: 'A–Z', size: 'Size' }[sort], nextSort: () => this.setState({ sort: { recent: 'az', az: 'size', size: 'recent' }[sort] }),
-      goAll: go('all'), isRemote: base === 'remote', isPeers: scr === 'peers',
+      goAll: go('all'), phonesNote: remote ? 'Roles are set on the PC. To block or unpair a phone from here, open Phones and Link in the control room.' : "Roles, blocking and unpairing are done on the PC: Phones in the app's sidebar.", isRemote: base === 'remote', isPeople: base === 'people', pp, pair, inv, who, add, qrPair: QR_PAIR, qrInvite: QR_INVITE,
+      isAddVideo: scr === 'addvideo', isPairPhone: scr === 'pairphone', isInvite: scr === 'invite', isWho: scr === 'who',
+      goAddVideo: go('addvideo'), goPeople: go('people', { ptab: 'phones' }), goPairPhone: goP('pairphone', { pairAsk: false }),
+      liveOnAir: !!liveOn, endLive: () => this.setState({ liveOn: '', toast: 'The live room has ended' }), isPeers: scr === 'peers',
       isPlayer: base === 'player', isLive: base === 'live' || scr === 'stage',
-      sheetOpen: scr === 'paused' || scr === 'quality' || scr === 'tracks' || scr === 'substyle' || scr === 'limits' || scr === 'lang' || scr === 'pcs',
+      sheetOpen: scr === 'paused' || scr === 'quality' || scr === 'tracks' || scr === 'substyle' || scr === 'limits' || scr === 'lang' || scr === 'pcs' || scr === 'addvideo' || scr === 'pairphone' || scr === 'invite' || scr === 'who',
       isLang: scr === 'lang', isSettings: base === 'settings' && scr !== 'about' && scr !== 'phones', isAbout: scr === 'about', isBanners: scr === 'banners',
       isPausedSheet: scr === 'paused', isQuality: scr === 'quality', isTracks: scr === 'tracks', isSubStyle: scr === 'substyle',
       ...subVals, goTracks: go('tracks'), goSubStyle: go('substyle'), isLimits: scr === 'limits', isPcs: scr === 'pcs',
@@ -1626,7 +1941,7 @@ class Component extends DCLogic {
       pcRows: ['Living-room PC', 'Study PC'].map((n) => ({ name: n, on: n === pcNow, bg: PC_LOOK[n].bg, path: PC_LOOK[n].path, line: n === pcNow ? 'rgba(155,140,242,.6)' : c.line,
         sub: n === pcNow ? 'Direct · 18 ms' : n === 'Study PC' ? '192.168.1.40' : '192.168.1.23', dot: c.green, dotShow: n === pcNow ? 'inline-block' : 'none',
         pick: n === pcNow ? go('library') : go('library', { pc: n, toast: 'Switched to ' + n }) })),
-      closeSheet: s.back && scr === 'paused' ? go(s.back) : go(base),
+      closeSheet: s.back && scr === 'paused' ? go(s.back) : base === 'people' ? goP('people', { pairAsk: false }) : go(base),
       scanDone: go('library', { toast: 'Paired with Living-room PC · you are a Viewer' }),
       toastOn: !!toast, toast,
       tabs,

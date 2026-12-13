@@ -365,7 +365,7 @@
   "Player.dc.html": {
    "h": 800,
    "is_interactive": true,
-   "title": "02 Player · watch while it downloads · sound panel (system, speakers, wave)",
+   "title": "02 Player · watch while it downloads · sound panel (system, speakers, wave) · Go live chip by the download pill (not while casting or on air)",
    "w": 1280,
    "x": 2720,
    "y": 0
@@ -896,6 +896,166 @@
    "h": 800,
    "title": "09d New address · dark",
    "is_interactive": true
+  },
+  "MainIcons.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01l Library view · Icons: small tiles (picture, name, one status line) · the five-icon switch by the heading, the one in use says its name",
+   "w": 1280,
+   "x": 32680,
+   "y": 2400
+  },
+  "MainIconsDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01l Library view · Icons · dark",
+   "w": 1280,
+   "x": 32680,
+   "y": 3600
+  },
+  "MainList.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01m Library view · List: one row a video (thumbnail, name, status, progress, pause / details / more)",
+   "w": 1280,
+   "x": 34040,
+   "y": 2400
+  },
+  "MainListDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01m Library view · List · dark",
+   "w": 1280,
+   "x": 34040,
+   "y": 3600
+  },
+  "MainDetails.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01n Library view · Details: a table, click a heading to sort (again = the other way, a third click = the library's own order) · at 1280 px: Name, Status, Progress, Size, Files",
+   "w": 1280,
+   "x": 35400,
+   "y": 2400
+  },
+  "MainDetailsDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01n Library view · Details · sorted by size · dark",
+   "w": 1280,
+   "x": 35400,
+   "y": 3600
+  },
+  "MainTree.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01o Library view · Tree: a series opens to its episodes, an album to its tracks (watched, downloaded, playing now)",
+   "w": 1280,
+   "x": 36760,
+   "y": 2400
+  },
+  "MainTreeDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01o Library view · Tree · dark",
+   "w": 1280,
+   "x": 36760,
+   "y": 3600
+  },
+  "MainGroups.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01p Groups on · Series / Movies / Music, each with its count (here in the Grid view; works in every view)",
+   "w": 1280,
+   "x": 38120,
+   "y": 2400
+  },
+  "MainGroupsDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01p Groups on · in the Icons view · dark",
+   "w": 1280,
+   "x": 38120,
+   "y": 3600
+  },
+  "MainMini.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01q Mini player · leave the player while it plays and it goes on in the sidebar's Now playing card (picture, episode, pause, close; a click goes back)",
+   "w": 1280,
+   "x": 32680,
+   "y": 4800
+  },
+  "MainMiniDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01q Mini player · a video · dark",
+   "w": 1280,
+   "x": 32680,
+   "y": 6000
+  },
+  "MainMiniMusic.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01q Mini player · an album: no picture, so the card shows the cover, the track and the artist",
+   "w": 1280,
+   "x": 34040,
+   "y": 4800
+  },
+  "MainMiniMusicDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01q Mini player · an album · dark",
+   "w": 1280,
+   "x": 34040,
+   "y": 6000
+  },
+  "MainVideoMenu.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01r A video's menu (⋯ or right-click, the same in every view) · Go live puts it on air at once for everyone",
+   "w": 1280,
+   "x": 35400,
+   "y": 4800
+  },
+  "MainVideoMenuDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01r A video's menu with Go live · dark",
+   "w": 1280,
+   "x": 35400,
+   "y": 6000
+  },
+  "MainFold.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01s Sidebar · a group's name folds it (My library, Link and Watch together folded here) · the name on top and the foot stay, the groups between scroll",
+   "w": 1280,
+   "x": 36760,
+   "y": 4800
+  },
+  "MainFoldDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01s Sidebar · folded groups · dark",
+   "w": 1280,
+   "x": 36760,
+   "y": 6000
+  },
+  "MainDetailsWide.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01n Details in a wide window (1680 px): every column · Name, Status, Progress, Size, Files, Peers, Speed, Shared, Added",
+   "w": 1680,
+   "x": 38120,
+   "y": 4800
+  },
+  "MainDetailsWideDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01n Details in a wide window · dark",
+   "w": 1680,
+   "x": 38120,
+   "y": 6000
   }
  },
  "createdOnFiles": {
@@ -966,7 +1126,7 @@
   "langNote": {
    "fill": "yellow",
    "size": "m",
-   "text": "Languages (Draft 2.5)\n\n• Two ways to switch language: the 🌐 button next to \"Settings\" in the sidebar, or View › Language\n• Each language is listed in its own script, so people find theirs even if they can't read the current one\n• Fonts per language: Noto Sans Thai / JP / KR / SC · other languages use Inter\n• Thai uses a fixed menu width; other languages size to their text (English/Vietnamese run longer, so check nothing overflows)\n• Real app: Qt Linguist (.ts → .qm), one file per language · defaults to the system language (QLocale) · remembers the user's choice\n• Video titles come from the publisher and are not translated · these boards translate only the main screen + menu bar · translations are drafts and need a native speaker's review",
+   "text": "Languages (Draft 2.5)\n\n• Two ways to switch language: the 🌐 button at the foot of the sidebar (by the theme button and the pin), or View › Language\n• Each language is listed in its own script, so people find theirs even if they can't read the current one\n• Fonts per language: Noto Sans Thai / JP / KR / SC · other languages use Inter\n• Thai uses a fixed menu width; other languages size to their text (English/Vietnamese run longer, so check nothing overflows)\n• Real app: Qt Linguist (.ts → .qm), one file per language · defaults to the system language (QLocale) · remembers the user's choice\n• Video titles come from the publisher and are not translated · these boards translate only the main screen + menu bar · translations are drafts and need a native speaker's review",
    "w": 460,
    "x": -560,
    "y": 7640
@@ -1089,6 +1249,50 @@
    "size": "m",
    "fill": "blue",
    "text": "09 Link (Link members): people watch this PC's videos in a browser, nothing to install\n\n• Sidebar → Link. Turning it on gives this PC a web address: link.desktop-deck.com/{host-key}. It stays the same until New address\n• The address alone lets nobody in. Invite link: works once, lasts a day; the first browser that opens it becomes a Link member (a token kept in that browser). A second browser on the same link is asked for an Invite key, which the host makes here: once, a day\n• Link members are their own group, apart from Phones (TMSP Deck): always Viewer, never Remote; Block / Remove per member; up to 4 here at once\n• New address: the old one stops, every member is removed and waiting invites are cancelled; phones are not touched\n• The page itself is on the TMSP Deck canvas (10 Link on the web: phone and iPad)\n\nPlay: Invite link / Invite key open their dialogs and add a row under Invites · Copy · × cancels an invite · Block / Unblock · the bin removes a member · New address → confirm → a new key, lists emptied · the switch turns Link off (09a)"
+  },
+  "rowViewsL": {
+   "kind": "title1",
+   "maxW": 6720,
+   "text": "LIGHT — Library views · Icons, List, Details, Tree, Groups (1.33.4)",
+   "x": 32680,
+   "y": 2140
+  },
+  "rowViewsD": {
+   "kind": "title1",
+   "maxW": 6720,
+   "text": "DARK — Library views",
+   "x": 32680,
+   "y": 3340
+  },
+  "rowSideL": {
+   "kind": "title1",
+   "maxW": 7120,
+   "text": "LIGHT — Mini player · a video's menu with Go live · folded sidebar groups · Details, wide (1.33.5 – 1.33.7)",
+   "x": 32680,
+   "y": 4540
+  },
+  "rowSideD": {
+   "kind": "title1",
+   "maxW": 7120,
+   "text": "DARK — Mini player · video menu · folded groups · Details, wide",
+   "x": 32680,
+   "y": 5740
+  },
+  "viewsAssume": {
+   "fill": "blue",
+   "size": "m",
+   "w": 460,
+   "x": 32120,
+   "y": 2400,
+   "text": "Library views, mini player, Go live, sidebar (1.33.4 – 1.33.7) — assumptions\n\n• The heading line: \"Videos on this computer\" + how many, a Groups switch, and five icons (Grid, Icons, List, Details, Tree). There are no tooltips, so the icon in use also says its name\n• Only the videos scroll: the Continue watching card and the heading line stay. Under 900 px of window height the card is the low one (as on every 01 board now)\n• Every view shows the same things about a video: status, progress, pause / continue, details, ⋯ (one menu for all views)\n• Details: columns give way as the page narrows. 1280 px shows Name, Status, Progress, Size, Files; Peers, Speed, Shared and Added come in as it widens (the 1680 px board)\n• Tree: only a video with several files opens (a series, an album). Which are open is kept for the session\n• Groups: Series / Movies / Music; an empty group is not shown\n• Mini player: there is one player, so the card is the player made small. An album has no picture: the cover is shown. Shortcuts are off while it is mini\n• Go live sits in a video's menu and, in the player, as a chip left of the download pill (not while casting, not while a room is on air)\n• Sidebar: the name on top and the foot (theme, pin, language, version) stay; the groups between scroll and fold: My library, Phones, Link, Watch together, This PC, Network. Link is a group of its own; the + by My library slides the add panel open (01h). No Settings row and no Publish group: the app has neither\n• Sample data here: Blender open movies (Sintel, Caminandes as a series, the Sintel soundtrack as an album…)"
+  },
+  "viewsPlay": {
+   "fill": "green",
+   "size": "m",
+   "w": 460,
+   "x": 32120,
+   "y": 4800,
+   "text": "Play — what works\n\n• The five view icons switch the view; Groups turns the groups on and off\n• Details: click a heading to sort, again for the other way, a third time for the library's own order\n• Tree: click a series or an album to open and close it\n• ⋯ on any video opens its menu (click outside closes it)\n• Sidebar: click a group's name to fold it; My library's rows filter the videos; + slides the add panel open\n• Mini player: pause / play and close\n• Player (02): the Go live chip goes to the Live board\n\nStill static: the menu's rows, pause / details on a video, right-click, dragging the mini player's seek line"
   }
  },
  "order": [
@@ -1203,7 +1407,27 @@
   "LinksInvite.dc.html",
   "LinksKeyDark.dc.html",
   "LinksRegen.dc.html",
-  "LinksRegenDark.dc.html"
+  "LinksRegenDark.dc.html",
+  "MainIcons.dc.html",
+  "MainIconsDark.dc.html",
+  "MainList.dc.html",
+  "MainListDark.dc.html",
+  "MainDetails.dc.html",
+  "MainDetailsDark.dc.html",
+  "MainTree.dc.html",
+  "MainTreeDark.dc.html",
+  "MainGroups.dc.html",
+  "MainGroupsDark.dc.html",
+  "MainMini.dc.html",
+  "MainMiniDark.dc.html",
+  "MainMiniMusic.dc.html",
+  "MainMiniMusicDark.dc.html",
+  "MainVideoMenu.dc.html",
+  "MainVideoMenuDark.dc.html",
+  "MainFold.dc.html",
+  "MainFoldDark.dc.html",
+  "MainDetailsWide.dc.html",
+  "MainDetailsWideDark.dc.html"
  ],
  "pages": [],
  "title": "P2P Stream Play — App Interface (Phase 1)"

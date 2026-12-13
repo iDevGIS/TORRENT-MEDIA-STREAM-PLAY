@@ -29,6 +29,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
 .backpill:hover{border-color:rgba(139,147,255,.55) !important}
 .backpill:hover .badge{background:#8B93FF !important;color:#fff !important}
 .backpill:hover .badge svg{transform:translateX(-2px)}
+.golive{transition:background-color .14s,color .14s}
+.golive:hover{background:#D93B52 !important;color:#fff !important}
+.golive:hover svg{stroke:#fff}
 @keyframes vpulse{from{left:-34px}to{left:100%}}
 .vpulse{animation:vpulse 1.6s linear infinite}
 @keyframes vhalo{50%{transform:scale(1.35)}}
@@ -90,6 +93,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
         <sc-if value="{{notSeries}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: {{c.dim}}">[Channel] · [Creator]</span></sc-if>
         <sc-if value="{{series}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: {{c.dim}}"><span style="height: 20px; padding: 0 7px; border-radius: 6px; background: {{c.accentSoft}}; color: {{c.accent}}; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center">{{epWord}} {{epNo}} of {{epCount}}</span>{{epFile}}</span></sc-if>
       </div>
+      <!-- not on air: Go live puts what plays here on air at once, for everyone (app: PlayerPage.qml playerGoLive,
+           1.33.7; the Live console picks who). Shown while the video is ready, not casting and no room is on air -->
+      <sc-if value="{{notCasting}}" hint-placeholder-val="{{ true }}">
+        <a class="golive" href="{{liveHref}}" aria-label="Go live" style="display: inline-flex; align-items: center; gap: 7px; height: 36px; flex-shrink: 0; box-sizing: border-box; padding: 0 13px; border-radius: 18px; border: 1px solid {{liveLine}}; background: {{liveSoft}}; color: {{c.text}}; font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{liveRed}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14M12 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z"></path></svg>
+          Go live
+        </a>
+      </sc-if>
       <button type="button" class="cbtn" onClick="{{toggleDrawer}}" aria-expanded="{{drawer}}" aria-label="Download details" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid {{pillLine}}; background: {{pillBg}}; color: {{c.text}}; font-size: 13px">
         <span style="width: 8px; height: 8px; border-radius: 50%; background: {{pillDot}}" aria-hidden="true"></span>
         <span><strong style="font-weight: 600">{{pillMain}}</strong> <span style="color: {{c.dim}}">{{pillSub}}</span></span>
@@ -1325,6 +1336,9 @@ class Component extends DCLogic {
       ].map((r) => ({ ...r, iconInk: r.on ? c.accent : c.dim, track: r.on ? c.primary : c.track, knob: r.on ? '18px' : '2px' })),
       os: this.props.os === 'mac' ? 'mac' : 'windows',
       mainHref: theme === 'dark' ? 'MainDark.dc.html' : 'Main.dc.html',
+      liveHref: theme === 'dark' ? 'LiveOnAirDark.dc.html' : 'LiveOnAir.dc.html',
+      liveRed: theme === 'dark' ? '#E0475E' : '#D93B52', liveSoft: theme === 'dark' ? 'rgba(224,71,94,.10)' : '#FDECEF',
+      liveLine: theme === 'dark' ? 'rgba(255,154,168,.3)' : 'rgba(180,35,58,.25)',
       full, notFull: !full,
       vInfoTop: full ? 76 : 16,      // fullscreen: below the title bar, never over it
       drawer, showDrawer: drawer && !full,

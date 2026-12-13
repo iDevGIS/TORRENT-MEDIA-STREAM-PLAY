@@ -81,7 +81,12 @@ a source, so the more people watch a video, the faster it reaches the next perso
     switched mid-play; if it is unplugged the system default plays until it is back, and if it won't start (a broken
     driver) the sound moves to the next speakers or headphones
   - **control downloading and sharing while you watch**, and keep the library sidebar open next to the video (<kbd>B</kbd>)
-- **Library.** Cards with real video thumbnails, live progress and a "Continue watching" hero.
+- **Library.** Cards with real video thumbnails, live progress and a "Continue watching" hero, in five views:
+  Grid, Icons, List, Details (a table you can sort) and Tree (a series or an album opens to its episodes or tracks),
+  with Groups to put them under Series, Movies and Music. A **mini player** in the sidebar keeps what plays going
+  while you browse.
+- **Go live.** Watch one video together, at the same second on every phone and browser you let in, with chat and
+  hearts. Up to 4 at once, straight from this PC; music goes live too, with a picture made from its cover.
   - A details window shows size, speed, peers, amount shared and the files in the torrent.
   - Skip the files you don't need, then pause, continue or remove a video (keeping or deleting its files).
 - **Storage**: choose the drive and folder for your videos, move the ones you have, and set a space limit (default: no limit).
@@ -111,6 +116,14 @@ a source, so the more people watch a video, the faster it reaches the next perso
 </tr>
 <tr>
 <td colspan="2" valign="top"><img src="docs/screenshots/deck.jpg" alt="TMSP Deck on a phone"><br><b>The phone app.</b> TMSP Deck shows what is on your PC and how much of it is there, plays a video or a whole album straight from the PC, at home or from anywhere (the top bar says <b>P2P</b> when it comes peer to peer from outside your home), and keeps watch positions per phone. The PC shows with the name, picture and colour set on it, on the PC chip and in Settings, so a phone paired with several PCs tells them apart at a glance. Albums get their tags, the sound quality (Hi-Res, FLAC, 24-bit and so on) and a spectrum the PC works out, since the phone can't. Android for now.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/views.jpg" alt="The library as a tree, in groups"><br><b>The library your way.</b> Five views next to "Videos on this computer". Here Tree with Groups on: a series opens to its episodes, an album to its tracks, each one a click away.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/table.jpg" alt="The library as a table"><br><b>Details view.</b> A table of every video: status, progress, size and files, and more columns in a wider window (peers, speed, shared, added). Click a heading to sort by it.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/mini.jpg" alt="Mini player in the sidebar"><br><b>Mini player.</b> Go back to the library and what plays goes on in a Now playing card in the sidebar: the picture or the cover, play / pause, previous and next, back to the player.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/golive.jpg" alt="Go live"><br><b>Go live.</b> Pick a video, name the room and choose who may join: every paired phone and Link member, or only the ones you tick. They see the same second you do, and can chat and send hearts.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/stream.jpg" alt="Stream while downloading"><br><b>Stream while downloading.</b> Playing at 4 % downloaded. The panel shows the speed, the peers and the file pieces (the piece the player needs next is rushed, in orange), and switches to pause this download or sharing, or to set speed limits, without leaving the video.</td>

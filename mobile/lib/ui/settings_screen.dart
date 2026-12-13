@@ -613,7 +613,10 @@ class _PhonesScreenState extends State<PhonesScreen> {
                     Ico('info', size: 14, color: t.dim),
                     const SizedBox(width: 8),
                     Expanded(
-                        child: Text("Roles, blocking and unpairing are done on the PC: Phones in the app's sidebar.",
+                        child: Text(
+                            remote
+                                ? 'Roles are set on the PC. To block or unpair a phone from here, open Phones and Link in the control room.'
+                                : "Roles, blocking and unpairing are done on the PC: Phones in the app's sidebar.",
                             style: tx(11, color: t.dim, height: 1.45))),
                   ]),
                 ),

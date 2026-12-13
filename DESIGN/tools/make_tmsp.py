@@ -23,9 +23,16 @@ SCREENS = [
     ("Episodes", "episodes", "viewer", "04c Player · a series: every episode under the picture, like an album's tracks, with a still of each one watched"),
     ("Tracks", "tracks", "viewer", "04d Sound & subtitles · CC on the picture: the video's sound tracks and subtitles, subtitle files, Subtitle style"),
     ("SubStyle", "substyle", "viewer", "04e Subtitle style · the same style as the PC: presets and your own, font, size, colour, outline, shadow or box, height"),
-    ("Remote", "remote", "remote", "05a Remote · Online card, stop/start, every video"),
+    ("Remote", "remote", "remote", "05a Remote · Online card, stop/start, Add a video, Phones and Link, every video"),
     ("Peers", "peers", "remote", "05b Remote · one video's peers, live"),
     ("Limits", "limits", "remote", "05c Remote · speed limits on the PC"),
+    ("AddVideo", "addvideo", "remote", "05d Remote · Add a video: paste a magnet link or choose a .torrent file on the phone, the PC downloads it"),
+    ("People", "people", "remote", "05e Phones and Link · Phones: two tab tiles with their counts, Pair another phone, Remotes and Viewers as one card each"),
+    ("PeopleLink", "link", "remote", "05f Phones and Link · Link: this PC's address, Invite someone (link or key), waiting invites, members, the Link switch"),
+    ("PeopleLinkOff", "linkoff", "remote", "05g Phones and Link · Link is off: what Link is, Turn Link on"),
+    ("PairPhone", "pairphone", "remote", "05h Pair another phone · the QR to scan, the code, the pairing link to share (tap the QR: a phone from outside asks first)"),
+    ("Invite", "invite", "remote", "05i An invite · the link with its QR to share; an invite key is 8 letters and digits to read out"),
+    ("DetailsRemote", "details", "remote", "05j Film details · Remote: Go live on the PC (End live while the room is on), stop / start on the PC"),
     ("Live", "live", "viewer", "06a Live room · audience: chat, heart, raise hand"),
     ("Stage", "stage", "viewer", "06b Live room · on stage: mic, camera, leave"),
     ("Settings", "settings", "viewer", "07a Settings · PC + role, theme, language, playback, notifications, privacy"),
@@ -70,7 +77,7 @@ W, H, GAP = 390, 844, 90
 ROW_D = H + 360
 boards, order = {}, []
 for i, (name, screen, role, title) in enumerate(SCREENS):
-    x = i * (W + GAP) + (80 if i >= 6 else 0) + (80 if i >= 11 else 0) + (80 if i >= 14 else 0) + (80 if i >= 16 else 0) + (80 if i >= 21 else 0)
+    x = i * (W + GAP) + (80 if i >= 6 else 0) + (80 if i >= 11 else 0) + (80 if i >= 21 else 0) + (80 if i >= 23 else 0) + (80 if i >= 28 else 0)
     for theme, y, suffix in (("light", 0, ""), ("dark", ROW_D, "Dark")):
         fn = f"{name}{suffix}.dc.html"
         open(f"{OUT}/{fn}", "w", encoding="utf-8", newline="\n").write(
@@ -160,7 +167,7 @@ canvas = {
             "• Pairing as in the other Decks: scan the QR on the PC (Phones ▸ Pair a phone) or a one-time link (5 min). Your Wi-Fi first; from outside the home the relay carries the sealed session until a direct P2P (WebRTC) link is up, TURN when none gets through (built: 2a relay, 2b P2P)\n"
             "• Roles are set and changed only on the PC. New phones join as Viewer. A Remote can't change anyone's role, its own included\n"
             "• Viewer: watch only, the PC's state is read-only. It may open a video paused on the PC: only the parts played download, then it pauses again (pause-all and a full disk still win)\n"
-            "• Remote adds the Remote tab: the desktop's Online card, stop/start per video, live peers, the PC's speed limits\n"
+            "• Remote adds the Remote tab: the desktop's Online card, stop/start per video, live peers, the PC's speed limits. A Remote also adds videos (a magnet link or a .torrent file from the phone), sends the PC live on a video and ends the room, and runs Phones and Link: pair, block or unpair phones, Link on or off, invites, members. Roles stay on the PC: no phone can make another a Remote\n"
             "• Watch = HLS with ABR (Auto/1080/720/480/audio), made on the PC only around the playhead; never stored on our servers\n"
             "• Live room: 4 stage seats (camera, voice, chat) + everyone else watches; raised hands go to the host on the PC; the film gets quieter while someone talks\n"
             "• Titles are Blender open movies (CC BY); peers use documentation addresses (203.0.113.x etc.)"},
@@ -175,7 +182,14 @@ canvas = {
             "• 04: play/pause · the quality chip → sheet (04b): Auto, the sizes, Audio, Original (the file as it is); the chip and rate follow · ⌄ back. Built: the PC transcodes only around where you watch and the phone picks each 4 s segment's size; the route card says how the video comes: Direct (your Wi-Fi), P2P from outside the home (the top bar says P2P · ms, the card Peer to peer), Relay only for the library and controls when no P2P link gets through · 04c (a series, from Continue ▸ Caminandes): the picture, head and route stay put and only the Episodes list scrolls, like an album's tracks; each row is the show's picture with the episode's number, how far this phone watched, a tick once watched; one watched or whole on the PC shows its still (a frame the PC kept), its number in the corner\n"
             "• 04d: CC on the picture → Sound & subtitles: pick a sound track or a subtitle (the PC starts its picture again from there; subtitle files show over the picture) · Subtitle style → 04e\n"
             "• 04e: tap a preset: the subtitle on the picture above changes at once · your own presets have × · the same style as the PC, which draws a subtitle from the video in it when it re-encodes\n"
-            "• 05a: big button stops/starts everything (amber + pulsing ring, numbers dimmed) · each video's round button · Limits → 05c, steps are tappable · a row → 05b peers\n"
+            "• 05a: big button stops/starts everything (amber + pulsing ring, numbers dimmed) · each video's round button · Limits → 05c, steps are tappable · a row → 05b peers · Add a video → 05d · Phones and Link → 05e · End live shows while the room a Remote started is on\n"
+            "• 05d: Paste fills a magnet link (or type one starting magnet:) → Add this link → back with \"Added. The PC is getting it now.\" · Choose a .torrent file does the same (the phone's file picker in the app)\n"
+            "• 05e: the two tiles are the tabs (Phones / Link) · Pair another phone → 05h · tap a phone → its sheet: Block for 15 minutes / 1 hour / 1 day / until unblocked, Unblock, Unpair this phone (the list and the counts follow) · This phone has no sheet · back → 05a\n"
+            "• 05f: the address shares it · Invite link / Invite key → 05i and a new line under Waiting invites · a waiting invite → shows it again, × cancels it · a member → Block / Remove · the switch turns Link off → 05g\n"
+            "• 05g: Turn Link on → 05f (members stayed)\n"
+            "• 05h: tap the QR = a phone from outside the home asks: its name and three words → Allow (it joins the Viewers, with a toast) or Refuse (a new code) · outside the sheet closes it; the code dies with the sheet\n"
+            "• 05i: the invite link with its QR; close it and tap Invite key (or the waiting key) for the key\n"
+            "• 05j: Go live on the PC → toast, the button turns into End live (and 05a gets its End live); on another video it is dimmed while the room is on · Stop / Start on the PC\n"
             "• 06a: type and send, ♥, Raise → \"Try: host says yes\" → on stage (06b) · mic / camera toggle · Leave stage\n"
             "• 07a: System / Light / Dark switches the whole prototype · toggles flip · Language → 07b, pick one (the row shows it) · About → 07c, Check for updates\n\n"
             "Still static: value rows in Settings, seek, flip camera"},

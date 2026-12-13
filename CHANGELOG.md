@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- TMSP Deck's **Settings ▸ Phones on this PC** told a Remote that blocking and unpairing are done on the PC. A
+  Remote does both from **Phones and Link** since 1.33.9: the note says so now.
+
 ## [1.33.12] - 2026-12-13
 
 ### Added
