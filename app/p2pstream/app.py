@@ -300,6 +300,8 @@ def main(argv: list[str] | None = None) -> int:
                 QMetaObject.invokeMethod(window.findChild(QObject, "onlineCard"), "openLimits")
             elif what == "play" and library.lessons:
                 backend.play(dev_video())
+            elif what == "golive" and library.lessons:   # Go live from a video's menu: on air at once, then the player
+                deck.goLive(dev_video())
             elif what.startswith("live"):     # live (the Go live console), live:on (a room on air on the first video)
                 window.setProperty("liveOpen", True)
                 if what.endswith(":on") and library.lessons:

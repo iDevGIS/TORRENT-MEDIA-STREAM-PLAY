@@ -69,6 +69,11 @@ ACTIONS = {
     "limits": REMOTE,       # {"down","up"} bytes/s, 0 = none, up -1 = don't upload
     "online": REMOTE,       # {} -> speeds, peers, limits, storage
     "peers": REMOTE,        # {"id"} -> {"peers":[up to 40 slim rows], "total"}
+    "add": REMOTE,          # {"magnet"} -> {"id","new"}: a magnet link into the PC's library; err bad_magnet / not_magnet
+    "addFile": REMOTE,      # {"up","seq","data": base64 ≤ 6 KB,"last"} -> {} | {"id","new"} on the last: a .torrent file
+                            # in pieces that fit a frame (≤ 8 MB in all); err bad_torrent / too_large / bad_args
+    "goLive": REMOTE,       # {"id"} -> {}: the PC goes live on this video (its player opens and leads); err busy / not_found
+    "endLive": REMOTE,      # {} -> {}: the PC ends its live room
 }
 _RANK = {VIEWER: 0, REMOTE: 1}
 

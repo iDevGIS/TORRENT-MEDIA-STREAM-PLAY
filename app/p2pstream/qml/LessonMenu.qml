@@ -13,6 +13,8 @@ Item {
     StyledMenu {
         id: menu
         StyledMenuItem { iconName: "play"; text: qsTr("Watch"); onTriggered: backend.play(lm.lesson.id) }
+        // straight on air with this video (or song): it opens in the player and the room follows it
+        StyledMenuItem { iconName: "live"; text: qsTr("Go live"); onTriggered: deck.goLive(lm.lesson.id) }
         StyledMenuItem { iconName: "info"; text: qsTr("Details and files"); onTriggered: lm.detailsRequested() }
         StyledMenuItem { iconName: "folder"; text: qsTr("Open folder"); onTriggered: backend.openFolder(lm.lesson.id) }
         StyledMenuItem { iconName: "link"; text: qsTr("Copy magnet link"); onTriggered: backend.copyLink(lm.lesson.id) }

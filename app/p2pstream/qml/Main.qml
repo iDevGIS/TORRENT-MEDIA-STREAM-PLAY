@@ -49,7 +49,17 @@ ApplicationWindow {
         }
     }
 
-    readonly property bool inPlayer: backend.page === "player"
+    // The mini player: the player page stays loaded and playing, drawn small on the sidebar's Now playing card,
+    // with the library beside it (PlayerPage.goMini). miniFor = the video it was made for: another one opens big.
+    property bool miniPlayer: false
+    property string miniFor: ""
+    readonly property bool inPlayer: backend.page === "player" && !miniPlayer
+    Connections {
+        target: backend
+        function onPageChanged() { if (backend.page !== "player") win.miniPlayer = false }
+        function onPlayerChanged() { if (win.miniPlayer && backend.lessonId !== win.miniFor) win.miniPlayer = false }
+        function onPlayerRaised() { win.miniPlayer = false }
+    }
     readonly property bool isFull: win.visibility === Window.FullScreen
     // Fullscreen one pixel taller than the screen. A window exactly the size of the screen makes the GPU driver
     // switch to exclusive fullscreen, and leaving that froze the whole app for ~0.5 s (measured 480-550 ms, then
@@ -129,6 +139,7 @@ ApplicationWindow {
         visible: !win.peersOpen && !win.phonesOpen && !win.linksOpen && !win.liveOpen && (!win.inPlayer || (backend.playerSidebar && !win.isFull && !win.pipMode))
         popupKind: win.popupKind
         current: !win.inPlayer
+        player: win.miniPlayer ? playerLoader.item : null
         filter: library.filter
         onNavigate: (f) => {
             library.filter = f
@@ -152,7 +163,7 @@ ApplicationWindow {
         id: library
         objectName: "libraryPage"
         anchors { top: parent.top; bottom: parent.bottom; left: sidebar.right; right: parent.right }
-        visible: backend.page === "library" && !win.peersOpen && !win.phonesOpen && !win.linksOpen && !win.liveOpen
+        visible: (backend.page === "library" || win.miniPlayer) && !win.peersOpen && !win.phonesOpen && !win.linksOpen && !win.liveOpen
     }
 
     // Storage: drive, folder and space limit (sidebar card, or the player when the limit is reached)
@@ -184,7 +195,12 @@ ApplicationWindow {
 
     Loader {
         id: playerLoader
-        anchors { top: parent.top; bottom: parent.bottom; right: parent.right; left: sidebar.visible ? sidebar.right : parent.left }
+        // the whole page beside the sidebar, or (mini player) only its stage, over the picture of the Now playing card
+        x: win.miniPlayer ? sidebar.miniX : sidebar.visible ? sidebar.width : 0
+        y: win.miniPlayer ? sidebar.miniY : 0
+        width: win.miniPlayer ? sidebar.miniW : parent.width - x
+        height: win.miniPlayer ? sidebar.miniH : parent.height
+        visible: !win.miniPlayer || (sidebar.visible && sidebar.miniSeen && sidebar.miniVideo)
         active: backend.page === "player"
         sourceComponent: PlayerPage {
             appWindow: win
@@ -278,7 +294,7 @@ ApplicationWindow {
     DropArea {
         id: drop
         anchors.fill: parent
-        enabled: backend.page === "library" && !win.peersOpen && !win.phonesOpen && !win.linksOpen
+        enabled: (backend.page === "library" || win.miniPlayer) && !win.peersOpen && !win.phonesOpen && !win.linksOpen
         keys: ["text/uri-list", "text/plain"]
         onDropped: (ev) => {
             let src = ""
@@ -326,6 +342,39 @@ ApplicationWindow {
     }
 
     Toast { id: toast }
+
+    // Go live from a video's menu or the player (deck.goLive): the room opens at once for everyone, named after
+    // the video, and the video opens in the player, which the room follows. The console (liveOpen) is still where
+    // the audience is chosen; with a room already on air it opens instead.
+    property string liveLaunch: ""
+    function goLive(lid) {
+        if (deck.live.on || deck.liveStarting) {
+            if (deck.live.on && deck.live.id === lid) backend.play(lid)
+            else win.liveOpen = true
+            return
+        }
+        const l = backend.lessons.find((x) => x.id === lid)
+        if (!l) return
+        liveLaunch = lid
+        deck.liveStart(lid, -1, l.title || l.name, "all", [], true, true)
+    }
+    Connections {
+        target: deck
+        function onLiveWanted(lid) { win.goLive(lid) }
+        function onLiveChanged() {
+            if (!win.liveLaunch || !deck.live.on) return
+            const lid = win.liveLaunch
+            win.liveLaunch = ""
+            if (deck.live.id === lid) backend.play(lid)
+        }
+        function onLiveFailed(code) {
+            if (!win.liveLaunch) return
+            win.liveLaunch = ""
+            toast.show("error", code === "not_ready" ? qsTr("The start of this video isn't here yet. Try again in a moment.")
+                              : code === "not_found" ? qsTr("This video isn't in the library any more.")
+                              : qsTr("The room could not start."))
+        }
+    }
 
     Connections {
         target: backend

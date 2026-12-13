@@ -88,6 +88,7 @@ class DeckBridge(QObject):
     liveChanged = Signal()
     liveEnded = Signal("QVariantMap")    # the end screen's numbers
     liveFailed = Signal(str)             # the room could not open: not_found / not_ready / failed
+    liveWanted = Signal(str)             # Go live on a video, asked from its menu or the player: Main starts the room
 
     def __init__(self, library, data_dir: str, parent=None):
         super().__init__(parent)
@@ -100,6 +101,8 @@ class DeckBridge(QObject):
         self.host = LibraryHost(library, self.book, self._gui, work_dir=work)
         self.links = links_mod.LinkBook(f"{data_dir}/deck", self.book.agent_id)   # Link members: browsers
         self.host.links = self.links
+        self.host.go_live = lambda lid: self._gui(lambda: self._remote_live(lid))   # a Remote phone's Go live / End live
+        self.host.end_live = lambda: self._gui(self.liveEnd)
         self.server: DeckServer | None = None
         self._pair_uri = ""
         self._pair_link = ""
@@ -588,6 +591,20 @@ class DeckBridge(QObject):
     def liveStarting(self):
         return self._live_starting
 
+    def _remote_live(self, lid: str) -> str:
+        """A Remote phone asked the PC to go live on a video: as its menu's Go live. "" or an error code."""
+        if lid not in self.lib.lessons:
+            return "not_found"
+        if self._live_starting or (self.server is not None and self.server.live.on):
+            return "busy"
+        self.liveWanted.emit(lid)
+        return ""
+
+    @Slot(str)
+    def goLive(self, lid: str):
+        """Go live on this video at once (a video's menu, the player's Go live): Main opens the room for everyone."""
+        self.liveWanted.emit(lid)
+
     @Slot(str, int, str, str, "QVariantList", bool, bool)
     def liveStart(self, lid: str, episode: int, name: str, who: str, allowed, chat: bool, hearts: bool):
         """Opens the room on a video (the console's Go live). The video's head must be in first: that wait runs on a
@@ -601,7 +618,7 @@ class DeckBridge(QObject):
 
         def go():
             try:
-                url, title, cleanup, index = self.host.live_source(lid, episode)
+                url, title, cleanup, index, cover = self.host.live_source(lid, episode)
             except Exception as e:
                 code = getattr(e, "code", "failed")
                 if code == "failed":
@@ -609,7 +626,7 @@ class DeckBridge(QObject):
                 self._gui(lambda: self._live_failed(code))
                 return
             srv.live_open(url, name=name, title=title, lid=lid, episode=index, who=who, allowed=allowed,
-                          chat=chat, hearts=hearts, cleanup=cleanup)
+                          chat=chat, hearts=hearts, cleanup=cleanup, cover=cover)
             self._gui(self._live_opened)
 
         threading.Thread(target=go, name="live-open", daemon=True).start()
@@ -655,8 +672,8 @@ class DeckBridge(QObject):
 
         def go():
             try:
-                url, title, cleanup, got = self.host.live_source(lid, index)
-                srv.live_switch(url, title=title, episode=got, start=position, cleanup=cleanup)
+                url, title, cleanup, got, cover = self.host.live_source(lid, index)
+                srv.live_switch(url, title=title, episode=got, start=position, cleanup=cleanup, cover=cover)
             except Exception as e:
                 if getattr(e, "code", "failed") == "failed":
                     log.exception("live: switch")

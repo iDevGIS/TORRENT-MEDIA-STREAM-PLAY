@@ -1338,4 +1338,8 @@ T = {
     'Progress': ('ความคืบหน้า', '進行状況', '진행률', '进度', 'Tiến độ', 'Progres'),
     'Shared': ('แชร์แล้ว', '共有済み', '공유함', '已分享', 'Đã chia sẻ', 'Dibagikan'),
     'Status': ('สถานะ', '状態', '상태', '状态', 'Trạng thái', 'Status'),
+    # the mini player (the sidebar's Now playing card)
+    'Now playing': ('กำลังเล่น', '再生中', '재생 중', '正在播放', 'Đang phát', 'Sedang diputar'),
+    'Previous': ('ก่อนหน้า', '前へ', '이전', '上一个', 'Trước', 'Sebelumnya'),
+    'Next': ('ถัดไป', '次へ', '다음', '下一个', 'Tiếp', 'Berikutnya'),
 }

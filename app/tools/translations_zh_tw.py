@@ -916,4 +916,8 @@ ZH_TW = {
     'Progress': '進度',
     'Shared': '已分享',
     'Status': '狀態',
+    # the mini player (the sidebar's Now playing card)
+    'Now playing': '正在播放',
+    'Previous': '上一個',
+    'Next': '下一個',
 }

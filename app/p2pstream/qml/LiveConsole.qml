@@ -26,7 +26,7 @@ Rectangle {
     property bool heartsOn: true
     property string failed: ""
 
-    readonly property var videos: backend.lessons.filter((l) => !l.music)
+    readonly property var videos: backend.lessons       // albums too: the room draws a picture for a song (live.music_graph)
     readonly property var picked: videos.find((l) => l.id === pick) || (videos.length ? videos[0] : null)
     readonly property var onAirVideo: backend.lessons.find((l) => l.id === room.id) || null
     readonly property var phones: deck.phones
@@ -624,6 +624,16 @@ Rectangle {
         radius: 16
         color: "black"
         clip: true
+        // an album with no picture of its own yet: the note tile, as everywhere
+        Rectangle {
+            anchors.fill: parent
+            visible: !!parent.lesson && !!parent.lesson.music && !parent.lesson.thumb
+            gradient: Gradient {
+                GradientStop { position: 0; color: Theme.tones[0] }
+                GradientStop { position: 1; color: Theme.tones[3] }
+            }
+            Icon { anchors.centerIn: parent; name: "note"; size: 72; color: Theme.inks[0]; opacity: 0.8 }
+        }
         Image {
             anchors.fill: parent
             source: parent.lesson && parent.lesson.thumb ? parent.lesson.thumb : ""

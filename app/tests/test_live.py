@@ -530,3 +530,75 @@ def test_a_profile_picture_must_be_a_small_jpeg_or_png():
     assert live.clean_pic(base64.b64encode(b"GIF89a" + b"x" * 10).decode()) is None             # not a JPEG or PNG
     assert live.clean_pic(base64.b64encode(b"\xff\xd8\xff" + b"x" * live.PIC_MAX).decode()) is None  # too big
     assert live.clean_pic("not base64!") is None and live.clean_pic("") is None and live.clean_pic(5) is None
+
+
+def make_song(path, secs=6):
+    """A song with no picture: a 440 Hz tone (FLAC)."""
+    box = av.open(str(path), "w")
+    aus = box.add_stream("flac", rate=48000)
+    aus.layout = "stereo"
+    t = np.arange(secs * 48000) / 48000
+    tone = (np.sin(2 * np.pi * 440 * t) * 8000).astype(np.int16)
+    for k in range(0, len(tone), 4096):
+        a = tone[k:k + 4096]
+        fr = av.AudioFrame.from_ndarray(np.stack([a, a]).T.reshape(1, -1).copy(), format="s16", layout="stereo")
+        fr.sample_rate = 48000
+        fr.pts = k
+        fr.time_base = fractions.Fraction(1, 48000)
+        for p in aus.encode(fr):
+            box.mux(p)
+    for p in aus.encode():
+        box.mux(p)
+    box.close()
+    return path
+
+
+def _pictures(packets):
+    """The pictures in a run of H.264 packets, decoded."""
+    dec = av.CodecContext.create("h264", "r")
+    out = []
+    for _when, p in packets:
+        out += dec.decode(av.Packet(bytes(p)))
+    return out
+
+
+@pytest.mark.parametrize("with_cover", [True, False])
+def test_a_song_goes_live_with_a_picture_made_for_it(tmp_path, with_cover):
+    # a song has no picture, and every phone and browser shows the room as a video: the feed draws one (the cover in
+    # the middle over itself blurred, the sound's bars under it) and paces on it as on a video's
+    song = make_song(tmp_path / "song.flac")
+    cover = tmp_path / "cover.png"
+    if with_cover:
+        img = np.zeros((300, 300, 3), np.uint8)
+        img[:, :] = (230, 30, 30)
+        av.VideoFrame.from_ndarray(img, format="rgb24").to_image().save(cover)
+    got = {"video": [], "audio": []}
+    feed = live.Feed(str(song), lambda k, p: got[k].append((time.monotonic(), p)),
+                     cover=str(cover) if with_cover else "").start()
+    try:
+        end = time.monotonic() + 15
+        while not got["video"] and time.monotonic() < end:
+            time.sleep(0.02)
+        assert got["video"], feed.error
+        t0 = got["video"][0][0]
+        time.sleep(2.0)
+        n = len([1 for when, _p in got["video"] if when - t0 <= 2.0])
+        assert 40 <= n <= 60, n                      # 25 pictures a second, at real time
+        assert got["audio"]
+        assert feed.music and feed.size == live.MUSIC_SIZE and abs(feed.duration - 6) < 0.5
+        assert 1.5 <= feed.position <= 3.0
+        pics = _pictures(got["video"][:30])
+        assert pics and (pics[0].width, pics[0].height) == live.MUSIC_SIZE
+        r, g, b = pics[-1].to_ndarray(format="rgb24")[250, 640].astype(int)   # the middle of where the cover sits
+        if with_cover:
+            assert r > 150 and g < 90 and b < 90, (r, g, b)
+        else:
+            assert max(r, g, b) < 70, (r, g, b)
+        feed.seek(4.0)                               # the host jumped: a new run there
+        end = time.monotonic() + 10
+        while not 3.9 <= feed.position <= 5.5 and time.monotonic() < end:
+            time.sleep(0.05)
+        assert 3.9 <= feed.position <= 5.5, feed.position
+    finally:
+        feed.stop()
+        feed.join(10)

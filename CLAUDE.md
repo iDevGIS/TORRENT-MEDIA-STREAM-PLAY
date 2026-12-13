@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.6)
+## The app (`app/`, v1.33.7)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 139 passed
+python -m pytest -q              # must print 142 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.6   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.7   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -187,7 +187,20 @@ python tools/version.py --set 1.33.6   # a new version: writes it for Windows, A
   a heading sorts, a third click goes back to the library's own order). Every view's menu is `LessonMenu.qml`.
   **Delegates read their video by index** from `LibraryPage.sections` (one section, or Series / Movies / Music with
   Groups on) and the Repeaters' models are plain counts, so the backend's update every second rebuilds nothing.
+  **Only the videos scroll** (`flick`, inside the page's column): the Continue watching card and the heading line
+  stay; under 900 px of height the card is smaller (`LibraryPage.low`).
   Dev: `P2PSTREAM_DEV_OPEN=tree` opens every video of the Tree view.
+- **Mini player** (`Main.miniPlayer` / `miniFor`, `PlayerPage.mini` / `bare` / `goMini` / `quit`, the sidebar's
+  `miniCard`): there is one mpv and one player page, so the mini player **is** the player page: it stays loaded
+  (`backend.page` is still "player") and Main draws its Loader at `sidebar.miniX/Y/W/H`, over the picture of the Now
+  playing card, while `bare` (pip or mini) hides everything but the stage. `win.inPlayer` is false then, so the
+  library and the sidebar show. `PlayerPage.leave()` goes mini while it plays (not paused, not casting);
+  `quit()` is the old leave (the card's close, a paused player, the storage-full button). An album has no picture:
+  the Loader is hidden (`sidebar.miniVideo`) and the card shows `nowCover`. `backend.play` of the video that already
+  plays only emits `playerRaised` (starting its stream again restarted it); another video ends mini
+  (`onPlayerChanged`, `miniFor`). Shortcuts are off (`keysOn`), HDR mode too (a native window can't sit in the
+  sidebar). A live room goes on in mini: the player still leads. Dev: `P2PSTREAM_DEV_OPEN=play` +
+  `P2PSTREAM_DEV_SHOW=mini`.
 - **Trackers** (`Library.trackers` / `tracker_row`, `TrackerList.qml`, `tests/test_trackers.py`): `h.trackers()` gives
   **dicts** here (`t["url"]`, not `t.url`: Save .torrent crashed on any video with trackers), with `endpoints` →
   `info_hashes` (v1 and v2 slots; a v1 torrent's v2 slot is empty with a garbage `next_announce`, skip unused ones).
@@ -422,6 +435,15 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   **Ending never waits on a phone** (`Room.close`: `on_change` first, seats dropped together with `DROP` 3 s each,
   `tell` with `TELL` 3 s per line): a phone that vanished left aiortc's `pc.close()` or a send waiting for ever, End
   live did nothing and logged nothing (`DeckServer._call` is fire and forget; it logs a failure now).
+  **Music** (`Feed.music`, `live.music_graph`, `test_a_song_goes_live_with_a_picture_made_for_it`): a file with no
+  picture still goes out as H.264, so no phone or browser changed: mpv's `lavfi-complex` draws it (the cover = `vid1`,
+  the file's own picture or `cover_art_files` from `host.live_source`'s 5th value; blurred behind and whole in the
+  middle; `showfreqs` bars under it; 1280x720, 25 fps, 900 kb/s). The bars' stream leads and `overlay` repeats the
+  cover's one frame, so the run ends with the song. No `vf`, `aid` (the graph names `[aidN]`) or subtitles then.
+  The room's title is the track's "title · artist"; `public()` has `music`. **Go live at once**: `deck.goLive(lid)`
+  (a video's menu, the player's `playerGoLive` chip) emits `liveWanted`; `Main.goLive` starts the room for everyone,
+  named after the video, then `backend.play`; with a room already on air it opens the console instead. Dev:
+  `P2PSTREAM_DEV_OPEN=golive`.
   `DeckBridge.live*` slots; `P2PSTREAM_DEV_OPEN=live[:on]`. MAX_DIRECT = 4 (SEATS).
 - **From outside the home (2a, `deck/relay.py`, `tests/test_relay.py`, phone `core/link.dart openLink`,
   `test/relay_test.dart`)**: PC-WRAP-LINK's `class Relay` (as Desktop Deck's D-124) on `link.idevgis.com` (the same server as `link.desktop-deck.com`, the name until 1.33.2, which still answers), shared
@@ -471,6 +493,14 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   the role on every command and `LibraryHost.run` checks again. A Viewer sees "ready / downloading xx %", never peers,
   speeds or limits. A Viewer **may play a video paused on the PC**: it is resumed for that viewing and paused again on
   `stop` (unless Pause all or a full disk: those win).
+- **A Remote adds videos and goes live** (`host.run` `add` / `addFile` / `goLive` / `endLive`,
+  `test_a_remote_phone_adds_videos_and_sends_the_pc_live`; phone `remote_screen.dart showAddVideo` / `goLive` /
+  `endLive`, `Deck.addTorrent`): `add` takes only a `magnet:` link; a .torrent file comes as `addFile` pieces of
+  6144 bytes in base64 (one frame holds 11 KB; `up` id + `seq` in step, 8 MB in all = `TORRENT_MAX` = the phone's
+  `kTorrentMax`), is saved as `<data>/deck/added/<sha1>.torrent` and added with `Library.add` (no player opens).
+  `goLive` runs `DeckBridge._remote_live` on the GUI thread (`host.go_live`): `busy` with a room on air, else
+  `liveWanted` as the PC's own menu (the PC's player opens and leads). The phone picks the file with `file_selector`,
+  with no type filter (phones' pickers don't know .torrent and grey every file out).
 - **Server** (`deck/server.py`): websockets on its own asyncio thread, port **47295**, plus a small
   HTTP server for covers under a per-connection key. It listens only while a phone is paired or the Pair dialog is
   open (`DeckBridge._ensure_server`). Commands run in worker threads and reach the Library through `DeckBridge._Gui`

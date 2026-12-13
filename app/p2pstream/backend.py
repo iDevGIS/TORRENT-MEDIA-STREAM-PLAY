@@ -37,6 +37,7 @@ class Backend(QObject):
     totalsChanged = Signal()
     pageChanged = Signal()
     playerChanged = Signal()
+    playerRaised = Signal()          # the video that plays was asked for again: show its player (Main.miniPlayer)
     themeChanged = Signal()
     langChanged = Signal()
     settingsChanged = Signal()
@@ -564,6 +565,9 @@ class Backend(QObject):
     @Slot(str)
     def play(self, lid: str):
         if lid not in self.lib.lessons:
+            return
+        if lid == self._lesson_id and self._page == "player" and self._stream_url:
+            self.playerRaised.emit()      # it plays already (the mini player): don't start its stream again
             return
         st = self.lib.start_stream(lid)
         lesson = self.lib.lessons[lid]

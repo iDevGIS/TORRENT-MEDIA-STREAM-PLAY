@@ -220,6 +220,7 @@ def probe(url: str, timeout: float = 25.0) -> dict | None:
                 except Exception:
                     pass
             return {"duration": float(dur), "video": has_video, "tracks": tracks_of(tracks),
+                    "cover": any(t.get("type") == "video" and (t.get("albumart") or t.get("image")) for t in tracks),
                     "audio": any(t.get("type") == "audio" for t in tracks),
                     "width": int(vp["w"]) if vp else 0, "height": int(vp["h"]) if vp else 0,
                     "fps": float(fps) if fps else 0.0,

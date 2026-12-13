@@ -11,7 +11,7 @@ Item {
     objectName: "player"
     property var appWindow
     // the keys are the player's only while it is in front (not under the Peers page: Main.peersOpen)
-    readonly property bool keysOn: !(appWindow && appWindow.peersOpen) && !liveOverlay.typing
+    readonly property bool keysOn: !(appWindow && appWindow.peersOpen) && !liveOverlay.typing && !mini
 
     // Dev aid for screenshots (P2PSTREAM_DEV_SHOW): open one menu or the info panel.
     function devShow(what) {
@@ -20,6 +20,7 @@ Item {
         if (what === "hdr") { backend.hdrOutput = !backend.hdrOutput; return }     // switch HDR mode while playing
         if (what === "full") { toggleFull(); return }
         if (what === "pip") { togglePip(); return }
+        if (what === "mini") { leave(); return }             // on to the library while it plays: the mini player
         if (what === "cast") { openCast(); return }
         if (what === "episodes") { openEpisodes(); return }
         if (what === "upnext") { upNext.start(); return }
@@ -41,6 +42,18 @@ Item {
     }
     readonly property bool full: appWindow && appWindow.visibility === Window.FullScreen
     readonly property bool pip: !!(appWindow && appWindow.pipMode)     // picture in picture (Main.enterPip)
+    // Mini player (Main.miniPlayer): "My videos" while something plays keeps it playing; this page stays loaded and
+    // Main shrinks it onto the sidebar's Now playing card. Like picture in picture, only the stage is left of it.
+    readonly property bool mini: !!(appWindow && appWindow.miniPlayer)
+    readonly property bool bare: pip || mini
+    property string nowTitle: ""        // what plays, for the Now playing card (mediaTick)
+    property string nowArtist: ""
+    function goMini() {
+        if (full) appWindow.showNormal()
+        backend.savePosition(player.pos, player.dur)
+        appWindow.miniFor = backend.lessonId
+        appWindow.miniPlayer = true
+    }
     function togglePip() {
         if (!appWindow) return
         if (pip) { appWindow.leavePip(); return }
@@ -79,7 +92,7 @@ Item {
     }
     Connections {
         target: deck
-        function onLiveEnded(summary) { if (player.leaveAfterEnd) player.leave(true) }
+        function onLiveEnded(summary) { if (player.leaveAfterEnd) player.quit(true) }
     }
     property bool controlsShown: true
     readonly property var cur: backend.current
@@ -93,7 +106,13 @@ Item {
         backend.savePosition(player.pos, player.dur)
         video.paused = true
     }
+    // "My videos", the sidebar, Back: on to the library. While it plays it plays on, small (goMini); else quit()
     function leave(force) {
+        if (force !== true && ready && !casting && !isPaused && !pip && !mini) goMini()
+        else quit(force)
+    }
+    function quit(force) {
+        if (mini) appWindow.miniPlayer = false
         if (liveHere && force !== true) {     // leaving the player ends the live room: ask first (in the Live panel)
             if (full) appWindow.showNormal()
             if (pip) appWindow.leavePip()
@@ -133,6 +152,8 @@ Item {
             cover = e.cover || ""
         }
         nowCover = cover
+        nowTitle = title
+        nowArtist = artist || albumName
         if (!media) return
         const key = [title, artist, albumName, cover, album, cur.nextEpisode, cur.prevEpisode].join("
 ")
@@ -304,8 +325,8 @@ Item {
     Rectangle {
         id: topBar
         anchors { left: parent.left; right: parent.right; top: parent.top }
-        height: player.full || player.pip ? 0 : 60
-        visible: !player.full && !player.pip
+        height: player.full || player.bare ? 0 : 60
+        visible: !player.full && !player.bare
         color: Theme.side
         Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: Theme.line }
         RowLayout {
@@ -399,6 +420,39 @@ Item {
                         text: player.series ? (player.cur.videoTitle || player.cur.video || "") : ""
                         font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
                         elide: Text.ElideMiddle
+                    }
+                }
+            }
+            // not on air: Go live puts what plays here on air at once, for everyone (the console picks who)
+            AbstractButton {
+                id: goLiveChip
+                objectName: "playerGoLive"
+                visible: !deck.live.on && player.ready && !player.casting
+                enabled: !deck.liveStarting
+                opacity: enabled ? 1 : 0.6
+                implicitHeight: 36
+                implicitWidth: goLiveRow.implicitWidth + 26
+                hoverEnabled: true
+                Accessible.name: qsTr("Go live")
+                onClicked: deck.goLive(backend.lessonId)
+                HoverHandler { cursorShape: Qt.PointingHandCursor }
+                background: Rectangle {
+                    radius: 18
+                    color: goLiveChip.hovered ? Theme.live : Theme.liveSoft
+                    border.width: 1; border.color: Theme.liveLine
+                }
+                contentItem: Item {
+                    Row {
+                        id: goLiveRow
+                        anchors.centerIn: parent
+                        spacing: 7
+                        Icon { anchors.verticalCenter: parent.verticalCenter; name: "live"; size: 14; color: goLiveChip.hovered ? "white" : Theme.live }
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: deck.liveStarting ? qsTr("Getting the video ready…") : qsTr("Go live")
+                            font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold
+                            color: goLiveChip.hovered ? "white" : Theme.text
+                        }
                     }
                 }
             }
@@ -531,7 +585,7 @@ Item {
             left: parent.left; top: topBar.bottom
             right: drawerPane.visible ? drawerPane.left : parent.right
             // the controls move into the HDR overlay window in fullscreen: anchor to them only while they are ours
-            bottom: player.full || player.pip || controls.parent !== player ? parent.bottom : controls.top
+            bottom: player.full || player.bare || controls.parent !== player ? parent.bottom : controls.top
         }
         color: "#050608"
         clip: true
@@ -550,7 +604,7 @@ Item {
             audioDevice: backend.audioDevice
             // HDR / RTX mode: mpv in a native HDR window (not while casting: the TV plays then)
             // (not under a dialog of the main window: Qt can't draw it over the native video, see Main.dialogOpen)
-            nativeOutput: backend.hdrOutput && !player.casting && !player.pip && !(player.appWindow && player.appWindow.dialogOpen)
+            nativeOutput: backend.hdrOutput && !player.casting && !player.bare && !(player.appWindow && player.appWindow.dialogOpen)
             overlay: stageOverlay
             rtxUpscale: backend.rtxUpscale
             rtxHdr: backend.rtxHdr
@@ -578,18 +632,21 @@ Item {
             MouseArea {
                 anchors.fill: parent
                 hoverEnabled: true
-                cursorShape: player.full && !player.controlsShown ? Qt.BlankCursor : Qt.ArrowCursor
+                cursorShape: player.mini ? Qt.PointingHandCursor : player.full && !player.controlsShown ? Qt.BlankCursor : Qt.ArrowCursor
                 onPositionChanged: player.poke()
                 onPressed: if (video.nativeActive) player.appWindow.requestActivate()   // the overlay never takes focus
-                onClicked: { player.poke(); if (player.ready && !player.casting) video.togglePause() }
-                onDoubleClicked: if (player.pip) player.togglePip(); else player.toggleFull()
+                onClicked: {
+                    if (player.mini) { player.appWindow.miniPlayer = false; return }      // the small picture: back to the player
+                    player.poke(); if (player.ready && !player.casting) video.togglePause()
+                }
+                onDoubleClicked: if (player.mini) return; else if (player.pip) player.togglePip(); else player.toggleFull()
             }
 
             // on air: the room's chat and the phones' hearts over the video, and the host's own line
             LiveOverlay {
                 id: liveOverlay
                 anchors.fill: parent
-                visible: player.liveHere && !player.pip
+                visible: player.liveHere && !player.bare
                 canType: !video.nativeActive          // HDR mode's overlay window takes no keyboard: the Live panel's
                 bottomGap: player.full && player.controlsShown ? 128 : 0
             }
@@ -621,7 +678,7 @@ Item {
                         anchors { top: parent.top; right: parent.right; margins: 6 }
                         spacing: 2
                         PipButton { iconName: "pipExit"; tip: qsTr("Back to the app"); onClicked: player.togglePip() }
-                        PipButton { iconName: "close"; tip: qsTr("Close"); onClicked: { player.togglePip(); player.leave() } }
+                        PipButton { iconName: "close"; tip: qsTr("Close"); onClicked: { player.togglePip(); player.quit() } }
                     }
                     Row {
                         anchors.centerIn: parent
@@ -670,7 +727,7 @@ Item {
                 mpv: video
                 mode: backend.visualizer
                 cover: player.nowCover
-                chrome: (!player.full || player.controlsShown) && !player.pip
+                chrome: (!player.full || player.controlsShown) && !player.bare
                 onPicked: (m) => backend.visualizer = m
             }
 
@@ -739,7 +796,7 @@ Item {
                     visible: player.cur.state === "full"
                     kind: "primary"; compact: true; iconName: "folder"
                     text: qsTr("Storage settings")
-                    onClicked: { player.leave(); player.appWindow.openStorage() }
+                    onClicked: { player.quit(); player.appWindow.openStorage() }
                 }
             }
 
@@ -766,7 +823,7 @@ Item {
             // Big play button while paused
             Rectangle {
                 anchors.centerIn: parent
-                visible: player.ready && video.paused && !video.buffering && !player.casting
+                visible: player.ready && video.paused && !video.buffering && !player.casting && !player.mini
                 width: 84; height: 84; radius: 42
                 color: Theme.primary
                 Icon { anchors.centerIn: parent; anchors.horizontalCenterOffset: 3; name: "play"; filled: true; size: 34; color: "white" }
@@ -1008,7 +1065,7 @@ Item {
         height: 104
         radius: player.full ? 18 : 0
         color: player.full ? Qt.rgba(0.07, 0.08, 0.1, 0.82) : Theme.bar
-        visible: (!player.full || player.controlsShown) && !player.pip
+        visible: (!player.full || player.controlsShown) && !player.bare
         // narrow (the sidebar and the drawer open): drop the volume slider, then ±10 s, then the time
         // narrow: fold speed, picture, subtitles, audio, episodes and cast into ⋯ first (the time and the picture
         // and sound panel matter more), then drop the volume slider, ±10 s and the time
@@ -1209,7 +1266,7 @@ Item {
     // ------------------------------------------------------------------ drawer
     Rectangle {
         id: drawerPane
-        visible: (player.drawer || player.tracksOpen || player.effectsOpen || player.liveOpen) && !player.full && !player.pip
+        visible: (player.drawer || player.tracksOpen || player.effectsOpen || player.liveOpen) && !player.full && !player.bare
         width: player.tracksOpen || player.effectsOpen || player.liveOpen ? 400 : 340
         anchors { top: topBar.bottom; bottom: parent.bottom; right: parent.right }
         color: Theme.side

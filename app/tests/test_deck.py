@@ -543,3 +543,65 @@ def test_quitting_lets_go_of_threads_waiting_for_the_gui():
     import shiboken6
     shiboken6.delete(gui)
     assert app is not None
+
+
+def test_a_remote_phone_adds_videos_and_sends_the_pc_live(tmp_path):
+    # a Remote phone runs the PC from anywhere: a magnet link, a .torrent file (in pieces that fit a frame) and
+    # Go live / End live; a Viewer may do none of them
+    import base64
+    src_dir = tmp_path / "src" / "Film"
+    src_dir.mkdir(parents=True)
+    (src_dir / "film.mp4").write_bytes(os.urandom(6 * 1024 * 1024))
+    t = lt.create_torrent(lt.list_files(str(src_dir)), 16 * 1024)      # small pieces: a .torrent of several frames
+    lt.set_piece_hashes(t, str(src_dir.parent))
+    blob = lt.bencode(t.generate())
+    ti = lt.torrent_info(lt.bdecode(blob))
+    assert len(blob) > 3 * 6144
+
+    lib = Library(make_session(46897, **OFF), str(tmp_path / "data"), str(tmp_path / "Videos"))
+    book = PhoneBook(str(tmp_path / "deck"))
+    host = LibraryHost(lib, book)
+    asked = []
+    host.go_live = lambda lid: asked.append(lid) or ("" if lid in lib.lessons else "not_found")
+    host.end_live = lambda: asked.append("end")
+    srv = DeckServer(book, Info("Test PC", "1.19.0", 11900), host, port=0, bind="127.0.0.1")
+    assert srv.start()
+    try:
+        offer = srv.new_offer()
+        ph = Phone(srv.port)
+        ph.pair(offer.code, offer.k)
+        ph.wait("state")
+        magnet = lt.make_magnet_uri(ti)
+        for action, args in (("add", {"magnet": magnet}), ("goLive", {"id": "x"}), ("endLive", {}),
+                             ("addFile", {"up": "a", "seq": 0, "data": "", "last": True})):
+            assert ph.cmd(action, **args)["err"] == "not_allowed"            # a Viewer
+        assert not lib.lessons and not asked
+        assert srv.set_role("phone-a", REMOTE)
+        ph.wait("state")
+
+        assert ph.cmd("add", magnet="https://example.com/x.torrent")["err"] == "not_magnet"
+        assert ph.cmd("add", magnet="magnet:?xt=urn:btih:nothex")["err"] == "bad_magnet"
+        r = ph.cmd("add", magnet=magnet)
+        assert r["ok"] and r["r"]["new"] and list(lib.lessons) == [r["r"]["id"]]
+        lid = r["r"]["id"]
+        assert ph.cmd("add", magnet=magnet)["r"] == {"id": lid, "new": False}     # twice: the same video
+        lib.remove(lid, False)
+        assert not lib.lessons
+
+        parts = [blob[i:i + 6144] for i in range(0, len(blob), 6144)]
+        for n, part in enumerate(parts):
+            r = ph.cmd("addFile", up="u1", seq=n, data=base64.b64encode(part).decode(), last=n == len(parts) - 1)
+            assert r["ok"], r
+        assert r["r"]["new"] and list(lib.lessons) == [r["r"]["id"]]
+        assert lib.handles[r["r"]["id"]].status().has_metadata                 # the file itself, not a magnet
+        lid = r["r"]["id"]
+        assert ph.cmd("addFile", up="u2", seq=1, data="", last=True)["err"] == "bad_args"     # out of step
+        assert ph.cmd("addFile", up="u3", seq=0, data=base64.b64encode(b"not a torrent").decode(), last=True)["err"] == "bad_torrent"
+
+        assert ph.cmd("goLive", id="nope")["err"] == "not_found"
+        assert ph.cmd("goLive", id=lid)["ok"] and ph.cmd("endLive")["ok"]
+        assert asked == ["nope", lid, "end"]
+        ph.close()
+    finally:
+        srv.stop()
+        host.stop_all()

@@ -59,6 +59,7 @@ Item {
 
     // ---- views (settings libraryView / libraryGroups): the same videos as cards, small pictures, rows, a table
     // or a tree, in one run or under a heading for each kind
+    readonly property bool low: height < 900      // a short window: a smaller Continue watching card
     readonly property string view: backend.libraryView
     readonly property bool grouped: backend.libraryGroups
     // the Details view's order: a click on a heading sorts by it, a second click turns it round, a third goes
@@ -126,26 +127,24 @@ Item {
     Rectangle { anchors.fill: parent; color: Theme.bg }
 
     // ---------------------------------------------------------------- main
-    Flickable {
-        id: flick
+    // Continue watching and the "Videos on this computer" line (its count, Groups, the views) stay where they are;
+    // only the videos under them scroll (เฮีย 2026-12-13: the whole page used to scroll, heading and all)
+    Item {
+        id: frame
         anchors { top: parent.top; bottom: parent.bottom; left: parent.left; right: parent.right }
-        contentWidth: width
-        contentHeight: mainCol.implicitHeight + 64
-        clip: true
-        boundsBehavior: Flickable.StopAtBounds
-        ScrollBar.vertical: ScrollBar {}
 
         ColumnLayout {
             id: mainCol
             x: 32
             y: 28
-            width: flick.width - 64
+            width: frame.width - 64
+            height: frame.height - 28
             spacing: 24
 
             // Continue watching / first-run hero
             Rectangle {
                 Layout.fillWidth: true
-                implicitHeight: 248
+                implicitHeight: page.low ? 172 : 248
                 radius: 20
                 color: Theme.card
                 border.color: Theme.line
@@ -155,7 +154,7 @@ Item {
                     anchors.margins: 16
                     spacing: 28
                     Thumb {
-                        Layout.preferredWidth: 384
+                        Layout.preferredWidth: page.low ? 249 : 384
                         Layout.fillHeight: true
                         tone: 0
                         lesson: page.hero
@@ -170,12 +169,12 @@ Item {
                             Layout.fillWidth: true
                             text: page.hero ? (page.hero.title || page.hero.name) : ""
                             font.family: Theme.font; font.pixelSize: 24; font.weight: Font.Bold; color: Theme.text
-                            elide: Text.ElideRight; maximumLineCount: 2; wrapMode: Text.Wrap
+                            elide: Text.ElideRight; maximumLineCount: page.low ? 1 : 2; wrapMode: Text.Wrap
                         }
                         StatusChip { lesson: page.hero; Layout.topMargin: 2 }
                         Text {
                             Layout.fillWidth: true
-                            visible: page.hero !== null && page.hero.size > 0
+                            visible: page.hero !== null && page.hero.size > 0 && !page.low
                             text: !page.hero ? "" : [
                                 qsTr("%1 of %2").arg(Theme.bytes(page.hero.done)).arg(Theme.bytes(page.hero.size)) + " (" + Math.floor(page.hero.progress * 100) + "%)",
                                 page.hero.episodes > 1 ? qsTr("Episode %1 of %2").arg(page.hero.episodeNo).arg(page.hero.episodes)
@@ -188,7 +187,7 @@ Item {
                             elide: Text.ElideRight
                         }
                         RowLayout {
-                            Layout.topMargin: 12
+                            Layout.topMargin: page.low ? 2 : 12
                             spacing: 10
                             AppButton { kind: "primary"; iconName: "play"; text: qsTr("Resume"); onClicked: backend.play(page.hero.id) }
                             AppButton {
@@ -311,219 +310,238 @@ Item {
                 font.family: Theme.font; font.pixelSize: 14; color: Theme.dim
             }
 
-            Repeater {
-                model: page.sections.length
+            Flickable {
+                id: flick
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.topMargin: -6
+                Layout.rightMargin: -24            // the scroll bar sits in the page's margin, clear of the cards
+                contentWidth: width
+                contentHeight: listCol.implicitHeight + 36
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                ScrollBar.vertical: ScrollBar {}
+
                 ColumnLayout {
-                    id: sect
-                    required property int index
-                    readonly property var sec: page.sections[index] || ({ key: "", items: [] })
-                    readonly property var items: sec.items || []
-                    Layout.fillWidth: true
-                    Layout.topMargin: page.grouped && index > 0 ? 8 : 0
-                    spacing: 14
-
-                    // the group's heading: its picture in its own colour, its name, how many, a line to the edge
-                    RowLayout {
-                        Layout.fillWidth: true
-                        visible: page.grouped
-                        spacing: 10
-                        Rectangle {
-                            width: 30; height: 30; radius: 9
-                            color: Qt.alpha(sect.sec.ink || Theme.accent, Theme.dark ? 0.16 : 0.22)
-                            border.color: Qt.alpha(sect.sec.ink || Theme.accent, 0.35)
-                            Icon {
-                                anchors.centerIn: parent
-                                name: sect.sec.icon || ""; size: 16
-                                color: Theme.dark ? (sect.sec.ink || Theme.accent) : Qt.darker(sect.sec.ink || Theme.accent, 1.9)
-                            }
-                        }
-                        Text {
-                            text: sect.sec.name || ""
-                            font.family: Theme.font; font.pixelSize: 15; font.weight: Font.Bold; color: Theme.text
-                        }
-                        Rectangle {
-                            implicitWidth: nText.implicitWidth + 14; implicitHeight: 20; radius: 10
-                            color: Theme.tile
-                            Text {
-                                id: nText
-                                anchors.centerIn: parent
-                                text: sect.items.length
-                                font.family: Theme.mono; font.pixelSize: 11; color: Theme.dim
-                            }
-                        }
-                        Rectangle {
+                    id: listCol
+                    y: 6
+                    width: flick.width - 24
+                    spacing: 24
+                    Repeater {
+                        model: page.sections.length
+                        ColumnLayout {
+                            id: sect
+                            required property int index
+                            readonly property var sec: page.sections[index] || ({ key: "", items: [] })
+                            readonly property var items: sec.items || []
                             Layout.fillWidth: true
-                            height: 1
-                            gradient: Gradient {
-                                orientation: Gradient.Horizontal
-                                GradientStop { position: 0; color: Qt.alpha(sect.sec.ink || Theme.accent, 0.45) }
-                                GradientStop { position: 1; color: "transparent" }
-                            }
-                        }
-                    }
-
-                    Loader {
-                        Layout.fillWidth: true
-                        sourceComponent: page.view === "tiles" ? tilesView : page.view === "list" ? listView
-                                       : page.view === "details" ? detailsView : page.view === "tree" ? treeView : gridView
-                    }
-
-                    Component {
-                        id: gridView
-                        Flow {
-                            id: grid
-                            spacing: 16
-                            // cards between 200 and 260 px wide; a wide window gets more columns, not bigger cards
-                            readonly property int cols: Math.max(1, Math.floor((width + spacing) / (200 + spacing)))
-                            readonly property real cardW: Math.min(260, (width - spacing * (cols - 1)) / cols)
-                            Repeater {
-                                model: sect.items.length
-                                LessonCard {
-                                    required property int index
-                                    readonly property var info: sect.items[index] || null
-                                    visible: info !== null
-                                    width: grid.cardW
-                                    onDetailsRequested: details.show(info.id)
-                                    lesson: info || ({})
-                                    tone: index % 4
-                                    statusText: info ? page.stateText(info) : ""
-                                    statusIcon: info ? page.stateIcon(info) : ""
-                                }
-                            }
-                        }
-                    }
-                    Component {
-                        id: tilesView
-                        Flow {
-                            id: tiles
+                            Layout.topMargin: page.grouped && index > 0 ? 8 : 0
                             spacing: 14
-                            readonly property int cols: Math.max(2, Math.floor((width + spacing) / (132 + spacing)))
-                            readonly property real tileW: Math.min(170, (width - spacing * (cols - 1)) / cols)
-                            Repeater {
-                                model: sect.items.length
-                                LessonTile {
-                                    required property int index
-                                    readonly property var info: sect.items[index] || null
-                                    visible: info !== null
-                                    width: tiles.tileW
-                                    lesson: info || ({})
-                                    tone: index % 4
-                                    stateColor: info ? page.stateColor(info) : Theme.accent
-                                    onDetailsRequested: details.show(info.id)
-                                }
-                            }
-                        }
-                    }
-                    Component {
-                        id: listView
-                        Rectangle {
-                            implicitHeight: listCol.implicitHeight
-                            radius: 16
-                            color: Theme.card
-                            border.color: Theme.line
-                            clip: true
-                            Column {
-                                id: listCol
-                                width: parent.width
-                                Repeater {
-                                    model: sect.items.length
-                                    LessonRow {
-                                        required property int index
-                                        readonly property var info: sect.items[index] || null
-                                        visible: info !== null
-                                        width: listCol.width
-                                        lesson: info || ({})
-                                        tone: index % 4
-                                        last: index === sect.items.length - 1
-                                        statusText: info ? page.stateText(info) : ""
-                                        statusIcon: info ? page.stateIcon(info) : ""
-                                        stateColor: info ? page.stateColor(info) : Theme.accent
-                                        onDetailsRequested: details.show(info.id)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    Component {
-                        id: treeView
-                        Rectangle {
-                            implicitHeight: treeCol.implicitHeight
-                            radius: 16
-                            color: Theme.card
-                            border.color: Theme.line
-                            clip: true
-                            Column {
-                                id: treeCol
-                                width: parent.width
-                                Repeater {
-                                    model: sect.items.length
-                                    LessonRow {
-                                        required property int index
-                                        readonly property var info: sect.items[index] || null
-                                        visible: info !== null
-                                        width: treeCol.width
-                                        tree: true
-                                        open: info !== null && page.openIds[info.id] === true
-                                        onToggled2: page.toggleOpen(info.id)
-                                        lesson: info || ({})
-                                        tone: index % 4
-                                        last: index === sect.items.length - 1
-                                        statusText: info ? page.stateText(info) : ""
-                                        statusIcon: info ? page.stateIcon(info) : ""
-                                        stateColor: info ? page.stateColor(info) : Theme.accent
-                                        onDetailsRequested: details.show(info.id)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    Component {
-                        id: detailsView
-                        Rectangle {
-                            implicitHeight: tableCol.implicitHeight
-                            radius: 16
-                            color: Theme.card
-                            border.color: Theme.line
-                            clip: true
-                            Column {
-                                id: tableCol
-                                width: parent.width
-                                // the headings: a click sorts by that column
+
+                            // the group's heading: its picture in its own colour, its name, how many, a line to the edge
+                            RowLayout {
+                                Layout.fillWidth: true
+                                visible: page.grouped
+                                spacing: 10
                                 Rectangle {
-                                    width: parent.width
-                                    height: 36
-                                    color: Theme.dark ? Qt.rgba(1, 1, 1, 0.03) : Qt.rgba(0, 0, 0, 0.025)
-                                    RowLayout {
-                                        anchors { fill: parent; leftMargin: 12; rightMargin: 8 }
-                                        spacing: 14
-                                        ColHead { Layout.fillWidth: true; key: "name"; text: qsTr("Name"); leftSide: true }
-                                        ColHead { w: page.cols.state; key: "state"; text: qsTr("Status"); leftSide: true }
-                                        ColHead { w: page.cols.progress; key: "progress"; text: qsTr("Progress"); leftSide: true }
-                                        ColHead { w: page.cols.size; key: "size"; text: qsTr("Size") }
-                                        ColHead { w: page.cols.files; key: "files"; text: qsTr("Files") }
-                                        ColHead { w: page.cols.peers; key: "peers"; text: qsTr("Peers") }
-                                        ColHead { w: page.cols.speed; key: "speed"; text: qsTr("Speed") }
-                                        ColHead { w: page.cols.shared; key: "shared"; text: qsTr("Shared") }
-                                        ColHead { w: page.cols.added; key: "added"; text: qsTr("Added") }
-                                        Item { Layout.preferredWidth: 88 }
+                                    width: 30; height: 30; radius: 9
+                                    color: Qt.alpha(sect.sec.ink || Theme.accent, Theme.dark ? 0.16 : 0.22)
+                                    border.color: Qt.alpha(sect.sec.ink || Theme.accent, 0.35)
+                                    Icon {
+                                        anchors.centerIn: parent
+                                        name: sect.sec.icon || ""; size: 16
+                                        color: Theme.dark ? (sect.sec.ink || Theme.accent) : Qt.darker(sect.sec.ink || Theme.accent, 1.9)
                                     }
-                                    Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.line }
                                 }
-                                Repeater {
-                                    model: sect.items.length
-                                    LessonLine {
-                                        required property int index
-                                        readonly property var info: sect.items[index] || null
-                                        visible: info !== null
-                                        width: tableCol.width
-                                        lesson: info || ({})
-                                        cols: page.cols
-                                        last: index === sect.items.length - 1
-                                        added: info ? page.addedText(info.added) : ""
-                                        statusText: info ? page.stateText(info) : ""
-                                        statusIcon: info ? page.stateIcon(info) : ""
-                                        stateColor: info ? page.stateColor(info) : Theme.accent
-                                        onDetailsRequested: details.show(info.id)
+                                Text {
+                                    text: sect.sec.name || ""
+                                    font.family: Theme.font; font.pixelSize: 15; font.weight: Font.Bold; color: Theme.text
+                                }
+                                Rectangle {
+                                    implicitWidth: nText.implicitWidth + 14; implicitHeight: 20; radius: 10
+                                    color: Theme.tile
+                                    Text {
+                                        id: nText
+                                        anchors.centerIn: parent
+                                        text: sect.items.length
+                                        font.family: Theme.mono; font.pixelSize: 11; color: Theme.dim
+                                    }
+                                }
+                                Rectangle {
+                                    Layout.fillWidth: true
+                                    height: 1
+                                    gradient: Gradient {
+                                        orientation: Gradient.Horizontal
+                                        GradientStop { position: 0; color: Qt.alpha(sect.sec.ink || Theme.accent, 0.45) }
+                                        GradientStop { position: 1; color: "transparent" }
+                                    }
+                                }
+                            }
+
+                            Loader {
+                                Layout.fillWidth: true
+                                sourceComponent: page.view === "tiles" ? tilesView : page.view === "list" ? listView
+                                               : page.view === "details" ? detailsView : page.view === "tree" ? treeView : gridView
+                            }
+
+                            Component {
+                                id: gridView
+                                Flow {
+                                    id: grid
+                                    spacing: 16
+                                    // cards between 200 and 260 px wide; a wide window gets more columns, not bigger cards
+                                    readonly property int cols: Math.max(1, Math.floor((width + spacing) / (200 + spacing)))
+                                    readonly property real cardW: Math.min(260, (width - spacing * (cols - 1)) / cols)
+                                    Repeater {
+                                        model: sect.items.length
+                                        LessonCard {
+                                            required property int index
+                                            readonly property var info: sect.items[index] || null
+                                            visible: info !== null
+                                            width: grid.cardW
+                                            onDetailsRequested: details.show(info.id)
+                                            lesson: info || ({})
+                                            tone: index % 4
+                                            statusText: info ? page.stateText(info) : ""
+                                            statusIcon: info ? page.stateIcon(info) : ""
+                                        }
+                                    }
+                                }
+                            }
+                            Component {
+                                id: tilesView
+                                Flow {
+                                    id: tiles
+                                    spacing: 14
+                                    readonly property int cols: Math.max(2, Math.floor((width + spacing) / (132 + spacing)))
+                                    readonly property real tileW: Math.min(170, (width - spacing * (cols - 1)) / cols)
+                                    Repeater {
+                                        model: sect.items.length
+                                        LessonTile {
+                                            required property int index
+                                            readonly property var info: sect.items[index] || null
+                                            visible: info !== null
+                                            width: tiles.tileW
+                                            lesson: info || ({})
+                                            tone: index % 4
+                                            stateColor: info ? page.stateColor(info) : Theme.accent
+                                            onDetailsRequested: details.show(info.id)
+                                        }
+                                    }
+                                }
+                            }
+                            Component {
+                                id: listView
+                                Rectangle {
+                                    implicitHeight: listCol.implicitHeight
+                                    radius: 16
+                                    color: Theme.card
+                                    border.color: Theme.line
+                                    clip: true
+                                    Column {
+                                        id: listCol
+                                        width: parent.width
+                                        Repeater {
+                                            model: sect.items.length
+                                            LessonRow {
+                                                required property int index
+                                                readonly property var info: sect.items[index] || null
+                                                visible: info !== null
+                                                width: listCol.width
+                                                lesson: info || ({})
+                                                tone: index % 4
+                                                last: index === sect.items.length - 1
+                                                statusText: info ? page.stateText(info) : ""
+                                                statusIcon: info ? page.stateIcon(info) : ""
+                                                stateColor: info ? page.stateColor(info) : Theme.accent
+                                                onDetailsRequested: details.show(info.id)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            Component {
+                                id: treeView
+                                Rectangle {
+                                    implicitHeight: treeCol.implicitHeight
+                                    radius: 16
+                                    color: Theme.card
+                                    border.color: Theme.line
+                                    clip: true
+                                    Column {
+                                        id: treeCol
+                                        width: parent.width
+                                        Repeater {
+                                            model: sect.items.length
+                                            LessonRow {
+                                                required property int index
+                                                readonly property var info: sect.items[index] || null
+                                                visible: info !== null
+                                                width: treeCol.width
+                                                tree: true
+                                                open: info !== null && page.openIds[info.id] === true
+                                                onToggled2: page.toggleOpen(info.id)
+                                                lesson: info || ({})
+                                                tone: index % 4
+                                                last: index === sect.items.length - 1
+                                                statusText: info ? page.stateText(info) : ""
+                                                statusIcon: info ? page.stateIcon(info) : ""
+                                                stateColor: info ? page.stateColor(info) : Theme.accent
+                                                onDetailsRequested: details.show(info.id)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            Component {
+                                id: detailsView
+                                Rectangle {
+                                    implicitHeight: tableCol.implicitHeight
+                                    radius: 16
+                                    color: Theme.card
+                                    border.color: Theme.line
+                                    clip: true
+                                    Column {
+                                        id: tableCol
+                                        width: parent.width
+                                        // the headings: a click sorts by that column
+                                        Rectangle {
+                                            width: parent.width
+                                            height: 36
+                                            color: Theme.dark ? Qt.rgba(1, 1, 1, 0.03) : Qt.rgba(0, 0, 0, 0.025)
+                                            RowLayout {
+                                                anchors { fill: parent; leftMargin: 12; rightMargin: 8 }
+                                                spacing: 14
+                                                ColHead { Layout.fillWidth: true; key: "name"; text: qsTr("Name"); leftSide: true }
+                                                ColHead { w: page.cols.state; key: "state"; text: qsTr("Status"); leftSide: true }
+                                                ColHead { w: page.cols.progress; key: "progress"; text: qsTr("Progress"); leftSide: true }
+                                                ColHead { w: page.cols.size; key: "size"; text: qsTr("Size") }
+                                                ColHead { w: page.cols.files; key: "files"; text: qsTr("Files") }
+                                                ColHead { w: page.cols.peers; key: "peers"; text: qsTr("Peers") }
+                                                ColHead { w: page.cols.speed; key: "speed"; text: qsTr("Speed") }
+                                                ColHead { w: page.cols.shared; key: "shared"; text: qsTr("Shared") }
+                                                ColHead { w: page.cols.added; key: "added"; text: qsTr("Added") }
+                                                Item { Layout.preferredWidth: 88 }
+                                            }
+                                            Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.line }
+                                        }
+                                        Repeater {
+                                            model: sect.items.length
+                                            LessonLine {
+                                                required property int index
+                                                readonly property var info: sect.items[index] || null
+                                                visible: info !== null
+                                                width: tableCol.width
+                                                lesson: info || ({})
+                                                cols: page.cols
+                                                last: index === sect.items.length - 1
+                                                added: info ? page.addedText(info.added) : ""
+                                                statusText: info ? page.stateText(info) : ""
+                                                statusIcon: info ? page.stateIcon(info) : ""
+                                                stateColor: info ? page.stateColor(info) : Theme.accent
+                                                onDetailsRequested: details.show(info.id)
+                                            }
+                                        }
                                     }
                                 }
                             }

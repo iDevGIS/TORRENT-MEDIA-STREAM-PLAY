@@ -7,6 +7,7 @@ import '../deck/deck.dart';
 import 'cards.dart';
 import 'kit.dart';
 import 'player_screen.dart';
+import 'remote_screen.dart' show endLive, goLive;
 
 /// Play a video (an episode, from the start): a paused one asks first.
 Future<void> playVideo(BuildContext context, Deck deck, Map<String, dynamic> v, {int episode = -1, bool fromStart = false}) async {
@@ -252,6 +253,14 @@ Glass(
                     RoundBtn('restart', size: 46, label: 'Start over', onTap: () => playVideo(context, deck, v, fromStart: true)),
                   ],
                 ]),
+                // a Remote sends the PC live on this video (the PC's player opens it and leads the room)
+                if (deck.isRemote) ...[
+                  const SizedBox(height: 8),
+                  deck.live['on'] == true && deck.live['id'] == v['id']
+                      ? Btn('End live', icon: 'live', kind: 'warm', height: 40, size: 13, expand: true, onTap: () => endLive(context, deck))
+                      : Btn('Go live on the PC', icon: 'live', kind: 'glass', height: 40, size: 13, expand: true,
+                          onTap: deck.live['on'] == true ? null : () => goLive(context, deck, v['id'] as String)),
+                ],
                 if (list) ...[
                   const SizedBox(height: 14),
                   Row(children: [

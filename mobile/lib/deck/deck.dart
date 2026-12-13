@@ -721,6 +721,20 @@ class Deck extends ChangeNotifier {
     return r.ok && via == 'p2p' ? CmdResult(true, null, _local(r.r)) : r;
   }
 
+  /// A Remote adds a .torrent file to the PC's library: sent in pieces that fit a frame (the PC takes 8 MB at most).
+  Future<CmdResult> addTorrent(List<int> bytes) async {
+    if (bytes.isEmpty) return const CmdResult(false, 'bad_torrent');
+    if (bytes.length > kTorrentMax) return const CmdResult(false, 'too_large');
+    final up = DateTime.now().microsecondsSinceEpoch.toRadixString(36);
+    var r = const CmdResult(false, 'bad_torrent');
+    for (var at = 0, seq = 0; at < bytes.length; at += kTorrentPart, seq++) {
+      final end = at + kTorrentPart < bytes.length ? at + kTorrentPart : bytes.length;
+      r = await cmd('addFile', {'up': up, 'seq': seq, 'data': base64.encode(bytes.sublist(at, end)), 'last': end == bytes.length});
+      if (!r.ok) return r;
+    }
+    return r;
+  }
+
   /// Forgets the current PC on this phone (the PC still lists it until it is unpaired there). The next paired PC,
   /// if any, becomes current; with none left the app shows pairing.
   Future<void> forget({bool local = false}) async {
@@ -763,7 +777,15 @@ class Deck extends ChangeNotifier {
 }
 
 /// Words for the PC's error codes (pairing and commands).
+const kTorrentMax = 8 * 1024 * 1024; // host.py TORRENT_MAX
+const kTorrentPart = 6144; // bytes of a .torrent in one frame (11 KB of JSON at most)
+
 String errorText(String code) => switch (code) {
+      'not_magnet' || 'empty' => 'That is not a magnet link. It starts with "magnet:".',
+      'bad_magnet' => "The PC couldn't read that magnet link.",
+      'bad_torrent' => "That file isn't a .torrent the PC can read.",
+      'too_large' => 'That .torrent file is too big to send from the phone (8 MB at most).',
+      'busy' => 'The PC is already live. End that room first.',
       'bad_code' => 'That code is not the one on the PC. Try again.',
       'expired' => 'The code ran out. Open Pair a phone on the PC for a new one.',
       'unreachable' => "Can't reach the PC. Check the app is open on the PC, and the phone is on its Wi-Fi or the PC can be reached from anywhere.",

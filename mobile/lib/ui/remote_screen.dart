@@ -4,8 +4,11 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:file_selector/file_selector.dart';
+import 'package:flutter/services.dart' show Clipboard;
 import 'package:material_ui/material_ui.dart';
 
+import '../core/session.dart' show CmdResult;
 import '../deck/deck.dart';
 import 'cards.dart';
 import 'kit.dart';
@@ -156,6 +159,19 @@ class _RemoteScreenState extends State<RemoteScreen> {
             ),
           ),
           Padding(
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+            child: Row(children: [
+              Expanded(
+                child: Btn('Add a video', icon: 'plus', kind: 'glass', height: 44, size: 13.5, expand: true,
+                    onTap: deck.status == DeckStatus.online ? () => showAddVideo(context, deck) : null),
+              ),
+              if (deck.live['on'] == true) ...[
+                const SizedBox(width: 8),
+                Btn('End live', icon: 'live', kind: 'warm', height: 44, size: 13.5, onTap: () => endLive(context, deck)),
+              ],
+            ]),
+          ),
+          Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
             child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Text('Videos', style: sora(15, color: t.text)),
@@ -181,6 +197,134 @@ class _RemoteScreenState extends State<RemoteScreen> {
           ),
         ]);
       },
+    );
+  }
+}
+
+/// A Remote sends the PC live on a video: the PC's player opens it and leads the room, as its own Go live does.
+Future<void> goLive(BuildContext context, Deck deck, String id) async {
+  final r = await deck.cmd('goLive', {'id': id});
+  if (!context.mounted) return;
+  if (!r.ok) return showError(context, r.err);
+  toast(context, 'The PC is going live. Join from the Live tab.', icon: 'live');
+}
+
+Future<void> endLive(BuildContext context, Deck deck) async {
+  final r = await deck.cmd('endLive');
+  if (!context.mounted) return;
+  if (!r.ok) return showError(context, r.err);
+  toast(context, 'The live room has ended', icon: 'live', grad: kWarm);
+}
+
+/// Add a video to the PC's library from here: a magnet link, or a .torrent file on this phone.
+Future<void> showAddVideo(BuildContext context, Deck deck) => showDeckSheet(context, (ctx) => _AddVideo(deck: deck));
+
+class _AddVideo extends StatefulWidget {
+  const _AddVideo({required this.deck});
+  final Deck deck;
+
+  @override
+  State<_AddVideo> createState() => _AddVideoState();
+}
+
+class _AddVideoState extends State<_AddVideo> {
+  final link = TextEditingController();
+  bool busy = false;
+  String error = '';
+
+  @override
+  void dispose() {
+    link.dispose();
+    super.dispose();
+  }
+
+  Future<void> _done(Future<CmdResult> Function() send) async {
+    setState(() {
+      busy = true;
+      error = '';
+    });
+    final r = await send();
+    if (!mounted) return;
+    if (!r.ok) {
+      setState(() {
+        busy = false;
+        error = errorText(r.err ?? '');
+      });
+      return;
+    }
+    await widget.deck.refresh();
+    if (!mounted) return;
+    final fresh = r.r['new'] != false;
+    Navigator.of(context).pop();
+    toast(context, fresh ? 'Added. The PC is getting it now.' : "It's already in the PC's library.", icon: fresh ? 'check' : 'info');
+  }
+
+  Future<void> _paste() async {
+    final text = (await Clipboard.getData('text/plain'))?.text?.trim() ?? '';
+    if (text.isNotEmpty) setState(() => link.text = text);
+  }
+
+  Future<void> _pick() async {
+    // no type filter: phones' file pickers don't know .torrent and would grey every file out
+    final XFile? f = await openFile();
+    if (f == null || !mounted) return;
+    final size = await f.length();
+    if (!mounted) return;
+    if (size > kTorrentMax) return setState(() => error = errorText('too_large'));
+    final bytes = await f.readAsBytes();
+    if (!mounted) return;
+    await _done(() => widget.deck.addTorrent(bytes));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    final ok = link.text.trim().toLowerCase().startsWith('magnet:');
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Add a video', style: sora(22, color: t.text)),
+        const SizedBox(height: 2),
+        Text("To ${widget.deck.pcName}'s library · it downloads there", style: tx(12.5, color: t.dim)),
+        const SizedBox(height: 16),
+        Text('Magnet link', style: tx(12.5, w: 800, color: t.dim)),
+        const SizedBox(height: 6),
+        Row(children: [
+          Expanded(
+            child: Glass(
+              radius: 16,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              child: TextField(
+                controller: link,
+                maxLines: 1,
+                autocorrect: false,
+                enableSuggestions: false,
+                keyboardType: TextInputType.url,
+                style: tx(14, w: 600, color: t.text),
+                cursorColor: t.accentInk,
+                onChanged: (_) => setState(() => error = ''),
+                decoration: InputDecoration.collapsed(hintText: 'magnet:?xt=…', hintStyle: tx(14, color: t.dim)),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Btn('Paste', kind: 'tile', height: 44, size: 13, onTap: busy ? null : _paste),
+        ]),
+        const SizedBox(height: 10),
+        Btn('Add this link', icon: 'link', kind: 'grad', height: 46, size: 14, expand: true,
+            onTap: busy || !ok ? null : () => _done(() => widget.deck.cmd('add', {'magnet': link.text.trim()}))),
+        const SizedBox(height: 16),
+        Text('Or a .torrent file on this phone', style: tx(12.5, w: 800, color: t.dim)),
+        const SizedBox(height: 6),
+        Btn(busy ? 'Sending to the PC…' : 'Choose a .torrent file', icon: 'plus', kind: 'glass', height: 46, size: 14, expand: true,
+            onTap: busy ? null : _pick),
+        if (error.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Text(error, style: tx(12.5, w: 600, color: t.amber)),
+        ],
+        const SizedBox(height: 10),
+        Text('Only add what you own or may share.', style: tx(11.5, color: t.dim)),
+      ]),
     );
   }
 }

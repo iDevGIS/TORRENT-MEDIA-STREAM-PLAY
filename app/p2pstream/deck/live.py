@@ -41,6 +41,9 @@ MAX_H = 720            # one ladder for the room: 720p is clear on a phone and f
 VIDEO_KBPS = 3500
 AUDIO_KBPS = 128
 MAX_FPS = 30
+MUSIC_SIZE = (1280, 720)   # a song has no picture: the room draws one (its cover and the sound's bars, music_graph)
+MUSIC_FPS = 25
+MUSIC_KBPS = 900           # that picture hardly moves
 # Keeping the room on the host's second: the phones show a picture ~LEAD after the PC sends it (network, jitter
 # buffer), so the room runs LEAD ahead of the player. Ahead by more than AHEAD_SLACK, it slows down a little
 # (SLEW: each picture comes that much later) until it is back: the player's clock runs ~0.7 % slower than the room's
@@ -88,10 +91,29 @@ def burned_subs(t: dict) -> bool:
     return bool(t["sid"] or t["file"]) and bool(t["image"])
 
 
-def encode_options(encoder: str, fps: int) -> str:
+def music_graph(aid: int, cover: bool) -> str:
+    """mpv's lavfi-complex for a song: the picture the room sends is made here, so every phone and browser shows it
+    as it shows a video. The cover (vid1: the file's own picture, or the cover file given to mpv) blurred behind and
+    whole in the middle, the sound's bars under it. The bars lead: they end with the song, and the cover's one frame
+    is repeated under them (overlay's own way with a stream that ended)."""
+    w, h = MUSIC_SIZE
+    bars = (f"[a]aformat=channel_layouts=mono,showfreqs=s=64x150:rate={MUSIC_FPS}:mode=bar:fscale=log:ascale=cbrt:"
+            f"win_size=2048:averaging=2:colors=white,scale=1024:150:flags=neighbor,format=rgba,"
+            f"colorchannelmixer=aa=0.7[bars]")
+    head = f"[aid{aid}]asplit[ao][a];{bars};color=c=0x14121f:s={w}x{h}:r={MUSIC_FPS}[base]"
+    if not cover:
+        return f"{head};[base][bars]overlay=128:285:shortest=1,format=yuv420p[vo]"
+    return (f"{head};[vid1]split[c1][c2];"
+            f"[c1]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},gblur=sigma=40,eq=brightness=-0.25[bg];"
+            f"[c2]scale=360:360:force_original_aspect_ratio=decrease[cov];"
+            f"[base][bg]overlay[x1];[x1][cov]overlay=(W-w)/2:90+(360-h)/2[x2];"
+            f"[x2][bars]overlay=128:530:shortest=1,format=yuv420p[vo]")
+
+
+def encode_options(encoder: str, fps: int, kbps: int = VIDEO_KBPS) -> str:
     """Every phone decodes it in hardware: constrained baseline, no B-frames, a keyframe each second (a phone that
     joins waits at most that: an encode run by mpv can't be asked for one), constant bit rate for the TURN path."""
-    bps = VIDEO_KBPS * 1000
+    bps = kbps * 1000
     common = f"b={bps},maxrate={bps},bufsize={bps},g={fps},bf=0,profile=baseline"
     if encoder == "h264_nvenc":
         return f"preset=p4,tune=ll,rc=cbr,zerolatency=1,forced-idr=1,no-scenecut=1,{common}"
@@ -105,8 +127,10 @@ class Feed:
 
     def __init__(self, url: str, on_packet: Callable[[str, av.Packet], None], *, start: float = 0.0,
                  on_end: Callable[[], None] = lambda: None, max_h: int = MAX_H, tracks: dict | None = None,
-                 t0: float | None = None, on_sub: Callable[[str], None] = lambda text: None):
+                 t0: float | None = None, on_sub: Callable[[str], None] = lambda text: None, cover: str = ""):
         self.url = url
+        self.cover = cover           # a song's cover file, for one that has no picture of its own
+        self.music = False           # no picture in the file: the room draws one (music_graph)
         self.on_packet = on_packet
         self.on_end = on_end
         self.on_sub = on_sub         # (text) on the room's clock: a text subtitle line shows ("" = it went)
@@ -213,13 +237,20 @@ class Feed:
     def _play(self) -> None:
         from . import hls
         info = hls.probe(self.url)
-        if not info or not info["video"]:
-            raise RuntimeError("no picture in this video")
+        if not info or not (info["video"] or info["audio"]):
+            raise RuntimeError("nothing to play in this file")
         self.duration = info["duration"]
-        fps = hls.frame_rate(info["fps"])
-        if fps > MAX_FPS:
-            fps = fps / 2 if fps / 2 >= 23 else fractions.Fraction(MAX_FPS)
-        self.size = out_size(info["width"], info["height"], self.max_h)
+        self.music = not info["video"]
+        if self.music:
+            fps, self.size = fractions.Fraction(MUSIC_FPS), MUSIC_SIZE
+            if info.get("cover") or not os.path.isfile(self.cover):
+                self.cover = ""      # its own picture is vid1 already (or there is none at all)
+            info = dict(info, width=self.size[0], height=self.size[1], hdr=False, cover=bool(info.get("cover") or self.cover))
+        else:
+            fps = hls.frame_rate(info["fps"])
+            if fps > MAX_FPS:
+                fps = fps / 2 if fps / 2 >= 23 else fractions.Fraction(MAX_FPS)
+            self.size = out_size(info["width"], info["height"], self.max_h)
         self.encoder = hls.encoder()
         log.info("live: %dx%d -> %dx%d %.3g fps on %s, sound %s%s", info["width"], info["height"], *self.size,
                  float(fps), self.encoder, "yes" if info["audio"] else "no", ", HDR" if info["hdr"] else "")
@@ -270,6 +301,15 @@ class Feed:
             o.update({k.replace("-", "_"): v for k, v in subtitles.mpv_options(tracks["style"]).items()})
         if not info["audio"]:
             o["audio"] = "no"
+        if self.music:
+            # the picture comes from the sound: lavfi-complex names its own tracks, so no vf, aid or subtitles
+            for k in ("vf", "aid", "sub_visibility", "sub_files"):
+                o.pop(k, None)
+            o.update(sid="no", ovcopts=encode_options(self.encoder, MUSIC_FPS, MUSIC_KBPS),
+                     lavfi_complex=music_graph(tracks["aid"] or 1, info["cover"]))
+            if self.cover:
+                o["cover_art_files"] = self.cover
+            text = False
 
         def on_log(lvl, comp, msg):
             if lvl in ("fatal", "error") and ("filter" in comp or "lavfi" in comp or "Creating filter" in msg):
@@ -643,7 +683,7 @@ class Room:
     # -- the PC ---------------------------------------------------------------------------------------------------------
     async def open(self, url: str, *, name: str, title: str, lid: str, episode: int = -1, who: str = "all",
                    allowed=(), chat: bool = True, hearts: bool = True, start: float = 0.0,
-                   cleanup=lambda: None) -> None:
+                   cleanup=lambda: None, cover: str = "") -> None:
         if self.on:
             await self.close()
         self.reset()
@@ -653,14 +693,15 @@ class Room:
         self.chat_on, self.hearts_on = chat, hearts
         self._cleanup = cleanup
         self.fan = Fanout()
-        self.feed = Feed(url, self.fan.put, start=start, on_end=self._ended, on_sub=self._sub)
+        self.feed = Feed(url, self.fan.put, start=start, on_end=self._ended, on_sub=self._sub, cover=cover)
         self.fan.attach(self.loop, self.feed)
         self.feed.start()
         self.on = True
         self.started = time.time()
         await self.tell()
 
-    async def switch(self, url: str, *, title: str, episode: int, start: float = 0.0, cleanup=lambda: None) -> None:
+    async def switch(self, url: str, *, title: str, episode: int, start: float = 0.0, cleanup=lambda: None,
+                     cover: str = "") -> None:
         """Another video for the same room (the host's player went to another episode): the phones stay seated and
         their tracks go on, the new feed keeps the room's clock so packet times never go back."""
         if not self.on:
@@ -673,7 +714,7 @@ class Room:
         self.title, self.episode, self.error = title, episode, ""
         self._cleanup = cleanup
         self.feed = Feed(url, self.fan.put, start=start, on_end=self._ended, tracks=tracks,
-                         t0=old._t0 if old is not None else None, on_sub=self._sub)
+                         t0=old._t0 if old is not None else None, on_sub=self._sub, cover=cover)
         self.fan.attach(self.loop, self.feed)
         if old is not None:
             old.stop()
@@ -830,8 +871,9 @@ class Room:
                 "people": [{"name": s.name, "face": s.face, "color": s.color, "pic": s.pic, "you": s.device == device}
                            for s in self.seats.values()],
                 "chat": self.chat_on, "hearts": self.hearts_on, "count": self.hearts,
-                "subs": bool(f and text_subs(f.tracks)), "burned": bool(f and burned_subs(f.tracks)),
-                "sub": self.sub_now}
+                "subs": bool(f and not f.music and text_subs(f.tracks)),
+                "burned": bool(f and not f.music and burned_subs(f.tracks)),
+                "sub": self.sub_now, "music": bool(f and f.music)}
 
     def summary(self) -> dict:
         """The PC's console."""

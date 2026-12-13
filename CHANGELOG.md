@@ -4,6 +4,32 @@ All notable changes to TORRENT-MEDIA-STREAM-PLAY, the **P2P Stream Play** app (f
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.33.7] - 2026-12-13
+
+### Added
+- **A mini player.** **My videos** (or the sidebar) while something plays no longer stops it: it plays on in a
+  **Now playing** card at the bottom of the sidebar while you browse the library. A video keeps its picture there,
+  music shows its cover; under it the title, a progress line, play / pause, previous and next for a series or an
+  album, back to the player (the picture does that too) and close. Opening another video takes over. When the
+  video was paused, **My videos** closes the player as before.
+- **Go live with music.** The live room takes an album now, not only a movie or a series. A song has no picture, so
+  the room makes one: its cover, the same cover blurred behind it, and bars that move with the sound. Phones and
+  browsers show it as they show a video (no update needed on their side), with the song's title and artist, and
+  the room goes on to the next track with the player.
+- **Go live from a video, or while it plays.** A video's menu has **Go live**, and the player has a **Go live**
+  button beside the status: the room opens at once for everyone you let in, named after the video, and follows
+  the player from where it is. The Go live page is still where you choose who may join.
+- **A Remote phone adds videos and goes live.** In TMSP Deck, a phone the PC made a Remote has **Add a video** in its
+  control room: paste a magnet link or choose a .torrent file on the phone, and the PC adds it to its library and
+  starts downloading, from home or from anywhere. A video's page has **Go live on the PC**: the PC opens it in its
+  player and the room, exactly as its own Go live does, and **End live** ends it. A Viewer can do none of this:
+  the PC checks the role on every command.
+
+### Changed
+- **Only the videos scroll.** In the library, Continue watching and the "Videos on this computer" line (the count,
+  Groups, the views) stay where they are and the videos scroll under them. In a short window the Continue watching
+  card is smaller, so the list keeps its room.
+
 ## [1.33.6] - 2026-12-13
 
 ### Fixed

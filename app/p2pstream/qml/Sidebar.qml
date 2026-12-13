@@ -12,6 +12,16 @@ Item {
     property bool current: true          // false next to the player: no filter is "the page you're on"
     signal navigate(string filter)       // a library filter was picked (Main leaves the player first)
     signal openStorage()
+    // The mini player: the player page while Main draws it small (Main.miniPlayer), else null. The Now playing
+    // card has the room for its picture; Main puts the page's stage at miniX/Y/W/H (in this sidebar's own
+    // coordinates).
+    property var player: null
+    readonly property real miniX: miniCard.x + miniPic.x + miniCol.x
+    readonly property real miniY: miniCard.y + miniPic.y + miniCol.y
+    readonly property real miniW: miniPic.width
+    readonly property real miniH: miniPic.height
+    readonly property bool miniSeen: miniCard.visible
+    readonly property bool miniVideo: player !== null && !player.album
     property int popupKind: Popup.Item      // Popup.Window while the player shows HDR video (Main.popupKind)
     signal openUpdates()
     signal openAbout()
@@ -211,10 +221,141 @@ Item {
                 Item { Layout.fillWidth: true }
             }
         }
+        // Now playing: what went on playing when you came back to the library, always in sight over the foot (the
+        // groups scroll above it). Its picture is the player
+        // itself (click: back to the player), with the track, a progress line and the main buttons under it
+        Rectangle {
+            id: miniCard
+            objectName: "miniPlayer"
+            readonly property var pl: page.player
+            visible: pl !== null
+            anchors { left: parent.left; right: parent.right; bottom: sideFoot.top; leftMargin: 16; rightMargin: 16; bottomMargin: 10 }
+            height: miniCol.implicitHeight + 16
+            radius: 16
+            color: Theme.card
+            border.color: Qt.alpha(Theme.accent, 0.4)
+            Column {
+                id: miniCol
+                x: 8; y: 8
+                width: parent.width - 16
+                spacing: 8
+                Rectangle {
+                    id: miniPic
+                    width: parent.width
+                    height: Math.round(width * 9 / 16)
+                    color: "black"
+                    clip: true
+                    // a video: Main draws the player's stage here. Music has no picture: the track's cover, or a note
+                    Rectangle {
+                        anchors.fill: parent
+                        visible: !page.miniVideo
+                        gradient: Gradient {
+                            GradientStop { position: 0; color: Theme.tones[0] }
+                            GradientStop { position: 1; color: Theme.tones[3] }
+                        }
+                        Icon { anchors.centerIn: parent; name: "note"; size: 34; color: Theme.inks[0]; opacity: 0.8 }
+                        Image {
+                            anchors.fill: parent
+                            source: miniCard.pl && miniCard.pl.nowCover ? miniCard.pl.nowCover : ""
+                            fillMode: Image.PreserveAspectCrop
+                            asynchronous: true
+                            sourceSize.width: 480
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: page.Window.window.miniPlayer = false
+                        }
+                    }
+                }
+                Column {
+                    width: parent.width
+                    spacing: 2
+                    leftPadding: 4
+                    Text {
+                        width: parent.width - 8
+                        text: miniCard.pl ? (miniCard.pl.nowTitle || miniCard.pl.cur.title || miniCard.pl.cur.name || "") : ""
+                        font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                        elide: Text.ElideRight
+                    }
+                    Text {
+                        width: parent.width - 8
+                        text: miniCard.pl ? (miniCard.pl.nowArtist || qsTr("Now playing")) : ""
+                        font.family: Theme.font; font.pixelSize: 11; color: Theme.dim
+                        elide: Text.ElideRight
+                    }
+                }
+                Rectangle {
+                    x: 4
+                    width: parent.width - 8
+                    height: 3; radius: 1.5
+                    color: Theme.track
+                    Rectangle {
+                        height: parent.height; radius: 1.5
+                        width: miniCard.pl && miniCard.pl.dur > 0 ? parent.width * Math.min(1, miniCard.pl.pos / miniCard.pl.dur) : 0
+                        color: Theme.accent
+                    }
+                }
+                RowLayout {
+                    width: parent.width
+                    spacing: 2
+                    AppButton {
+                        kind: "ghost"; compact: true
+                        implicitWidth: 30; implicitHeight: 30
+                        iconName: "skipPrev"; iconSize: 16
+                        visible: miniCard.pl !== null && miniCard.pl.series
+                        enabled: miniCard.pl !== null && miniCard.pl.cur.prevEpisode >= 0
+                        opacity: enabled ? 1 : 0.35
+                        Accessible.name: qsTr("Previous")
+                        onClicked: miniCard.pl.playEpisode(miniCard.pl.cur.prevEpisode)
+                    }
+                    PauseButton {
+                        objectName: "miniPause"
+                        size: 32
+                        off: miniCard.pl !== null && miniCard.pl.isPaused
+                        Accessible.name: off ? qsTr("Play") : qsTr("Pause")
+                        onClicked: miniCard.pl.togglePlay()
+                    }
+                    AppButton {
+                        kind: "ghost"; compact: true
+                        implicitWidth: 30; implicitHeight: 30
+                        iconName: "skipNext"; iconSize: 16
+                        visible: miniCard.pl !== null && miniCard.pl.series
+                        enabled: miniCard.pl !== null && miniCard.pl.cur.nextEpisode >= 0
+                        opacity: enabled ? 1 : 0.35
+                        Accessible.name: qsTr("Next")
+                        onClicked: miniCard.pl.playEpisode(miniCard.pl.cur.nextEpisode)
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        horizontalAlignment: Text.AlignHCenter
+                        text: miniCard.pl ? Theme.time(miniCard.pl.pos) : ""
+                        font.family: Theme.mono; font.pixelSize: 10; color: Theme.faint
+                        elide: Text.ElideRight
+                    }
+                    AppButton {
+                        objectName: "miniOpen"
+                        kind: "ghost"; compact: true
+                        implicitWidth: 30; implicitHeight: 30
+                        iconName: "full"; iconSize: 15
+                        Accessible.name: qsTr("Back to the player")
+                        onClicked: page.Window.window.miniPlayer = false
+                    }
+                    AppButton {
+                        objectName: "miniClose"
+                        kind: "ghost"; compact: true
+                        implicitWidth: 30; implicitHeight: 30
+                        iconName: "close"; iconSize: 15
+                        Accessible.name: qsTr("Close")
+                        onClicked: miniCard.pl.quit()
+                    }
+                }
+            }
+        }
         Flickable {
             id: sideFlick
             objectName: "sideScroll"
-            anchors { left: parent.left; right: parent.right; top: sideTop.bottom; bottom: sideFoot.top; bottomMargin: 6 }
+            anchors { left: parent.left; right: parent.right; top: sideTop.bottom; bottom: miniCard.visible ? miniCard.top : sideFoot.top; bottomMargin: 6 }
             contentWidth: width
             contentHeight: sideCol.implicitHeight + 12
             interactive: contentHeight > height

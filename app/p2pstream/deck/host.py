@@ -10,7 +10,10 @@ everything is paused or the disk is full, which still win (the phone then watche
 """
 from __future__ import annotations
 
+import base64
+import binascii
 import collections
+import hashlib
 import json
 import logging
 import os
@@ -64,6 +67,13 @@ def _page(rows: list, start: int, budget: int) -> tuple[list, int]:
         used += n
     return out, -1
 
+TORRENT_MAX = 8 * 1024 * 1024    # a .torrent file a Remote phone sends (addFile)
+
+
+def _file_path(uri: str) -> str:
+    """The path of a file: address ("" for anything else)."""
+    return urllib.request.url2pathname(urllib.parse.urlparse(uri).path) if uri.startswith("file:") else ""
+
 
 class LibraryHost(DeckHost):
     def __init__(self, library, book: PhoneBook, gui=lambda fn: fn(), work_dir: str = ""):
@@ -79,6 +89,10 @@ class LibraryHost(DeckHost):
         self._art: dict[str, str] = {}      # "<lid>:<file index>" -> an album track's cover on disk (from `video`)
         self._src: dict[str, str] = {}      # "<lid>:<file index>" -> a downloaded album track (from `video`), for its bands
         self._bands = Bands()
+        self._uploads: dict[str, tuple[str, int, bytearray]] = {}   # device -> (upload id, next seq, a .torrent so far)
+        # the live room belongs to the GUI (DeckBridge sets these): (lid) -> "" or an error code; () -> None
+        self.go_live = lambda lid: "failed"
+        self.end_live = lambda: None
 
     def _book(self, device: str):
         """Where this device's watch positions are kept: the phones' book, or the Link members'."""
@@ -163,8 +177,7 @@ class LibraryHost(DeckHost):
 
     def _track_art(self, lid: str, e: dict) -> bool:
         """Remember an album track's cover (its tags' picture, or the folder's cover.jpg) for the cover server."""
-        uri = e.get("cover") or ""
-        path = urllib.request.url2pathname(urllib.parse.urlparse(uri).path) if uri.startswith("file:") else ""
+        path = _file_path(e.get("cover") or "")
         if path and os.path.isfile(path):
             self._art[f"{lid}:{e['index']}"] = path
             return True
@@ -239,6 +252,47 @@ class LibraryHost(DeckHost):
             # one frame holds ~11 KB: the busiest 40, with only what the phone's list shows
             keep = ("address", "client", "web", "down", "up", "progress", "seed", "transport", "lan", "country")
             return {"peers": [{k: r[k] for k in keep} for r in rows[:40]], "total": len(rows)}
+        if action == "add":             # a magnet link, as pasted into the PC's own Add box
+            link = str(v["magnet"]).strip()
+            if not link.lower().startswith("magnet:") or len(link) > 8192:
+                raise Refused("not_magnet")
+            return self._add(link)
+        if action == "addFile":         # a .torrent file, in pieces that fit a frame
+            up, seq, last = str(v["up"]), int(v["seq"]), bool(v.get("last"))
+            try:
+                part = base64.b64decode(str(v["data"]), validate=True)
+            except (binascii.Error, ValueError):
+                raise Refused("bad_args") from None
+            if seq == 0:
+                self._uploads[device] = (up, 0, bytearray())
+            got = self._uploads.get(device)
+            if got is None or got[0] != up or got[1] != seq:
+                self._uploads.pop(device, None)
+                raise Refused("bad_args")
+            buf = got[2]
+            buf += part
+            if len(buf) > TORRENT_MAX:
+                self._uploads.pop(device, None)
+                raise Refused("too_large")
+            if not last:
+                self._uploads[device] = (up, seq + 1, buf)
+                return {}
+            self._uploads.pop(device, None)
+            folder = os.path.join(os.path.dirname(self.book.path), "added")
+            os.makedirs(folder, exist_ok=True)
+            path = os.path.join(folder, hashlib.sha1(buf).hexdigest() + ".torrent")
+            with open(path, "wb") as f:
+                f.write(buf)
+            return self._add(path)
+        if action == "goLive":
+            lid = str(v["id"])
+            code = self.go_live(lid)
+            if code:
+                raise Refused(code)
+            return {}
+        if action == "endLive":
+            self.end_live()
+            return {}
         raise Refused("unknown_action")
 
     def _phones(self, device: str, role: str, session) -> list[dict]:
@@ -380,8 +434,9 @@ class LibraryHost(DeckHost):
             out[d] = row
         return out
 
-    def live_source(self, lid: str, episode: int = -1) -> tuple[str, str, object, int]:
-        """A video for the live room (deck/live.py), on a worker thread: (localhost URL, title, cleanup, file index).
+    def live_source(self, lid: str, episode: int = -1) -> tuple[str, str, object, int, str]:
+        """A video for the live room (deck/live.py), on a worker thread: (localhost URL, title, cleanup, file index,
+        cover). An album's track: its title and artist from its tags, and its cover file ("" for a video).
         The room reads it from the Streamer's own server, so pieces are rushed for it as for the player. A paused
         video is resumed for the room and paused again when it ends, as for a phone (unless Pause all / full)."""
         def start():
@@ -422,12 +477,33 @@ class LibraryHost(DeckHost):
                     raise Refused("not_ready")
                 time.sleep(0.25)
             url = st.url or st.serve()
-            return url, pretty_title(getattr(st, "name", "") or lesson.name), cleanup, st.file_index
+            title, cover = pretty_title(getattr(st, "name", "") or lesson.name), ""
+            if self.gui(lambda: self.lib.is_music(lid)):
+                row = next((e for e in self.gui(lambda: self.lib.episodes(lid)) if e.get("index") == st.file_index), None)
+                if row:
+                    title = " · ".join(x for x in (row.get("title"), row.get("artist")) if x) or title
+                    cover = _file_path(row.get("cover") or "")
+            return url, title, cleanup, st.file_index, cover
         except BaseException:
             cleanup()
             raise
 
+    def _add(self, src: str) -> dict:
+        """A magnet link or a .torrent path into the library, as the PC's own Add does (without opening the player)."""
+        from ..engine.library import SourceError
+
+        def go():
+            try:
+                lesson, new = self.lib.add(src)
+            except SourceError as e:
+                raise Refused(e.code) from None
+            except Exception:
+                raise Refused("bad_torrent") from None
+            return {"id": lesson.id, "new": bool(new)}
+        return self.gui(go)
+
     def phone_gone(self, device: str) -> None:
+        self._uploads.pop(device, None)
         self._stop(device)
 
     def stop_all(self) -> None:
