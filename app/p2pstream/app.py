@@ -347,6 +347,15 @@ def main(argv: list[str] | None = None) -> int:
             QTimer.singleShot(max(500, delay - int(os.environ.get("P2PSTREAM_DEV_SHOW_LEAD", "700"))), dev_show)
         QTimer.singleShot(delay, grab)
 
+    # A hung window logs nothing by itself: a watchdog thread writes where its thread stands (watchdog.py)
+    from PySide6.QtCore import QTimer as _Beat
+    from .watchdog import Watchdog
+    dog = Watchdog()
+    beat = _Beat()
+    beat.timeout.connect(dog.beat)
+    beat.start(1000)
+    dog.start()
+
     code = app.exec()
     updater.close()     # a download still running stops quietly (its thread can't signal a deleted object)
     # Tear the QML down while `backend` still exists, or every binding logs "backend is null".

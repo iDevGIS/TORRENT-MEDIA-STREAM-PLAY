@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.12] - 2026-12-13
+
+### Added
+- When the window stops answering for 10 seconds, the app's log says where every thread stands (and when the
+  window answers again). A hung window wrote nothing before, so a hang could not be traced afterwards.
+
 ## [1.33.11] - 2026-12-13
 
 ### Fixed
