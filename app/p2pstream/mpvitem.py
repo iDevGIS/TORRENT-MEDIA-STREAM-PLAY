@@ -190,6 +190,7 @@ class MpvVideo(QQuickFramebufferObject):
     equalizerChanged = Signal()
     imageAdjustChanged = Signal()
     subStyleChanged = Signal()
+    subRaiseChanged = Signal()
     audioDevicesChanged = Signal()
     endReached = Signal()
     fileLoaded = Signal()
@@ -237,6 +238,7 @@ class MpvVideo(QQuickFramebufferObject):
         self._eq: list[float] | None = None     # the equalizer's ten gains (dB), None = off (audio.eq_filter)
         self._picture = [0, 0, 0, 0, 0]          # brightness, contrast, saturation, gamma, hue: -100..100
         self._sub_style = subtitles.clean({})    # how subtitles look (subtitles.py, SubtitleStylePanel)
+        self._sub_raise = 0.0                    # % of the height: out of the way of something over the picture
         self._audio_device = "auto"     # sound output picked in the Audio menu (mpv audio-device)
         self._audio_devices = [{"id": "auto", "name": ""}]
         self._audio_used = "auto"       # what mpv plays through: the pick, or "auto" while it is unplugged
@@ -781,7 +783,31 @@ class MpvVideo(QQuickFramebufferObject):
                     self._player[k] = v
                 except Exception as e:
                     log.debug("subtitle style %s: %s", k, e)
+            self._place_subs()
         self.subStyleChanged.emit()
+
+    def _place_subs(self):
+        if self._player is None or self._dead:
+            return
+        try:
+            self._player["sub-pos"] = max(40, round(100 - self._sub_style["lift"] - self._sub_raise))
+        except Exception as e:
+            log.debug("subtitle place: %s", e)
+
+    def _get_sub_raise(self):
+        return self._sub_raise
+
+    def _set_sub_raise(self, v):
+        v = max(0.0, min(40.0, float(v or 0)))
+        if v == self._sub_raise:
+            return
+        self._sub_raise = v
+        self._place_subs()
+        self.subRaiseChanged.emit()
+
+    # Subtitles this much higher than their style says, while something sits over the foot of the picture (the
+    # host's line in a live room). Not part of the style: phones get the style, and their screens have no such line.
+    subRaise = Property(float, _get_sub_raise, _set_sub_raise, notify=subRaiseChanged)
 
     # font, size, colours, outline, shadow or box, height (subtitles.DEFAULT); Bigger/Smaller text move `size`
     subStyle = Property("QVariantMap", _get_sub_style, _set_sub_style, notify=subStyleChanged)

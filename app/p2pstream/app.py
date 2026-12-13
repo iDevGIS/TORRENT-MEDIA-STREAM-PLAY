@@ -256,7 +256,13 @@ def main(argv: list[str] | None = None) -> int:
                 name = "trayPanel" if os.environ["P2PSTREAM_DEV_OPEN"] == "traypanel" else "trayMenu"
                 window.findChild(QObject, name).grabWindow().save(shot)
             elif os.environ.get("P2PSTREAM_SCREENSHOT_WINDOW"):   # render the window itself (not with the player)
-                window.grabWindow().save(shot)
+                if backend.page == "player":
+                    # grabWindow waits for the render thread, which is inside mpv's render waiting for the
+                    # interpreter lock this thread holds: the app hung for good (seen 2026-12-14)
+                    logging.getLogger("p2pstream").error("screenshot: the player can't be rendered this way; "
+                                                         "leave P2PSTREAM_SCREENSHOT_WINDOW out")
+                else:
+                    window.grabWindow().save(shot)
             else:
                 g = window.geometry()
                 app.primaryScreen().grabWindow(0, g.x(), g.y(), g.width(), g.height()).save(shot)
@@ -350,13 +356,14 @@ def main(argv: list[str] | None = None) -> int:
     # A hung window logs nothing by itself: a watchdog thread writes where its thread stands (watchdog.py)
     from PySide6.QtCore import QTimer as _Beat
     from .watchdog import Watchdog
-    dog = Watchdog()
+    dog = Watchdog(trace=os.path.join(data_dir, "hang.txt"))
     beat = _Beat()
     beat.timeout.connect(dog.beat)
     beat.start(1000)
     dog.start()
 
     code = app.exec()
+    dog.stop()          # leaving takes seconds with no beat: not a hang
     updater.close()     # a download still running stops quietly (its thread can't signal a deleted object)
     # Tear the QML down while `backend` still exists, or every binding logs "backend is null".
     # Closures still hold `window`, so delete the C++ engine (and its QML tree) right now.

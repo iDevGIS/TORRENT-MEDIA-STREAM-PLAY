@@ -10,6 +10,10 @@ Item {
     property bool canType: true
     property real bottomGap: 0                // the fullscreen controls float over the video: stay above them
     readonly property bool typing: say.activeFocus
+    // how far subtitles move up to stay clear of the line the host types in (% of the height; they stand about
+    // 3 % above the foot by themselves): the line sat on them, at the same place
+    readonly property real footRaise: field.visible && height > 0
+        ? Math.max(0, Math.ceil((field.height + 22 + bottomGap + 12) / height * 100 - 3)) : 0
     readonly property var room: deck.live
 
     // -- the chat: new messages only, each for SHOW ms, at most MAX on screen ----------------------------------------

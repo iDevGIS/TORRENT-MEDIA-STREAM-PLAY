@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.14] - 2026-12-14
+
+### Fixed
+- **Subtitles sat under the line the host types in during a live room.** The line is at the foot of the picture,
+  where subtitles are: while it shows, subtitles on the PC stand just above it. Phones and browsers are not changed
+  (they draw subtitles themselves).
+- **A hang that stops every thread now leaves a trace.** The watchdog of 1.33.12 is a thread of the app: when the
+  window's thread hung inside Qt or mpv without letting the other threads run, the watchdog stood still too and
+  the log stayed empty. A second timer that needs none of that now writes where every thread stood to `hang.txt`
+  in the data folder, and the next start copies it into the log ("the last run stopped answering"). A stall that
+  ends by itself is logged at once.
+
 ## [1.33.13] - 2026-12-13
 
 ### Fixed

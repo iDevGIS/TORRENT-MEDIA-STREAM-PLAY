@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.13)
+## The app (`app/`, v1.33.14)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 146 passed
+python -m pytest -q              # must print 148 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.13   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.14   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -355,7 +355,13 @@ python tools/version.py --set 1.33.13   # a new version: writes it for Windows, 
   and its windows alive for good.
 - **A hung window** (`watchdog.py`, started in `app.py`, `tests/test_watchdog.py`): a 1 s QTimer ticks, a thread
   watches it and after 10 s of nothing logs every thread's Python stack once ("watchdog: the window has not
-  answered"), then "answers again". The 1.33.8 host hung with a phone on the p2p line (idle CPU, no log line, no
+  answered"), then "answers again". **That thread stands still too when the window's thread hangs holding the
+  interpreter lock** (seen: `window.grabWindow()` while the player is open waits for the render thread, which is in
+  mpv's `render` waiting for the lock; nothing was logged). So each beat also winds
+  `faulthandler.dump_traceback_later` (a C thread, no lock needed; not `faulthandler.enable()`, see pytest.ini),
+  which writes every stack to `<data>/hang.txt`: the next start logs it ("the last run stopped answering … never
+  came back") and a stall that ends is logged at once ("every thread stood still"; longer than 2 min = the PC
+  slept, dropped). `P2PSTREAM_SCREENSHOT_WINDOW` refuses the player for that reason: use the screen grab. The 1.33.8 host hung with a phone on the p2p line (idle CPU, no log line, no
   Windows event) and had to be killed with no trace: look for that line in `p2pstream.log` first next time.
 - **Fullscreen title vs. the Video info panel:** both sit top-left; the panel's `topMargin` is 64 in fullscreen.
 - **No tooltips anywhere** (the owner's call: they got in the way and looked cheap). Not `ToolTip.*`, not a hover
@@ -436,7 +442,8 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   audio track (only there). **In the player**: a LIVE chip (viewers), the Live
   panel in the drawer slot (seats, chat, End live) and `LiveOverlay` (TikTok-style: new messages fade in 12 s, hearts
   float up the right; the host types there, not in HDR mode: the overlay window takes no focus; `keysOn` checks
-  `typing`). `P2PSTREAM_LIVE_STATS=1` logs pictures sent, the longest gap and the sync every 5 s.
+  `typing`; while that line shows, `MpvVideo.subRaise` = `LiveOverlay.footRaise` moves the PC's subtitles above it,
+  outside `subStyle`, which phones get). `P2PSTREAM_LIVE_STATS=1` logs pictures sent, the longest gap and the sync every 5 s.
   **A GPU driver reset (TDR, `nvlddmkm` 153) froze the app and later the PC** while HDR mode + RTX VSR + RTX True HDR
   played and the room encoded on NVENC (2026-12-11); with RTX off it ran clean. Not yet proven which one.
   **Ending never waits on a phone** (`Room.close`: `on_change` first, seats dropped together with `DROP` 3 s each,

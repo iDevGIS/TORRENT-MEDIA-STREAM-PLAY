@@ -601,6 +601,7 @@ Item {
             equalizer: backend.eqOn ? backend.eqGains : []
             imageAdjust: backend.pictureAdjust
             subStyle: backend.subStyle
+            subRaise: liveOverlay.visible ? liveOverlay.footRaise : 0     // clear of the host's line in a live room
             audioDevice: backend.audioDevice
             // HDR / RTX mode: mpv in a native HDR window (not while casting: the TV plays then)
             // (not under a dialog of the main window: Qt can't draw it over the native video, see Main.dialogOpen)
