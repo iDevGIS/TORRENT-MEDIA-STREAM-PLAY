@@ -93,6 +93,7 @@ class LibraryHost(DeckHost):
         # the live room belongs to the GUI (DeckBridge sets these): (lid) -> "" or an error code; () -> None
         self.go_live = lambda lid: "failed"
         self.end_live = lambda: None
+        self.manage = None                  # (device, action, v) -> dict: the mg.* commands (DeckBridge._manage)
 
     def _book(self, device: str):
         """Where this device's watch positions are kept: the phones' book, or the Link members'."""
@@ -293,6 +294,10 @@ class LibraryHost(DeckHost):
         if action == "endLive":
             self.end_live()
             return {}
+        if action.startswith("mg."):
+            if self.manage is None:
+                raise Refused("failed")
+            return self.manage(device, action, v)
         raise Refused("unknown_action")
 
     def _phones(self, device: str, role: str, session) -> list[dict]:
@@ -303,7 +308,7 @@ class LibraryHost(DeckHost):
         for p in self.book.phones():
             if role != REMOTE and p["id"] != device:
                 continue
-            out.append({"you": p["id"] == device, "name": p["name"], "kind": p["kind"], "model": p["model"],
+            out.append({"you": p["id"] == device, **({"id": p["id"]} if role == REMOTE else {}), "name": p["name"], "kind": p["kind"], "model": p["model"],
                         "os": p["os"], "app": p["app"], "build": p["build"], "role": p["role"],
                         "online": p["id"] in online or p["id"] == device, "watching": watching.get(p["id"], ""),
                         "paired": p["paired"], "seen": p["seen"], "blocked": bool(p.get("block"))})

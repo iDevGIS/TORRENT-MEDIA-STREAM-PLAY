@@ -114,6 +114,11 @@ one-time address. It cannot be reached from other computers.
   phones only. The connection is encrypted (ChaCha20-Poly1305) and each phone proves itself with its own key.
   A phone tells the PC its name, model, system and TMSP Deck version; the PC tells it this computer's name, the
   videos in your library and their progress. A Remote phone also gets speeds, peers and storage, as on the Online card.
+  **A Remote can do what you do on the Phones and Link pages**: add a video (a magnet link or a .torrent file it
+  sends), send the PC live, pair another phone (it gets the pairing code and link, and answers yes or no for a phone
+  that asks from outside), block or unpair phones, turn Link on or off, make and cancel invites, and block or remove
+  Link members. It sees the other phones' names, models and when they were seen, and the members' names. It can
+  never make a phone a Remote: only you can, on the PC. Make a phone a Remote only if you trust who holds it.
   For an album, the phone also gets each track's tags (title, artist), its cover, what the sound is (format, bit rate)
   and, for the player's spectrum, a summary of how loud each pitch is over time, worked out on this PC from the file
   and kept with the covers in the app's data folder.

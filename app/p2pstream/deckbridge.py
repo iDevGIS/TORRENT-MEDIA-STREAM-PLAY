@@ -103,6 +103,9 @@ class DeckBridge(QObject):
         self.host.links = self.links
         self.host.go_live = lambda lid: self._gui(lambda: self._remote_live(lid))   # a Remote phone's Go live / End live
         self.host.end_live = lambda: self._gui(self.liveEnd)
+        self.host.manage = lambda device, action, v: self._gui(lambda: self._manage(device, action, v))
+        self._remote_pair = 0.0          # a Remote phone runs the pairing: when it last asked (it stops when it goes quiet)
+        self._remote_seen = ""           # the phone paired last when it began
         self.server: DeckServer | None = None
         self._pair_uri = ""
         self._pair_link = ""
@@ -171,6 +174,9 @@ class DeckBridge(QObject):
                 self.paired.emit(newest["id"])
             else:
                 self.startPairing()           # a new code for the next try
+        elif self._pair_uri and self._remote_pair and time.time() - self._remote_pair > 30:
+            self._remote_pair = 0.0
+            self.stopPairing()                # the Remote phone that asked for the code went away
         elif self._pair_uri and time.time() > self._pair_until:
             self.startPairing()               # a new code every 5 minutes while the dialog is open
         elif self._pair_uri and self.relayState != self._relay_seen:
@@ -590,6 +596,92 @@ class DeckBridge(QObject):
     @Property(bool, notify=liveChanged)
     def liveStarting(self):
         return self._live_starting
+
+    # -- a Remote phone runs the Phones and Link pages (session.ACTIONS mg.*; on the GUI thread) ---------------------------
+    def _pairing_now(self) -> dict:
+        done = ""
+        if self._just_paired and self._just_paired != self._remote_seen:
+            done = self.book.name_of(self._just_paired) or "Phone"
+        return {"uri": self._pair_uri, "link": self._pair_link, "code": self._pair_code,
+                "expires": self._pair_until if self._pair_uri else 0, "ask": self.asking, "done": done}
+
+    def _manage(self, device: str, action: str, v: dict) -> dict:
+        from .deck.host import PAGE_BYTES, _page
+        from .deck.session import Refused
+        if action == "mg.pair":
+            self._remote_seen = self._just_paired
+            self.startPairing()
+            if not self._pair_uri:
+                raise Refused("failed")
+            self._remote_pair = time.time()
+            return self._pairing_now()
+        if action == "mg.pairing":
+            if self._remote_pair:
+                self._remote_pair = time.time()
+            return self._pairing_now()
+        if action == "mg.answer":
+            self.answerPairing(bool(v["allow"]))
+            return {}
+        if action == "mg.pairStop":
+            self._remote_pair = 0.0
+            self.stopPairing()
+            return {}
+        if action in ("mg.block", "mg.unblock", "mg.unpair"):
+            target = str(v["id"])
+            if target == device or not any(p["id"] == target for p in self.book.phones()):
+                raise Refused("not_found" if target != device else "not_allowed")
+            if action == "mg.block":
+                self.block(target, max(0, int(v.get("minutes", 0))))
+            elif action == "mg.unblock":
+                self.unblock(target)
+            else:
+                self.unpair(target)
+            return {}
+        if action == "mg.link":
+            waiting = [{k: i[k] for k in ("id", "kind", "label", "expires")}
+                       for i in self.links.invites() if i["state"] == "waiting"]
+            return {"on": self.linkOn, "state": self.linkState, "members": len(self.links.members()), "invites": waiting,
+                    "address": links_mod.link_url(relay.relay_host(), self.links.rid) if self.linkOn else ""}
+        if action == "mg.linkOn":
+            if not self.setLinkOn(bool(v["on"])):
+                raise Refused("failed")
+            return {}
+        if action == "mg.members":
+            keep = ("id", "name", "kind", "model", "os", "online", "link", "watching", "block", "joined", "seen")
+            rows = [{k: m[k] for k in keep if k in m} for m in self.linkMembers]
+            page, nxt = _page(rows, int(v.get("from", 0)), PAGE_BYTES)
+            return {"members": page, "next": nxt}
+        if action == "mg.invite":
+            kind = str(v["kind"])
+            if kind not in (links_mod.LINK, links_mod.KEY):
+                raise ValueError(kind)
+            if not self.linkOn:
+                raise Refused("off")
+            inv = self.links.new_invite(kind)
+            if inv is None:
+                raise Refused("too_many")
+            self.linksChanged.emit()
+            return {"id": inv["id"], "kind": kind, "text": self._invite_text(kind, inv["secret"]), "expires": inv["expires"]}
+        if action == "mg.inviteText":
+            iid = str(v["id"])
+            kind = next((i["kind"] for i in self.links.invites() if i["id"] == iid), "")
+            secret = self.links.invite_secret(iid)
+            if not kind or not secret:
+                raise Refused("not_found")
+            return {"kind": kind, "text": self._invite_text(kind, secret)}
+        if action == "mg.revoke":
+            self.linkRevoke(str(v["id"]))
+            return {}
+        if action in ("mg.memberBlock", "mg.memberRemove"):
+            target = str(v["id"])
+            if not self.links.has(target):
+                raise Refused("not_found")
+            if action == "mg.memberBlock":
+                self.linkBlock(target, bool(v["on"]))
+            else:
+                self.linkRemove(target)
+            return {}
+        raise Refused("unknown_action")
 
     def _remote_live(self, lid: str) -> str:
         """A Remote phone asked the PC to go live on a video: as its menu's Go live. "" or an error code."""

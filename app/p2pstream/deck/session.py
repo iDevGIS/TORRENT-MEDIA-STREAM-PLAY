@@ -74,6 +74,24 @@ ACTIONS = {
                             # in pieces that fit a frame (≤ 8 MB in all); err bad_torrent / too_large / bad_args
     "goLive": REMOTE,       # {"id"} -> {}: the PC goes live on this video (its player opens and leads); err busy / not_found
     "endLive": REMOTE,      # {} -> {}: the PC ends its live room
+    # the people who watch (DeckBridge._manage): a Remote runs the Phones and Link pages from its phone. Roles stay
+    # the PC's alone: no command changes one.
+    "mg.pair": REMOTE,        # {} -> {"uri","link","code","expires"}: a new one-use pairing code (the QR's text, the
+                              # friend link); it follows the PC's own Pair dialog
+    "mg.pairing": REMOTE,     # {} -> {"uri","link","code","expires","ask":{name,kind,model,os,words}|{},"done": name|""}
+    "mg.answer": REMOTE,      # {"allow"} -> {}: yes or no to the phone that asks to pair through the relay
+    "mg.pairStop": REMOTE,    # {} -> {}
+    "mg.block": REMOTE,       # {"id","minutes"} (0 = until unblocked) -> {}; never itself
+    "mg.unblock": REMOTE,     # {"id"} -> {}
+    "mg.unpair": REMOTE,      # {"id"} -> {}; never itself (Forget this PC does that)
+    "mg.link": REMOTE,        # {} -> {"on","state","address","members": n,"invites":[waiting, no secrets]}
+    "mg.linkOn": REMOTE,      # {"on"} -> {}
+    "mg.members": REMOTE,     # {"from"} -> {"members":[...],"next"}
+    "mg.invite": REMOTE,      # {"kind": "link"|"key"} -> {"id","kind","text","expires"}; err off / too_many
+    "mg.inviteText": REMOTE,  # {"id"} -> {"kind","text"}: a waiting invite again, to share
+    "mg.revoke": REMOTE,      # {"id"} -> {}
+    "mg.memberBlock": REMOTE, # {"id","on"} -> {}
+    "mg.memberRemove": REMOTE,  # {"id"} -> {}
 }
 _RANK = {VIEWER: 0, REMOTE: 1}
 

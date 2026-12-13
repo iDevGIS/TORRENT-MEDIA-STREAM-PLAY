@@ -12,6 +12,7 @@ import '../core/session.dart' show CmdResult;
 import '../deck/deck.dart';
 import 'cards.dart';
 import 'kit.dart';
+import 'people_screen.dart';
 
 class RemoteScreen extends StatefulWidget {
   const RemoteScreen({super.key, required this.deck});
@@ -165,12 +166,18 @@ class _RemoteScreenState extends State<RemoteScreen> {
                 child: Btn('Add a video', icon: 'plus', kind: 'glass', height: 44, size: 13.5, expand: true,
                     onTap: deck.status == DeckStatus.online ? () => showAddVideo(context, deck) : null),
               ),
-              if (deck.live['on'] == true) ...[
-                const SizedBox(width: 8),
-                Btn('End live', icon: 'live', kind: 'warm', height: 44, size: 13.5, onTap: () => endLive(context, deck)),
-              ],
+              const SizedBox(width: 8),
+              Expanded(
+                child: Btn('Who can watch', icon: 'phone', kind: 'glass', height: 44, size: 13.5, expand: true,
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => PeopleScreen(deck: deck)))),
+              ),
             ]),
           ),
+          if (deck.live['on'] == true)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
+              child: Btn('End live', icon: 'live', kind: 'warm', height: 42, size: 13.5, expand: true, onTap: () => endLive(context, deck)),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
             child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [

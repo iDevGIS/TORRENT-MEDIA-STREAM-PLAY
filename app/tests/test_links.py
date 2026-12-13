@@ -358,3 +358,57 @@ def test_the_link_page_turns_it_on_invites_and_makes_a_new_address(tmp_path, mon
         shiboken6.delete(deck)
         fake.stop()
         app.processEvents()
+
+
+def test_a_remote_phone_runs_the_phones_and_link_pages(tmp_path, monkeypatch):
+    """The mg.* commands (DeckBridge._manage, on the GUI thread): what a Remote phone does from far away."""
+    import shiboken6
+    from PySide6.QtCore import QCoreApplication
+    from p2pstream.deck.session import ACTIONS, Refused
+    from p2pstream.deck.phones import REMOTE
+    from p2pstream.deckbridge import DeckBridge
+    app = QCoreApplication.instance() or QCoreApplication([])
+    fake = FakeRelay()
+    monkeypatch.setenv("P2PSTREAM_RELAY_HOST", fake.url)
+    monkeypatch.setenv("P2PSTREAM_RELAY_KEY", KEY)
+    deck = DeckBridge(None, str(tmp_path))
+    mg = lambda action, **v: deck._manage("me", action, v)      # noqa: E731
+
+    def refused(action, **v):
+        with pytest.raises(Refused) as e:
+            mg(action, **v)
+        return e.value.code
+    try:
+        assert all(need == REMOTE for a, need in ACTIONS.items() if a.startswith("mg."))   # never a Viewer
+        assert not any("role" in a.lower() for a in ACTIONS)                               # roles stay the PC's
+        assert mg("mg.link") == {"on": False, "state": relay.OFF, "members": 0, "invites": [], "address": ""}
+        assert refused("mg.invite", kind="link") == "off"
+        assert mg("mg.linkOn", on=True) == {} and deck.linkOn
+        _until(lambda: deck.linkState == relay.ONLINE)
+        key = deck.linkKey
+        inv = mg("mg.invite", kind="link")
+        assert inv["text"].startswith(f"http://127.0.0.1:{fake.port}/{key}#i=") and inv["expires"] > time.time()
+        code = mg("mg.invite", kind="key")
+        assert links.clean_key(code["text"])
+        st = mg("mg.link")
+        assert st["on"] and st["address"].endswith("/" + key) and {i["id"] for i in st["invites"]} == {inv["id"], code["id"]}
+        assert not any("secret" in i or "text" in i for i in st["invites"])               # the list has no secrets
+        assert mg("mg.inviteText", id=inv["id"]) == {"kind": "link", "text": inv["text"]}
+        assert mg("mg.revoke", id=code["id"]) == {} and len(mg("mg.link")["invites"]) == 1
+        assert refused("mg.inviteText", id=code["id"]) == "not_found"
+        assert mg("mg.members") == {"members": [], "next": -1}
+        assert refused("mg.memberRemove", id="nobody") == "not_found"
+
+        p = mg("mg.pair")                                              # a code for another phone: the QR's text
+        assert p["uri"].startswith("tmsp://pair?") and len(p["code"]) == 6 and p["expires"] > time.time()
+        assert p["ask"] == {} and p["done"] == ""
+        assert mg("mg.pairing")["code"] == p["code"]
+        assert mg("mg.pairStop") == {} and mg("mg.pairing")["uri"] == ""
+        assert refused("mg.unpair", id="me") == "not_allowed"          # never itself
+        assert refused("mg.block", id="nobody", minutes=15) == "not_found"
+        assert mg("mg.linkOn", on=False) == {} and not deck.linkOn
+    finally:
+        deck.stop()
+        shiboken6.delete(deck)
+        fake.stop()
+        app.processEvents()

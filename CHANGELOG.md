@@ -4,6 +4,27 @@ All notable changes to TORRENT-MEDIA-STREAM-PLAY, the **P2P Stream Play** app (f
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [1.33.9] - 2026-12-13
+
+### Added
+- **A Remote phone manages who can watch.** The control room in TMSP Deck has **Who can watch**, for a phone the PC
+  made a Remote: what the PC's Phones and Link pages do, from anywhere.
+  - **Pair another phone:** the QR to scan and the code, a pairing link for a friend, and **Share** for the link
+    or for the QR as a picture. A phone that pairs from outside the home asks first: its name and three words
+    show on the Remote, which allows or refuses it. The new phone is a Viewer.
+  - **Phones:** block one for 15 minutes, an hour, a day or until unblocked; unblock; unpair.
+  - **Browsers (Link):** turn Link on or off, share the PC's address, make an **invite link** (with its QR) or an
+    **invite key** and share them, open a waiting invite again or cancel it, and block or remove a member.
+  - Roles stay on the PC: no phone can make another a Remote. A Viewer can do none of this.
+
+### Changed
+- **A Link address pasted into a chat looks like an invitation.** The card has a picture of its own ("Come watch
+  with me", 1200 x 630) in place of the small icon, and the title says the same. LINE showed the page's fallback
+  sentence about JavaScript as the text: that sentence is gone. A chat app keeps the card it made for an address
+  for a while, so an address shared before may show the old one for some days.
+
 ## [1.33.8] - 2026-12-13
 
 ### Fixed

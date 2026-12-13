@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.8)
+## The app (`app/`, v1.33.9)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 142 passed
+python -m pytest -q              # must print 143 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.8   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.9   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -504,6 +504,16 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   `goLive` runs `DeckBridge._remote_live` on the GUI thread (`host.go_live`): `busy` with a room on air, else
   `liveWanted` as the PC's own menu (the PC's player opens and leads). The phone picks the file with `file_selector`,
   with no type filter (phones' pickers don't know .torrent and grey every file out).
+- **A Remote runs the Phones and Link pages** (`session.ACTIONS` `mg.*`, `host.manage` = `DeckBridge._manage` on the
+  GUI thread, `test_a_remote_phone_runs_the_phones_and_link_pages`; phone `ui/people_screen.dart`, "Who can watch"
+  in the control room): `mg.pair` starts the same offer as the PC's Pair dialog (`startPairing`; one offer, shared)
+  and the phone polls `mg.pairing` every 2 s (the code as it changes, `ask` = `asking`, `done` = the new phone's
+  name); `mg.answer` is the owner's yes for a phone pairing through the relay; quiet for 30 s = `stopPairing`
+  (`_remote_pair`, in `_tick`). `mg.block` / `unblock` / `unpair` never on itself. Link: `mg.link` (state, address,
+  waiting invites without secrets), `mg.linkOn`, `mg.members` (paged), `mg.invite` / `inviteText` / `revoke`,
+  `mg.memberBlock` / `memberRemove`. **Not there on purpose: roles (the PC's alone; the test checks no action has
+  "role" in its name) and New address.** The phone draws QRs itself (`qr` package, `QrBox`; `qrPng` for sharing
+  with `share_plus`): a QR as SVG from the PC would not fit a frame. `phones` rows carry `id` for a Remote.
 - **Server** (`deck/server.py`): websockets on its own asyncio thread, port **47295**, plus a small
   HTTP server for covers under a per-connection key. It listens only while a phone is paired or the Pair dialog is
   open (`DeckBridge._ensure_server`). Commands run in worker threads and reach the Library through `DeckBridge._Gui`
@@ -668,6 +678,9 @@ TMSP Deck board 10 Link on the web). A Link member is **always a Viewer**; a sep
   files under `/_/`; PC-WRAP-LINK `server/Caddyfile`, changing it needs เฮีย's OK each time). `link/tools/deploy.ps1
   -Server <ssh host>` puts `index.html` + `_/` there (swapped in whole). **Deploy after every version bump**:
   `tools/version.py` writes `link/_/version.js`.
+- **The card a chat app shows** (`link/index.html` og: tags, `link/_/card.png` from `app/tools/make_link_card.py`): the
+  same for every address. LINE took the `<title>` and the `<noscript>` text, not the og: tags ("needs JavaScript"
+  as the card's text): keep both worded as an invitation. Chat apps cache a card per address for days.
 - iOS "Add to Home Screen" has its own storage: it is another browser to the PC and needs its own invite.
 
 ## Updates (`app/p2pstream/updater.py`)
