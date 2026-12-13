@@ -63,6 +63,17 @@ ACTIONS = {
     "live.profile": VIEWER, # {"name", "face", "color", "pic"?} -> {}: how this phone shows in the room (also live.join's
                             # "profile"); "pic" = a JPEG/PNG ≤ 6 KB in base64 ("" = none, absent = keep)
     "live.pic": VIEWER,     # {"key"} -> {"pic": base64}: someone's picture, by the key seats, chat and hearts carry
+    # playlists: each phone's (and each Link member's) own, kept on the PC (playlists.py). An item is [video id, file
+    # index] (-1 = a video of one file); to play one, `play` with "episode" = the file index
+    "pl.lists": VIEWER,     # {"from"?} -> {"lists":[{"id","name","count","art":[cover keys]}], "next"}
+    "pl.get": VIEWER,       # {"id","from"?} -> {"id","name","count","items":[{"id","file","title","sub","music","ready",
+                            #                    "art","length","gone"}], "next"}; "art" = a cover key or ""
+    "pl.new": VIEWER,       # {"name"} -> {"id"}; err full
+    "pl.rename": VIEWER,    # {"id","name"}
+    "pl.delete": VIEWER,    # {"id"}
+    "pl.add": VIEWER,       # {"id","items":[[video id, file]]} -> {"added","count"}: file -2 = everything of that video
+    "pl.remove": VIEWER,    # {"id","at"}: the item at that place
+    "pl.move": VIEWER,      # {"id","from","to"}
     # running the PC: Remote phones only
     "pause": REMOTE,        # {"id","paused"}
     "pauseAll": REMOTE,     # {"paused"}

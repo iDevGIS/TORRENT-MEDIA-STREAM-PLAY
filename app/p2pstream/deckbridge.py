@@ -20,7 +20,7 @@ import time
 from PySide6.QtCore import Property, QObject, Qt, QThread, QTimer, Signal, Slot
 from PySide6.QtGui import QGuiApplication
 
-from . import BUILD, __version__
+from . import BUILD, __version__, playlists
 from .cast.net import lan_ipv4s
 from .deck import relay
 from .deck import links as links_mod
@@ -101,6 +101,12 @@ class DeckBridge(QObject):
         self.host = LibraryHost(library, self.book, self._gui, work_dir=work)
         self.links = links_mod.LinkBook(f"{data_dir}/deck", self.book.agent_id)   # Link members: browsers
         self.host.links = self.links
+        # playlists: this PC's own (owner "pc", Backend uses the same store) and each phone's / member's (pl.* commands);
+        # whoever is unpaired or removed, on the PC or by a Remote phone, loses its lists the next time the lists change
+        self.lists = playlists.Playlists(os.path.join(data_dir, "playlists.json"))
+        self.host.lists = self.lists
+        self.phonesChanged.connect(self._prune_lists)
+        self.linksChanged.connect(self._prune_lists)
         self.host.go_live = lambda lid: self._gui(lambda: self._remote_live(lid))   # a Remote phone's Go live / End live
         self.host.end_live = lambda: self._gui(self.liveEnd)
         self.host.manage = lambda device, action, v: self._gui(lambda: self._manage(device, action, v))
@@ -412,6 +418,12 @@ class DeckBridge(QObject):
         else:
             self.book.unblock(device)
         self.phonesChanged.emit()
+
+    def _prune_lists(self) -> None:
+        try:
+            self.lists.keep_owners([p["id"] for p in self.book.phones()] + [m["id"] for m in self.links.members()])
+        except Exception:
+            log.exception("playlists: prune")
 
     @Slot(str)
     def unpair(self, device: str):

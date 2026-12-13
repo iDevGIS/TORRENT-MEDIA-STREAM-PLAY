@@ -9,6 +9,7 @@ import 'cards.dart';
 import 'details_screen.dart';
 import 'kit.dart';
 import 'player_screen.dart';
+import 'playlists_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key, required this.deck, this.onLive});
@@ -115,6 +116,19 @@ class _LibraryScreenState extends State<LibraryScreen> {
             if (series.isNotEmpty) ...[_Head('Series', count: series.length), row(series)],
             if (movies.isNotEmpty) ...[_Head('Movies', count: movies.length), row(movies)],
             if (music.isNotEmpty) ...[_Head('Music', count: music.length), row(music, square: true)],
+            // this phone's own playlists (kept on the PC): a tile each, and one to make another
+            if (deck.playlistsOk) ...[
+              _Head('Your playlists', count: deck.playlists.isEmpty ? null : deck.playlists.length, onAll: () => _playlists(context)),
+              TileRow(gap: 12, children: [
+                for (final p in deck.playlists.take(20))
+                  _ListTile(
+                      deck: deck,
+                      p: p,
+                      onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => PlaylistScreen(deck: deck, id: p['id'] as String, name: p['name'] as String? ?? '')))),
+                _ListTile(deck: deck, p: null, onTap: () => _playlists(context)),
+              ]),
+            ],
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 26, 16, 0),
               child: Btn('See all ${vs.length} on your PC', icon: 'grid', kind: 'glass', height: 46, expand: true, size: 13.5, onTap: () => _all(context)),
@@ -149,15 +163,20 @@ class _LibraryScreenState extends State<LibraryScreen> {
     );
   }
 
+  void _playlists(BuildContext context) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => PlaylistsScreen(deck: deck)));
+
   void _all(BuildContext context, {bool search = false}) =>
       Navigator.of(context).push(MaterialPageRoute(builder: (_) => AllScreen(deck: deck, search: search)));
 }
 
 /// A section's title and how many it holds.
 class _Head extends StatelessWidget {
-  const _Head(this.title, {this.count});
+  const _Head(this.title, {this.count, this.onAll});
   final String title;
   final int? count;
+
+  /// "See all" at the end of the line.
+  final VoidCallback? onAll;
 
   @override
   Widget build(BuildContext context) {
@@ -170,7 +189,56 @@ class _Head extends StatelessWidget {
           const SizedBox(width: 8),
           Padding(padding: const EdgeInsets.only(bottom: 2), child: Text('$count', style: mono(12, w: 600, color: t.dim))),
         ],
+        if (onAll != null) ...[
+          const Spacer(),
+          Tap(
+            onTap: onAll,
+            label: 'See all',
+            child: Row(children: [
+              Text('See all', style: tx(11.5, w: 700, color: t.accentInk)),
+              const SizedBox(width: 3),
+              Ico('chevR', size: 12, color: t.accentInk, stroke: 2.4),
+            ]),
+          ),
+        ],
       ]),
+    );
+  }
+}
+
+/// A playlist on Home: its picture (the covers of its first items), name and how many it holds; with no playlist
+/// ([p] null), the tile that makes one.
+class _ListTile extends StatelessWidget {
+  const _ListTile({required this.deck, required this.p, required this.onTap});
+  final Deck deck;
+  final Map<String, dynamic>? p;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    final p = this.p;
+    final name = p == null ? 'New playlist' : p['name'] as String? ?? '';
+    return Tap(
+      onTap: onTap,
+      label: name,
+      child: SizedBox(
+        width: 128,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(
+            width: 128,
+            height: 128,
+            child: p == null
+                ? Container(
+                    decoration: BoxDecoration(color: t.glass, borderRadius: BorderRadius.circular(16), border: Border.all(color: t.line)),
+                    child: Center(child: Ico('plus', size: 30, color: t.accentInk, stroke: 2.2)))
+                : PlaylistArt(deck: deck, art: artOf(p), radius: 16),
+          ),
+          const SizedBox(height: 7),
+          Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(13, w: 700, color: t.text)),
+          Text(p == null ? 'Your own order' : itemsText((p['count'] as num?)?.toInt() ?? 0), style: tx(11, color: t.dim)),
+        ]),
+      ),
     );
   }
 }

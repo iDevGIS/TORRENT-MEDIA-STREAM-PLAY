@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.16)
+## The app (`app/`, v1.33.17)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 151 passed
+python -m pytest -q              # must print 158 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.16   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.17   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -359,6 +359,38 @@ python tools/version.py --set 1.33.16   # a new version: writes it for Windows, 
   space its `space*` icon in Icons.js); QML: `icon` is AbstractButton's and `state` Item's (FINAL), hence `glyph` / `picked`.
   Dev: `P2PSTREAM_DEV_SHOW=effects:space` scrolls to it.
   QML: a property named `picture` makes `pictureChanged`, and `top`/`bottom`/`toggled` are taken by Item/AbstractButton.
+- **Playlists** (`playlists.py`, `tests/test_playlists.py`; PC `PlaylistsPage.qml`, `PlaylistPicker.qml`,
+  `QueuePanel.qml`, `PlaylistCover.qml`; deck `pl.*`): one store, `<data>/playlists.json`, made by `DeckBridge`
+  (`deck.lists`) and handed to the Backend (`use_playlists`): owner "pc" = this PC, a phone's or a Link member's id =
+  theirs (`host._playlist`, every `pl.*` is a Viewer action; `_prune_lists` drops the lists of whoever is unpaired or
+  removed). **An item is one file**: `[lid, file index]` (-1 = a single video); a series or an album put in whole
+  (`expand`, file -2) goes in file by file, so playing is always "play this file" and rows can be mixed and moved one
+  by one. A video that left the library stays in the list as `gone`. Limits: 50 lists, 500 items, 100 picks per
+  `pl.add`; `pl.lists` / `pl.get` page like `library`. **Who plays the list is the client** (the PC's Backend, the
+  phone, the page): the order is `play_order` (shuffle keeps what plays first) and `step` (repeat off / all / one);
+  the phone's `core/queue.dart` and the page's `core/queue.js` mirror them. On the PC `Backend.queue` is the list that
+  plays (settings `queueShuffle` / `queueRepeat`): `PlayerPage.step` / `onEndReached` ask `queueStep`, which sets the
+  episode and calls `play()` with `_queue_step` set; **any other `play()` / `playEpisode()` or leaving the player ends
+  the list** (`_end_queue`). The next item being the file that plays (a list of one on repeat) emits `queueReplay`
+  (seek to 0) since `play()` of what plays only raises the player. Editing the playing list keeps what plays and
+  takes the new order (`_lists_changed`). The mini player stays small when the list moves to another video
+  (`Main.onPlayerChanged` moves `miniFor`). The page is a Loader over everything like Phones (`playlistsOpen`, in
+  `dialogOpen` and the player's `keysOn`); rows are dragged by their handle (a MouseArea with `preventStealing`,
+  `dragFrom` / `dragTo`, a Timer scrolls at the edges). Dev: `P2PSTREAM_DEV_OPEN=playlists` / `playlists:pick` /
+  `playlist:play` (makes "Evening mix" of everything in a profile with none), `P2PSTREAM_DEV_SHOW=queue`.
+- **Crossfade** (`crossfade.py`, setting `crossfade` = seconds, 5, 0 = off; `MpvVideo.crossfadePrepare` / `crossfadeGo` /
+  `crossfadeCancel`, `PlayerPage.fadeTick`; PC only): one mpv plays one file, so the song that ends is not faded
+  there. ~4 s before the fade a second libmpv (`Tail`: sound only, this player's volume, device, equalizer, sound space
+  and leveling) opens **the file from disk** (`Library.file_on_disk`: only a song that is all there; the player's stream
+  belongs to one file and is gone when the next starts), paused at duration - 5 s, with `afade=t=out:st=<that time>:
+  curve=qsin` (afade's `st` is the file's own time, also after `start=`). At the fade the tail is unpaused and the list
+  steps on: the player always holds the song that is coming, nothing is handed over. The new song comes up on mpv's
+  `volume-gain` (dB, apart from the user's volume; a 40 ms timer from `file-loaded`, `crossfade.gain_db` = quarter
+  sine, so the two add up to the same loudness), never an extra `af` (a rebuild gaps the sound). Song into song only
+  (`queue.nextMusic`), not for Repeat one, casting, paused, or with a live room (phones follow this player's
+  position). The tail terminates itself from a thread at `end-file` (never from its own event thread).
+  `test_a_songs_tail_fades_out_and_the_next_one_comes_up` records a tail with `ao=pcm`. Measured in the app: the next
+  song is in 0.22 s after the fade begins.
 - **Titles** (`names.pretty_title`, status `title` / `videoTitle`): the UI shows the cleaned-up title, never the raw
   torrent name (`name` stays the record and the details dialog's second line). It cuts at the first format word
   (resolution, source, codec, audio, HDR), keeps the year (the last year-like word: "Blade Runner 2049 2017") and
@@ -635,6 +667,14 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   no ♪: use `Ico('note')`. `shell.dart` the floating tab bar (Remote only for a Remote; Live only while the PC's room is open to this phone, the bar hidden in the room). The `phones` command gives
   the Phones screen (a Viewer gets its own row only); `limits` takes up -1 = don't upload. media_kit (libmpv) plays; Android needs `usesCleartextTraffic` and iOS `NSAllowsLocalNetworking` for the
   LAN HTTP. `flutter test` / `flutter analyze` must pass. `pubspec.yaml`'s version is written by `tools/version.py`.
+- **Playlists on the phone** (`core/queue.dart` = `playlists.py`'s order, `test/queue_test.dart`; `ui/playlists_screen.dart`,
+  Home's "Your playlists" row, `Deck.playlists` / `playlistCmd` / `playlist(id)`, `PlayerScreen(queue:)`): shuffle and
+  repeat in `store.pref` (`plShuffle`, `plRepeat`); lists are fetched every 5th library refresh and after a change. A PC
+  from before playlists answers `unknown_action`: `playlistsOk = false` hides the row and the buttons (asked again
+  every ~5 min). The playing list is a snapshot taken at Play and plays on whatever `autoNext` says. Replay (Repeat
+  one, a list of one) asks the PC for `play` again: a finished media_kit player is not seeked. Reorder uses
+  `onReorderItem` (its new index is the final place, what `pl.move` wants). The icons `playlist`, `shuffle`,
+  `repeat`, `repeatOne`, `grip` are the PC's `Icons.js` paths: change both together.
 - **iPhone builds** (no Mac): Codemagic, `codemagic.yaml` at the repo root, workflow `ios-testflight`, started by hand.
   It signs with the account's API key `desktopdeck-asc`, the cert `idevgis-distribution` and the profile
   `tmspdeck_appstore` (App ID `com.idevgis.tmspdeck` with App Groups `group.com.idevgis.tmspdeck` and Push, for Live
@@ -677,6 +717,15 @@ TMSP Deck board 10 Link on the web). A Link member is **always a Viewer**; a sep
   clipboard. `follow` strips the # from the entry under the player before `openPlayer` pushes: left there, the Library
   button's `history.back()` read the link again and opened the player once more. The Library pill (`.back-pill`) sits outside the stage's `.ui` so it can stay over an album (`.stay`).
   The music bars set `--beat` (0..1, the bass) on the stage; CSS scales the cover with it.
+- **Playlists on the page** (`_/core/queue.js` = `playlists.py`'s `play_order` / `step`, `test/queue.test.mjs`; `app.js`
+  `ui.queue`, `playList`, `queueStep`, `queuePlay`, `queueLine`; the PC's `pl.*`): a Playlists tab, a playlist's screen
+  (rows dragged by their handle with pointer events, `touch-action: none`; **`draw()` does nothing while `ui.drag` is
+  set**, so a refresh can't move rows under the finger), the Add to playlist sheet (About = the whole video, the `+`
+  on an episode row = that file; the `+` is a `span[role=button]` because `.ep` is itself a button). Shuffle / repeat
+  are the browser's `prefs.plShuffle` / `plRepeat`. The playing list is a snapshot taken at Play. `openPlayer(row,
+  autoplay, at, queued)`: without `queued` it ends the playlist; it no longer pushes a second history entry when the
+  player is open. The library's pages carry `data-page` and `draw()` morphs only within the same page. While a list
+  plays the stage has Previous / Next in place of the 10-second jumps, for films too.
 - **Media controls on the page** (`app.js mediaNow`, Media Session API): metadata (an episode: its title under the
   show; a track: title, artist, album), the cover as the tunnel's blob URL, play / pause / seek / next / previous
   (`stepEpisode`), position state; in the live room metadata only (the host leads). Called from `drawStage`,

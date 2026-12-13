@@ -17,7 +17,7 @@ from PySide6.QtQuick import QQuickWindow, QSGRendererInterface  # noqa: E402
 from PySide6.QtQuickControls2 import QQuickStyle  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from . import APP_NAME, DISPLAY_NAME, ORG_NAME, TAGLINE, __version__, geo, snapshots  # noqa: E402
+from . import APP_NAME, DISPLAY_NAME, ORG_NAME, TAGLINE, __version__, crossfade, geo, snapshots  # noqa: E402
 from .backend import Backend  # noqa: E402
 from .caster import Caster  # noqa: E402
 from .deckbridge import DeckBridge  # noqa: E402
@@ -203,6 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     engine.rootContext().setContextProperty("caster", caster)
     deck = DeckBridge(library, data_dir)      # TMSP Deck: phones watch from this PC (listens only once one pairs)
     engine.rootContext().setContextProperty("deck", deck)
+    backend.use_playlists(deck.lists)         # this PC's playlists live in the store the phones' are in
     media_controls = MediaControls()
     engine.rootContext().setContextProperty("mediaControls", media_controls)
     engine.rootContext().setContextProperty("appName", DISPLAY_NAME)
@@ -259,6 +260,7 @@ def main(argv: list[str] | None = None) -> int:
         app.processEvents()
         caster.stop()
         deck.stop()
+        crossfade.stop_all()
         media_controls.close()
         for item in window.findChildren(mpvitem.MpvVideo):
             item.shutdown()
@@ -366,6 +368,19 @@ def main(argv: list[str] | None = None) -> int:
                 backend.play(dev_video())
             elif what == "golive" and library.lessons:   # Go live from a video's menu: on air at once, then the player
                 deck.goLive(dev_video())
+            elif what.startswith("playlist"):   # playlists (the page), playlists:pick (Add to playlist), playlist:play
+                if not backend.playlists() and library.lessons:      # a dev profile with none: one of everything
+                    pid = backend.newPlaylist("Evening mix")
+                    for lid in list(library.lessons):
+                        backend.addToPlaylist(pid, lid, -2)
+                kind = what.partition(":")[2]
+                if kind.startswith("play") and backend.playlists():      # playlist:play, playlist:play:<item>
+                    backend.playPlaylist(backend.playlists()[0]["id"], int(kind.partition(":")[2] or 0))
+                else:
+                    window.setProperty("playlistsOpen", True)
+                    if kind == "pick" and library.lessons:
+                        QMetaObject.invokeMethod(window.findChild(QObject, "playlistPicker"), "ask", Q_ARG("QVariant", dev_video()),
+                                                 Q_ARG("QVariant", -2), Q_ARG("QVariant", "A video"))
             elif what.startswith("live"):     # live (the Go live console), live:on (a room on air on the first video)
                 window.setProperty("liveOpen", True)
                 if what.endswith(":on") and library.lessons:

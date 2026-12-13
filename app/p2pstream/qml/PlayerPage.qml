@@ -11,7 +11,7 @@ Item {
     objectName: "player"
     property var appWindow
     // the keys are the player's only while it is in front (not under the Peers page: Main.peersOpen)
-    readonly property bool keysOn: !(appWindow && appWindow.peersOpen) && !liveOverlay.typing && !mini
+    readonly property bool keysOn: !(appWindow && (appWindow.peersOpen || appWindow.playlistsOpen)) && !liveOverlay.typing && !mini
 
     // Dev aid for screenshots (P2PSTREAM_DEV_SHOW): open one menu or the info panel.
     function devShow(what) {
@@ -23,6 +23,7 @@ Item {
         if (what === "mini") { leave(); return }             // on to the library while it plays: the mini player
         if (what === "cast") { openCast(); return }
         if (what === "episodes") { openEpisodes(); return }
+        if (what === "queue") { queueOpen = true; return }            // the playing playlist's panel
         if (what === "upnext") { upNext.start(); return }
         if (what.startsWith("castTo:")) { startCast(what.slice(7)); return }
         if (what.startsWith("track:")) {      // track:<no>: the Tracks panel with that track's details open
@@ -71,7 +72,7 @@ Item {
     readonly property bool liveHere: !!deck.live.on && deck.live.id === backend.lessonId
     property bool liveOpen: false       // the Live panel (LivePanel.qml) in the drawer slot
     property bool leaveAfterEnd: false  // Back while live asked to end it: leave once it has ended
-    onLiveOpenChanged: if (liveOpen) { drawer = false; tracksOpen = false; effectsOpen = false }
+    onLiveOpenChanged: if (liveOpen) { drawer = false; tracksOpen = false; effectsOpen = false; queueOpen = false }
     function liveFollow() { if (liveHere && !casting) deck.liveFollow(video.position, video.paused) }
     // the host's sound track and subtitle (and its style) go to the room: phones hear and see what the host does
     function liveTracks() {
@@ -160,11 +161,11 @@ Item {
         nowTitle = title
         nowArtist = artist || albumName
         if (!media) return
-        const key = [title, artist, albumName, cover, album, cur.nextEpisode, cur.prevEpisode].join("
+        const key = [title, artist, albumName, cover, album, canNext, canPrev].join("
 ")
         if (key !== mediaKey) {
             mediaKey = key
-            media.show(title, artist, albumName, cover, album, (cur.nextEpisode ?? -1) >= 0, (cur.prevEpisode ?? -1) >= 0)
+            media.show(title, artist, albumName, cover, album, canNext, canPrev)
         }
         media.setState(!isPaused, pos, dur)
     }
@@ -176,10 +177,10 @@ Item {
         function onPauseRequested() { if (!player.isPaused) player.togglePlay() }
         function onToggleRequested() { player.togglePlay() }
         function onStopRequested() { if (!player.isPaused) player.togglePlay() }
-        function onNextRequested() { player.playEpisode(player.cur.nextEpisode ?? -1) }
+        function onNextRequested() { if (player.canNext) player.step(1) }
         function onPreviousRequested() {        // like every player: back to the start first, then the one before
-            if (player.pos > 3 || (player.cur.prevEpisode ?? -1) < 0) player.seekTo(0)
-            else player.playEpisode(player.cur.prevEpisode)
+            if (player.pos > 3 || !player.canPrev) player.seekTo(0)
+            else player.step(-1)
         }
         function onSeekRequested(s) { player.seekTo(s) }
     }
@@ -212,11 +213,63 @@ Item {
         } else episodesPopup.open()
     }
     property bool tracksOpen: false
-    onDrawerChanged: if (drawer) { tracksOpen = false; effectsOpen = false; liveOpen = false }
-    onTracksOpenChanged: if (tracksOpen) { effectsOpen = false; liveOpen = false; episodeList = backend.episodes(backend.lessonId) }
+    onDrawerChanged: if (drawer) { tracksOpen = false; effectsOpen = false; liveOpen = false; queueOpen = false }
+    onTracksOpenChanged: if (tracksOpen) { effectsOpen = false; liveOpen = false; queueOpen = false; episodeList = backend.episodes(backend.lessonId) }
+    // a playlist plays (backend.queue): Next / Previous and the end of a file step through it, not through the
+    // video's own episodes, and its items show in the drawer slot (QueuePanel.qml)
+    readonly property var queue: backend.queue
+    readonly property bool queued: (queue.count || 0) > 0
+    property bool queueOpen: false
+    onQueueOpenChanged: if (queueOpen) { drawer = false; tracksOpen = false; effectsOpen = false; liveOpen = false }
+    onQueuedChanged: { if (!queued) queueOpen = false; else if (width >= 1100 && !drawer && !full && !bare) queueOpen = true }
+    Component.onCompleted: if (queued && width >= 1100 && !full && !bare) queueOpen = true
+    readonly property bool canNext: queued ? !!queue.next : (cur.nextEpisode ?? -1) >= 0
+    readonly property bool canPrev: queued ? !!queue.prev : (cur.prevEpisode ?? -1) >= 0
+    function step(by) {
+        if (!queued) { playEpisode(by > 0 ? (cur.nextEpisode ?? -1) : (cur.prevEpisode ?? -1)); return }
+        upNext.cancel()
+        episodesPopup.close()
+        if (casting) caster.stop()
+        if (video.position > 3) backend.captureThumb(video, true)
+        player.thumbTaken = false
+        backend.queueStep(by, player.pos, player.dur)
+    }
+    function queuePick(at) {
+        upNext.cancel()
+        if (casting) caster.stop()
+        if (video.position > 3) backend.captureThumb(video, true)
+        player.thumbTaken = false
+        backend.savePosition(player.pos, player.dur)
+        backend.queueJump(at)
+    }
+    // Crossfade: a song of a playlist into the next song (crossfade.py). The file must be all on this PC (the tail
+    // of the old song is read from disk); not for Repeat one, while casting, or with a live room (phones follow
+    // this player's position). A few seconds before the fade the tail is opened; at the fade the list steps on.
+    property bool fadeReady: false
+    readonly property int fadeSecs: backend.crossfade
+    readonly property bool canFade: queued && album && fadeSecs > 0 && !casting && !isPaused && !!queue.next && !!queue.nextMusic
+                                    && backend.queueRepeat !== "one" && !deck.live.on && dur > fadeSecs * 3
+    function fadeTick() {
+        const left = dur - pos
+        if (!canFade || left > fadeSecs + 4) {
+            if (fadeReady) { fadeReady = false; video.crossfadeCancel() }
+            return
+        }
+        if (!fadeReady) {
+            if (left > fadeSecs + 0.5) fadeReady = video.crossfadePrepare(backend.queueFilePath(), fadeSecs)
+        } else if (left <= fadeSecs) {
+            fadeReady = false
+            if (video.crossfadeGo(fadeSecs)) step(1)
+        }
+    }
+    onPosChanged: if (queued) fadeTick()
+    Connections {
+        target: backend
+        function onQueueReplay() { video.seekTo(0); if (video.paused) video.togglePause() }    // the same file again
+    }
     // the Effects panel (EffectsPanel.qml): equalizer and picture adjustments, in the same right-hand slot
     property bool effectsOpen: false
-    onEffectsOpenChanged: if (effectsOpen) { drawer = false; tracksOpen = false; liveOpen = false }
+    onEffectsOpenChanged: if (effectsOpen) { drawer = false; tracksOpen = false; liveOpen = false; queueOpen = false }
     function openEffects(tab) {
         if (effectsOpen && effectsPanel.tab === tab) { effectsOpen = false; return }
         effectsPanel.tab = tab
@@ -228,7 +281,7 @@ Item {
         if (!album || !series || albumShown === backend.lessonId) return
         albumShown = backend.lessonId
         episodeList = backend.episodes(backend.lessonId)
-        if (width >= 1100 && !drawer) tracksOpen = true
+        if (width >= 1100 && !drawer && !queued) tracksOpen = true
     }
     onAlbumChanged: showAlbum()
     onSeriesChanged: showAlbum()
@@ -624,7 +677,11 @@ Item {
             // the music visualizer, or the faint spectrum behind the equalizer (EffectsPanel)
             spectrumOn: musicViz.visible || effectsPanel.spectrumShown
             onErrorOccurred: (msg) => errorText.text = msg
-            onEndReached: if (!player.casting && (player.cur.nextEpisode ?? -1) >= 0) {
+            onEndReached: if (player.queued) {                 // a playlist: the same one again, or its next item
+                if (player.casting) return
+                if (backend.queueRepeat === "one") { video.seekTo(0); if (video.paused) video.togglePause() }
+                else player.step(1)
+            } else if (!player.casting && (player.cur.nextEpisode ?? -1) >= 0) {
                 if (player.album) player.playEpisode(player.cur.nextEpisode)       // music plays on, no countdown
                 else upNext.start()
             }
@@ -1130,12 +1187,20 @@ Item {
                 CtrlButton { visible: controls.fitSkips; iconName: "replay"; label: "10"; tip: qsTr("Back 10 seconds") + "  (←)"; onClicked: player.seekBy(-10) }
                 CtrlButton { visible: controls.fitSkips; iconName: "forward"; label: "10"; tip: qsTr("Forward 10 seconds") + "  (→)"; onClicked: player.seekBy(10) }
                 CtrlButton {
-                    visible: player.series
-                    enabled: (player.cur.nextEpisode ?? -1) >= 0
+                    visible: player.queued
+                    enabled: player.canPrev
+                    opacity: enabled ? 1 : 0.4
+                    iconName: "skipPrev"
+                    tip: qsTr("Previous in the playlist") + "  (P)"
+                    onClicked: player.step(-1)
+                }
+                CtrlButton {
+                    visible: player.series || player.queued
+                    enabled: player.canNext
                     opacity: enabled ? 1 : 0.4
                     iconName: "skipNext"
-                    tip: (player.album ? qsTr("Next track") : qsTr("Next episode")) + "  (N)"
-                    onClicked: player.playEpisode(player.cur.nextEpisode)
+                    tip: (player.queued ? qsTr("Next in the playlist") : player.album ? qsTr("Next track") : qsTr("Next episode")) + "  (N)"
+                    onClicked: player.step(1)
                 }
 
                 CtrlButton {
@@ -1191,6 +1256,14 @@ Item {
                     onVideoClicked: player.videoPanel = !player.videoPanel
                 }
 
+                CtrlButton {
+                    objectName: "queueButton"
+                    visible: player.queued && !player.full
+                    iconName: "playlist"
+                    on: player.queueOpen
+                    tip: qsTr("Playlist")
+                    onClicked: player.queueOpen = !player.queueOpen
+                }
                 CtrlButton {
                     id: episodesBtn
                     visible: player.series && controls.fitButtons
@@ -1274,8 +1347,8 @@ Item {
     // ------------------------------------------------------------------ drawer
     Rectangle {
         id: drawerPane
-        visible: (player.drawer || player.tracksOpen || player.effectsOpen || player.liveOpen) && !player.full && !player.bare
-        width: player.tracksOpen || player.effectsOpen || player.liveOpen ? 400 : 340
+        visible: (player.drawer || player.tracksOpen || player.effectsOpen || player.liveOpen || player.queueOpen) && !player.full && !player.bare
+        width: player.tracksOpen || player.effectsOpen || player.liveOpen || player.queueOpen ? 400 : 340
         anchors { top: topBar.bottom; bottom: parent.bottom; right: parent.right }
         color: Theme.side
         Rectangle { anchors { top: parent.top; bottom: parent.bottom; left: parent.left } width: 1; color: Theme.line }
@@ -1305,7 +1378,19 @@ Item {
                 backend.setFileWanted(backend.lessonId, index, wanted)
                 player.episodeList = backend.episodes(backend.lessonId)
             }
+            onList: (index, title) => player.appWindow.addToPlaylist(backend.lessonId, index, title)
             onClose: player.tracksOpen = false
+        }
+
+        QueuePanel {
+            id: queuePanel
+            objectName: "queuePanel"
+            anchors.fill: parent
+            visible: player.queueOpen
+            z: 2
+            playing: !video.paused
+            onPick: (at) => player.queuePick(at)
+            onClose: player.queueOpen = false
         }
 
         EffectsPanel {
@@ -1327,7 +1412,7 @@ Item {
         }
 
         Flickable {
-            visible: !player.tracksOpen && !player.effectsOpen && !player.liveOpen
+            visible: !player.tracksOpen && !player.effectsOpen && !player.liveOpen && !player.queueOpen
             anchors.fill: parent
             anchors.margins: 20
             contentHeight: dcol.implicitHeight
@@ -2225,14 +2310,14 @@ Item {
     Shortcut { enabled: player.keysOn; sequence: "M"; onActivated: video.muted = !video.muted }
     Shortcut { enabled: player.keysOn; sequence: "F"; onActivated: if (!player.pip) player.toggleFull() }
     Shortcut { sequence: "Ctrl+P"; enabled: player.keysOn && (player.ready && !player.casting); onActivated: player.togglePip() }
-    Shortcut { enabled: player.keysOn; sequence: "Esc"; onActivated: if (player.pip) player.togglePip(); else if (player.full) player.appWindow.showNormal(); else if (player.drawer) player.drawer = false; else if (player.effectsOpen) player.effectsOpen = false; else if (player.tracksOpen) player.tracksOpen = false }
+    Shortcut { enabled: player.keysOn; sequence: "Esc"; onActivated: if (player.pip) player.togglePip(); else if (player.full) player.appWindow.showNormal(); else if (player.drawer) player.drawer = false; else if (player.effectsOpen) player.effectsOpen = false; else if (player.tracksOpen) player.tracksOpen = false; else if (player.queueOpen) player.queueOpen = false }
     Shortcut { enabled: player.keysOn; sequence: "["; onActivated: video.speed = Math.max(0.25, video.speed - 0.25) }
     Shortcut { enabled: player.keysOn; sequence: "]"; onActivated: video.speed = Math.min(4, video.speed + 0.25) }
     Shortcut { enabled: player.keysOn; sequence: "S"; onActivated: player.openMenu(subMenu, subBtn) }
     Shortcut { enabled: player.keysOn; sequence: "Shift+S"; onActivated: player.snapshot() }
     Shortcut { enabled: player.keysOn; sequence: "I"; onActivated: player.drawer = !player.drawer }
-    Shortcut { sequence: "N"; enabled: player.keysOn && (player.series && !pinField.activeFocus); onActivated: player.playEpisode(player.cur.nextEpisode) }
-    Shortcut { sequence: "P"; enabled: player.keysOn && (player.series && !pinField.activeFocus); onActivated: player.playEpisode(player.cur.prevEpisode) }
+    Shortcut { sequence: "N"; enabled: player.keysOn && ((player.series || player.queued) && !pinField.activeFocus); onActivated: if (player.canNext) player.step(1) }
+    Shortcut { sequence: "P"; enabled: player.keysOn && ((player.series || player.queued) && !pinField.activeFocus); onActivated: if (player.canPrev) player.step(-1) }
     Shortcut { sequence: "E"; enabled: player.keysOn && (player.series && !pinField.activeFocus); onActivated: player.openEpisodes() }
     Shortcut { enabled: player.keysOn; sequence: "U"; onActivated: player.openPicture() }
     Shortcut { sequence: "V"; enabled: player.keysOn && (!pinField.activeFocus); onActivated: player.videoPanel = !player.videoPanel }

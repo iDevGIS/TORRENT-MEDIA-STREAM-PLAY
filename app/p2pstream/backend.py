@@ -12,7 +12,7 @@ import sys
 from PySide6.QtCore import (Property, QObject, QSettings, Qt, QTimer, QUrl, Signal, Slot)
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 
-from . import __version__, audio, geo, snapshots, subtitles, video
+from . import __version__, audio, crossfade, geo, playlists, snapshots, subtitles, video
 from .engine import Library, SourceError
 from .names import pretty_title
 from .mpvitem import upscalers_available
@@ -45,6 +45,12 @@ class Backend(QObject):
     lessonFinished = Signal(str)             # name (tray notification)
     showWindowRequested = Signal()
     quitRequested = Signal()
+    playlistsChanged = Signal()      # this PC's playlists changed (the page and the menus read them again)
+    queueReplay = Signal()           # the playlist's next item is the file that plays: start it again
+    queueChanged = Signal()          # the playlist that plays: another item, shuffle, repeat, or it is over
+    _lists = None                    # playlists.Playlists (DeckBridge's store; app.py: use_playlists)
+    _queue = None                    # {"id", "name", "items": [(lid, file)], "order": [item index], "pos": place in order}
+    _queue_step = False              # play() called by the queue itself: any other play() ends the queue
 
     def __init__(self, library: Library, settings: QSettings, set_language, parent=None):
         super().__init__(parent)
@@ -408,6 +414,260 @@ class Backend(QObject):
         """The spaces' ids, in the panel's order (small to big)."""
         return list(audio.SPACES)
 
+    # -- playlists: this PC's own (owner "pc" in the store phones and browsers keep theirs in) --------------------------
+    def use_playlists(self, store) -> None:
+        self._lists = store
+        store.on_change = self._lists_changed
+
+    def _lists_changed(self, owner: str) -> None:
+        if owner != playlists.PC:
+            return                        # a phone's or a browser's list (from a deck thread): not ours
+        q = self._queue
+        if q is not None:                 # the list that plays was edited: play on in its new order
+            try:
+                items = self._lists.get(playlists.PC, q["id"])["items"]
+                now = q["items"][q["order"][q["pos"]]]
+                if now in items:
+                    at = items.index(now)
+                    q.update(items=items, order=playlists.play_order(len(items), at, self.queueShuffle),
+                             pos=0 if self.queueShuffle else at, name=self._lists.get(playlists.PC, q["id"])["name"])
+            except playlists.Refused:     # the list was deleted: what plays goes on, with what it had
+                pass
+            self.queueChanged.emit()
+        self.playlistsChanged.emit()
+
+    def _row_cover(self, r: dict) -> str:
+        return r["cover"] or ("" if r["gone"] else self.lib.thumb_url(r["lid"]))
+
+    def _pl_row(self, r: dict) -> dict:
+        return {"lid": r["lid"], "file": r["file"], "title": r["title"], "sub": r["sub"], "music": r["music"],
+                "ready": r["ready"], "cover": self._row_cover(r), "length": r["length"], "gone": r["gone"]}
+
+    @Slot(result="QVariantList")
+    def playlists(self):
+        """This PC's playlists, newest first: id, name, count, covers (of its first items, at most 4)."""
+        if self._lists is None:
+            return []
+        out = []
+        for p in self._lists.lists(playlists.PC):
+            firsts = playlists.rows(self.lib, [tuple(i) for i in p["first"]])
+            out.append({"id": p["id"], "name": p["name"], "count": p["count"],
+                        "covers": [c for c in (self._row_cover(r) for r in firsts) if c]})
+        return out
+
+    @Slot(str, result="QVariantList")
+    def playlistItems(self, pid: str):
+        try:
+            return [self._pl_row(r) for r in playlists.rows(self.lib, self._lists.get(playlists.PC, pid)["items"])]
+        except (playlists.Refused, AttributeError):
+            return []
+
+    @Slot(str, result=str)
+    def newPlaylist(self, name: str) -> str:
+        """The new list's id, or "" (no name, or there are MAX_LISTS already)."""
+        try:
+            return self._lists.create(playlists.PC, name)
+        except (playlists.Refused, AttributeError):
+            return ""
+
+    @Slot(str, str)
+    def renamePlaylist(self, pid: str, name: str):
+        try:
+            self._lists.rename(playlists.PC, pid, name)
+        except (playlists.Refused, AttributeError):
+            pass
+
+    @Slot(str)
+    def deletePlaylist(self, pid: str):
+        try:
+            self._lists.delete(playlists.PC, pid)
+        except (playlists.Refused, AttributeError):
+            pass
+
+    @Slot(str, str, int, result=int)
+    def addToPlaylist(self, pid: str, lid: str, file: int) -> int:
+        """Puts a video in a list: file -2 = all of it (a series' episodes, an album's tracks), else that file alone.
+        Returns how many went in (0 = it has them already), -1 = the list is full, -2 = it can't be done."""
+        try:
+            return self._lists.add(playlists.PC, pid, playlists.expand(self.lib, lid, file))
+        except playlists.Refused as e:
+            return -1 if e.code == "full" else -2
+        except AttributeError:
+            return -2
+
+    @Slot(str, int)
+    def removeFromPlaylist(self, pid: str, at: int):
+        try:
+            self._lists.remove(playlists.PC, pid, at)
+        except (playlists.Refused, AttributeError):
+            pass
+
+    @Slot(str, int, int)
+    def movePlaylistItem(self, pid: str, src: int, dst: int):
+        try:
+            self._lists.move(playlists.PC, pid, src, dst)
+        except (playlists.Refused, AttributeError):
+            pass
+
+    # the playlist that plays: the player asks for the next item when one ends (PlayerPage), and its buttons step
+    def _get_queue_shuffle(self) -> bool:
+        return str(self.settings.value("queueShuffle", "false")).lower() == "true"
+
+    def _set_queue_shuffle(self, on: bool):
+        if bool(on) == self._get_queue_shuffle():
+            return
+        self.settings.setValue("queueShuffle", "true" if on else "false")
+        q = self._queue
+        if q is not None:                 # from what plays now: the rest shuffled, or back in the list's order
+            at = q["order"][q["pos"]]
+            q["order"] = playlists.play_order(len(q["items"]), at, bool(on))
+            q["pos"] = 0 if on else at
+        self.settingsChanged.emit()
+        self.queueChanged.emit()
+
+    queueShuffle = Property(bool, _get_queue_shuffle, _set_queue_shuffle, notify=settingsChanged)
+
+    def _get_queue_repeat(self) -> str:
+        v = str(self.settings.value("queueRepeat", "off"))
+        return v if v in playlists.REPEAT else "off"
+
+    def _set_queue_repeat(self, v: str):
+        if v not in playlists.REPEAT or v == self._get_queue_repeat():
+            return
+        self.settings.setValue("queueRepeat", v)
+        self.settingsChanged.emit()
+        self.queueChanged.emit()
+
+    queueRepeat = Property(str, _get_queue_repeat, _set_queue_repeat, notify=settingsChanged)
+
+    @Property("QVariantMap", notify=queueChanged)
+    def queue(self):
+        """The playlist that plays: id, name, count, at (the item's place in the list), no (how many played so far,
+        from 1), next / prev (there is one to step to). Empty when none plays."""
+        q = self._queue
+        if q is None:
+            return {}
+        rep = self.queueRepeat
+        return {"id": q["id"], "name": q["name"], "count": len(q["items"]), "at": q["order"][q["pos"]],
+                "no": q["pos"] + 1, "next": playlists.step(q["order"], q["pos"], 1, rep) >= 0,
+                "prev": q["pos"] > 0 or rep == "all", "nextMusic": self._next_is_music(q, rep)}
+
+    def _next_is_music(self, q: dict, rep: str) -> bool:
+        """The item after the one that plays is a song (the player crossfades from a song into a song)."""
+        to = playlists.step(q["order"], q["pos"], 1, rep)
+        if to < 0 or to == q["pos"]:
+            return False
+        lid = q["items"][q["order"][to]][0]
+        return lid in self.lib.lessons and self.lib.is_music(lid)
+
+    def _get_crossfade(self) -> int:
+        return crossfade.clean_seconds(self.settings.value("crossfade", crossfade.SECONDS))
+
+    def _set_crossfade(self, v: int):
+        v = crossfade.clean_seconds(v)
+        if v != self._get_crossfade():
+            self.settings.setValue("crossfade", v)
+            self.settingsChanged.emit()
+
+    # seconds one song of a playlist fades into the next (0 = off)
+    crossfade = Property(int, _get_crossfade, _set_crossfade, notify=settingsChanged)
+
+    @Slot(result=str)
+    def queueFilePath(self) -> str:
+        """The playing file's path when all of it is on this PC ("" = it can't be crossfaded: crossfade.py)."""
+        return self.lib.file_on_disk(self._lesson_id) if self._queue is not None and self._lesson_id else ""
+
+    @Slot(result="QVariantList")
+    def queueItems(self):
+        """The playing list's items in the order they play, each with `at` (its place in the list)."""
+        q = self._queue
+        if q is None:
+            return []
+        rows = [self._pl_row(r) for r in playlists.rows(self.lib, q["items"])]
+        return [dict(rows[i], at=i) for i in q["order"]]
+
+    def _end_queue(self) -> None:
+        if self._queue is not None:
+            self._queue = None
+            self.queueChanged.emit()
+
+    def _queue_play(self, pos: int, by: int = 1) -> bool:
+        """Plays the item at place `pos` of the order; one that can't play (its video left the library) is stepped
+        over in the direction `by`. False = nothing there to play."""
+        q = self._queue
+        while 0 <= pos < len(q["order"]):
+            lid, file = q["items"][q["order"][pos]]
+            videos = self.lib._videos(lid) if lid in self.lib.lessons else None
+            if videos is None or (file >= 0 and len(videos) >= 2 and file not in videos):
+                pos += by
+                continue
+            q["pos"] = pos
+            playing = lid == self._lesson_id and self._page == "player"
+            one = file < 0 or len(videos) < 2
+            if playing and self._stream_url and (one or self.lib.current_video(lid) == file):
+                self.queueChanged.emit()
+                self.queueReplay.emit()       # the same file again (a list of one, the same song twice): from its start
+                return True
+            self._queue_step = True
+            try:
+                if not one:
+                    self.lib.set_episode(lid, file)
+                    if playing:
+                        self._stream_url = ""
+                self.play(lid)
+            finally:
+                self._queue_step = False
+            self.queueChanged.emit()
+            return True
+        return False
+
+    @Slot(str, int, result=bool)
+    def playPlaylist(self, pid: str, at: int) -> bool:
+        """Plays a list from its item `at` (-1 = from the top, or anywhere when shuffle is on)."""
+        try:
+            p = self._lists.get(playlists.PC, pid)
+        except (playlists.Refused, AttributeError):
+            return False
+        items = p["items"]
+        if not items:
+            return False
+        shuffle = self.queueShuffle
+        if at < 0:
+            import random
+            at = random.randrange(len(items)) if shuffle else 0
+        at = max(0, min(len(items) - 1, at))
+        self._queue = {"id": p["id"], "name": p["name"], "items": items,
+                       "order": playlists.play_order(len(items), at, shuffle), "pos": 0}
+        if not self._queue_play(0 if shuffle else at):
+            self._end_queue()
+            return False
+        return True
+
+    @Slot(int, float, float, result=bool)
+    def queueStep(self, by: int, position: float = 0.0, duration: float = 0.0) -> bool:
+        """Next (+1) or previous (-1) of the playing list. False = there is none (the list is over).
+        position/duration: where the item that plays was left."""
+        q = self._queue
+        if q is None:
+            return False
+        if duration > 0:
+            self.savePosition(position, duration)
+        to = playlists.step(q["order"], q["pos"], 1 if by > 0 else -1, self.queueRepeat)
+        return to >= 0 and self._queue_play(to, 1 if by > 0 else -1)
+
+    @Slot(int, result=bool)
+    def queueJump(self, at: int) -> bool:
+        """Plays the list's item `at` (a row picked in the queue panel)."""
+        q = self._queue
+        if q is None or at not in q["order"]:
+            return False
+        return self._queue_play(q["order"].index(at))
+
+    @Slot()
+    def queueStop(self):
+        """Forget the playlist; what plays goes on."""
+        self._end_queue()
+
     def _get_pic_adjust(self):
         raw = str(self.settings.value("pictureAdjust", "") or "")
         vals = []
@@ -594,6 +854,8 @@ class Backend(QObject):
         if lid == self._lesson_id and self._page == "player" and self._stream_url:
             self.playerRaised.emit()      # it plays already (the mini player): don't start its stream again
             return
+        if self._queue is not None and not self._queue_step:
+            self._end_queue()             # a video picked by hand: the playlist is over
         st = self.lib.start_stream(lid)
         lesson = self.lib.lessons[lid]
         self._lesson_id = lid
@@ -614,6 +876,8 @@ class Backend(QObject):
             return
         if lid == self._lesson_id and duration > 0:
             self.savePosition(position, duration)
+        if self._queue is not None and not self._queue_step:
+            self._end_queue()             # another episode or track picked by hand: the playlist is over
         if self.lib.set_episode(lid, index):
             self._stream_url = ""
             self.play(lid)
@@ -648,6 +912,7 @@ class Backend(QObject):
     @Slot(float, float)
     def leavePlayer(self, position: float, duration: float):
         self.savePosition(position, duration)
+        self._end_queue()
         self.lib.stop_stream()
         self.lib.save_index()
         self._lesson_id = ""

@@ -36,7 +36,7 @@ import mpv
 QML_IMPORT_NAME = "P2PStream.Video"
 QML_IMPORT_MAJOR_VERSION = 1
 
-from . import audio, subtitles, video
+from . import audio, crossfade, subtitles, video
 from .platform import rtx_gpu, shader_dir
 
 log = logging.getLogger(__name__)
@@ -246,6 +246,12 @@ class MpvVideo(QQuickFramebufferObject):
         self._audio_devices = [{"id": "auto", "name": ""}]
         self._audio_used = "auto"       # what mpv plays through: the pick, or "auto" while it is unplugged
         self._af = ""
+        self._tail = crossfade.Tail()   # the song that ends, while the next one fades in here (crossfade.py)
+        self._fade_s = 0.0              # > 0: the next file to load fades in over this many seconds
+        self._fade_t0 = 0.0
+        self._fade_timer = QTimer(self)
+        self._fade_timer.setInterval(40)
+        self._fade_timer.timeout.connect(self._fade_step)
         self._pending = deque()          # (time, levels, overall, bands): the filters run ahead of the speakers
         self._meter_ticks = 0
         self._meter = QTimer(self)
@@ -431,6 +437,10 @@ class MpvVideo(QQuickFramebufferObject):
                 self._crop.reset()
                 self._move_view(video.FULL, animate=False)
             self.fileLoaded.emit()
+            if self._fade_s > 0:             # the song a crossfade leads into: up from silence
+                log.info("crossfade: the next song is in, %.2f s after the fade began", time.monotonic() - self._fade_t0)
+                self._fade_t0 = time.monotonic()
+                self._fade_timer.start()
         elif name == "__ao_failed":
             self._audio_fallback()
         elif name == "__af_failed":
@@ -1066,6 +1076,8 @@ class MpvVideo(QQuickFramebufferObject):
         if self._player is None:
             return
         self._dead = True
+        self._fade_timer.stop()
+        threading.Thread(target=self._tail.stop, daemon=True, name="crossfade-stop").start()
         self._meter.stop()
         self._crop_timer.stop()
         self._view_anim.stop()
@@ -1235,6 +1247,60 @@ class MpvVideo(QQuickFramebufferObject):
                 self._player.command("stop")
             except Exception:
                 pass
+
+    # -- crossfade: one song of a playlist into the next (crossfade.py; PlayerPage decides when) ----------------------
+    @Slot(str, float, result=bool)
+    def crossfadePrepare(self, path, seconds):
+        """A few seconds before the fade: the tail of the song that plays is opened, paused, where the fade begins.
+        It gets this player's volume, device, equalizer and sound space, so it sounds as it did here."""
+        if self._player is None or self._dead or not path or seconds <= 0 or self._duration <= seconds * 2:
+            return False
+        af = ",".join(f for f in (audio.eq_filter(self._eq) if self._eq is not None else "",
+                                  audio.space_filter(self._space, self._space_amount, self._ch_layout[0]),
+                                  audio.leveling_filter(self._leveling, self._audio_info.get("speakers") or [])) if f)
+        return self._tail.prepare(path, self._duration - seconds, seconds, self._volume, self._muted,
+                                  self._audio_used, af)
+
+    @Slot(float, result=bool)
+    def crossfadeGo(self, seconds):
+        """The fade begins: the tail plays the old song out; this player falls silent and the next file to load
+        comes up over `seconds`. False = there is no tail (no crossfade: the caller lets the song end)."""
+        if self._player is None or self._dead or not self._tail.go():
+            return False
+        self._fade_s = float(seconds)
+        log.info("crossfade: %.0f s, from %.1f of %.1f", seconds, self._position, self._duration)
+        self._fade_timer.stop()
+        self._fade_t0 = time.monotonic()
+        QTimer.singleShot(4000, self._fade_lost)
+        try:
+            self._player.command_async("set", "volume-gain", f"{crossfade.FLOOR_DB:.1f}")
+        except Exception:
+            pass
+        return True
+
+    @Slot()
+    def crossfadeCancel(self):
+        """The fade was prepared and is not wanted after all (a seek back, another song picked)."""
+        if self._tail.ready and not self._tail.started:
+            threading.Thread(target=self._tail.stop, daemon=True, name="crossfade-stop").start()
+
+    def _fade_step(self):
+        t = time.monotonic() - self._fade_t0
+        db = crossfade.gain_db(t, self._fade_s)
+        if t >= self._fade_s:
+            self._fade_timer.stop()
+            self._fade_s = 0.0
+        if self._player is not None and not self._dead:
+            try:
+                self._player.command_async("set", "volume-gain", f"{db:.2f}")
+            except Exception:
+                pass
+
+    def _fade_lost(self):
+        """The next song never loaded (nothing to play, an error): the sound must not stay down."""
+        if self._fade_s > 0 and not self._fade_timer.isActive():
+            self._fade_s = 0.0
+            self._fade_step()
 
     @Slot(float)
     def seekTo(self, seconds):

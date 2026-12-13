@@ -225,6 +225,12 @@ const Map<String, String> kIcons = {
   'qr': 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z',
   'camera': 'M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
   'keys': 'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10',
+  // playlists (the PC's Icons.js has the same paths): the mark, the two ways through a list, the handle a row is dragged by
+  'playlist': 'M4 6h12M4 11h12M4 16h7M15.5 14.2v6.1l5-3.05z',
+  'shuffle': 'M3 7h3.2c5.2 0 6.4 10 11.6 10H21M18 14l3 3-3 3M3 17h3.2c1.7 0 3-.9 4.1-2.4M21 7h-3.2c-1.7 0-3 .9-4.1 2.4M18 4l3 3-3 3',
+  'repeat': 'M17 2.5 20.5 6 17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5',
+  'repeatOne': 'M17 2.5 20.5 6 17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5M11 10.6l1.6-1.1v5.2',
+  'grip': 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
 };
 const _filled = {'play', 'pause', 'heart'};
 

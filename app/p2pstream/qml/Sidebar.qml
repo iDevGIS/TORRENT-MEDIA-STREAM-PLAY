@@ -28,6 +28,9 @@ Item {
     signal openPeers()                   // the Online card: the Peers page (Main)
     signal openPhones(bool pair)         // the Phones card: TMSP Deck's phones (Main); pair = open the Pair dialog too
     signal openLinks()                   // Link: the people who watch from a browser (Main)
+    signal openPlaylists()               // Playlists: this PC's own lists (Main)
+    property int playlistCount: backend.playlists().length
+    Connections { target: backend; function onPlaylistsChanged() { page.playlistCount = backend.playlists().length } }
     signal openLive()                    // Go live: TMSP Deck's live room console (Main)
     property bool phonesActive: false
     signal openTorrentFile()             // the "Open .torrent" link under the magnet field (Main's file dialog)
@@ -417,6 +420,7 @@ Item {
                 NavItem { iconName: "down"; text: qsTr("Downloading"); count: page.count("downloading"); active: page.current &&  page.filter === "downloading"; onClicked: page.navigate("downloading") }
                 NavItem { iconName: "share"; text: qsTr("Sharing"); count: page.count("sharing"); active: page.current &&  page.filter === "sharing"; onClicked: page.navigate("sharing") }
                 NavItem { iconName: "done"; text: qsTr("Watched"); count: page.count("watched"); active: page.current &&  page.filter === "watched"; onClicked: page.navigate("watched") }
+                NavItem { objectName: "playlistsItem"; iconName: "playlist"; text: qsTr("Playlists"); count: page.playlistCount; onClicked: page.openPlaylists() }
                 }
                 // TMSP Deck: a compact card of its own (the Online card's look). One row: the phones as small stacked tiles
                 // (a dot each: green online, accent watching, red blocked), "x of y online" over the members by role, and

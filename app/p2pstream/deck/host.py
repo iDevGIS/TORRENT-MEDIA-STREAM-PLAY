@@ -25,6 +25,7 @@ import urllib.request
 import time
 
 from ..engine.streamer import Streamer
+from .. import playlists
 from ..names import pretty_title
 from . import crypto, hls
 from .bands import Bands
@@ -94,6 +95,7 @@ class LibraryHost(DeckHost):
         self.go_live = lambda lid: "failed"
         self.end_live = lambda: None
         self.manage = None                  # (device, action, v) -> dict: the mg.* commands (DeckBridge._manage)
+        self.lists = None                   # playlists.Playlists: every phone's and member's own lists (DeckBridge)
 
     def _book(self, device: str):
         """Where this device's watch positions are kept: the phones' book, or the Link members'."""
@@ -218,6 +220,8 @@ class LibraryHost(DeckHost):
             return {}
         if action == "phones":
             return {"phones": self._phones(device, role, session)}
+        if action.startswith("pl."):
+            return self._playlist(device, action, v)
         if role != REMOTE:              # the session checked already; this is the second lock on the door
             raise Refused("not_allowed")
         if action == "pause":
@@ -299,6 +303,83 @@ class LibraryHost(DeckHost):
                 raise Refused("failed")
             return self.manage(device, action, v)
         raise Refused("unknown_action")
+
+    # -- playlists: this device's own (playlists.py) ---------------------------------------------------------------------
+    def _playlist(self, device: str, action: str, v: dict) -> dict:
+        lists = self.lists
+        if lists is None:
+            raise Refused("failed")
+        try:
+            if action == "pl.lists":
+                def get():
+                    out = []
+                    for p in lists.lists(device):
+                        firsts = playlists.rows(self.lib, [tuple(i) for i in p["first"]])
+                        out.append({"id": p["id"], "name": p["name"], "count": p["count"],
+                                    "art": [k for k in (self._item_art(r) for r in firsts) if k]})
+                    return out
+                page, nxt = _page(self.gui(get), int(v.get("from", 0)), PAGE_BYTES)
+                return {"lists": page, "next": nxt}
+            pid = str(v.get("id") or "")
+            if action == "pl.get":
+                p = lists.get(device, pid)
+                items = self.gui(lambda: [self._item(r) for r in playlists.rows(self.lib, p["items"])])
+                head = {"id": p["id"], "name": p["name"], "count": len(items)}
+                head["items"], head["next"] = _page(items, int(v.get("from", 0)), PAGE_BYTES - _size(head))
+                return head
+            if action == "pl.new":
+                return {"id": lists.create(device, v.get("name"))}
+            if action == "pl.rename":
+                lists.rename(device, pid, v.get("name"))
+                return {}
+            if action == "pl.delete":
+                lists.delete(device, pid)
+                return {}
+            if action == "pl.add":
+                picks = self._picks(v.get("items"))
+                items = self.gui(lambda: [it for lid, file in picks for it in playlists.expand(self.lib, lid, file)])
+                added = lists.add(device, pid, items)
+                return {"added": added, "count": len(lists.get(device, pid)["items"])}
+            if action == "pl.remove":
+                lists.remove(device, pid, int(v["at"]))
+                return {}
+            if action == "pl.move":
+                lists.move(device, pid, int(v["from"]), int(v["to"]))
+                return {}
+        except playlists.Refused as e:
+            raise Refused(e.code) from None
+        raise Refused("unknown_action")
+
+    @staticmethod
+    def _picks(items) -> list[tuple[str, int]]:
+        """What pl.add was given: [[video id, file], ...] with file -2 = everything of that video. At most 100 a call."""
+        if not isinstance(items, list) or not items or len(items) > 100:
+            raise Refused("bad_args")
+        out = []
+        for it in items:
+            try:
+                lid, file = str(it[0]), int(it[1])
+            except (TypeError, ValueError, IndexError, KeyError):
+                raise Refused("bad_args") from None
+            if not lid or len(lid) > 80 or file < -2:
+                raise Refused("bad_args")
+            out.append((lid, file))
+        return out
+
+    def _item_art(self, r: dict) -> str:
+        """The cover key the phone asks the cover server for: "<lid>:<file>" (a track's or an episode's own picture),
+        the video's "<lid>", or "" for none."""
+        e = r.get("_e")
+        if e is not None and self._track_art(r["lid"], e):
+            return f"{r['lid']}:{e['index']}"
+        return r["lid"] if not r["gone"] and self.cover(r["lid"]) else ""
+
+    def _item(self, r: dict) -> dict:
+        e = r.get("_e")
+        if e is not None and e.get("music"):
+            self._track(r["lid"], e)          # its sound bands can be asked for (the visualizer)
+        return {"id": r["lid"], "file": r["file"], "title": r["title"], "sub": r["sub"], "music": r["music"],
+                "ready": r["ready"], "art": self._item_art(r), "length": round(r["length"], 1), "gone": r["gone"]}
 
     def _phones(self, device: str, role: str, session) -> list[dict]:
         """The Phones on this PC screen. A Viewer sees its own phone only; a Remote every phone (never a token)."""

@@ -57,7 +57,11 @@ ApplicationWindow {
     Connections {
         target: backend
         function onPageChanged() { if (backend.page !== "player") win.miniPlayer = false }
-        function onPlayerChanged() { if (win.miniPlayer && backend.lessonId !== win.miniFor) win.miniPlayer = false }
+        function onPlayerChanged() {
+            if (!win.miniPlayer || backend.lessonId === win.miniFor) return
+            if (backend.queue.count) win.miniFor = backend.lessonId       // a playlist moved on to another video: stay small
+            else win.miniPlayer = false
+        }
         function onPlayerRaised() { win.miniPlayer = false }
     }
     readonly property bool isFull: win.visibility === Window.FullScreen
@@ -113,7 +117,7 @@ ApplicationWindow {
     // Menus become windows of their own while it is on (else they open hidden under the video); a dialog as a window
     // gets a system title bar, so while one is open the player leaves HDR mode instead (PlayerPage, nativeOutput)
     readonly property int popupKind: playerLoader.item ? playerLoader.item.popupKind : Popup.Item
-    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible || peersOpen || phonesOpen || linksOpen || liveOpen
+    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible || peersOpen || phonesOpen || linksOpen || liveOpen || playlistsOpen || playlistPicker.visible
 
     // Peers: a page of its own over the library or the player (the player keeps playing under it). Opened from the
     // sidebar's Online card (every video) and the details dialog's Peers tile (that video).
@@ -121,6 +125,9 @@ ApplicationWindow {
     property bool linksOpen: false                    // Link members (browsers): the Link page, over everything like Phones
     property bool phonesOpen: false                   // TMSP Deck's Phones page (sidebar), over everything like Peers
     property bool liveOpen: false                     // TMSP Deck's live room console (sidebar Go live, the LIVE bar)
+    property bool playlistsOpen: false                // this PC's playlists (sidebar), over everything like Phones
+    // Add to playlist, from a video's menu or a track's card: file -2 = all of the video
+    function addToPlaylist(lid, file, label) { playlistPicker.ask(lid, file, label) }
     property string peersLesson: ""
     property string peerView: "graph"                 // graph | list, kept for the session
     property var peerGraphCfg: ({})                  // what was changed from PeerGraph.defaults
@@ -136,7 +143,7 @@ ApplicationWindow {
         objectName: "sidebar"
         anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
         width: implicitWidth
-        visible: !win.peersOpen && !win.phonesOpen && !win.linksOpen && !win.liveOpen && (!win.inPlayer || (backend.playerSidebar && !win.isFull && !win.pipMode))
+        visible: !win.peersOpen && !win.phonesOpen && !win.linksOpen && !win.liveOpen && !win.playlistsOpen && (!win.inPlayer || (backend.playerSidebar && !win.isFull && !win.pipMode))
         popupKind: win.popupKind
         current: !win.inPlayer
         player: win.miniPlayer ? playerLoader.item : null
@@ -154,6 +161,7 @@ ApplicationWindow {
             if (pair) Qt.callLater(() => { if (phonesLoader.item) phonesLoader.item.openPair() })
         }
         onOpenLinks: win.linksOpen = true
+        onOpenPlaylists: win.playlistsOpen = true
         onOpenLive: win.liveOpen = true
         onOpenTorrentFile: fileDialog.open()
         errorText: (code) => library.errorText(code)
@@ -163,7 +171,7 @@ ApplicationWindow {
         id: library
         objectName: "libraryPage"
         anchors { top: parent.top; bottom: parent.bottom; left: sidebar.right; right: parent.right }
-        visible: (backend.page === "library" || win.miniPlayer) && !win.peersOpen && !win.phonesOpen && !win.linksOpen && !win.liveOpen
+        visible: (backend.page === "library" || win.miniPlayer) && !win.peersOpen && !win.phonesOpen && !win.linksOpen && !win.liveOpen && !win.playlistsOpen
     }
 
     // Storage: drive, folder and space limit (sidebar card, or the player when the limit is reached)
@@ -243,6 +251,19 @@ ApplicationWindow {
             onBack: win.linksOpen = false
         }
     }
+
+    Loader {
+        id: playlistsLoader
+        anchors.fill: parent
+        z: 5
+        active: win.playlistsOpen
+        sourceComponent: PlaylistsPage {
+            objectName: "playlistsPage"
+            appWindow: win
+            onBack: win.playlistsOpen = false
+        }
+    }
+    PlaylistPicker { id: playlistPicker; objectName: "playlistPicker" }
 
     Loader {
         id: liveLoader

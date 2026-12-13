@@ -7,6 +7,7 @@ import '../deck/deck.dart';
 import 'cards.dart';
 import 'kit.dart';
 import 'player_screen.dart';
+import 'playlists_screen.dart';
 import 'remote_screen.dart' show endLive, goLive;
 
 /// Play a video (an episode, from the start): a paused one asks first.
@@ -252,6 +253,12 @@ Glass(
                     const SizedBox(width: 8),
                     RoundBtn('restart', size: 46, label: 'Start over', onTap: () => playVideo(context, deck, v, fromStart: true)),
                   ],
+                  // the whole video into one of this phone's playlists (a series: every episode)
+                  if (deck.playlistsOk) ...[
+                    const SizedBox(width: 8),
+                    RoundBtn('playlist', size: 46, label: 'Add to playlist',
+                        onTap: () => showAddToPlaylist(context, deck, id: v['id'] as String, label: titleOf(v))),
+                  ],
                 ]),
                 // a Remote sends the PC live on this video (the PC's player opens it and leads the room)
                 if (deck.isRemote) ...[
@@ -378,7 +385,14 @@ class _EpisodeRow extends StatelessWidget {
               ]),
             ]),
           ),
-          const SizedBox(width: 10),
+          if (deck.playlistsOk)
+            Tap(
+                onTap: () => showAddToPlaylist(context, deck,
+                    id: v['id'] as String, file: (e['index'] as num).toInt(), label: v['music'] == true ? epName(e) : '${titleOf(v)} · ${epName(e)}'),
+                label: 'Add to playlist',
+                child: SizedBox(width: 36, height: 34, child: Center(child: Ico('playlist', size: 16, color: t.dim))))
+          else
+            const SizedBox(width: 10),
           Ico('play', size: 14, color: t.accentInk),
         ]),
       ),

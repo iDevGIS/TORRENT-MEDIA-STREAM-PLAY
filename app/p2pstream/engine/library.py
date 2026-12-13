@@ -720,6 +720,19 @@ class Library:
         except Exception:
             return -1
 
+    def file_on_disk(self, lid: str, index: int = -1) -> str:
+        """The path of a video's file (-1 = the one that plays) when all of it is on this PC, else ""."""
+        h, lesson = self.handles.get(lid), self.lessons.get(lid)
+        try:
+            index = self.current_video(lid) if index < 0 else index
+            fs = h.torrent_file().layout()
+            if index < 0 or h.file_progress(flags=lt.torrent_handle.piece_granularity)[index] < fs.file_size(index):
+                return ""
+            path = os.path.join(lesson.save_path, fs.file_path(index))
+            return path if os.path.getsize(path) == fs.file_size(index) else ""
+        except Exception:
+            return ""
+
     def set_episode(self, lid: str, index: int) -> bool:
         """Make `index` the current episode. Its own watch position becomes the lesson's."""
         lesson = self.lessons.get(lid)

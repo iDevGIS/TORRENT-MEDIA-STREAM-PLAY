@@ -97,6 +97,13 @@ export const I = {
   plus: 'M12 6v12M6 12h12',
   prev: 'M18.5 5.7v12.6a.8.8 0 0 1-1.25.66l-9-6.3a.8.8 0 0 1 0-1.32l9-6.3a.8.8 0 0 1 1.25.66zM5 5h2.2v14H5z',
   next: 'M5.5 5.7v12.6a.8.8 0 0 0 1.25.66l9-6.3a.8.8 0 0 0 0-1.32l-9-6.3a.8.8 0 0 0-1.25.66zM16.8 5H19v14h-2.2z',
+  // playlists: the list with a play mark, the two ways through it, the handle a row is moved by, the bin
+  list: 'M4 6h12M4 11h12M4 16h7M15.5 14.2v6.1l5-3.05z',
+  shuffle: 'M3 7h3.2c5.2 0 6.4 10 11.6 10H21M18 14l3 3-3 3M3 17h3.2c1.7 0 3-.9 4.1-2.4M21 7h-3.2c-1.7 0-3 .9-4.1 2.4M18 4l3 3-3 3',
+  repeat: 'M17 2.5 20.5 6 17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5',
+  repeat1: 'M17 2.5 20.5 6 17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5M11 10.6l1.6-1.1v5.2',
+  grip: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
+  trash: 'M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5',
   hand: 'M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5v-5a1.5 1.5 0 0 1 3 0V10m0-3.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7 6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.4-1.8L8 14.5',
   // a PC's picture (deck/server.py LOOK_ICONS; the same paths as the PC's PcLook.qml and the phone's pc_look.dart)
   screen: 'M4.5 4.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM8 21h8M12 17.5V21',

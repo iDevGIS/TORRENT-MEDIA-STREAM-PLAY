@@ -5,6 +5,8 @@
 // the title, how it gets here, Up next (the next episodes of a series, else other videos) and more from the PC.
 // Quality (the chip on the picture): Auto and the sizes come through deck/hls_proxy.dart, made by the PC around where
 // the phone watches; Original is the file as it is, as before.
+// A playlist ([PlayerScreen.queue], core/queue.dart): Next, Previous and the end of a file step through its items,
+// whichever videos they are from, in this same player; picking another video, episode or track by hand ends it.
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
@@ -14,6 +16,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
+import '../core/queue.dart';
 import '../deck/deck.dart';
 import '../deck/hls_proxy.dart';
 import '../deck/playback.dart';
@@ -21,12 +24,13 @@ import '../deck/spectrum.dart';
 import 'cards.dart';
 import 'details_screen.dart';
 import 'kit.dart';
+import 'playlists_screen.dart';
 import 'quality_sheet.dart';
 import 'sub_style_sheet.dart';
 import 'tracks_sheet.dart';
 
 class PlayerScreen extends StatefulWidget {
-  const PlayerScreen({super.key, required this.deck, required this.id, this.episode = -1, this.fromStart = false, this.start = true});
+  const PlayerScreen({super.key, required this.deck, required this.id, this.episode = -1, this.fromStart = false, this.start = true, this.queue});
   final Deck deck;
   final String id;
   final int episode;
@@ -34,6 +38,9 @@ class PlayerScreen extends StatefulWidget {
 
   /// false: an album opened from the library: its page shows, and nothing plays until a track or Play is tapped.
   final bool start;
+
+  /// A playlist to play through, standing on the item [id] / [episode] (playlists_screen.dart playQueue).
+  final PlayQueue? queue;
 
   @override
   State<PlayerScreen> createState() => _PlayerScreenState();
@@ -69,6 +76,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   Map<String, dynamic>? _hlsInfo; // Auto / a size: what the PC made (its tracks, the sound and subtitle it used)
   int _aid = 0, _sid = 0; // asked of the PC for Auto / a size: a sound track, a subtitle to burn in (-1 = none)
   String _fileSub = ''; // the subtitle file shown over the picture ('f<k>'), '' none
+  late PlayQueue? queue = widget.queue; // the playlist that plays; null once something else was picked by hand
 
   Deck get deck => widget.deck;
 
@@ -110,6 +118,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   /// The next or the previous episode (or track), from the notification, the lock screen or a headset.
   void _step(int by) {
     if (!mounted) return;
+    if (queue != null) return _queueStep(by);
     final i = eps.indexWhere((e) => e['index'] == episode);
     if (i < 0 || i + by < 0 || i + by >= eps.length) {
       if (by < 0) player.seek(Duration.zero);
@@ -117,6 +126,43 @@ class _PlayerScreenState extends State<PlayerScreen> {
     }
     _switch(id, (eps[i + by]['index'] as num).toInt());
   }
+
+  /// A step through the playlist: the next or the previous item that can play (gone ones are stepped over). At its
+  /// end nothing happens (Previous at the first item starts it again). [ended]: the file ended by itself, so Repeat
+  /// one plays it again.
+  void _queueStep(int by, {bool ended = false}) {
+    final q = queue;
+    if (q == null || !mounted) return;
+    if (ended && deck.queueRepeat == 'one') {
+      _switch(id, episode, keep: true, restart: true);
+      return;
+    }
+    final was = q.pos;
+    final to = q.move(by, deck.queueRepeat);
+    if (to < 0) return; // the list is over: what played stays on the page
+    if (to == was) {
+      // the same item: a list of one going round, or Previous at the first
+      if (ended) {
+        _switch(id, episode, keep: true, restart: true);
+      } else {
+        player.seek(Duration.zero);
+      }
+      return;
+    }
+    _switch(q.now.id, q.now.file, keep: true, restart: _same(q.now));
+  }
+
+  /// A row of the playing playlist was picked.
+  void _queueJump(int index) {
+    final q = queue;
+    if (q == null || !q.jump(index)) return;
+    _switch(q.now.id, q.now.file, keep: true, restart: _same(q.now));
+  }
+
+  /// The item is the file that plays now (the same song twice in a list).
+  bool _same(QueueItem it) => it.id == id && (it.file < 0 || it.file == episode);
+
+  bool _canStep(int by) => (queue?.peek(by, deck.queueRepeat) ?? -1) >= 0;
 
   /// Tell the system what plays (its notification and lock screen): an album track's title and artist, else the video.
   void _nowPlaying() {
@@ -399,26 +445,31 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   /// Another episode or video in this same player.
-  Future<void> _switch(String newId, int newEpisode) async {
+  /// [keep]: a step of the playlist; without it the pick was made by hand and the playlist is over.
+  /// [restart]: from its start, whatever this phone's watch position is.
+  Future<void> _switch(String newId, int newEpisode, {bool keep = false, bool restart = false}) async {
     await _report();
     await player.stop();
     spectrum.stop();
+    final other = newId != id;
     setState(() {
+      if (!keep) queue = null;
       id = newId;
       episode = newEpisode;
-      fromStart = false;
+      fromStart = restart;
       _tries = 0;
       _aid = _sid = 0;
       _fileSub = '';
       _subFiles = const [];
       pos = dur = buf = Duration.zero;
-      if (newId != widget.id) eps = const [];
+      if (other) eps = const []; // another video: its episodes are asked for again
     });
     await _start();
   }
 
   void _ended() {
     unawaited(_report());
+    if (queue != null) return _queueStep(1, ended: true); // a playlist always plays on
     if (!deck.autoNext) return;
     final i = eps.indexWhere((e) => e['index'] == episode);
     if (i >= 0 && i + 1 < eps.length) _switch(id, (eps[i + 1]['index'] as num).toInt());
@@ -656,6 +707,93 @@ class _PlayerScreenState extends State<PlayerScreen> {
     );
   }
 
+  /// The playing playlist's items in the order they play; a tap plays that one.
+  Widget _queueList(PlayQueue q, EdgeInsets padding, {bool shrink = false}) => ListView.builder(
+        padding: padding,
+        shrinkWrap: shrink,
+        physics: shrink ? const NeverScrollableScrollPhysics() : null,
+        itemCount: q.order.length,
+        itemBuilder: (_, k) {
+          final at = q.order[k];
+          final here = k == q.pos;
+          return QueueRow(
+            deck: deck,
+            item: q.items[at],
+            now: here,
+            onTap: q.items[at].gone
+                ? null
+                : here
+                    ? (phase == 'playing' ? player.playOrPause : null)
+                    : () => _queueJump(at),
+          );
+        },
+      );
+
+  /// The playlist under a video's head: its name and "3 of 12", Previous / Next, Shuffle and Repeat; a tap on the
+  /// name opens its items.
+  Widget _queueBar(BuildContext context, PlayQueue q) {
+    final t = Tok.of(context);
+    Widget stepBtn(String icon, String label, int by) {
+      final ok = _canStep(by);
+      return Tap(
+          onTap: ok ? () => _step(by) : null,
+          label: label,
+          child: SizedBox(width: 38, height: 38, child: Center(child: Ico(icon, size: 19, color: ok ? t.text : t.dim.withValues(alpha: .4)))));
+    }
+
+    return Glass(
+      radius: 18,
+      padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
+      child: Row(children: [
+        Expanded(
+          child: Tap(
+            onTap: () => showDeckSheet<void>(
+                context,
+                (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      Text(q.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: sora(22, color: Tok.of(ctx).text)),
+                      const SizedBox(height: 10),
+                      // the sheet scrolls as a whole; a tap closes it and plays that item
+                      ListView.builder(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: q.order.length,
+                        itemBuilder: (_, k) {
+                          final at = q.order[k];
+                          return QueueRow(
+                              deck: deck,
+                              item: q.items[at],
+                              now: k == q.pos,
+                              onTap: q.items[at].gone || k == q.pos
+                                  ? null
+                                  : () {
+                                      Navigator.of(ctx).pop();
+                                      _queueJump(at);
+                                    });
+                        },
+                      ),
+                    ])),
+            label: 'Playlist',
+            child: Row(children: [
+              Ico('playlist', size: 17, color: t.accentInk),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                  Text(q.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(13, w: 700, color: t.text)),
+                  Text('${q.no} of ${q.count}', style: tx(11, color: t.dim)),
+                ]),
+              ),
+            ]),
+          ),
+        ),
+        stepBtn('prev', 'Previous in the playlist', -1),
+        stepBtn('next', 'Next in the playlist', 1),
+        const SizedBox(width: 4),
+        QueueModes(deck: deck, compact: true, onShuffle: (on) => setState(() => q.shuffle(on))),
+      ]),
+    );
+  }
+
   /// An album: no picture to show, so a compact head (the track's cover, its title, the controls) stays put and the
   /// album's tracks scroll under it; a tap on one plays it.
   Widget _musicPage(BuildContext context, Map<String, dynamic> v, Map<String, dynamic>? ep, String title, String sub) {
@@ -665,6 +803,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final now = _seeking ? _seekTo : pos.inMilliseconds / 1000;
     final cover = ep != null && ep['art'] == true ? trackCoverOf(deck, id, ep) : coverOf(deck, v);
     final i = eps.indexWhere((e) => e['index'] == episode);
+    final q = queue;
     Widget round(String icon, String label, VoidCallback? onTap, {double size = 44, double iconSize = 22}) => Tap(
         onTap: onTap,
         label: label,
@@ -709,7 +848,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      if (ep != null) Text('Track ${ep['no']} of ${eps.length}', style: tx(10.5, w: 800, color: t.accentInk)),
+                      if (q != null)
+                        Text('${q.name} · ${q.no} of ${q.count}', maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(10.5, w: 800, color: t.accentInk))
+                      else if (ep != null)
+                        Text('Track ${ep['no']} of ${eps.length}', style: tx(10.5, w: 800, color: t.accentInk)),
                       const SizedBox(height: 4),
                       Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: sora(16, color: t.text, height: 1.15)),
                       const SizedBox(height: 4),
@@ -759,7 +901,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   ]),
                   const SizedBox(height: 2),
                   Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                    round('prev', 'Previous track', i > 0 ? () => _step(-1) : null),
+                    round('prev', 'Previous track', (q != null ? _canStep(-1) : i > 0) ? () => _step(-1) : null),
                     round('back10', 'Back 10 seconds', phase == 'playing' ? () => player.seek(pos - const Duration(seconds: 10)) : null),
                     Tap(
                       onTap: phase == 'idle' ? _start : phase == 'playing' ? player.playOrPause : null,
@@ -776,15 +918,23 @@ class _PlayerScreenState extends State<PlayerScreen> {
                       ),
                     ),
                     round('fwd10', 'Forward 10 seconds', phase == 'playing' ? () => player.seek(pos + const Duration(seconds: 10)) : null),
-                    round('next', 'Next track', i >= 0 && i + 1 < eps.length ? () => _step(1) : null),
+                    round('next', 'Next track', (q != null ? _canStep(1) : i >= 0 && i + 1 < eps.length) ? () => _step(1) : null),
                   ]),
                     ]),
                   ]),
                 const SizedBox(height: 12),
                 Row(children: [
-                  Text('Tracks', style: sora(16, color: t.text)),
-                  const Spacer(),
-                  _RouteMini(deck: deck),
+                  if (q != null) ...[
+                    Ico('playlist', size: 17, color: t.accentInk),
+                    const SizedBox(width: 7),
+                    Expanded(child: Text(q.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: sora(16, color: t.text))),
+                    const SizedBox(width: 8),
+                    QueueModes(deck: deck, compact: true, onShuffle: (on) => setState(() => q.shuffle(on))),
+                  ] else ...[
+                    Text('Tracks', style: sora(16, color: t.text)),
+                    const Spacer(),
+                    _RouteMini(deck: deck),
+                  ],
                 ]),
                 const SizedBox(height: 6),
               ]),
@@ -796,7 +946,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Colors.black], stops: [0, .03])
                   .createShader(r),
               blendMode: BlendMode.dstIn,
-              child: ListView.builder(
+              // a playlist plays: its items, in the order they play, in place of the album's tracks
+              child: q != null
+                  ? _queueList(q, const EdgeInsets.fromLTRB(8, 6, 8, 40))
+                  : ListView.builder(
                 padding: const EdgeInsets.fromLTRB(12, 6, 12, 40),
                 itemCount: eps.length,
                 itemBuilder: (_, k) => _TrackRow(
@@ -806,6 +959,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   album: titleOf(v),
                   now: eps[k]['index'] == episode,
                   playing: playing,
+                  onAdd: () => showAddToPlaylist(context, deck, id: id, file: (eps[k]['index'] as num).toInt(), label: epName(eps[k])),
                   onTap: () => eps[k]['index'] == episode && phase == 'playing'
                       ? player.playOrPause()
                       : _switch(id, (eps[k]['index'] as num).toInt()),
@@ -864,6 +1018,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
               big: hls == null ? _quality : mbps((_playing ?? hls!.levels.first).bps),
               small: hls == null ? 'Original file' : _chip,
             ),
+            if (queue != null) ...[const SizedBox(height: 10), _queueBar(context, queue!)],
           ]),
         );
         return Scaffold(
@@ -916,6 +1071,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                         playing: playing,
                         cover: coverOf(deck, v),
                         watched: _watched(eps[k]),
+                        onAdd: () => showAddToPlaylist(context, deck, id: id, file: (eps[k]['index'] as num).toInt(), label: '${titleOf(v)} · ${epName(eps[k])}'),
                         onTap: () => eps[k]['index'] == episode && phase == 'playing'
                             ? player.playOrPause()
                             : _switch(id, (eps[k]['index'] as num).toInt()),
@@ -960,12 +1116,14 @@ class _PlayerScreenState extends State<PlayerScreen> {
 /// One row of the album on the player: its cover, title and artist; the one playing is lit, a tap plays another.
 class _TrackRow extends StatelessWidget {
   const _TrackRow(
-      {required this.deck, required this.id, required this.e, required this.album, required this.now, required this.playing, required this.onTap, this.cover, this.watched = 0});
+      {required this.deck, required this.id, required this.e, required this.album, required this.now, required this.playing, required this.onTap, this.onAdd, this.cover, this.watched = 0});
   final Deck deck;
   final String id, album;
   final Map<String, dynamic> e;
   final bool now, playing;
   final VoidCallback onTap;
+  /// Add to playlist: this track or episode alone.
+  final VoidCallback? onAdd;
   /// An episode of a series (not an album track): the show's picture with the episode's number on it.
   final String? cover;
   /// An episode: how much of it this phone has watched (a bar under its number; 1 = a tick).
@@ -987,7 +1145,7 @@ class _TrackRow extends StatelessWidget {
       label: title,
       child: Container(
         margin: const EdgeInsets.only(bottom: 4),
-        padding: const EdgeInsets.fromLTRB(8, 7, 10, 7),
+        padding: EdgeInsets.fromLTRB(8, 7, onAdd != null ? 2 : 10, 7),
         decoration: BoxDecoration(
           color: now ? t.tile : Colors.transparent,
           borderRadius: BorderRadius.circular(14),
@@ -1051,6 +1209,11 @@ class _TrackRow extends StatelessWidget {
             Ico('check', size: 15, color: t.green)
           else if (cover == null)
             Text('${e['no']}', style: mono(11, color: t.dim)),
+          if (onAdd != null)
+            Tap(
+                onTap: onAdd,
+                label: 'Add to playlist',
+                child: SizedBox(width: 34, height: 40, child: Center(child: Ico('playlist', size: 16, color: t.dim)))),
         ]),
       ),
     );

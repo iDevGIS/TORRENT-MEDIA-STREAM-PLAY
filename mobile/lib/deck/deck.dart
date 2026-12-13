@@ -72,6 +72,17 @@ class Deck extends ChangeNotifier {
   bool resumePlayback = true;
   bool autoNext = true;
 
+  /// How a playlist plays (the playlist screen and the player set them; kept on the phone): shuffled or in its order,
+  /// and what happens at its end ("off" | "all" | "one").
+  bool queueShuffle = false;
+  String queueRepeat = 'off';
+
+  /// This phone's own playlists, kept on the PC (pl.* commands): id, name, count, art (cover keys of the first items).
+  /// [playlistsOk] is false on a PC from before playlists (it answers unknown_action): the app then hides them.
+  List<Map<String, dynamic>> playlists = const [];
+  bool playlistsOk = true;
+  int _listPolls = 0;
+
   /// What the phone asks the PC for (the Quality sheet): "auto" (the PC transcodes, the phone follows its Wi-Fi),
   /// "original" (the file as it is), "1080" / "720" / "480", or "audio" (the sound alone).
   String quality = 'auto';
@@ -184,6 +195,8 @@ class Deck extends ChangeNotifier {
     themeMode = switch (await store.pref('theme')) { 'light' => ThemeMode.light, 'dark' => ThemeMode.dark, _ => ThemeMode.system };
     resumePlayback = await store.pref('resume') != '0';
     autoNext = await store.pref('next') != '0';
+    queueShuffle = await store.pref('plShuffle') == '1';
+    queueRepeat = switch (await store.pref('plRepeat')) { 'all' => 'all', 'one' => 'one', _ => 'off' };
     quality = await store.pref('quality') ?? 'auto';
     alang = await store.pref('alang') ?? '';
     slang = await store.pref('slang') ?? '';
@@ -327,6 +340,9 @@ class Deck extends ChangeNotifier {
     state = const {};
     videos = const [];
     loaded = false;
+    playlists = const [];
+    playlistsOk = true;
+    _listPolls = 0;
     rtt = null;
     error = '';
     blockedUntil = null;
@@ -629,6 +645,47 @@ class Deck extends ChangeNotifier {
     videos = (r.r['videos'] as List? ?? []).cast<Map<String, dynamic>>();
     loaded = true;
     notifyListeners();
+    // the lists change only from this phone: now and then is enough (a PC without them is asked again every 5 min:
+    // it may have been updated)
+    if (_listPolls++ % (playlistsOk ? 5 : 100) == 0) unawaited(refreshPlaylists());
+  }
+
+  /// Fetches this phone's playlists again (after every change, and now and then with the library).
+  Future<void> refreshPlaylists() async {
+    if (status != DeckStatus.online) return;
+    final was = pc?.agentId;
+    final r = await paged('pl.lists', 'lists');
+    if (_disposed || was != pc?.agentId) return; // another PC now: its lists are not these
+    if (!r.ok) {
+      if (r.err == 'unknown_action') playlistsOk = false; // a PC before playlists
+      return;
+    }
+    playlists = (r.r['lists'] as List? ?? []).cast<Map<String, dynamic>>();
+    playlistsOk = true;
+    notifyListeners();
+  }
+
+  /// A playlist command that changes something (pl.new, pl.rename, pl.delete, pl.add, pl.remove, pl.move): the lists
+  /// are read again after it.
+  Future<CmdResult> playlistCmd(String action, Map<String, dynamic> args) async {
+    final r = await cmd(action, args);
+    if (r.ok) unawaited(refreshPlaylists());
+    return r;
+  }
+
+  /// One playlist with its items (pl.get, every page): r['items'] = [{id, file, title, sub, music, ready, art, length, gone}].
+  Future<CmdResult> playlist(String id) => paged('pl.get', 'items', {'id': id});
+
+  Future<void> setQueueShuffle(bool on) async {
+    queueShuffle = on;
+    notifyListeners();
+    await store.setPref('plShuffle', on ? '1' : '0');
+  }
+
+  Future<void> setQueueRepeat(String v) async {
+    queueRepeat = v;
+    notifyListeners();
+    await store.setPref('plRepeat', v);
   }
 
   Map<String, dynamic>? video(String id) {
@@ -803,5 +860,8 @@ String errorText(String code) => switch (code) {
       'closed' => 'Not connected to the PC.',
       'unpaired' => 'The PC unpaired this phone. Pair again to watch.',
       'blocked' => 'The PC has blocked this phone for now.',
+      'full' => 'No more room: a playlist holds 500 items, and you can keep 50 playlists.',
+      'bad_args' => "The PC couldn't do that with this playlist.",
+      'unknown_action' => 'The app on the PC is older than this one. Update it there first.',
       _ => 'Something went wrong ($code).',
     };

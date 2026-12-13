@@ -30,6 +30,18 @@ out.library = await a.paged('library', {}, 'videos');
 out.play = (await a.cmd('play', { id: 'x' })).err;
 out.remote = (await a.cmd('pauseAll', { paused: true })).err;
 out.ping = (await a.session.ping()) >= 0;
+// playlists (pl.*): this browser's own, kept on the PC. The answers go out as they came: the PC test reads them.
+{
+  const made = await a.cmd('pl.new', { name: '  Road\ttrip  ' });
+  const id = made.ok ? made.r.id : '';
+  const lists = await a.paged('pl.lists', {}, 'lists');
+  const none = await a.cmd('pl.add', { id, items: [['x', -2]] });
+  const got = await a.paged('pl.get', { id }, 'items');
+  const renamed = await a.cmd('pl.rename', { id, name: 'Mix' });
+  out.pl = { made: made.ok || made.err, lists: lists.ok ? lists.r.lists.map((l) => [l.name, l.count]) : lists.err, addMissing: none.ok || none.err,
+    items: got.ok ? got.r.items.length : got.err, renamed: renamed.ok || renamed.err, name: await a.paged('pl.get', { id }, 'items').then((x) => (x.ok ? x.r.name : x.err)) };
+  out.plId = id;
+}
 a.stop();
 
 const b = new Deck({ rid, relay, store, intro: intro('Ploy') });          // the same browser, later: its token
@@ -47,6 +59,11 @@ out.wrongKey = await c.join('key', 'ZZZZ-ZZZZ');
 out.keyJoin = await c.join('key', key);
 out.keyStatus = c.status;
 out.keyDevice = c.member && c.member.device;
+{
+  const theirs = await c.paged('pl.lists', {}, 'lists');                 // another member sees none of the first one's
+  out.plOther = theirs.ok ? theirs.r.lists.length : theirs.err;
+  out.plOtherGet = (await c.cmd('pl.get', { id: out.plId })).err;
+}
 c.stop();
 
 const stale = memory();

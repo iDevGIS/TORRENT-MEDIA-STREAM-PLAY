@@ -22,6 +22,7 @@ Rectangle {
     property string poster: ""
     signal pick(int index)
     signal want(int index, bool wanted)
+    signal list(int index, string title)      // Add to playlist: this track or episode alone
     signal close()
 
     color: Theme.side
@@ -496,7 +497,6 @@ Rectangle {
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                visible: !item.cur || item.st !== "done"
                                 AppButton {
                                     visible: !item.cur
                                     kind: "primary"; compact: true; iconName: "play"
@@ -514,6 +514,11 @@ Rectangle {
                                     kind: "ghost"; compact: true; iconName: "close"
                                     text: qsTr("Stop downloading")
                                     onClicked: panel.want(item.t.index, false)
+                                }
+                                AppButton {
+                                    kind: "ghost"; compact: true; iconName: "playlist"
+                                    text: qsTr("Add to playlist…")
+                                    onClicked: panel.list(item.t.index, item.t.title || item.t.name || "")
                                 }
                                 Item { Layout.fillWidth: true }
                             }

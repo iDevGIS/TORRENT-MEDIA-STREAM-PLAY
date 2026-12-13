@@ -5,6 +5,7 @@
 import { flow, h, ico, look, morph, poster } from './art.js';
 import { Deck, KEY_TRIES, KEY_WAIT } from './core/deck.js';
 import { LiveSeat } from './core/live.js';
+import { playOrder, startPlace, stepPlayable } from './core/queue.js';
 import { cleanKey } from './core/tmsp.js';
 import { t, setLang } from './i18n.js';
 import { Player } from './player.js';
@@ -60,7 +61,13 @@ const ui = {
   view: 'library',          // library | player | live  (when online)
   room: null,               // the PC's live room as this browser sees it (null: none, or not for this browser)
   chat: [], liveHere: false, liveSub: '',
-  sheet: '',                // '' | me | quality
+  sheet: '',                // '' | me | quality | add (to a playlist)
+  tab: 'home',              // the library's page: home | lists (this browser's playlists)
+  lists: null,              // the playlists (null: not fetched yet)
+  plist: null,              // the playlist that is open: {id, name, items (null while fetching)}
+  plNew: '', plRename: false, plDel: false, drag: null,
+  add: null,                // what the Add to playlist sheet puts in: {picks: [[video, file]], label}
+  queue: null,              // the playlist that plays: {id, name, items, order, pos}  (core/queue.js)
   videos: null,             // the library (null: not fetched yet)
   search: null,             // null: closed; else the text
   hero: 0,                  // the hero's slide
@@ -402,9 +409,14 @@ function drawShelves() {
 
 /** The floating bar, as the phone's: the library, the live room while it is on, you. */
 function tabs() {
+  const home = ui.tab !== 'lists';
   return h('div.dock', h('nav.tabs.glass',
-    h('button.on.tap', { type: 'button', 'aria-current': 'page', onclick: () => { const l = root.querySelector('.lib'); if (l) l.scrollTo({ top: 0, behavior: 'smooth' }); } },
-      ico('home', 18, { stroke: 2 }), h('span', t('Library'))),
+    h('button.tap' + (home ? '.on' : ''), { type: 'button', 'aria-label': t('Library'), 'aria-current': home ? 'page' : null,
+      onclick: () => { if (!home) return setTab('home'); const l = root.querySelector('.lib'); if (l) l.scrollTo({ top: 0, behavior: 'smooth' }); } },
+      ico('home', 18, { stroke: 2 }), home ? h('span', t('Library')) : null),
+    h('button.tap' + (home ? '' : '.on'), { type: 'button', 'aria-label': t('Playlists'), 'aria-current': home ? null : 'page',
+      onclick: () => { if (home || ui.plist) return setTab('lists'); const l = root.querySelector('.lib'); if (l) l.scrollTo({ top: 0, behavior: 'smooth' }); } },
+      ico('list', 18, { stroke: 2 }), home ? null : h('span', t('Playlists'))),
     ui.room ? h('button.tap', { type: 'button', 'aria-label': t('Live room'), onclick: openLive }, ico('live', 18, { stroke: 2 }), h('i')) : null,
     h('button.tap', { type: 'button', 'aria-label': t('You: {name}', { name: me() || t('no name yet') }), onclick: () => { ui.sheet = 'me'; drawSheet(); } }, ico('gear', 18, { stroke: 2 }))));
 }
@@ -420,6 +432,7 @@ function slides() {
 
 let swipeX = null;
 function library() {
+  if (ui.tab === 'lists') return ui.plist ? playlistScreen() : listsScreen();
   const all = ui.videos;
   const el = h('div.screen.lib');
   if (all === null || !all.length || ui.search !== null) {
@@ -460,12 +473,305 @@ function library() {
   return el;
 }
 
+// ---- playlists: this browser's own lists, kept on the PC (pl.* commands; nobody else sees them) ----
+// A list holds single files: a video, one episode, one song, from anywhere in the library, in the order you like.
+function setTab(tab) {
+  ui.tab = tab; ui.plist = null; ui.search = null; ui.plRename = false; ui.plDel = false;
+  draw(true);
+  const l = root.querySelector('.lib');
+  if (l) l.scrollTop = 0;
+  if (tab === 'lists') loadLists();
+}
+
+async function loadLists() {
+  if (deck.status !== 'online') return;
+  const a = await deck.paged('pl.lists', {}, 'lists');
+  if (!a.ok) return;
+  const first = ui.lists === null;
+  ui.lists = a.r.lists;
+  if (ui.view === 'library' && ui.tab === 'lists') draw();
+  if (first && ui.sheet === 'add') drawSheet();
+}
+
+async function loadList(id) {
+  const a = await deck.paged('pl.get', { id }, 'items');
+  if (!ui.plist || ui.plist.id !== id || ui.drag) return;
+  if (!a.ok) {
+    if (a.err === 'not_found') { ui.plist = null; loadLists(); }
+    return draw();
+  }
+  ui.plist = { id, name: a.r.name, items: a.r.items };
+  draw();
+}
+
+function openList(p) {
+  ui.plist = { id: p.id, name: p.name, items: null };
+  ui.plRename = false; ui.plDel = false;
+  draw(true);
+  const l = root.querySelector('.lib');
+  if (l) l.scrollTop = 0;
+  loadList(p.id);
+}
+
+const plWhy = (err) => (err === 'full' ? t('There is no room for more.') : err === 'not_found' ? t('That is not on the PC any more.') : t("Couldn't reach the PC. Try again."));
+
+async function makeList(name, then) {
+  name = String(name || '').trim();
+  if (!name) return;
+  const a = await deck.cmd('pl.new', { name });
+  if (!a.ok) return toast(plWhy(a.err));
+  ui.plNew = '';
+  for (const i of root.querySelectorAll('.pl-new input')) i.value = '';
+  if (then) await then(a.r.id, name);
+  loadLists();
+}
+
+/** A playlist's picture: the covers of its first items (one, or four in a square), else the playlist's mark. */
+function mosaic(art) {
+  const keys = (art || []).length >= 4 ? art.slice(0, 4) : (art || []).slice(0, 1);
+  if (!keys.length) return h('span.mosaic.none', ico('list', 22, { stroke: 2 }));
+  return h('span.mosaic' + (keys.length === 4 ? '.four' : ''), keys.map((k) => poster(k, { cover: cover(k, true) })));
+}
+
+function newListField(then) {
+  const go = () => makeList(ui.plNew, then);
+  return h('div.pl-new',
+    h('input', { type: 'text', maxlength: 60, placeholder: t("A new playlist's name"), 'aria-label': t("A new playlist's name"), autocomplete: 'off', value: ui.plNew,
+      oninput: (e) => { ui.plNew = e.target.value; }, onkeydown: (e) => { if (e.key === 'Enter') go(); } }),
+    h('button.tap', { type: 'button', 'aria-label': t('Create'), onclick: go }, ico('plus', 18, { stroke: 2.4 })));
+}
+
+const countWord = (n) => (n === 1 ? t('1 item') : t('{n} items', { n }));
+
+function listsScreen() {
+  const lists = ui.lists;
+  return h('div.screen.lib.plain.pl', { 'data-page': 'lists' },
+    h('div.pl-top', h('b.sora', t('Playlists')), h('small', t('Yours in this browser, kept on the PC'))),
+    newListField(),
+    lists === null ? h('div.empty', t('Reading…'))
+      : !lists.length ? h('div.empty', h('b', t('No playlist yet')), t('Name one above. Then add videos, single episodes or single songs to it from their pages.'))
+        : h('div.pl-cards', lists.map((p) => h('button.pl-card.tap', { type: 'button', onclick: () => openList(p) },
+          mosaic(p.art), h('span.grow', h('b.clip', p.name), h('small', countWord(p.count)))))),
+    h('div.pl-pad'), tabs());
+}
+
+const canPlay = (it) => !!it && !it.gone && (ui.videos || []).some((v) => v.id === it.id);
+const repeatWord = () => (prefs.plRepeat === 'one' ? t('Repeat one') : prefs.plRepeat === 'all' ? t('Repeat all') : t('Repeat'));
+function nextRepeat() { setPref('plRepeat', prefs.plRepeat === 'all' ? 'one' : prefs.plRepeat === 'one' ? 'off' : 'all'); }
+
+function playlistScreen() {
+  const p = ui.plist, items = p.items;
+  const total = (items || []).reduce((a, it) => a + (it.length || 0), 0);
+  const rename = () => {
+    if (!ui.plRename) return;
+    const i = root.querySelector('#pl-rename'), name = i ? i.value.trim() : '';
+    ui.plRename = false;
+    if (name && name !== p.name) { p.name = name; deck.cmd('pl.rename', { id: p.id, name }).then((a) => { if (!a.ok) toast(plWhy(a.err)); loadList(p.id); loadLists(); }); }
+    draw(true);
+  };
+  const del = async () => {
+    if (!ui.plDel) { ui.plDel = true; return draw(true); }
+    ui.plDel = false;
+    const a = await deck.cmd('pl.delete', { id: p.id });
+    if (!a.ok && a.err !== 'not_found') return toast(plWhy(a.err));
+    ui.plist = null;
+    draw(true);
+    loadLists();
+  };
+  const rows = (items || []).map((it, i) => {
+    const key = it.art || it.id + ':' + it.file;
+    const sub = [it.sub, it.length ? clock(it.length) : '', it.gone ? t('not on the PC any more') : it.ready ? '' : t('still coming to the PC')].filter(Boolean).join(' · ');
+    return h('div.pl-row' + (it.gone ? '.gone' : '') + (it.music ? '.track' : ''), { role: 'button', tabindex: 0, 'aria-label': it.title || '',
+      onclick: () => playList(i), onkeydown: (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) playList(i); } },
+      h('span.grip', { 'aria-hidden': 'true', onpointerdown: (e) => dragStart(e, i), onclick: (e) => e.stopPropagation() }, ico('grip', 18, { stroke: 2.8 })),
+      h('span.thumb', poster(key, { artOf: it.id, music: it.music, cover: it.art ? cover(it.art, true) : null }), h('span.no', String(i + 1))),
+      h('span.grow', h('b.clip', it.title || t('A video that is gone')), h('small.clip', sub || ' ')),
+      h('button.pl-x.tap', { type: 'button', 'aria-label': t('Take out of the playlist'), onclick: (e) => { e.stopPropagation(); removeItem(i); } }, ico('close', 14, { stroke: 2.3 })));
+  });
+  const known = (ui.lists || []).find((l) => l.id === p.id);
+  return h('div.screen.lib.plain.pl', { 'data-page': 'list:' + p.id },
+    h('div.pl-top.row',
+      h('button.back-pill.tap', { type: 'button', 'aria-label': t('Back to the playlists'), onclick: () => setTab('lists') }, ico('back', 16, { stroke: 2.6 }), h('span', t('Playlists')))),
+    h('div.pl-head',
+      mosaic(items ? items.map((it) => it.art).filter(Boolean) : known ? known.art : []),
+      h('div.grow',
+        h('span.over', t('PLAYLIST')),
+        ui.plRename
+          ? h('input#pl-rename', { type: 'text', maxlength: 60, value: p.name, 'aria-label': t('Playlist name'),
+            onkeydown: (e) => { if (e.key === 'Enter') rename(); else if (e.key === 'Escape') { ui.plRename = false; draw(true); } }, onblur: rename })
+          : h('h1.sora.clip', p.name),
+        h('small', items === null ? t('Reading…') : countWord(items.length) + (total >= 60 ? ' · ' + span(total) : '')))),
+    h('div.pl-acts',
+      h('button.btn-main.tap', { type: 'button', disabled: items && items.some(canPlay) ? null : '', onclick: () => playList(-1) }, ico('play', 15, { fill: true }), t('Play')),
+      h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Shuffle'), 'aria-pressed': String(!!prefs.plShuffle), onclick: () => { setPref('plShuffle', !prefs.plShuffle); draw(); } }, ico('shuffle', 16, { stroke: 2 }), h('span', t('Shuffle'))),
+      h('button.pl-mode.tap', { type: 'button', 'aria-label': repeatWord(), 'aria-pressed': String(!!prefs.plRepeat && prefs.plRepeat !== 'off'), onclick: () => { nextRepeat(); draw(); } },
+        ico(prefs.plRepeat === 'one' ? 'repeat1' : 'repeat', 16, { stroke: 2 }), h('span', repeatWord())),
+      h('span.grow'),
+      h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Rename'),
+        onclick: () => { ui.plRename = true; ui.plDel = false; draw(true); setTimeout(() => { const i = root.querySelector('#pl-rename'); if (i) { i.focus(); i.select(); } }, 0); } }, ico('pen', 16, { stroke: 2 })),
+      h('button.pl-mode.tap' + (ui.plDel ? '.danger' : ''), { type: 'button', 'aria-label': t('Delete this playlist'), onclick: del }, ico('trash', 16, { stroke: 2 }), ui.plDel ? h('span', t('Tap again to delete')) : null)),
+    items === null ? h('div.empty', t('Reading…'))
+      : !items.length ? h('div.empty', h('b', t('Nothing in it yet')), t('Open a video and tap Playlist, or the + on an episode or a song.'))
+        : h('div.pl-rows', rows),
+    h('div.pl-pad'), tabs());
+}
+
+async function removeItem(at) {
+  const p = ui.plist;
+  if (!p || !p.items || ui.drag) return;
+  p.items = p.items.filter((_, i) => i !== at);
+  draw(true);
+  const a = await deck.cmd('pl.remove', { id: p.id, at });
+  if (!a.ok) toast(plWhy(a.err));
+  loadList(p.id); loadLists();
+}
+
+// Moving a row: hold its handle and drag (a finger or the mouse). The row follows the pointer and the rows it
+// passes make room; letting go tells the PC (pl.move). Nothing is redrawn while it is held (draw() waits on ui.drag).
+function dragStart(e, from) {
+  const p = ui.plist, box = root.querySelector('.pl-rows'), lib = root.querySelector('.lib');
+  if (!p || !p.items || p.items.length < 2 || !box || ui.drag) return;
+  e.preventDefault(); e.stopPropagation();
+  const rows = [...box.children], row = rows[from];
+  const hgt = row.getBoundingClientRect().height + (parseFloat(getComputedStyle(row).marginBottom) || 0);
+  const d = ui.drag = { from, to: from, y0: e.clientY, s0: lib.scrollTop, id: e.pointerId };
+  try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* the window's listeners still follow it */ }
+  row.classList.add('moving');
+  const move = (ev) => {
+    if (ev.pointerId !== d.id) return;
+    const r = lib.getBoundingClientRect();
+    if (ev.clientY < r.top + 70) lib.scrollTop -= 12; else if (ev.clientY > r.bottom - 110) lib.scrollTop += 12;
+    const dy = ev.clientY - d.y0 + (lib.scrollTop - d.s0);
+    d.to = Math.max(0, Math.min(rows.length - 1, from + Math.round(dy / hgt)));
+    row.style.transform = `translateY(${dy}px)`;
+    rows.forEach((el, i) => {
+      if (i === from) return;
+      el.style.transform = i > from && i <= d.to ? `translateY(${-hgt}px)` : i < from && i >= d.to ? `translateY(${hgt}px)` : '';
+    });
+  };
+  const end = async (ev) => {
+    if (ev.pointerId !== d.id) return;
+    removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+    for (const el of rows) el.style.transform = '';
+    row.classList.remove('moving');
+    ui.drag = null;
+    const to = ev.type === 'pointercancel' ? from : d.to;
+    if (to === from) return;
+    const items = [...p.items];
+    items.splice(to, 0, items.splice(from, 1)[0]);
+    p.items = items;
+    draw(true);
+    const a = await deck.cmd('pl.move', { id: p.id, from, to });
+    if (!a.ok) toast(plWhy(a.err));
+    loadList(p.id); loadLists();
+  };
+  addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+}
+
+// ---- Add to playlist: a sheet with this browser's playlists, and a field for a new one ----
+function askAdd(picks, label) {
+  ui.add = { picks, label: label || '' };
+  ui.sheet = 'add'; ui.plNew = '';
+  drawSheet();
+  loadLists();
+}
+
+async function addTo(id, name) {
+  const add = ui.add;
+  if (!add) return;
+  ui.sheet = ''; ui.add = null;
+  drawSheet();
+  const a = await deck.cmd('pl.add', { id, items: add.picks });
+  if (!a.ok) toast(a.err === 'full' ? t('“{name}” is full', { name }) : plWhy(a.err));
+  else toast(a.r.added > 0 ? t('Added to “{name}”', { name }) : t('“{name}” has it already', { name }));
+  loadLists();
+  if (ui.plist && ui.plist.id === id) loadList(id);
+}
+
+function addSheet() {
+  const close = () => { ui.sheet = ''; ui.add = null; drawSheet(); wakeStage(); };
+  const lists = ui.lists;
+  return [
+    h('div.sheet-head', h('span.grow', h('b.sora', t('Add to playlist')), h('small.clip', ui.add ? ui.add.label : '')),
+      h('button.x.tap', { type: 'button', 'aria-label': t('Close'), onclick: close }, ico('close', 15, { stroke: 2.3 }))),
+    lists === null ? h('div.sheet-foot', t('Reading…'))
+      : lists.length ? h('div.group.pl-pick', lists.map((p) => h('button', { type: 'button', onclick: () => addTo(p.id, p.name) },
+        mosaic(p.art), h('span.k.clip', p.name), h('span.v', countWord(p.count)), ico('plus', 16, { stroke: 2.3 }))))
+        : h('div.sheet-foot', t('No playlist yet: name the first one here.')),
+    newListField((id, name) => addTo(id, name)),
+  ];
+}
+
+// ---- the playlist that plays (ui.queue): the order is core/queue.js, the same rules as the PC's own ----
+function playList(at) {
+  const p = ui.plist;
+  if (!p || !p.items || !p.items.length || ui.drag) return;
+  const items = p.items, shuffle = !!prefs.plShuffle;
+  const able = items.map((it, i) => (canPlay(it) ? i : -1)).filter((i) => i >= 0);
+  if (!able.length) return toast(t('Nothing in this playlist can play now.'));
+  if (at < 0) at = shuffle ? able[Math.floor(Math.random() * able.length)] : able[0];
+  const q = { id: p.id, name: p.name, items, order: playOrder(items.length, at, shuffle), pos: startPlace(at, shuffle) };
+  if (!canPlay(items[at])) {
+    q.pos = stepPlayable(q.order, q.pos, 1, 'off', (i) => canPlay(items[i]));
+    if (q.pos < 0) return toast(t('Nothing after this one can play now.'));
+  }
+  ui.queue = q;
+  queuePlay();
+}
+
+/** Where Next (+1) or Previous (-1) would go in the playing list; -1 = nowhere. */
+function queueTo(by) {
+  const q = ui.queue;
+  return q ? stepPlayable(q.order, q.pos, by, prefs.plRepeat || 'off', (i) => canPlay(q.items[i])) : -1;
+}
+
+function queueStep(by) {
+  const to = queueTo(by);
+  if (to < 0) return false;
+  ui.queue.pos = to;
+  queuePlay();
+  return true;
+}
+
+function queuePlay() {
+  const q = ui.queue, it = q.items[q.order[q.pos]];
+  const row = (ui.videos || []).find((v) => v.id === it.id);
+  if (!row) return;
+  const file = row.episodes >= 2 ? it.file : -1;
+  if (ui.view === 'player' && ui.open && ui.open.row.id === row.id) {      // the same video: another of its files, or this one again
+    const list = ui.open.list || [];
+    player.start(row, file >= 0 ? file : list.length ? list[0].index : -1, { position: 0 });
+    drawList(); drawAbout();
+    return;
+  }
+  if (ui.view === 'player') player.stop();
+  openPlayer(row, true, { id: row.id, track: file, t: 0 }, true);
+}
+
+/** In the player, under the title: which playlist plays and where it is, with Shuffle and Repeat. */
+function queueLine() {
+  const q = ui.queue;
+  if (!q) return null;
+  const reorder = () => {
+    const cur = q.order[q.pos];
+    q.order = playOrder(q.items.length, cur, !!prefs.plShuffle); q.pos = startPlace(cur, !!prefs.plShuffle);
+    drawStage();
+  };
+  return h('div.q-line',
+    h('span.q-ico', ico('list', 15, { stroke: 2.2 })),
+    h('span.grow', h('b.clip', q.name), h('small', t('{n} of {m}', { n: q.pos + 1, m: q.items.length }))),
+    h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Shuffle'), 'aria-pressed': String(!!prefs.plShuffle), onclick: () => { setPref('plShuffle', !prefs.plShuffle); reorder(); } }, ico('shuffle', 16, { stroke: 2 })),
+    h('button.pl-mode.tap', { type: 'button', 'aria-label': repeatWord(), 'aria-pressed': String(!!prefs.plRepeat && prefs.plRepeat !== 'off'), onclick: () => { nextRepeat(); drawStage(); } },
+      ico(prefs.plRepeat === 'one' ? 'repeat1' : 'repeat', 16, { stroke: 2 })));
+}
+
 // ---- the player ----
-async function openPlayer(row, autoplay, at) {
+async function openPlayer(row, autoplay, at, queued) {
   const from = at && at.t >= 0 ? { position: at.t } : {};
+  if (!queued) ui.queue = null;                 // a video picked by hand: the playlist is over
   ui.open = { row, list: null };
   ui.view = 'player'; ui.sheet = '';
-  history.pushState({ v: 'player' }, '');
+  if (!(history.state && history.state.v === 'player')) history.pushState({ v: 'player' }, '');
   draw(true);
   const many = row.episodes >= 2;
   if (!many) { ui.open.list = []; if (autoplay) player.start(row, -1, from); return; }
@@ -490,7 +796,7 @@ function closePlayer(fromHistory) {
   if (ui.view !== 'player') return;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   player.stop();
-  ui.view = 'library'; ui.open = null; ui.sheet = '';
+  ui.view = 'library'; ui.open = null; ui.sheet = ''; ui.queue = null;
   if (!fromHistory && history.state && history.state.v === 'player') history.back();
   draw(true);
   refresh();
@@ -503,6 +809,11 @@ addEventListener('popstate', () => {
 });
 
 function nextUp() {
+  if (ui.queue) {                               // a playlist: the same one again, or its next item
+    if (prefs.plRepeat === 'one') { player.seek(0); media.play().catch(() => {}); return; }
+    if (!queueStep(1)) drawStage();
+    return;
+  }
   const o = ui.open;
   if (!o || !o.list || !o.list.length) return drawStage();
   const i = o.list.findIndex((e) => e.index === player.episode);
@@ -548,11 +859,13 @@ function drawStage() {
   const mid = h('div.mid');
   const jump = (d) => (e) => { e.stopPropagation(); player.seek(media.currentTime + d); wakeStage(); };
   // an album steps through its tracks instead (Previous goes to the start of this one first, as players do)
-  const list = ui.open.list || [], album = player.music && list.length > 1;
-  const last = album && list.findIndex((e) => e.index === player.episode) >= list.length - 1;
+  // a playlist steps through its items, whatever they are
+  const q = ui.queue, list = ui.open.list || [], album = !!q || (player.music && list.length > 1);
+  const last = q ? queueTo(1) < 0 : album && list.findIndex((e) => e.index === player.episode) >= list.length - 1;
+  const first = q ? queueTo(-1) < 0 : list.findIndex((x) => x.index === player.episode) <= 0;
   const skip = (d) => (e) => {
     e.stopPropagation();
-    if (d < 0 && (media.currentTime > 3 || list.findIndex((x) => x.index === player.episode) <= 0)) player.seek(0); else stepEpisode(d);
+    if (d < 0 && (media.currentTime > 3 || first)) player.seek(0); else stepEpisode(d);
     wakeStage();
   };
   if (player.phase === 'error') {
@@ -563,11 +876,11 @@ function drawStage() {
   } else {
     const paused = idle || media.paused;
     mid.append(h('div.trio',
-      !ready ? '' : album ? h('button.jump.tap', { type: 'button', 'aria-label': t('Previous track'), onclick: skip(-1) }, ico('prev', 26, { fill: true }))
+      !ready ? '' : album ? h('button.jump.tap', { type: 'button', 'aria-label': q ? t('Previous in the playlist') : t('Previous track'), onclick: skip(-1) }, ico('prev', 26, { fill: true }))
         : h('button.jump.tap', { type: 'button', 'aria-label': t('Back 10 seconds'), onclick: jump(-10) }, ico('back10', 26, { stroke: 2 })),
       h('button.big-play.tap.glass', { type: 'button', 'aria-label': paused ? t('Play') : t('Pause'),
         onclick: (e) => { e.stopPropagation(); if (idle) startDefault(); else player.toggle(); wakeStage(); } }, ico(paused ? 'play' : 'pause', 26, { fill: true })),
-      !ready ? '' : album ? h('button.jump.tap', { type: 'button', 'aria-label': t('Next track'), disabled: last ? '' : null, onclick: skip(1) }, ico('next', 26, { fill: true }))
+      !ready ? '' : album ? h('button.jump.tap', { type: 'button', 'aria-label': q ? t('Next in the playlist') : t('Next track'), disabled: last ? '' : null, onclick: skip(1) }, ico('next', 26, { fill: true }))
         : h('button.jump.tap', { type: 'button', 'aria-label': t('Forward 10 seconds'), onclick: jump(10) }, ico('fwd10', 26, { stroke: 2 }))));
   }
   morph(stage.querySelector('.mid'), mid);
@@ -692,8 +1005,10 @@ function drawAbout() {
   const small = !ready ? '' : hls ? qualityWord() : sound ? sound.codec.toUpperCase() : '';
   morph(box, h('div.about',
     h('div.about-top', h('h1.sora.grow', row.title),
+      h('button.share.soft.tap', { type: 'button', 'aria-label': t('Add to playlist'), onclick: () => askAdd([[row.id, -2]], row.title) }, ico('list', 15, { stroke: 2.2 }), h('span', t('Playlist'))),
       h('button.share.tap', { type: 'button', onclick: share }, ico('share', 15, { stroke: 2.2 }), h('span', t('Share')))),
     h('p', sub.filter(Boolean).join('  ·  ')), h('div.chips', chips.filter(Boolean).map((c) => h('span.glass', c))),
+    queueLine(),
     h('div.route' + (direct ? '' : '.relay') + (ready ? '.live' : ''),
       h('div.route-line',
         h('span.node', look(deck.pc.look, 40, 13)), flow(),
@@ -718,11 +1033,14 @@ function drawList() {
     const sub = [row.music ? e.artist : (e.name && e.name !== title ? e.name : ''), length ? span(length) : size(e.size), part ? left(e.me) : ''].filter(Boolean).join(' · ');
     const id = row.id + ':' + e.index;
     return h('button.ep.tap' + (on ? '.on' : '') + (row.music ? '.track' : ''), { type: 'button', 'aria-current': on ? 'true' : null,
-      onclick: () => { player.start(row, e.index); drawList(); } },
+      onclick: () => { ui.queue = null; player.start(row, e.index); drawList(); } },
       h('span.thumb', poster(id, { artOf: row.music ? row.id : id, music: row.music, cover: cover(id, e.art) || cover(row.id, row.cover) }),
         on ? h('span.now', h('i'), h('i'), h('i')) : h('span.no', String(no)),
         part ? h('span.under', h('i', { style: `width:${pct(e.me)}%` })) : ''),
       h('span.grow', h('b.clip', title), h('small.clip', sub)),
+      h('span.ep-add', { role: 'button', tabindex: 0, 'aria-label': t('Add to playlist'),
+        onclick: (ev) => { ev.stopPropagation(); askAdd([[row.id, e.index]], title); },
+        onkeydown: (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); askAdd([[row.id, e.index]], title); } } }, ico('plus', 15, { stroke: 2.3 })),
       done ? ico('check', 15, { stroke: 2.4 }) : e.progress < 1 ? h('span.mono.st', Math.round(e.progress * 100) + '%') : '');
   });
   const seen = (list || []).filter((e) => e.me && e.me.w).length;
@@ -809,6 +1127,7 @@ function qualitySheet() {
 const ms = navigator.mediaSession || null;
 let msKey = '';
 function stepEpisode(d) {
+  if (ui.queue) return void queueStep(d);
   const o = ui.open;
   if (!o || !o.list || !o.list.length) return;
   const to = o.list[o.list.findIndex((e) => e.index === player.episode) + d];
@@ -912,7 +1231,7 @@ function openLive() {
   if (!ui.room) return;
   if (ui.room.full && !ui.room.here) return toast(LIVE_ERRORS().full);
   player.stop();
-  ui.view = 'live'; ui.open = null; ui.sheet = ''; ui.chat = []; ui.liveHere = false; ui.liveSub = ui.room.sub || '';
+  ui.view = 'live'; ui.open = null; ui.queue = null; ui.sheet = ''; ui.chat = []; ui.liveHere = false; ui.liveSub = ui.room.sub || '';
   history.pushState({ v: 'live' }, '');
   draw(true);
   seat.join(profile());
@@ -1100,18 +1419,21 @@ function drawSheet() {
   const close = () => { ui.sheet = ''; ui.renaming = false; ui.leaveArmed = false; drawSheet(); wakeStage(); };
   const keep = root.dataset.sheet === ui.sheet;
   root.dataset.sheet = ui.sheet;
-  const sheet = h('div.sheet.glass', { role: 'dialog', 'aria-label': ui.sheet === 'me' ? t('You') : t('Picture and sound') }, ui.sheet === 'me' ? meSheet() : qualitySheet());
+  const sheet = h('div.sheet.glass', { role: 'dialog', 'aria-label': ui.sheet === 'me' ? t('You') : ui.sheet === 'add' ? t('Add to playlist') : t('Picture and sound') },
+    ui.sheet === 'me' ? meSheet() : ui.sheet === 'add' ? addSheet() : qualitySheet());
   if (keep) sheet.style.animation = 'none';
   root.append(h('div.scrim', { onclick: close }), sheet);
 }
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.sheet) { ui.sheet = ''; root.dataset.sheet = ''; drawSheet(); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.sheet) { ui.sheet = ''; ui.add = null; root.dataset.sheet = ''; drawSheet(); } });
 
 // ---- drawing ----
 function draw(force) {
   const online = deck.status === 'online';
   const r = ui.room;
   const what = !online ? 'gate:' + deck.status + deck.why : ui.view === 'player' && ui.open ? 'player:' + ui.open.row.id : ui.view === 'live' && r ? 'live'
-    : 'lib:' + JSON.stringify([ui.videos, ui.search !== null, deck.via, !!deck.tunnel, r && [r.title, r.name, r.watching, r.full, r.here]]);
+    : ui.tab === 'lists' ? 'lists:' + JSON.stringify([ui.lists, ui.plist, ui.plRename, ui.plDel, prefs.plShuffle, prefs.plRepeat, !!deck.tunnel, !!r, (ui.videos || []).length])
+      : 'lib:' + JSON.stringify([ui.videos, ui.search !== null, deck.via, !!deck.tunnel, r && [r.title, r.name, r.watching, r.full, r.here]]);
+  if (ui.drag && !force) return;                 // a row is being moved: nothing under the finger changes
   if (!force && what === ui.drawn) return;
   ui.drawn = what;
   if (!ui.sheet) root.dataset.sheet = '';
@@ -1126,9 +1448,11 @@ function draw(force) {
   const cur = root.querySelector(':scope > .screen');
   // the library is kept and only what changed is touched: it is asked again every few seconds, and building the
   // page anew each time made it blink (pictures loading again, every animation starting over)
-  if (cur && cur.classList.contains('lib') && screen.classList.contains('lib')) screen = morph(cur, screen);
+  // the library's pages (home, the playlists, one playlist) are built differently: morph only within one
+  const same = !!cur && cur.classList.contains('lib') && screen.classList.contains('lib') && (cur.dataset.page || '') === (screen.dataset.page || '');
+  if (same) screen = morph(cur, screen);
   else root.replaceChildren(aurora(), screen);
-  if (screen.classList.contains('lib')) screen.scrollTop = scroll;
+  if (same) screen.scrollTop = scroll;
   if (focused >= 0) { const again = root.querySelectorAll('.gate input')[focused]; if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); } }
   if (screen.classList.contains('live')) { for (const m of ui.chat) addChat(m); drawLive(); }
   else if (screen.classList.contains('player')) { drawStage(); drawList(); }
@@ -1143,7 +1467,7 @@ deck.on((what, data) => {
   if (what === 'status') {
     if (deck.status === 'online') { setRoom(deck.state.live); refresh(); }
     else if (deck.status !== 'connecting') {
-      if (ui.view === 'player' && deck.status !== 'offline') { player.stop(); ui.view = 'library'; ui.open = null; }
+      if (ui.view === 'player' && deck.status !== 'offline') { player.stop(); ui.view = 'library'; ui.open = null; ui.queue = null; }
       if (ui.view === 'live') { seat.leave(false); ui.view = 'library'; }
       ui.room = null;
     }
@@ -1169,7 +1493,11 @@ deck.on((what, data) => {
   }
 });
 
-setInterval(() => { if (!document.hidden && deck.status === 'online' && ui.view === 'library' && !ui.sheet) refresh(); }, 5000);
+setInterval(() => {
+  if (document.hidden || deck.status !== 'online' || ui.view !== 'library' || ui.sheet) return;
+  refresh();
+  if (ui.tab === 'lists' && !ui.drag && !ui.plRename) { if (ui.plist) loadList(ui.plist.id); else loadLists(); }
+}, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { deck.wake(); refresh(); } });
 addEventListener('online', () => deck.wake());
 addEventListener('pagehide', () => { if (ui.view === 'player') player.stop(); if (ui.view === 'live') seat.leave(); });

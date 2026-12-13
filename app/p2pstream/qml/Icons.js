@@ -130,6 +130,13 @@ var paths = {
     pipExit: "M21 13v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h7M14 10l7-7M15 3h6v6",
     vizTerrain: "M2 19l5-8 4 5 3-4 3 3 5-6M2 15l4-5 4 4 3-5 4 3 5-5",
     // the sound spaces (EffectsPanel.qml): none, a microphone, a sofa, a mirror ball, a concert hall, a church, a stadium, a cave
+    // playlists: a list with a play mark, the two ways through it, and the handle a row is dragged by
+    playlist: "M4 6h12M4 11h12M4 16h7M15.5 14.2v6.1l5-3.05z",
+    shuffle: "M3 7h3.2c5.2 0 6.4 10 11.6 10H21M18 14l3 3-3 3M3 17h3.2c1.7 0 3-.9 4.1-2.4M21 7h-3.2c-1.7 0-3 .9-4.1 2.4M18 4l3 3-3 3",
+    repeat: "M17 2.5 20.5 6 17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5",
+    repeatOne: "M17 2.5 20.5 6 17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5M11 10.6l1.6-1.1v5.2",
+    crossfade: "M3 7c7 0 11 10 18 10M3 17c7 0 11-10 18-10",
+    grip: "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01",
     spaceOff: O(12, 12, 9) + "M5.6 5.6l12.8 12.8",
     spaceStudio: "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6",
     spaceRoom: "M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2",

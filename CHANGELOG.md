@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.17] - 2026-12-14
+
+### Added
+- **Playlists**, on the PC, in TMSP Deck and on the Link web page, each its own. A playlist takes anything that
+  plays: a whole video, one episode, one song, mixed from any series and album, in the order you like. Put things
+  in from a video's menu (**Add to playlist…**; a series or an album goes in episode by episode, track by track) or
+  from one episode's or track's card. **Play** runs through the list by itself with Next and Previous, **Shuffle**,
+  and **Repeat** (all, or the one that plays); drag a row by its handle to move it. On the PC they are under
+  **My library ▸ Playlists**, and the list that plays shows in the player (the playlist button) and goes on in the
+  mini player. A phone's and a browser's playlists are kept on the PC, as their watch positions are, so they are
+  still there after the app is installed again; nobody sees another's, and unpairing a phone or removing a Link
+  member deletes its lists.
+- **Crossfade** (PC): in a playlist, a song fades into the next song over 5 seconds, the old one going down as the
+  new one comes up, at the same loudness all the way. **Crossfade songs** in the playlist's panel and on the
+  Playlists page turns it off. It works for songs that are all downloaded; a video starts as it is.
+
 ## [1.33.16] - 2026-12-14
 
 ### Added
