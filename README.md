@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.33.12 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.33.13 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -21,12 +21,14 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Local networks.** Peers on the same Wi-Fi or LAN find each other and share at LAN speed.
   This makes it a good fit for offices, schools and events.
 
-## Features (1.29.0)
+## Features
 
 - **Stream while downloading.** Pieces arrive in playback order, and a seek downloads the piece you jumped to first.
 - **Watch on your phone (TMSP Deck, Android).** Pair a phone on your home Wi-Fi with a QR code from **Phones** in the
   sidebar; it shows the PC's library and plays videos and albums straight from the PC, even mid-download. Each phone
   is a Viewer (watch only) or a Remote (also speeds, peers, pause and limits), set on the PC; block or unpair any time.
+  A Remote can also add a video (a magnet link or a `.torrent` file from the phone), send the PC live, and look after
+  who can watch: pair another phone, block or unpair one, turn Link on or off and invite people. Roles stay the PC's.
   Albums play with their covers, a live spectrum and the sound's details, and keep playing with the screen off.
   A phone can be paired with several PCs and switch between them. Give the PC a name of your own, like a channel
   name ("Living-room PC"), with a picture and a colour as its logo, and every phone shows them.
@@ -40,13 +42,17 @@ a source, so the more people watch a video, the faster it reaches the next perso
   invite link to one person: the first browser that opens it becomes a Link member, on a phone, an iPad or a
   computer, with nothing to install. Invites work once and last a day; Link members only watch, never control the PC.
   Everything is encrypted from the browser to the PC, and video goes straight between the two (WebRTC).
+  The page has the library, episodes and albums (with the cover and a live spectrum), the live room, the system's
+  media controls, and **Share**: a link that opens a video, an episode or a moment for another member.
 - **VLC-style player**, built on libmpv:
   - subtitles (found in the torrent or added from `.srt`) and audio tracks, each with its own delay
   - **subtitle style** (Subtitles ▸ Subtitle style…): font, size, colour and bold, an outline, a soft shadow or a box
     behind the text with its own colour and opacity, and how high on the picture they sit. Six ready-made looks
     (Default, Large, Yellow, Box, Soft shadow, Cinema), and **Save as preset** keeps your own. It can restyle anime and
     karaoke subtitles (.ass) that bring their own look too. The phone uses the same style
-  - volume boost up to 200 %, playback speed, screenshots, fullscreen
+  - volume boost up to 200 %, playback speed, fullscreen, and snapshots (<kbd>Shift</kbd>+<kbd>S</kbd>) saved to
+    Pictures with the title and the time in the video
+  - **always on top** (<kbd>Ctrl</kbd>+<kbd>T</kbd>, the pin in the sidebar)
   - resume where you stopped
   - **series and courses**: a torrent with several videos becomes a list of episodes in order, with a next-episode
     button, an Episodes menu and "Up next". Only the episode you watch and the next one download.
@@ -84,11 +90,14 @@ a source, so the more people watch a video, the faster it reaches the next perso
 - **Library.** Cards with real video thumbnails, live progress and a "Continue watching" hero, in five views:
   Grid, Icons, List, Details (a table you can sort) and Tree (a series or an album opens to its episodes or tracks),
   with Groups to put them under Series, Movies and Music. A **mini player** in the sidebar keeps what plays going
-  while you browse.
-- **Go live.** Watch one video together, at the same second on every phone and browser you let in, with chat and
-  hearts. Up to 4 at once, straight from this PC; music goes live too, with a picture made from its cover.
+  while you browse. The sidebar's groups fold away, and one button on the Online card stops and starts every
+  download and upload.
   - A details window shows size, speed, peers, amount shared and the files in the torrent.
   - Skip the files you don't need, then pause, continue or remove a video (keeping or deleting its files).
+- **Go live.** Watch one video together, at the same second on every phone and browser you let in, with chat and
+  hearts. Up to 4 at once, straight from this PC; music goes live too, with a picture made from its cover.
+  Start it from a video's menu or the player; your player leads (pause, seek, the next episode, the soundtrack and
+  subtitles), and everyone shows with a name, a face and a colour of their own.
 - **Storage**: choose the drive and folder for your videos, move the ones you have, and set a space limit (default: no limit).
 - **Speed limits** for download and upload, set separately. Computers on the same LAN are never limited. **Don’t upload (0 B/s)** turns sharing off for everyone, LAN included. A single video can have limits of its own (details dialog → Speed limits), which hold back LAN peers too.
 - **See your peers**: click the Online card (or the Peers tile in a video's details) for the Peers page: a 3D graph
@@ -178,12 +187,12 @@ a source, so the more people watch a video, the faster it reaches the next perso
 ## Download
 
 - **Windows 10/11 (64-bit):** from the [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page get
-  - `TORRENT-MEDIA-STREAM-PLAY-1.33.12-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
+  - `TORRENT-MEDIA-STREAM-PLAY-1.33.13-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
     prompt), adds a Start menu shortcut and can open `.torrent` files and magnet links. Updating keeps your library,
     and uninstalling (Settings → Apps) keeps your library and downloaded videos.
-  - or `TORRENT-MEDIA-STREAM-PLAY-1.33.12-windows-x64.zip`, the portable version: unzip it anywhere and run
+  - or `TORRENT-MEDIA-STREAM-PLAY-1.33.13-windows-x64.zip`, the portable version: unzip it anywhere and run
     `TORRENT-MEDIA-STREAM-PLAY.exe`, keeping it next to its `_internal` folder.
-- **Android phone (TMSP Deck):** `TMSP-Deck-1.33.12-android.apk` from the same release. Allow installing from your
+- **Android phone (TMSP Deck):** `TMSP-Deck-1.33.13-android.apk` from the same release. Allow installing from your
   browser or file manager when Android asks, then pair it from **Phones › Pair a phone** on the PC.
 
   The build is not code-signed yet, so Windows SmartScreen may ask you to confirm (More info → Run anyway). Allow it
