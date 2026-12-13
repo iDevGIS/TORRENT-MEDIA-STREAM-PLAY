@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.9)
+## The app (`app/`, v1.33.10)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.9   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.10   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -505,8 +505,8 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   `liveWanted` as the PC's own menu (the PC's player opens and leads). The phone picks the file with `file_selector`,
   with no type filter (phones' pickers don't know .torrent and grey every file out).
 - **A Remote runs the Phones and Link pages** (`session.ACTIONS` `mg.*`, `host.manage` = `DeckBridge._manage` on the
-  GUI thread, `test_a_remote_phone_runs_the_phones_and_link_pages`; phone `ui/people_screen.dart`, "Who can watch"
-  in the control room): `mg.pair` starts the same offer as the PC's Pair dialog (`startPairing`; one offer, shared)
+  GUI thread, `test_a_remote_phone_runs_the_phones_and_link_pages`; phone `ui/people_screen.dart`, "Phones and Link"
+  in the control room; two tab tiles Phones / Browsers, groups `_Group` of `_Line`s in one card: เฮีย wanted it in parts): `mg.pair` starts the same offer as the PC's Pair dialog (`startPairing`; one offer, shared)
   and the phone polls `mg.pairing` every 2 s (the code as it changes, `ask` = `asking`, `done` = the new phone's
   name); `mg.answer` is the owner's yes for a phone pairing through the relay; quiet for 30 s = `stopPairing`
   (`_remote_pair`, in `_tick`). `mg.block` / `unblock` / `unpair` never on itself. Link: `mg.link` (state, address,

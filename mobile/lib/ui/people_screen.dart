@@ -110,6 +110,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
   Map<String, dynamic> link = const {};
   Timer? _poll;
   bool busy = false;
+  int tab = 0; // 0 phones, 1 browsers
 
   Deck get deck => widget.deck;
 
@@ -230,45 +231,42 @@ class _PeopleScreenState extends State<PeopleScreen> {
   Widget build(BuildContext context) {
     final t = Tok.of(context);
     final on = link['on'] == true;
-    final address = link['address'] as String? ?? '';
-    final invites = _rows(link['invites']);
-    Widget head(String title, String sub) => Padding(
-          padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text(title, style: sora(16, color: t.text)),
-            const SizedBox(width: 6),
-            Expanded(child: Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(12, color: t.dim))),
-          ]),
-        );
-    Widget row({required String icon, required String title, required String sub, Color? dot, VoidCallback? onTap, Widget? trail}) => Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Tap(
-            onTap: onTap,
-            child: Glass(
-              radius: 18,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              child: Row(children: [
-                Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(color: t.tile, borderRadius: BorderRadius.circular(12)),
-                  child: Center(child: Ico(icon, size: 18, color: t.text)),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(children: [
-                      if (dot != null) ...[Container(width: 7, height: 7, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)), const SizedBox(width: 6)],
-                      Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(14, w: 700, color: t.text))),
-                    ]),
-                    Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11.5, color: t.dim)),
-                  ]),
-                ),
-                if (trail != null) trail else if (onTap != null) Ico('chevR', size: 16, color: t.dim),
-              ]),
+    final phonesOn = phones.where((p) => p['online'] == true).length;
+    final membersOn = members.where((m) => m['online'] == true).length;
+    Widget tabTile(int i, String icon, String label, String sub) {
+      final sel = tab == i;
+      return Expanded(
+        child: Tap(
+          onTap: () => setState(() => tab = i),
+          label: label,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+            decoration: BoxDecoration(
+              color: sel ? t.cardSolid : t.glass,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: sel ? t.accentInk : t.line, width: sel ? 1.5 : 1),
             ),
+            child: Row(children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(gradient: sel ? kGrad : null, color: sel ? null : t.tile, borderRadius: BorderRadius.circular(12)),
+                child: Center(child: Ico(icon, size: 17, color: sel ? kInk : t.dim, stroke: 2.2)),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(label, style: tx(14.5, w: 800, color: sel ? t.text : t.dim)),
+                  Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11.5, color: t.dim)),
+                ]),
+              ),
+            ]),
           ),
-        );
+        ),
+      );
+    }
+
     return Scaffold(
       body: Stack(children: [
         const Positioned.fill(child: Aurora()),
@@ -282,78 +280,315 @@ class _PeopleScreenState extends State<PeopleScreen> {
                 const SizedBox(width: 4),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('Who can watch', style: sora(19, color: t.text, height: 1.15)),
-                    Text('${deck.pcName} · phones and browsers', style: tx(11, color: t.dim)),
+                    Text('Phones and Link', style: sora(19, color: t.text, height: 1.15)),
+                    Text(deck.pcName, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11, color: t.dim)),
                   ]),
                 ),
               ]),
             ),
-            Expanded(
-              child: ListView(padding: const EdgeInsets.fromLTRB(14, 4, 14, 40), children: [
-                head('Phones', '· ${phones.length} paired'),
-                Btn('Pair another phone', icon: 'qr', kind: 'grad', expand: true,
-                    onTap: deck.status == DeckStatus.online ? () => showPairPhone(context, deck).then((_) => _fetch()) : null),
-                const SizedBox(height: 10),
-                for (final p in phones)
-                  row(
-                    icon: p['kind'] == 'ios' ? 'iphone' : 'android',
-                    title: '${(p['name'] as String?)?.isNotEmpty == true ? p['name'] : 'Phone'}${p['you'] == true ? ' (this phone)' : ''}',
-                    sub: [
-                      p['role'] == 'remote' ? 'Remote' : 'Viewer',
-                      if (p['blocked'] == true) 'blocked' else if (p['online'] == true) 'online' else 'seen ${agoText((p['seen'] as num?) ?? 0)}',
-                      if ((p['watching'] as String?)?.isNotEmpty == true) 'watching',
-                    ].join(' · '),
-                    dot: p['blocked'] == true ? t.amber : p['online'] == true ? kDotReady : t.track,
-                    onTap: p['you'] == true || busy ? null : () => _phoneSheet(p),
-                  ),
-                head('Browsers', on ? '· Link · ${members.length} members' : '· Link is off'),
-                if (!on) ...[
-                  Text('Link lets people you invite watch this PC in a browser, with nothing to install.', style: tx(12.5, color: t.dim)),
-                  const SizedBox(height: 10),
-                  Btn('Turn Link on', icon: 'globe', kind: 'glass', expand: true, onTap: busy ? null : () => _do('mg.linkOn', {'on': true})),
-                ] else ...[
-                  row(
-                    icon: 'globe',
-                    title: address.replaceFirst(RegExp(r'^https?://'), ''),
-                    sub: "This PC's address · only people you invite get in",
-                    dot: link['state'] == 'online' ? kDotReady : t.amber,
-                    trail: Builder(builder: (c) => RoundBtn('send', size: 36, label: 'Share the address', onTap: () => shareText(c, address))),
-                  ),
-                  Row(children: [
-                    Expanded(child: Btn('Invite link', icon: 'link', kind: 'grad', height: 44, size: 13.5, expand: true, onTap: busy ? null : () => _invite('link'))),
-                    const SizedBox(width: 8),
-                    Expanded(child: Btn('Invite key', icon: 'keys', kind: 'glass', height: 44, size: 13.5, expand: true, onTap: busy ? null : () => _invite('key'))),
-                  ]),
-                  const SizedBox(height: 6),
-                  Text('An invite works once, for one browser, for a day.', style: tx(11.5, color: t.dim)),
-                  const SizedBox(height: 10),
-                  for (final i in invites)
-                    row(
-                      icon: i['kind'] == 'key' ? 'keys' : 'link',
-                      title: i['kind'] == 'key' ? 'Invite key ${i['label'] ?? ''}' : 'Invite link',
-                      sub: 'Waiting · ${_left((i['expires'] as num?) ?? 0)}',
-                      onTap: () => _again(i),
-                      trail: RoundBtn('close', size: 34, label: 'Cancel this invite', onTap: busy ? null : () => _do('mg.revoke', {'id': i['id']}, said: 'Invite cancelled')),
-                    ),
-                  for (final m in members)
-                    row(
-                      icon: 'laptop',
-                      title: (m['name'] as String?)?.isNotEmpty == true ? m['name'] as String : 'A browser',
-                      sub: [
-                        if (m['block'] == true) 'blocked' else if (m['online'] == true) 'online' else 'seen ${agoText((m['seen'] as num?) ?? 0)}',
-                        if ((m['watching'] as String?)?.isNotEmpty == true) 'watching',
-                      ].join(' · '),
-                      dot: m['block'] == true ? t.amber : m['online'] == true ? kDotReady : t.track,
-                      onTap: busy ? null : () => _memberSheet(m),
-                    ),
-                  const SizedBox(height: 8),
-                  Btn('Turn Link off', kind: 'text', height: 38, size: 12.5, onTap: busy ? null : () => _do('mg.linkOn', {'on': false}, said: 'Link is off')),
-                ],
+            // The two groups, each with its count: the tiles are the tabs.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+              child: Row(children: [
+                tabTile(0, 'phone', 'Phones', '$phonesOn of ${phones.length} online'),
+                const SizedBox(width: 8),
+                tabTile(1, 'globe', 'Link', on ? '$membersOn of ${members.length} online' : 'Link is off'),
               ]),
+            ),
+            Expanded(
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 160),
+                child: ListView(
+                  key: ValueKey(tab),
+                  padding: const EdgeInsets.fromLTRB(14, 8, 14, 40),
+                  children: tab == 0 ? _phonesTab(context) : _browsersTab(context),
+                ),
+              ),
             ),
           ]),
         ),
       ]),
+    );
+  }
+
+  String _name(Map<String, dynamic> x, String fallback) => (x['name'] as String?)?.isNotEmpty == true ? x['name'] as String : fallback;
+
+  List<Widget> _phonesTab(BuildContext context) {
+    final t = Tok.of(context);
+    _Line line(Map<String, dynamic> p) {
+      final blocked = p['blocked'] == true, online = p['online'] == true, you = p['you'] == true;
+      final ios = p['kind'] == 'ios';
+      return _Line(
+        icon: ios ? 'iphone' : 'android',
+        tile: ios ? kAppleTile : kDroidTile,
+        dot: blocked ? t.amber : online ? kDotReady : null,
+        title: _name(p, 'Phone'),
+        sub: [
+          if (blocked) 'Turned away' else if (online) 'Online now' else 'Seen ${agoText((p['seen'] as num?) ?? 0)}',
+          if ((p['watching'] as String?)?.isNotEmpty == true) 'watching',
+        ].join(' · '),
+        trail: you
+            ? Pill('This phone', height: 24, size: 10.5, bg: t.tile, ink: t.dim)
+            : blocked
+                ? Pill('Blocked', height: 24, size: 10.5, bg: t.tile, ink: t.amber)
+                : null,
+        onTap: you || busy ? null : () => _phoneSheet(p),
+      );
+    }
+
+    final remotes = [for (final p in phones) if (p['role'] == 'remote') line(p)];
+    final viewers = [for (final p in phones) if (p['role'] != 'remote') line(p)];
+    return [
+      _Action(
+        icon: 'qr',
+        title: 'Pair another phone',
+        sub: 'A QR to scan, a code, or a link to send',
+        onTap: deck.status == DeckStatus.online ? () => showPairPhone(context, deck).then((_) => _fetch()) : null,
+      ),
+      if (remotes.isNotEmpty) _Group(title: 'Remotes', note: 'watch and control the PC', lines: remotes),
+      if (viewers.isNotEmpty) _Group(title: 'Viewers', note: 'watch only', lines: viewers),
+      const SizedBox(height: 12),
+      Text('Tap a phone to block or unpair it. Roles are set on the PC.', textAlign: TextAlign.center, style: tx(11.5, color: t.dim)),
+    ];
+  }
+
+  List<Widget> _browsersTab(BuildContext context) {
+    final t = Tok.of(context);
+    final address = link['address'] as String? ?? '';
+    final invites = _rows(link['invites']);
+    if (link['on'] != true) {
+      return [
+        Glass(
+          radius: 22,
+          padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
+          child: Column(children: [
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(color: t.tile, borderRadius: BorderRadius.circular(16)),
+              child: Center(child: Ico('globe', size: 24, color: t.dim)),
+            ),
+            const SizedBox(height: 12),
+            Text('Link is off', style: sora(17, color: t.text)),
+            const SizedBox(height: 4),
+            Text('Link lets people you invite watch this PC in a browser, with nothing to install.',
+                textAlign: TextAlign.center, style: tx(12.5, color: t.dim)),
+            const SizedBox(height: 16),
+            Btn('Turn Link on', icon: 'globe', kind: 'grad', expand: true, onTap: busy ? null : () => _do('mg.linkOn', {'on': true})),
+          ]),
+        ),
+      ];
+    }
+    final live = link['state'] == 'online';
+    return [
+      // The address and the two ways to let someone in, as one card.
+      Glass(
+        radius: 22,
+        padding: const EdgeInsets.all(14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Expanded(child: Text("This PC's address", style: tx(12, w: 800, color: t.dim))),
+            Pill(live ? 'Online' : 'Connecting', dot: live ? kDotReady : t.amber, height: 24, size: 10.5, bg: t.tile, ink: t.text),
+          ]),
+          const SizedBox(height: 8),
+          Builder(
+              builder: (c) => Tap(
+                    onTap: () => shareText(c, address),
+                    label: 'Share the address',
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+                      decoration: BoxDecoration(color: t.tile, borderRadius: BorderRadius.circular(14)),
+                      child: Row(children: [
+                        Expanded(
+                            child: Text(address.replaceFirst(RegExp(r'^https?://'), ''),
+                                maxLines: 1, overflow: TextOverflow.ellipsis, style: mono(12.5, w: 600, color: t.text))),
+                        const SizedBox(width: 8),
+                        Ico('send', size: 16, color: t.accentInk, stroke: 2.2),
+                        const SizedBox(width: 4),
+                      ]),
+                    ),
+                  )),
+          const SizedBox(height: 6),
+          Text('The address alone lets nobody in: each person needs an invite.', style: tx(11.5, color: t.dim)),
+          Container(height: 1, color: t.line, margin: const EdgeInsets.symmetric(vertical: 14)),
+          Text('Invite someone', style: tx(14.5, w: 800, color: t.text)),
+          const SizedBox(height: 2),
+          Text('Works once, for one browser, for a day.', style: tx(11.5, color: t.dim)),
+          const SizedBox(height: 10),
+          Row(children: [
+            Expanded(child: Btn('Invite link', icon: 'link', kind: 'grad', height: 44, size: 13.5, expand: true, onTap: busy ? null : () => _invite('link'))),
+            const SizedBox(width: 8),
+            Expanded(child: Btn('Invite key', icon: 'keys', kind: 'tile', height: 44, size: 13.5, expand: true, onTap: busy ? null : () => _invite('key'))),
+          ]),
+        ]),
+      ),
+      if (invites.isNotEmpty)
+        _Group(title: 'Waiting invites', note: 'not used yet', lines: [
+          for (final i in invites)
+            _Line(
+              icon: i['kind'] == 'key' ? 'keys' : 'link',
+              title: i['kind'] == 'key' ? 'Invite key ${i['label'] ?? ''}'.trim() : 'Invite link',
+              sub: '${_left((i['expires'] as num?) ?? 0)} · tap to show it again',
+              onTap: () => _again(i),
+              trail: RoundBtn('close', size: 32, label: 'Cancel this invite', onTap: busy ? null : () => _do('mg.revoke', {'id': i['id']}, said: 'Invite cancelled')),
+            ),
+        ]),
+      if (members.isNotEmpty)
+        _Group(title: 'Members', note: 'people watching in a browser', lines: [
+          for (final m in members)
+            _Line(
+              icon: 'laptop',
+              dot: m['block'] == true ? t.amber : m['online'] == true ? kDotReady : null,
+              title: _name(m, 'A browser'),
+              sub: [
+                if (m['block'] == true) 'Turned away' else if (m['online'] == true) 'Online now' else 'Seen ${agoText((m['seen'] as num?) ?? 0)}',
+                if ((m['watching'] as String?)?.isNotEmpty == true) 'watching',
+              ].join(' · '),
+              trail: m['block'] == true ? Pill('Blocked', height: 24, size: 10.5, bg: t.tile, ink: t.amber) : null,
+              onTap: busy ? null : () => _memberSheet(m),
+            ),
+        ])
+      else ...[
+        const SizedBox(height: 18),
+        Text('Nobody has joined yet. Send an invite to let someone watch in a browser.', textAlign: TextAlign.center, style: tx(12, color: t.dim)),
+      ],
+      _Group(title: 'Link', note: '', lines: [
+        _Line(
+          icon: 'globe',
+          title: 'Link is on',
+          sub: 'Off closes the address; members stay',
+          trail: Toggle(on: true, onChanged: (_) => busy ? null : _do('mg.linkOn', {'on': false}, said: 'Link is off')),
+        ),
+      ]),
+    ];
+  }
+}
+
+/// The main thing to do on a page: a wide card with a gradient tile.
+class _Action extends StatelessWidget {
+  const _Action({required this.icon, required this.title, required this.sub, this.onTap});
+  final String icon, title, sub;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    return Opacity(
+      opacity: onTap == null ? .5 : 1,
+      child: Tap(
+        onTap: onTap,
+        label: title,
+        child: Glass(
+          radius: 22,
+          border: t.accentInk.withValues(alpha: .45),
+          padding: const EdgeInsets.all(12),
+          child: Row(children: [
+            Container(
+              width: 46,
+              height: 46,
+              decoration: BoxDecoration(gradient: kGrad, borderRadius: BorderRadius.circular(15)),
+              child: Center(child: Ico(icon, size: 22, color: kInk, stroke: 2.2)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(title, style: tx(15, w: 800, color: t.text)),
+                Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(12, color: t.dim)),
+              ]),
+            ),
+            Ico('chevR', size: 16, color: t.dim),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// A named group: its lines share one card, with a hairline between them.
+class _Group extends StatelessWidget {
+  const _Group({required this.title, required this.note, required this.lines});
+  final String title, note;
+  final List<_Line> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(6, 20, 6, 8),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          Text(title.toUpperCase(), style: tx(11, w: 800, color: t.dim).copyWith(letterSpacing: .8)),
+          if (lines.length > 1 || note.isNotEmpty) ...[
+            const SizedBox(width: 6),
+            Expanded(
+                child: Text([if (lines.length > 1) '${lines.length}', if (note.isNotEmpty) note].join(' · '),
+                    maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11, color: t.dim.withValues(alpha: .7)))),
+          ],
+        ]),
+      ),
+      Glass(
+        radius: 20,
+        child: Column(children: [
+          for (var i = 0; i < lines.length; i++) ...[
+            if (i > 0) Container(height: 1, color: t.line, margin: const EdgeInsets.only(left: 64)),
+            lines[i],
+          ],
+        ]),
+      ),
+    ]);
+  }
+}
+
+/// One line of a group: a tile (with a state dot on its corner), a name, what it is doing, and what a tap gives.
+class _Line extends StatelessWidget {
+  const _Line({required this.icon, required this.title, required this.sub, this.tile, this.dot, this.trail, this.onTap});
+  final String icon, title, sub;
+  final Gradient? tile;
+  final Color? dot;
+  final Widget? trail;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tok.of(context);
+    return Tap(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        child: Row(children: [
+          SizedBox(
+            width: 42,
+            height: 42,
+            child: Stack(clipBehavior: Clip.none, children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(gradient: tile, color: tile == null ? t.tile : null, borderRadius: BorderRadius.circular(13)),
+                child: Center(child: Ico(icon, size: 19, color: tile == null ? t.text : kInk)),
+              ),
+              if (dot != null)
+                Positioned(
+                  right: 0,
+                  bottom: 0,
+                  child: Container(
+                    width: 12,
+                    height: 12,
+                    decoration: BoxDecoration(color: dot, shape: BoxShape.circle, border: Border.all(color: t.cardSolid, width: 2)),
+                  ),
+                ),
+            ]),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(14, w: 700, color: t.text)),
+              Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11.5, color: t.dim)),
+            ]),
+          ),
+          if (trail != null) ...[const SizedBox(width: 8), trail!],
+          if (onTap != null && trail is! RoundBtn) ...[const SizedBox(width: 6), Ico('chevR', size: 15, color: t.dim)],
+        ]),
+      ),
     );
   }
 }

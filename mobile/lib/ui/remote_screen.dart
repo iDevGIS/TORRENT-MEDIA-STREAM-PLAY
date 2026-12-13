@@ -168,7 +168,7 @@ class _RemoteScreenState extends State<RemoteScreen> {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Btn('Who can watch', icon: 'phone', kind: 'glass', height: 44, size: 13.5, expand: true,
+                child: Btn('Phones and Link', icon: 'phone', kind: 'glass', height: 44, size: 13.5, expand: true,
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => PeopleScreen(deck: deck)))),
               ),
             ]),

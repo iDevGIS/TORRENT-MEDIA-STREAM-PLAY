@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.10] - 2026-12-13
+
+### Changed
+- **Who can watch (TMSP Deck, a Remote phone) is now Phones and Link, laid out in parts.** It has the names of the
+  PC's two pages, since it also invites. Two tiles at the top are the tabs, **Phones**
+  and **Link**, each with how many are online. Phones are grouped into Remotes and Viewers; browsers into the
+  PC's address with **Invite someone**, waiting invites and members. A group's lines share one card, each with a
+  state dot on its picture, and Link is turned off with a switch at the end.
+
 ## [1.33.9] - 2026-12-13
 
 ### Added
