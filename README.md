@@ -121,10 +121,13 @@ a source, so the more people watch a video, the faster it reaches the next perso
 
 <table>
 <tr>
-<td colspan="2" valign="top"><img src="docs/screenshots/phones.jpg" alt="Phones page"><br><b>Watch on your phones (TMSP Deck).</b> Pair a phone with the QR code under <b>Phones</b> in the sidebar and it plays this PC's videos and albums over your Wi-Fi. The Phones page lists every paired phone and sets each one's role here, never on the phone: a <b>Viewer</b> watches, a <b>Remote</b> also stops and starts videos and sets speed limits. It shows how each phone is connected (same Wi-Fi, peer to peer from outside the home, or the relay) and what it is watching. Block a phone for a while, or unpair it. <b>Phones see this PC as</b> a name, a picture and a colour you pick here (Edit), like a channel's name and logo.</td>
+<td colspan="2" valign="top"><img src="docs/screenshots/phones.jpg" alt="Phones page"><br><b>Watch on your phones (TMSP Deck).</b> Pair a phone with the QR code under <b>Phones</b> in the sidebar and it plays this PC's videos and albums over your Wi-Fi. The Phones page lists every paired phone and sets each one's role here, never on the phone: a <b>Viewer</b> watches, a <b>Remote</b> also stops and starts videos, sets speed limits, adds videos, goes live and looks after who can watch. It shows how each phone is connected (same Wi-Fi, peer to peer from outside the home, or the relay) and what it is watching. Block a phone for a while, or unpair it. <b>Phones see this PC as</b> a name, a picture and a colour you pick here (Edit), like a channel's name and logo.</td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><img src="docs/screenshots/deck.jpg" alt="TMSP Deck on a phone"><br><b>The phone app.</b> TMSP Deck shows what is on your PC and how much of it is there, plays a video or a whole album straight from the PC, at home or from anywhere (the top bar says <b>P2P</b> when it comes peer to peer from outside your home), and keeps watch positions per phone. The PC shows with the name, picture and colour set on it, on the PC chip and in Settings, so a phone paired with several PCs tells them apart at a glance. Albums get their tags, the sound quality (Hi-Res, FLAC, 24-bit and so on) and a spectrum the PC works out, since the phone can't. Android for now.</td>
+<td colspan="2" valign="top"><img src="docs/screenshots/deck.jpg" alt="TMSP Deck on a phone"><br><b>The phone app.</b> TMSP Deck shows what is on your PC and how much of it is there, and plays a video or a whole album straight from it, at home or from anywhere, with watch positions kept per phone. Albums get their tags, the sound quality (Hi-Res, FLAC, 24-bit and so on) and a spectrum the PC works out, since the phone can't. A <b>Remote</b> phone also has the <b>Control room</b>: speeds, peers, Stop everything, limits, <b>Add a video</b>, and <b>Phones and Link</b>, where it pairs another phone, blocks or unpairs one, turns Link on or off and makes invites. The PC shows with the name, picture and colour set on it. Android for now.</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><img src="docs/screenshots/link.jpg" alt="Link page"><br><b>Watch in a browser (Link).</b> Turn Link on and this PC gets an address of its own. An address alone lets nobody in: you send an <b>invite link</b> (or read out an <b>invite key</b>), it works once and lasts a day, and the first browser that opens it becomes a Link member, with nothing to install. The page lists every member, who is here now and what they watch; block or remove one any time, or make a <b>New address</b> to start over. Link members only watch.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/views.jpg" alt="The library as a tree, in groups"><br><b>The library your way.</b> Five views next to "Videos on this computer". Here Tree with Groups on: a series opens to its episodes, an album to its tracks, each one a click away.</td>
@@ -172,7 +175,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 </tr>
 </table>
 
-<sub>Videos in the screenshots: *Tears of Steel* and the *Sintel* and *Big Buck Bunny* trailers, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shared to the app over a local test swarm. The subtitle text is ours. The album *Night Signals* is synthesized by us for the screenshots. The peers on the Peers page and the phones on the Phones page are made up.</sub>
+<sub>Videos in the screenshots: *Tears of Steel* and the *Sintel* and *Big Buck Bunny* trailers, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shared to the app over a local test swarm. The subtitle text is ours. The album *Night Signals* is synthesized by us for the screenshots. The peers on the Peers page, the phones on the Phones page and the Link members are made up.</sub>
 
 ## How it works
 
