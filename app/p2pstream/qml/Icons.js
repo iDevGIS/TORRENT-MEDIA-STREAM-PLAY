@@ -5,6 +5,13 @@ function O(cx, cy, r) {
 }
 
 var paths = {
+    // the library's views (LibraryPage's ViewSwitch) and its Groups toggle
+    viewGrid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+    viewTiles: "M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z",
+    viewList: "M4 4.5h5v5H4zM4 14.5h5v5H4zM12 5.5h8M12 8.5h5M12 15.5h8M12 18.5h5",
+    viewDetails: "M3 5h18v14H3zM3 10h18M3 14.5h18M9 5v14",
+    viewTree: "M6 4v13h4M6 9.5h4M13 9.5h7M13 17h7M4 4h9",
+    layers: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",
     // TMSP Deck Live: the same paths as DESIGN/project/LiveConsole.dc.html
     live: "M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14M12 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z",
     chat: "M4 5h16v11H9l-5 4z",

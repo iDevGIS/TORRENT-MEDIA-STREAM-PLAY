@@ -12,11 +12,12 @@ AbstractButton {
     // a Repeater sets index -1 on a card it is dropping: keep the colour index in 0..3
     readonly property int ti: ((tone % 4) + 4) % 4
     property bool big: false
+    property bool small: false      // a row's little picture: a small play button, no time
     hoverEnabled: true
     implicitHeight: width * 9 / 16
 
     background: Rectangle {
-        radius: th.big ? 14 : 12
+        radius: th.big ? 14 : th.small ? 8 : 12
         color: Theme.tones[th.ti]
         clip: true
         Shape {
@@ -46,7 +47,7 @@ AbstractButton {
             fillMode: Image.PreserveAspectCrop
             asynchronous: true
             cache: false
-            sourceSize.width: th.big ? 768 : 480
+            sourceSize.width: th.big ? 768 : th.small ? 240 : 480
         }
         Rectangle {
             id: shotMask
@@ -92,7 +93,7 @@ AbstractButton {
     contentItem: Item {
         Rectangle {
             anchors.centerIn: parent
-            width: th.big ? 64 : 46
+            width: th.big ? 64 : th.small ? 24 : 46
             height: width
             radius: width / 2
             color: th.hovered ? "white" : Qt.rgba(1, 1, 1, 0.92)
@@ -102,15 +103,15 @@ AbstractButton {
             layer.effect: MultiEffect { shadowEnabled: true; shadowColor: Qt.rgba(0, 0, 0, 0.18); shadowBlur: 0.6; shadowVerticalOffset: 3; autoPaddingEnabled: true }
             Icon {
                 anchors.centerIn: parent
-                anchors.horizontalCenterOffset: 2
+                anchors.horizontalCenterOffset: th.small ? 1 : 2
                 name: "play"; filled: true
-                size: th.big ? 26 : 19
+                size: th.big ? 26 : th.small ? 11 : 19
                 // the circle is white in both themes, so use the dark half of the pair
                 color: Theme.dark ? Theme.tones[th.ti] : Theme.inks[th.ti]
             }
         }
         Rectangle {
-            visible: th.lesson && th.lesson.duration > 0
+            visible: !th.small && th.lesson && th.lesson.duration > 0
             anchors { right: parent.right; bottom: parent.bottom; margins: 10 }
             implicitWidth: durText.implicitWidth + 12
             height: 22; radius: 6

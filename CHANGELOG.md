@@ -4,6 +4,23 @@ All notable changes to TORRENT-MEDIA-STREAM-PLAY, the **P2P Stream Play** app (f
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.33.6] - 2026-12-13
+
+### Fixed
+- **A track opened after the tracks around it plays.** In an older torrent without padding, the app had already
+  fetched part of such a track along with its neighbours. Moving that part into the track's own file could fail
+  with "file too short": the video showed **Problem**, the track's file stayed empty and nothing played. Seen
+  on an album played track by track out of order.
+
+### Added
+- **The library in five views.** Next to "Videos on this computer": **Grid** (the cards), **Icons** (small
+  pictures), **List** (a row for each video), **Details** (a table: status, progress, size, files, peers, speed,
+  shared, added; a click on a heading sorts by it) and **Tree** (a series or an album opens to show its episodes
+  or tracks, each one a click away). **Groups** puts the videos under Series, Movies and Music. The app remembers
+  both choices.
+- **A link pasted into a chat says what it is.** LINE, Messenger and the like now show "Come watch with me on TMSP
+  Link" and a line about it under a Link address, in place of the page's "needs JavaScript" note.
+
 ## [1.33.5] - 2026-12-12
 
 ### Fixed

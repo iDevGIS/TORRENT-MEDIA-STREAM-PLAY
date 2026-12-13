@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.5)
+## The app (`app/`, v1.33.6)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 138 passed
+python -m pytest -q              # must print 139 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.5   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.6   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -70,6 +70,18 @@ python tools/version.py --set 1.33.5   # a new version: writes it for Windows, A
   it never matched, and an album track or an episode opened out of order never played (no error anywhere). Now a
   shared piece whose neighbour can't be read is served once it has been "have" for `V2_SETTLE`, as v2 pieces are.
   `test_a_track_plays_when_its_neighbours_are_not_downloaded` (a v1-only torrent, a slow seeder).
+- **"File too short" (`partfile_write`) when a skipped file becomes wanted.** libtorrent's `.parts` file has one slot
+  of a piece's length per piece and writes only the bytes it has, so the last slot is as short as what was put in it.
+  When a file's priority goes from 0 to more, libtorrent moves the file's part of every piece it has there into the
+  file and reads the whole range: past the end of the file = error 23, the torrent stops with an error, the file is
+  left empty and **the new priorities are dropped**. Every change of priorities goes through
+  `streamer.set_priorities`, which first makes the `.parts` file whole slots long (`pad_parts`); the change lands a
+  moment later and a new piece may open a new short slot in between, so `Library._mend_parts` mends the same error
+  when it still comes (pad, `clear_error`, priorities again, resume; at most 6 times a minute, then it is shown).
+  `test_tracks_open_after_the_tracks_around_them` failed about every second run before. **Not solved:** in that
+  test's longer form (9 tracks one after another from one seeder on localhost) the only peer is lost after a few
+  tracks and never connected again (both sides list it as a connect candidate; `connect_peer`,
+  `min_reconnect_time`, `max_failcount`, `set_max_connections` and pause + resume changed nothing).
 - **An alert's `message()` can raise `UnicodeDecodeError`**: Windows words system errors in its own language and
   code page (Thai cp874) and the bindings read UTF-8. One unreachable tracker stopped the whole `poll`. Read alert
   text with `library._words` / `_error_text` (asks Windows for the text as Unicode), never `a.message()` bare.
@@ -167,6 +179,15 @@ python tools/version.py --set 1.33.5   # a new version: writes it for Windows, A
   jagged zoomed in); places too small to survive simplifying keep a point (`POINTS` for ones NE lacks). The credit
   "DB-IP.com" must stay on the view (CC BY 4.0).
   To try it: `tools/seed_lesson.py` in its own process; a second session inside the app's process never connected.
+- **The library's views** (`LibraryPage.qml`, settings `libraryView` = grid | tiles | list | details | tree and
+  `libraryGroups`; `ViewSwitch.qml`: five icons, the one in use also says its name, since there are no tooltips):
+  `LessonCard` (grid), `LessonTile` (Icons), `LessonRow` (List, and Tree with `tree: true`: a video with episodes
+  opens to rows from `backend.episodes`, asked again every 2 s while open; `LibraryPage.openIds` keeps which are
+  open for the session), `LessonLine` (Details: `LibraryPage.cols` gives the widths, 0 = hidden on a narrow page;
+  a heading sorts, a third click goes back to the library's own order). Every view's menu is `LessonMenu.qml`.
+  **Delegates read their video by index** from `LibraryPage.sections` (one section, or Series / Movies / Music with
+  Groups on) and the Repeaters' models are plain counts, so the backend's update every second rebuilds nothing.
+  Dev: `P2PSTREAM_DEV_OPEN=tree` opens every video of the Tree view.
 - **Trackers** (`Library.trackers` / `tracker_row`, `TrackerList.qml`, `tests/test_trackers.py`): `h.trackers()` gives
   **dicts** here (`t["url"]`, not `t.url`: Save .torrent crashed on any video with trackers), with `endpoints` →
   `info_hashes` (v1 and v2 slots; a v1 torrent's v2 slot is empty with a garbage `next_announce`, skip unused ones).

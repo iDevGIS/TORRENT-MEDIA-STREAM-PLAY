@@ -905,4 +905,15 @@ ZH_TW = {
     'of 4 at once': '最多同時 4 位',
     'right now': '此刻',
     'the first browser to open it becomes a member.': '第一個開啟它的瀏覽器成為成員。',
+    # the library's views (ViewSwitch, the Groups toggle, the Details view's headings)
+    'Grid': '格狀',
+    'Icons': '圖示',
+    'Tree': '樹狀',
+    'Groups': '分組',
+    'Series': '影集',
+    'Movies': '電影',
+    'Name': '名稱',
+    'Progress': '進度',
+    'Shared': '已分享',
+    'Status': '狀態',
 }

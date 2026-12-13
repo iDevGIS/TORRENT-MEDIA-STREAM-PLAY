@@ -1327,4 +1327,15 @@ T = {
     'of 4 at once': ('จาก 4 พร้อมกัน', '同時 4 人まで', '동시 최대 4명', '最多同时 4 位', 'trên 4 cùng lúc', 'dari 4 sekaligus'),
     'right now': ('ตอนนี้', '現在', '지금', '此刻', 'ngay lúc này', 'saat ini'),
     'the first browser to open it becomes a member.': ('เบราว์เซอร์แรกที่เปิดจะได้เป็นสมาชิก', '最初に開いたブラウザーがメンバーになります。', '처음 여는 브라우저가 멤버가 됩니다.', '第一个打开它的浏览器成为成员。', 'trình duyệt đầu tiên mở nó trở thành thành viên.', 'browser pertama yang membukanya menjadi anggota.'),
+    # the library's views (ViewSwitch, the Groups toggle, the Details view's headings)
+    'Grid': ('ตาราง', 'グリッド', '격자', '网格', 'Lưới', 'Kisi'),
+    'Icons': ('ไอคอน', 'アイコン', '아이콘', '图标', 'Biểu tượng', 'Ikon'),
+    'Tree': ('แผนผัง', 'ツリー', '트리', '树状', 'Cây', 'Pohon'),
+    'Groups': ('แยกกลุ่ม', 'グループ', '그룹', '分组', 'Nhóm', 'Grup'),
+    'Series': ('ซีรีส์', 'シリーズ', '시리즈', '剧集', 'Phim bộ', 'Serial'),
+    'Movies': ('ภาพยนตร์', '映画', '영화', '电影', 'Phim lẻ', 'Film'),
+    'Name': ('ชื่อ', '名前', '이름', '名称', 'Tên', 'Nama'),
+    'Progress': ('ความคืบหน้า', '進行状況', '진행률', '进度', 'Tiến độ', 'Progres'),
+    'Shared': ('แชร์แล้ว', '共有済み', '공유함', '已分享', 'Đã chia sẻ', 'Dibagikan'),
+    'Status': ('สถานะ', '状態', '상태', '状态', 'Trạng thái', 'Status'),
 }

@@ -265,6 +265,27 @@ class Backend(QObject):
     # the sidebar's folded groups: a JSON list of their ids (Sidebar.folds)
     sideFolds = Property(str, _get_side_folds, _set_side_folds, notify=settingsChanged)
 
+    def _get_library_view(self):
+        v = str(self.settings.value("libraryView", "grid"))
+        return v if v in ("grid", "tiles", "list", "details", "tree") else "grid"
+
+    def _set_library_view(self, v):
+        self.settings.setValue("libraryView", str(v)[:16])
+        self.settingsChanged.emit()
+
+    # how the library shows its videos: grid (cards) | tiles (small pictures) | list | details (a table) | tree
+    libraryView = Property(str, _get_library_view, _set_library_view, notify=settingsChanged)
+
+    def _get_library_groups(self):
+        return self.settings.value("libraryGroups", False, type=bool)
+
+    def _set_library_groups(self, v):
+        self.settings.setValue("libraryGroups", bool(v))
+        self.settingsChanged.emit()
+
+    # the library under headings by kind: series, movies, music
+    libraryGroups = Property(bool, _get_library_groups, _set_library_groups, notify=settingsChanged)
+
     @Slot(QObject, bool)
     def keepOnTop(self, window, on):
         """Put `window` over other windows, or back among them. On Windows this asks Windows itself: changing

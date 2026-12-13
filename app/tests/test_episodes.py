@@ -194,3 +194,53 @@ def test_a_track_plays_when_its_neighbours_are_not_downloaded(tmp_path):
     lib.stop_stream()
     lib.shutdown()
     seeder.remove_torrent(sh)
+
+
+def test_tracks_open_after_the_tracks_around_them(tmp_path):
+    """A track opened after its neighbours: the pieces it shares with them are here already, its part of them
+    kept in libtorrent's .parts file. Moving that part into the track's own file read past the end of the
+    .parts file when the piece's slot was the last one and not full: "file too short", the torrent stopped
+    with an error, the track's file stayed empty and nothing played (about every second time here)."""
+    import threading
+    album = tmp_path / "teacher" / "VA - Songs 1-3"
+    data = {}
+    for a in (1, 2, 3):
+        d = album / f"VA - Songs {a} (2010)"
+        d.mkdir(parents=True)
+        (d / "cover.jpg").write_bytes(os.urandom(300_011))
+        for n in range(1, 9):
+            data[(a, n)] = os.urandom(900_000 + 1013 * (4 * a + n))
+            (d / f"{n:02d}. เพลงที่ {n}.flac").write_bytes(data[(a, n)])
+    t = lt.create_torrent(lt.list_files(str(album)), 256 * 1024, lt.create_torrent.v1_only)
+    lt.set_piece_hashes(t, str(album.parent))
+    ti = lt.torrent_info(t.generate())
+    seeder = make_session(TEACHER_PORT, **OFF)
+    pc = seeder.get_peer_class(lt.session.local_peer_class_id)
+    pc["upload_limit"] = 1024 * 1024          # slow: pieces are still on their way when the next track opens
+    seeder.set_peer_class(lt.session.local_peer_class_id, pc)
+    p = lt.add_torrent_params()
+    p.ti = ti
+    p.save_path = str(album.parent)
+    sh = seeder.add_torrent(p)
+    wait(lambda: sh.status().is_seeding, 60, "seeder ready")
+
+    lib = student_library(tmp_path, limit=0)
+    lesson, _ = lib.add(lt.make_magnet_uri(ti))
+    h = lib.handles[lesson.id]
+    h.connect_peer(("127.0.0.1", TEACHER_PORT))
+    wait(lambda: (lib.poll(), h.status().has_metadata)[1], 30, "metadata")
+    tracks = video_files(h.torrent_file().layout())
+    assert len(tracks) == 24
+    for k, name in ((10, (2, 3)), (14, (2, 7)), (12, (2, 5))):     # track 5 comes after 3 (and 4, the next one) and 7
+        lib.set_episode(lesson.id, tracks[k])
+        st = lib.start_stream(lesson.id)
+        st.setup()
+        got = bytearray()
+        reader = threading.Thread(target=lambda: [got.extend(c) for c in st.read(0, st.size - 1)], daemon=True)
+        reader.start()
+        wait(lambda: (lib.poll(), not reader.is_alive())[1], 30, f"track {name} read to its end")
+        assert bytes(got) == data[name]
+        assert not lib.errors
+        lib.stop_stream()
+    lib.shutdown()
+    seeder.remove_torrent(sh)

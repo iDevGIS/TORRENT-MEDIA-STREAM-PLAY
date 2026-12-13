@@ -156,6 +156,49 @@ class _QuietServer(ThreadingHTTPServer):
         pass   # players drop connections on every seek; that is normal
 
 
+def pad_parts(h, save_path: str) -> None:
+    """Make libtorrent's .parts file whole slots long. It keeps there the bytes of files that are not
+    downloaded, one slot of a piece's length per piece, and writes only the bytes it has: a slot at the end
+    of the file is as short as what was put in it."""
+    try:
+        ti = h.torrent_file()
+        ih = h.info_hashes()
+        names = {str(ih.get_best())}
+        if ih.has_v1():
+            names.add(str(ih.v1))
+        plen = ti.piece_length()
+        header = -(-(2 + ti.num_pieces()) * 4 // 1024) * 1024
+        for name in names:
+            path = os.path.join(save_path, f".{name}.parts")
+            try:
+                size = os.path.getsize(path)
+            except OSError:
+                continue
+            whole = header + -(-max(0, size - header) // plen) * plen
+            if whole > size:
+                with open(path, "r+b") as f:
+                    f.truncate(whole)
+    except (OSError, RuntimeError):
+        pass
+
+
+def set_priorities(h, save_path: str, fs, prios: list[int]) -> None:
+    """`prioritize_files`, for a torrent whose skipped files may be wanted now. A piece such a file shares
+    with its neighbours is already here, the file's part of it kept in libtorrent's .parts file; libtorrent
+    moves it into the file as the priority changes. When the piece's slot was the last one in the .parts file
+    and not full, that move read past the end, gave up with "file too short" (partfile_write), left the file
+    empty, stopped the torrent with an error and kept the old priorities: an album's track opened after the
+    tracks around it never played. The priorities change a moment after this call and a new piece may open a
+    new short slot in between, so `Library.poll` mends the same error when it still comes (`_mend_parts`)."""
+    try:
+        old = list(h.get_file_priorities())
+    except RuntimeError:
+        old = []
+    if any(new > 0 and i < len(old) and old[i] == 0 for i, new in enumerate(prios)):
+        pad_parts(h, save_path)
+    h.prioritize_files(prios)
+
+
 class Streamer:
     WINDOW = 16  # pieces ahead of the read position that get deadlines
 
@@ -212,7 +255,7 @@ class Streamer:
                        for i in range(fs.num_files())]
 
         self.priorities = plan_priorities(fs, idx, list(self.h.get_file_priorities()), self.wanted)
-        self.h.prioritize_files(self.priorities)
+        set_priorities(self.h, self.save_path, fs, self.priorities)
         self.h.set_flags(lt.torrent_flags.sequential_download)
         self.h.resume()
         tail = max(2, -(-TAIL_BYTES // self.plen))

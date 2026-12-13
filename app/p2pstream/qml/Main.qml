@@ -150,6 +150,7 @@ ApplicationWindow {
 
     LibraryPage {
         id: library
+        objectName: "libraryPage"
         anchors { top: parent.top; bottom: parent.bottom; left: sidebar.right; right: parent.right }
         visible: backend.page === "library" && !win.peersOpen && !win.phonesOpen && !win.linksOpen && !win.liveOpen
     }

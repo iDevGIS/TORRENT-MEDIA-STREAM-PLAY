@@ -333,23 +333,7 @@
         <translation>更多选项</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="133" />
-        <source>Watch</source>
-        <translation>观看</translation>
-    </message>
-    <message>
-        <location filename="../qml/LessonCard.qml" line="135" />
-        <source>Open folder</source>
-        <translation>打开文件夹</translation>
-    </message>
-    <message>
-        <location filename="../qml/LessonCard.qml" line="136" />
-        <source>Copy magnet link</source>
-        <translation>复制 magnet 链接</translation>
-    </message>
-    <message>
         <location filename="../qml/LessonCard.qml" line="69" />
-        <location filename="../qml/LessonCard.qml" line="134" />
         <source>Details and files</source>
         <translation>详情与文件</translation>
     </message>
@@ -380,51 +364,18 @@
     </message>
     <message>
         <location filename="../qml/LessonCard.qml" line="61" />
-        <location filename="../qml/LessonCard.qml" line="140" />
         <source>Pause sharing</source>
         <translation>暂停分享</translation>
     </message>
     <message>
         <location filename="../qml/LessonCard.qml" line="61" />
-        <location filename="../qml/LessonCard.qml" line="140" />
         <source>Pause download</source>
         <translation>暂停下载</translation>
     </message>
     <message>
         <location filename="../qml/LessonCard.qml" line="61" />
-        <location filename="../qml/LessonCard.qml" line="140" />
         <source>Continue</source>
         <translation>继续</translation>
-    </message>
-    <message>
-        <location filename="../qml/LessonCard.qml" line="144" />
-        <source>Remove from library</source>
-        <translation>从资料库移除（保留文件）</translation>
-    </message>
-    <message>
-        <location filename="../qml/LessonCard.qml" line="145" />
-        <source>Remove and delete files</source>
-        <translation>移除并删除文件</translation>
-    </message>
-    <message>
-        <location filename="../qml/LessonCard.qml" line="159" />
-        <source>Delete this video?</source>
-        <translation>删除此视频？</translation>
-    </message>
-    <message>
-        <location filename="../qml/LessonCard.qml" line="163" />
-        <source>“%1” will be deleted from this computer and you stop sharing it.</source>
-        <translation>“%1”将从本机删除，并停止分享。</translation>
-    </message>
-    <message>
-        <location filename="../qml/LessonCard.qml" line="170" />
-        <source>Cancel</source>
-        <translation>取消</translation>
-    </message>
-    <message>
-        <location filename="../qml/LessonCard.qml" line="172" />
-        <source>Delete</source>
-        <translation>删除</translation>
     </message>
 </context>
 <context>
@@ -621,6 +572,190 @@
     </message>
 </context>
 <context>
+    <name>LessonLine</name>
+    <message>
+        <location filename="../qml/LessonLine.qml" line="47" />
+        <source>Watch</source>
+        <translation>观看</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LessonLine.qml" line="113" />
+        <source>%n track(s)</source>
+        <translation><numerusform>%n 首</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LessonLine.qml" line="113" />
+        <source>%n episode(s)</source>
+        <translation><numerusform>%n 集</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LessonLine.qml" line="114" />
+        <source>%n file(s)</source>
+        <translation><numerusform>%n 个文件</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonLine.qml" line="130" />
+        <source>Continue</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonLine.qml" line="130" />
+        <source>Pause sharing</source>
+        <translation>暂停分享</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonLine.qml" line="130" />
+        <source>Pause download</source>
+        <translation>暂停下载</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonLine.qml" line="137" />
+        <source>Details and files</source>
+        <translation>详情与文件</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonLine.qml" line="144" />
+        <source>More options</source>
+        <translation>更多选项</translation>
+    </message>
+</context>
+<context>
+    <name>LessonMenu</name>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="15" />
+        <source>Watch</source>
+        <translation>观看</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="16" />
+        <source>Details and files</source>
+        <translation>详情与文件</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="17" />
+        <source>Open folder</source>
+        <translation>打开文件夹</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="18" />
+        <source>Copy magnet link</source>
+        <translation>复制 magnet 链接</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="22" />
+        <source>Continue</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="22" />
+        <source>Pause sharing</source>
+        <translation>暂停分享</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="22" />
+        <source>Pause download</source>
+        <translation>暂停下载</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="26" />
+        <source>Remove from library</source>
+        <translation>从资料库移除（保留文件）</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="27" />
+        <source>Remove and delete files</source>
+        <translation>移除并删除文件</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="41" />
+        <source>Delete this video?</source>
+        <translation>删除此视频？</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="45" />
+        <source>“%1” will be deleted from this computer and you stop sharing it.</source>
+        <translation>“%1”将从本机删除，并停止分享。</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="52" />
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonMenu.qml" line="54" />
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+</context>
+<context>
+    <name>LessonRow</name>
+    <message numerus="yes">
+        <location filename="../qml/LessonRow.qml" line="82" />
+        <source>%n track(s)</source>
+        <translation><numerusform>%n 首</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LessonRow.qml" line="83" />
+        <source>%n episode(s)</source>
+        <translation><numerusform>%n 集</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonRow.qml" line="101" />
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonRow.qml" line="103" />
+        <source>Track %1 of %2</source>
+        <translation>第 %1 首，共 %2 首</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonRow.qml" line="103" />
+        <source>Episode %1 of %2</source>
+        <translation>第 %1 集，共 %2 集</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/LessonRow.qml" line="104" />
+        <source>%n file(s)</source>
+        <translation><numerusform>%n 个文件</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonRow.qml" line="133" />
+        <source>Continue</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonRow.qml" line="133" />
+        <source>Pause sharing</source>
+        <translation>暂停分享</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonRow.qml" line="133" />
+        <source>Pause download</source>
+        <translation>暂停下载</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonRow.qml" line="140" />
+        <source>Details and files</source>
+        <translation>详情与文件</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonRow.qml" line="147" />
+        <source>More options</source>
+        <translation>更多选项</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonRow.qml" line="217" />
+        <source>Ready</source>
+        <translation>就绪</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonRow.qml" line="218" />
+        <source>Queued</source>
+        <translation>排队中</translation>
+    </message>
+</context>
+<context>
     <name>LibraryPage</name>
     <message>
         <location filename="../qml/LibraryPage.qml" line="12" />
@@ -708,72 +843,138 @@
         <translation>正在移到新文件夹…</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LibraryPage.qml" line="119" />
+        <location filename="../qml/LibraryPage.qml" line="183" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n 个节点</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="117" />
+        <location filename="../qml/LibraryPage.qml" line="181" />
         <source>Episode %1 of %2</source>
         <translation>第 %1 集，共 %2 集</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="162" />
+        <location filename="../qml/LibraryPage.qml" line="226" />
         <source>Open your first video</source>
         <translation>打开第一个视频</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="170" />
+        <location filename="../qml/LibraryPage.qml" line="234" />
         <source>Paste a magnet link or drop a .torrent file here. The video starts playing while it downloads, and you share it with others at the same time.</source>
         <translation>在此粘贴 magnet 链接或拖入 .torrent 文件。视频边下边播，同时也会分享给其他人。</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="182" />
+        <location filename="../qml/LibraryPage.qml" line="246" />
         <source>Videos on this computer</source>
         <translation>本机视频</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="104" />
+        <location filename="../qml/LibraryPage.qml" line="168" />
         <source>Continue watching</source>
         <translation>继续观看</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="116" />
+        <location filename="../qml/LibraryPage.qml" line="92" />
+        <source>Series</source>
+        <translation>剧集</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="93" />
+        <source>Movies</source>
+        <translation>电影</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="94" />
+        <source>Music</source>
+        <translation>音乐</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="180" />
         <source>%1 of %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LibraryPage.qml" line="118" />
+        <location filename="../qml/LibraryPage.qml" line="182" />
         <source>%n file(s)</source>
         <translation><numerusform>%n 个文件</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="120" />
+        <location filename="../qml/LibraryPage.qml" line="184" />
         <source>shared %1</source>
         <translation>已分享 %1</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="129" />
+        <location filename="../qml/LibraryPage.qml" line="193" />
         <source>Resume</source>
         <translation>继续观看</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="131" />
+        <location filename="../qml/LibraryPage.qml" line="195" />
         <source>Details and files</source>
         <translation>详情与文件</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="135" />
+        <location filename="../qml/LibraryPage.qml" line="199" />
         <source>Open folder</source>
         <translation>打开文件夹</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="195" />
+        <location filename="../qml/LibraryPage.qml" line="262" />
+        <location filename="../qml/LibraryPage.qml" line="281" />
+        <source>Groups</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="310" />
         <source>Nothing here yet.</source>
         <translation>这里还没有内容。</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="253" />
+        <location filename="../qml/LibraryPage.qml" line="499" />
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="500" />
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="501" />
+        <source>Progress</source>
+        <translation>进度</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="502" />
+        <source>Size</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="503" />
+        <source>Files</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="504" />
+        <source>Peers</source>
+        <translation>连接的节点</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="505" />
+        <source>Speed</source>
+        <translation>速度</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="506" />
+        <source>Shared</source>
+        <translation>已分享</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="507" />
+        <source>Added</source>
+        <translation>添加日期</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="601" />
         <source>Watch now, no waiting</source>
         <translation>无需等待即可观看</translation>
     </message>
@@ -1739,57 +1940,57 @@
 <context>
     <name>Main</name>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="259" />
+        <location filename="../qml/Main.qml" line="260" />
         <source>%1 · %2 · %n watching</source>
         <translation><numerusform>%1 · %2 · %n 台在看</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="262" />
+        <location filename="../qml/Main.qml" line="263" />
         <source>Back to the player</source>
         <translation>返回播放器</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="268" />
+        <location filename="../qml/Main.qml" line="269" />
         <source>Open a .torrent file</source>
         <translation>打开 .torrent 文件</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="269" />
+        <location filename="../qml/Main.qml" line="270" />
         <source>Torrent files (*.torrent)</source>
         <translation>种子文件 (*.torrent)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="313" />
+        <location filename="../qml/Main.qml" line="314" />
         <source>Drop to open</source>
         <translation>松开即可打开</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="332" />
+        <location filename="../qml/Main.qml" line="333" />
         <source>Link copied. Anyone with it can watch.</source>
         <translation>链接已复制，拿到链接的人都能观看。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="333" />
+        <location filename="../qml/Main.qml" line="334" />
         <source>Your videos are in the new folder.</source>
         <translation>视频已移到新文件夹。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="334" />
+        <location filename="../qml/Main.qml" line="335" />
         <source>The .torrent file is saved.</source>
         <translation>.torrent 文件已保存。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="335" />
+        <location filename="../qml/Main.qml" line="336" />
         <source>The .torrent file couldn’t be saved.</source>
         <translation>无法保存 .torrent 文件。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="336" />
+        <location filename="../qml/Main.qml" line="337" />
         <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
         <translation>视频信息尚未到达，所以还没有可保存的 .torrent 文件。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="319" />
+        <location filename="../qml/Main.qml" line="320" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>支持 .torrent 文件 · 开头下载完即可播放</translation>
     </message>
@@ -5340,6 +5541,34 @@
         <location filename="../qml/VideoLimitMenu.qml" line="97" />
         <source>Set</source>
         <translation>设置</translation>
+    </message>
+</context>
+<context>
+    <name>ViewSwitch</name>
+    <message>
+        <location filename="../qml/ViewSwitch.qml" line="10" />
+        <source>Grid</source>
+        <translation>网格</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewSwitch.qml" line="11" />
+        <source>Icons</source>
+        <translation>图标</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewSwitch.qml" line="12" />
+        <source>List</source>
+        <translation>列表</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewSwitch.qml" line="13" />
+        <source>Details</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <location filename="../qml/ViewSwitch.qml" line="14" />
+        <source>Tree</source>
+        <translation>树状</translation>
     </message>
 </context>
 <context>

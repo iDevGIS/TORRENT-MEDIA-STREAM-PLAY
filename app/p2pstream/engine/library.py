@@ -31,7 +31,7 @@ from .reach import Reach
 from .session import CLIENT_NAME, set_upload_off, upload_is_off
 from .. import __version__, geo, tags
 from ..names import pretty_title
-from .streamer import AUDIO_EXT, SUB_EXT, Streamer, pick_video, plan_priorities, video_files
+from .streamer import AUDIO_EXT, SUB_EXT, Streamer, pad_parts, pick_video, plan_priorities, set_priorities, video_files
 
 log = logging.getLogger("p2pstream")
 
@@ -289,6 +289,8 @@ SECRET_KEYS = {"passkey", "pk", "key", "authkey", "auth", "token", "uid", "pid",
 HIDDEN = "\u2022\u2022\u2022\u2022"
 
 ANNOUNCE_SKIPPED = 180                   # libtorrent errors::announce_skipped (the bindings don't name it)
+FILE_TOO_SHORT = 23                      # libtorrent errors::file_too_short
+MENDS_A_MINUTE = 6
 
 
 def _secret_like(s: str) -> bool:
@@ -367,6 +369,7 @@ class Library:
         self.lessons: dict[str, Lesson] = {}
         self.handles: dict[str, lt.torrent_handle] = {}
         self.errors: dict[str, str] = {}
+        self._mends: dict[str, list[float]] = {}        # when a video's .parts file was mended (_mend_parts)
         # lid -> web seed URL -> the last check of it: {"code": checking | ok | not_found | ..., "detail", "at"}
         self.seed_checks: dict[str, dict[str, dict]] = {}
         # what the tracker alerts said, per video and tracker URL: peers (last reply), at / wall (when),
@@ -834,6 +837,37 @@ class Library:
                 found[d] = (rank, pathlib.Path(os.path.join(lesson.save_path, path)).as_uri())
         return {d: url for d, (_, url) in found.items()}
 
+    def _mend_parts(self, lid: str, a) -> bool:
+        """"File too short" while libtorrent moved a file's bytes out of its .parts file (see
+        `streamer.set_priorities`): it stopped the torrent and dropped the new priorities. Make the .parts file
+        whole, clear the error and ask again. True = mended, don't show it. At most a few times a minute: an
+        error that keeps coming back is shown."""
+        if a.error.value() != FILE_TOO_SHORT or a.error.category().name() != "libtorrent":
+            return False
+        h, lesson = self.handles.get(lid), self.lessons.get(lid)
+        if h is None or lesson is None or not h.is_valid() or h.torrent_file() is None:
+            return False
+        now = time.monotonic()
+        tries = [t for t in self._mends.get(lid, []) if now - t < 60]
+        if tries and now - tries[-1] < 0.5:           # the same failure's second alert (file, then torrent)
+            return True
+        if len(tries) >= MENDS_A_MINUTE:
+            return False
+        self._mends[lid] = tries + [now]
+        logging.getLogger("p2pstream").info("mending the .parts file of %s", lid[:6])
+        pad_parts(h, lesson.save_path)
+        h.clear_error()
+        fs = h.torrent_file().layout()
+        prios = self._prio_pending.get(lid) or plan_priorities(
+            fs, pick_video(fs, lesson.episode), list(h.get_file_priorities()), lesson.wanted)
+        h.prioritize_files(prios)
+        self._prio_pending[lid] = prios
+        if not (lesson.paused or self.all_paused or lid in self.full_paused):
+            h.set_flags(lt.torrent_flags.auto_managed)
+            h.resume()
+        self.errors.pop(lid, None)
+        return True
+
     def apply_priorities(self, lid: str) -> None:
         """Download only what the current episode needs (see plan_priorities)."""
         h = self.handles.get(lid)
@@ -842,7 +876,7 @@ class Library:
             return
         fs = h.torrent_file().layout()
         prios = plan_priorities(fs, pick_video(fs, lesson.episode), self._priorities(lid, h), lesson.wanted)
-        h.prioritize_files(prios)
+        set_priorities(h, lesson.save_path, fs, prios)
         self._prio_pending[lid] = prios
         self.request_resume(lid)
 
@@ -939,6 +973,8 @@ class Library:
                         e["warning"] = _words(a.message).split("warning: ", 1)[-1]
             elif isinstance(a, (lt.torrent_error_alert, lt.file_error_alert)):
                 lid = self._id_of(a.handle)
+                if lid and self._mend_parts(lid, a):
+                    continue
                 if lid:
                     self.errors[lid] = _words(a.message) or _error_text(a.error)
                     events.append(("error", lid, self.errors[lid]))
@@ -1144,7 +1180,7 @@ class Library:
             self.save_index()
         prios = self._priorities(lid, h)
         prios[index] = (7 if fs.file_path(index).lower().endswith(SUB_EXT) else 1) if wanted else 0
-        h.prioritize_files(prios)
+        set_priorities(h, lesson.save_path, fs, prios)
         self._prio_pending[lid] = prios
         self.request_resume(lid)
 
