@@ -92,6 +92,33 @@ def test_feed_paces_to_real_time_and_pauses_and_seeks(tmp_path):
         feed.join(5)
 
 
+def test_a_run_stopped_midway_lets_its_encoder_quit(tmp_path):
+    """A seek, other tracks or End live stop a run while mpv still has most of the video to write: it quits only
+    while somebody reads on (Feed drains the connection). Left unread, or closed, mpv never quit: every such run
+    stayed in memory with its threads, and a host that ran live rooms grew to 1.5 GB."""
+    import threading
+    clip = make_clip(tmp_path / "clip.mp4", secs=30)
+    got = []
+    feed = live.Feed(str(clip), lambda k, p: got.append(k)).start()
+    try:
+        for at in (8.0, 16.0):
+            end, n = time.monotonic() + 10, len(got)
+            while len(got) < n + 20 and time.monotonic() < end:
+                time.sleep(0.02)
+            assert len(got) >= n + 20
+            feed.seek(at)
+    finally:
+        feed.stop()
+        feed.join(5)
+    end = time.monotonic() + 8
+
+    def left():
+        return [t.name for t in threading.enumerate() if t.name.startswith(("live-run", "MPVEvent"))]
+    while left() and time.monotonic() < end:
+        time.sleep(0.1)
+    assert not left()
+
+
 def test_two_phones_get_the_same_encode(tmp_path):
     pytest.importorskip("aiortc")
     from aiortc import RTCPeerConnection

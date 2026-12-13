@@ -57,6 +57,7 @@ BEHIND_SLACK = 0.5
 HOLD_MAX = 3.0
 STATS = bool(os.environ.get("P2PSTREAM_LIVE_STATS"))   # dev: log the pictures sent every 5 s and the longest gap
 RUN_SETUP = 30.0       # seconds a new run may take to send its first packet (the head over the network, the probe)
+DRAIN_QUIET = 30.0     # seconds a stopped run may be silent before its connection is dropped (see _drain)
 
 
 def even(n: float) -> int:
@@ -357,10 +358,11 @@ class Feed:
                 except Exception:
                     pass
             if conn is not None:
-                try:
-                    conn.close()
-                except OSError:
-                    pass
+                # mpv quits only while somebody reads what it still writes: stopped mid-run (a seek, other tracks,
+                # End live) with the connection left open it waits in that write for ever, and with it closed it
+                # logs "Writing packet failed" and never quits either. Each such run's mpv stayed in memory with
+                # its threads. Reading on to the end lets it quit in ~0.03 s
+                threading.Thread(target=_drain, args=(conn,), daemon=True, name="live-run-drain").start()
             quit_once("live-run-quit")
 
     def _subs(self, base_media, base_out, everything: bool = False) -> None:
@@ -475,6 +477,21 @@ class Feed:
                 if due > 0.002:
                     return self._wait(t, base_media, base_out)
             return not self._stop
+
+
+def _drain(conn, quiet: float = DRAIN_QUIET) -> None:
+    """Reads a stopped run's connection to its end (mpv closes it as it quits), then closes it."""
+    try:
+        conn.settimeout(quiet)   # nothing for this long: mpv is gone or stuck some other way; let go
+        while conn.recv(1 << 16):
+            pass
+    except OSError:
+        pass
+    finally:
+        try:
+            conn.close()
+        except OSError:
+            pass
 
 
 def _quiet(fn) -> None:

@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.15] - 2026-12-14
+
+### Fixed
+- **The app's memory grew with every live room, to 1.5 GB and more.** Each time a room started its picture again
+  (the host jumped in the video, picked another sound track or subtitle, moved to the next episode, or ended the
+  room), the encoder of the part before never quit: it stayed in memory with a dozen threads, for as long as the app
+  ran. It quits now, in a few hundredths of a second.
+
 ## [1.33.14] - 2026-12-14
 
 ### Fixed
