@@ -4,12 +4,19 @@
 //            level cut at the same times) and hls.js plays it through Media Source Extensions with a loader that
 //            reads the playlists and segments from the tunnel. iPhones need iOS 17.1 (ManagedMediaSource).
 //   a track  music is never transcoded: the file is read whole through the tunnel and played from memory.
+//   a crossfade (a playlist, song into song): a song plays from memory, so the next one can be asked for and read
+//            while this one still plays (preload). At the fade a second <audio> (the tail) takes over this song's
+//            last seconds from the same memory and goes down, and the page's own element starts the next one and
+//            comes up: the page's element always holds the song that is coming, as the PC's player does
+//            (app/p2pstream/crossfade.py). Volumes only: sound through Web Audio stops when a phone's screen locks.
 // The PC keeps this browser's place in every video (`position` every 10 s, `stop` on the way out).
 import { tunnelled } from './core/p2p.js';
+import { gainIn, gainOut, SECONDS } from './core/fade.js';
 
 const HLS_SRC = '/_/vendor/hls.light.min.js';
 const TUNNEL_WAIT = 25000;        // going straight to the PC can take this long after the page opens
 const SAVE_EVERY = 10000;
+const FADE_TICK = 40;
 
 let hlsLib = null;
 
@@ -74,6 +81,15 @@ function tunnelLoader(getTunnel) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** Can a script set an element's volume here? (Not on iPhones and iPads: always 1.) Without it, no crossfade. */
+export const canFade = (() => {
+  try {
+    const a = document.createElement('audio');
+    a.volume = 0.5;
+    return a.volume === 0.5;
+  } catch { return false; }
+})();
+
 export class Player {
   /** media: the page's <video>; tell(): something to redraw changed. */
   constructor(deck, media, tell) {
@@ -92,8 +108,12 @@ export class Player {
     this.level = '';              // the level on screen now
     this.picks = { audio: 0, sub: 0 };
     this._saver = 0; this._tries = 0;
-    media.addEventListener('ended', () => { this._save(true); this.tell('ended'); });
-    media.addEventListener('pause', () => this._save());
+    this.pre = null;              // the next song, read ahead for a crossfade: {key, row, episode, info, blob} (blob '' = on its way)
+    this.crossing = false;        // a crossfade is taking over: the song's end is not the list's business now
+    this._fade = null;            // {tail, blob, t0, in0, timer}
+    media.addEventListener('ended', () => { if (this.crossing) return; this._save(true); this.tell('ended'); });
+    media.addEventListener('pause', () => { if (this._fade && this._fade.in0) this.endFade(); this._save(); });
+    media.addEventListener('playing', () => { if (this._fade && !this._fade.in0) this._fade.in0 = performance.now(); });
   }
 
   get playing() { return this.phase === 'ready' && !this.media.paused; }
@@ -105,7 +125,15 @@ export class Player {
   /** Plays `row` (its file `episode`, or the PC's pick). opts: {position: start there instead of where it was left}. */
   async start(row, episode = -1, opts = {}) {
     const gen = ++this.gen, live = () => gen === this.gen;
+    this.endFade();
+    const pre = this._takePre(row, episode);
     this._teardown();
+    if (pre) {                    // read ahead for a crossfade that didn't happen: it starts at once
+      this.row = row; this.episode = pre.episode; this.info = pre.info; this.levels = []; this.level = ''; this.pct = 1;
+      this.err = '';
+      this.blob = pre.blob; this.media.src = pre.blob;
+      return this._ready();
+    }
     this.row = row; this.episode = episode; this.info = null; this.levels = []; this.level = ''; this.pct = 0;
     this._set('opening', { note: 'reach', err: '' });
     const until = Date.now() + TUNNEL_WAIT;
@@ -204,6 +232,116 @@ export class Player {
     this._ready();
   }
 
+  // ---- crossfade ----
+  static key(row, episode) { return row.id + ':' + episode; }
+
+  /** The read-ahead song if it is this one and all here; any other is thrown away. */
+  _takePre(row, episode) {
+    const pre = this.pre;
+    this.pre = null;
+    if (!pre) return null;
+    if (row && pre.blob && pre.key === Player.key(row, episode)) return pre;
+    if (pre.blob) URL.revokeObjectURL(pre.blob);
+    return null;
+  }
+
+  dropPre() { this._takePre(null, -1); }
+
+  /**
+   * Reads the song that follows while this one plays from memory. The PC is asked for it as for any `play`; this
+   * song's place is still saved by its own id. true = it is here (player.pre).
+   */
+  async preload(row, episode) {
+    const key = Player.key(row, episode);
+    if (this.pre && this.pre.key === key) return !!this.pre.blob;
+    this.dropPre();
+    if (!this.deck.tunnel || !this.music || this.phase !== 'ready') return false;
+    const pre = this.pre = { key, row, episode, info: null, blob: '' };
+    const mine = () => this.pre === pre;
+    const r = await this.deck.cmd('play', { id: row.id, episode, quality: 'original', audio: 0, sub: 0 }, 30000);
+    if (!mine()) return false;
+    if (!r.ok || r.r.hls || !this.deck.tunnel) { this.pre = null; return false; }
+    let res;
+    try { res = await this.deck.tunnel.get(r.r.url, { first: true }); } catch { res = null; }
+    if (!mine()) return false;
+    if (!res || res.status < 200 || res.status >= 300) { this.pre = null; return false; }
+    pre.info = r.r;
+    pre.episode = Number.isInteger(r.r.episode) ? r.r.episode : episode;
+    pre.blob = URL.createObjectURL(new Blob([res.body], { type: r.r.mime || 'audio/mpeg' }));
+    return true;
+  }
+
+  /**
+   * Fades this song into the read-ahead one over `seconds`. false = nothing was changed (not read yet, or the
+   * browser would not start a second sound): this song plays to its end as ever.
+   */
+  async crossTo(row, episode, seconds = SECONDS) {
+    const pre = this.pre, m = this.media;
+    if (this.crossing || this._fade || !canFade || !pre || !pre.blob || pre.key !== Player.key(row, episode)) return false;
+    if (this.phase !== 'ready' || !this.music || !this.blob || m.paused) return false;
+    const gen = this.gen;
+    this.crossing = true;
+    const tail = new Audio();
+    tail.preload = 'auto';
+    const quit = () => { tail.pause(); tail.removeAttribute('src'); };
+    try {
+      await new Promise((ok, no) => {
+        tail.addEventListener('loadedmetadata', ok, { once: true });
+        tail.addEventListener('error', no, { once: true });
+        setTimeout(no, 1500);
+        tail.src = this.blob;
+      });
+      if (gen !== this.gen || this.pre !== pre || m.paused || m.ended) throw new Error('moved on');
+      tail.currentTime = m.currentTime;
+      await tail.play();                       // refused without a tap in some browsers: then no crossfade
+      if (gen !== this.gen || this.pre !== pre) throw new Error('moved on');
+    } catch {
+      quit();
+      this.crossing = false;
+      if (gen === this.gen && m.ended) { this._save(true); this.tell('ended'); }     // it ended while we tried
+      return false;
+    }
+    // the tail sounds: the page's element lets go of this song (its memory is the tail's now) and takes the next
+    this._save(true);
+    const old = this.blob;
+    this.blob = '';
+    this.pre = null;
+    this.gen++;
+    this._teardown();
+    this._fade = { tail, blob: old, seconds, t0: performance.now(), in0: 0, timer: 0 };
+    this._fade.timer = setInterval(() => this._fadeStep(), FADE_TICK);
+    tail.addEventListener('ended', () => { if (this._fade && this._fade.tail === tail) this._fade.out = true; });
+    m.volume = 0;
+    this.row = row; this.episode = pre.episode; this.info = pre.info; this.levels = []; this.level = ''; this.pct = 1;
+    this.err = '';
+    this.blob = pre.blob; m.src = pre.blob;
+    this.crossing = false;
+    this._ready();
+    return true;
+  }
+
+  _fadeStep() {
+    const f = this._fade;
+    if (!f) return;
+    const now = performance.now(), out = (now - f.t0) / 1000, came = f.in0 ? (now - f.in0) / 1000 : 0;
+    try { f.tail.volume = gainOut(out, f.seconds); this.media.volume = gainIn(came, f.seconds); } catch { /* */ }
+    if ((out >= f.seconds || f.out) && came >= f.seconds) this.endFade();
+    else if (out >= f.seconds && !f.out) { f.out = true; f.tail.pause(); }
+  }
+
+  /** The fade is over, or is called off: the tail goes quiet and this element is at full volume again. */
+  endFade() {
+    const f = this._fade;
+    this._fade = null;
+    try { this.media.volume = 1; } catch { /* */ }
+    if (!f) return;
+    clearInterval(f.timer);
+    f.tail.pause();
+    f.tail.removeAttribute('src');
+    try { f.tail.load(); } catch { /* */ }
+    URL.revokeObjectURL(f.blob);
+  }
+
   _ready() {
     this._tries = 0;
     this._set('ready', { note: '' });
@@ -261,6 +399,8 @@ export class Player {
     const args = row ? { id: row.id, ...(had ? { position: m.currentTime, duration: m.duration } : {}) } : null;
     if (had) this._save();
     this.gen++;
+    this.endFade();
+    this.dropPre();
     this._teardown();
     this.row = null; this.info = null; this.picks = { audio: 0, sub: 0 };
     this.phase = 'idle';

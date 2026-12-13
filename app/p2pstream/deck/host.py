@@ -35,6 +35,7 @@ from .session import Refused
 
 log = logging.getLogger("p2pstream.deck")
 
+KEEP_MAX = 15.0            # a crossfade: the song that ends may be read this long after the next one was asked for
 READY_WAIT = 25.0          # play waits this long for the head and tail pieces, then says not_ready (the phone retries)
 RATE_WINDOW = 5.0          # the "now" rate to a phone is averaged over this long: players read in bursts
 
@@ -87,6 +88,7 @@ class LibraryHost(DeckHost):
         self.gui = gui
         self._streams: dict[str, _PhoneStream] = {}
         self._lock = threading.Lock()
+        self._tails: dict[str, tuple[_PhoneStream, threading.Timer]] = {}      # crossfade: the stream before, for a moment
         self._art: dict[str, str] = {}      # "<lid>:<file index>" -> an album track's cover on disk (from `video`)
         self._src: dict[str, str] = {}      # "<lid>:<file index>" -> a downloaded album track (from `video`), for its bands
         self._bands = Bands()
@@ -205,7 +207,7 @@ class LibraryHost(DeckHost):
             pick.update({k: str(v.get(k) or "")[:40] for k in ("alang", "slang")})
             pick["style"] = v.get("style") if isinstance(v.get("style"), dict) else {}     # the phone's subtitle style
             return self._play(device, str(v["id"]), int(v.get("episode", -1)), session.local_ip,
-                              str(v.get("quality") or "original"), pick)
+                              str(v.get("quality") or "original"), pick, self._keep(v.get("keep")))
         if action == "stop":
             self._stop(device)
             return {}
@@ -319,7 +321,7 @@ class LibraryHost(DeckHost):
                                     "art": [k for k in (self._item_art(r) for r in firsts) if k]})
                     return out
                 page, nxt = _page(self.gui(get), int(v.get("from", 0)), PAGE_BYTES)
-                return {"lists": page, "next": nxt}
+                return {"lists": page, "next": nxt, "keep": KEEP_MAX}
             pid = str(v.get("id") or "")
             if action == "pl.get":
                 p = lists.get(device, pid)
@@ -396,8 +398,8 @@ class LibraryHost(DeckHost):
         return out
 
     def _play(self, device: str, lid: str, episode: int, ip: str, quality: str = "original",
-              pick: dict | None = None) -> dict:
-        self._stop(device)
+              pick: dict | None = None, keep: float = 0.0) -> dict:
+        handed = self._stop(device, keep, lid, tail=False)
 
         def start():
             lesson = self.lib.lessons.get(lid)
@@ -413,7 +415,7 @@ class LibraryHost(DeckHost):
             return lesson, st, repause
 
         lesson, st, repause = self.gui(start)
-        ps = _PhoneStream(lid, st, repause)
+        ps = _PhoneStream(lid, st, repause or handed)
         with self._lock:
             self._streams[device] = ps
         until = time.monotonic() + READY_WAIT
@@ -466,11 +468,50 @@ class LibraryHost(DeckHost):
             log.exception("deck: transcode")
             return None
 
-    def _stop(self, device: str) -> None:
+    @staticmethod
+    def _keep(v) -> float:
+        try:
+            return min(max(float(v or 0), 0.0), KEEP_MAX)
+        except (TypeError, ValueError):
+            return 0.0
+
+    def _stop(self, device: str, keep: float = 0.0, lid: str = "", tail: bool = True) -> bool:
+        """Ends what this device plays. keep > 0 (a crossfade, `play`'s `keep`): the file as it is (not HLS) can be
+        read for that many seconds more, while the next song starts. True: the stream kept was of the video `lid`
+        and had resumed it from a pause, so the stream that follows has to pause it again when it ends.
+        tail False (a `play`): a stream kept before lives out its seconds, unless another takes its place: a phone
+        whose faded `play` was not ready asks again, and that must not cut the song that is still fading."""
         with self._lock:
             ps = self._streams.pop(device, None)
+            fresh = keep > 0 and ps is not None and ps.hls is None and not ps.streamer.stopped
+            old = self._tails.pop(device, None) if tail or fresh else None
+        if old is not None:
+            old[1].cancel()
+            self._end(old[0])
         if ps is None:
-            return
+            return False
+        if not fresh:
+            self._end(ps)
+            return False
+        handed = ps.repause and ps.lid == lid
+        if handed:
+            ps.repause = False
+
+        def over():
+            with self._lock:
+                mine = self._tails.get(device)
+                if mine is None or mine[0] is not ps:
+                    return
+                del self._tails[device]
+            self._end(ps)
+        t = threading.Timer(keep, over)
+        t.daemon = True
+        with self._lock:
+            self._tails[device] = (ps, t)
+        t.start()
+        return handed
+
+    def _end(self, ps: _PhoneStream) -> None:
         if ps.hls is not None:
             ps.hls.stop()
         ps.streamer.stop()
@@ -593,5 +634,5 @@ class LibraryHost(DeckHost):
         self._stop(device)
 
     def stop_all(self) -> None:
-        for d in list(self._streams):
+        for d in list(self._streams) + list(self._tails):
             self._stop(d)

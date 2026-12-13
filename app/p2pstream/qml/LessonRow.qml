@@ -220,6 +220,17 @@ Item {
                         color: kid.here ? Theme.green : Theme.dim
                         font.features: { "tnum": 1 }
                     }
+                    AppButton {       // this episode or track alone into a playlist (the video's menu puts in all)
+                        objectName: "kidListButton"
+                        kind: "ghost"; compact: true
+                        implicitWidth: 26; implicitHeight: 26
+                        iconName: "playlistAdd"
+                        opacity: kidHover.hovered ? 1 : 0.55
+                        Accessible.name: qsTr("Add to playlist…")
+                        onClicked: ApplicationWindow.window.addToPlaylist(row.lesson.id, kid.ep.index,
+                                       (kid.ep.title || kid.ep.name || "")
+                                       + (row.lesson.music && kid.ep.artist ? " · " + kid.ep.artist : ""))
+                    }
                 }
             }
         }

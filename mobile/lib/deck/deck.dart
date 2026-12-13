@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/crossfade.dart';
 import '../core/link.dart';
 import '../core/pair_uri.dart';
 import '../core/session.dart';
@@ -76,6 +77,12 @@ class Deck extends ChangeNotifier {
   /// and what happens at its end ("off" | "all" | "one").
   bool queueShuffle = false;
   String queueRepeat = 'off';
+
+  /// Songs of a playlist fade into each other (pref plCrossfade, on unless switched off). [fadeOk]: this PC keeps
+  /// the song that ends readable while the next one starts (`pl.lists` says `keep`); an older PC closes it at once,
+  /// so nothing is faded there and the switch is hidden.
+  bool crossfade = true;
+  bool fadeOk = false;
 
   /// This phone's own playlists, kept on the PC (pl.* commands): id, name, count, art (cover keys of the first items).
   /// [playlistsOk] is false on a PC from before playlists (it answers unknown_action): the app then hides them.
@@ -197,6 +204,7 @@ class Deck extends ChangeNotifier {
     autoNext = await store.pref('next') != '0';
     queueShuffle = await store.pref('plShuffle') == '1';
     queueRepeat = switch (await store.pref('plRepeat')) { 'all' => 'all', 'one' => 'one', _ => 'off' };
+    crossfade = await store.pref('plCrossfade') != '0';
     quality = await store.pref('quality') ?? 'auto';
     alang = await store.pref('alang') ?? '';
     slang = await store.pref('slang') ?? '';
@@ -342,6 +350,7 @@ class Deck extends ChangeNotifier {
     loaded = false;
     playlists = const [];
     playlistsOk = true;
+    fadeOk = false;
     _listPolls = 0;
     rtt = null;
     error = '';
@@ -661,6 +670,7 @@ class Deck extends ChangeNotifier {
       return;
     }
     playlists = (r.r['lists'] as List? ?? []).cast<Map<String, dynamic>>();
+    fadeOk = ((r.r['keep'] as num?) ?? 0) >= kFadeKeep;
     playlistsOk = true;
     notifyListeners();
   }
@@ -686,6 +696,12 @@ class Deck extends ChangeNotifier {
     queueRepeat = v;
     notifyListeners();
     await store.setPref('plRepeat', v);
+  }
+
+  Future<void> setCrossfade(bool on) async {
+    crossfade = on;
+    notifyListeners();
+    await store.setPref('plCrossfade', on ? '1' : '0');
   }
 
   Map<String, dynamic>? video(String id) {

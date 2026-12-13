@@ -219,6 +219,11 @@ class QueueModes extends StatelessWidget {
       const SizedBox(width: 8),
       mode(rep == 'one' ? 'repeatOne' : 'repeat', rep == 'one' ? 'Repeat one' : rep == 'all' ? 'Repeat all' : 'Repeat', rep != 'off',
           () => deck.setQueueRepeat(rep == 'off' ? 'all' : rep == 'all' ? 'one' : 'off')),
+      // song into song, 5 s (player_screen.dart): only with a PC that keeps the ending song readable
+      if (deck.fadeOk) ...[
+        const SizedBox(width: 8),
+        mode('crossfade', 'Crossfade songs', deck.crossfade, () => deck.setCrossfade(!deck.crossfade)),
+      ],
     ]);
   }
 }

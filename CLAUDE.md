@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.17)
+## The app (`app/`, v1.33.18)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.17   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.18   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -391,6 +391,17 @@ python tools/version.py --set 1.33.17   # a new version: writes it for Windows, 
   position). The tail terminates itself from a thread at `end-file` (never from its own event thread).
   `test_a_songs_tail_fades_out_and_the_next_one_comes_up` records a tail with `ao=pcm`. Measured in the app: the next
   song is in 0.22 s after the fade begins.
+  **On the phone** (`mobile/lib/core/crossfade.dart`, pref `plCrossfade`, `Deck.fadeOk`): the same shape, a second
+  media_kit `Player` for the tail on the song's own URL (mpv's `volume` is cubic: the curve goes through a cube
+  root). `host._play` stopped a device's stream as the
+  next began, so `play` takes `keep` (seconds, ≤ `KEEP_MAX` 15): the stream before (the file itself, never HLS)
+  lives that long in `LibraryHost._tails`; a later plain `play` (a retry after `not_ready`) leaves it to its timer,
+  `stop` ends it. A stream kept hands its `repause` to the one that follows for the same video. `pl.lists` answers
+  `keep`: the phone fades only when it is there (an older PC would cut the song 5 s early).
+  **On the page** (`link/_/core/fade.js`, `player.js preload`, `prefs.plCrossfade`): music there is read whole into
+  a blob, so no `keep`: 25 s before the end the next song is asked for and read ahead, at 5 s left a second `Audio`
+  plays the old blob's tail down while the page's own element takes the new song up (a 40 ms timer, never Web
+  Audio). iOS Safari can't set a media element's volume: no crossfade and no toggle there.
 - **Titles** (`names.pretty_title`, status `title` / `videoTitle`): the UI shows the cleaned-up title, never the raw
   torrent name (`name` stays the record and the details dialog's second line). It cuts at the first format word
   (resolution, source, codec, audio, HDR), keeps the year (the last year-like word: "Blade Runner 2049 2017") and

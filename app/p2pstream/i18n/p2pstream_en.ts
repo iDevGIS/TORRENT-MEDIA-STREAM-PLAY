@@ -822,6 +822,11 @@
         <source>Queued</source>
         <translation>Queued</translation>
     </message>
+    <message>
+        <location filename="../qml/LessonRow.qml" line="229" />
+        <source>Add to playlist…</source>
+        <translation>Add to playlist…</translation>
+    </message>
 </context>
 <context>
     <name>LibraryPage</name>

@@ -16,6 +16,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
+import '../core/crossfade.dart';
 import '../core/queue.dart';
 import '../deck/deck.dart';
 import '../deck/hls_proxy.dart';
@@ -77,6 +78,16 @@ class _PlayerScreenState extends State<PlayerScreen> {
   int _aid = 0, _sid = 0; // asked of the PC for Auto / a size: a sound track, a subtitle to burn in (-1 = none)
   String _fileSub = ''; // the subtitle file shown over the picture ('f<k>'), '' none
   late PlayQueue? queue = widget.queue; // the playlist that plays; null once something else was picked by hand
+  // Crossfade (core/crossfade.dart): song into song in a playlist. This player always holds the song that is coming;
+  // the last seconds of the one that ends play in a player of their own (the tail), from the same address, which the
+  // PC keeps open a little longer (`play`'s `keep`).
+  String _url = ''; // what the player has open (the original file's address)
+  Player? _tail;
+  bool _tailReady = false, _tailGoing = false;
+  StreamSubscription<Duration>? _tailSub;
+  Timer? _tailTimer, _inTimer;
+  bool _fadeIn = false; // the next song starts silent and comes up
+  int _keep = 0; // the next `play` asks the PC to keep what played readable this long
 
   Deck get deck => widget.deck;
 
@@ -87,6 +98,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     fromStart = widget.fromStart;
     _subs.addAll([
       player.stream.position.listen((p) {
+        _fadeTick(p);
         if (p.inMilliseconds ~/ 250 != pos.inMilliseconds ~/ 250) setState(() => pos = p);
       }),
       player.stream.duration.listen((d) {
@@ -118,6 +130,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   /// The next or the previous episode (or track), from the notification, the lock screen or a headset.
   void _step(int by) {
     if (!mounted) return;
+    _fadeCancel(); // a step by hand is a plain one
     if (queue != null) return _queueStep(by);
     final i = eps.indexWhere((e) => e['index'] == episode);
     if (i < 0 || i + by < 0 || i + by >= eps.length) {
@@ -130,7 +143,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   /// A step through the playlist: the next or the previous item that can play (gone ones are stepped over). At its
   /// end nothing happens (Previous at the first item starts it again). [ended]: the file ended by itself, so Repeat
   /// one plays it again.
-  void _queueStep(int by, {bool ended = false}) {
+  void _queueStep(int by, {bool ended = false, bool fade = false}) {
     final q = queue;
     if (q == null || !mounted) return;
     if (ended && deck.queueRepeat == 'one') {
@@ -149,13 +162,14 @@ class _PlayerScreenState extends State<PlayerScreen> {
       }
       return;
     }
-    _switch(q.now.id, q.now.file, keep: true, restart: _same(q.now));
+    _switch(q.now.id, q.now.file, keep: true, restart: _same(q.now), fade: fade);
   }
 
   /// A row of the playing playlist was picked.
   void _queueJump(int index) {
     final q = queue;
     if (q == null || !q.jump(index)) return;
+    _fadeCancel();
     _switch(q.now.id, q.now.file, keep: true, restart: _same(q.now));
   }
 
@@ -163,6 +177,125 @@ class _PlayerScreenState extends State<PlayerScreen> {
   bool _same(QueueItem it) => it.id == id && (it.file < 0 || it.file == episode);
 
   bool _canStep(int by) => (queue?.peek(by, deck.queueRepeat) ?? -1) >= 0;
+
+  // -- crossfade ------------------------------------------------------------------------------------------------------
+  /// The song that plays may fade into the next: a playlist, a song after a song (not Repeat one, not the same item
+  /// again), the original file playing, and a PC that keeps the ending song readable.
+  bool get _canFade {
+    final q = queue;
+    if (q == null || !deck.crossfade || !deck.fadeOk || deck.queueRepeat == 'one') return false;
+    if (phase != 'playing' || !playing || hls != null || _url.isEmpty || _fadeIn) return false;
+    if (!q.now.music || !_same(q.now)) return false;
+    final to = q.peek(1, deck.queueRepeat);
+    return to >= 0 && to != q.pos && q.items[q.order[to]].music;
+  }
+
+  /// Called with every position of the player: opens the tail a few seconds before the fade, and begins the fade.
+  void _fadeTick(Duration p) {
+    if (_tailGoing) return;
+    final at = p.inMilliseconds / 1000, d = dur.inMilliseconds / 1000;
+    final stage = _canFade ? fadeStage(at, d) : FadeStage.none;
+    switch (stage) {
+      case FadeStage.prepare:
+        if (_tail == null) _tailOpen(fadeStart(d));
+      case FadeStage.go:
+        if (_tail != null && _tailReady) {
+          _fadeGo();
+        } else if (_tail == null) {
+          return; // nothing was opened in time: the song ends as it is
+        }
+      case FadeStage.none || FadeStage.late:
+        _tailDrop(); // paused, a seek away, or something else plays
+    }
+  }
+
+  /// The ending song's own player: the same file, paused where the fade begins. Sound only, and not the one the
+  /// system's media controls know.
+  Future<void> _tailOpen(double start) async {
+    final t = Player();
+    _tail = t;
+    _tailReady = false;
+    try {
+      final np = t.platform as NativePlayer;
+      await np.setProperty('vid', 'no');
+      await np.setProperty('sid', 'no');
+      await np.setProperty('start', start.toStringAsFixed(3));
+      final aid = player.state.track.audio.id;
+      if (aid != 'auto' && aid != 'no') await np.setProperty('aid', aid);
+      await t.setVolume(player.state.volume);
+      _tailSub = t.stream.duration.listen((d) {
+        if (d > Duration.zero && identical(_tail, t)) _tailReady = true;
+      });
+      await t.open(Media(_url), play: false);
+    } catch (_) {
+      if (identical(_tail, t)) _tailDrop();
+    }
+  }
+
+  void _tailDrop() {
+    final t = _tail;
+    if (t == null) return;
+    _tail = null;
+    _tailReady = _tailGoing = false;
+    _tailSub?.cancel();
+    _tailSub = null;
+    _tailTimer?.cancel();
+    _tailTimer = null;
+    unawaited(t.dispose());
+  }
+
+  /// The fade: the tail sounds on and goes down while the playlist steps on; the next song comes up in [_start].
+  void _fadeGo() {
+    final t = _tail;
+    if (t == null) return;
+    _tailGoing = true;
+    final full = player.state.volume;
+    final clock = Stopwatch()..start();
+    unawaited(t.play());
+    unawaited(player.setVolume(0)); // the same seconds would sound twice until the next song is open
+    _tailTimer = Timer.periodic(const Duration(milliseconds: 40), (_) {
+      final s = clock.elapsedMilliseconds / 1000;
+      if (s >= kFadeSeconds || !identical(_tail, t)) {
+        if (identical(_tail, t)) _tailDrop();
+        return;
+      }
+      unawaited(t.setVolume(mpvVolume(gainOut(s), full)));
+    });
+    _fadeIn = true;
+    _fadeFull = full;
+    _keep = kFadeKeep;
+    final was = queue?.pos;
+    _queueStep(1, ended: true, fade: true);
+    if (queue?.pos == was) _fadeCancel(); // nowhere to go after all
+  }
+
+  double _fadeFull = 100;
+
+  /// The next song is open: up from silence along the other quarter sine.
+  void _fadeUp() {
+    final clock = Stopwatch()..start();
+    _inTimer?.cancel();
+    _inTimer = Timer.periodic(const Duration(milliseconds: 40), (_) {
+      final s = clock.elapsedMilliseconds / 1000;
+      if (s >= kFadeSeconds) return _fadeDone();
+      unawaited(player.setVolume(mpvVolume(gainIn(s), _fadeFull)));
+    });
+  }
+
+  /// The player back at its own volume, whatever the fade was doing.
+  void _fadeDone() {
+    _inTimer?.cancel();
+    _inTimer = null;
+    if (_fadeIn) unawaited(player.setVolume(_fadeFull));
+    _fadeIn = false;
+    _keep = 0;
+  }
+
+  /// A step by hand, a pick, an error, the page closing: no fade is left half done.
+  void _fadeCancel() {
+    _tailDrop();
+    _fadeDone();
+  }
 
   /// Tell the system what plays (its notification and lock screen): an album track's title and artist, else the video.
   void _nowPlaying() {
@@ -201,9 +334,12 @@ class _PlayerScreenState extends State<PlayerScreen> {
     setState(() => phase = 'asking');
     unawaited(_loadEpisodes());
     final q = quality;
+    final keep = _keep;
+    _keep = 0; // once: asking again (not_ready) would close the song that fades out anyway
     final r = await deck.cmd('play', {
       'id': id,
       if (episode >= 0) 'episode': episode,
+      if (keep > 0) 'keep': keep,
       if (q != 'original') 'quality': q,
       if (_aid > 0) 'audio': _aid,
       if (_sid != 0) 'sub': _sid,
@@ -221,6 +357,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
         });
         return;
       }
+      _fadeDone();
       setState(() {
         phase = 'error';
         error = errorText(r.err ?? '');
@@ -253,7 +390,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final np = player.platform as NativePlayer;
     await np.setProperty('alang', deck.alang);
     await np.setProperty('slang', deck.slang);
+    _url = info != null && q != 'original' ? '' : url;
     await player.open(Media(url), play: true);
+    if (_fadeIn) _fadeUp();
     _nowPlaying();
     unawaited(_fileSubAfterOpen());
     if (deck.video(id)?['music'] == true) spectrum.load(deck.bandsUrl('$id:$episode'), onMissing: _loadEpisodes);
@@ -447,8 +586,15 @@ class _PlayerScreenState extends State<PlayerScreen> {
   /// Another episode or video in this same player.
   /// [keep]: a step of the playlist; without it the pick was made by hand and the playlist is over.
   /// [restart]: from its start, whatever this phone's watch position is.
-  Future<void> _switch(String newId, int newEpisode, {bool keep = false, bool restart = false}) async {
-    await _report();
+  /// [fade]: a crossfade's step ([_fadeGo]); any other switch ends a fade that was on its way.
+  Future<void> _switch(String newId, int newEpisode, {bool keep = false, bool restart = false, bool fade = false}) async {
+    if (!fade) _fadeCancel();
+    _url = '';
+    if (fade) {
+      unawaited(_report()); // the next song must not wait for it
+    } else {
+      await _report();
+    }
     await player.stop();
     spectrum.stop();
     final other = newId != id;
@@ -513,6 +659,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
     if (d > 0) deck.cmd('position', {'id': id, if (episode >= 0) 'episode': episode, 'position': p, 'duration': d});
     if (phase != 'idle') deck.cmd('stop', {'id': id}); // the PC closes the stream (and pauses the video again if it was)
     Playback.it?.detach(player);
+    _tailDrop();
+    _inTimer?.cancel();
     unawaited(_closeHls());
     spectrum.dispose();
     player.dispose();

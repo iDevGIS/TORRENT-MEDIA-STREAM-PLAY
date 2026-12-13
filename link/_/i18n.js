@@ -217,6 +217,7 @@ export const WORDS = {
     'Back to the playlists': 'กลับไปที่เพลย์ลิสต์',
     'Playlist name': 'ชื่อเพลย์ลิสต์',
     'Shuffle': 'สุ่ม',
+    'Crossfade songs': 'เฟดเพลงต่อกัน',
     'Rename': 'เปลี่ยนชื่อ',
     'Delete this playlist': 'ลบเพลย์ลิสต์นี้',
     'Tap again to delete': 'แตะอีกครั้งเพื่อลบ',

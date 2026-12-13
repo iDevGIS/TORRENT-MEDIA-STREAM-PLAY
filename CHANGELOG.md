@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.18] - 2026-12-14
+
+### Added
+- **Crossfade in TMSP Deck and on the Link web page**, as on the PC: in a playlist a song fades into the next one
+  over 5 seconds. **Crossfade songs**, by Shuffle and Repeat, turns it off. The phone app needs this version on the PC
+  (the PC keeps the song that ends readable for a few seconds after the next one is asked for); the page works
+  with any. Not in Safari on an iPhone, where a page can't set the volume; the TMSP Deck app on an iPhone has it.
+- **One track or one episode into a playlist from the library**: in the Tree view every track and episode row has
+  its own **Add to playlist** button. Before, that was only in the player's list, and the library could only put
+  in the whole album or series.
+
 ## [1.33.17] - 2026-12-14
 
 ### Added

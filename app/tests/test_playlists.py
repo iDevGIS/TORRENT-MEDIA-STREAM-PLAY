@@ -144,7 +144,7 @@ def test_a_phone_keeps_its_own_playlists_on_the_pc(tmp_path):
             ph.wait("state")
             return ph
         a, b = phone("phone-a"), phone("phone-b")
-        assert a.cmd("pl.lists")["r"] == {"lists": [], "next": -1}
+        assert a.cmd("pl.lists")["r"] == {"lists": [], "next": -1, "keep": 15.0}     # keep: a crossfade's reach
         pid = a.cmd("pl.new", name="Night drive")["r"]["id"]
         assert a.cmd("pl.new", name="  ")["err"] == "bad_args"
         r = a.cmd("pl.add", id=pid, items=[["album", -2], ["film", -2], ["show", 3]])["r"]

@@ -455,6 +455,23 @@ def test_a_viewer_plays_a_paused_video_and_it_is_paused_again_after(tmp_path):
         tr = host.traffic()                                                    # the Phones page's "now" numbers
         assert tr["phone-a"]["sent"] == 65536 and tr["phone-a"]["progress"] == 1.0
         assert ph.cmd("position", id=lesson.id, episode=r["r"]["episode"], position=42.0, duration=600.0)["ok"]
+        # a crossfade: the next song is asked for with `keep`, and what played can be read that long after
+        r2 = ph.cmd("play", id=lesson.id, keep=2)
+        assert r2["ok"], r2
+        old, url = url, r2["r"]["url"]
+        assert old != url
+        for u in (old, url):
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"Range": "bytes=0-9"}), timeout=60) as f:
+                assert f.read() == data[:10]
+
+        def gone():
+            try:
+                urllib.request.urlopen(old, timeout=3).close()
+            except OSError:
+                return True
+            return False
+        _until(gone, 15)
+        assert not lib.lessons[lesson.id].paused                              # the one that plays keeps it going
         assert ph.cmd("stop", id=lesson.id)["ok"]
         assert lib.lessons[lesson.id].paused                                  # and paused again
         with pytest.raises(OSError):

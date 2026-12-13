@@ -5,10 +5,11 @@
 import { flow, h, ico, look, morph, poster } from './art.js';
 import { Deck, KEY_TRIES, KEY_WAIT } from './core/deck.js';
 import { LiveSeat } from './core/live.js';
+import { stage as fadeStage } from './core/fade.js';
 import { playOrder, startPlace, stepPlayable } from './core/queue.js';
 import { cleanKey } from './core/tmsp.js';
 import { t, setLang } from './i18n.js';
-import { Player } from './player.js';
+import { canFade, Player } from './player.js';
 import { parseInvite, parseTarget, targetHash } from './share.js';
 import { Spectrum } from './spectrum.js';
 import { BUILD, VERSION } from './version.js';
@@ -557,6 +558,7 @@ function listsScreen() {
 
 const canPlay = (it) => !!it && !it.gone && (ui.videos || []).some((v) => v.id === it.id);
 const repeatWord = () => (prefs.plRepeat === 'one' ? t('Repeat one') : prefs.plRepeat === 'all' ? t('Repeat all') : t('Repeat'));
+const fadeOn = () => canFade && prefs.plCrossfade !== false;      // song into song, 5 s (player.js); on unless turned off
 function nextRepeat() { setPref('plRepeat', prefs.plRepeat === 'all' ? 'one' : prefs.plRepeat === 'one' ? 'off' : 'all'); }
 
 function playlistScreen() {
@@ -606,6 +608,7 @@ function playlistScreen() {
       h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Shuffle'), 'aria-pressed': String(!!prefs.plShuffle), onclick: () => { setPref('plShuffle', !prefs.plShuffle); draw(); } }, ico('shuffle', 16, { stroke: 2 }), h('span', t('Shuffle'))),
       h('button.pl-mode.tap', { type: 'button', 'aria-label': repeatWord(), 'aria-pressed': String(!!prefs.plRepeat && prefs.plRepeat !== 'off'), onclick: () => { nextRepeat(); draw(); } },
         ico(prefs.plRepeat === 'one' ? 'repeat1' : 'repeat', 16, { stroke: 2 }), h('span', repeatWord())),
+      canFade ? h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Crossfade songs'), 'aria-pressed': String(fadeOn()), onclick: () => { setPref('plCrossfade', !fadeOn()); draw(); } }, ico('crossfade', 16, { stroke: 2 }), h('span', t('Crossfade songs'))) : null,
       h('span.grow'),
       h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Rename'),
         onclick: () => { ui.plRename = true; ui.plDel = false; draw(true); setTimeout(() => { const i = root.querySelector('#pl-rename'); if (i) { i.focus(); i.select(); } }, 0); } }, ico('pen', 16, { stroke: 2 })),
@@ -733,19 +736,20 @@ function queueStep(by) {
   return true;
 }
 
-function queuePlay() {
+/** Plays the playlist's item at its place. shown: a crossfade has started it already, only the screen follows. */
+function queuePlay(shown) {
   const q = ui.queue, it = q.items[q.order[q.pos]];
   const row = (ui.videos || []).find((v) => v.id === it.id);
   if (!row) return;
   const file = row.episodes >= 2 ? it.file : -1;
   if (ui.view === 'player' && ui.open && ui.open.row.id === row.id) {      // the same video: another of its files, or this one again
     const list = ui.open.list || [];
-    player.start(row, file >= 0 ? file : list.length ? list[0].index : -1, { position: 0 });
+    if (!shown) player.start(row, file >= 0 ? file : list.length ? list[0].index : -1, { position: 0 });
     drawList(); drawAbout();
     return;
   }
-  if (ui.view === 'player') player.stop();
-  openPlayer(row, true, { id: row.id, track: file, t: 0 }, true);
+  if (ui.view === 'player' && !shown) player.stop();
+  openPlayer(row, true, { id: row.id, track: file, t: 0 }, true, shown);
 }
 
 /** In the player, under the title: which playlist plays and where it is, with Shuffle and Repeat. */
@@ -762,11 +766,40 @@ function queueLine() {
     h('span.grow', h('b.clip', q.name), h('small', t('{n} of {m}', { n: q.pos + 1, m: q.items.length }))),
     h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Shuffle'), 'aria-pressed': String(!!prefs.plShuffle), onclick: () => { setPref('plShuffle', !prefs.plShuffle); reorder(); } }, ico('shuffle', 16, { stroke: 2 })),
     h('button.pl-mode.tap', { type: 'button', 'aria-label': repeatWord(), 'aria-pressed': String(!!prefs.plRepeat && prefs.plRepeat !== 'off'), onclick: () => { nextRepeat(); drawStage(); } },
-      ico(prefs.plRepeat === 'one' ? 'repeat1' : 'repeat', 16, { stroke: 2 })));
+      ico(prefs.plRepeat === 'one' ? 'repeat1' : 'repeat', 16, { stroke: 2 })),
+    canFade ? h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Crossfade songs'), 'aria-pressed': String(fadeOn()), onclick: () => { setPref('plCrossfade', !fadeOn()); drawStage(); } }, ico('crossfade', 16, { stroke: 2 })) : null);
+}
+
+/**
+ * A crossfade, song into song (core/fade.js, player.js): some seconds before a song of the playlist ends the next
+ * one is read, and at the fade the player takes it over while the page follows (queuePlay(true): the screen only).
+ */
+let fadeFor = '';
+function fadeTick() {
+  const q = ui.queue;
+  if (!q || !fadeOn() || prefs.plRepeat === 'one' || ui.view !== 'player') return;
+  if (player.phase !== 'ready' || !player.music || !player.row || !player.row.music || media.paused || player.crossing) return;
+  const what = fadeStage(media.currentTime, media.duration);
+  if (!what) return;
+  const to = queueTo(1);
+  if (to < 0 || to === q.pos) return;
+  const it = q.items[q.order[to]], row = (ui.videos || []).find((v) => v.id === it.id);
+  if (!row || !row.music) return;
+  const file = row.episodes >= 2 ? it.file : -1;
+  if (what === 'prepare') {
+    const key = player.row.id + ':' + player.episode + '>' + row.id + ':' + file;
+    if (fadeFor !== key) { fadeFor = key; player.preload(row, file); }      // once for this pair
+    return;
+  }
+  player.crossTo(row, file).then((ok) => {
+    if (!ok || ui.queue !== q) return;
+    q.pos = to;
+    queuePlay(true);
+  });
 }
 
 // ---- the player ----
-async function openPlayer(row, autoplay, at, queued) {
+async function openPlayer(row, autoplay, at, queued, started) {
   const from = at && at.t >= 0 ? { position: at.t } : {};
   if (!queued) ui.queue = null;                 // a video picked by hand: the playlist is over
   ui.open = { row, list: null };
@@ -774,11 +807,12 @@ async function openPlayer(row, autoplay, at, queued) {
   if (!(history.state && history.state.v === 'player')) history.pushState({ v: 'player' }, '');
   draw(true);
   const many = row.episodes >= 2;
-  if (!many) { ui.open.list = []; if (autoplay) player.start(row, -1, from); return; }
+  if (!many) { ui.open.list = []; if (autoplay && !started) player.start(row, -1, from); return; }
   const a = await deck.paged('video', { id: row.id }, 'list');
   if (!ui.open || ui.open.row.id !== row.id) return;
   ui.open.list = a.ok ? a.r.list : [];
   drawList();
+  if (started) return;                           // a crossfade plays it already
   if (at && at.track >= 0 && ui.open.list.some((e) => e.index === at.track)) {      // a share link's track
     player.start(row, at.track, from);
     drawList();
@@ -1080,6 +1114,7 @@ function playerScreen() {
 }
 for (const ev of ['play', 'pause', 'playing', 'waiting', 'seeking', 'seeked', 'canplay', 'loadeddata', 'durationchange']) media.addEventListener(ev, () => { if (ui.view === 'player') drawStage(); });
 for (const ev of ['timeupdate', 'progress']) media.addEventListener(ev, drawTime);
+media.addEventListener('timeupdate', fadeTick);
 addEventListener('keydown', (e) => {
   if (ui.view !== 'player' || ui.sheet || e.target.closest('input, button, .scrub')) return;
   if (e.key === ' ' || e.key === 'k') { player.toggle(); e.preventDefault(); } else if (e.key === 'ArrowLeft') player.seek(media.currentTime - 10);

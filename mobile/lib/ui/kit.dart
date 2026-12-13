@@ -228,6 +228,7 @@ const Map<String, String> kIcons = {
   // playlists (the PC's Icons.js has the same paths): the mark, the two ways through a list, the handle a row is dragged by
   'playlist': 'M4 6h12M4 11h12M4 16h7M15.5 14.2v6.1l5-3.05z',
   'shuffle': 'M3 7h3.2c5.2 0 6.4 10 11.6 10H21M18 14l3 3-3 3M3 17h3.2c1.7 0 3-.9 4.1-2.4M21 7h-3.2c-1.7 0-3 .9-4.1 2.4M18 4l3 3-3 3',
+  'crossfade': 'M3 7c7 0 11 10 18 10M3 17c7 0 11-10 18-10',
   'repeat': 'M17 2.5 20.5 6 17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5',
   'repeatOne': 'M17 2.5 20.5 6 17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5M11 10.6l1.6-1.1v5.2',
   'grip': 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
