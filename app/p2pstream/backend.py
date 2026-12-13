@@ -383,6 +383,31 @@ class Backend(QObject):
         """{name: gains} as a list of [name, gains], in the panel's order."""
         return [[n, list(g)] for n, g in audio.EQ_PRESETS.items()]
 
+    def _get_sound_space(self):
+        return audio.space_id(str(self.settings.value("soundSpace", "") or ""))
+
+    def _set_sound_space(self, v):
+        self.settings.setValue("soundSpace", audio.space_id(v))
+        self.settingsChanged.emit()
+
+    # the room the sound plays in: "" (off) or an id of audio.SPACES; MpvVideo.soundSpace
+    soundSpace = Property(str, _get_sound_space, _set_sound_space, notify=settingsChanged)
+
+    def _get_space_amount(self):
+        return audio.space_amount(self.settings.value("soundSpaceAmount", audio.SPACE_AMOUNT))
+
+    def _set_space_amount(self, v):
+        self.settings.setValue("soundSpaceAmount", audio.space_amount(v))
+        self.settingsChanged.emit()
+
+    # how much of the space, 0-100
+    soundSpaceAmount = Property(int, _get_space_amount, _set_space_amount, notify=settingsChanged)
+
+    @Slot(result="QStringList")
+    def soundSpaces(self):
+        """The spaces' ids, in the panel's order (small to big)."""
+        return list(audio.SPACES)
+
     def _get_pic_adjust(self):
         raw = str(self.settings.value("pictureAdjust", "") or "")
         vals = []

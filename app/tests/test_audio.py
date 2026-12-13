@@ -303,3 +303,67 @@ def test_mpv_equalizer_moves_a_band_while_it_plays(tmp_path):
         assert abs(rms() - base) < 1.0
     finally:
         p.terminate()
+
+
+def test_sound_spaces_and_their_filter():
+    """The Effects panel's sound space (audio.space_*): a known id or off, an amount of 0-100, the same filter
+    every time, and two commands that move the amount while it plays."""
+    assert audio.space_id("hall") == "hall" and audio.space_id("moon") == "" and audio.space_id(None) == ""
+    assert audio.space_amount("70") == 70 and audio.space_amount(400) == 100 and audio.space_amount("x") == 50
+    assert audio.space_filter("") == "" and audio.space_filter("moon") == ""
+    f = audio.space_filter("hall", 50)
+    assert f == audio.space_filter("hall", 50) and f != audio.space_filter("cave", 50)
+    assert f.startswith("@space:lavfi=[volume=") and f.count("aecho=") == 3 and f.endswith("alimiter=limit=0.97:level=0]")
+    # the names space_commands talks to: the 1st filter of the graph, and the 9th (the echo copy's level)
+    graph = f[len("@space:lavfi=["):-1].replace(";", ",").split(",")
+    names = ["".join(part.split("]")[-1] for part in g.split("[")).split("=")[0] for g in graph]   # labels off
+    assert names[0] == "volume" and names[8] == "volume"
+    assert audio.space_commands("hall", 50, 50) == [] and audio.space_commands("", 0, 100) == []
+    assert audio.space_commands("hall", 50, 0) == [
+        ("af-command", "space", "volume", "0dB", "Parsed_volume_0"),
+        ("af-command", "space", "volume", "0", "Parsed_volume_8")]
+
+
+def test_mpv_plays_a_burst_in_a_room_and_in_a_cave(tmp_path):
+    """A 0.2 s burst through space_filter, written out by mpv: nothing after it when off, a short tail in a room,
+    a long one in a cave, and a burst at full level never clips with its own echo on top."""
+    from p2pstream.platform import prepare_libmpv
+    prepare_libmpv()
+    import mpv
+    import numpy as np
+
+    rate = 48000
+    src = tmp_path / "burst.wav"
+    with wave.open(str(src), "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(rate)
+        w.writeframes(b"".join(
+            struct.pack("<hh", *([int(32000 * math.sin(2 * math.pi * 880 * i / rate))
+                                  if rate // 2 <= i < rate * 7 // 10 else 0] * 2)) for i in range(rate * 6)))
+    locale.setlocale(locale.LC_NUMERIC, "C")
+
+    def tail(name):
+        out = tmp_path / f"{name or 'off'}.wav"
+        errors = []
+        p = mpv.MPV(vo="null", o=str(out), of="wav", oac="pcm_s16le", loglevel="error",
+                    log_handler=lambda lvl, comp, msg: errors.append(msg))
+        try:
+            if name:
+                p["af"] = audio.space_filter(name, 100)
+            p.play(str(src))
+            p.wait_for_playback()
+        finally:
+            p.terminate()
+        assert not errors, errors
+        with wave.open(str(out)) as w:
+            a = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, w.getnchannels())[:, 0].astype(float)
+        assert np.abs(a).max() <= 32767 * 0.98          # the limiter's 0.97: the echo never makes it clip
+        win = rate // 50
+        env = np.array([np.sqrt(np.mean(a[i:i + win] ** 2)) for i in range(0, len(a) - win, win)])
+        after = env[int(0.7 * 50) + 1:]
+        heard = np.nonzero(after > env.max() / 100)[0]   # still within 40 dB of the burst
+        return (heard[-1] + 1) / 50 if len(heard) else 0.0
+
+    off, room, cave = tail(""), tail("room"), tail("cave")
+    assert off == 0.0
+    assert 0.05 < room < 0.6, room
+    assert 1.5 < cave < 5.0, cave

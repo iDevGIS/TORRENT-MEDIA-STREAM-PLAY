@@ -599,6 +599,8 @@ Item {
             fitMode: backend.pictureSize
             leveling: backend.autoVolume
             equalizer: backend.eqOn ? backend.eqGains : []
+            soundSpace: backend.soundSpace
+            spaceAmount: backend.soundSpaceAmount
             imageAdjust: backend.pictureAdjust
             subStyle: backend.subStyle
             subRaise: liveOverlay.visible ? liveOverlay.footRaise : 0     // clear of the host's line in a live room
@@ -1815,6 +1817,11 @@ Item {
         StyledMenuItem {
             iconName: "audio"; text: qsTr("Equalizer…")
             hint: backend.eqOn ? effectsPanel.presetName(backend.eqPreset) : qsTr("Off")
+            onTriggered: player.openEffects("sound")
+        }
+        StyledMenuItem {
+            iconName: "vizWave"; text: qsTr("Sound space…")
+            hint: backend.soundSpace ? effectsPanel.spaceName(backend.soundSpace) : qsTr("Off")
             onTriggered: player.openEffects("sound")
         }
         StyledMenuItem {

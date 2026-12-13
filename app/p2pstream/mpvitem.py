@@ -188,6 +188,7 @@ class MpvVideo(QQuickFramebufferObject):
     bandsChanged = Signal()
     levelingChanged = Signal()
     equalizerChanged = Signal()
+    soundSpaceChanged = Signal()
     imageAdjustChanged = Signal()
     subStyleChanged = Signal()
     subRaiseChanged = Signal()
@@ -236,6 +237,8 @@ class MpvVideo(QQuickFramebufferObject):
         self._music = False           # no picture, or only a cover image: an audio file
         self._leveling = "off"      # Auto volume: off | even | night (audio.py)
         self._eq: list[float] | None = None     # the equalizer's ten gains (dB), None = off (audio.eq_filter)
+        self._space = ""                        # the sound space (audio.SPACES), "" = off
+        self._space_amount = audio.SPACE_AMOUNT # how much of it, 0-100
         self._picture = [0, 0, 0, 0, 0]          # brightness, contrast, saturation, gamma, hue: -100..100
         self._sub_style = subtitles.clean({})    # how subtitles look (subtitles.py, SubtitleStylePanel)
         self._sub_raise = 0.0                    # % of the height: out of the way of something over the picture
@@ -673,6 +676,7 @@ class MpvVideo(QQuickFramebufferObject):
         if self._player is None or self._dead:
             return
         chain = [audio.eq_filter(self._eq) if self._eq is not None else "",      # first: the rest hears what you hear
+                 audio.space_filter(self._space, self._space_amount),
                  audio.AF_METER if self._meter_ok else "",
                  audio.bands_filter(*self._ch_layout) if self._spectrum_on else "",
                  audio.leveling_filter(self._leveling, self._audio_info.get("speakers") or [])]
@@ -736,6 +740,41 @@ class MpvVideo(QQuickFramebufferObject):
 
     # [] = off, else ten gains in dB for audio.EQ_BANDS (31 Hz ... 16 kHz)
     equalizer = Property("QVariantList", _get_equalizer, _set_equalizer, notify=equalizerChanged)
+
+    def _get_sound_space(self):
+        return self._space
+
+    def _set_sound_space(self, name):
+        name = audio.space_id(name)
+        if name != self._space:
+            self._space = name
+            self._apply_af()
+            self.soundSpaceChanged.emit()
+
+    # the room the sound plays in: "" (off) or an id of audio.SPACES (studio, room, club, hall, church, stadium, cave)
+    soundSpace = Property(str, _get_sound_space, _set_sound_space, notify=soundSpaceChanged)
+
+    def _get_space_amount(self):
+        return self._space_amount
+
+    def _set_space_amount(self, v):
+        """0-100. While a space plays, af-command moves it (a rebuilt chain is a gap in the sound per slider step)."""
+        new, old = audio.space_amount(v), self._space_amount
+        if new == old:
+            return
+        self._space_amount = new
+        self.soundSpaceChanged.emit()
+        if self._space and self._player is not None and not self._dead and "@space:" in (self._af or ""):
+            try:
+                for cmd in audio.space_commands(self._space, old, new):
+                    self._player.command(*cmd)
+                self._af = self._af.replace(audio.space_filter(self._space, old), audio.space_filter(self._space, new))
+                return
+            except Exception as e:
+                log.debug("sound space af-command: %s", e)
+        self._apply_af()
+
+    spaceAmount = Property(int, _get_space_amount, _set_space_amount, notify=soundSpaceChanged)
 
     PICTURE_PROPS = ("brightness", "contrast", "saturation", "gamma", "hue")
 

@@ -8,6 +8,9 @@ Only names are shown for the audio systems (Dolby, DTS...): their logos are trad
 """
 from __future__ import annotations
 
+import math
+import random
+
 # mpv audio filter: per-channel RMS and peak of every decoded frame. Passes the audio through unchanged.
 AF_METER = ("@meter:lavfi=[astats=metadata=1:reset=1"
             ":measure_perchannel=RMS_level+Peak_level:measure_overall=RMS_level+Peak_level]")
@@ -273,6 +276,87 @@ def eq_commands(old, new) -> list[tuple[str, ...]]:
         if a != b:
             cmds.append(("af-command", "eq", "g", f"{b:g}", f"Parsed_equalizer_{i + 1}"))
     return cmds
+
+# -- sound space: the sound as in a room, a hall, a stadium, a cave (the Effects panel) ---------------------------------
+# ffmpeg has no reverb filter and afir would need recorded rooms. A room is made of what it has: the sound is split,
+# and one copy goes through three `aecho` filters one after another. Each adds a handful of echoes; in a row their
+# echoes multiply (5 x 6 x 6 taps and their sums: a couple of hundred reflections, too dense to hear apart), dying
+# away over the room's tail. That copy is delayed (the nearest wall), loses its low rumble and its highs (walls and
+# air soak those up; a cave soaks up more), and is mixed back under the untouched sound. A limiter ends it, since
+# a loud song plus its own echo could clip.
+#   id: (first wall ms, tail s (to -60 dB), wet level at full amount, highs kept up to Hz, lows cut under Hz,
+#        echoes you can tell apart: ((ms, level), ...))
+SPACES = {
+    "studio":  (4,  0.25, 0.45, 11000, 220, ()),
+    "room":    (9,  0.45, 0.60, 7500, 160, ()),
+    "club":    (16, 0.85, 0.70, 5200, 110, ()),
+    "hall":    (30, 1.9,  0.80, 6500, 130, ()),
+    "church":  (48, 3.4,  0.90, 4600, 110, ()),
+    "stadium": (75, 2.8,  0.85, 3800, 190, ((210, 0.55), (430, 0.3))),
+    "cave":    (55, 4.2,  1.00, 2700, 70,  ((270, 0.5),)),
+}
+SPACE_AMOUNT = 50          # percent, the Effects panel's Amount as it starts
+_SPACE_STAGES = ((5, 0.012, 0.05), (6, 0.05, 0.19), (6, 0.16, 0.55))   # taps, from, to (parts of the tail)
+
+
+def space_id(name) -> str:
+    """A space's id, or "" (off) for anything else."""
+    return name if name in SPACES else ""
+
+
+def space_amount(v) -> int:
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return SPACE_AMOUNT
+    return int(round(max(0.0, min(100.0, v)))) if v == v else SPACE_AMOUNT
+
+
+def _space_levels(name: str, amount) -> tuple[float, float]:
+    """(dB off the whole sound first, the echo copy's level): more echo, a little less of everything."""
+    wet = SPACES[name][2] * space_amount(amount) / 100.0
+    return round(-20 * math.log10(1 + 0.45 * wet), 2) + 0.0, round(wet, 3)     # + 0.0: never "-0"
+
+
+def _space_echoes(name: str) -> list[str]:
+    """The three aecho filters of a space. The same every time: the taps come from the space's name."""
+    first, tail, _wet, _high, _low, apart = SPACES[name]
+    rnd = random.Random("space:" + name)
+    out = []
+    for i, (n, a, b) in enumerate(_SPACE_STAGES):
+        # spread over the stage's range on a log scale, each nudged so no two stages share a rhythm
+        taps = [tail * 1000 * a * (b / a) ** ((k + rnd.uniform(0.15, 0.85)) / n) for k in range(n)]
+        gains = [10 ** (-3 * t / 1000 / tail) * rnd.uniform(0.7, 1.0) for t in taps]
+        if i == len(_SPACE_STAGES) - 1:
+            for ms, level in apart:
+                taps.append(float(ms))
+                gains.append(level)
+        norm = math.sqrt(1 + sum(g * g for g in gains))     # as loud after the stage as before it
+        out.append("aecho=1:%.3f:%s:%s" % (1 / norm, "|".join(f"{t:.1f}" for t in taps),
+                                           "|".join(f"{g:.3f}" for g in gains)))
+    return out
+
+
+def space_filter(name: str, amount=SPACE_AMOUNT) -> str:
+    """The mpv af entry for a sound space, or "" for off. Inside, the filters are named Parsed_volume_0 (the whole
+    sound) and Parsed_volume_8 (the echo copy): space_commands moves those two while it plays."""
+    if name not in SPACES:
+        return ""
+    first, _tail, _wet, high, low, _apart = SPACES[name]
+    pre, wet = _space_levels(name, amount)
+    return (f"@space:lavfi=[volume={pre:g}dB,asplit[d][w];[w]adelay={first}:all=1,{','.join(_space_echoes(name))},"
+            f"highpass=f={low},lowpass=f={high},volume={wet:g}[r];[d][r]amix=inputs=2:normalize=0,"
+            f"alimiter=limit=0.97:level=0]")
+
+
+def space_commands(name: str, old, new) -> list[tuple[str, ...]]:
+    """mpv commands that move a playing space_filter(name, old) to another amount, with no gap in the sound."""
+    if name not in SPACES or space_amount(old) == space_amount(new):
+        return []
+    pre, wet = _space_levels(name, new)
+    return [("af-command", "space", "volume", f"{pre:g}dB", "Parsed_volume_0"),
+            ("af-command", "space", "volume", f"{wet:g}", "Parsed_volume_8")]
+
 
 # -- sound output: which device (sound card, HDMI screen, USB DAC…) the player plays through --------------------------
 def output_devices(device_list) -> list[dict]:

@@ -3,7 +3,8 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Effects (the player's right panel), one page at a time and no tabs, so each opens from its own menu:
-// tab "sound" (Audio menu, Ctrl+E) = a ten-band equalizer with presets; tab "picture" (Picture quality menu)
+// tab "sound" (Audio menu, Ctrl+E) = a ten-band equalizer with presets, and under it the sound space (the sound as
+// in a room, a hall, a stadium, a cave: backend soundSpace / soundSpaceAmount, audio.space_filter); tab "picture" (Picture quality menu)
 // = brightness, contrast, saturation, gamma and hue. Both are kept for every video until reset (backend eqOn / eqGains /
 // pictureAdjust); MpvVideo applies them (equalizer: audio.eq_filter, moved live with af-command; imageAdjust:
 // mpv's video equalizer properties). Behind the equalizer, faintly, the sound's spectrum as you hear it (MpvVideo.bands,
@@ -39,6 +40,19 @@ Item {
         }
         return qsTr("Custom")
     }
+    function spaceName(id) {
+        switch (id) {
+        case "studio": return qsTr("Studio")
+        case "room": return qsTr("Room")
+        case "club": return qsTr("Club")
+        case "hall": return qsTr("Concert hall")
+        case "church": return qsTr("Church")
+        case "stadium": return qsTr("Stadium")
+        case "cave": return qsTr("Cave")
+        }
+        return qsTr("Off")
+    }
+    readonly property var spaces: [""].concat(backend.soundSpaces())
     function db(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(Math.abs(v) % 1 ? 1 : 0) + " dB" }
     function setGain(i, v) {
         const g = fx.gains.slice()
@@ -280,28 +294,11 @@ Item {
                     spacing: 8
                     Repeater {
                         model: fx.presets
-                        AbstractButton {
-                            id: chip
+                        Chip {
                             required property var modelData
-                            readonly property bool on: backend.eqOn && backend.eqPreset === modelData[0]
-                            implicitWidth: chipText.implicitWidth + 26; implicitHeight: 32
-                            hoverEnabled: true
-                            Accessible.name: chipText.text
-                            Accessible.role: Accessible.RadioButton
-                            Accessible.checked: on
+                            label: fx.presetName(modelData[0])
+                            on: backend.eqOn && backend.eqPreset === modelData[0]
                             onClicked: { backend.setEqPreset(modelData[0]); backend.eqOn = true }
-                            background: Rectangle {
-                                radius: 16
-                                color: chip.on ? Theme.accentSoft : chip.hovered ? Theme.hover : "transparent"
-                                border.width: 1; border.color: chip.on ? Qt.alpha(Theme.accent, 0.6) : Theme.line
-                            }
-                            contentItem: Text {
-                                id: chipText
-                                text: fx.presetName(chip.modelData[0])
-                                horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                                font.family: Theme.font; font.pixelSize: 12; font.weight: chip.on ? Font.DemiBold : Font.Normal
-                                color: chip.on ? Theme.accent : Theme.text
-                            }
                         }
                     }
                 }
@@ -312,6 +309,83 @@ Item {
                     font.family: Theme.font; font.pixelSize: 11; color: Theme.faint; lineHeight: 1.25
                     text: (fx.casting ? qsTr("While you cast, the TV plays the sound as it was made.") + " " : "")
                           + qsTr("Drag a band, or double-click it to set it back to 0. The whole sound is turned down by the biggest boost, so it never clips. Kept for every video.")
+                }
+
+                // ---- the sound space: the same sound, as in a place
+                Rectangle { Layout.fillWidth: true; Layout.leftMargin: 18; Layout.rightMargin: 18; Layout.topMargin: 4; implicitHeight: 1; color: Theme.line }
+                RowLayout {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18; Layout.rightMargin: 18
+                    spacing: 8
+                    Icon { name: "vizWave"; size: 16; color: backend.soundSpace ? Theme.accent : Theme.dim }
+                    Text {
+                        Layout.fillWidth: true
+                        text: qsTr("Sound space")
+                        font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                    }
+                    Text {
+                        text: backend.soundSpace ? fx.spaceName(backend.soundSpace) + "  ·  " + backend.soundSpaceAmount + "%" : qsTr("Off")
+                        font.family: Theme.font; font.pixelSize: 12; color: backend.soundSpace ? Theme.accent : Theme.dim
+                    }
+                }
+                Flow {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18; Layout.rightMargin: 18
+                    spacing: 8
+                    Repeater {
+                        model: fx.spaces
+                        Chip {
+                            required property string modelData
+                            label: fx.spaceName(modelData)
+                            on: backend.soundSpace === modelData
+                            onClicked: backend.soundSpace = modelData
+                        }
+                    }
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18; Layout.rightMargin: 18
+                    spacing: 10
+                    opacity: backend.soundSpace ? 1 : 0.45
+                    Text {
+                        text: qsTr("Amount")
+                        font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.dim
+                    }
+                    Slider {
+                        id: amount
+                        Layout.fillWidth: true
+                        from: 0; to: 100; stepSize: 1
+                        value: backend.soundSpaceAmount
+                        enabled: backend.soundSpace !== "" && !fx.casting
+                        onMoved: backend.soundSpaceAmount = Math.round(value)
+                        Accessible.name: qsTr("Amount")
+                        background: Rectangle {
+                            x: amount.leftPadding; y: amount.topPadding + amount.availableHeight / 2 - height / 2
+                            width: amount.availableWidth; height: 4; radius: 2
+                            color: Theme.track
+                            Rectangle { width: amount.visualPosition * parent.width; height: parent.height; radius: 2; color: Theme.accent }
+                        }
+                        handle: Rectangle {
+                            x: amount.leftPadding + amount.visualPosition * (amount.availableWidth - width)
+                            y: amount.topPadding + amount.availableHeight / 2 - height / 2
+                            width: 16; height: 16; radius: 8; color: "white"
+                            border.color: Theme.accent; border.width: 3
+                        }
+                        TapHandler { onDoubleTapped: backend.soundSpaceAmount = 50 }
+                    }
+                    Text {
+                        Layout.preferredWidth: 38
+                        horizontalAlignment: Text.AlignRight
+                        text: backend.soundSpaceAmount + "%"
+                        font.family: Theme.mono; font.pixelSize: 12; color: backend.soundSpace ? Theme.accent : Theme.dim
+                    }
+                }
+                Text {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18; Layout.rightMargin: 18
+                    wrapMode: Text.Wrap
+                    font.family: Theme.font; font.pixelSize: 11; color: Theme.faint; lineHeight: 1.25
+                    text: qsTr("Plays the sound as it would ring in that place: its walls answer, sooner in a small one, longer in a big one. Only on this PC: phones, browsers and a TV you cast to hear the sound as it was made. Kept for every video.")
                 }
             }
         }
@@ -407,6 +481,30 @@ Item {
                           + qsTr("Double-click a slider to set it back to 0. Kept for every video, so the picture looks the same next time.")
                 }
             }
+        }
+    }
+
+    // one choice of several, as a pill (the equalizer's presets, the sound spaces)
+    component Chip: AbstractButton {
+        id: chip
+        property string label: ""
+        property bool on: false
+        implicitWidth: chipText.implicitWidth + 26; implicitHeight: 32
+        hoverEnabled: true
+        Accessible.name: label
+        Accessible.role: Accessible.RadioButton
+        Accessible.checked: on
+        background: Rectangle {
+            radius: 16
+            color: chip.on ? Theme.accentSoft : chip.hovered ? Theme.hover : "transparent"
+            border.width: 1; border.color: chip.on ? Qt.alpha(Theme.accent, 0.6) : Theme.line
+        }
+        contentItem: Text {
+            id: chipText
+            text: chip.label
+            horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
+            font.family: Theme.font; font.pixelSize: 12; font.weight: chip.on ? Font.DemiBold : Font.Normal
+            color: chip.on ? Theme.accent : Theme.text
         }
     }
 

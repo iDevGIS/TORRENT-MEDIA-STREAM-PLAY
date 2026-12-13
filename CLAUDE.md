@@ -19,7 +19,7 @@ it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 149 passed
+python -m pytest -q              # must print 151 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
@@ -343,6 +343,15 @@ python tools/version.py --set 1.33.15   # a new version: writes it for Windows, 
   `Parsed_volume_0`) and rewrites `_af` to match. Picture = mpv's `brightness/contrast/saturation/gamma/hue`.
   Behind the bands, faintly, the live spectrum (`MpvVideo.bands`; `spectrumOn` is also on while the sound page shows,
   which rebuilds `af` once as it opens), placed on the bands' log scale (column i = 31.25 Hz x 2^i).
+  **Sound space** (settings `soundSpace` = "" | studio | room | club | hall | church | stadium | cave and `soundSpaceAmount` 0-100;
+  `audio.space_filter`, `MpvVideo.soundSpace` / `spaceAmount`, under the presets): the second `af`, after the equalizer.
+  ffmpeg has no reverb filter: the sound is split and one copy goes through `adelay` (the first wall), **three `aecho` in a
+  row** (5, 6 and 6 taps: in a row they multiply into a couple of hundred reflections; one aecho alone is a few echoes you
+  can count), `highpass` / `lowpass` (walls soak up the highs) and a `volume`, then `amix` under the untouched sound and an
+  `alimiter`. The taps come from `random.Random("space:<id>")`, the same every run. Amount moves `Parsed_volume_0` (the
+  whole sound, a little down) and `Parsed_volume_8` (the echo copy) by `af-command` (`space_commands`): a filter added or
+  moved in that graph changes those numbers, and `test_sound_spaces_and_their_filter` says so. Tuned by numbers (tail
+  lengths), not yet by ear with เฮีย. PC only: the live room's and HLS's encoders don't run it.
   QML: a property named `picture` makes `pictureChanged`, and `top`/`bottom`/`toggled` are taken by Item/AbstractButton.
 - **Titles** (`names.pretty_title`, status `title` / `videoTitle`): the UI shows the cleaned-up title, never the raw
   torrent name (`name` stays the record and the details dialog's second line). It cuts at the first format word

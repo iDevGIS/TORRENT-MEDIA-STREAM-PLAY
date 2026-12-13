@@ -66,6 +66,8 @@ a source, so the more people watch a video, the faster it reaches the next perso
     with twelve presets (Bass boost, Treble boost, Vocal, Speech, Rock, Jazz, Classical…). Drag a band and you hear it
     at once, with no gap in the sound; the whole sound is turned down by the biggest boost, so it never clips. The live
     spectrum of what is playing shows faintly behind the bands, so you can see what you are boosting
+    - **sound space**: under the presets, the sound as it would ring in a place: Studio, Room, Club, Concert hall,
+      Church, Stadium or Cave, with an Amount slider. For videos and music, stereo and surround; heard on this PC only
   - **picture effects** (Picture quality ▸ Adjust picture…): brightness, contrast, saturation, gamma and hue, each
     with its own reset, shown on the video as you drag. Both effects are kept for every video
   - **picture in picture** (<kbd>Ctrl</kbd>+<kbd>P</kbd>): a small always-on-top window in the corner
