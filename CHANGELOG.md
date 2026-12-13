@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.11] - 2026-12-13
+
+### Fixed
+- Away from home, a phone's library showed drawn posters in place of some covers, and a video opened right after
+  the app connected could be refused. The phone asks for every cover at once and the PC answered only eight
+  requests at a time, refusing the rest (429). Now the rest wait their turn, and a video's requests go ahead of
+  covers. The fix is on the PC, so phones already installed get it too.
+
 ## [1.33.10] - 2026-12-13
 
 ### Changed

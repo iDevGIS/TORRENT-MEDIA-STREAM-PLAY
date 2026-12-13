@@ -32,6 +32,7 @@ MAX_PEERS = 4              # the relay's own cap of phones per PC
 CHUNK = 60_000             # bytes per binary message (SCTP's 64 KB limit, as PC-WRAP's file chunks)
 HIGH_WATER = 1 << 20       # stop reading the PC's server while this much waits to go out
 MAX_OPEN = 8               # requests at once through one tunnel (the player and its proxy ask a few)
+MAX_WAIT = 96              # more wait their turn (a library's covers, asked for all at once); past that, 429
 
 LOOPBACK = "http://127.0.0.1:"
 P2P_ORIGIN = "http://pc.p2p:"
@@ -149,6 +150,7 @@ class Tunnel:
         self.loop = asyncio.get_running_loop()
         self.open: dict[int, threading.Event] = {}      # request id -> cancelled
         self.conns: dict[int, http.client.HTTPConnection] = {}
+        self.waiting: dict[int, tuple] = {}             # request id -> (port, path, range), in the order asked
 
     def on_message(self, m) -> None:
         if not isinstance(m, str) or len(m) > 4096:
@@ -170,19 +172,32 @@ class Tunnel:
         if type(port) is not int or port not in s.ports or not isinstance(path, str) or not path.startswith("/") \
                 or ".." in path or len(path) > 2048 or (rng is not None and not isinstance(rng, str)):
             return self._head(i, 403)
-        if len(self.open) >= MAX_OPEN or i in self.open:
+        if i in self.open or i in self.waiting or len(self.waiting) >= MAX_WAIT:
             return self._head(i, 429)
-        ev = threading.Event()
-        self.open[i] = ev
-        threading.Thread(target=self._fetch, args=(i, port, path, rng, ev), daemon=True, name="p2p-http").start()
+        self.waiting[i] = (port, path, rng)
+        self._next()
+
+    def _next(self) -> None:
+        """Starts waiting requests while slots are free. The phone's home page asks for every cover at once (20 and
+        more): past eight they got 429 and stayed drawn posters, and a video opened in that moment was refused too.
+        Now they wait their turn, and the video's requests go ahead of covers and sound bars (/c/, /b/)."""
+        while self.waiting and len(self.open) < MAX_OPEN:
+            i = next((k for k, v in self.waiting.items() if not v[1].startswith(("/c/", "/b/"))),
+                     next(iter(self.waiting)))
+            port, path, rng = self.waiting.pop(i)
+            ev = threading.Event()
+            self.open[i] = ev
+            threading.Thread(target=self._fetch, args=(i, port, path, rng, ev), daemon=True, name="p2p-http").start()
 
     def _cancel(self, i: int) -> None:
         """The phone gave up on it (a seek, a timeout): its slot is free now, and a thread still waiting for the
         answer (an HLS segment being made) is woken by closing its socket. Before, eight of those filled every
         slot: everything else got 429 and the phone's retries made the encode jump between levels."""
+        self.waiting.pop(i, None)
         ev = self.open.pop(i, None)
         if ev is not None:
             ev.set()
+            self._next()
         conn = self.conns.get(i)
         if conn is not None and conn.sock is not None:
             try:
@@ -217,6 +232,12 @@ class Tunnel:
         self.open.pop(i, None)
         if self.ch.readyState == "open":
             self.ch.send(json.dumps({"i": i, "e": 1}, separators=(",", ":")))
+        self._next()
+
+    def _freed(self, i: int, ev: threading.Event) -> None:
+        if self.open.get(i) is ev:
+            self.open.pop(i, None)
+        self._next()
 
     def _fetch(self, i: int, port: int, path: str, rng: str | None, cancelled: threading.Event) -> None:
         conn = http.client.HTTPConnection("127.0.0.1", port, timeout=90)
@@ -246,14 +267,18 @@ class Tunnel:
         finally:
             self.conns.pop(i, None)
             conn.close()
-            if cancelled.is_set():
-                if self.open.get(i) is cancelled:
-                    self.open.pop(i, None)
-            else:
+            done = False
+            if not cancelled.is_set():
                 try:
                     self._call(self._send_end, i)
+                    done = True
                 except Exception:
-                    self.open.pop(i, None)
+                    pass
+            if not done:
+                try:
+                    self.loop.call_soon_threadsafe(self._freed, i, cancelled)
+                except RuntimeError:        # the loop is gone: the app is quitting
+                    pass
 
 
 class Peer:
@@ -323,6 +348,7 @@ class Peer:
         if self.line is not None:
             self.line.end()
         if self.tunnel is not None:
+            self.tunnel.waiting.clear()
             for i in list(self.tunnel.open):
                 self.tunnel._cancel(i)
         if self.pc is not None:

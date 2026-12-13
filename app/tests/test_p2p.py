@@ -202,6 +202,44 @@ def test_requests_the_phone_gave_up_on_free_their_slots(deck):
         slow.shutdown()
 
 
+def test_more_requests_than_slots_wait_their_turn(deck):
+    """The phone's home page asks for every cover at once. Past the eight slots they got 429 (the posters stayed
+    drawn ones, and a video opened in that moment was refused too): 138 times in one day in the owner's log."""
+    srv, host, cover = deck
+    offer = srv.new_offer()
+    home = Phone(srv.port)
+    assert home.pair(offer.code, offer.k)["t"] == "paired"
+    home.wait("state")
+    rtc = _straight(srv, home)
+    p = P2pPhone(rtc, home.device, home.token)
+    assert p.auth()["t"] == "authed"
+    state = p.wait("state")
+    base = state["covers"][len("http://pc.p2p:"):]
+    port, _, path = base.partition("/")
+    n = p2p.MAX_OPEN * 4
+    try:
+        for i in range(1, n + 1):                         # all at once
+            rtc.loop.call_soon_threadsafe(rtc.http.send, json.dumps({"i": i, "p": int(port), "u": "/" + path + "movie"}))
+        status, body, ended = {}, {i: b"" for i in range(1, n + 1)}, set()
+        while len(ended) < n:
+            m = rtc.http_in.get(timeout=10)
+            if isinstance(m, bytes):
+                body[int.from_bytes(m[:4], "big")] += m[4:]
+                continue
+            r = json.loads(m)
+            if "s" in r:
+                status[r["i"]] = r["s"]
+            if r.get("e"):
+                ended.add(r["i"])
+        assert set(status.values()) == {200} and all(b == cover for b in body.values())
+        tunnel = next(iter(srv._peers)).tunnel
+        _until(lambda: not tunnel.open and not tunnel.waiting)
+    finally:
+        rtc.close()
+        _until(lambda: not srv._peers)
+        home.close()
+
+
 def test_only_the_phone_that_asked_signs_in_on_its_channel(deck):
     srv, host, _ = deck
     a = Phone(srv.port, device="phone-a")
