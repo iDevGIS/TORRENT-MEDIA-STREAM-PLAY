@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.16] - 2026-12-14
+
 ### Added
 - **Sound space**: the sound as it would ring in a place. Seven of them, small to big: Studio, Room, Club, Concert
   hall, Church, Stadium and Cave, with an Amount slider (double-click for 50 %). It is under the equalizer's presets

@@ -100,7 +100,7 @@ Item {
             ColumnLayout {
                 id: soundCol
                 width: parent.width
-                spacing: 14
+                spacing: 10
                 Switchy {
                     Layout.leftMargin: 18; Layout.rightMargin: 18
                     title: qsTr("Equalizer")
@@ -115,10 +115,10 @@ Item {
                     id: graph
                     Layout.fillWidth: true
                     Layout.leftMargin: 14; Layout.rightMargin: 14
-                    implicitHeight: 236
+                    implicitHeight: 178
                     opacity: backend.eqOn ? 1 : 0.5
                     readonly property real pad: 22           // room for the value over the handle
-                    readonly property real trackH: 180
+                    readonly property real trackH: 124
                     readonly property real colW: width / 10
                     function yOf(g) { return pad + 8 + (1 - (g + fx.range) / (2 * fx.range)) * (trackH - 16) }
 
@@ -297,7 +297,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.leftMargin: 18; Layout.rightMargin: 18
                     columns: 4
-                    spacing: 8
+                    spacing: 6
                     readonly property real cell: Math.floor((width - 3 * spacing) / 4)
                     Repeater {
                         model: fx.presets
@@ -329,7 +329,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.leftMargin: 18; Layout.rightMargin: 18
                     columns: 4
-                    spacing: 8
+                    spacing: 6
                     readonly property real cell: Math.floor((width - 3 * spacing) / 4)
                     Repeater {
                         model: fx.spaces
@@ -346,7 +346,7 @@ Item {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.leftMargin: 18; Layout.rightMargin: 18
-                    implicitHeight: 46
+                    implicitHeight: 38
                     radius: 12; color: Theme.bg; border.width: 1; border.color: Theme.line
                     opacity: backend.soundSpace ? 1 : 0.45
                     RowLayout {
@@ -523,7 +523,7 @@ Item {
         property var curve: null
         property bool on: false
         readonly property color ink: on ? Theme.accent : hovered ? Theme.text : Theme.dim
-        implicitHeight: 62
+        implicitHeight: 52
         hoverEnabled: true
         Accessible.name: label
         Accessible.role: Accessible.RadioButton
@@ -537,14 +537,14 @@ Item {
             Icon {
                 visible: tile.glyph !== ""
                 anchors.horizontalCenter: parent.horizontalCenter
-                y: 9
-                name: tile.glyph; size: 22; stroke: 1.7; color: tile.ink
+                y: 6
+                name: tile.glyph; size: 20; stroke: 1.8; color: tile.ink
             }
             Canvas {         // the preset's curve, 31 Hz to 16 kHz (±7 dB tall: presets stay within that, and ±12 drew them flat)
                 id: mini
                 visible: tile.curve !== null
                 anchors.horizontalCenter: parent.horizontalCenter
-                y: 8; width: 44; height: 24
+                y: 5; width: 44; height: 22
                 property color ink: tile.ink
                 onInkChanged: requestPaint()
                 onPaint: {
@@ -563,7 +563,7 @@ Item {
                 }
             }
             Text {
-                anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 4; rightMargin: 4; bottomMargin: 8 }
+                anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 4; rightMargin: 4; bottomMargin: 6 }
                 text: tile.label
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
@@ -582,7 +582,7 @@ Item {
         property bool on: false
         signal flipped()
         Layout.fillWidth: true
-        implicitHeight: 58
+        implicitHeight: 50
         hoverEnabled: true
         Accessible.name: title
         Accessible.role: Accessible.CheckBox
