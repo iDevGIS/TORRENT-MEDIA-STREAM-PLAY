@@ -138,6 +138,10 @@ a source, so the more people watch a video, the faster it reaches the next perso
 <td width="50%" valign="top"><img src="docs/screenshots/golive.jpg" alt="Go live"><br><b>Go live.</b> Pick a video, name the room and choose who may join: every paired phone and Link member, or only the ones you tick. They see the same second you do, and can chat and send hearts.</td>
 </tr>
 <tr>
+<td width="50%" valign="top"><img src="docs/screenshots/live.jpg" alt="A live room in the player"><br><b>On air.</b> Your player leads: everyone in the room sees the second you see, through pauses, seeks and the next episode. The LIVE chip counts who watches; the Live panel has the seats (up to 4, straight to this PC), hearts, the chat and <b>End live</b>. New messages and hearts also float over the picture.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/live-web.jpg" alt="The live room in a browser"><br><b>The room in a browser.</b> A Link member (here) or a paired phone joins from the LIVE card in its library and gets the picture and the sound in step with the host, the seats, the chat and hearts. Nothing to install, and nothing to allow: the page only receives.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="docs/screenshots/stream.jpg" alt="Stream while downloading"><br><b>Stream while downloading.</b> Playing at 4 % downloaded. The panel shows the speed, the peers and the file pieces (the piece the player needs next is rushed, in orange), and switches to pause this download or sharing, or to set speed limits, without leaving the video.</td>
 <td width="50%" valign="top"><img src="docs/screenshots/substyle.jpg" alt="Subtitles and their style"><br><b>Subtitles and their style.</b> Found in the torrent, or added from your own <code>.srt</code>, shown earlier or later as you need. Subtitle style sets the font, size, colour, an outline, a shadow or a box behind, and the height on the picture, with six ready-made looks and your own presets. The subtitle on the video follows every change, and the phone uses the same style.</td>
 </tr>
