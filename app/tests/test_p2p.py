@@ -141,6 +141,7 @@ def test_a_phone_goes_straight_to_the_pc_and_plays_through_the_tunnel(deck):
     assert p.cmd("library")["ok"]
     assert p.cmd("play", id="x")["ok"]                              # not "away": the video comes through the tunnel
     assert p.cmd("p2p.offer", sdp="v=0")["err"] == "not_found"      # no channel inside the channel
+    assert p.cmd("p2p.ice")["r"] == {"ice": []}                      # but the TURN login, for the live room's seat
 
     base = state["covers"][len("http://pc.p2p:"):]
     port, _, path = base.partition("/")

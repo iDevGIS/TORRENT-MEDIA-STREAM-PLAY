@@ -4,6 +4,14 @@ All notable changes to TORRENT-MEDIA-STREAM-PLAY, the **P2P Stream Play** app (f
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.33.8] - 2026-12-13
+
+### Fixed
+- **Joining a live room from outside the home.** A phone or a browser away from home showed a black picture and
+  was put out of the room after 20 seconds. Once it had its direct line to the PC, the PC refused it the relay's
+  TURN login, so the room's own connection had only the phone's private addresses to offer and nothing got
+  through. The PC answers that request on the direct line too: nothing to update on the phone.
+
 ## [1.33.7] - 2026-12-13
 
 ### Added

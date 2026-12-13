@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.7)
+## The app (`app/`, v1.33.8)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.7   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.8   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -414,7 +414,10 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   phones keep their seats and tracks) only once the player plays on steadily (it opens at 0 then jumps to where the
   episode was left: following both opened the room twice). `Fanout` hands the same `av.Packet`s to every phone's
   `PacketTrack`. Set H.264 as the codec preference (`Fanout.add_to`) or aiortc picks VP8. **The room's clock is the
-  wall clock**: packet times never go back across pause, seek and episodes. Signaling: the PC offers (`live.join`
+  wall clock**: packet times never go back across pause, seek and episodes. **`p2p.ice` is answered on the p2p line
+  too** (only `p2p.offer` is refused there): a phone away from home is on that line when it joins, and without the
+  TURN login its seat had only private addresses (a black picture, dropped after `SETUP`; the log says which now).
+  Signaling: the PC offers (`live.join`
   answers the offer, the phone sends `live.answer`; TURN from `p2p.ice` for phones away from home).
   `Room.public(device)` is in the `state` frame and the `live` event (`here` = this phone has a seat; it lags the
   join's answer, so the phone leaves only after it was true), plus `liveChat` / `liveHeart` events. Roles: every

@@ -998,9 +998,11 @@ class Room:
         async def on_state():
             if pc.connectionState == "connected" and not seat.up:
                 seat.up = True
+                log.info("live: a seat is up (%d watching)", sum(1 for x in self.seats.values() if x.up))
                 self.fan.keyframe()
                 await self.tell()
             elif pc.connectionState in ("failed", "closed") and self.seats.get(device) is seat:
+                log.info("live: a seat's connection %s%s", pc.connectionState, "" if seat.up else " before its picture was up")
                 await self._drop(seat)
                 await self.tell()
 
@@ -1032,6 +1034,7 @@ class Room:
     async def _deadline(self, seat: Seat) -> None:
         await asyncio.sleep(SETUP)
         if not seat.up and self.seats.get(seat.device) is seat:
+            log.info("live: a seat's picture never came up in %d s (no way through to the phone), dropped", SETUP)
             await self._drop(seat)
             await self.tell()
 

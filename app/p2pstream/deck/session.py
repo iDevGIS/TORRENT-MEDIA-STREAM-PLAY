@@ -361,7 +361,9 @@ class HostSession:
         if a == "play" and self.via == "relay":
             return await self._ack(cid, "away")   # through the relay: the library and the Remote; videos need p2p
         if a.startswith("p2p."):
-            if self._p2p is None or self.via == "p2p":
+            # no channel inside the channel, but the TURN login is asked on it too: the live room's own connection
+            # needs it (a phone on the p2p line got none, offered only its private addresses and never got a picture)
+            if self._p2p is None or (self.via == "p2p" and a != "p2p.ice"):
                 return await self._ack(cid, "not_found")
             try:
                 return await self._ack(cid, None, await self._p2p(self, a, v))
