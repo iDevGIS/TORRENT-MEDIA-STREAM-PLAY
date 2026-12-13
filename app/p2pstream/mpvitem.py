@@ -676,7 +676,7 @@ class MpvVideo(QQuickFramebufferObject):
         if self._player is None or self._dead:
             return
         chain = [audio.eq_filter(self._eq) if self._eq is not None else "",      # first: the rest hears what you hear
-                 audio.space_filter(self._space, self._space_amount),
+                 audio.space_filter(self._space, self._space_amount, self._ch_layout[0]),
                  audio.AF_METER if self._meter_ok else "",
                  audio.bands_filter(*self._ch_layout) if self._spectrum_on else "",
                  audio.leveling_filter(self._leveling, self._audio_info.get("speakers") or [])]
@@ -768,7 +768,9 @@ class MpvVideo(QQuickFramebufferObject):
             try:
                 for cmd in audio.space_commands(self._space, old, new):
                     self._player.command(*cmd)
-                self._af = self._af.replace(audio.space_filter(self._space, old), audio.space_filter(self._space, new))
+                lay = self._ch_layout[0]
+                self._af = self._af.replace(audio.space_filter(self._space, old, lay),
+                                            audio.space_filter(self._space, new, lay))
                 return
             except Exception as e:
                 log.debug("sound space af-command: %s", e)

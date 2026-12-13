@@ -9,9 +9,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 - **Sound space**: the sound as it would ring in a place. Seven of them, small to big: Studio, Room, Club, Concert
   hall, Church, Stadium and Cave, with an Amount slider (double-click for 50 %). It is under the equalizer's presets
-  in **Sound effects** (Audio menu ▸ Sound space…, or Ctrl+E), works for videos and music, in stereo and surround,
-  and is kept for every video. Only this PC hears it: phones, browsers and a TV you cast to get the sound as it was
+  in **Sound effects** (Audio menu ▸ Sound space…, or Ctrl+E), works for videos and music, and is kept for every
+  video. In stereo the place is all around you: each side has echoes of its own, as your two ears would hear them. Only this PC hears it: phones, browsers and a TV you cast to get the sound as it was
   made.
+
+### Changed
+- **Sound effects is tidier.** The equalizer's presets and the sound spaces are tiles in even rows: a preset shows
+  its curve, a space its picture.
 
 ## [1.33.15] - 2026-12-14
 

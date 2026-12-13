@@ -128,7 +128,16 @@ var paths = {
     pin: "M9 3.5h6l-1 5.5 3 3v2H7v-2l3-3zM12 14v6.5",
     pip: "M21 11V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h7M13 14h8v6h-8z",
     pipExit: "M21 13v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h7M14 10l7-7M15 3h6v6",
-    vizTerrain: "M2 19l5-8 4 5 3-4 3 3 5-6M2 15l4-5 4 4 3-5 4 3 5-5"
+    vizTerrain: "M2 19l5-8 4 5 3-4 3 3 5-6M2 15l4-5 4 4 3-5 4 3 5-5",
+    // the sound spaces (EffectsPanel.qml): none, a microphone, a sofa, a mirror ball, a concert hall, a church, a stadium, a cave
+    spaceOff: O(12, 12, 9) + "M5.6 5.6l12.8 12.8",
+    spaceStudio: "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6",
+    spaceRoom: "M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2",
+    spaceClub: O(12, 13, 7) + "M12 3v3M5 13h14M12 6v14M7.5 8.5c2.5 1.5 6.5 1.5 9 0M7.5 17.5c2.5-1.5 6.5-1.5 9 0",
+    spaceHall: "M3 9l9-5 9 5zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M4 17h16M3 20h18",
+    spaceChurch: "M12 2v5M10 4h4M12 7l-5 4v10h10V11zM7 14l-4 2v5h4M17 14l4 2v5h-4M10.5 21v-3.5a1.5 1.5 0 0 1 3 0V21",
+    spaceStadium: "M3 9c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4-9-1.8-9-4zM3 9v6c0 2.2 4 4 9 4s9-1.8 9-4V9M8 12.6v6M16 12.6v6",
+    spaceCave: "M2 20l6-12 3 4 3-6 8 14zM9.5 20v-3a2.5 2.5 0 0 1 5 0v3"
 }
 
 function get(name) { return paths[name] || "" }

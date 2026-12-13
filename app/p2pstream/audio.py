@@ -284,16 +284,18 @@ def eq_commands(old, new) -> list[tuple[str, ...]]:
 # away over the room's tail. That copy is delayed (the nearest wall), loses its low rumble and its highs (walls and
 # air soak those up; a cave soaks up more), and is mixed back under the untouched sound. A limiter ends it, since
 # a loud song plus its own echo could clip.
+# Full amount is far more echo than sound (the copy at 2x and more): at the first, timid levels (the echo 8 dB under
+# the sound at 50 %) the owner heard hardly a difference between the spaces.
 #   id: (first wall ms, tail s (to -60 dB), wet level at full amount, highs kept up to Hz, lows cut under Hz,
 #        echoes you can tell apart: ((ms, level), ...))
 SPACES = {
-    "studio":  (4,  0.25, 0.45, 11000, 220, ()),
-    "room":    (9,  0.45, 0.60, 7500, 160, ()),
-    "club":    (16, 0.85, 0.70, 5200, 110, ()),
-    "hall":    (30, 1.9,  0.80, 6500, 130, ()),
-    "church":  (48, 3.4,  0.90, 4600, 110, ()),
-    "stadium": (75, 2.8,  0.85, 3800, 190, ((210, 0.55), (430, 0.3))),
-    "cave":    (55, 4.2,  1.00, 2700, 70,  ((270, 0.5),)),
+    "studio":  (5,  0.35, 0.9, 12000, 200, ()),
+    "room":    (10, 0.7,  1.2, 8000, 150, ()),
+    "club":    (18, 1.2,  1.5, 4800, 90,  ((125, 0.5),)),
+    "hall":    (32, 2.4,  1.8, 7000, 120, ()),
+    "church":  (55, 4.5,  2.1, 4200, 100, ()),
+    "stadium": (90, 3.4,  2.0, 3400, 220, ((240, 0.95), (480, 0.7), (720, 0.45))),
+    "cave":    (60, 5.5,  2.6, 2200, 60,  ((310, 0.9), (620, 0.55))),
 }
 SPACE_AMOUNT = 50          # percent, the Effects panel's Amount as it starts
 _SPACE_STAGES = ((5, 0.012, 0.05), (6, 0.05, 0.19), (6, 0.16, 0.55))   # taps, from, to (parts of the tail)
@@ -318,35 +320,47 @@ def _space_levels(name: str, amount) -> tuple[float, float]:
     return round(-20 * math.log10(1 + 0.45 * wet), 2) + 0.0, round(wet, 3)     # + 0.0: never "-0"
 
 
-def _space_echoes(name: str) -> list[str]:
-    """The three aecho filters of a space. The same every time: the taps come from the space's name."""
+def _space_echoes(name: str, side: str = "") -> list[str]:
+    """The three aecho filters of a space. The same every time: the taps come from the space's name (and the side:
+    the left and right walls of a room are not the same distance away)."""
     first, tail, _wet, _high, _low, apart = SPACES[name]
-    rnd = random.Random("space:" + name)
+    rnd = random.Random("space:" + name + side)
     out = []
     for i, (n, a, b) in enumerate(_SPACE_STAGES):
         # spread over the stage's range on a log scale, each nudged so no two stages share a rhythm
         taps = [tail * 1000 * a * (b / a) ** ((k + rnd.uniform(0.15, 0.85)) / n) for k in range(n)]
         gains = [10 ** (-3 * t / 1000 / tail) * rnd.uniform(0.7, 1.0) for t in taps]
         if i == len(_SPACE_STAGES) - 1:
-            for ms, level in apart:
-                taps.append(float(ms))
-                gains.append(level)
+            for j, (ms, level) in enumerate(apart):
+                # an echo you can tell apart comes back from one side, then the other: a little sooner and louder there
+                near = side and (j % 2 == 0) == (side == "L")
+                taps.append(ms * (0.94 if near else 1.06) if side else float(ms))
+                gains.append(min(1.0, level * (1.0 if near or not side else 0.55)))
         norm = math.sqrt(1 + sum(g * g for g in gains))     # as loud after the stage as before it
         out.append("aecho=1:%.3f:%s:%s" % (1 / norm, "|".join(f"{t:.1f}" for t in taps),
                                            "|".join(f"{g:.3f}" for g in gains)))
     return out
 
 
-def space_filter(name: str, amount=SPACE_AMOUNT) -> str:
+def space_filter(name: str, amount=SPACE_AMOUNT, layout: str = "") -> str:
     """The mpv af entry for a sound space, or "" for off. Inside, the filters are named Parsed_volume_0 (the whole
-    sound) and Parsed_volume_8 (the echo copy): space_commands moves those two while it plays."""
+    sound) and Parsed_volume_2 (the echo copy): space_commands moves those two while it plays.
+    **Stereo is made wide**: each side's echo copy goes through echoes of its own (other taps), so what comes back
+    differs between your ears, as in a real place, and a voice in the middle rings from all around; the same
+    echoes on both sides sat flat between the speakers. The right side's first wall is 40 % further away. Other
+    layouts (mono, 5.1...) get the same echoes on every channel."""
     if name not in SPACES:
         return ""
     first, _tail, _wet, high, low, _apart = SPACES[name]
     pre, wet = _space_levels(name, amount)
-    return (f"@space:lavfi=[volume={pre:g}dB,asplit[d][w];[w]adelay={first}:all=1,{','.join(_space_echoes(name))},"
-            f"highpass=f={low},lowpass=f={high},volume={wet:g}[r];[d][r]amix=inputs=2:normalize=0,"
-            f"alimiter=limit=0.97:level=0]")
+    head = f"@space:lavfi=[volume={pre:g}dB,asplit[d][w];[w]volume={wet:g},highpass=f={low},lowpass=f={high},"
+    if layout == "stereo":
+        left = f"pan=mono|c0=FL,adelay={first},{','.join(_space_echoes(name, 'L'))}"
+        right = f"pan=mono|c0=FR,adelay={round(first * 1.4)},{','.join(_space_echoes(name, 'R'))}"
+        body = f"asplit[wl][wr];[wl]{left}[el];[wr]{right}[er];[el][er]amerge=inputs=2,pan=stereo|c0=c0|c1=c1[r]"
+    else:
+        body = f"adelay={first}:all=1,{','.join(_space_echoes(name))}[r]"
+    return head + body + ";[d][r]amix=inputs=2:normalize=0,alimiter=limit=0.97:level=0]"
 
 
 def space_commands(name: str, old, new) -> list[tuple[str, ...]]:
@@ -355,7 +369,7 @@ def space_commands(name: str, old, new) -> list[tuple[str, ...]]:
         return []
     pre, wet = _space_levels(name, new)
     return [("af-command", "space", "volume", f"{pre:g}dB", "Parsed_volume_0"),
-            ("af-command", "space", "volume", f"{wet:g}", "Parsed_volume_8")]
+            ("af-command", "space", "volume", f"{wet:g}", "Parsed_volume_2")]
 
 
 # -- sound output: which device (sound card, HDMI screen, USB DAC…) the player plays through --------------------------

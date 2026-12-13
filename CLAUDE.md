@@ -345,13 +345,19 @@ python tools/version.py --set 1.33.15   # a new version: writes it for Windows, 
   which rebuilds `af` once as it opens), placed on the bands' log scale (column i = 31.25 Hz x 2^i).
   **Sound space** (settings `soundSpace` = "" | studio | room | club | hall | church | stadium | cave and `soundSpaceAmount` 0-100;
   `audio.space_filter`, `MpvVideo.soundSpace` / `spaceAmount`, under the presets): the second `af`, after the equalizer.
-  ffmpeg has no reverb filter: the sound is split and one copy goes through `adelay` (the first wall), **three `aecho` in a
-  row** (5, 6 and 6 taps: in a row they multiply into a couple of hundred reflections; one aecho alone is a few echoes you
-  can count), `highpass` / `lowpass` (walls soak up the highs) and a `volume`, then `amix` under the untouched sound and an
-  `alimiter`. The taps come from `random.Random("space:<id>")`, the same every run. Amount moves `Parsed_volume_0` (the
-  whole sound, a little down) and `Parsed_volume_8` (the echo copy) by `af-command` (`space_commands`): a filter added or
-  moved in that graph changes those numbers, and `test_sound_spaces_and_their_filter` says so. Tuned by numbers (tail
-  lengths), not yet by ear with เฮีย. PC only: the live room's and HLS's encoders don't run it.
+  ffmpeg has no reverb filter: the sound is split and one copy goes through a `volume`, `highpass` / `lowpass` (walls soak
+  up the highs), `adelay` (the first wall) and **three `aecho` in a row** (5, 6 and 6 taps: in a row they multiply into a
+  couple of hundred reflections; one aecho alone is a few echoes you can count), then `amix` under the untouched sound and
+  an `alimiter`. **Stereo is made wide** (`layout == "stereo"`, from `MpvVideo._ch_layout`): each side (`pan=mono|c0=FL` /
+  `FR`) gets echoes of its own (`random.Random("space:<id>L")` / `R`, the right's first wall 40 % further, the echoes you
+  can tell apart sooner and louder on one side then the other) and `amerge` joins them: the tails' L/R correlation went
+  from 1.0 to ±0.2-0.5. The same echoes on both sides sat flat between the speakers. Other layouts get one set on every
+  channel. Amount moves `Parsed_volume_0` (the whole sound, a little down) and `Parsed_volume_2` (the echo copy) by
+  `af-command` (`space_commands`): keep those two first in the graph. **Levels:** the first ones (the echo 8 dB under the
+  sound at 50 %) were "hardly different" to เฮีย; full amount is now the copy at 0.9x-2.6x. PC only: the live room's and
+  HLS's encoders don't run it. The panel's presets and spaces are `Tile`s in 4-column grids (a preset draws its curve, a
+  space its `space*` icon in Icons.js); QML: `icon` is AbstractButton's and `state` Item's (FINAL), hence `glyph` / `picked`.
+  Dev: `P2PSTREAM_DEV_SHOW=effects:space` scrolls to it.
   QML: a property named `picture` makes `pictureChanged`, and `top`/`bottom`/`toggled` are taken by Item/AbstractButton.
 - **Titles** (`names.pretty_title`, status `title` / `videoTitle`): the UI shows the cleaned-up title, never the raw
   torrent name (`name` stays the record and the details dialog's second line). It cuts at the first format word
@@ -370,7 +376,7 @@ python tools/version.py --set 1.33.15   # a new version: writes it for Windows, 
   `faulthandler.dump_traceback_later` (a C thread, no lock needed; not `faulthandler.enable()`, see pytest.ini),
   which writes every stack to `<data>/hang.txt`: the next start logs it ("the last run stopped answering … never
   came back") and a stall that ends is logged at once ("every thread stood still"; longer than 2 min = the PC
-  slept, dropped). `P2PSTREAM_SCREENSHOT_WINDOW` refuses the player for that reason: use the screen grab. The 1.33.8 host hung with a phone on the p2p line (idle CPU, no log line, no
+  slept, dropped). `P2PSTREAM_SCREENSHOT_WINDOW` refuses the player for that reason: leave it out, and the shot is the window's own picture from Windows (`app._print_window`: PrintWindow with full content, video included; the screen grab it replaced once saved another program's window that stood over ours). The 1.33.8 host hung with a phone on the p2p line (idle CPU, no log line, no
   Windows event) and had to be killed with no trace: look for that line in `p2pstream.log` first next time.
 - **Fullscreen title vs. the Video info panel:** both sit top-left; the panel's `topMargin` is 64 in fullscreen.
 - **No tooltips anywhere** (the owner's call: they got in the way and looked cheap). Not `ToolTip.*`, not a hover

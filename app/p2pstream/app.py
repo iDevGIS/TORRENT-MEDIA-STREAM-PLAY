@@ -81,6 +81,56 @@ def _migrate_old_name(data_dir: str, videos: str, settings: QSettings) -> list[s
         return [f"failed: {e!r}"]
 
 
+def _print_window(window):
+    """Dev screenshots: the window's own picture as a QImage, from Windows (PrintWindow with full content, so the
+    video is in it), or None. Nothing else on the screen can get into it."""
+    if sys.platform != "win32":
+        return None
+    try:
+        import ctypes
+        from ctypes import wintypes
+        from PySide6.QtGui import QImage
+        user32, gdi32 = ctypes.windll.user32, ctypes.windll.gdi32
+        for fn, res, args in ((user32.GetDC, wintypes.HDC, [wintypes.HWND]),
+                              (gdi32.CreateCompatibleDC, wintypes.HDC, [wintypes.HDC]),
+                              (gdi32.CreateCompatibleBitmap, wintypes.HBITMAP, [wintypes.HDC, ctypes.c_int, ctypes.c_int]),
+                              (gdi32.SelectObject, wintypes.HGDIOBJ, [wintypes.HDC, wintypes.HGDIOBJ]),
+                              (user32.PrintWindow, wintypes.BOOL, [wintypes.HWND, wintypes.HDC, wintypes.UINT]),
+                              (gdi32.GetDIBits, ctypes.c_int, [wintypes.HDC, wintypes.HBITMAP, wintypes.UINT, wintypes.UINT,
+                                                               ctypes.c_void_p, ctypes.c_void_p, wintypes.UINT]),
+                              (gdi32.DeleteObject, wintypes.BOOL, [wintypes.HGDIOBJ]),
+                              (gdi32.DeleteDC, wintypes.BOOL, [wintypes.HDC]),
+                              (user32.ReleaseDC, ctypes.c_int, [wintypes.HWND, wintypes.HDC])):
+            fn.restype, fn.argtypes = res, args
+        hwnd = int(window.winId())
+        rect = wintypes.RECT()
+        user32.GetClientRect(hwnd, ctypes.byref(rect))
+        w, h = rect.right, rect.bottom
+        if w <= 0 or h <= 0:
+            return None
+        dc = user32.GetDC(hwnd)
+        mem = gdi32.CreateCompatibleDC(dc)
+        bmp = gdi32.CreateCompatibleBitmap(dc, w, h)
+        old = gdi32.SelectObject(mem, bmp)
+        try:
+            if not user32.PrintWindow(hwnd, mem, 1 | 2):      # PW_CLIENTONLY | PW_RENDERFULLCONTENT
+                return None
+            gdi32.SelectObject(mem, old)
+            head = (ctypes.c_uint32 * 10)()                   # BITMAPINFOHEADER: 40 bytes, 32-bit, top-down
+            ctypes.memmove(head, ctypes.pointer((ctypes.c_int32 * 10)(40, w, -h, 1 | (32 << 16), 0, 0, 0, 0, 0, 0)), 40)
+            buf = ctypes.create_string_buffer(w * h * 4)
+            if gdi32.GetDIBits(mem, bmp, 0, h, buf, head, 0) != h:
+                return None
+            return QImage(buf.raw, w, h, w * 4, QImage.Format.Format_RGB32).copy()
+        finally:
+            gdi32.DeleteObject(bmp)
+            gdi32.DeleteDC(mem)
+            user32.ReleaseDC(hwnd, dc)
+    except Exception:
+        logging.getLogger("p2pstream").exception("screenshot: PrintWindow")
+        return None
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv if argv is None else argv
     # libmpv draws through OpenGL; Qt 6 on Windows defaults to Direct3D.
@@ -264,8 +314,16 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     window.grabWindow().save(shot)
             else:
-                g = window.geometry()
-                app.primaryScreen().grabWindow(0, g.x(), g.y(), g.width(), g.height()).save(shot)
+                # Windows draws this window alone into a bitmap (PrintWindow), whatever covers it. The screen grab
+                # under it once saved another program's window that stood over ours, on top or not (2026-12-14)
+                img = _print_window(window)
+                logging.getLogger("p2pstream").info("screenshot: %s", "the window's own picture" if img is not None
+                                                      else "the screen where the window is")
+                if img is not None:
+                    img.save(shot)
+                else:
+                    g = window.geometry()
+                    app.primaryScreen().grabWindow(0, g.x(), g.y(), g.width(), g.height()).save(shot)
             really_quit()
 
         from PySide6.QtCore import QMetaObject, QObject, Q_ARG

@@ -31,7 +31,12 @@ Item {
             if (e) trackPanel.openFile = e.index
             return
         }
-        if (what.startsWith("effects")) { openEffects(what.slice(8) || "sound"); return }    // effects:sound|picture
+        if (what.startsWith("effects")) {      // effects:sound|picture|space (space = sound, scrolled to the sound space)
+            const tab = what.slice(8) || "sound"
+            openEffects(tab === "space" ? "sound" : tab)
+            if (tab === "space") Qt.callLater(effectsPanel.toEnd)
+            return
+        }
         if (what === "subs") player.openMenu(subMenu, subBtn)
         else if (what === "audio") player.openMenu(audioMenu, audioBtn)
         else if (what === "speed") player.openMenu(speedMenu, speedBtn)

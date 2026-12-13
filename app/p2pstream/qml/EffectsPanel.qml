@@ -53,6 +53,7 @@ Item {
         return qsTr("Off")
     }
     readonly property var spaces: [""].concat(backend.soundSpaces())
+    function toEnd() { soundFlick.contentY = Math.max(0, soundFlick.contentHeight - soundFlick.height) }    // dev: the sound space in view
     function db(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(Math.abs(v) % 1 ? 1 : 0) + " dB" }
     function setGain(i, v) {
         const g = fx.gains.slice()
@@ -89,6 +90,7 @@ Item {
         }
         // ---- Sound: the equalizer
         Flickable {
+            id: soundFlick
             visible: fx.tab === "sound"
             Layout.fillWidth: true; Layout.fillHeight: true
             Layout.topMargin: 14
@@ -283,108 +285,108 @@ Item {
                     }
                 }
 
-                Text {
-                    Layout.leftMargin: 18
-                    text: qsTr("Presets")
-                    font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.dim
+                // ---- presets: twelve tiles, each with its own curve
+                Head {
+                    icon: "audio"
+                    title: qsTr("Presets")
+                    lit: backend.eqOn
+                    picked: backend.eqOn ? fx.presetName(backend.eqPreset) : qsTr("Off")
                 }
-                Flow {
+                Grid {
+                    id: presetGrid
                     Layout.fillWidth: true
                     Layout.leftMargin: 18; Layout.rightMargin: 18
+                    columns: 4
                     spacing: 8
+                    readonly property real cell: Math.floor((width - 3 * spacing) / 4)
                     Repeater {
                         model: fx.presets
-                        Chip {
+                        Tile {
                             required property var modelData
+                            width: presetGrid.cell
                             label: fx.presetName(modelData[0])
+                            curve: modelData[1]
                             on: backend.eqOn && backend.eqPreset === modelData[0]
                             onClicked: { backend.setEqPreset(modelData[0]); backend.eqOn = true }
                         }
                     }
                 }
-                Text {
-                    Layout.fillWidth: true
-                    Layout.leftMargin: 18; Layout.rightMargin: 18
-                    wrapMode: Text.Wrap
-                    font.family: Theme.font; font.pixelSize: 11; color: Theme.faint; lineHeight: 1.25
+                Note {
                     text: (fx.casting ? qsTr("While you cast, the TV plays the sound as it was made.") + " " : "")
                           + qsTr("Drag a band, or double-click it to set it back to 0. The whole sound is turned down by the biggest boost, so it never clips. Kept for every video.")
                 }
 
                 // ---- the sound space: the same sound, as in a place
                 Rectangle { Layout.fillWidth: true; Layout.leftMargin: 18; Layout.rightMargin: 18; Layout.topMargin: 4; implicitHeight: 1; color: Theme.line }
-                RowLayout {
-                    Layout.fillWidth: true
-                    Layout.leftMargin: 18; Layout.rightMargin: 18
-                    spacing: 8
-                    Icon { name: "vizWave"; size: 16; color: backend.soundSpace ? Theme.accent : Theme.dim }
-                    Text {
-                        Layout.fillWidth: true
-                        text: qsTr("Sound space")
-                        font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
-                    }
-                    Text {
-                        text: backend.soundSpace ? fx.spaceName(backend.soundSpace) + "  ·  " + backend.soundSpaceAmount + "%" : qsTr("Off")
-                        font.family: Theme.font; font.pixelSize: 12; color: backend.soundSpace ? Theme.accent : Theme.dim
-                    }
+                Head {
+                    icon: "vizWave"
+                    title: qsTr("Sound space")
+                    lit: backend.soundSpace !== ""
+                    picked: backend.soundSpace ? fx.spaceName(backend.soundSpace) : qsTr("Off")
                 }
-                Flow {
+                Grid {
+                    id: spaceGrid
                     Layout.fillWidth: true
                     Layout.leftMargin: 18; Layout.rightMargin: 18
+                    columns: 4
                     spacing: 8
+                    readonly property real cell: Math.floor((width - 3 * spacing) / 4)
                     Repeater {
                         model: fx.spaces
-                        Chip {
+                        Tile {
                             required property string modelData
+                            width: spaceGrid.cell
                             label: fx.spaceName(modelData)
+                            glyph: "space" + (modelData ? modelData.charAt(0).toUpperCase() + modelData.slice(1) : "Off")
                             on: backend.soundSpace === modelData
                             onClicked: backend.soundSpace = modelData
                         }
                     }
                 }
-                RowLayout {
+                Rectangle {
                     Layout.fillWidth: true
                     Layout.leftMargin: 18; Layout.rightMargin: 18
-                    spacing: 10
+                    implicitHeight: 46
+                    radius: 12; color: Theme.bg; border.width: 1; border.color: Theme.line
                     opacity: backend.soundSpace ? 1 : 0.45
-                    Text {
-                        text: qsTr("Amount")
-                        font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.dim
-                    }
-                    Slider {
-                        id: amount
-                        Layout.fillWidth: true
-                        from: 0; to: 100; stepSize: 1
-                        value: backend.soundSpaceAmount
-                        enabled: backend.soundSpace !== "" && !fx.casting
-                        onMoved: backend.soundSpaceAmount = Math.round(value)
-                        Accessible.name: qsTr("Amount")
-                        background: Rectangle {
-                            x: amount.leftPadding; y: amount.topPadding + amount.availableHeight / 2 - height / 2
-                            width: amount.availableWidth; height: 4; radius: 2
-                            color: Theme.track
-                            Rectangle { width: amount.visualPosition * parent.width; height: parent.height; radius: 2; color: Theme.accent }
+                    RowLayout {
+                        anchors { fill: parent; leftMargin: 14; rightMargin: 14 }
+                        spacing: 10
+                        Text {
+                            text: qsTr("Amount")
+                            font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.text
                         }
-                        handle: Rectangle {
-                            x: amount.leftPadding + amount.visualPosition * (amount.availableWidth - width)
-                            y: amount.topPadding + amount.availableHeight / 2 - height / 2
-                            width: 16; height: 16; radius: 8; color: "white"
-                            border.color: Theme.accent; border.width: 3
+                        Slider {
+                            id: amount
+                            Layout.fillWidth: true
+                            from: 0; to: 100; stepSize: 1
+                            value: backend.soundSpaceAmount
+                            enabled: backend.soundSpace !== "" && !fx.casting
+                            onMoved: backend.soundSpaceAmount = Math.round(value)
+                            Accessible.name: qsTr("Amount")
+                            background: Rectangle {
+                                x: amount.leftPadding; y: amount.topPadding + amount.availableHeight / 2 - height / 2
+                                width: amount.availableWidth; height: 4; radius: 2
+                                color: Theme.track
+                                Rectangle { width: amount.visualPosition * parent.width; height: parent.height; radius: 2; color: Theme.accent }
+                            }
+                            handle: Rectangle {
+                                x: amount.leftPadding + amount.visualPosition * (amount.availableWidth - width)
+                                y: amount.topPadding + amount.availableHeight / 2 - height / 2
+                                width: 16; height: 16; radius: 8; color: "white"
+                                border.color: Theme.accent; border.width: 3
+                            }
+                            TapHandler { onDoubleTapped: backend.soundSpaceAmount = 50 }
                         }
-                        TapHandler { onDoubleTapped: backend.soundSpaceAmount = 50 }
-                    }
-                    Text {
-                        Layout.preferredWidth: 38
-                        horizontalAlignment: Text.AlignRight
-                        text: backend.soundSpaceAmount + "%"
-                        font.family: Theme.mono; font.pixelSize: 12; color: backend.soundSpace ? Theme.accent : Theme.dim
+                        Text {
+                            Layout.preferredWidth: 38
+                            horizontalAlignment: Text.AlignRight
+                            text: backend.soundSpaceAmount + "%"
+                            font.family: Theme.mono; font.pixelSize: 12; color: backend.soundSpace ? Theme.accent : Theme.dim
+                        }
                     }
                 }
-                Text {
-                    Layout.fillWidth: true
-                    Layout.leftMargin: 18; Layout.rightMargin: 18
-                    wrapMode: Text.Wrap
-                    font.family: Theme.font; font.pixelSize: 11; color: Theme.faint; lineHeight: 1.25
+                Note {
                     text: qsTr("Plays the sound as it would ring in that place: its walls answer, sooner in a small one, longer in a big one. Only on this PC: phones, browsers and a TV you cast to hear the sound as it was made. Kept for every video.")
                 }
             }
@@ -484,27 +486,91 @@ Item {
         }
     }
 
-    // one choice of several, as a pill (the equalizer's presets, the sound spaces)
-    component Chip: AbstractButton {
-        id: chip
+    // a section's heading: its icon, its name, and what is picked on the right
+    component Head: RowLayout {
+        property string icon: ""
+        property string title: ""
+        property string picked: ""
+        property bool lit: false
+        Layout.fillWidth: true
+        Layout.leftMargin: 18; Layout.rightMargin: 18
+        spacing: 8
+        Icon { name: parent.icon; size: 16; color: parent.lit ? Theme.accent : Theme.dim }
+        Text {
+            Layout.fillWidth: true
+            text: parent.title
+            font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+        }
+        Text {
+            text: parent.picked
+            font.family: Theme.font; font.pixelSize: 12; color: parent.lit ? Theme.accent : Theme.dim
+        }
+    }
+
+    component Note: Text {
+        Layout.fillWidth: true
+        Layout.leftMargin: 18; Layout.rightMargin: 18
+        wrapMode: Text.Wrap
+        font.family: Theme.font; font.pixelSize: 11; color: Theme.faint; lineHeight: 1.25
+    }
+
+    // one choice of several, as a tile of a grid: a picture over its name. The picture is an icon (a sound space)
+    // or the curve of ten gains (an equalizer preset)
+    component Tile: AbstractButton {
+        id: tile
         property string label: ""
+        property string glyph: ""
+        property var curve: null
         property bool on: false
-        implicitWidth: chipText.implicitWidth + 26; implicitHeight: 32
+        readonly property color ink: on ? Theme.accent : hovered ? Theme.text : Theme.dim
+        implicitHeight: 62
         hoverEnabled: true
         Accessible.name: label
         Accessible.role: Accessible.RadioButton
         Accessible.checked: on
         background: Rectangle {
-            radius: 16
-            color: chip.on ? Theme.accentSoft : chip.hovered ? Theme.hover : "transparent"
-            border.width: 1; border.color: chip.on ? Qt.alpha(Theme.accent, 0.6) : Theme.line
+            radius: 12
+            color: tile.on ? Theme.accentSoft : tile.hovered ? Theme.hover : Theme.bg
+            border.width: 1; border.color: tile.on ? Qt.alpha(Theme.accent, 0.6) : Theme.line
         }
-        contentItem: Text {
-            id: chipText
-            text: chip.label
-            horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-            font.family: Theme.font; font.pixelSize: 12; font.weight: chip.on ? Font.DemiBold : Font.Normal
-            color: chip.on ? Theme.accent : Theme.text
+        contentItem: Item {
+            Icon {
+                visible: tile.glyph !== ""
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: 9
+                name: tile.glyph; size: 22; stroke: 1.7; color: tile.ink
+            }
+            Canvas {         // the preset's curve, 31 Hz to 16 kHz (±7 dB tall: presets stay within that, and ±12 drew them flat)
+                id: mini
+                visible: tile.curve !== null
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: 8; width: 44; height: 24
+                property color ink: tile.ink
+                onInkChanged: requestPaint()
+                onPaint: {
+                    const ctx = getContext("2d"), g = tile.curve
+                    ctx.reset()
+                    if (!g || g.length < 10) return
+                    const pts = g.map((v, i) => [2 + i * (width - 4) / 9, height / 2 - Math.max(-1, Math.min(1, v / 7)) * (height / 2 - 3)])
+                    ctx.beginPath(); ctx.moveTo(0, height / 2); ctx.lineTo(width, height / 2)
+                    ctx.lineWidth = 1; ctx.strokeStyle = Qt.alpha(ink, 0.25); ctx.stroke()
+                    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1])
+                    for (let i = 0; i < 9; i++) {
+                        const mx = (pts[i][0] + pts[i + 1][0]) / 2
+                        ctx.bezierCurveTo(mx, pts[i][1], mx, pts[i + 1][1], pts[i + 1][0], pts[i + 1][1])
+                    }
+                    ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.strokeStyle = ink; ctx.stroke()
+                }
+            }
+            Text {
+                anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 4; rightMargin: 4; bottomMargin: 8 }
+                text: tile.label
+                horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideRight
+                fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9
+                font.family: Theme.font; font.pixelSize: 11; font.weight: tile.on ? Font.DemiBold : Font.Normal
+                color: tile.on ? Theme.accent : Theme.text
+            }
         }
     }
 

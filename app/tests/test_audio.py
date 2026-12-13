@@ -314,14 +314,17 @@ def test_sound_spaces_and_their_filter():
     f = audio.space_filter("hall", 50)
     assert f == audio.space_filter("hall", 50) and f != audio.space_filter("cave", 50)
     assert f.startswith("@space:lavfi=[volume=") and f.count("aecho=") == 3 and f.endswith("alimiter=limit=0.97:level=0]")
-    # the names space_commands talks to: the 1st filter of the graph, and the 9th (the echo copy's level)
+    # the names space_commands talks to: the 1st filter of the graph, and the 3rd (the echo copy's level)
     graph = f[len("@space:lavfi=["):-1].replace(";", ",").split(",")
     names = ["".join(part.split("]")[-1] for part in g.split("[")).split("=")[0] for g in graph]   # labels off
-    assert names[0] == "volume" and names[8] == "volume"
+    assert names[0] == "volume" and names[2] == "volume"
+    wide = audio.space_filter("hall", 50, "stereo")         # stereo: each side gets echoes of its own
+    assert wide.count("aecho=") == 6 and "pan=mono|c0=FL" in wide and "pan=mono|c0=FR" in wide
+    assert wide.split(",")[:3] == f.split(",")[:3]          # the same two names in both forms
     assert audio.space_commands("hall", 50, 50) == [] and audio.space_commands("", 0, 100) == []
     assert audio.space_commands("hall", 50, 0) == [
         ("af-command", "space", "volume", "0dB", "Parsed_volume_0"),
-        ("af-command", "space", "volume", "0", "Parsed_volume_8")]
+        ("af-command", "space", "volume", "0", "Parsed_volume_2")]
 
 
 def test_mpv_plays_a_burst_in_a_room_and_in_a_cave(tmp_path):
