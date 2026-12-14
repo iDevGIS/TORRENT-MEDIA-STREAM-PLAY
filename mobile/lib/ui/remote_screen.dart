@@ -713,7 +713,12 @@ class _PeersScreenState extends State<PeersScreen> with SingleTickerProviderStat
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(titleOf(v), maxLines: 1, overflow: TextOverflow.ellipsis, style: sora(22, color: t.text)),
                       const SizedBox(height: 2),
-                      Text(pct >= 100 ? 'All on the PC · sharing it' : '$pct% on the PC · start and end first, then in order',
+                      Text(
+                          pcPaused
+                              ? (pct >= 100 ? 'All on the PC · stopped' : '$pct% on the PC · stopped')
+                              : pct >= 100
+                                  ? 'All on the PC · sharing it'
+                                  : '$pct% on the PC · start and end first, then in order',
                           style: tx(13, w: 600, color: t.dim)),
                       const SizedBox(height: 10),
                       Bar(pct / 100, height: 10),

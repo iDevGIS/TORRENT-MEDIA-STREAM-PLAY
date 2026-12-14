@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.24] - 2026-12-14
+
+### Fixed
+- **TMSP Deck: a stopped video's swarm page says so.** Under its name it read "All on the PC · sharing it" while
+  the video was stopped on the PC; now "All on the PC · stopped" (or "42% on the PC · stopped").
+
 ## [1.33.23] - 2026-12-14
 
 ### Added
