@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.25)
+## The app (`app/`, v1.34.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 160 passed
+python -m pytest -q              # must print 165 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.25   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.34.0   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -735,6 +735,23 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   Activities and background pushes later; a new capability or extension = a new profile, fetched again in Codemagic).
   App Store Connect: "TMSP Deck", Apple ID 6845540792. The build number is pubspec's: one TestFlight upload per
   version (the workflow stops if it is already there). `ITSAppUsesNonExemptEncryption` = false, as Desktop Deck.
+- **Pictures along the seek bar** (`deck/strip.py`, `tests/test_strip.py`; phone `lib/deck/film_strip.dart`,
+  `player_screen.dart _Scrub` / `_filmFor`, `test/film_strip_test.dart`; the same shape as Desktop Deck's
+  `film_strip.dart`, 0.2.79): **the phone says which moments, the PC only cuts.** A sheet = `n` pictures, the first
+  at `at` ms and one every `step` ms after, 5 in a row (`COLS`), at most 25 (`MAX`), longest side 160 px, as one
+  JPEG, at the cover server's `/s/<key>/<video>[:<file index>]/<at>-<step>-<n>` (the state's `strip`, "" through
+  the relay; the tunnel's queue counts `/s/` with covers and bands). One sheet of 20 over the whole video when the
+  player has the length (`FilmStrip._loadWide`), fine sheets (25 pictures, `stripStepFor` apart: 1 s for a short
+  video up to 4 min for a very long one) only around a dragging finger, 6 kept decoded. **Cut with PyAV alone**
+  (the build leaves out Pillow and numpy): `skip_frame = NONKEY` and a seek to the key frame before each moment
+  (a key frame is whole and near enough for a picture 160 px wide), then one filter graph `scale → format=yuvj420p
+  → tile` and one MJPEG frame; 20 pictures take 0.3 – 0.9 s on the demo files. `Strips` cuts one sheet at a time,
+  keeps 32 in memory and never tries a file again that failed. **Only a file that is all on the PC**
+  (`Library.file_on_disk`: a hole decodes as green blocks; Tears of Steel at 5 % gave "no picture") and not music;
+  anything else is 404 and the phone's strip is `dead` (no bar, the plain line). HDR pictures are not tone-mapped
+  (PyAV's ffmpeg has `tonemap` but no `zscale`). Tried on the Xiaomi against the app run from source with a
+  scratch profile: pairing a phone with a second copy on the same PC needs the link with `h=` and `p=` (the typed
+  code always asks port 47295, the installed app's).
 - Tests: `tests/test_deck.py` (ports: random; the video test uses 46896/46897 like test_cast), `tests/test_version.py`.
 
 ## Link members: browsers (`app/p2pstream/deck/links.py`, `LinksPage.qml`, `link/`, `tests/test_links.py`, `test_link_web.py`)

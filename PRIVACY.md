@@ -122,7 +122,8 @@ one-time address. It cannot be reached from other computers.
   never make a phone a Remote: only you can, on the PC. Make a phone a Remote only if you trust who holds it.
   For an album, the phone also gets each track's tags (title, artist), its cover, what the sound is (format, bit rate)
   and, for the player's spectrum, a summary of how loud each pitch is over time, worked out on this PC from the file
-  and kept with the covers in the app's data folder.
+  and kept with the covers in the app's data folder. For a video that is all on this PC, the phone's seek bar gets
+  small pictures of moments it asks for, cut on this PC from the file and kept in memory only.
 - **Watching on a phone:** the app opens a server on this computer's address on your local network, under a random,
   one-time address, and the phone's player reads the video from it, as a TV does when casting. The video itself is
   not encrypted on your network. Anyone on your network who has that address could play the video while the phone

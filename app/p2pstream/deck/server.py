@@ -53,6 +53,10 @@ class DeckHost:
         """Path of an album track's sound bands (deck/bands.py), or None (not yet / not known)."""
         return None
 
+    def strip(self, key: str, spec: str) -> bytes | None:
+        """A sheet of small pictures along a video (deck/strip.py) as JPEG bytes, or None."""
+        return None
+
     def phone_gone(self, device: str) -> None:
         """The phone disconnected or was unpaired: stop what it was watching."""
 
@@ -225,10 +229,11 @@ class DeckServer:
         extra = dict(self.info.extra)
         if via in ("lan", "p2p"):       # p2p: loopback, which the session turns into the phone's tunnel (deck/p2p.py)
             s.cover_base = f"http://{local}:{self.cover_port}/c/{s.cover_key}/"
-            extra.update(covers=s.cover_base, bands=s.cover_base.replace("/c/", "/b/", 1))
+            extra.update(covers=s.cover_base, bands=s.cover_base.replace("/c/", "/b/", 1),
+                         strip=s.cover_base.replace("/c/", "/s/", 1))
         else:                           # the cover server is on the LAN only: the phone draws its posters
             s.cover_base = ""
-            extra.update(covers="", bands="")
+            extra.update(covers="", bands="", strip="")
         extra["via"] = via
         s.info = Info(self.info.name, self.info.version, self.info.build, extra)
         return s
@@ -388,6 +393,19 @@ class DeckServer:
 
             def do_GET(self):
                 parts = self.path.split("?")[0].split("/")       # "", "c" (cover) or "b" (bands), key, lid
+                if len(parts) == 5 and parts[1] == "s":          # "", "s", key, lid[:file], at-step-n: a sheet of pictures
+                    s = srv._keys.get(parts[2])
+                    body = srv.host.strip(urllib.parse.unquote(parts[3]), parts[4]) if s is not None and s.ready else None
+                    if not body:
+                        self.send_error(404)
+                        return
+                    self.send_response(200)
+                    self.send_header("Content-Type", "image/jpeg")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.send_header("Cache-Control", "private, max-age=300")
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
                 kind = parts[1] if len(parts) == 4 else ""
                 s = srv._keys.get(parts[2]) if kind in ("c", "b") else None
                 path = None

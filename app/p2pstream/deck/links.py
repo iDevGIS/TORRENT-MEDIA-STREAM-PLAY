@@ -474,10 +474,11 @@ class LinkGate:
         extra = {k: v for k, v in srv.info.extra.items() if k != "relay"}      # the phones' way in is not theirs
         if via == "p2p":                 # loopback, which the session turns into the browser's tunnel (deck/p2p.py)
             s.cover_base = f"http://{local}:{srv.cover_port}/c/{s.cover_key}/"
-            extra.update(covers=s.cover_base, bands=s.cover_base.replace("/c/", "/b/", 1))
+            extra.update(covers=s.cover_base, bands=s.cover_base.replace("/c/", "/b/", 1),
+                         strip=s.cover_base.replace("/c/", "/s/", 1))
         else:
             s.cover_base = ""
-            extra.update(covers="", bands="")
+            extra.update(covers="", bands="", strip="")
         extra.update(via=via, link=True)
         s.info = Info(srv.info.name, srv.info.version, srv.info.build, extra)
         return s

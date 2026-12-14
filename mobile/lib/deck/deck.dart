@@ -229,6 +229,32 @@ class Deck extends ChangeNotifier {
   /// An album track's sound bands for the visualizer (`<id>:<file index>`); '' when the PC can't send them.
   String bandsUrl(String id) => (state['bands'] as String? ?? '').isEmpty ? '' : '${state['bands']}${Uri.encodeComponent(id)}';
 
+  /// True when the PC cuts small pictures along a video (film_strip.dart): a PC from 1.34, on the LAN or peer to peer.
+  bool get stripOk => (state['strip'] as String? ?? '').isNotEmpty;
+
+  /// A sheet of small pictures of a video ([id], or `<id>:<file index>` for an episode): [n] of them, the first at
+  /// [at] ms and one every [step] ms after it. Throws when the PC has none (not all of the file is there yet).
+  Future<Uint8List> fetchStrip(String id, int at, int step, int n) async {
+    final base = state['strip'] as String? ?? '';
+    if (base.isEmpty) throw StateError('no strip');
+    final c = HttpClient()..connectionTimeout = const Duration(seconds: 5);
+    try {
+      final rs = await (await c.getUrl(Uri.parse('$base${Uri.encodeComponent(id)}/$at-$step-$n'))).close().timeout(const Duration(seconds: 20));
+      if (rs.statusCode != 200) {
+        await rs.drain<void>();
+        throw StateError('no strip: ${rs.statusCode}');
+      }
+      final b = BytesBuilder(copy: false);
+      await for (final chunk in rs.timeout(const Duration(seconds: 20))) {
+        b.add(chunk);
+        if (b.length > 1024 * 1024) throw StateError('too big');
+      }
+      return b.takeBytes();
+    } finally {
+      c.close(force: true);
+    }
+  }
+
   Future<void> start() async {
     _device = await store.deviceId();
     _intro = await _makeIntro();

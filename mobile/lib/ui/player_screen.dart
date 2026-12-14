@@ -19,6 +19,7 @@ import 'package:media_kit_video/media_kit_video.dart';
 import '../core/crossfade.dart';
 import '../core/queue.dart';
 import '../deck/deck.dart';
+import '../deck/film_strip.dart';
 import '../deck/hls_proxy.dart';
 import '../deck/playback.dart';
 import '../deck/spectrum.dart';
@@ -61,6 +62,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
   String error = '';
   int episode = -1;
   late String id = widget.id;
+  FilmStrip? _film; // small pictures along the video that plays, for the seek bar
+  String _filmOf = '';
   bool fromStart = false;
   List<Map<String, dynamic>> eps = const [];
   Timer? _save;
@@ -673,6 +676,20 @@ class _PlayerScreenState extends State<PlayerScreen> {
     }
   }
 
+  /// The pictures along what plays now: made once per video (or episode) and length; null for music, for a PC
+  /// that cuts none (older, or reached through the relay) and until the length is known.
+  FilmStrip? _filmFor(Duration total) {
+    final key = episode >= 0 ? '$id:$episode' : id;
+    final want = total > Duration.zero && deck.stripOk && deck.video(id)?['music'] != true ? '$key|${total.inSeconds}' : '';
+    if (want != _filmOf) {
+      _filmOf = want;
+      final old = _film;
+      _film = want.isEmpty ? null : FilmStrip(total: total, fetch: (at, step, n) => deck.fetchStrip(key, at, step, n));
+      if (old != null) WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose()); // still on screen this frame
+    }
+    return _film;
+  }
+
   @override
   void dispose() {
     _save?.cancel();
@@ -687,6 +704,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     if (mine) _last = null;
     if (phase != 'idle' && mine) deck.cmd('stop', {'id': id}); // the PC closes the stream (and pauses the video again if it was)
     Playback.it?.detach(player);
+    _film?.dispose();
     _tailDrop();
     _inTimer?.cancel();
     unawaited(_closeHls());
@@ -852,6 +870,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
                       Expanded(
                         child: Column(mainAxisSize: MainAxisSize.min, children: [
                           _Scrub(
+                            film: _filmFor(dur),
+                            peek: _seeking ? _seekTo : null,
                             value: total > 0 ? now / total : 0,
                             buffered: total > 0 ? buf.inMilliseconds / 1000 / total : 0,
                             onStart: (f) => setState(() {
@@ -1530,22 +1550,83 @@ class _SpectrumPainter extends CustomPainter {
 
 /// The progress line: played (the gradient), buffered (light), and a knob you drag.
 class _Scrub extends StatelessWidget {
-  const _Scrub({required this.value, required this.buffered, required this.onStart, required this.onMove, required this.onEnd});
+  const _Scrub(
+      {required this.value, required this.buffered, required this.onStart, required this.onMove, required this.onEnd, this.film, this.peek});
   final double value, buffered;
   final ValueChanged<double> onStart, onMove, onEnd;
 
+  /// Small pictures along the video (null: none): a strip over the line, and while a finger drags ([peek], the
+  /// second it is at) the picture of that moment over the knob.
+  final FilmStrip? film;
+  final double? peek;
+
   @override
-  Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
+  Widget build(BuildContext context) {
+    final s = film;
+    if (s == null) return _line(context, null);
+    return ListenableBuilder(listenable: s, builder: (context, _) => _line(context, s.ready ? s : null));
+  }
+
+  Widget _line(BuildContext context, FilmStrip? film) => LayoutBuilder(builder: (context, c) {
         final w = c.maxWidth;
         double f(Offset o) => (o.dx / w).clamp(0.0, 1.0);
         final v = value.clamp(0.0, 1.0);
+        final at = peek;
+        if (film != null) {
+          const stripH = 30.0, peekW = 132.0;
+          final peekH = peekW / film.aspect;
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onHorizontalDragStart: (d) => onStart(f(d.localPosition)),
+            onHorizontalDragUpdate: (d) => onMove(f(d.localPosition)),
+            onHorizontalDragEnd: (_) => onEnd(v),
+            onTapUp: (d) => onEnd(f(d.localPosition)),
+            child: Stack(clipBehavior: Clip.none, children: [
+              Column(mainAxisSize: MainAxisSize.min, children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: SizedBox(height: stripH, width: w, child: CustomPaint(painter: _FilmPainter(film, v))),
+                ),
+                const SizedBox(height: 4),
+                _bar(w, v),
+              ]),
+              if (at != null)
+                Positioned(
+                  left: (v * w - peekW / 2).clamp(0.0, math.max(0.0, w - peekW)),
+                  bottom: stripH + 4 + 22 + 6,
+                  child: Container(
+                    width: peekW,
+                    decoration: BoxDecoration(
+                        color: const Color(0xE6101218),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: const Color(0x52FFFFFF)),
+                        boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 12, offset: Offset(0, 4))]),
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      SizedBox(
+                          width: peekW,
+                          height: peekH,
+                          child: CustomPaint(painter: _TilePainter(film.near(Duration(milliseconds: (at * 1000).round()))))),
+                      Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 3),
+                          child: Text(clock(at), style: mono(12, color: Colors.white))),
+                    ]),
+                  ),
+                ),
+            ]),
+          );
+        }
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
           onHorizontalDragStart: (d) => onStart(f(d.localPosition)),
           onHorizontalDragUpdate: (d) => onMove(f(d.localPosition)),
           onHorizontalDragEnd: (_) => onEnd(v),
           onTapUp: (d) => onEnd(f(d.localPosition)),
-          child: SizedBox(
+          child: _bar(w, v),
+        );
+      });
+
+  Widget _bar(double w, double v) => SizedBox(
             height: 22,
             child: Stack(alignment: Alignment.centerLeft, clipBehavior: Clip.none, children: [
               Container(height: 4, decoration: BoxDecoration(color: const Color(0x38FFFFFF), borderRadius: BorderRadius.circular(2))),
@@ -1565,9 +1646,49 @@ class _Scrub extends StatelessWidget {
                 ),
               ),
             ]),
-          ),
-        );
-      });
+          );
+}
+
+/// The strip over the seek bar: as many pictures of the whole video as fit, dim after where it plays, a line there.
+class _FilmPainter extends CustomPainter {
+  _FilmPainter(this.film, this.at);
+  final FilmStrip film;
+  final double at;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final slots = math.max(1, (size.width / (size.height * film.aspect)).round());
+    final w = size.width / slots;
+    final paint = Paint()..filterQuality = FilterQuality.medium;
+    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFF0B0C12));
+    for (var k = 0; k < slots; k++) {
+      final tile = film.wide((k + 0.5) / slots);
+      if (tile == null) continue;
+      canvas.drawImageRect(tile.image, tile.src, Rect.fromLTWH(k * w, 0, w + 0.5, size.height), paint);
+    }
+    final x = at * size.width;
+    canvas.drawRect(Rect.fromLTRB(x, 0, size.width, size.height), Paint()..color = const Color(0x4D000000));
+    canvas.drawRect(Rect.fromLTWH((x - 1).clamp(0.0, size.width - 2), 0, 2, size.height), Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(_FilmPainter old) => true;
+}
+
+/// One picture of a sheet, filling its box.
+class _TilePainter extends CustomPainter {
+  _TilePainter(this.tile);
+  final StripTile? tile;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFF0B0C12));
+    final t = tile;
+    if (t != null) canvas.drawImageRect(t.image, t.src, Offset.zero & size, Paint()..filterQuality = FilterQuality.medium);
+  }
+
+  @override
+  bool shouldRepaint(_TilePainter old) => true;
 }
 
 /// How the video gets here: the PC, a moving line, this phone; on your Wi-Fi or peer to peer, how long a ping takes.

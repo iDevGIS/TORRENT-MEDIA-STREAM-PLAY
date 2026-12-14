@@ -29,6 +29,7 @@ from .. import playlists
 from ..names import pretty_title
 from . import crypto, hls
 from .bands import Bands
+from . import strip as strip_mod
 from .phones import REMOTE, PhoneBook
 from .server import DeckHost
 from .session import Refused
@@ -92,6 +93,7 @@ class LibraryHost(DeckHost):
         self._art: dict[str, str] = {}      # "<lid>:<file index>" -> an album track's cover on disk (from `video`)
         self._src: dict[str, str] = {}      # "<lid>:<file index>" -> a downloaded album track (from `video`), for its bands
         self._bands = Bands()
+        self._strips = strip_mod.Strips()
         self._uploads: dict[str, tuple[str, int, bytearray]] = {}   # device -> (upload id, next seq, a .torrent so far)
         # the live room belongs to the GUI (DeckBridge sets these): (lid) -> "" or an error code; () -> None
         self.go_live = lambda lid: "failed"
@@ -134,6 +136,21 @@ class LibraryHost(DeckHost):
         if not idx.isdigit() or key not in self._src:
             return None
         return self._bands.get(self._src[key], os.path.join(self.lib.cover_dir, lid, f"{int(idx)}.bands"))
+
+    def strip(self, key: str, spec: str) -> bytes | None:
+        """Small pictures along a video for a phone's seek bar (deck/strip.py): `key` is "<video>" or
+        "<video>:<file index>", `spec` "<at>-<step>-<n>" in ms. Only a file that is all on this PC, and not music."""
+        lid, _, idx = key.partition(":")
+        q = strip_mod.parse(spec)
+        if q is None or lid not in self.lib.lessons or (idx and not (idx.isdigit() and len(idx) <= 6)):
+            return None
+        try:
+            if self.lib.is_music(lid):
+                return None
+            path = self.lib.file_on_disk(lid, int(idx) if idx else -1)
+        except Exception:
+            return None
+        return self._strips.get(path, *q) if path else None
 
     # -- rows ---------------------------------------------------------------------------------------------------------
     # A frame holds 11 KB of JSON (crypto.MAX_INNER_BYTES), so `library` and `video` (an album's 100 tracks) come in

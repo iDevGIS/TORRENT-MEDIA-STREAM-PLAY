@@ -18,7 +18,7 @@ SCREENS = [
     ("Details", "details", "viewer", "03e Film details · play / resume, add to a playlist, Share (a link to this video), what the PC has, file, more"),
     ("Paused", "paused", "viewer", "03c Open a video that is paused on the PC"),
     ("Pcs", "pcs", "viewer", "03f Your PCs · paired with several PCs, watch one at a time: switch, pair another, forget · each PC with the picture and colour it set for itself"),
-    ("Player", "player", "viewer", "04a Player · watch while the PC downloads; Share by the title (a link to this video, episode and second)"),
+    ("Player", "player", "viewer", "04a Player · watch while the PC downloads; Share by the title (a link to this video, episode and second); pictures along the seek bar (20 moments of the whole video, cut by the PC, for a video that is all there; while a finger drags, the picture of that moment follows it in a box with its time; none through the relay, for music or in a live room)"),
     ("Quality", "quality", "viewer", "04b Quality (ABR) and route"),
     ("Episodes", "episodes", "viewer", "04c Player · a series: every episode under the picture, like an album's tracks, with a still of each one watched"),
     ("Tracks", "tracks", "viewer", "04d Sound & subtitles · CC on the picture: the video's sound tracks and subtitles, subtitle files, Subtitle style"),

@@ -111,7 +111,7 @@
    "y": 0,
    "w": 390,
    "h": 844,
-   "title": "04a Player · watch while the PC downloads; Share by the title (a link to this video, episode and second)",
+   "title": "04a Player · watch while the PC downloads; Share by the title (a link to this video, episode and second); pictures along the seek bar (20 moments of the whole video, cut by the PC, for a video that is all there; while a finger drags, the picture of that moment follows it in a box with its time; none through the relay, for music or in a live room)",
    "is_interactive": true
   },
   "PlayerDark.dc.html": {
@@ -119,7 +119,7 @@
    "y": 1204,
    "w": 390,
    "h": 844,
-   "title": "04a Player · watch while the PC downloads; Share by the title (a link to this video, episode and second) · dark",
+   "title": "04a Player · watch while the PC downloads; Share by the title (a link to this video, episode and second); pictures along the seek bar (20 moments of the whole video, cut by the PC, for a video that is all there; while a finger drags, the picture of that moment follows it in a box with its time; none through the relay, for music or in a live room) · dark",
    "is_interactive": true
   },
   "Quality.dc.html": {

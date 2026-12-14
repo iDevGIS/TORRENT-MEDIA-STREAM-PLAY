@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.34.0] - 2026-12-15
+
+### Added
+- **TMSP Deck: pictures along the seek bar.** A video's seek bar on the phone has a strip of small pictures of the
+  whole video, and while you drag, the picture of the moment under your finger follows it with its time: you see
+  where you are going before you let go. The PC cuts the pictures from the file when the phone asks; at home and
+  away from home (peer to peer). For a video that is all on the PC; not for music, a live room, or a phone reaching
+  the PC through the relay only.
+
 ## [1.33.25] - 2026-12-15
 
 ### Fixed

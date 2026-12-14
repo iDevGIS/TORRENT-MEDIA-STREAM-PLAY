@@ -182,7 +182,7 @@ class Tunnel:
         more): past eight they got 429 and stayed drawn posters, and a video opened in that moment was refused too.
         Now they wait their turn, and the video's requests go ahead of covers and sound bars (/c/, /b/)."""
         while self.waiting and len(self.open) < MAX_OPEN:
-            i = next((k for k, v in self.waiting.items() if not v[1].startswith(("/c/", "/b/"))),
+            i = next((k for k, v in self.waiting.items() if not v[1].startswith(("/c/", "/b/", "/s/"))),
                      next(iter(self.waiting)))
             port, path, rng = self.waiting.pop(i)
             ev = threading.Event()
