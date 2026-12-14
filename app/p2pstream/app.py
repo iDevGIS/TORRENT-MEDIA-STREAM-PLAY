@@ -26,7 +26,7 @@ from .engine import Library, make_session  # noqa: E402
 from .migrate import OLD_NAME, migrate  # noqa: E402
 from .tray import Tray, logo_icon  # noqa: E402
 from .updater import Updater, run_setup, installed_dir  # noqa: E402
-from . import single  # noqa: E402
+from . import filmstrip, single  # noqa: E402
 from . import mpvitem  # noqa: E402,F401  (registers the MpvVideo QML type)
 
 PKG = os.path.join(resource_dir(), "p2pstream") if hasattr(sys, "_MEIPASS") else os.path.dirname(__file__)
@@ -183,6 +183,8 @@ def main(argv: list[str] | None = None) -> int:
     library.load()
 
     engine = QQmlApplicationEngine()
+    film_strips = filmstrip.StripProvider(library)     # pictures along the player's seek bar
+    engine.addImageProvider(filmstrip.NAME, film_strips)
     translator = QTranslator()
 
     def set_language(code: str):

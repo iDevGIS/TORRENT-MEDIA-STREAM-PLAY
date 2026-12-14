@@ -141,3 +141,46 @@ def test_a_paired_phone_gets_a_sheet_from_the_cover_server_and_nobody_else(tmp_p
         p.close()
     finally:
         srv.stop()
+
+
+def test_the_pcs_own_player_gets_its_sheets_from_the_same_cutter(tmp_path):
+    """filmstrip.py: the address QML asks at, and the image provider behind it (the player's seek bar)."""
+    from PySide6.QtCore import QSize
+
+    from p2pstream import filmstrip
+
+    path = str(tmp_path / "clip.mp4")
+    _clip(path)
+
+    class Lib:
+        music, whole = False, True
+
+        def is_music(self, lid):
+            return self.music
+
+        def file_on_disk(self, lid, index=-1):
+            return path if self.whole and lid == "a" * 40 and index in (-1, 2) else ""
+
+        def current_video(self, lid):
+            return 2
+
+    lib, lid = Lib(), "a" * 40
+    assert filmstrip.source(lib, lid) == f"image://strip/{lid}:2"
+    assert filmstrip.source(lib, "") == ""
+    lib.music = True
+    assert filmstrip.source(lib, lid) == ""                      # an album has no pictures
+    lib.music, lib.whole = False, False
+    assert filmstrip.source(lib, lid) == ""                      # not all of it is here yet
+    lib.whole = True
+
+    assert filmstrip.parse(f"{lid}:2/500-1000-10") == (lid, 2, (500, 1000, 10))
+    for bad in ("", lid, f"{lid}/500-1000-10", f"{lid}:x/500-1000-10", f"{lid}:2/nonsense", f"{lid}:2/0-1000-99"):
+        assert filmstrip.parse(bad) is None
+
+    p = filmstrip.StripProvider(lib)
+    size = QSize()
+    img = p.requestImage(f"{lid}:2/500-1000-10", size, QSize())
+    w, h = strip.tile_size(320, 136)
+    assert (img.width(), img.height()) == (w * 5, h * 2) and (size.width(), size.height()) == (w * 5, h * 2)
+    assert p.requestImage(f"{lid}:7/500-1000-10", QSize(), QSize()).isNull()     # a file that is not here
+    assert p.requestImage("nonsense", QSize(), QSize()).isNull()

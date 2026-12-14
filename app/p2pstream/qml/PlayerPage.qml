@@ -19,6 +19,7 @@ Item {
         if (what.indexOf(",") > 0) { for (const w of what.split(",")) devShow(w); return }
         if (what === "hdr") { backend.hdrOutput = !backend.hdrOutput; return }     // switch HDR mode while playing
         if (what === "full") { toggleFull(); return }
+        if (what === "film") { seek.devHover = 0.62; return }  // the seek bar's picture, as if the mouse pointed there
         if (what === "pip") { togglePip(); return }
         if (what === "mini") { leave(); return }             // on to the library while it plays: the mini player
         if (what === "cast") { openCast(); return }
@@ -103,6 +104,14 @@ Item {
     property bool controlsShown: true
     readonly property var cur: backend.current
     readonly property bool ready: backend.phase === "ready"
+    // pictures along the seek bar (SeekBar.film): asked when a file is ready, and again now and then while it
+    // has none (a video still downloading gets them once it is whole); never for music or a cast
+    property string filmSource: ""
+    readonly property bool filmMay: ready && !album && !casting && !bare
+    function askFilm() { filmSource = filmMay ? backend.filmStrip() : "" }
+    onFilmMayChanged: askFilm()
+    Connections { target: backend; function onPlayerChanged() { if (player.filmSource !== "" || !player.ready) player.askFilm() } }
+    Timer { interval: 20000; repeat: true; running: player.filmMay && player.filmSource === ""; onTriggered: player.askFilm() }
     // menus over the video: in HDR mode they need windows of their own to show above the native video
     readonly property int popupKind: video.nativeActive ? Popup.Window : Popup.Item
 
@@ -708,6 +717,17 @@ Item {
                 onDoubleClicked: if (player.mini) return; else if (player.pip) player.togglePip(); else player.toggleFull()
             }
 
+            // the picture of the moment the mouse points at on the seek bar, over the bottom of the video
+            FilmPeek {
+                id: filmPeek
+                bar: seek
+                z: 5
+                // the seek bar starts 20 px into the controls; fullscreen's controls float 24 px in and stand over the video
+                readonly property real barX: (player.full ? 24 : 0) + 20
+                x: Math.max(8, Math.min(parent.width - width - 8, barX + seek.hoverX - width / 2))
+                y: parent.height - height - 10 - (player.full ? 24 + controls.height : 0)
+            }
+
             // on air: the room's chat and the phones' hearts over the video, and the host's own line
             LiveOverlay {
                 id: liveOverlay
@@ -1128,7 +1148,7 @@ Item {
             bottom: parent.bottom
             margins: player.full ? 24 : 0
         }
-        height: 104
+        height: 104 + (seek.implicitHeight - 22)
         radius: player.full ? 18 : 0
         color: player.full ? Qt.rgba(0.07, 0.08, 0.1, 0.82) : Theme.bar
         visible: (!player.full || player.controlsShown) && !player.bare
@@ -1153,7 +1173,10 @@ Item {
             spacing: 6
 
             SeekBar {
+                id: seek
                 Layout.fillWidth: true
+                film: player.filmSource
+                tipOn: !filmPeek.on
                 position: player.pos
                 duration: player.dur
                 segments: backend.segments

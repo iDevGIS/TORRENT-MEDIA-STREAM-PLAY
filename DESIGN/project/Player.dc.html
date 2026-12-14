@@ -246,7 +246,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #8B93
         </sc-if>
       </div>
 
-      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 104px; box-sizing: border-box; background: {{k.bar}}; color: {{k.text}}; border-top: 1px solid {{k.barLine}}; display: flex; flex-direction: column">
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{barH}}px; box-sizing: border-box; background: {{k.bar}}; color: {{k.text}}; border-top: 1px solid {{k.barLine}}; display: flex; flex-direction: column">
+        <!-- pictures along the seek bar (1.34.2): 20 moments of the whole video, cut from the file once it is all here; dimmed after the play position; pointing at the bar shows that moment in a box over the picture -->
+        <sc-if value="{{filmOn}}" hint-placeholder-val="{{ false }}">
+          <div style="position: relative; height: 34px; margin: 10px 20px 0; border-radius: 6px; overflow: hidden; display: flex; box-shadow: 0 0 0 1px rgba(255,255,255,.16); flex-shrink: 0" aria-hidden="true">
+            <sc-for list="{{filmTiles}}" as="f" hint-placeholder-count="20"><span style="flex: 1; height: 100%; background: {{f.bg}}; border-right: 1px solid rgba(0,0,0,.28); display: block"></span></sc-for>
+            <span style="position: absolute; left: {{pos}}%; right: 0; top: 0; bottom: 0; background: rgba(0,0,0,.3); display: block"></span>
+            <span style="position: absolute; left: {{pos}}%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; display: block"></span>
+          </div>
+        </sc-if>
         <div style="display: flex; align-items: center; gap: 14px; padding: 14px 20px 0">
           <span style="font-family: 'Geist Mono', monospace; font-size: 12px; min-width: 44px">{{curTime}}</span>
           <div class="seekwrap" style="flex: 1; position: relative; height: 6px; border-radius: 3px; background: {{k.track}}">
@@ -1332,6 +1340,8 @@ class Component extends DCLogic {
       playLabel: s.playing ? 'Pause' : 'Play',
       showBigPlay: !s.playing && !buffering && menu === 'none' && !casting && !(series && this.get('upNext', 'upnext', false)),
       casting, notCasting: !casting,
+      filmOn: !casting, barH: casting ? 104 : 144,
+      filmTiles: Array.from({ length: 28 }, (_, i) => ({ bg: 'linear-gradient(' + (150 + i * 37 % 60) + 'deg, hsl(' + (212 + i * 47 % 96) + ' ' + (34 + i * 13 % 30) + '% ' + (20 + i * 29 % 26) + '%), hsl(' + (20 + i * 61 % 50) + ' ' + (40 + i * 17 % 30) + '% ' + (30 + i * 23 % 28) + '%))' })),
       series, notSeries: !series,
       titleText: musicOn ? '[Album title]' : '[Video title]',
       // Tracks / Episodes: the panel on the right (TrackPanel.qml; a series uses it too), the popup in fullscreen only

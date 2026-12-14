@@ -759,6 +759,12 @@ class Backend(QObject):
     def downloadDir(self):
         return os.path.normpath(self.lib.download_dir)
 
+    @Slot(result=str)
+    def filmStrip(self):
+        """Where the seek bar gets its small pictures of the video that plays ("" = none: music, not all here)."""
+        from . import filmstrip
+        return filmstrip.source(self.lib, self._lesson_id)
+
     @Slot(str, float, result=str)
     def snapshotPath(self, title, seconds):
         """Where the player saves a snapshot (Shift+S): Pictures/P2P Stream Play/<title> 00-12-34.png."""

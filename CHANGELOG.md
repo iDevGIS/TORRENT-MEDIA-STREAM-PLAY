@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.34.2] - 2026-12-15
+
+### Added
+- **Pictures along the seek bar in the PC's own player.** Over the seek bar, a strip of small pictures of the whole
+  video; pointing at the bar (or the strip) shows the picture of that moment with its time, and a click goes there.
+  In the window and in fullscreen. For a video that is all on the PC (one still downloading gets them when it is
+  whole); not for music or while casting.
+
 ## [1.34.1] - 2026-12-15
 
 ### Added
