@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.19] - 2026-12-14
+
 ### Added
 - **The mini player shows a song's sound**: over the cover in the sidebar's Now playing card, bars rise with the
   music in the big visualizer's colours, each with a cap that falls and a reflection under it, and the cover
