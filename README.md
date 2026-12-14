@@ -93,7 +93,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
   Grid, Icons, List, Details (a table you can sort) and Tree (a series or an album opens to its episodes or tracks),
   with Groups to put them under Series, Movies and Music. **Playlists** of your own: whole videos, single episodes
   and single songs mixed as you like, played through with shuffle and repeat, on the PC, the phone and the web page
-  alike (each keeps its own); on the PC one song crossfades into the next. A **mini player** in the sidebar keeps what plays going
+  alike (each keeps its own), and one song crossfades into the next. A **mini player** in the sidebar keeps what plays going
   while you browse. The sidebar's groups fold away, and one button on the Online card stops and starts every
   download and upload.
   - A details window shows size, speed, peers, amount shared and the files in the torrent.
@@ -138,7 +138,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 <td width="50%" valign="top"><img src="docs/screenshots/table.jpg" alt="The library as a table"><br><b>Details view.</b> A table of every video: status, progress, size and files, and more columns in a wider window (peers, speed, shared, added). Click a heading to sort by it.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/screenshots/mini.jpg" alt="Mini player in the sidebar"><br><b>Mini player.</b> Go back to the library and what plays goes on in a Now playing card in the sidebar: the picture or the cover, play / pause, previous and next, back to the player.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/mini.jpg" alt="Mini player in the sidebar"><br><b>Mini player.</b> Go back to the library and what plays goes on in a Now playing card in the sidebar: the picture, or for a song its cover with the sound drawn over it; play / pause, previous and next, back to the player.</td>
 <td width="50%" valign="top"><img src="docs/screenshots/golive.jpg" alt="Go live"><br><b>Go live.</b> Pick a video, name the room and choose who may join: every paired phone and Link member, or only the ones you tick. They see the same second you do, and can chat and send hearts.</td>
 </tr>
 <tr>
@@ -172,6 +172,10 @@ a source, so the more people watch a video, the faster it reaches the next perso
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/cast.jpg" alt="Cast to TV"><br><b>Cast to TV.</b> Finds DLNA TVs, Chromecast and AirPlay on your Wi-Fi. The TV pulls the video from your computer, and the player becomes its remote.</td>
 <td width="50%" valign="top"><img src="docs/screenshots/light-th.png" alt="8 languages, light and dark"><br><b>8 languages, light and dark.</b> Here in Thai with the light theme. It follows your system's language and theme until you pick one.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/playlists.jpg" alt="Playlists"><br><b>Playlists.</b> Lists of your own, under My library: whole videos, single episodes and single songs mixed, in the order you drag them into. Add from a video's menu, or one track or episode from its row in the Tree view. Phones and browsers each keep their own.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/queue.jpg" alt="A playlist playing"><br><b>A playlist playing.</b> The list goes on by itself, with Next and Previous, Shuffle and Repeat; the playlist button shows it beside the picture. Songs crossfade into each other over 5 seconds, on the PC, in TMSP Deck and on the Link page.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/music.jpg" alt="Music visualizer"><br><b>Music visualizer.</b> Music doesn't play over a black screen: the sound is drawn live as Spectrum, Waveform, Sine wave, Ring or Terrain, in step with what you hear. Pick one at the top; the player remembers it.</td>
