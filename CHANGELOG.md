@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **The mini player shows a song's sound**: over the cover in the sidebar's Now playing card, bars rise with the
+  music in the big visualizer's colours, each with a cap that falls and a reflection under it, and the cover
+  moves a little with the bass.
+
+### Fixed
+- **Next and Previous in the mini player follow the playlist.** They stepped to the album's next track, which also
+  ended the playlist that was playing.
+
 ## [1.33.18] - 2026-12-14
 
 ### Added

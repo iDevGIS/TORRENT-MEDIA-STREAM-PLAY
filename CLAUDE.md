@@ -196,7 +196,10 @@ python tools/version.py --set 1.33.18   # a new version: writes it for Windows, 
   playing card, while `bare` (pip or mini) hides everything but the stage. `win.inPlayer` is false then, so the
   library and the sidebar show. `PlayerPage.leave()` goes mini while it plays (not paused, not casting);
   `quit()` is the old leave (the card's close, a paused player, the storage-full button). An album has no picture:
-  the Loader is hidden (`sidebar.miniVideo`) and the card shows `nowCover`. `backend.play` of the video that already
+  the Loader is hidden (`sidebar.miniVideo`) and the card shows `nowCover`. **Its sound** (`MiniSpectrum.qml` over `nowCover`,
+  `PlayerPage.mpvItem`): the page's `MusicVisualizer` is hidden with the Loader, so `spectrumOn` also counts
+  `mini && musicOnly`; the cover's `scale` follows `beat`. The card's Next / Previous call `PlayerPage.step` (a
+  playlist's order; `playEpisode` there ended the list). `backend.play` of the video that already
   plays only emits `playerRaised` (starting its stream again restarted it); another video ends mini
   (`onPlayerChanged`, `miniFor`). Shortcuts are off (`keysOn`), HDR mode too (a native window can't sit in the
   sidebar). A live room goes on in mini: the player still leads. Dev: `P2PSTREAM_DEV_OPEN=play` +

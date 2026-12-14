@@ -263,6 +263,16 @@ Item {
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
                             sourceSize.width: 480
+                            scale: 1.04 + 0.05 * miniViz.beat        // the cover breathes with the bass
+                        }
+                        // the song's sound over its cover (the page's big visualizer is hidden while mini)
+                        MiniSpectrum {
+                            id: miniViz
+                            objectName: "miniSpectrum"
+                            anchors.fill: parent
+                            visible: miniCard.visible && !page.miniVideo
+                            mpv: miniCard.pl ? miniCard.pl.mpvItem : null
+                            playing: miniCard.pl !== null && !miniCard.pl.isPaused
                         }
                         MouseArea {
                             anchors.fill: parent
@@ -306,11 +316,11 @@ Item {
                         kind: "ghost"; compact: true
                         implicitWidth: 30; implicitHeight: 30
                         iconName: "skipPrev"; iconSize: 16
-                        visible: miniCard.pl !== null && miniCard.pl.series
-                        enabled: miniCard.pl !== null && miniCard.pl.cur.prevEpisode >= 0
+                        visible: miniCard.pl !== null && (miniCard.pl.series || miniCard.pl.queued)
+                        enabled: miniCard.pl !== null && miniCard.pl.canPrev
                         opacity: enabled ? 1 : 0.35
                         Accessible.name: qsTr("Previous")
-                        onClicked: miniCard.pl.playEpisode(miniCard.pl.cur.prevEpisode)
+                        onClicked: miniCard.pl.step(-1)          // a playlist steps in its own order
                     }
                     PauseButton {
                         objectName: "miniPause"
@@ -323,11 +333,11 @@ Item {
                         kind: "ghost"; compact: true
                         implicitWidth: 30; implicitHeight: 30
                         iconName: "skipNext"; iconSize: 16
-                        visible: miniCard.pl !== null && miniCard.pl.series
-                        enabled: miniCard.pl !== null && miniCard.pl.cur.nextEpisode >= 0
+                        visible: miniCard.pl !== null && (miniCard.pl.series || miniCard.pl.queued)
+                        enabled: miniCard.pl !== null && miniCard.pl.canNext
                         opacity: enabled ? 1 : 0.35
                         Accessible.name: qsTr("Next")
-                        onClicked: miniCard.pl.playEpisode(miniCard.pl.cur.nextEpisode)
+                        onClicked: miniCard.pl.step(1)
                     }
                     Text {
                         Layout.fillWidth: true

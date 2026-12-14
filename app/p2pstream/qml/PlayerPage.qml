@@ -223,6 +223,7 @@ Item {
     onQueueOpenChanged: if (queueOpen) { drawer = false; tracksOpen = false; effectsOpen = false; liveOpen = false }
     onQueuedChanged: { if (!queued) queueOpen = false; else if (width >= 1100 && !drawer && !full && !bare) queueOpen = true }
     Component.onCompleted: if (queued && width >= 1100 && !full && !bare) queueOpen = true
+    readonly property var mpvItem: video         // the mini player's card draws the sound from it (MiniSpectrum)
     readonly property bool canNext: queued ? !!queue.next : (cur.nextEpisode ?? -1) >= 0
     readonly property bool canPrev: queued ? !!queue.prev : (cur.prevEpisode ?? -1) >= 0
     function step(by) {
@@ -675,7 +676,7 @@ Item {
             }
             meterOn: audioMeter.visible && audioMeter.hasSound && !player.casting
             // the music visualizer, or the faint spectrum behind the equalizer (EffectsPanel)
-            spectrumOn: musicViz.visible || effectsPanel.spectrumShown
+            spectrumOn: musicViz.visible || effectsPanel.spectrumShown || (player.mini && video.musicOnly && !player.casting)
             onErrorOccurred: (msg) => errorText.text = msg
             onEndReached: if (player.queued) {                 // a playlist: the same one again, or its next item
                 if (player.casting) return
