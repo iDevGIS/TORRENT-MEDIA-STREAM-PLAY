@@ -132,6 +132,8 @@
     this.host = host;
     host.textContent = "";
     host.appendChild(this.build());
+    // the first render too: only patched nodes were bound, so nothing answered a click until something else redrew
+    Array.prototype.forEach.call(host.childNodes, bindTree);
     bindHosts(this);
     mountAll(this);
   };

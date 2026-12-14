@@ -136,6 +136,8 @@ window.DC_ASSETS = {"/_blob/0a30830bd16ef3581f1dd53e8dc0ae42": "team/top.jpg", "
     this.host = host;
     host.textContent = "";
     host.appendChild(this.build());
+    // the first render too: only patched nodes were bound, so nothing answered a click until something else redrew
+    Array.prototype.forEach.call(host.childNodes, bindTree);
     bindHosts(this);
     mountAll(this);
   };
