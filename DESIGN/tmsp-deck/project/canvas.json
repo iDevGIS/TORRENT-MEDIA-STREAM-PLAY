@@ -511,7 +511,7 @@
    "y": 0,
    "w": 390,
    "h": 844,
-   "title": "09c One playlist · Play, Shuffle / Repeat / Crossfade songs, items in their order: a film, an episode, a song; a handle to move a row, × to take it out, one that is gone",
+   "title": "09c One playlist · Play, Shuffle / Repeat, Crossfade with − / + (0 to 15 s), items in their order: a film, an episode, a song; a handle to move a row, × to take it out, one that is gone",
    "is_interactive": true
   },
   "PlaylistDark.dc.html": {
@@ -519,7 +519,7 @@
    "y": 1204,
    "w": 390,
    "h": 844,
-   "title": "09c One playlist · Play, Shuffle / Repeat / Crossfade songs, items in their order: a film, an episode, a song; a handle to move a row, × to take it out, one that is gone · dark",
+   "title": "09c One playlist · Play, Shuffle / Repeat, Crossfade with − / + (0 to 15 s), items in their order: a film, an episode, a song; a handle to move a row, × to take it out, one that is gone · dark",
    "is_interactive": true
   },
   "PlAdd.dc.html": {
@@ -543,7 +543,7 @@
    "y": 0,
    "w": 390,
    "h": 844,
-   "title": "09e Player · a playlist plays: its name and 2 of 12, Previous / Next, the three modes, its items in the order they play",
+   "title": "09e Player · a playlist plays: its name and 2 of 12, Previous / Next, Shuffle / Repeat, the crossfade's − / + under it, its items in the order they play",
    "is_interactive": true
   },
   "PlPlayerDark.dc.html": {
@@ -551,7 +551,7 @@
    "y": 1204,
    "w": 390,
    "h": 844,
-   "title": "09e Player · a playlist plays: its name and 2 of 12, Previous / Next, the three modes, its items in the order they play · dark",
+   "title": "09e Player · a playlist plays: its name and 2 of 12, Previous / Next, Shuffle / Repeat, the crossfade's − / + under it, its items in the order they play · dark",
    "is_interactive": true
   },
   "WebJoin.dc.html": {
@@ -767,7 +767,7 @@
    "y": 3812,
    "w": 390,
    "h": 844,
-   "title": "10n One playlist · Play, Shuffle / Repeat / Crossfade songs (words on a wide page), rename, delete; numbered rows moved by their handle",
+   "title": "10n One playlist · Play, Shuffle / Repeat (words on a wide page), Crossfade with − / + on its own line, rename, delete; numbered rows moved by their handle",
    "is_interactive": true
   },
   "WebPlistDark.dc.html": {
@@ -775,7 +775,7 @@
    "y": 5016,
    "w": 390,
    "h": 844,
-   "title": "10n One playlist · Play, Shuffle / Repeat / Crossfade songs (words on a wide page), rename, delete; numbered rows moved by their handle · dark",
+   "title": "10n One playlist · Play, Shuffle / Repeat (words on a wide page), Crossfade with − / + on its own line, rename, delete; numbered rows moved by their handle · dark",
    "is_interactive": true
   },
   "WebPlAdd.dc.html": {
@@ -799,7 +799,7 @@
    "y": 3812,
    "w": 390,
    "h": 844,
-   "title": "10p Player while a playlist plays · Previous / Next in place of the 10-second jumps, the playlist's line with the three modes, its items under the picture",
+   "title": "10p Player while a playlist plays · Previous / Next in place of the 10-second jumps, the playlist's line with Shuffle / Repeat and the crossfade's − / +, its items under the picture",
    "is_interactive": true
   },
   "WebQueueDark.dc.html": {
@@ -807,7 +807,7 @@
    "y": 5016,
    "w": 390,
    "h": 844,
-   "title": "10p Player while a playlist plays · Previous / Next in place of the 10-second jumps, the playlist's line with the three modes, its items under the picture · dark",
+   "title": "10p Player while a playlist plays · Previous / Next in place of the 10-second jumps, the playlist's line with Shuffle / Repeat and the crossfade's − / +, its items under the picture · dark",
    "is_interactive": true
   },
   "WebPlistPad.dc.html": {
@@ -986,7 +986,7 @@
    "w": 460,
    "size": "m",
    "fill": "blue",
-   "text": "10 Link on the web — assumptions\n\n• A web page at link.idevgis.com/{host-key}: the PC's address, fixed until the host makes a new one. Viewer only: no Remote tab, no Live room yet\n• The address alone lets nobody in. An invite link (…#i=…, once, a day) makes the first browser a Link member: a token kept in that browser. A used link asks for an invite key the host makes on the PC (once, a day, 3 tries)\n• New address on the PC = this link is dead (10c) and every member needs a new invite\n• The same sealed tmsp/1 session as the phone app, through the relay; the picture comes straight from the PC (WebRTC, TURN when it must), as H.264 with Auto / 1080 / 720 / 480. No Original (a browser can't play every file)\n• One responsive page: a phone in portrait (390), an iPad (1024), a computer. The grey bar on top is the browser's own\n• The PC side is board 09 Link on the P2P Stream Play canvas\n• Playlists (10m–10q, 1.33.17): a member's lists are its own, kept on the PC under the member; removing the member deletes them. An item is one file. The playing list is a snapshot taken at Play\n• Crossfade on the page (1.33.18): music is read whole into memory, so the next song is read ahead and a second sound plays the old song's tail down over 5 s; it works with any PC. Not in Safari on iPhone / iPad (a page can't set the volume there): no button either"
+   "text": "10 Link on the web — assumptions\n\n• A web page at link.idevgis.com/{host-key}: the PC's address, fixed until the host makes a new one. Viewer only: no Remote tab, no Live room yet\n• The address alone lets nobody in. An invite link (…#i=…, once, a day) makes the first browser a Link member: a token kept in that browser. A used link asks for an invite key the host makes on the PC (once, a day, 3 tries)\n• New address on the PC = this link is dead (10c) and every member needs a new invite\n• The same sealed tmsp/1 session as the phone app, through the relay; the picture comes straight from the PC (WebRTC, TURN when it must), as H.264 with Auto / 1080 / 720 / 480. No Original (a browser can't play every file)\n• One responsive page: a phone in portrait (390), an iPad (1024), a computer. The grey bar on top is the browser's own\n• The PC side is board 09 Link on the P2P Stream Play canvas\n• Playlists (10m–10q, 1.33.17): a member's lists are its own, kept on the PC under the member; removing the member deletes them. An item is one file. The playing list is a snapshot taken at Play\n• Crossfade on the page (1.33.18): music is read whole into memory, so the next song is read ahead and a second sound plays the old song's tail down over the seconds set (0 to 15, 5 at first; 1.33.20); it works with any PC. Not in Safari on iPhone / iPad (a page can't set the volume there): no control either"
   },
   "webPlay": {
    "x": -560,
@@ -994,7 +994,7 @@
    "w": 460,
    "size": "m",
    "fill": "green",
-   "text": "Play — what works\n\n• 10a: type a name → Join → library\n• 10b: type 8 letters or digits → Join with the key → library; fewer shows the wrong-key line\n• 10e / 10h: Resume or any tile → player · the bar's gear → You (10g) · the bar's Live or LIVE NOW → the room (10k)\n• 10f / 10i: play / pause · Library → library · Share copies a link to this video, track and second (#/video/track/seconds)\n• 10k / 10l: Library → library · two taps on the picture = a heart\n• 10g: System / Light / Dark switch the page · Leave → 10c\n• 10e: the bar's Playlists → 10m · a list → 10n · Play or a row → 10p · Shuffle, Repeat (all → one → off) and Crossfade songs toggle everywhere they show · 10o closes back to the player"
+   "text": "Play — what works\n\n• 10a: type a name → Join → library\n• 10b: type 8 letters or digits → Join with the key → library; fewer shows the wrong-key line\n• 10e / 10h: Resume or any tile → player · the bar's gear → You (10g) · the bar's Live or LIVE NOW → the room (10k)\n• 10f / 10i: play / pause · Library → library · Share copies a link to this video, track and second (#/video/track/seconds)\n• 10k / 10l: Library → library · two taps on the picture = a heart\n• 10g: System / Light / Dark switch the page · Leave → 10c\n• 10e: the bar's Playlists → 10m · a list → 10n · Play or a row → 10p · Shuffle and Repeat (all → one → off) toggle; Crossfade's − / + step a second and its middle switches it off and back, everywhere they show · 10o closes back to the player"
   },
   "rowL": {
    "x": 0,
@@ -1032,7 +1032,7 @@
    "w": 460,
    "size": "m",
    "fill": "blue",
-   "text": "09 Playlists — assumptions (1.33.17 / 1.33.18)\n\n• The lists are this phone's own. They are kept on the PC, under the phone, as its watch positions are: still there after the app is installed again; unpairing the phone deletes them. Nobody sees another device's lists (the PC, each phone and each browser have their own)\n• An item is one file: a whole video, one episode, one song, mixed from any series and album. A series or an album put in whole goes in episode by episode, track by track. At most 50 lists, 500 items\n• A video that left the PC stays in the list, greyed (\"A video that is gone\"), and is stepped over\n• The phone plays the list: the order (Shuffle keeps what plays first), Repeat off / all / one. The playing list is a snapshot taken at Play\n• Crossfade songs (5 s, song into song only): needs 1.33.18 on the PC, which keeps the ending song readable while the next starts; with an older PC the button is hidden. A PC from before playlists hides the whole feature\n• Icons are the PC's own paths (Icons.js): playlist, shuffle, repeat, repeatOne, crossfade, grip"
+   "text": "09 Playlists — assumptions (1.33.17 / 1.33.18)\n\n• The lists are this phone's own. They are kept on the PC, under the phone, as its watch positions are: still there after the app is installed again; unpairing the phone deletes them. Nobody sees another device's lists (the PC, each phone and each browser have their own)\n• An item is one file: a whole video, one episode, one song, mixed from any series and album. A series or an album put in whole goes in episode by episode, track by track. At most 50 lists, 500 items\n• A video that left the PC stays in the list, greyed (\"A video that is gone\"), and is stepped over\n• The phone plays the list: the order (Shuffle keeps what plays first), Repeat off / all / one. The playing list is a snapshot taken at Play\n• Crossfade (0 to 15 s, 5 at first, song into song only; − / + step a second, the middle switches between off and the length used last; 1.33.20): needs 1.33.18 on the PC, which keeps the ending song readable while the next starts; with an older PC the control is hidden. A PC from before playlists hides the whole feature\n• Icons are the PC's own paths (Icons.js): playlist, shuffle, repeat, repeatOne, crossfade, grip"
   },
   "plPlay": {
    "x": 14900,
@@ -1040,7 +1040,7 @@
    "w": 460,
    "size": "m",
    "fill": "green",
-   "text": "Play — what works (09)\n\n• 03b (scroll down) / 09a: a tile → 09c · New playlist or See all → 09b\n• 09b: a list → 09c · + adds a line (naming it is a sheet in the app)\n• 09c: Play or a row → 09e · the three pills toggle (Repeat: all → one → off) and the line under them says the result · × and the gone row answer with a toast · Rename / Delete are the app's sheets\n• 03e: the playlist button by Play → 09d · a list → back with \"Added to …\"\n• 09e: the pills toggle · ⌄ back\n\nStill static: dragging a row, Previous / Next"
+   "text": "Play — what works (09)\n\n• 03b (scroll down) / 09a: a tile → 09c · New playlist or See all → 09b\n• 09b: a list → 09c · + adds a line (naming it is a sheet in the app)\n• 09c: Play or a row → 09e · Shuffle and Repeat toggle (Repeat: all → one → off), the crossfade's − / + and middle work and the line under them says the result · × and the gone row answer with a toast · Rename / Delete are the app's sheets\n• 03e: the playlist button by Play → 09d · a list → back with \"Added to …\"\n• 09e: the pills toggle · ⌄ back\n\nStill static: dragging a row, Previous / Next"
   },
   "todo": {
    "x": -1080,

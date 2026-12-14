@@ -68,9 +68,10 @@ html,body{margin:0;overflow:hidden}
           <div style="margin-top: 4px; font-size: 13px; color: {{c.dim}}">{{openSub}}</div>
           <div style="margin-top: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap">
             <button type="button" class="btn" onClick="{{toQueue}}" style="height: 34px; padding: 0 15px 0 12px; border: 0; border-radius: 10px; background: {{c.primary}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="{{I.play}}"></path></svg>Play</button>
-            <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+            <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
               <button type="button" class="btn" aria-pressed="{{m.on}}" onClick="{{m.tap}}" style="height: 34px; padding: 0 13px 0 11px; border: 1px solid {{m.edge}}; border-radius: 10px; background: {{m.bg}}; color: {{m.ink}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg>{{m.label}}</button>
             </sc-for>
+            <span role="group" aria-label="Crossfade" style="height: 34px; flex: 0 0 auto; box-sizing: border-box; border: 1px solid {{fd.edge}}; border-radius: 10px; background: {{fd.bg}}; color: {{fd.ink}}; display: inline-flex; align-items: center; overflow: hidden"><button type="button" class="btn" aria-label="Shorter crossfade" onClick="{{fd.less}}" style="width: 32px; height: 100%; padding: 0; border: 0; background: transparent; color: inherit; opacity: {{fd.lessOp}}; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.minus}}"></path></svg></button><button type="button" class="btn" aria-pressed="{{fd.on}}" onClick="{{fd.tap}}" style="flex: 1; height: 100%; padding: 0 5px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.crossfade}}"></path></svg>{{fd.label}}</button><button type="button" class="btn" aria-label="Longer crossfade" onClick="{{fd.more}}" style="width: 32px; height: 100%; padding: 0; border: 0; background: transparent; color: inherit; opacity: {{fd.moreOp}}; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.plus}}"></path></svg></button></span>
             <span style="flex: 1"></span>
             <button type="button" class="btn" onClick="{{rename}}" style="height: 34px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.edit}}"></path></svg>Rename</button>
             <button type="button" class="btn" onClick="{{del}}" style="height: 34px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.trash}}"></path></svg>Delete</button>
@@ -193,9 +194,10 @@ html,body{margin:0;overflow:hidden}
         <span aria-label="Close" style="width: 30px; height: 30px; color: {{c.dim}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="{{I.close}}"></path></svg></span>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 7px">
-        <sc-for list="{{qmodes}}" as="m" hint-placeholder-count="3">
+        <sc-for list="{{qmodes}}" as="m" hint-placeholder-count="2">
           <button type="button" class="btn" aria-pressed="{{m.on}}" onClick="{{m.tap}}" style="height: 32px; flex: {{m.flex}}; padding: 0 11px; border: 1px solid {{m.edge}}; border-radius: 9px; background: {{m.bg}}; color: {{m.ink}}; font: inherit; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg>{{m.label}}</button>
         </sc-for>
+        <span role="group" aria-label="Crossfade" style="height: 32px; flex: 1 1 100%; box-sizing: border-box; border: 1px solid {{fd.edge}}; border-radius: 9px; background: {{fd.bg}}; color: {{fd.ink}}; display: inline-flex; align-items: center; overflow: hidden"><button type="button" class="btn" aria-label="Shorter crossfade" onClick="{{fd.less}}" style="width: 32px; height: 100%; padding: 0; border: 0; background: transparent; color: inherit; opacity: {{fd.lessOp}}; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.minus}}"></path></svg></button><button type="button" class="btn" aria-pressed="{{fd.on}}" onClick="{{fd.tap}}" style="flex: 1; height: 100%; padding: 0 5px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.crossfade}}"></path></svg>{{fd.label}}</button><button type="button" class="btn" aria-label="Longer crossfade" onClick="{{fd.more}}" style="width: 32px; height: 100%; padding: 0; border: 0; background: transparent; color: inherit; opacity: {{fd.moreOp}}; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.plus}}"></path></svg></button></span>
       </div>
       <div style="flex: 1; min-height: 0; overflow: hidden">
         <sc-for list="{{qrows}}" as="r" hint-placeholder-count="9">
@@ -255,6 +257,7 @@ html,body{margin:0;overflow:hidden}
 const I = {
   back: 'M19 12H5M11 6l-6 6 6 6',
   plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
   play: 'M7 4.5v15l12.5-7.5z',
   pause: 'M9 6v12M15 6v12',
   skipNext: 'M5.5 5.5v13l10-6.5zM18.5 5.5v13',
@@ -328,7 +331,10 @@ class Component extends DCLogic {
     };
     const c = T[theme];
     const view = s.view || p.view || 'page';
-    const shuffle = !!s.shuffle, fade = s.fade !== false;
+    const shuffle = !!s.shuffle;
+    // crossfade: 0 (off) to 15 seconds, 5 at first; the middle switches between off and the length used last
+    const fadeN = s.fadeN == null ? 5 : s.fadeN, fadeLast = s.fadeLast || 5, fade = fadeN > 0;
+    const setFade = (n) => () => { if (n >= 0 && n <= 15) this.setState({ fadeN: n, fadeLast: n || fadeLast }); };
     const repeat = s.repeat || 'off';
     const out = s.out || {};
     const open = s.open || 'eve';
@@ -341,7 +347,7 @@ class Component extends DCLogic {
     const flip = {
       shuffle: () => this.setState({ shuffle: !shuffle }),
       repeat: () => this.setState({ repeat: REPEATS[(REPEATS.indexOf(repeat) + 1) % 3] }),
-      fade: () => this.setState({ fade: !fade })
+      fade: setFade(fade ? 0 : fadeLast)
     };
     const lists = LISTS.map(l => ({ ...l, art: l.art.map(art), count: plural(l.id === 'eve' ? items.length : l.n),
       bg: l.id === open ? c.rowOn : 'transparent', edge: l.id === open ? c.accent : 'transparent',
@@ -388,8 +394,9 @@ class Component extends DCLogic {
       isPage: view === 'page', isLib: view === 'tree' || view === 'pick', isQueue: view === 'queue', dlgOn: view === 'pick',
       summary: lists.length + ' playlists · yours on this PC; each phone and browser keeps its own',
       lists, openName: cur.name, openArt: cur.art, openSub: plural(rows.length) + ' · ' + (open === 'eve' ? '1:20:56' : '27:32'),
-      modes: [mode(shuffle, I.shuffle, 'Shuffle', flip.shuffle), mode(repeat !== 'off', repeat === 'one' ? I.repeatOne : I.repeat, repLabel, flip.repeat),
-        mode(fade, I.crossfade, 'Crossfade songs', flip.fade)],
+      modes: [mode(shuffle, I.shuffle, 'Shuffle', flip.shuffle), mode(repeat !== 'off', repeat === 'one' ? I.repeatOne : I.repeat, repLabel, flip.repeat)],
+      fd: { on: String(fade), label: fade ? 'Crossfade · ' + fadeN + ' s' : 'Crossfade off', tap: flip.fade, less: setFade(fadeN - 1), more: setFade(fadeN + 1),
+        lessOp: fadeN > 0 ? 1 : .35, moreOp: fadeN < 15 ? 1 : .35, bg: fade ? c.accentSoft : c.card, ink: fade ? c.accent : c.text, edge: fade ? c.accent : c.line },
       rows: rows.slice(0, 10),
       create: () => this.say('Type a name first'),
       rename: () => this.say('The name becomes a field: Enter saves'),
@@ -402,8 +409,7 @@ class Component extends DCLogic {
       nowStage: now.music ? 'radial-gradient(circle at 50% 50%, #1B1F3A 0%, #07080D 70%)' : art(now.art),
       nowTime: '1:31 / ' + now.len, nowOf: (at + 1) + ' of ' + q.length,
       prev: () => stepTo(-1), next: () => stepTo(1),
-      qmodes: [mode(shuffle, I.shuffle, 'Shuffle', flip.shuffle, '1 1 0'), mode(repeat !== 'off', repeat === 'one' ? I.repeatOne : I.repeat, repLabel, flip.repeat, '1 1 0'),
-        mode(fade, I.crossfade, 'Crossfade songs · 5 s', flip.fade, '1 1 100%')],
+      qmodes: [mode(shuffle, I.shuffle, 'Shuffle', flip.shuffle, '1 1 0'), mode(repeat !== 'off', repeat === 'one' ? I.repeatOne : I.repeat, repLabel, flip.repeat, '1 1 0')],
       qrows,
       hasToast: !!s.toast, toast: s.toast || ''
     };

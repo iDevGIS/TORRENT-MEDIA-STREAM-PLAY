@@ -43,9 +43,9 @@ SCREENS = [
     ("Banners", "banners", "viewer", "08 In-app banners · update, offline, relay, ready, live, role"),
     ("PlHome", "plhome", "viewer", "09a Playlists · Home, scrolled down: the Your playlists row after the rows by kind, a tile each and one to make another"),
     ("Playlists", "playlists", "viewer", "09b Playlists · this phone's own lists, kept on the PC: a picture of the first covers, name, how many"),
-    ("Playlist", "playlist", "viewer", "09c One playlist · Play, Shuffle / Repeat / Crossfade songs, items in their order: a film, an episode, a song; a handle to move a row, × to take it out, one that is gone"),
+    ("Playlist", "playlist", "viewer", "09c One playlist · Play, Shuffle / Repeat, Crossfade with − / + (0 to 15 s), items in their order: a film, an episode, a song; a handle to move a row, × to take it out, one that is gone"),
     ("PlAdd", "pladd", "viewer", "09d Add to playlist · from a video's page (the whole video; a series goes in episode by episode) or the + on an episode or track row"),
-    ("PlPlayer", "plplayer", "viewer", "09e Player · a playlist plays: its name and 2 of 12, Previous / Next, the three modes, its items in the order they play"),
+    ("PlPlayer", "plplayer", "viewer", "09e Player · a playlist plays: its name and 2 of 12, Previous / Next, Shuffle / Repeat, the crossfade's − / + under it, its items in the order they play"),
 ]
 
 def wrapper(title, screen, role, theme):
@@ -116,9 +116,9 @@ WEB = [
     ("WebLive", "live", "phone", "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts (the heart button, or two taps on the picture: a double tap never zooms the page); the host and the seats in a row, glass chat; the library shows LIVE NOW while the room is on"),
     ("WebLivePad", "live", "tablet", "10l The live room on an iPad · the chat beside the picture"),
     ("WebLists", "lists", "phone", "10m Playlists in a phone browser · the bar's Playlists tab: this browser's own lists, a field that names a new one"),
-    ("WebPlist", "plist", "phone", "10n One playlist · Play, Shuffle / Repeat / Crossfade songs (words on a wide page), rename, delete; numbered rows moved by their handle"),
+    ("WebPlist", "plist", "phone", "10n One playlist · Play, Shuffle / Repeat (words on a wide page), Crossfade with − / + on its own line, rename, delete; numbered rows moved by their handle"),
     ("WebPlAdd", "pladd", "phone", "10o Add to playlist · the sheet over the player: pick a list or name a new one"),
-    ("WebQueue", "qplayer", "phone", "10p Player while a playlist plays · Previous / Next in place of the 10-second jumps, the playlist's line with the three modes, its items under the picture"),
+    ("WebQueue", "qplayer", "phone", "10p Player while a playlist plays · Previous / Next in place of the 10-second jumps, the playlist's line with Shuffle / Repeat and the crossfade's − / +, its items under the picture"),
     ("WebPlistPad", "plist", "tablet", "10q One playlist on an iPad · the modes say their names"),
 ]
 WEB_Y = 3 * ROW_D + 200
@@ -163,7 +163,7 @@ canvas = {
             "• One responsive page: a phone in portrait (390), an iPad (1024), a computer. The grey bar on top is the browser's own\n"
             "• The PC side is board 09 Link on the P2P Stream Play canvas\n"
             "• Playlists (10m–10q, 1.33.17): a member's lists are its own, kept on the PC under the member; removing the member deletes them. An item is one file. The playing list is a snapshot taken at Play\n"
-            "• Crossfade on the page (1.33.18): music is read whole into memory, so the next song is read ahead and a second sound plays the old song's tail down over 5 s; it works with any PC. Not in Safari on iPhone / iPad (a page can't set the volume there): no button either"},
+            "• Crossfade on the page (1.33.18): music is read whole into memory, so the next song is read ahead and a second sound plays the old song's tail down over the seconds set (0 to 15, 5 at first; 1.33.20); it works with any PC. Not in Safari on iPhone / iPad (a page can't set the volume there): no control either"},
         "webPlay": {"x": -560, "y": WEB_Y + ROW_D, "w": 460, "size": "m", "fill": "green", "text":
             "Play — what works\n\n"
             "• 10a: type a name → Join → library\n"
@@ -172,7 +172,7 @@ canvas = {
             "• 10f / 10i: play / pause · Library → library · Share copies a link to this video, track and second (#/video/track/seconds)\n"
             "• 10k / 10l: Library → library · two taps on the picture = a heart\n"
             "• 10g: System / Light / Dark switch the page · Leave → 10c\n"
-            "• 10e: the bar's Playlists → 10m · a list → 10n · Play or a row → 10p · Shuffle, Repeat (all → one → off) and Crossfade songs toggle everywhere they show · 10o closes back to the player"},
+            "• 10e: the bar's Playlists → 10m · a list → 10n · Play or a row → 10p · Shuffle and Repeat (all → one → off) toggle; Crossfade's − / + step a second and its middle switches it off and back, everywhere they show · 10o closes back to the player"},
         "rowL": {"x": 0, "y": -250, "text": "LIGHT — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)", "kind": "title1", "maxW": span},
         "rowD": {"x": 0, "y": ROW_D - 250, "text": "DARK — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)", "kind": "title1", "maxW": span},
         "assume": {"x": -560, "y": 0, "w": 460, "size": "m", "fill": "blue", "text":
@@ -213,13 +213,13 @@ canvas = {
             "• An item is one file: a whole video, one episode, one song, mixed from any series and album. A series or an album put in whole goes in episode by episode, track by track. At most 50 lists, 500 items\n"
             "• A video that left the PC stays in the list, greyed (\"A video that is gone\"), and is stepped over\n"
             "• The phone plays the list: the order (Shuffle keeps what plays first), Repeat off / all / one. The playing list is a snapshot taken at Play\n"
-            "• Crossfade songs (5 s, song into song only): needs 1.33.18 on the PC, which keeps the ending song readable while the next starts; with an older PC the button is hidden. A PC from before playlists hides the whole feature\n"
+            "• Crossfade (0 to 15 s, 5 at first, song into song only; − / + step a second, the middle switches between off and the length used last; 1.33.20): needs 1.33.18 on the PC, which keeps the ending song readable while the next starts; with an older PC the control is hidden. A PC from before playlists hides the whole feature\n"
             "• Icons are the PC's own paths (Icons.js): playlist, shuffle, repeat, repeatOne, crossfade, grip"},
         "plPlay": {"x": PL_X + 500, "y": -960, "w": 460, "size": "m", "fill": "green", "text":
             "Play — what works (09)\n\n"
             "• 03b (scroll down) / 09a: a tile → 09c · New playlist or See all → 09b\n"
             "• 09b: a list → 09c · + adds a line (naming it is a sheet in the app)\n"
-            "• 09c: Play or a row → 09e · the three pills toggle (Repeat: all → one → off) and the line under them says the result · × and the gone row answer with a toast · Rename / Delete are the app's sheets\n"
+            "• 09c: Play or a row → 09e · Shuffle and Repeat toggle (Repeat: all → one → off), the crossfade's − / + and middle work and the line under them says the result · × and the gone row answer with a toast · Rename / Delete are the app's sheets\n"
             "• 03e: the playlist button by Play → 09d · a list → back with \"Added to …\"\n"
             "• 09e: the pills toggle · ⌄ back\n\n"
             "Still static: dragging a row, Previous / Next"},
