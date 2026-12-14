@@ -98,10 +98,11 @@ input:focus{outline:none}
   </sc-if>
 
   <!-- ================= 03b LIBRARY (a swipeable hero, then rows by kind) ================= -->
+  <sc-if value="{{isPlHome}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; top: 0; height: 50px; z-index: 60; background: {{c.bg}}"></div></sc-if>
   <sc-if value="{{isLib}}" hint-placeholder-val="{{ false }}">
     <div style="position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none">
       <!-- hero: sharp picture drawing slowly closer, the slide's words, bars that fill with its time -->
-      <div style="position: relative; height: 500px">
+      <div style="position: relative; height: 500px; margin-top: {{libShift}}px">
         <div style="position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%); mask-image: linear-gradient(180deg, #000 60%, transparent 100%)">
           <div style="position: absolute; inset: 0; transform-origin: 58% 40%; animation: tmkb 7s ease-out both">
             <dc-import name="Poster" art="{{slide.art}}" uid="{{slide.uid}}" hint-size="100%,100%"></dc-import>
@@ -204,6 +205,28 @@ input:focus{outline:none}
           </sc-for>
         </div>
       </sc-for>
+
+      <!-- this phone's own playlists (kept on the PC): a tile each, and one to make another -->
+      <div style="margin: 10px 18px 11px; display: flex; align-items: baseline; gap: 8px">
+        <span class="sora" style="font-size: 17px; font-weight: 700">Your playlists</span>
+        <span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 600; color: {{c.dim}}">{{plCount}}</span>
+        <span style="flex: 1"></span>
+        <button type="button" class="tap" onClick="{{goPlaylists}}" style="border: 0; padding: 0; background: transparent; color: {{c.accentInk}}; font-size: 12.5px; font-weight: 700">See all</button>
+      </div>
+      <div class="rows" style="gap: 12px; padding: 0 16px 14px">
+        <sc-for list="{{plLists}}" as="p" hint-placeholder-count="3">
+          <button type="button" class="tap" onClick="{{p.open}}" style="width: 128px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: {{c.text}}; text-align: left">
+            <span style="position: relative; width: 128px; height: 128px; flex-shrink: 0; border-radius: 16px; overflow: hidden; display: flex; flex-wrap: wrap; background: {{grad}}; box-shadow: {{c.posterShadow}}"><sc-for list="{{p.cells}}" as="k" hint-placeholder-count="4"><span style="position: relative; width: {{k.w}}; height: {{k.w}}; display: block; overflow: hidden"><dc-import name="Poster" art="{{k.art}}" uid="{{k.uidHome}}" hint-size="100%,100%"></dc-import></span></sc-for><sc-if value="{{p.none}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #1E1B33"><svg width="53" height="53" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.playlist}}"></path></svg></span></sc-if></span>
+            <span style="display: block; margin-top: 7px; font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.name}}</span>
+            <span style="display: block; font-size: 11px; color: {{c.dim}}">{{p.count}}</span>
+          </button>
+        </sc-for>
+        <button type="button" class="tap" onClick="{{goPlaylists}}" style="width: 128px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: {{c.text}}; text-align: left">
+          <span class="glass" style="width: 128px; height: 128px; box-sizing: border-box; border-radius: 16px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.accentInk}}; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.plus}}"></path></svg></span>
+          <span style="display: block; margin-top: 7px; font-weight: 700; font-size: 13px">New playlist</span>
+          <span style="display: block; font-size: 11px; color: {{c.dim}}">Your own order</span>
+        </button>
+      </div>
 
       <button type="button" class="tap glass" onClick="{{goAll}}" style="display: flex; margin: 12px 16px 0; width: calc(100% - 32px); height: 46px; border-radius: 23px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; font-size: 13.5px; font-weight: 700; align-items: center; justify-content: center; gap: 8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="{{I.grid}}"></path></svg>See all {{libCount}} on your PC</button>
       <div style="height: 120px"></div>
@@ -323,6 +346,8 @@ input:focus{outline:none}
           <sc-if value="{{film.hasProgress}}" hint-placeholder-val="{{ false }}">
             <button type="button" class="tap glass" onClick="{{goPlayer}}" aria-label="Start over" style="width: 46px; height: 46px; border-radius: 23px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.restart}}"></path></svg></button>
           </sc-if>
+          <!-- the whole video into one of this phone's playlists (a series: every episode) -->
+          <button type="button" class="tap glass" onClick="{{goPlAdd}}" aria-label="Add to playlist" style="width: 46px; height: 46px; border-radius: 23px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.playlist}}"></path></svg></button>
         </div>
         <!-- a Remote sends the PC live on this video (the PC's player opens it and leads the room) -->
         <sc-if value="{{film.canLive}}" hint-placeholder-val="{{ false }}">
@@ -533,7 +558,7 @@ input:focus{outline:none}
             <span style="position: absolute; left: 0; top: 0; bottom: 0; width: 49%; border-radius: 2px; background: {{grad}}; display: block"></span>
             <span style="position: absolute; left: 49%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(155,140,242,.25); display: block"></span>
           </div>
-          <div style="margin-top: 7px; display: flex; justify-content: space-between; font-size: 11.5px; font-family: 'Geist Mono', monospace; opacity: .9"><span>05:58</span><span>12:14</span></div>
+          <div style="margin-top: 7px; display: flex; justify-content: space-between; font-size: 11.5px; font-family: 'Geist Mono', monospace; opacity: .9"><span>05:58</span><span>{{playerEnd}}</span></div>
         </div>
       </div>
 
@@ -556,6 +581,15 @@ input:focus{outline:none}
           </div>
         </div>
 
+        <sc-if value="{{queueOn}}" hint-placeholder-val="{{ false }}">
+        <!-- a playlist plays: its name and where it stands, Previous / Next, Shuffle / Repeat / Crossfade songs -->
+        <div class="glass" style="margin-top: 10px; padding: 8px 8px 8px 12px; border-radius: 18px; background: {{c.glass}}; border: 1px solid {{c.line}}; display: flex; align-items: center; gap: 2px">
+          <span style="color: {{c.accentInk}}; display: flex; flex-shrink: 0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.playlist}}"></path></svg></span>
+          <span style="flex: 1; min-width: 0; margin-left: 9px"><span style="display: block; font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Evening mix</span><span style="display: block; font-size: 11px; color: {{c.dim}}">2 of 12</span></span>
+          <button type="button" class="tap" onClick="{{plSay}}" aria-label="Previous in the playlist" style="width: 36px; height: 36px; padding: 0; border: 0; border-radius: 18px; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.prev}}"></path></svg></button><button type="button" class="tap" onClick="{{plSay}}" aria-label="Next in the playlist" style="width: 36px; height: 36px; padding: 0; border: 0; border-radius: 18px; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.next}}"></path></svg></button>
+          <span style="display: flex; gap: 5px; margin-left: 4px"><sc-for list="{{plModes}}" as="m" hint-placeholder-count="3"><button type="button" class="tap" onClick="{{m.tap}}" aria-label="{{m.label}}" aria-pressed="{{m.on}}" style="height: 34px; padding: 0 10px; border: {{m.line}}; border-radius: 17px; background: {{m.bg}}; color: {{m.ink}}; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg></button></sc-for></span>
+        </div>
+        </sc-if>
         <sc-if value="{{notSeries}}" hint-placeholder-val="{{ true }}">
         <div style="margin-top: 14px; display: flex; align-items: baseline; justify-content: space-between">
           <span class="sora" style="font-size: 15px; font-weight: 700">Up next</span>
@@ -590,6 +624,13 @@ input:focus{outline:none}
             <sc-if value="{{e.done}}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{c.green}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
             <sc-if value="{{e.stOn}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">{{e.state}}</span></sc-if>
           </button>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{queueOn}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 12px; right: 12px; top: 548px; bottom: 0; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 3%); mask-image: linear-gradient(180deg, transparent, #000 3%)">
+        <sc-for list="{{plQueue}}" as="r" hint-placeholder-count="5">
+          <div class="tap" onClick="{{r.tap}}" style="margin-bottom: 4px; padding: 6px 4px; border-radius: 14px; border: 1px solid {{r.line}}; background: {{r.bg}}; opacity: {{r.op}}; display: flex; align-items: center"><span style="width: 4px; flex-shrink: 0"></span><span style="position: relative; width: {{r.w}}px; height: 44px; flex-shrink: 0; border-radius: 9px; overflow: hidden; display: block; background: {{c.tile}}"><dc-import name="Poster" art="{{r.art}}" uid="{{r.uidQ}}" hint-size="100%,100%"></dc-import><sc-if value="{{r.music}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(8,10,20,.28); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.note}}"></path></svg></span></sc-if><sc-if value="{{r.now}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(0,0,0,.35); color: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{I.play}}"></path></svg></span></sc-if></span><span style="flex: 1; min-width: 0; margin-left: 12px"><span style="display: block; font-weight: 700; font-size: 13.5px; color: {{r.ink}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span><span style="display: block; margin-top: 2px; font-size: 11.5px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.sub}}</span></span><span style="margin-left: 8px; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">{{r.len}}</span><span style="width: 8px; flex-shrink: 0"></span></div>
         </sc-for>
       </div>
       </sc-if>
@@ -1016,6 +1057,65 @@ input:focus{outline:none}
   </sc-if>
 
   <!-- ================= floating tab bar ================= -->
+
+  <!-- ================= 09b PLAYLISTS: this phone's own, kept on the PC ================= -->
+  <sc-if value="{{isPlaylists}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; padding-top: 50px; box-sizing: border-box; overflow: hidden">
+      <div style="padding: 2px 16px 0 6px; display: flex; align-items: center; gap: 4px">
+        <button type="button" class="tap" onClick="{{goLib}}" aria-label="Back to the library" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <span style="flex: 1; min-width: 0">
+          <span class="sora" style="display: block; font-size: 22px; font-weight: 700; line-height: 1.15">Playlists</span>
+          <span style="display: block; font-size: 11.5px; color: {{c.dim}}">Yours on this phone · kept on Living-room PC</span>
+        </span>
+        <button type="button" class="tap glass" onClick="{{plNew}}" aria-label="New playlist" style="width: 40px; height: 40px; border: 1px solid {{c.line}}; border-radius: 20px; background: {{c.glass}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.plus}}"></path></svg></button>
+      </div>
+      <div style="padding: 16px 16px 0">
+        <sc-for list="{{plLists}}" as="p" hint-placeholder-count="3">
+          <button type="button" class="tap glass" onClick="{{p.open}}" style="width: 100%; margin-bottom: 10px; padding: 10px 14px 10px 10px; box-sizing: border-box; border: 1px solid {{c.line}}; border-radius: 22px; background: {{c.glass}}; color: {{c.text}}; display: flex; align-items: center; gap: 14px; text-align: left; box-shadow: {{c.cardShadow}}">
+            <span style="position: relative; width: 68px; height: 68px; flex-shrink: 0; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap; background: {{grad}}; box-shadow: {{c.posterShadow}}"><sc-for list="{{p.cells}}" as="k" hint-placeholder-count="4"><span style="position: relative; width: {{k.w}}; height: {{k.w}}; display: block; overflow: hidden"><dc-import name="Poster" art="{{k.art}}" uid="{{k.uid}}" hint-size="100%,100%"></dc-import></span></sc-for><sc-if value="{{p.none}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #1E1B33"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.playlist}}"></path></svg></span></sc-if></span>
+            <span style="flex: 1; min-width: 0">
+              <span class="sora" style="display: block; font-size: 15.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.name}}</span>
+              <span style="display: block; margin-top: 3px; font-size: 12px; color: {{c.dim}}">{{p.count}}</span>
+            </span>
+            <span style="color: {{c.dim}}; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.chevR}}"></path></svg></span>
+          </button>
+        </sc-for>
+        <div style="margin-top: 8px; padding: 12px 14px; border-radius: 18px; background: {{c.tile}}; display: flex; gap: 10px; font-size: 12.5px; line-height: 1.45; color: {{c.dim}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="{{I.info}}"></path></svg><span>A playlist takes anything that plays: a whole video, one episode, one song. Only this phone sees them.</span></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= 09c ONE PLAYLIST: its picture, Play, the ways through it, the items in their order ================= -->
+  <sc-if value="{{isPlaylist}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; padding-top: 50px; box-sizing: border-box; overflow: hidden">
+      <div style="padding: 2px 16px 0 6px; display: flex; align-items: center; gap: 8px">
+        <button type="button" class="tap" onClick="{{goPlaylists}}" aria-label="Back to the playlists" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <span style="flex: 1"></span>
+        <button type="button" class="tap glass" onClick="{{plSay}}" aria-label="Rename" style="width: 40px; height: 40px; border: 1px solid {{c.line}}; border-radius: 20px; background: {{c.glass}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.pen}}"></path></svg></button><button type="button" class="tap glass" onClick="{{plSay}}" aria-label="Delete" style="width: 40px; height: 40px; border: 1px solid {{c.line}}; border-radius: 20px; background: {{c.glass}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.trash}}"></path></svg></button>
+      </div>
+      <div style="padding: 12px 20px 0">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <span style="position: relative; width: 104px; height: 104px; flex-shrink: 0; border-radius: 18px; overflow: hidden; display: flex; flex-wrap: wrap; background: {{grad}}; box-shadow: {{c.posterShadow}}"><sc-for list="{{plOne.cells}}" as="k" hint-placeholder-count="4"><span style="position: relative; width: {{k.w}}; height: {{k.w}}; display: block; overflow: hidden"><dc-import name="Poster" art="{{k.art}}" uid="{{k.uidOne}}" hint-size="100%,100%"></dc-import></span></sc-for><sc-if value="{{plOne.none}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #1E1B33"><svg width="43" height="43" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.playlist}}"></path></svg></span></sc-if></span>
+          <span style="flex: 1; min-width: 0">
+            <span style="display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .8px; color: {{c.accentInk}}">PLAYLIST</span>
+            <span class="sora" style="display: block; margin-top: 4px; font-size: 20px; font-weight: 700; line-height: 1.12">{{plOne.name}}</span>
+            <span style="display: block; margin-top: 5px; font-size: 12px; color: {{c.dim}}">12 items · 1:18:20</span>
+          </span>
+        </div>
+        <div style="margin-top: 14px; display: flex; align-items: center; gap: 8px">
+          <button type="button" class="tap" onClick="{{goPlPlayer}}" style="flex: 1; height: 46px; border: 0; border-radius: 23px; background: {{grad}}; color: #1E1B33; font-weight: 800; font-size: 14.5px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 10px 26px rgba(124,110,230,.18)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{I.play}}"></path></svg>Play</button>
+          <span style="display: flex; gap: 6px"><sc-for list="{{plModes}}" as="m" hint-placeholder-count="3"><button type="button" class="tap" onClick="{{m.tap}}" aria-label="{{m.label}}" aria-pressed="{{m.on}}" style="height: 34px; padding: 0 10px; border: {{m.line}}; border-radius: 17px; background: {{m.bg}}; color: {{m.ink}}; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg></button></sc-for></span>
+        </div>
+        <div style="margin-top: 8px; font-size: 11.5px; color: {{c.dim}}">{{plModeLine}}</div>
+      </div>
+      <div style="position: absolute; left: 12px; right: 12px; top: 300px; bottom: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 30px">
+        <sc-for list="{{plRows}}" as="r" hint-placeholder-count="8">
+          <div class="tap" onClick="{{r.tap}}" style="margin-bottom: 4px; padding: 6px 4px; border-radius: 14px; border: 1px solid {{r.line}}; background: {{r.bg}}; opacity: {{r.op}}; display: flex; align-items: center"><span aria-hidden="true" style="width: 30px; height: 44px; flex-shrink: 0; color: {{c.dim}}; display: flex; align-items: center; justify-content: center; cursor: grab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.grip}}"></path></svg></span><span style="position: relative; width: {{r.w}}px; height: 44px; flex-shrink: 0; border-radius: 9px; overflow: hidden; display: block; background: {{c.tile}}"><dc-import name="Poster" art="{{r.art}}" uid="{{r.uid}}" hint-size="100%,100%"></dc-import><sc-if value="{{r.music}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(8,10,20,.28); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.note}}"></path></svg></span></sc-if><sc-if value="{{r.now}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: rgba(0,0,0,.35); color: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{I.play}}"></path></svg></span></sc-if></span><span style="flex: 1; min-width: 0; margin-left: 12px"><span style="display: block; font-weight: 700; font-size: 13.5px; color: {{r.ink}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span><span style="display: block; margin-top: 2px; font-size: 11.5px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.sub}}</span></span><span style="margin-left: 8px; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{c.dim}}">{{r.len}}</span><button type="button" class="tap" onClick="{{r.out}}" aria-label="Take out of the playlist" style="width: 34px; height: 44px; padding: 0; border: 0; background: transparent; color: {{c.dim}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.close}}"></path></svg></button></div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
   <sc-if value="{{showTabs}}" hint-placeholder-val="{{ false }}">
     <div class="glass" style="position: absolute; left: 20px; right: 20px; bottom: 18px; height: 56px; padding: 6px; box-sizing: border-box; border-radius: 28px; background: {{c.tabBg}}; border: 1px solid {{c.line}}; box-shadow: 0 14px 34px rgba(20,20,50,.16); display: flex; gap: 4px; z-index: 20">
       <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
@@ -1033,6 +1133,21 @@ input:focus{outline:none}
     <div onClick="{{closeSheet}}" style="position: absolute; inset: 0; z-index: 40; background: rgba(4,5,10,.55); backdrop-filter: blur(4px); animation: tmfade .2s"></div>
     <div class="glass" style="position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 41; padding: 10px 20px 26px; border-radius: 36px; background: {{c.sheet}}; border: 1px solid {{c.line}}; box-shadow: 0 -10px 50px rgba(0,0,0,.35); animation: tmup .3s cubic-bezier(.33,1,.68,1)">
       <span style="display: block; width: 40px; height: 5px; border-radius: 3px; background: {{c.track}}; margin: 0 auto 16px"></span>
+
+      <sc-if value="{{isPlAdd}}" hint-placeholder-val="{{ false }}">
+        <div class="sora" style="font-size: 22px; font-weight: 700">Add to playlist</div>
+        <div style="margin-top: 2px; font-size: 12.5px; color: {{c.dim}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{plAddLabel}}</div>
+        <div style="margin-top: 14px">
+          <sc-for list="{{plLists}}" as="p" hint-placeholder-count="3">
+            <button type="button" class="tap" onClick="{{p.add}}" style="width: 100%; margin-bottom: 8px; padding: 8px 14px 8px 8px; box-sizing: border-box; border: 1px solid {{c.line}}; border-radius: 18px; background: {{c.tile}}; color: {{c.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
+              <span style="position: relative; width: 44px; height: 44px; flex-shrink: 0; border-radius: 11px; overflow: hidden; display: flex; flex-wrap: wrap; background: {{grad}}; box-shadow: none"><sc-for list="{{p.cells}}" as="k" hint-placeholder-count="4"><span style="position: relative; width: {{k.w}}; height: {{k.w}}; display: block; overflow: hidden"><dc-import name="Poster" art="{{k.art}}" uid="{{k.uidAdd}}" hint-size="100%,100%"></dc-import></span></sc-for><sc-if value="{{p.none}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #1E1B33"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.playlist}}"></path></svg></span></sc-if></span>
+              <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.name}}</span><span style="display: block; font-size: 11.5px; color: {{c.dim}}">{{p.count}}</span></span>
+              <span style="color: {{c.accentInk}}; display: flex"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.plus}}"></path></svg></span>
+            </button>
+          </sc-for>
+        </div>
+        <button type="button" class="tap glass" onClick="{{plNewAdd}}" style="margin-top: 4px; width: 100%; height: 48px; border: 1px solid {{c.line}}; border-radius: 24px; background: {{c.glass}}; color: {{c.text}}; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.plus}}"></path></svg>New playlist</button>
+      </sc-if>
 
       <sc-if value="{{isPausedSheet}}" hint-placeholder-val="{{ false }}">
         <div style="display: flex; gap: 14px; align-items: center">
@@ -1270,7 +1385,7 @@ input:focus{outline:none}
   <span style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: {{homeBar}}; z-index: 80; display: block"></span>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"dark"},"screen":{"editor":"enum","options":["pair","library","paused","player","quality","tracks","substyle","episodes","remote","peers","limits","addvideo","people","link","linkoff","pairphone","invite","pcs","all","details","live","stage","settings","lang","about","phones","banners"],"default":"library"},"role":{"editor":"enum","options":["viewer","remote"],"default":"viewer"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"dark"},"screen":{"editor":"enum","options":["pair","library","paused","player","quality","tracks","substyle","episodes","remote","peers","limits","addvideo","people","link","linkoff","pairphone","invite","pcs","all","details","live","stage","settings","lang","about","phones","banners","plhome","playlists","playlist","pladd","plplayer"],"default":"library"},"role":{"editor":"enum","options":["viewer","remote"],"default":"viewer"},"$preview":{"width":390,"height":844}}'>
 const LOGO_SRC = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MUEzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwRiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjJEM0VFIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNDcyQjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDNEI1RkQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QjVDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJodWIiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQTc4QkZBIiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBNzhCRkEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0E1RjNGQyIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzIyRDNFRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4OTFCMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMjUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMC40OCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjEiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2wiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2IiIHgxPSIwIiB5MT0iMCIgeDI9IjAuMyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0Y1RjNGRiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDNEI1RkQiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JpbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC4yIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC40NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnc2giIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2NvcmUiIGN4PSIwLjQiIGN5PSIwLjUiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNndykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDgiIHN0cm9rZS13aWR0aD0iNC41Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3JpbmcpIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAwIDIwMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDMyIDMyKSIvPjxjaXJjbGUgY3g9IjMyLjUzIiBjeT0iMzIiIHI9IjE3LjY1IiBmaWxsPSJ1cmwoI2h1YikiLz48cGF0aCBkPSJNMjcuNDAgMjQuMjBMNDMuNDAgMzMuODBMMjcuNDAgNDMuNDBaIiBmaWxsPSIjMDIwNjE3IiBmaWxsLW9wYWNpdHk9Ii41IiBzdHJva2U9IiMwMjA2MTciIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnY29yZSkiIHN0cm9rZT0idXJsKCNnY29yZSkiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnYikiIHN0cm9rZT0idXJsKCNnYikiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIzLjU1TDI4LjE2IDIyLjk4TDM4LjcyIDI5LjMxTDI3LjIwIDMyLjAwWiIgZmlsbD0idXJsKCNnc2gpIiBzdHJva2U9InVybCgjZ3NoKSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjcuMjAgMjIuNDBMNDMuMjAgMzIuMDBMMjcuMjAgNDEuNjBaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ3JpbSkiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSIyMi40MCIgcj0iNC4zMCIgZmlsbD0iI0E3OEJGQSIgZmlsbC1vcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSIyNy4yMCIgY3k9IjIyLjQwIiByPSIzLjQwIiBmaWxsPSJ1cmwoI25kKSIvPjxjaXJjbGUgY3g9IjI2LjE4IiBjeT0iMjEuMjEiIHI9IjEuMDkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0My4yMCIgY3k9IjMyLjAwIiByPSI0LjMwIiBmaWxsPSIjQTc4QkZBIiBmaWxsLW9wYWNpdHk9Ii4yNSIvPjxjaXJjbGUgY3g9IjQzLjIwIiBjeT0iMzIuMDAiIHI9IjMuNDAiIGZpbGw9InVybCgjbmQpIi8+PGNpcmNsZSBjeD0iNDIuMTgiIGN5PSIzMC44MSIgcj0iMS4wOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI3LjIwIiBjeT0iNDEuNjAiIHI9IjQuMzAiIGZpbGw9IiNBNzhCRkEiIGZpbGwtb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSI0MS42MCIgcj0iMy40MCIgZmlsbD0idXJsKCNuZCkiLz48Y2lyY2xlIGN4PSIyNi4xOCIgY3k9IjQwLjQxIiByPSIxLjA5IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZ2wpIi8+PHJlY3QgeD0iLjc1IiB5PSIuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+';
 const GRAD = 'linear-gradient(135deg, #9B8CF2 0%, #8AA6F2 52%, #8FD6E3 100%)';
 // Subtitle style (sub_style.dart = the PC's subtitles.py): presets, the look as the phone draws it (SubtitleOverlay)
@@ -1364,6 +1479,18 @@ const I = {
   qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z',
   keys: 'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10'
 };
+// playlists: the PC's own paths (app/p2pstream/qml/Icons.js), as the app's kit.dart has them
+Object.assign(I, {
+  playlist: 'M4 6h12M4 11h12M4 16h7M15.5 14.2v6.1l5-3.05z',
+  shuffle: 'M3 7h3.2c5.2 0 6.4 10 11.6 10H21M18 14l3 3-3 3M3 17h3.2c1.7 0 3-.9 4.1-2.4M21 7h-3.2c-1.7 0-3 .9-4.1 2.4M18 4l3 3-3 3',
+  repeat: 'M17 2.5 20.5 6 17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5',
+  repeatOne: 'M17 2.5 20.5 6 17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5M11 10.6l1.6-1.1v5.2',
+  crossfade: 'M3 7c7 0 11 10 18 10M3 17c7 0 11-10 18-10',
+  grip: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
+  note: 'M9 18V5.5l11-2V16M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0zM20 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0z',
+  prev: 'M19 5.5v13l-9-6.5zM7 5v14',
+  pen: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'
+});
 const T = {
   dark: { bg: '#0E0F17', text: '#EEEEF6', dim: 'rgba(245,246,250,.64)', glass: 'rgba(255,255,255,.06)', card: 'rgba(16,18,28,.9)', cardSolid: '#10121C',
     tile: 'rgba(255,255,255,.07)', line: 'rgba(255,255,255,.10)', track: 'rgba(255,255,255,.12)', sheet: 'rgba(18,20,30,.9)', tabBg: 'rgba(18,20,30,.72)',
@@ -1461,7 +1588,7 @@ class Component extends DCLogic {
       { i: 'M', name: 'Mai', text: 'wait, rewind that part?', tone: '#7CCFA2' },
       { i: 'A', name: 'Alex', text: 'joined from the office wifi', tone: '#E8BE72' }
     ];
-    const base = { tracks: 'player', substyle: 'player', all: 'library', details: 'library', phones: 'settings', paused: 'library', quality: 'player', episodes: 'player', limits: 'remote', addvideo: 'remote', link: 'people', linkoff: 'people', pairphone: 'people', invite: 'people', who: 'people', pcs: 'library', lang: 'settings', about: 'settings' }[scr] || scr;
+    const base = { plhome: 'library', pladd: 'library', plplayer: 'player', tracks: 'player', substyle: 'player', all: 'library', details: 'library', phones: 'settings', paused: 'library', quality: 'player', episodes: 'player', limits: 'remote', addvideo: 'remote', link: 'people', linkoff: 'people', pairphone: 'people', invite: 'people', who: 'people', pcs: 'library', lang: 'settings', about: 'settings' }[scr] || scr;
 
     const filt = s.filter || 'all';
     const kinds = {
@@ -1550,6 +1677,42 @@ class Component extends DCLogic {
         open: go('peers')
       };
     });
+
+    // -- playlists (09): this phone's own lists; an item is one file --
+    if (!ART.night) ART.night = tint('cosmos', { s1: '#0A1030', s2: '#5B4BC4', sun: '#BFE9FF', bf: '#2A2470', ff: '#0B0A2A', ring: '', cx: 100, cy: 100, r: 26 });
+    const plShuffle = !!s.plShuffle, plRepeat = s.plRepeat || 'all', plFade = s.plFade !== false;
+    const PLS = [['Evening mix', '12 items', ['tos', 'sintel', 'night', 'cosmos']], ['Night Signals, the quiet ones', '5 items', ['night']], ['Shorts for the train', '4 items', []], ...(s.plMade ? [['New playlist', '0 items', []]] : [])];
+    const plLists = PLS.map(([name, count, arts], i) => ({
+      name, count, none: !arts.length,
+      cells: arts.map((a, k) => ({ art: ART[a], w: arts.length === 4 ? '50%' : '100%', uid: 'pl-' + i + '-' + k, uidHome: 'plh-' + i + '-' + k, uidOne: 'plo-' + i + '-' + k, uidAdd: 'pla-' + i + '-' + k })),
+      open: go('playlist'),
+      add: () => this.setState({ screen: 'details', toast: 'Added to "' + name + '"' })
+    }));
+    const QI = [['tos', 'Tears of Steel', 'Sci-fi · 2012', '12:14'], ['sintel', 'Sintel', 'Fantasy · 2010', '14:48'], ['camin', 'S01E02 · Gran Dillama', 'Caminandes', '2:26'],
+      ['night', 'Low Orbit', 'The Relay Club · Night Signals', '3:41', 'm'], ['night', 'Paper Lanterns', 'The Relay Club · Night Signals', '4:02', 'm'], ['cosmos', 'Cosmos Laundromat', 'Sci-fi · 2015', '12:10'],
+      ['sprite', 'S01E01', 'Sintel Shorts', '0:52'], ['', 'A video that is gone', '', '', 'g'], ['bbb', 'Big Buck Bunny', 'Comedy · 2008 · still downloading on the PC', '9:56']];
+    const qRow = (nowAt) => ([id, title, sub, len, kind], i) => ({
+      title, sub, len, art: ART[id] || ART.ed, music: kind === 'm', w: kind === 'm' ? 44 : 72, now: i === nowAt, op: kind === 'g' ? 0.5 : 1,
+      bg: i === nowAt ? c.tile : 'transparent', line: i === nowAt ? c.line : 'transparent', ink: i === nowAt ? c.accentInk : c.text,
+      uid: 'plr-' + i, uidQ: 'plq-' + i, tap: kind === 'g' ? () => this.setState({ toast: 'It is no longer on the PC' }) : go('plplayer'),
+      out: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ toast: 'Taken out of "Evening mix"' }); }
+    });
+    const plModes = [
+      ['shuffle', 'Shuffle', plShuffle, () => this.setState({ plShuffle: !plShuffle })],
+      [plRepeat === 'one' ? 'repeatOne' : 'repeat', plRepeat === 'one' ? 'Repeat one' : plRepeat === 'all' ? 'Repeat all' : 'Repeat', plRepeat !== 'off', () => this.setState({ plRepeat: { off: 'all', all: 'one', one: 'off' }[plRepeat] })],
+      ['crossfade', 'Crossfade songs', plFade, () => this.setState({ plFade: !plFade })]
+    ].map(([icon, label, on, tap]) => ({ icon: I[icon], label, on, tap, bg: on ? GRAD : c.glass, ink: on ? '#1E1B33' : c.text, line: on ? '0' : '1px solid ' + c.line }));
+    const plVals = {
+      isPlaylists: scr === 'playlists', isPlaylist: scr === 'playlist', isPlAdd: scr === 'pladd', queueOn: scr === 'plplayer',
+      libShift: scr === 'plhome' ? -930 : 0, isPlHome: scr === 'plhome', playerEnd: scr === 'plplayer' ? '14:48' : '12:14',
+      plLists, plCount: plLists.length, plOne: plLists[0], plRows: QI.map(qRow(-1)), plQueue: QI.slice(1, 7).map(qRow(0)), plModes,
+      plModeLine: [plShuffle ? 'Shuffle' : 'In order', plRepeat === 'one' ? 'repeat one' : plRepeat === 'all' ? 'repeat all' : 'stops at the end', plFade ? 'songs crossfade 5 s' : 'no crossfade'].join(' · '),
+      plAddLabel: 'Tears of Steel',
+      goPlaylists: go('playlists'), goPlPlayer: go('plplayer'), goPlAdd: go('pladd'),
+      plNew: () => this.setState({ plMade: true, toast: 'Name it, then add videos, episodes or songs' }),
+      plNewAdd: () => this.setState({ screen: 'details', plMade: true, toast: 'Added to "New playlist"' }),
+      plSay: () => this.setState({ toast: 'In the app' })
+    };
 
     const tabs = [
       ['library', 'Library', I.home],
@@ -1907,7 +2070,7 @@ class Component extends DCLogic {
     return {
       c, I, grad: GRAD, logoSrc: LOGO_SRC, qrPath: QR,
       isPair: scr === 'pair',
-      isLib: base === 'library' && scr !== 'all' && scr !== 'details' && !(scr === 'paused' && s.back), isAll: scr === 'all' || (scr === 'paused' && s.back === 'all'), isDetails: scr === 'details' || (scr === 'paused' && s.back === 'details'), isPhones: scr === 'phones', film, ph, goPhones: go('phones'),
+      isLib: base === 'library' && scr !== 'all' && scr !== 'details' && scr !== 'pladd' && !(scr === 'paused' && s.back), isAll: scr === 'all' || (scr === 'paused' && s.back === 'all'), isDetails: scr === 'details' || scr === 'pladd' || (scr === 'paused' && s.back === 'details'), ...plVals, isPhones: scr === 'phones', film, ph, goPhones: go('phones'),
       allRows, views, isGrid: view === 'grid' && shown.length > 0, isList: view === 'list' && shown.length > 0, allEmpty: shown.length === 0, showDisk: shown.length > 0 && !ql,
       allCount: shown.length === ALL.length ? ALL.length + ' videos' : shown.length + ' of ' + ALL.length + ' videos',
       q, hasQ: !!q, onQ: (e) => this.setState({ q: e.target.value }), clearQ: () => this.setState({ q: '' }),
@@ -1917,12 +2080,12 @@ class Component extends DCLogic {
       goAddVideo: go('addvideo'), goPeople: go('people', { ptab: 'phones' }), goPairPhone: goP('pairphone', { pairAsk: false }),
       liveOnAir: !!liveOn, endLive: () => this.setState({ liveOn: '', toast: 'The live room has ended' }), isPeers: scr === 'peers',
       isPlayer: base === 'player', isLive: base === 'live' || scr === 'stage',
-      sheetOpen: scr === 'paused' || scr === 'quality' || scr === 'tracks' || scr === 'substyle' || scr === 'limits' || scr === 'lang' || scr === 'pcs' || scr === 'addvideo' || scr === 'pairphone' || scr === 'invite' || scr === 'who',
+      sheetOpen: scr === 'pladd' || scr === 'paused' || scr === 'quality' || scr === 'tracks' || scr === 'substyle' || scr === 'limits' || scr === 'lang' || scr === 'pcs' || scr === 'addvideo' || scr === 'pairphone' || scr === 'invite' || scr === 'who',
       isLang: scr === 'lang', isSettings: base === 'settings' && scr !== 'about' && scr !== 'phones', isAbout: scr === 'about', isBanners: scr === 'banners',
       isPausedSheet: scr === 'paused', isQuality: scr === 'quality', isTracks: scr === 'tracks', isSubStyle: scr === 'substyle',
       ...subVals, goTracks: go('tracks'), goSubStyle: go('substyle'), isLimits: scr === 'limits', isPcs: scr === 'pcs',
-      showTabs: (base === 'library' || base === 'remote' || base === 'settings') && scr !== 'details' && !(scr === 'paused' && s.back === 'details'),
-      barInk: (dark || ['pair', 'library', 'peers', 'live', 'stage', 'paused', 'player', 'quality', 'details'].includes(scr)) ? '#fff' : c.text,
+      showTabs: (base === 'library' || base === 'remote' || base === 'settings') && scr !== 'details' && scr !== 'pladd' && !(scr === 'paused' && s.back === 'details'),
+      barInk: (dark || ['pladd', 'plplayer', 'pair', 'library', 'peers', 'live', 'stage', 'paused', 'player', 'quality', 'details'].includes(scr)) ? '#fff' : c.text,
       homeBar: dark || scr === 'pair' ? 'rgba(255,255,255,.6)' : 'rgba(13,15,26,.7)',
       heroInk: c.text,
       slide, dots, langs, langName, themes, groups, aboutRows, banners,
@@ -1930,7 +2093,7 @@ class Component extends DCLogic {
       checkUpdates: () => { this.setState({ upd: 'checking' }); clearTimeout(this.updT); this.updT = setTimeout(() => this.setState({ upd: 'ok' }), 1400); },
       updText: upd === 'checking' ? 'Checking…' : 'Up to date', updIcon: upd === 'checking' ? I.sync : I.check, updSpin: upd === 'checking' ? 'tmspin 1s linear infinite' : 'none',
       updBg: dark ? 'rgba(155,227,190,.14)' : 'rgba(47,138,94,.1)', updInk: c.green,
-      hero: { art: scr === 'episodes' ? ART.camin : ART.tos }, liveArt: ART.sintel, peersArt: ART.sintel, bbbArt: ART.bbb,
+      hero: { art: scr === 'episodes' ? ART.camin : scr === 'plplayer' ? ART.sintel : ART.tos }, liveArt: ART.sintel, peersArt: ART.sintel, bbbArt: ART.bbb,
       roleName: remote ? 'Remote' : 'Viewer', roleIcon: remote ? I.remote : I.eye,
       libRows, contRows, shelves, heroShadow, filters, libCount: 12,
       goLive: go('live'), goPlayer: go('player'), goLib: go('library'), goQuality: go('quality'),
@@ -1941,7 +2104,7 @@ class Component extends DCLogic {
       pcRows: ['Living-room PC', 'Study PC'].map((n) => ({ name: n, on: n === pcNow, bg: PC_LOOK[n].bg, path: PC_LOOK[n].path, line: n === pcNow ? 'rgba(155,140,242,.6)' : c.line,
         sub: n === pcNow ? 'Direct · 18 ms' : n === 'Study PC' ? '192.168.1.40' : '192.168.1.23', dot: c.green, dotShow: n === pcNow ? 'inline-block' : 'none',
         pick: n === pcNow ? go('library') : go('library', { pc: n, toast: 'Switched to ' + n }) })),
-      closeSheet: s.back && scr === 'paused' ? go(s.back) : base === 'people' ? goP('people', { pairAsk: false }) : go(base),
+      closeSheet: scr === 'pladd' ? go('details') : s.back && scr === 'paused' ? go(s.back) : base === 'people' ? goP('people', { pairAsk: false }) : go(base),
       scanDone: go('library', { toast: 'Paired with Living-room PC · you are a Viewer' }),
       toastOn: !!toast, toast,
       tabs,
@@ -1971,10 +2134,10 @@ class Component extends DCLogic {
         { badge: 'BR', client: 'Transmission 4.0', addr: '203.0.113.150', have: '12%', rate: '↑ 220 KB/s', rateInk: c.green, tile: 'linear-gradient(135deg,#EE9A9A,#D97C7C)' }
       ],
       qualityChip: qChip, qualityRate: qRate, qualities, routes,
-      chips: scr === 'episodes' ? ['Comedy', '2016', '3 episodes', 'Stereo', 'CC BY'] : ['Sci-fi', '2012', '12 min', 'Stereo', 'CC BY'],
+      chips: scr === 'episodes' ? ['Comedy', '2016', '3 episodes', 'Stereo', 'CC BY'] : scr === 'plplayer' ? ['Fantasy', '2010', '15 min', '5.1', 'CC BY'] : ['Sci-fi', '2012', '12 min', 'Stereo', 'CC BY'],
       // a series (04c): the picture, head and route stay put; every episode lists under them like an album's tracks
-      seriesOn: scr === 'episodes', notSeries: scr !== 'episodes',
-      playerTitle: scr === 'episodes' ? 'Caminandes · 2' : 'Tears of Steel',
+      seriesOn: scr === 'episodes', notSeries: scr !== 'episodes' && scr !== 'plplayer',
+      playerTitle: scr === 'episodes' ? 'Caminandes · 2' : scr === 'plplayer' ? 'Sintel' : 'Tears of Steel',
       playerSub: 'S01E02 · Caminandes',
       epRows: [[1, 'Llama Drama', 1, 'Ready'], [2, 'Gran Dillama', 0.4, 'Ready'], [3, 'Llamigos', 0, '64%']].map(([no, name, w, st]) => {
         const now = no === 2;

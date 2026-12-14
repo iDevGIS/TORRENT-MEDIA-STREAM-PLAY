@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Playlists · your own lists of videos, episodes and songs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+.btn{cursor:pointer;transition:filter .14s,transform .14s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+.row{cursor:pointer;transition:background .14s}
+.mono{font-family:'Geist Mono',monospace}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes plfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes plpop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, sans-serif">
+  <dc-import name="WindowBar" theme="{{theme}}" os="windows" lang="en" label="TORRENT-MEDIA-STREAM-PLAY" hint-size="1280px,40px"></dc-import>
+
+  <!-- ===== the Playlists page (a page over everything, like Phones and Link) ===== -->
+  <sc-if value="{{isPage}}" hint-placeholder-val="{{ true }}">
+  <div style="height: 64px; flex-shrink: 0; background: {{c.side}}; border-bottom: 1px solid {{c.line}}; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-sizing: border-box">
+    <a class="btn" href="{{backHref}}" style="height: 36px; padding: 0 15px 0 5px; border-radius: 18px; border: 1px solid {{c.line}}; background: {{c.card}}; display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: {{c.text}}; text-decoration: none">
+      <span style="width: 26px; height: 26px; border-radius: 13px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.back}}"></path></svg></span>Back</a>
+    <span style="width: 1px; height: 26px; background: {{c.line}}"></span>
+    <div style="flex: 1; min-width: 0">
+      <div style="font-size: 15px; font-weight: 600">Playlists</div>
+      <div style="font-size: 12px; color: {{c.dim}}; margin-top: 2px">{{summary}}</div>
+    </div>
+  </div>
+  <div style="flex: 1; min-height: 0; display: flex">
+    <!-- the lists -->
+    <aside style="width: 300px; flex-shrink: 0; border-right: 1px solid {{c.line}}; background: {{c.side}}; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 8px">
+        <div style="flex: 1; height: 38px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; display: flex; align-items: center; padding: 0 12px; font-size: 13px; color: {{c.faint}}">A new playlist's name</div>
+        <button type="button" class="btn" aria-label="Create" onClick="{{create}}" style="width: 38px; height: 38px; padding: 0; border: 0; border-radius: 10px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="{{I.plus}}"></path></svg></button>
+      </div>
+      <sc-for list="{{lists}}" as="l" hint-placeholder-count="3">
+        <div class="row" onClick="{{l.pick}}" style="padding: 8px; border-radius: 12px; border: 1.5px solid {{l.edge}}; background: {{l.bg}}; display: flex; align-items: center; gap: 11px">
+          <span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 7px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr">
+            <sc-for list="{{l.art}}" as="a" hint-placeholder-count="4"><span style="background: {{a}}"></span></sc-for>
+          </span>
+          <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span class="ell" style="font-size: 13.5px; font-weight: 600">{{l.name}}</span>
+            <span style="font-size: 12px; color: {{c.dim}}">{{l.count}}</span>
+          </span>
+        </div>
+      </sc-for>
+    </aside>
+
+    <!-- the playlist that is open -->
+    <main style="flex: 1; min-width: 0; padding: 22px 24px 0 24px; box-sizing: border-box; display: flex; flex-direction: column">
+      <div style="display: flex; gap: 18px; align-items: flex-start; padding-bottom: 18px; border-bottom: 1px solid {{c.line}}">
+        <span style="width: 104px; height: 104px; flex-shrink: 0; border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; box-shadow: {{c.shadowSm}}">
+          <sc-for list="{{openArt}}" as="a" hint-placeholder-count="4"><span style="background: {{a}}"></span></sc-for>
+        </span>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: {{c.accent}}">PLAYLIST</div>
+          <div class="ell" style="margin-top: 4px; font-size: 26px; font-weight: 700; letter-spacing: -.3px">{{openName}}</div>
+          <div style="margin-top: 4px; font-size: 13px; color: {{c.dim}}">{{openSub}}</div>
+          <div style="margin-top: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap">
+            <button type="button" class="btn" onClick="{{toQueue}}" style="height: 34px; padding: 0 15px 0 12px; border: 0; border-radius: 10px; background: {{c.primary}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="{{I.play}}"></path></svg>Play</button>
+            <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+              <button type="button" class="btn" aria-pressed="{{m.on}}" onClick="{{m.tap}}" style="height: 34px; padding: 0 13px 0 11px; border: 1px solid {{m.edge}}; border-radius: 10px; background: {{m.bg}}; color: {{m.ink}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg>{{m.label}}</button>
+            </sc-for>
+            <span style="flex: 1"></span>
+            <button type="button" class="btn" onClick="{{rename}}" style="height: 34px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.edit}}"></path></svg>Rename</button>
+            <button type="button" class="btn" onClick="{{del}}" style="height: 34px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.trash}}"></path></svg>Delete</button>
+          </div>
+        </div>
+      </div>
+      <div style="flex: 1; min-height: 0; overflow: hidden; padding-top: 8px">
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
+          <div class="row" style="height: 54px; display: grid; grid-template-columns: 26px 30px 80px minmax(0, 1fr) 64px 36px; align-items: center; column-gap: 8px; border-radius: 10px; opacity: {{r.op}}">
+            <span aria-label="Move" style="color: {{c.faint}}; display: flex; justify-content: center; cursor: grab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="{{I.grip}}"></path></svg></span>
+            <span class="mono" style="font-size: 11.5px; color: {{c.faint}}; text-align: right">{{r.no}}</span>
+            <span style="display: flex; justify-content: flex-start"><span style="width: {{r.cw}}; height: 42px; border-radius: 6px; background: {{r.art}}; display: flex; align-items: center; justify-content: center; color: {{c.faint}}">
+              <sc-if value="{{r.gone}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="{{I.close}}"></path></svg></sc-if>
+            </span></span>
+            <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span class="ell" style="font-size: 14px; font-weight: 600">{{r.title}}</span>
+              <sc-if value="{{r.sub}}" hint-placeholder-val="{{ true }}"><span class="ell" style="font-size: 12px; color: {{r.subInk}}">{{r.sub}}</span></sc-if>
+            </span>
+            <span class="mono" style="font-size: 12px; color: {{c.dim}}; text-align: right">{{r.len}}</span>
+            <button type="button" class="btn" aria-label="Take out of the playlist" onClick="{{r.out}}" style="width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: {{c.faint}}; display: flex; align-items: center; justify-content: center; justify-self: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="{{I.close}}"></path></svg></button>
+          </div>
+        </sc-for>
+      </div>
+    </main>
+  </div>
+  </sc-if>
+
+  <!-- ===== the library's Tree view: every track and episode row has its own Add to playlist ===== -->
+  <sc-if value="{{isLib}}" hint-placeholder-val="{{ false }}">
+  <div style="flex: 1; min-height: 0; display: flex">
+    <aside style="width: 248px; flex-shrink: 0; background: {{c.side}}; border-right: 1px solid {{c.line}}; padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 0 4px 14px">
+        <span style="width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #5A63E6, #8B5CF6); display: flex; align-items: center; justify-content: center; color: #fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{I.play}}"></path></svg></span>
+        <span style="font-size: 11.5px; font-weight: 700; line-height: 1.25">TORRENT-MEDIA-<br>STREAM-PLAY</span>
+      </div>
+      <div style="font-size: 10.5px; font-weight: 700; letter-spacing: 1.1px; color: {{c.faint}}; padding: 0 6px 6px">MY LIBRARY</div>
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+        <div class="row" style="height: 38px; border-radius: 10px; background: {{n.bg}}; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 13px; font-weight: {{n.w}}; color: {{n.ink}}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg>
+          <span style="flex: 1">{{n.label}}</span><span class="mono" style="font-size: 11px; color: {{c.faint}}">{{n.n}}</span>
+        </div>
+      </sc-for>
+    </aside>
+    <main style="flex: 1; min-width: 0; padding: 22px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span style="font-size: 18px; font-weight: 700">Videos on this computer</span>
+        <span class="mono" style="font-size: 12px; color: {{c.faint}}">3</span>
+        <span style="flex: 1"></span>
+        <span style="height: 32px; padding: 0 12px; border-radius: 9px; border: 1px solid {{c.accent}}; background: {{c.accentSoft}}; color: {{c.accent}}; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 5h5M4 12h3M10 12h9M4 19h3M10 19h9M5.500 5v14"></path></svg>Tree</span>
+      </div>
+      <div style="border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadowSm}}; overflow: hidden">
+        <sc-for list="{{tree}}" as="v" hint-placeholder-count="3">
+          <div style="border-bottom: 1px solid {{c.line}}">
+            <div style="height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 10px">
+              <span style="width: 18px; color: {{c.dim}}; display: flex; justify-content: center"><sc-if value="{{v.many}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{v.chev}}"></path></svg></sc-if></span>
+              <span style="width: 64px; height: 36px; border-radius: 6px; background: {{v.art}}; flex-shrink: 0"></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span class="ell" style="font-size: 13.5px; font-weight: 600">{{v.title}}</span><span style="font-size: 11.5px; color: {{c.green}}">{{v.state}}</span></span>
+              <span style="font-size: 12px; color: {{c.dim}}">{{v.size}}</span>
+              <span aria-label="More options" style="width: 28px; height: 28px; border-radius: 8px; color: {{c.dim}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="{{I.more}}"></path></svg></span>
+            </div>
+            <sc-for list="{{v.kids}}" as="k" hint-placeholder-count="4">
+              <div class="row" style="height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 42px; position: relative">
+                <span style="position: absolute; left: 18px; top: 0; width: 1.5px; height: {{k.branch}}; background: {{c.line}}"></span>
+                <span style="position: absolute; left: 18px; top: 17px; width: 16px; height: 1.5px; background: {{c.line}}"></span>
+                <span class="mono" style="width: 22px; text-align: right; font-size: 11px; color: {{c.faint}}">{{k.no}}</span>
+                <span style="color: {{k.ink}}; display: flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{k.icon}}"></path></svg></span>
+                <span class="ell" style="flex: 1; font-size: 13px">{{k.title}}</span>
+                <span class="mono" style="font-size: 11px; color: {{c.faint}}">{{k.len}}</span>
+                <span style="width: 58px; text-align: right; font-size: 11px; color: {{c.faint}}">{{k.size}}</span>
+                <span style="width: 44px; text-align: right; font-size: 11px; color: {{c.green}}">Ready</span>
+                <button type="button" class="btn" aria-label="Add to playlist…" onClick="{{k.add}}" style="width: 26px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: {{k.btnBg}}; color: {{k.btnInk}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="{{I.playlistAdd}}"></path></svg></button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </main>
+  </div>
+  </sc-if>
+
+  <!-- ===== the player while a playlist plays: Previous / Next, the playlist button, the list in the drawer slot ===== -->
+  <sc-if value="{{isQueue}}" hint-placeholder-val="{{ false }}">
+  <div style="height: 60px; flex-shrink: 0; background: {{c.side}}; border-bottom: 1px solid {{c.line}}; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-sizing: border-box">
+    <a class="btn" href="{{backHref}}" style="height: 36px; padding: 0 15px 0 5px; border-radius: 18px; border: 1px solid {{c.line}}; background: {{c.card}}; display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: {{c.text}}; text-decoration: none">
+      <span style="width: 26px; height: 26px; border-radius: 13px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.back}}"></path></svg></span>My videos</a>
+    <span style="width: 1px; height: 26px; background: {{c.line}}"></span>
+    <span class="ell" style="flex: 1; font-size: 15px; font-weight: 600">{{nowTitle}}</span>
+    <span style="height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid {{c.line}}; background: {{c.card}}; display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: {{c.dim}}"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{c.green}}"></span>Downloaded · Sharing</span>
+  </div>
+  <div style="flex: 1; min-height: 0; display: flex">
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+      <div style="flex: 1; min-height: 0; background: #000; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden">
+        <div style="width: 100%; aspect-ratio: 16 / 9; max-height: 100%; background: {{nowStage}}; display: flex; align-items: center; justify-content: center">
+          <sc-if value="{{nowMusic}}" hint-placeholder-val="{{ false }}">
+            <span style="width: 190px; height: 190px; border-radius: 95px; background: {{nowArt}}; box-shadow: 0 0 0 10px rgba(255,255,255,.06), 0 0 60px rgba(139,147,255,.35)"></span>
+          </sc-if>
+        </div>
+      </div>
+      <div style="flex-shrink: 0; background: {{c.side}}; border-top: 1px solid {{c.line}}; padding: 12px 20px 14px">
+        <div style="height: 4px; border-radius: 2px; background: {{c.tile}}; position: relative"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 36%; border-radius: 2px; background: {{c.accent}}"></span></div>
+        <div style="margin-top: 12px; display: flex; align-items: center; gap: 6px">
+          <button type="button" class="btn" aria-label="Pause" style="width: 46px; height: 46px; padding: 0; border: 0; border-radius: 23px; background: {{c.primary}}; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="{{I.pause}}"></path></svg></button>
+          <button type="button" class="btn" aria-label="Previous" onClick="{{prev}}" style="width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.skipPrev}}"></path></svg></button>
+          <button type="button" class="btn" aria-label="Next" onClick="{{next}}" style="width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.skipNext}}"></path></svg></button>
+          <span style="width: 40px; height: 40px; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.volume}}"></path></svg></span>
+          <span style="width: 96px; height: 4px; border-radius: 2px; background: {{c.tile}}; position: relative"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 55%; border-radius: 2px; background: {{c.accent}}"></span></span>
+          <span class="mono" style="margin-left: 14px; font-size: 12.5px; color: {{c.dim}}">{{nowTime}}</span>
+          <span style="flex: 1"></span>
+          <button type="button" class="btn" aria-label="Playlist" aria-pressed="true" style="width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.playlist}}"></path></svg></button>
+          <span style="width: 40px; height: 40px; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="{{I.more}}"></path></svg></span>
+          <span style="width: 40px; height: 40px; color: {{c.text}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></span>
+        </div>
+      </div>
+    </div>
+    <!-- the playing list -->
+    <aside style="width: 400px; flex-shrink: 0; background: {{c.side}}; border-left: 1px solid {{c.line}}; padding: 16px 14px 0 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 11px">
+        <span style="width: 36px; height: 36px; border-radius: 10px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.playlist}}"></path></svg></span>
+        <span style="flex: 1; min-width: 0"><span class="ell" style="display: block; font-size: 15px; font-weight: 700">Evening mix</span><span style="font-size: 12px; color: {{c.dim}}">{{nowOf}}</span></span>
+        <span aria-label="Close" style="width: 30px; height: 30px; color: {{c.dim}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="{{I.close}}"></path></svg></span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 7px">
+        <sc-for list="{{qmodes}}" as="m" hint-placeholder-count="3">
+          <button type="button" class="btn" aria-pressed="{{m.on}}" onClick="{{m.tap}}" style="height: 32px; flex: {{m.flex}}; padding: 0 11px; border: 1px solid {{m.edge}}; border-radius: 9px; background: {{m.bg}}; color: {{m.ink}}; font: inherit; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg>{{m.label}}</button>
+        </sc-for>
+      </div>
+      <div style="flex: 1; min-height: 0; overflow: hidden">
+        <sc-for list="{{qrows}}" as="r" hint-placeholder-count="9">
+          <div class="row" onClick="{{r.go}}" style="height: 54px; display: flex; align-items: center; gap: 11px; padding: 0 9px 0 6px; border-radius: 10px; background: {{r.bg}}; opacity: {{r.op}}">
+            <span style="width: 64px; display: flex"><span style="width: {{r.cw}}; height: 40px; border-radius: 6px; background: {{r.art}}; display: flex; align-items: center; justify-content: center; color: #fff">
+              <sc-if value="{{r.here}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="{{I.pause}}"></path></svg></sc-if>
+            </span></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span class="ell" style="font-size: 13.5px; font-weight: 600; color: {{r.ink}}">{{r.title}}</span>
+              <sc-if value="{{r.sub}}" hint-placeholder-val="{{ true }}"><span class="ell" style="font-size: 12px; color: {{r.subInk}}">{{r.sub}}</span></sc-if>
+            </span>
+            <span class="mono" style="font-size: 11.5px; color: {{c.dim}}">{{r.len}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </aside>
+  </div>
+  </sc-if>
+
+  <!-- Add to playlist (one dialog for a video's menu, a track's or an episode's own button) -->
+  <sc-if value="{{dlgOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 40px; right: 0; bottom: 0; background: {{c.scrim}}; display: flex; align-items: center; justify-content: center">
+      <div style="width: 420px; padding: 22px; box-sizing: border-box; border-radius: 18px; background: {{c.card}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadow}}">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="width: 38px; height: 38px; border-radius: 11px; background: {{c.accentSoft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.playlist}}"></path></svg></span>
+          <span style="min-width: 0"><span style="display: block; font-size: 17px; font-weight: 700">Add to playlist</span><span class="ell" style="display: block; font-size: 12.5px; color: {{c.dim}}; margin-top: 1px">{{pickLabel}}</span></span>
+        </div>
+        <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{pickLists}}" as="l" hint-placeholder-count="3">
+            <div class="row" onClick="{{l.put}}" style="padding: 8px 12px 8px 8px; border-radius: 12px; border: 1px solid {{c.line}}; background: {{c.bg}}; display: flex; align-items: center; gap: 11px">
+              <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 7px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr">
+                <sc-for list="{{l.art}}" as="a" hint-placeholder-count="4"><span style="background: {{a}}"></span></sc-for>
+              </span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span class="ell" style="font-size: 13.5px; font-weight: 600">{{l.name}}</span><span style="font-size: 12px; color: {{c.dim}}">{{l.count}}</span></span>
+              <span style="color: {{c.dim}}; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{I.plus}}"></path></svg></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top: 12px; display: flex; gap: 8px">
+          <div style="flex: 1; height: 38px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.bg}}; display: flex; align-items: center; padding: 0 12px; font-size: 13px; color: {{c.faint}}">A new playlist's name</div>
+          <button type="button" class="btn" onClick="{{pickDone}}" style="height: 38px; padding: 0 14px 0 11px; border: 0; border-radius: 10px; background: {{c.accentSoft}}; color: {{c.accent}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="{{I.plus}}"></path></svg>Create</button>
+        </div>
+        <div style="margin-top: 14px; display: flex; justify-content: flex-end">
+          <button type="button" class="btn" onClick="{{pickClose}}" style="height: 34px; padding: 0 14px; border: 1px solid {{c.line}}; border-radius: 10px; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); padding: 10px 16px; border-radius: 12px; background: {{c.toast}}; color: {{c.toastInk}}; font-size: 13px; font-weight: 500; box-shadow: {{c.shadow}}; animation: plfade .2s">{{toast}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"view":{"editor":"enum","options":["page","pick","queue","tree"],"default":"page"},"$preview":{"width":1280,"height":800}}'>
+// the app's own paths (app/p2pstream/qml/Icons.js)
+const I = {
+  back: 'M19 12H5M11 6l-6 6 6 6',
+  plus: 'M12 5v14M5 12h14',
+  play: 'M7 4.5v15l12.5-7.5z',
+  pause: 'M9 6v12M15 6v12',
+  skipNext: 'M5.5 5.5v13l10-6.5zM18.5 5.5v13',
+  skipPrev: 'M18.5 5.5v13l-10-6.5zM5.5 5.5v13',
+  volume: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11',
+  edit: 'M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3zM14.5 7.5l3 3',
+  trash: 'M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5',
+  close: 'M6 6l12 12M18 6 6 18',
+  more: 'M4.3 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M10.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M17.3 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0',
+  note: 'M9 18V5.5l11-2V16M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0zM20 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0z',
+  done: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12.5l2.7 2.7L16 9.8',
+  grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  down: 'M12 4v11M7 10.5l5 5 5-5M5 20h14',
+  up: 'M12 16V5M7 9.5l5-5 5 5M5 20h14',
+  chevDown: 'M6 9l6 6 6-6',
+  chevRight: 'M9 6l6 6-6 6',
+  playlist: 'M4 6h12M4 11h12M4 16h7M15.5 14.2v6.1l5-3.05z',
+  playlistAdd: 'M4 6h12M4 11h12M4 16h7M17.5 13.5v7M14 17h7',
+  shuffle: 'M3 7h3.2c5.2 0 6.4 10 11.6 10H21M18 14l3 3-3 3M3 17h3.2c1.7 0 3-.9 4.1-2.4M21 7h-3.2c-1.7 0-3 .9-4.1 2.4M18 4l3 3-3 3',
+  repeat: 'M17 2.5 20.5 6 17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5',
+  repeatOne: 'M17 2.5 20.5 6 17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5M11 10.6l1.6-1.1v5.2',
+  crossfade: 'M3 7c7 0 11 10 18 10M3 17c7 0 11-10 18-10',
+  grip: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01'
+};
+// drawn covers: no real pictures on the boards
+const ART = {
+  sintel: 'linear-gradient(135deg, #D9A066 0%, #8A4B2E 60%, #3B2418 100%)',
+  bunny: 'linear-gradient(160deg, #8FD0F2 0%, #8FD0F2 42%, #7CC36A 43%, #3F8F4A 100%)',
+  steel: 'linear-gradient(135deg, #E3C79B 0%, #A98463 55%, #5E4A3F 100%)',
+  cosmos: 'linear-gradient(135deg, #F0D58A 0%, #9FB36A 55%, #4F6B48 100%)',
+  shorts: 'linear-gradient(135deg, #A9B4C2 0%, #5D6877 60%, #2E3540 100%)',
+  night: 'radial-gradient(circle at 50% 50%, #F5C04E 0 5%, transparent 6%), repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.2) 0 1px, transparent 1px 5px), linear-gradient(135deg, #C2267A 0%, #5B2FCB 55%, #2B3FD6 100%)',
+  tide: 'radial-gradient(circle at 30% 30%, rgba(255,255,255,.35) 0 12%, transparent 13%), linear-gradient(135deg, #1FB6A6 0%, #1D6FB8 60%, #1B2F6B 100%)'
+};
+// documentation data only: open movies and a made-up album
+const ITEMS = [
+  { id: 1, title: 'Sintel', len: '14:48', art: 'sintel' },
+  { id: 2, title: 'Big Buck Bunny', len: '9:56', art: 'bunny' },
+  { id: 3, title: 'Tears of Steel', sub: 'Not downloaded yet: it plays as it comes', len: '12:14', art: 'steel', wait: true },
+  { id: 4, title: 'Signal Fire', sub: 'The Relays · Night Signals', len: '4:10', art: 'night', music: true },
+  { id: 5, title: 'Low Orbit', sub: 'The Relays · Night Signals', len: '3:46', art: 'night', music: true },
+  { id: 6, title: 'S01E01', sub: 'Sintel Shorts', len: '6:12', art: 'shorts' },
+  { id: 7, title: 'S01E02', sub: 'Sintel Shorts', len: '5:40', art: 'shorts' },
+  { id: 8, title: 'A video that is gone', sub: 'Not in the library any more', len: '', art: '', gone: true },
+  { id: 9, title: 'Harbour Lights', sub: 'The Relays · Night Signals', len: '4:02', art: 'night', music: true },
+  { id: 10, title: 'Paper Boats', sub: 'Mira Vale · Tide Tables', len: '3:31', art: 'tide', music: true },
+  { id: 11, title: 'Cosmos Laundromat', len: '12:10', art: 'cosmos' },
+  { id: 12, title: 'Last Train Home', sub: 'The Relays · Night Signals', len: '4:27', art: 'night', music: true }
+];
+const LISTS = [
+  { id: 'eve', name: 'Evening mix', n: 12, art: ['sintel', 'bunny', 'steel', 'night'] },
+  { id: 'road', name: 'Road trip songs', n: 7, art: ['night', 'tide', 'tide', 'night'] },
+  { id: 'shorts', name: 'Shorts to show friends', n: 4, art: ['shorts', 'cosmos', 'bunny', 'shorts'] }
+];
+const REPEATS = ['off', 'all', 'one'];
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this.tt); }
+  say(text) { clearTimeout(this.tt); this.setState({ toast: text }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  renderVals() {
+    const p = this.props, s = this.state || {};
+    const theme = p.theme === 'dark' ? 'dark' : 'light';
+    const T = {
+      light: { bg: '#F3F4F7', side: '#FAFAFC', card: '#FFFFFF', tile: '#EDEFF4', line: '#E4E7ED', text: '#0E1116', dim: '#5B6372', faint: '#6B7383',
+        accent: '#4F5BD5', accentSoft: '#ECEEFC', primary: '#4F5BD5',
+        shadow: '0 1px 2px rgba(14,17,22,.04), 0 12px 32px rgba(14,17,22,.07)', shadowSm: '0 1px 2px rgba(14,17,22,.05), 0 3px 10px rgba(14,17,22,.04)',
+        green: '#1E9E5A', rowOn: '#F0F1FC', toast: '#1B2029', toastInk: '#F1F3F7', scrim: 'rgba(14,17,22,.35)' },
+      dark: { bg: '#0B0D12', side: '#0F1218', card: '#151922', tile: '#1E232D', line: 'rgba(255,255,255,.07)', text: '#F1F3F7', dim: '#9CA4B3', faint: '#8A93A3',
+        accent: '#8B93FF', accentSoft: '#232853', primary: '#5A63E6',
+        shadow: '0 1px 0 rgba(255,255,255,.04) inset, 0 16px 40px rgba(0,0,0,.35)', shadowSm: '0 1px 0 rgba(255,255,255,.04) inset, 0 4px 14px rgba(0,0,0,.25)',
+        green: '#5FD39A', rowOn: '#1B2036', toast: '#F1F3F7', toastInk: '#0E1116', scrim: 'rgba(0,0,0,.55)' }
+    };
+    const c = T[theme];
+    const view = s.view || p.view || 'page';
+    const shuffle = !!s.shuffle, fade = s.fade !== false;
+    const repeat = s.repeat || 'off';
+    const out = s.out || {};
+    const open = s.open || 'eve';
+    const plural = (n) => n + (n === 1 ? ' item' : ' items');
+    const art = (k) => ART[k] || c.tile;
+    const items = ITEMS.filter(i => !out[i.id]);
+    const mode = (on, icon, label, tap, flex) => ({ on: String(on), icon, label, tap, flex: flex || '1 1 auto',
+      bg: on ? c.accentSoft : c.card, ink: on ? c.accent : c.text, edge: on ? c.accent : c.line });
+    const repLabel = repeat === 'one' ? 'Repeat one' : repeat === 'all' ? 'Repeat all' : 'Repeat';
+    const flip = {
+      shuffle: () => this.setState({ shuffle: !shuffle }),
+      repeat: () => this.setState({ repeat: REPEATS[(REPEATS.indexOf(repeat) + 1) % 3] }),
+      fade: () => this.setState({ fade: !fade })
+    };
+    const lists = LISTS.map(l => ({ ...l, art: l.art.map(art), count: plural(l.id === 'eve' ? items.length : l.n),
+      bg: l.id === open ? c.rowOn : 'transparent', edge: l.id === open ? c.accent : 'transparent',
+      pick: () => this.setState({ open: l.id }),
+      put: () => { this.setState({ view: 'tree' }); this.say('Added to “' + l.name + '”'); } }));
+    const cur = lists.find(l => l.id === open) || lists[0];
+    const rows = (open === 'eve' ? items : items.filter(i => i.music).slice(0, cur.n)).map((i, n) => ({
+      ...i, no: n + 1, art: i.gone ? c.tile : art(i.art), cw: i.music ? '42px' : '74px', op: i.gone ? 0.5 : 1, sub: i.sub || '',
+      subInk: i.wait ? c.accent : c.dim,
+      out: () => { this.setState({ out: { ...out, [i.id]: true } }); this.say('Taken out of the playlist'); } }));
+    // the list that plays: gone items are skipped, the second one plays as on the board's notes
+    const at = s.at === undefined ? 3 : s.at;
+    const q = ITEMS;
+    const playable = (i) => !q[i].gone;
+    const stepTo = (by) => { let i = at; for (let n = 0; n < q.length; n++) { i = (i + by + q.length) % q.length; if (playable(i)) break; } this.setState({ at: i }); };
+    const now = q[at];
+    const qrows = q.map((i, n) => ({ ...i, art: i.gone ? c.tile : art(i.art), cw: i.music ? '40px' : '64px', here: n === at, op: i.gone ? 0.5 : 1,
+      sub: i.gone ? 'Not in the library any more' : (i.sub && !i.wait ? i.sub : ''), subInk: c.dim,
+      bg: n === at ? c.rowOn : 'transparent', ink: n === at ? c.accent : c.text,
+      go: () => { if (!i.gone) this.setState({ at: n }); } })).slice(0, 10);
+    const pickNow = s.pickLabel || 'Low Orbit · The Relays';
+    const kid = (no, title, len, size, music, done, on) => ({ no, title, len, size, icon: done ? I.done : music ? I.note : I.play,
+      ink: done ? c.green : c.dim, branch: '36px', btnBg: on ? c.accentSoft : 'transparent', btnInk: on ? c.accent : c.dim,
+      add: () => this.setState({ view: 'pick', pickLabel: title }) });
+    const last = (list) => { list[list.length - 1].branch = '18px'; return list; };
+    const tree = [
+      { title: 'Night Signals', state: 'Ready · Sharing with peers · 5 tracks', size: '48 MB', art: art('night'), many: true, chev: I.chevDown, kids: last([
+        kid(1, 'Signal Fire · The Relays', '4:10', '9.6 MB', true, true),
+        kid(2, 'Low Orbit · The Relays', '3:46', '8.7 MB', true, false, true),
+        kid(3, 'Harbour Lights · The Relays', '4:02', '9.3 MB', true),
+        kid(4, 'Last Train Home · The Relays', '4:27', '10 MB', true),
+        kid(5, 'Static Bloom · The Relays', '4:35', '10 MB', true)]) },
+      { title: 'Sintel Shorts', state: 'Ready · Sharing with peers · 4 episodes', size: '212 MB', art: art('shorts'), many: true, chev: I.chevDown, kids: last([
+        kid(1, 'S01E01', '6:12', '58 MB', false, true),
+        kid(2, 'S01E02', '5:40', '52 MB', false, true),
+        kid(3, 'S01E03', '5:55', '54 MB'),
+        kid(4, 'S01E04', '5:21', '48 MB')]) },
+      { title: 'Big Buck Bunny', state: 'Ready · Sharing with peers', size: '264 MB', art: art('bunny'), many: false, chev: I.chevRight, kids: [] }
+    ];
+    const navRow = (icon, label, n, on) => ({ icon, label, n, bg: on ? c.accentSoft : 'transparent', ink: on ? c.accent : c.text, w: on ? 600 : 500 });
+    return {
+      c, I, theme,
+      backHref: theme === 'dark' ? 'MainDark.dc.html' : 'Main.dc.html',
+      isPage: view === 'page', isLib: view === 'tree' || view === 'pick', isQueue: view === 'queue', dlgOn: view === 'pick',
+      summary: lists.length + ' playlists · yours on this PC; each phone and browser keeps its own',
+      lists, openName: cur.name, openArt: cur.art, openSub: plural(rows.length) + ' · ' + (open === 'eve' ? '1:20:56' : '27:32'),
+      modes: [mode(shuffle, I.shuffle, 'Shuffle', flip.shuffle), mode(repeat !== 'off', repeat === 'one' ? I.repeatOne : I.repeat, repLabel, flip.repeat),
+        mode(fade, I.crossfade, 'Crossfade songs', flip.fade)],
+      rows: rows.slice(0, 10),
+      create: () => this.say('Type a name first'),
+      rename: () => this.say('The name becomes a field: Enter saves'),
+      del: () => this.say('Asks first: “Evening mix” goes. The videos in it stay in your library.'),
+      toQueue: () => this.setState({ view: 'queue', at: 0 }),
+      nav: [navRow(I.grid, 'All videos', 3, true), navRow(I.down, 'Downloading', 0), navRow(I.up, 'Sharing', 3), navRow(I.done, 'Watched', 1), navRow(I.playlist, 'Playlists', 3)],
+      tree, pickLabel: pickNow,
+      pickLists: lists, pickDone: () => { this.setState({ view: 'tree' }); this.say('Added to the new playlist'); }, pickClose: () => this.setState({ view: 'tree' }),
+      nowTitle: now.title + (now.music ? ' · ' + now.sub.split(' · ')[0] : ''), nowMusic: !!now.music, nowArt: art(now.art),
+      nowStage: now.music ? 'radial-gradient(circle at 50% 50%, #1B1F3A 0%, #07080D 70%)' : art(now.art),
+      nowTime: '1:31 / ' + now.len, nowOf: (at + 1) + ' of ' + q.length,
+      prev: () => stepTo(-1), next: () => stepTo(1),
+      qmodes: [mode(shuffle, I.shuffle, 'Shuffle', flip.shuffle, '1 1 0'), mode(repeat !== 'off', repeat === 'one' ? I.repeatOne : I.repeat, repLabel, flip.repeat, '1 1 0'),
+        mode(fade, I.crossfade, 'Crossfade songs · 5 s', flip.fade, '1 1 100%')],
+      qrows,
+      hasToast: !!s.toast, toast: s.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

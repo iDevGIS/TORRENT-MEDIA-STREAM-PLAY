@@ -474,6 +474,86 @@
    "title": "08 In-app banners · update, offline, relay, ready, live, role · dark",
    "is_interactive": true
   },
+  "PlHome.dc.html": {
+   "x": 14400,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "09a Playlists · Home, scrolled down: the Your playlists row after the rows by kind, a tile each and one to make another",
+   "is_interactive": true
+  },
+  "PlHomeDark.dc.html": {
+   "x": 14400,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "09a Playlists · Home, scrolled down: the Your playlists row after the rows by kind, a tile each and one to make another · dark",
+   "is_interactive": true
+  },
+  "Playlists.dc.html": {
+   "x": 14880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "09b Playlists · this phone's own lists, kept on the PC: a picture of the first covers, name, how many",
+   "is_interactive": true
+  },
+  "PlaylistsDark.dc.html": {
+   "x": 14880,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "09b Playlists · this phone's own lists, kept on the PC: a picture of the first covers, name, how many · dark",
+   "is_interactive": true
+  },
+  "Playlist.dc.html": {
+   "x": 15360,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "09c One playlist · Play, Shuffle / Repeat / Crossfade songs, items in their order: a film, an episode, a song; a handle to move a row, × to take it out, one that is gone",
+   "is_interactive": true
+  },
+  "PlaylistDark.dc.html": {
+   "x": 15360,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "09c One playlist · Play, Shuffle / Repeat / Crossfade songs, items in their order: a film, an episode, a song; a handle to move a row, × to take it out, one that is gone · dark",
+   "is_interactive": true
+  },
+  "PlAdd.dc.html": {
+   "x": 15840,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "09d Add to playlist · from a video's page (the whole video; a series goes in episode by episode) or the + on an episode or track row",
+   "is_interactive": true
+  },
+  "PlAddDark.dc.html": {
+   "x": 15840,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "09d Add to playlist · from a video's page (the whole video; a series goes in episode by episode) or the + on an episode or track row · dark",
+   "is_interactive": true
+  },
+  "PlPlayer.dc.html": {
+   "x": 16320,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "09e Player · a playlist plays: its name and 2 of 12, Previous / Next, the three modes, its items in the order they play",
+   "is_interactive": true
+  },
+  "PlPlayerDark.dc.html": {
+   "x": 16320,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "09e Player · a playlist plays: its name and 2 of 12, Previous / Next, the three modes, its items in the order they play · dark",
+   "is_interactive": true
+  },
   "WebJoin.dc.html": {
    "x": 0,
    "y": 3812,
@@ -666,6 +746,86 @@
    "title": "10l The live room on an iPad · the chat beside the picture · dark",
    "is_interactive": true
   },
+  "WebLists.dc.html": {
+   "x": 8296,
+   "y": 3812,
+   "w": 390,
+   "h": 844,
+   "title": "10m Playlists in a phone browser · the bar's Playlists tab: this browser's own lists, a field that names a new one",
+   "is_interactive": true
+  },
+  "WebListsDark.dc.html": {
+   "x": 8296,
+   "y": 5016,
+   "w": 390,
+   "h": 844,
+   "title": "10m Playlists in a phone browser · the bar's Playlists tab: this browser's own lists, a field that names a new one · dark",
+   "is_interactive": true
+  },
+  "WebPlist.dc.html": {
+   "x": 8776,
+   "y": 3812,
+   "w": 390,
+   "h": 844,
+   "title": "10n One playlist · Play, Shuffle / Repeat / Crossfade songs (words on a wide page), rename, delete; numbered rows moved by their handle",
+   "is_interactive": true
+  },
+  "WebPlistDark.dc.html": {
+   "x": 8776,
+   "y": 5016,
+   "w": 390,
+   "h": 844,
+   "title": "10n One playlist · Play, Shuffle / Repeat / Crossfade songs (words on a wide page), rename, delete; numbered rows moved by their handle · dark",
+   "is_interactive": true
+  },
+  "WebPlAdd.dc.html": {
+   "x": 9256,
+   "y": 3812,
+   "w": 390,
+   "h": 844,
+   "title": "10o Add to playlist · the sheet over the player: pick a list or name a new one",
+   "is_interactive": true
+  },
+  "WebPlAddDark.dc.html": {
+   "x": 9256,
+   "y": 5016,
+   "w": 390,
+   "h": 844,
+   "title": "10o Add to playlist · the sheet over the player: pick a list or name a new one · dark",
+   "is_interactive": true
+  },
+  "WebQueue.dc.html": {
+   "x": 9736,
+   "y": 3812,
+   "w": 390,
+   "h": 844,
+   "title": "10p Player while a playlist plays · Previous / Next in place of the 10-second jumps, the playlist's line with the three modes, its items under the picture",
+   "is_interactive": true
+  },
+  "WebQueueDark.dc.html": {
+   "x": 9736,
+   "y": 5016,
+   "w": 390,
+   "h": 844,
+   "title": "10p Player while a playlist plays · Previous / Next in place of the 10-second jumps, the playlist's line with the three modes, its items under the picture · dark",
+   "is_interactive": true
+  },
+  "WebPlistPad.dc.html": {
+   "x": 10216,
+   "y": 3812,
+   "w": 1024,
+   "h": 768,
+   "title": "10q One playlist on an iPad · the modes say their names",
+   "is_interactive": true
+  },
+  "WebPlistPadDark.dc.html": {
+   "x": 10216,
+   "y": 5016,
+   "w": 1024,
+   "h": 768,
+   "title": "10q One playlist on an iPad · the modes say their names · dark",
+   "is_interactive": true
+  },
   "Phone.dc.html": {
    "x": 0,
    "y": 2408,
@@ -749,6 +909,16 @@
   "PhonesViewerDark.dc.html",
   "Banners.dc.html",
   "BannersDark.dc.html",
+  "PlHome.dc.html",
+  "PlHomeDark.dc.html",
+  "Playlists.dc.html",
+  "PlaylistsDark.dc.html",
+  "Playlist.dc.html",
+  "PlaylistDark.dc.html",
+  "PlAdd.dc.html",
+  "PlAddDark.dc.html",
+  "PlPlayer.dc.html",
+  "PlPlayerDark.dc.html",
   "WebJoin.dc.html",
   "WebJoinDark.dc.html",
   "WebKey.dc.html",
@@ -773,6 +943,16 @@
   "WebLiveDark.dc.html",
   "WebLivePad.dc.html",
   "WebLivePadDark.dc.html",
+  "WebLists.dc.html",
+  "WebListsDark.dc.html",
+  "WebPlist.dc.html",
+  "WebPlistDark.dc.html",
+  "WebPlAdd.dc.html",
+  "WebPlAddDark.dc.html",
+  "WebQueue.dc.html",
+  "WebQueueDark.dc.html",
+  "WebPlistPad.dc.html",
+  "WebPlistPadDark.dc.html",
   "Phone.dc.html",
   "Web.dc.html",
   "Poster.dc.html"
@@ -791,14 +971,14 @@
    "y": 3562,
    "text": "LIGHT — Link on the web · Link members watch in a browser (phone, iPad, computer), nothing to install",
    "kind": "title1",
-   "maxW": 8206
+   "maxW": 11240
   },
   "rowWD": {
    "x": 0,
    "y": 4766,
    "text": "DARK — Link on the web",
    "kind": "title1",
-   "maxW": 8206
+   "maxW": 11240
   },
   "webAssume": {
    "x": -560,
@@ -806,7 +986,7 @@
    "w": 460,
    "size": "m",
    "fill": "blue",
-   "text": "10 Link on the web — assumptions\n\n• A web page at link.idevgis.com/{host-key}: the PC's address, fixed until the host makes a new one. Viewer only: no Remote tab, no Live room yet\n• The address alone lets nobody in. An invite link (…#i=…, once, a day) makes the first browser a Link member: a token kept in that browser. A used link asks for an invite key the host makes on the PC (once, a day, 3 tries)\n• New address on the PC = this link is dead (10c) and every member needs a new invite\n• The same sealed tmsp/1 session as the phone app, through the relay; the picture comes straight from the PC (WebRTC, TURN when it must), as H.264 with Auto / 1080 / 720 / 480. No Original (a browser can't play every file)\n• One responsive page: a phone in portrait (390), an iPad (1024), a computer. The grey bar on top is the browser's own\n• The PC side is board 09 Link on the P2P Stream Play canvas"
+   "text": "10 Link on the web — assumptions\n\n• A web page at link.idevgis.com/{host-key}: the PC's address, fixed until the host makes a new one. Viewer only: no Remote tab, no Live room yet\n• The address alone lets nobody in. An invite link (…#i=…, once, a day) makes the first browser a Link member: a token kept in that browser. A used link asks for an invite key the host makes on the PC (once, a day, 3 tries)\n• New address on the PC = this link is dead (10c) and every member needs a new invite\n• The same sealed tmsp/1 session as the phone app, through the relay; the picture comes straight from the PC (WebRTC, TURN when it must), as H.264 with Auto / 1080 / 720 / 480. No Original (a browser can't play every file)\n• One responsive page: a phone in portrait (390), an iPad (1024), a computer. The grey bar on top is the browser's own\n• The PC side is board 09 Link on the P2P Stream Play canvas\n• Playlists (10m–10q, 1.33.17): a member's lists are its own, kept on the PC under the member; removing the member deletes them. An item is one file. The playing list is a snapshot taken at Play\n• Crossfade on the page (1.33.18): music is read whole into memory, so the next song is read ahead and a second sound plays the old song's tail down over 5 s; it works with any PC. Not in Safari on iPhone / iPad (a page can't set the volume there): no button either"
   },
   "webPlay": {
    "x": -560,
@@ -814,21 +994,21 @@
    "w": 460,
    "size": "m",
    "fill": "green",
-   "text": "Play — what works\n\n• 10a: type a name → Join → library\n• 10b: type 8 letters or digits → Join with the key → library; fewer shows the wrong-key line\n• 10e / 10h: Resume or any tile → player · the bar's gear → You (10g) · the bar's Live or LIVE NOW → the room (10k)\n• 10f / 10i: play / pause · Library → library · Share copies a link to this video, track and second (#/video/track/seconds)\n• 10k / 10l: Library → library · two taps on the picture = a heart\n• 10g: System / Light / Dark switch the page · Leave → 10c"
+   "text": "Play — what works\n\n• 10a: type a name → Join → library\n• 10b: type 8 letters or digits → Join with the key → library; fewer shows the wrong-key line\n• 10e / 10h: Resume or any tile → player · the bar's gear → You (10g) · the bar's Live or LIVE NOW → the room (10k)\n• 10f / 10i: play / pause · Library → library · Share copies a link to this video, track and second (#/video/track/seconds)\n• 10k / 10l: Library → library · two taps on the picture = a heart\n• 10g: System / Light / Dark switch the page · Leave → 10c\n• 10e: the bar's Playlists → 10m · a list → 10n · Play or a row → 10p · Shuffle, Repeat (all → one → off) and Crossfade songs toggle everywhere they show · 10o closes back to the player"
   },
   "rowL": {
    "x": 0,
    "y": -250,
    "text": "LIGHT — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)",
    "kind": "title1",
-   "maxW": 14230
+   "maxW": 16710
   },
   "rowD": {
    "x": 0,
    "y": 954,
    "text": "DARK — TMSP Deck mobile · phones watch from your PC (Draft 3 · settings, banners, see all, details, phones)",
    "kind": "title1",
-   "maxW": 14230
+   "maxW": 16710
   },
   "assume": {
    "x": -560,
@@ -845,6 +1025,22 @@
    "size": "m",
    "fill": "green",
    "text": "Play — what works (every board is the same prototype)\n\n• 03a: tap the code or Paste pairing link → Library with a \"Paired\" toast\n• 03b: the hero is a sharp picture drawing slowly closer; the bars under it fill and it turns every 7 s (tap a bar; swipe in the app): Resume → player · LIVE NOW card → room · a continue card → player · rows by kind (getting ready, series, movies; music as squares in the app), a badge only when not ready or new · Big Buck Bunny (paused on the PC) → 03c sheet → Watch anyway → player · See all → 03d · tabs\n• 03d: See all (from 03b) · Grid / List · type to search (empty state when nothing matches) · sort cycles Recent → A–Z → Size · chips filter\n• 03e: tap any poster (or ⓘ on the banner) → details · Play / Resume / Watch anyway · Remote gets Stop/Start on the PC · More on your PC → another film · back\n• 03f: the PC chip (▾) on 03b or Settings ▸ Switch PC → Your PCs: pick the other PC (the chip and Settings follow, with a toast) · Pair another PC → 03a · Forget moves on to the next PC · each PC shows the picture and colour set on it (PC Phones ▸ Edit, like a channel's logo) on the chip, in the list and in Settings; a PC from before shows the app's logo\n• 07d: Settings → Phones on this PC · All / Online / Offline · tap a phone to open its build, OS, model, connection · a Viewer sees only its own phone (07e)\n• 04: play/pause · the quality chip → sheet (04b): Auto, the sizes, Audio, Original (the file as it is); the chip and rate follow · ⌄ back. Built: the PC transcodes only around where you watch and the phone picks each 4 s segment's size; the route card says how the video comes: Direct (your Wi-Fi), P2P from outside the home (the top bar says P2P · ms, the card Peer to peer), Relay only for the library and controls when no P2P link gets through · 04c (a series, from Continue ▸ Caminandes): the picture, head and route stay put and only the Episodes list scrolls, like an album's tracks; each row is the show's picture with the episode's number, how far this phone watched, a tick once watched; one watched or whole on the PC shows its still (a frame the PC kept), its number in the corner\n• 04d: CC on the picture → Sound & subtitles: pick a sound track or a subtitle (the PC starts its picture again from there; subtitle files show over the picture) · Subtitle style → 04e\n• 04e: tap a preset: the subtitle on the picture above changes at once · your own presets have × · the same style as the PC, which draws a subtitle from the video in it when it re-encodes\n• 05a: big button stops/starts everything (amber + pulsing ring, numbers dimmed) · each video's round button · Limits → 05c, steps are tappable · a row → 05b peers · Add a video → 05d · Phones and Link → 05e · End live shows while the room a Remote started is on\n• 05d: Paste fills a magnet link (or type one starting magnet:) → Add this link → back with \"Added. The PC is getting it now.\" · Choose a .torrent file does the same (the phone's file picker in the app)\n• 05e: the two tiles are the tabs (Phones / Link) · Pair another phone → 05h · tap a phone → its sheet: Block for 15 minutes / 1 hour / 1 day / until unblocked, Unblock, Unpair this phone (the list and the counts follow) · This phone has no sheet · back → 05a\n• 05f: the address shares it · Invite link / Invite key → 05i and a new line under Waiting invites · a waiting invite → shows it again, × cancels it · a member → Block / Remove · the switch turns Link off → 05g\n• 05g: Turn Link on → 05f (members stayed)\n• 05h: tap the QR = a phone from outside the home asks: its name and three words → Allow (it joins the Viewers, with a toast) or Refuse (a new code) · outside the sheet closes it; the code dies with the sheet\n• 05i: the invite link with its QR; close it and tap Invite key (or the waiting key) for the key\n• 05j: Go live on the PC → toast, the button turns into End live (and 05a gets its End live); on another video it is dimmed while the room is on · Stop / Start on the PC\n• 06a: type and send, ♥, Raise → \"Try: host says yes\" → on stage (06b) · mic / camera toggle · Leave stage\n• 07a: System / Light / Dark switches the whole prototype · toggles flip · Language → 07b, pick one (the row shows it) · About → 07c, Check for updates\n\nStill static: value rows in Settings, seek, flip camera"
+  },
+  "plAssume": {
+   "x": 14400,
+   "y": -960,
+   "w": 460,
+   "size": "m",
+   "fill": "blue",
+   "text": "09 Playlists — assumptions (1.33.17 / 1.33.18)\n\n• The lists are this phone's own. They are kept on the PC, under the phone, as its watch positions are: still there after the app is installed again; unpairing the phone deletes them. Nobody sees another device's lists (the PC, each phone and each browser have their own)\n• An item is one file: a whole video, one episode, one song, mixed from any series and album. A series or an album put in whole goes in episode by episode, track by track. At most 50 lists, 500 items\n• A video that left the PC stays in the list, greyed (\"A video that is gone\"), and is stepped over\n• The phone plays the list: the order (Shuffle keeps what plays first), Repeat off / all / one. The playing list is a snapshot taken at Play\n• Crossfade songs (5 s, song into song only): needs 1.33.18 on the PC, which keeps the ending song readable while the next starts; with an older PC the button is hidden. A PC from before playlists hides the whole feature\n• Icons are the PC's own paths (Icons.js): playlist, shuffle, repeat, repeatOne, crossfade, grip"
+  },
+  "plPlay": {
+   "x": 14900,
+   "y": -960,
+   "w": 460,
+   "size": "m",
+   "fill": "green",
+   "text": "Play — what works (09)\n\n• 03b (scroll down) / 09a: a tile → 09c · New playlist or See all → 09b\n• 09b: a list → 09c · + adds a line (naming it is a sheet in the app)\n• 09c: Play or a row → 09e · the three pills toggle (Repeat: all → one → off) and the line under them says the result · × and the gone row answer with a toast · Rename / Delete are the app's sheets\n• 03e: the playlist button by Play → 09d · a list → back with \"Added to …\"\n• 09e: the pills toggle · ⌄ back\n\nStill static: dragging a row, Previous / Next"
   },
   "todo": {
    "x": -1080,

@@ -1056,6 +1056,70 @@
    "w": 1680,
    "x": 38120,
    "y": 6000
+  },
+  "Playlists.dc.html": {
+   "x": 53720,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "10 Playlists · your own lists on this PC: videos, single episodes and single songs mixed, in your order · Play, Shuffle, Repeat, Crossfade songs · drag a row by its handle · sidebar → My library → Playlists",
+   "is_interactive": true
+  },
+  "PlaylistsDark.dc.html": {
+   "x": 53720,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "10 Playlists · dark",
+   "is_interactive": true
+  },
+  "PlaylistsQueue.dc.html": {
+   "x": 55080,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "10a The list that plays · Previous / Next and the playlist button in the player, the list in the drawer slot (Shuffle, Repeat, Crossfade songs · 5 s), the item that plays marked",
+   "is_interactive": true
+  },
+  "PlaylistsQueueDark.dc.html": {
+   "x": 55080,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "10a The list that plays · dark",
+   "is_interactive": true
+  },
+  "PlaylistsPick.dc.html": {
+   "x": 56440,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "10b Add to playlist · one dialog for a whole video (its menu), one episode or one track (its own button): pick a playlist or name a new one",
+   "is_interactive": true
+  },
+  "PlaylistsPickDark.dc.html": {
+   "x": 56440,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "10b Add to playlist · dark",
+   "is_interactive": true
+  },
+  "PlaylistsTree.dc.html": {
+   "x": 57800,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "10c One track or episode from the library · Tree view: every track and episode row has its own Add to playlist button",
+   "is_interactive": true
+  },
+  "PlaylistsTreeDark.dc.html": {
+   "x": 57800,
+   "y": 1200,
+   "w": 1280,
+   "h": 800,
+   "title": "10c One track or episode from the library · dark",
+   "is_interactive": true
   }
  },
  "createdOnFiles": {
@@ -1293,6 +1357,36 @@
    "x": 32120,
    "y": 4800,
    "text": "Play — what works\n\n• The five view icons switch the view; Groups turns the groups on and off\n• Details: click a heading to sort, again for the other way, a third time for the library's own order\n• Tree: click a series or an album to open and close it\n• ⋯ on any video opens its menu (click outside closes it)\n• Sidebar: click a group's name to fold it; My library's rows filter the videos; + slides the add panel open\n• Mini player: pause / play and close\n• Player (02): the Go live chip goes to the Live board\n\nStill static: the menu's rows, pause / details on a video, right-click, dragging the mini player's seek line"
+  },
+  "rowPlL": {
+   "kind": "title1",
+   "maxW": 5360,
+   "text": "LIGHT — 10 Playlists · the page, the list that plays, Add to playlist, one track from the library (1.33.17 – 1.33.18)",
+   "x": 53720,
+   "y": -260
+  },
+  "rowPlD": {
+   "kind": "title1",
+   "maxW": 5360,
+   "text": "DARK — 10 Playlists",
+   "x": 53720,
+   "y": 940
+  },
+  "plAssume": {
+   "x": 53720,
+   "y": -900,
+   "w": 900,
+   "size": "m",
+   "fill": "blue",
+   "text": "10 Playlists (1.33.17 – 1.33.18) — assumptions\n\n• A playlist takes anything that plays, mixed: a whole video, one episode, one song. An item is always one file. A series or an album put in whole goes in file by file, so every row can be moved or taken out on its own\n• Lists are kept on this PC, one set per device: this PC's own (this page), each phone's (TMSP Deck) and each browser's (Link). Nobody sees another's. Unpairing a phone or removing a Link member deletes its lists\n• Whoever plays the list runs it: order, Shuffle (what plays stays first), Repeat off / all / one. Any other Play, or leaving the player, ends the list; the mini player keeps it going\n• A video that left the library stays in the list as a greyed row and is skipped. A video not downloaded yet plays as it comes\n• Crossfade: song into song only, 5 s, both at the same loudness all the way. On the PC the song that ends must be whole on disk; not with Repeat one, casting, a pause or a live room. A video starts as it is\n• Limits: 50 playlists, 500 items each\n• The phone and the web page have their own screens (TMSP Deck canvas)"
+  },
+  "plPlay": {
+   "x": 54700,
+   "y": -900,
+   "w": 900,
+   "size": "m",
+   "fill": "green",
+   "text": "Play — what works\n\n• 10: click a playlist on the left to open it · Shuffle, Repeat (off → all → one) and Crossfade songs toggle · × takes a row out · Play goes to the player with the list\n• 10a: Previous / Next step through the list (the gone row is skipped) · click a row to play it · the three pills toggle\n• 10b: pick a playlist or Create → a toast, back to the library · Cancel closes\n• 10c: the button at the end of any track or episode row opens Add to playlist for that one\n\nStill static: dragging a row by its handle, typing a name, Rename and Delete (a toast says what the app does), the seek bar and volume\n\nIn the app today (1.33.18): all of the above works, with drag to reorder, the list going on in the mini player, the media keys, and the same lists' commands (pl.*) for phones and browsers"
   }
  },
  "order": [
@@ -1427,7 +1521,15 @@
   "MainFold.dc.html",
   "MainFoldDark.dc.html",
   "MainDetailsWide.dc.html",
-  "MainDetailsWideDark.dc.html"
+  "MainDetailsWideDark.dc.html",
+  "Playlists.dc.html",
+  "PlaylistsDark.dc.html",
+  "PlaylistsQueue.dc.html",
+  "PlaylistsQueueDark.dc.html",
+  "PlaylistsPick.dc.html",
+  "PlaylistsPickDark.dc.html",
+  "PlaylistsTree.dc.html",
+  "PlaylistsTreeDark.dc.html"
  ],
  "pages": [],
  "title": "P2P Stream Play — App Interface (Phase 1)"
