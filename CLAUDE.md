@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.34.0)
+## The app (`app/`, v1.34.1)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.34.0   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.34.1   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -752,6 +752,12 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   (PyAV's ffmpeg has `tonemap` but no `zscale`). Tried on the Xiaomi against the app run from source with a
   scratch profile: pairing a phone with a second copy on the same PC needs the link with `h=` and `p=` (the typed
   code always asks port 47295, the installed app's).
+  **On the page** (`link/_/strip.js` = `film_strip.dart`, `link/test/strip.test.mjs`; `app.js drawFilm` /
+  `paintFilm`, `canvas.film` and `.peek` inside `.scrub`, both absolutely placed over the rail so nothing moves):
+  sheets come through the tunnel (`deck.state.strip`) and are decoded with `createImageBitmap`; the strip's key has
+  the length in it, so a new episode makes a new one. A mouse over the bar (`hover`) shows the peek as a drag does.
+  `openPlayer`'s fifth parameter was once named `started` and hid the helper of that name: a series opened from the
+  library threw and never started (found here by the console; `playing` now).
 - Tests: `tests/test_deck.py` (ports: random; the video test uses 46896/46897 like test_cast), `tests/test_version.py`.
 
 ## Link members: browsers (`app/p2pstream/deck/links.py`, `LinksPage.qml`, `link/`, `tests/test_links.py`, `test_link_web.py`)

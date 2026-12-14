@@ -864,11 +864,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 if (phase == 'playing')
                   Positioned(
                     left: 14,
-                    right: 6,
-                    bottom: fullScreen ? 18 : 6,
-                    child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                      Expanded(
-                        child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    right: 14,
+                    bottom: fullScreen ? 14 : 2,
+                    // the line and the pictures over it span the whole width; full screen sits in the row of times
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
                           _Scrub(
                             film: _filmFor(dur),
                             peek: _seeking ? _seekTo : null,
@@ -885,18 +884,18 @@ class _PlayerScreenState extends State<PlayerScreen> {
                               _arm();
                             },
                           ),
-                          const SizedBox(height: 4),
                           Row(children: [
                             Text(clock(now), style: mono(11.5, color: const Color(0xE6FFFFFF))),
                             const Spacer(),
                             Text(clock(total), style: mono(11.5, color: const Color(0xE6FFFFFF))),
+                            Tap(
+                                onTap: () => _full(!fullScreen),
+                                label: fullScreen ? 'Leave full screen' : 'Full screen',
+                                child: const SizedBox(
+                                    width: 38,
+                                    height: 34,
+                                    child: Align(alignment: Alignment.centerRight, child: Ico('full', size: 18, color: Colors.white)))),
                           ]),
-                        ]),
-                      ),
-                      Tap(
-                          onTap: () => _full(!fullScreen),
-                          label: fullScreen ? 'Leave full screen' : 'Full screen',
-                          child: const SizedBox(width: 38, height: 38, child: Center(child: Ico('full', size: 18, color: Colors.white)))),
                     ]),
                   ),
               ]),

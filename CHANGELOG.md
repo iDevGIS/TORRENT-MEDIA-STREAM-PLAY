@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.34.1] - 2026-12-15
+
+### Added
+- **Link page: pictures along the seek bar.** As in TMSP Deck: a strip of small pictures of the whole video over the
+  seek bar, and the picture of the moment with its time while you drag; with a mouse, pointing at the bar shows it
+  too. For a video that is all on the PC, not for music or the live room. The PC must run 1.34.0 or later.
+
+### Fixed
+- **TMSP Deck: the seek bar and its pictures span the whole width.** They stopped short of the right edge, leaving a
+  gap over the full screen button; that button now sits in the row of times.
+- **Link page: a series opened from the library starts playing by itself again.** Since crossfade came to the page,
+  opening a series (its tile, Play on the hero, Continue watching) showed the player but did not start an episode.
+
 ## [1.34.0] - 2026-12-15
 
 ### Added

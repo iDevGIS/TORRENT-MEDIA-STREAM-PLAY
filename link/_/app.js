@@ -12,6 +12,7 @@ import { t, setLang } from './i18n.js';
 import { canFade, Player } from './player.js';
 import { appLink, inApp, OUT, parseInvite, parseTarget, targetHash } from './share.js';
 import { Spectrum } from './spectrum.js';
+import { FilmStrip } from './strip.js';
 import { BUILD, VERSION } from './version.js';
 
 const root = document.getElementById('app');
@@ -828,7 +829,7 @@ function fadeTick() {
 }
 
 // ---- the player ----
-async function openPlayer(row, autoplay, at, queued, started) {
+async function openPlayer(row, autoplay, at, queued, playing) {
   const from = at && at.t >= 0 ? { position: at.t } : {};
   if (!queued) ui.queue = null;                 // a video picked by hand: the playlist is over
   ui.open = { row, list: null };
@@ -836,12 +837,12 @@ async function openPlayer(row, autoplay, at, queued, started) {
   if (!(history.state && history.state.v === 'player')) history.pushState({ v: 'player' }, '');
   draw(true);
   const many = row.episodes >= 2;
-  if (!many) { ui.open.list = []; if (autoplay && !started) player.start(row, -1, from); return; }
+  if (!many) { ui.open.list = []; if (autoplay && !playing) player.start(row, -1, from); return; }
   const a = await deck.paged('video', { id: row.id }, 'list');
   if (!ui.open || ui.open.row.id !== row.id) return;
   ui.open.list = a.ok ? a.r.list : [];
   drawList();
-  if (started) return;                           // a crossfade plays it already
+  if (playing) return;                           // a crossfade plays it already
   if (at && at.track >= 0 && ui.open.list.some((e) => e.index === at.track)) {      // a share link's track
     player.start(row, at.track, from);
     drawList();
@@ -859,6 +860,8 @@ function closePlayer(fromHistory) {
   if (ui.view !== 'player') return;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   player.stop();
+  if (film) film.stop();
+  film = null; filmKey = ''; hover = null;
   ui.view = 'library'; ui.open = null; ui.sheet = ''; ui.queue = null;
   if (!fromHistory && history.state && history.state.v === 'player') history.back();
   draw(true);
@@ -963,6 +966,7 @@ function drawStage() {
     art.replaceWith(fresh);
   }
   drawViz();
+  drawFilm();
   drawAbout();
   drawTime();
   if (ui.sheet === 'quality') drawSheet();
@@ -992,6 +996,69 @@ function drawViz() {
   });
 }
 
+// Pictures along the seek bar (strip.js): a strip of the whole video over the line, and the picture of the moment
+// under a dragging finger or a pointing mouse. The PC cuts them, next to the covers; none for music, a video that
+// is not all on the PC yet, or before the browser is straight to the PC.
+let film = null, filmKey = '', hover = null;
+function drawFilm() {
+  const canvas = root.querySelector('.stage canvas.film');
+  const d = Number.isFinite(media.duration) ? Math.round(media.duration) : 0;
+  const on = canvas && ui.open && !player.music && !ui.open.row.music && player.phase === 'ready' && d > 0 && deck.tunnel && deck.state.strip;
+  const name = on ? ui.open.row.id + (player.episode >= 0 ? ':' + player.episode : '') : '';
+  const key = on ? name + '/' + d : '';
+  if (key === filmKey) return;
+  if (film) film.stop();
+  film = null; filmKey = key; hover = null;
+  paintFilm();
+  if (!key) return;
+  const base = deck.state.strip;
+  film = new FilmStrip(d * 1000, async (at, step, n) => {
+    const tunnel = deck.tunnel;
+    if (!tunnel) throw new Error('no line');
+    const r = await tunnel.get(base + encodeURIComponent(name) + '/' + at + '-' + step + '-' + n);
+    if (r.status !== 200 || !r.body.length) throw new Error('no pictures');
+    return r.body;
+  }, (jpeg) => createImageBitmap(new Blob([jpeg], { type: 'image/jpeg' })), paintFilm);
+}
+
+function paintFilm() {
+  const scrub = root.querySelector('.stage .scrub');
+  if (!scrub) return;
+  const canvas = scrub.querySelector('canvas.film'), peek = scrub.querySelector('.peek');
+  const ready = !!(film && film.ready);
+  scrub.classList.toggle('filmed', ready);
+  const d = Number.isFinite(media.duration) ? media.duration : 0;
+  const point = scrubbing !== null ? scrubbing : hover;
+  peek.hidden = !(ready && d && point !== null);
+  if (!ready || !d) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1), size = (c) => {
+    const w = Math.round(c.clientWidth * dpr), hh = Math.round(c.clientHeight * dpr);
+    if (c.width !== w || c.height !== hh) { c.width = w; c.height = hh; }
+    return [w, hh];
+  };
+  const [w, hh] = size(canvas), g = canvas.getContext('2d');
+  if (w && hh) {
+    const slots = Math.max(1, Math.round(w / (hh * film.aspect))), each = w / slots;
+    g.fillStyle = '#0B0C12'; g.fillRect(0, 0, w, hh);
+    for (let k = 0; k < slots; k++) {
+      const p = film.wide((k + 0.5) / slots);
+      if (p) g.drawImage(p.image, p.x, p.y, p.w, p.h, k * each, 0, each + 0.5, hh);
+    }
+    const x = Math.min(1, (scrubbing !== null ? scrubbing : media.currentTime) / d) * w;
+    g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x, 0, w - x, hh);
+    g.fillStyle = '#fff'; g.fillRect(Math.max(0, Math.min(w - 2 * dpr, x - dpr)), 0, 2 * dpr, hh);
+  }
+  if (peek.hidden) return;
+  const wide = scrub.clientWidth, pw = wide < 420 ? 124 : 148, ph = Math.round(pw / film.aspect);
+  const box = peek.querySelector('canvas');
+  peek.style.width = pw + 'px'; box.style.height = ph + 'px';
+  const [bw, bh] = size(box), p = film.near(point * 1000), b = box.getContext('2d');
+  b.fillStyle = '#0B0C12'; b.fillRect(0, 0, bw, bh);
+  if (p) b.drawImage(p.image, p.x, p.y, p.w, p.h, 0, 0, bw, bh);
+  peek.querySelector('span').textContent = clock(point);
+  peek.style.left = Math.max(0, Math.min(wide - pw, (point / d) * wide - pw / 2)) + 'px';
+}
+
 function startDefault() {
   const o = ui.open;
   if (!o) return;
@@ -1014,18 +1081,25 @@ function drawTime() {
   rail.setAttribute('aria-valuenow', Math.round(at));
   rail.setAttribute('aria-valuemax', Math.round(d));
   rail.setAttribute('aria-valuetext', clock(at));
+  paintFilm();
 }
 
 let scrubbing = null;
 function scrubber() {
   const el = h('div.scrub', { role: 'slider', tabindex: 0, 'aria-label': t('Position'), 'aria-valuemin': 0 },
+    h('canvas.film', { 'aria-hidden': 'true' }),
+    h('div.peek', { hidden: true, 'aria-hidden': 'true' }, h('canvas'), h('span.mono', '')),
     h('div.rail', h('span.buf'), h('span.done'), h('span.knob')));
   const at = (e) => {
     const r = el.getBoundingClientRect();
     return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (media.duration || 0);
   };
   el.addEventListener('pointerdown', (e) => { if (!Number.isFinite(media.duration)) return; el.setPointerCapture(e.pointerId); scrubbing = at(e); drawTime(); e.stopPropagation(); });
-  el.addEventListener('pointermove', (e) => { if (scrubbing !== null) { scrubbing = at(e); drawTime(); wakeStage(); } });
+  el.addEventListener('pointermove', (e) => {
+    if (scrubbing !== null) { scrubbing = at(e); drawTime(); wakeStage(); }
+    else if (e.pointerType === 'mouse' && film && film.ready) { hover = at(e); paintFilm(); }
+  });
+  el.addEventListener('pointerleave', () => { if (hover !== null) { hover = null; paintFilm(); } });
   const done = (e) => { if (scrubbing === null) return; const to = at(e); scrubbing = null; player.seek(to); drawTime(); };
   el.addEventListener('pointerup', done);
   el.addEventListener('pointercancel', () => { scrubbing = null; drawTime(); });

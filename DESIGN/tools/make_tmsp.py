@@ -108,7 +108,7 @@ WEB = [
     ("WebGone", "gone", "phone", "10c The link no longer works · a new address on the PC, or this browser was removed"),
     ("WebOffline", "offline", "phone", "10d The PC isn't online · keeps trying"),
     ("WebLibrary", "library", "phone", "10e Library in a phone browser · the phone app's look: a hero whose slides fill story bars, the role chip, LIVE NOW, rows by kind under headings with their own picture and colour, the floating bar"),
-    ("WebPlayer", "player", "phone", "10f Player in a phone browser · the phone app's player: the picture blurred behind, a Library pill, quality and CC chips, back and forward 10 s, Share (a link to this video, track and second), the route card as a beam of light, episode rows; an album shows mirrored sound bars over its cover; on a phone the whole page scrolls under the picture, which stays at the top"),
+    ("WebPlayer", "player", "phone", "10f Player in a phone browser · the phone app's player: the picture blurred behind, a Library pill, quality and CC chips, back and forward 10 s, Share (a link to this video, track and second), pictures along the seek bar as on the phone (a mouse over the bar shows that moment too), the route card as a beam of light, episode rows; an album shows mirrored sound bars over its cover; on a phone the whole page scrolls under the picture, which stays at the top"),
     ("WebMe", "me", "phone", "10g You · this browser's place: name, theme, Leave"),
     ("WebLibraryPad", "library", "tablet", "10h Library on an iPad · the same page, wider: rows become a grid"),
     ("WebPlayerPad", "player", "tablet", "10i Player on an iPad · episodes beside the picture"),

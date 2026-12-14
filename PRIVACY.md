@@ -184,7 +184,8 @@ one-time address. It cannot be reached from other computers.
   passes it on and can't read it. Video never goes through the relay: the browser asks for a direct connection
   (WebRTC, as a phone outside your home does, with the same STUN/TURN server and short-lived login), and covers and
   video go through that, encrypted (DTLS). The PC makes smaller copies of the part being watched (a temporary folder,
-  deleted when the browser stops), as for a phone.
+  deleted when the browser stops), as for a phone. A video that is all on this PC also gets the small pictures
+  along its seek bar, cut on this PC and sent the same way.
 
 **Updates** (on by default; turn off **Check for updates automatically** under **Version · Updates** in the sidebar):
 

@@ -273,6 +273,12 @@ input::placeholder{color:rgba(150,152,170,.9)}
               <button type="button" class="tap" aria-label="{{fwdLabel}}" style="width: 48px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: transparent; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{fwdIcon}}"></path></svg></button>
             </div>
             <div style="position: absolute; left: 14px; right: 14px; bottom: 6px">
+              <!-- pictures along the seek bar (1.34.1): 20 moments of the whole video, cut by the PC; dimmed after the play position; a mouse over the bar or a dragging finger shows that moment in a box -->
+              <div style="position: relative; height: 34px; margin-bottom: 9px; border-radius: 6px; overflow: hidden; display: flex; box-shadow: 0 0 0 1px rgba(255,255,255,.16)">
+                <sc-for list="{{filmTiles}}" as="f" hint-placeholder-count="20"><span style="flex: 1; height: 100%; background: {{f.bg}}; border-right: 1px solid rgba(0,0,0,.28); display: block"></span></sc-for>
+                <span style="position: absolute; left: 58%; right: 0; top: 0; bottom: 0; background: rgba(0,0,0,.3); display: block"></span>
+                <span style="position: absolute; left: 58%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; display: block"></span>
+              </div>
               <div style="position: relative; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25)"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 72%; border-radius: 2px; background: rgba(255,255,255,.35)"></span><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 58%; border-radius: 2px; background: {{grad}}"></span><span style="position: absolute; left: 58%; top: -5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; background: #fff; box-shadow: 0 0 0 5px rgba(155,140,242,.25)"></span></div>
               <div class="mono" style="margin-top: 9px; min-height: 26px; display: flex; align-items: center; gap: 10px; font-size: 11.5px; opacity: .92"><span>07:05</span><span style="flex: 1"></span><span>{{playEnd}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.full}}"></path></svg></div>
             </div>
@@ -593,6 +599,7 @@ class Component extends DCLogic {
       isGate: !!gate, gate: gate || GATES.join,
       nameDraft: s.name || '', onName: (e) => this.setState({ name: e.target.value }),
       keyDraft: key, onKey: (e) => this.setState({ key: e.target.value.toUpperCase(), wrong: false }), keyWrong: !!s.wrong, keyLine: s.wrong ? c.err : c.line,
+      filmTiles: Array.from({ length: 20 }, (_, i) => ({ bg: 'linear-gradient(' + (150 + i * 37 % 60) + 'deg, hsl(' + (212 + i * 47 % 96) + ' ' + (34 + i * 13 % 30) + '% ' + (20 + i * 29 % 26) + '%), hsl(' + (20 + i * 61 % 50) + ' ' + (40 + i * 17 % 30) + '% ' + (30 + i * 23 % 28) + '%))' })),
       ...plVals, isLib: base === 'library', isPlayer: scr === 'player' || scr === 'pladd' || queueOn, isMe: scr === 'me',
       isLive: scr === 'live', goLive: go('live'), pad2: (wide ? 32 : 18) * 2, liveArt: ART.cosmos, liveSub: wide ? 22 : 15, liveFlex: wide ? '0 0 360px' : '1 1 0',
       muteIcon: s.muted ? I.mute : I.sound, muteLabel: s.muted ? 'Sound on' : 'Sound off', toggleMute: () => this.setState({ muted: !s.muted }),
