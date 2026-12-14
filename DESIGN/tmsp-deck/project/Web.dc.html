@@ -273,7 +273,7 @@ input::placeholder{color:rgba(150,152,170,.9)}
             </div>
             <div style="position: absolute; left: 14px; right: 14px; bottom: 6px">
               <div style="position: relative; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25)"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 72%; border-radius: 2px; background: rgba(255,255,255,.35)"></span><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 58%; border-radius: 2px; background: {{grad}}"></span><span style="position: absolute; left: 58%; top: -5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; background: #fff; box-shadow: 0 0 0 5px rgba(155,140,242,.25)"></span></div>
-              <div class="mono" style="margin-top: 9px; min-height: 26px; display: flex; align-items: center; gap: 10px; font-size: 11.5px; opacity: .92"><span>07:05</span><span style="flex: 1"></span><span>12:14</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.full}}"></path></svg></div>
+              <div class="mono" style="margin-top: 9px; min-height: 26px; display: flex; align-items: center; gap: 10px; font-size: 11.5px; opacity: .92"><span>07:05</span><span style="flex: 1"></span><span>{{playEnd}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.full}}"></path></svg></div>
             </div>
           </div>
           <div style="padding: 16px 20px 12px">
@@ -576,7 +576,7 @@ class Component extends DCLogic {
       goLists: go('lists'), goQueue: go('qplayer'), plSay: () => {},
       backIcon: queueOn ? I.prevTrack : I.back10, fwdIcon: queueOn ? I.nextTrack : I.fwd10,
       backLabel: queueOn ? 'Previous in the playlist' : 'Back 10 seconds', fwdLabel: queueOn ? 'Next in the playlist' : 'Forward 10 seconds',
-      playTitle: queueOn ? 'Sintel' : 'Caminandes', playSub: queueOn ? 'Fantasy · 2010  ·  ready on Living-room PC' : 'S01E02 · Gran Dillama  ·  ready on Living-room PC',
+      playTitle: queueOn ? 'Sintel' : 'Caminandes', playEnd: queueOn ? '14:48' : '12:14', playSub: queueOn ? 'Fantasy · 2010  ·  ready on Living-room PC' : 'S01E02 · Gran Dillama  ·  ready on Living-room PC',
       listTitle: queueOn ? 'Evening mix' : 'Episodes', listNote: queueOn ? '2 of 12 · in order' : '1 of 3 watched'
     };
     const tablist = [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']];
