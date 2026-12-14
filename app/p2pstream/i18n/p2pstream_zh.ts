@@ -384,6 +384,29 @@
     </message>
 </context>
 <context>
+    <name>FadeStepper</name>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="34" />
+        <source>Shorter crossfade</source>
+        <translation>缩短交叉淡化</translation>
+    </message>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="58" />
+        <source>Crossfade · %1 s</source>
+        <translation>交叉淡化 · %1 秒</translation>
+    </message>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="58" />
+        <source>Crossfade off</source>
+        <translation>交叉淡化已关闭</translation>
+    </message>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="71" />
+        <source>Longer crossfade</source>
+        <translation>延长交叉淡化</translation>
+    </message>
+</context>
+<context>
     <name>LessonCard</name>
     <message>
         <location filename="../qml/LessonCard.qml" line="77" />
@@ -4249,7 +4272,7 @@
     </message>
     <message>
         <location filename="../qml/PlaylistsPage.qml" line="301" />
-        <location filename="../qml/PlaylistsPage.qml" line="442" />
+        <location filename="../qml/PlaylistsPage.qml" line="438" />
         <source>Play</source>
         <translation>播放</translation>
     </message>
@@ -4275,62 +4298,57 @@
     </message>
     <message>
         <location filename="../qml/PlaylistsPage.qml" line="316" />
-        <source>Crossfade songs</source>
-        <translation>歌曲交叉淡化</translation>
-    </message>
-    <message>
-        <location filename="../qml/PlaylistsPage.qml" line="320" />
         <source>Rename</source>
         <translation>重命名</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="321" />
+        <location filename="../qml/PlaylistsPage.qml" line="317" />
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="322" />
-        <location filename="../qml/PlaylistsPage.qml" line="511" />
+        <location filename="../qml/PlaylistsPage.qml" line="318" />
+        <location filename="../qml/PlaylistsPage.qml" line="507" />
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="335" />
+        <location filename="../qml/PlaylistsPage.qml" line="331" />
         <source>Nothing in it yet</source>
         <translation>里面还没有内容</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="341" />
+        <location filename="../qml/PlaylistsPage.qml" line="337" />
         <source>In the library, open a video's menu and pick Add to playlist. In the player, a track's or an episode's card has it too.</source>
         <translation>在媒体库中打开视频的菜单，选择“添加到播放列表”。在播放器中，曲目或剧集的卡片上也有。</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="387" />
+        <location filename="../qml/PlaylistsPage.qml" line="383" />
         <source>Move</source>
         <translation>移动</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="420" />
+        <location filename="../qml/PlaylistsPage.qml" line="416" />
         <source>A video that is gone</source>
         <translation>已不存在的视频</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="448" />
+        <location filename="../qml/PlaylistsPage.qml" line="444" />
         <source>Take out of the playlist</source>
         <translation>从播放列表中移除</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="498" />
+        <location filename="../qml/PlaylistsPage.qml" line="494" />
         <source>Delete this playlist?</source>
         <translation>删除这个播放列表？</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="502" />
+        <location filename="../qml/PlaylistsPage.qml" line="498" />
         <source>“%1” goes. The videos in it stay in your library.</source>
         <translation>“%1”将被删除。其中的视频仍在你的媒体库中。</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="509" />
+        <location filename="../qml/PlaylistsPage.qml" line="505" />
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -4373,17 +4391,7 @@
         <translation>循环</translation>
     </message>
     <message>
-        <location filename="../qml/QueuePanel.qml" line="65" />
-        <source>Crossfade songs · %1 s</source>
-        <translation>歌曲交叉淡化 · %1 秒</translation>
-    </message>
-    <message>
-        <location filename="../qml/QueuePanel.qml" line="65" />
-        <source>Crossfade songs</source>
-        <translation>歌曲交叉淡化</translation>
-    </message>
-    <message>
-        <location filename="../qml/QueuePanel.qml" line="109" />
+        <location filename="../qml/QueuePanel.qml" line="104" />
         <source>Not in the library any more</source>
         <translation>已不在媒体库中</translation>
     </message>

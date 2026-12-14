@@ -144,7 +144,7 @@ def test_a_phone_keeps_its_own_playlists_on_the_pc(tmp_path):
             ph.wait("state")
             return ph
         a, b = phone("phone-a"), phone("phone-b")
-        assert a.cmd("pl.lists")["r"] == {"lists": [], "next": -1, "keep": 15.0}     # keep: a crossfade's reach
+        assert a.cmd("pl.lists")["r"] == {"lists": [], "next": -1, "keep": 20.0}     # keep: a crossfade's reach
         pid = a.cmd("pl.new", name="Night drive")["r"]["id"]
         assert a.cmd("pl.new", name="  ")["err"] == "bad_args"
         r = a.cmd("pl.add", id=pid, items=[["album", -2], ["film", -2], ["show", 3]])["r"]
@@ -321,7 +321,7 @@ def test_a_songs_tail_fades_out_and_the_next_one_comes_up(tmp_path):
     # the fade-in's curve: silent, then up, and with the tail's fade-out the same loudness all the way
     assert crossfade.gain_db(0, 5) == crossfade.FLOOR_DB and crossfade.gain_db(5, 5) == 0.0 and crossfade.gain_db(9, 5) == 0.0
     assert -3.2 < crossfade.gain_db(2.5, 5) < -2.9
-    assert crossfade.clean_seconds("7") == 7 and crossfade.clean_seconds(99) == 12 and crossfade.clean_seconds(-1) == 0
+    assert crossfade.clean_seconds("7") == 7 and crossfade.clean_seconds(99) == 15 and crossfade.clean_seconds(-1) == 0
     assert crossfade.clean_seconds("x") == crossfade.SECONDS
 
     # a 10 s tone; its last 4 s played by a Tail into a WAV file

@@ -384,6 +384,29 @@
     </message>
 </context>
 <context>
+    <name>FadeStepper</name>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="34" />
+        <source>Shorter crossfade</source>
+        <translation>Crossfade lebih pendek</translation>
+    </message>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="58" />
+        <source>Crossfade · %1 s</source>
+        <translation>Crossfade · %1 dtk</translation>
+    </message>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="58" />
+        <source>Crossfade off</source>
+        <translation>Crossfade mati</translation>
+    </message>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="71" />
+        <source>Longer crossfade</source>
+        <translation>Crossfade lebih panjang</translation>
+    </message>
+</context>
+<context>
     <name>LessonCard</name>
     <message>
         <location filename="../qml/LessonCard.qml" line="77" />
@@ -4249,7 +4272,7 @@
     </message>
     <message>
         <location filename="../qml/PlaylistsPage.qml" line="301" />
-        <location filename="../qml/PlaylistsPage.qml" line="442" />
+        <location filename="../qml/PlaylistsPage.qml" line="438" />
         <source>Play</source>
         <translation>Putar</translation>
     </message>
@@ -4275,62 +4298,57 @@
     </message>
     <message>
         <location filename="../qml/PlaylistsPage.qml" line="316" />
-        <source>Crossfade songs</source>
-        <translation>Crossfade lagu</translation>
-    </message>
-    <message>
-        <location filename="../qml/PlaylistsPage.qml" line="320" />
         <source>Rename</source>
         <translation>Ganti nama</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="321" />
+        <location filename="../qml/PlaylistsPage.qml" line="317" />
         <source>Save</source>
         <translation>Simpan</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="322" />
-        <location filename="../qml/PlaylistsPage.qml" line="511" />
+        <location filename="../qml/PlaylistsPage.qml" line="318" />
+        <location filename="../qml/PlaylistsPage.qml" line="507" />
         <source>Delete</source>
         <translation>Hapus</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="335" />
+        <location filename="../qml/PlaylistsPage.qml" line="331" />
         <source>Nothing in it yet</source>
         <translation>Belum ada isinya</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="341" />
+        <location filename="../qml/PlaylistsPage.qml" line="337" />
         <source>In the library, open a video's menu and pick Add to playlist. In the player, a track's or an episode's card has it too.</source>
         <translation>Di pustaka, buka menu video lalu pilih Tambahkan ke playlist. Di pemutar, kartu lagu atau episode juga punya.</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="387" />
+        <location filename="../qml/PlaylistsPage.qml" line="383" />
         <source>Move</source>
         <translation>Pindahkan</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="420" />
+        <location filename="../qml/PlaylistsPage.qml" line="416" />
         <source>A video that is gone</source>
         <translation>Video yang sudah tidak ada</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="448" />
+        <location filename="../qml/PlaylistsPage.qml" line="444" />
         <source>Take out of the playlist</source>
         <translation>Keluarkan dari playlist</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="498" />
+        <location filename="../qml/PlaylistsPage.qml" line="494" />
         <source>Delete this playlist?</source>
         <translation>Hapus playlist ini?</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="502" />
+        <location filename="../qml/PlaylistsPage.qml" line="498" />
         <source>“%1” goes. The videos in it stay in your library.</source>
         <translation>“%1” akan dihapus. Video di dalamnya tetap ada di pustaka.</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="509" />
+        <location filename="../qml/PlaylistsPage.qml" line="505" />
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
@@ -4373,17 +4391,7 @@
         <translation>Ulangi</translation>
     </message>
     <message>
-        <location filename="../qml/QueuePanel.qml" line="65" />
-        <source>Crossfade songs · %1 s</source>
-        <translation>Crossfade lagu · %1 dtk</translation>
-    </message>
-    <message>
-        <location filename="../qml/QueuePanel.qml" line="65" />
-        <source>Crossfade songs</source>
-        <translation>Crossfade lagu</translation>
-    </message>
-    <message>
-        <location filename="../qml/QueuePanel.qml" line="109" />
+        <location filename="../qml/QueuePanel.qml" line="104" />
         <source>Not in the library any more</source>
         <translation>Sudah tidak ada di pustaka</translation>
     </message>

@@ -81,7 +81,8 @@ class Deck extends ChangeNotifier {
   /// Songs of a playlist fade into each other (pref plCrossfade, on unless switched off). [fadeOk]: this PC keeps
   /// the song that ends readable while the next one starts (`pl.lists` says `keep`); an older PC closes it at once,
   /// so nothing is faded there and the switch is hidden.
-  bool crossfade = true;
+  int crossfade = kFadeSeconds; // seconds, 0 = off
+  int crossfadeLast = kFadeSeconds; // what the switch goes back to
   bool fadeOk = false;
 
   /// This phone's own playlists, kept on the PC (pl.* commands): id, name, count, art (cover keys of the first items).
@@ -204,7 +205,8 @@ class Deck extends ChangeNotifier {
     autoNext = await store.pref('next') != '0';
     queueShuffle = await store.pref('plShuffle') == '1';
     queueRepeat = switch (await store.pref('plRepeat')) { 'all' => 'all', 'one' => 'one', _ => 'off' };
-    crossfade = await store.pref('plCrossfade') != '0';
+    crossfade = fadePref(await store.pref('plCrossfade'));
+    if (crossfade > 0) crossfadeLast = crossfade;
     quality = await store.pref('quality') ?? 'auto';
     alang = await store.pref('alang') ?? '';
     slang = await store.pref('slang') ?? '';
@@ -698,10 +700,12 @@ class Deck extends ChangeNotifier {
     await store.setPref('plRepeat', v);
   }
 
-  Future<void> setCrossfade(bool on) async {
-    crossfade = on;
+  /// How long songs of a playlist overlap: 0 (off) to [kFadeMax] seconds.
+  Future<void> setCrossfade(int seconds) async {
+    crossfade = seconds.clamp(0, kFadeMax);
+    if (crossfade > 0) crossfadeLast = crossfade;
     notifyListeners();
-    await store.setPref('plCrossfade', on ? '1' : '0');
+    await store.setPref('plCrossfade', fadePrefText(crossfade));
   }
 
   Map<String, dynamic>? video(String id) {

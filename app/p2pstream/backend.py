@@ -567,10 +567,14 @@ class Backend(QObject):
         v = crossfade.clean_seconds(v)
         if v != self._get_crossfade():
             self.settings.setValue("crossfade", v)
+            if v > 0:
+                self.settings.setValue("crossfadeLast", v)       # what "on" goes back to (FadeStepper)
             self.settingsChanged.emit()
 
-    # seconds one song of a playlist fades into the next (0 = off)
+    # seconds one song of a playlist fades into the next (0 = off, at most crossfade.LONGEST)
     crossfade = Property(int, _get_crossfade, _set_crossfade, notify=settingsChanged)
+    crossfadeLast = Property(int, lambda self: crossfade.clean_seconds(self.settings.value("crossfadeLast", crossfade.SECONDS))
+                             or crossfade.SECONDS, notify=settingsChanged)
 
     @Slot(result=str)
     def queueFilePath(self) -> str:

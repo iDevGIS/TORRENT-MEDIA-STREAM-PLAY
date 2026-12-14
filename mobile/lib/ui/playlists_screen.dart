@@ -8,6 +8,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../core/crossfade.dart';
 import '../core/queue.dart';
 import '../deck/deck.dart';
 import 'cards.dart';
@@ -219,12 +220,71 @@ class QueueModes extends StatelessWidget {
       const SizedBox(width: 8),
       mode(rep == 'one' ? 'repeatOne' : 'repeat', rep == 'one' ? 'Repeat one' : rep == 'all' ? 'Repeat all' : 'Repeat', rep != 'off',
           () => deck.setQueueRepeat(rep == 'off' ? 'all' : rep == 'all' ? 'one' : 'off')),
-      // song into song, 5 s (player_screen.dart): only with a PC that keeps the ending song readable
-      if (deck.fadeOk) ...[
-        const SizedBox(width: 8),
-        mode('crossfade', 'Crossfade songs', deck.crossfade, () => deck.setCrossfade(!deck.crossfade)),
-      ],
     ]);
+  }
+}
+
+/// How long one song of a playlist fades into the next (player_screen.dart): 0 (off) to 15 seconds. The label
+/// switches it off and back to the length used last; − and + move it a second. On a line of its own, under the
+/// modes: it is too wide to stand beside them on a phone. Nothing on a PC that can't keep the ending song readable.
+class CrossfadeStepper extends StatelessWidget {
+  const CrossfadeStepper({super.key, required this.deck, this.top = 0, this.bottom = 0});
+  final Deck deck;
+
+  /// Room above and under it, only while it shows.
+  final double top, bottom;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+        listenable: deck,
+        builder: (context, _) {
+          if (!deck.fadeOk) return const SizedBox.shrink();
+          final t = Tok.of(context);
+          final s = deck.crossfade, on = s > 0;
+          final ink = on ? kInk : t.text;
+          Widget step(String icon, String label, int to) {
+            final can = to >= 0 && to <= kFadeMax;
+            return Tap(
+              onTap: can ? () => deck.setCrossfade(to) : null,
+              label: label,
+              child: SizedBox(
+                  width: 38, height: 36, child: Center(child: Opacity(opacity: can ? 1 : .35, child: Ico(icon, size: 15, color: ink)))),
+            );
+          }
+
+          return Padding(
+            padding: EdgeInsets.only(top: top, bottom: bottom),
+            child: Align(
+            alignment: Alignment.centerLeft,
+            child: Container(
+              height: 36,
+              decoration: BoxDecoration(
+                gradient: on ? kGrad : null,
+                color: on ? null : t.glass,
+                borderRadius: BorderRadius.circular(20),
+                border: on ? null : Border.all(color: t.line),
+              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                step('minus', 'Shorter crossfade', s - 1),
+                Tap(
+                  onTap: () => deck.setCrossfade(on ? 0 : deck.crossfadeLast),
+                  label: on ? 'Turn crossfade off' : 'Turn crossfade on',
+                  child: SizedBox(
+                    height: 36,
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Ico('crossfade', size: 16, color: ink),
+                      const SizedBox(width: 7),
+                      Text(on ? 'Crossfade · $s s' : 'Crossfade off', style: tx(13, w: 700, color: ink)),
+                    ]),
+                  ),
+                ),
+                step('plus', 'Longer crossfade', s + 1),
+              ]),
+            ),
+            ),
+          );
+        });
   }
 }
 
@@ -482,6 +542,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                 const SizedBox(width: 8),
                 ListenableBuilder(listenable: deck, builder: (_, _) => QueueModes(deck: deck, compact: true)),
               ]),
+              CrossfadeStepper(deck: deck, top: 10),
               const SizedBox(height: 10),
             ]),
           ),

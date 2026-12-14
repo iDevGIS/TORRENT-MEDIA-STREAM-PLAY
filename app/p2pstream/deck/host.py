@@ -35,7 +35,7 @@ from .session import Refused
 
 log = logging.getLogger("p2pstream.deck")
 
-KEEP_MAX = 15.0            # a crossfade: the song that ends may be read this long after the next one was asked for
+KEEP_MAX = 20.0            # a crossfade: the song that ends may be read this long after the next one was asked for
 READY_WAIT = 25.0          # play waits this long for the head and tail pieces, then says not_ready (the phone retries)
 RATE_WINDOW = 5.0          # the "now" rate to a phone is averaged over this long: players read in bursts
 

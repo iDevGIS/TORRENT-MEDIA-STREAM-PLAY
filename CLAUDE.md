@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.19)
+## The app (`app/`, v1.33.20)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.19   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.20   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -381,7 +381,8 @@ python tools/version.py --set 1.33.19   # a new version: writes it for Windows, 
   `dialogOpen` and the player's `keysOn`); rows are dragged by their handle (a MouseArea with `preventStealing`,
   `dragFrom` / `dragTo`, a Timer scrolls at the edges). Dev: `P2PSTREAM_DEV_OPEN=playlists` / `playlists:pick` /
   `playlist:play` (makes "Evening mix" of everything in a profile with none), `P2PSTREAM_DEV_SHOW=queue`.
-- **Crossfade** (`crossfade.py`, setting `crossfade` = seconds, 5, 0 = off; `MpvVideo.crossfadePrepare` / `crossfadeGo` /
+- **Crossfade** (`crossfade.py`, setting `crossfade` = seconds, 0 = off, 5 at first, at most `LONGEST` 15; `FadeStepper.qml` = − / + and a middle that
+  switches between off and `crossfadeLast`; the phone's `CrossfadeStepper` and the page's stepper are the same; `MpvVideo.crossfadePrepare` / `crossfadeGo` /
   `crossfadeCancel`, `PlayerPage.fadeTick`; PC only): one mpv plays one file, so the song that ends is not faded
   there. ~4 s before the fade a second libmpv (`Tail`: sound only, this player's volume, device, equalizer, sound space
   and leveling) opens **the file from disk** (`Library.file_on_disk`: only a song that is all there; the player's stream
@@ -397,7 +398,7 @@ python tools/version.py --set 1.33.19   # a new version: writes it for Windows, 
   **On the phone** (`mobile/lib/core/crossfade.dart`, pref `plCrossfade`, `Deck.fadeOk`): the same shape, a second
   media_kit `Player` for the tail on the song's own URL (mpv's `volume` is cubic: the curve goes through a cube
   root). `host._play` stopped a device's stream as the
-  next began, so `play` takes `keep` (seconds, ≤ `KEEP_MAX` 15): the stream before (the file itself, never HLS)
+  next began, so `play` takes `keep` (seconds, ≤ `KEEP_MAX` 20; the phone sends its fade + 3): the stream before (the file itself, never HLS)
   lives that long in `LibraryHost._tails`; a later plain `play` (a retry after `not_ready`) leaves it to its timer,
   `stop` ends it. A stream kept hands its `repause` to the one that follows for the same video. `pl.lists` answers
   `keep`: the phone fades only when it is there (an older PC would cut the song 5 s early).

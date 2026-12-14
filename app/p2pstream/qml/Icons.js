@@ -69,6 +69,7 @@ var paths = {
     exitFull: "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",
     check: "M5 12.5l4.5 4.5L19 7",
     plus: "M12 5v14M5 12h14",
+    minus: "M5 12h14",
     // the Picture menu: upscaling, HDR and RTX
     upscale: "M4 14v6h6M4 20l6.5-6.5M20 10V4h-6M20 4l-6.5 6.5",
     chip: "M7 7h10v10H7zM10 10h4v4h-4zM9.5 3.5V7M14.5 3.5V7M9.5 17v3.5M14.5 17v3.5M3.5 9.5H7M3.5 14.5H7M17 9.5h3.5M17 14.5h3.5",

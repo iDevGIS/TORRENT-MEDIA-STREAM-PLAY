@@ -18,13 +18,14 @@ import threading
 log = logging.getLogger("p2pstream.crossfade")
 
 SECONDS = 5            # the setting's default
+LONGEST = 15           # the longest fade the setting takes
 FLOOR_DB = -60.0       # where a fade-in starts: as good as silent
 
 
 def clean_seconds(v) -> int:
-    """The setting: 0 = no crossfade, else 1-12 seconds."""
+    """The setting: 0 = no crossfade, else 1-15 seconds."""
     try:
-        return max(0, min(12, int(v)))
+        return max(0, min(LONGEST, int(v)))
     except (TypeError, ValueError):
         return SECONDS
 

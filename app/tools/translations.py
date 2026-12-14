@@ -1392,6 +1392,8 @@ T = {
     '“%1” goes. The videos in it stay in your library.': ('“%1” จะถูกลบ วิดีโอในนั้นยังอยู่ในคลังของคุณ', '「%1」を削除します。中の動画はライブラリに残ります。', '“%1”이(가) 삭제됩니다. 안의 동영상은 보관함에 남습니다.', '“%1”将被删除。其中的视频仍在你的媒体库中。', '“%1” sẽ bị xóa. Các video trong đó vẫn ở trong thư viện.', '“%1” akan dihapus. Video di dalamnya tetap ada di pustaka.'),
     '“%1” has it already': ('“%1” มีอยู่แล้ว', '「%1」にはすでにあります', '“%1”에 이미 있습니다', '“%1”里已经有了', '“%1” đã có rồi', '“%1” sudah memilikinya'),
     '“%1” is full': ('“%1” เต็มแล้ว', '「%1」はいっぱいです', '“%1”이(가) 가득 찼습니다', '“%1”已满', '“%1” đã đầy', '“%1” sudah penuh'),
-    'Crossfade songs': ('เพลงต่อกันแบบ crossfade', '曲をクロスフェード', '노래 크로스페이드', '歌曲交叉淡化', 'Chuyển bài mượt (crossfade)', 'Crossfade lagu'),
-    'Crossfade songs · %1 s': ('Crossfade เพลง · %1 วิ', '曲をクロスフェード · %1 秒', '노래 크로스페이드 · %1초', '歌曲交叉淡化 · %1 秒', 'Crossfade bài hát · %1 giây', 'Crossfade lagu · %1 dtk'),
+    'Crossfade · %1 s': ('Crossfade · %1 วิ', 'クロスフェード · %1 秒', '크로스페이드 · %1초', '交叉淡化 · %1 秒', 'Crossfade · %1 giây', 'Crossfade · %1 dtk'),
+    'Crossfade off': ('ปิด crossfade', 'クロスフェード オフ', '크로스페이드 끔', '交叉淡化已关闭', 'Tắt crossfade', 'Crossfade mati'),
+    'Shorter crossfade': ('Crossfade สั้นลง', 'クロスフェードを短く', '크로스페이드 짧게', '缩短交叉淡化', 'Crossfade ngắn hơn', 'Crossfade lebih pendek'),
+    'Longer crossfade': ('Crossfade ยาวขึ้น', 'クロスフェードを長く', '크로스페이드 길게', '延长交叉淡化', 'Crossfade dài hơn', 'Crossfade lebih panjang'),
 }

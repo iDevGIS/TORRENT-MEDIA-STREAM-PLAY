@@ -968,6 +968,8 @@ ZH_TW = {
     '“%1” goes. The videos in it stay in your library.': '「%1」將被刪除。其中的影片仍在你的媒體庫中。',
     '“%1” has it already': '「%1」裡已經有了',
     '“%1” is full': '「%1」已滿',
-    'Crossfade songs': '歌曲交叉淡化',
-    'Crossfade songs · %1 s': '歌曲交叉淡化 · %1 秒',
+    'Crossfade · %1 s': '交叉淡化 · %1 秒',
+    'Crossfade off': '交叉淡化已關閉',
+    'Shorter crossfade': '縮短交叉淡化',
+    'Longer crossfade': '延長交叉淡化',
 }

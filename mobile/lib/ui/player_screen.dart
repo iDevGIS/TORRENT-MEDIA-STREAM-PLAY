@@ -183,7 +183,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   /// again), the original file playing, and a PC that keeps the ending song readable.
   bool get _canFade {
     final q = queue;
-    if (q == null || !deck.crossfade || !deck.fadeOk || deck.queueRepeat == 'one') return false;
+    if (q == null || deck.crossfade <= 0 || !deck.fadeOk || deck.queueRepeat == 'one') return false;
     if (phase != 'playing' || !playing || hls != null || _url.isEmpty || _fadeIn) return false;
     if (!q.now.music || !_same(q.now)) return false;
     final to = q.peek(1, deck.queueRepeat);
@@ -194,12 +194,18 @@ class _PlayerScreenState extends State<PlayerScreen> {
   void _fadeTick(Duration p) {
     if (_tailGoing) return;
     final at = p.inMilliseconds / 1000, d = dur.inMilliseconds / 1000;
-    final stage = _canFade ? fadeStage(at, d) : FadeStage.none;
+    final secs = deck.crossfade;
+    final stage = _canFade ? fadeStage(at, d, secs) : FadeStage.none;
     switch (stage) {
       case FadeStage.prepare:
-        if (_tail == null) _tailOpen(fadeStart(d));
+        if (_tail == null) {
+          _tailSecs = secs;
+          _tailOpen(fadeStart(d, secs));
+        } else if (_tailSecs != secs) {
+          _tailDrop(); // the length was changed while it waited: opened again at the new place
+        }
       case FadeStage.go:
-        if (_tail != null && _tailReady) {
+        if (_tail != null && _tailReady && _tailSecs == secs) {
           _fadeGo();
         } else if (_tail == null) {
           return; // nothing was opened in time: the song ends as it is
@@ -249,27 +255,29 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final t = _tail;
     if (t == null) return;
     _tailGoing = true;
+    final secs = _fadeSecs = _tailSecs;
     final full = player.state.volume;
     final clock = Stopwatch()..start();
     unawaited(t.play());
     unawaited(player.setVolume(0)); // the same seconds would sound twice until the next song is open
     _tailTimer = Timer.periodic(const Duration(milliseconds: 40), (_) {
       final s = clock.elapsedMilliseconds / 1000;
-      if (s >= kFadeSeconds || !identical(_tail, t)) {
+      if (s >= secs || !identical(_tail, t)) {
         if (identical(_tail, t)) _tailDrop();
         return;
       }
-      unawaited(t.setVolume(mpvVolume(gainOut(s), full)));
+      unawaited(t.setVolume(mpvVolume(gainOut(s, secs), full)));
     });
     _fadeIn = true;
     _fadeFull = full;
-    _keep = kFadeKeep;
+    _keep = fadeKeep(secs);
     final was = queue?.pos;
     _queueStep(1, ended: true, fade: true);
     if (queue?.pos == was) _fadeCancel(); // nowhere to go after all
   }
 
   double _fadeFull = 100;
+  int _tailSecs = kFadeSeconds, _fadeSecs = kFadeSeconds; // the length the tail was opened for / this fade runs at
 
   /// The next song is open: up from silence along the other quarter sine.
   void _fadeUp() {
@@ -277,8 +285,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
     _inTimer?.cancel();
     _inTimer = Timer.periodic(const Duration(milliseconds: 40), (_) {
       final s = clock.elapsedMilliseconds / 1000;
-      if (s >= kFadeSeconds) return _fadeDone();
-      unawaited(player.setVolume(mpvVolume(gainIn(s), _fadeFull)));
+      if (s >= _fadeSecs) return _fadeDone();
+      unawaited(player.setVolume(mpvVolume(gainIn(s, _fadeSecs), _fadeFull)));
     });
   }
 
@@ -900,6 +908,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                       Text(q.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: sora(22, color: Tok.of(ctx).text)),
                       const SizedBox(height: 10),
+                      CrossfadeStepper(deck: deck, bottom: 10),
                       // the sheet scrolls as a whole; a tap closes it and plays that item
                       ListView.builder(
                         padding: EdgeInsets.zero,
@@ -1084,6 +1093,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                     _RouteMini(deck: deck),
                   ],
                 ]),
+                if (q != null) CrossfadeStepper(deck: deck, top: 8),
                 const SizedBox(height: 6),
               ]),
             ),

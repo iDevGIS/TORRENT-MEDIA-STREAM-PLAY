@@ -384,6 +384,29 @@
     </message>
 </context>
 <context>
+    <name>FadeStepper</name>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="34" />
+        <source>Shorter crossfade</source>
+        <translation>크로스페이드 짧게</translation>
+    </message>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="58" />
+        <source>Crossfade · %1 s</source>
+        <translation>크로스페이드 · %1초</translation>
+    </message>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="58" />
+        <source>Crossfade off</source>
+        <translation>크로스페이드 끔</translation>
+    </message>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="71" />
+        <source>Longer crossfade</source>
+        <translation>크로스페이드 길게</translation>
+    </message>
+</context>
+<context>
     <name>LessonCard</name>
     <message>
         <location filename="../qml/LessonCard.qml" line="77" />
@@ -4249,7 +4272,7 @@
     </message>
     <message>
         <location filename="../qml/PlaylistsPage.qml" line="301" />
-        <location filename="../qml/PlaylistsPage.qml" line="442" />
+        <location filename="../qml/PlaylistsPage.qml" line="438" />
         <source>Play</source>
         <translation>재생</translation>
     </message>
@@ -4275,62 +4298,57 @@
     </message>
     <message>
         <location filename="../qml/PlaylistsPage.qml" line="316" />
-        <source>Crossfade songs</source>
-        <translation>노래 크로스페이드</translation>
-    </message>
-    <message>
-        <location filename="../qml/PlaylistsPage.qml" line="320" />
         <source>Rename</source>
         <translation>이름 바꾸기</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="321" />
+        <location filename="../qml/PlaylistsPage.qml" line="317" />
         <source>Save</source>
         <translation>저장</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="322" />
-        <location filename="../qml/PlaylistsPage.qml" line="511" />
+        <location filename="../qml/PlaylistsPage.qml" line="318" />
+        <location filename="../qml/PlaylistsPage.qml" line="507" />
         <source>Delete</source>
         <translation>삭제</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="335" />
+        <location filename="../qml/PlaylistsPage.qml" line="331" />
         <source>Nothing in it yet</source>
         <translation>아직 아무것도 없습니다</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="341" />
+        <location filename="../qml/PlaylistsPage.qml" line="337" />
         <source>In the library, open a video's menu and pick Add to playlist. In the player, a track's or an episode's card has it too.</source>
         <translation>보관함에서 동영상 메뉴를 열고 ‘재생목록에 추가’를 선택하세요. 플레이어에서는 곡이나 에피소드 카드에도 있습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="387" />
+        <location filename="../qml/PlaylistsPage.qml" line="383" />
         <source>Move</source>
         <translation>이동</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="420" />
+        <location filename="../qml/PlaylistsPage.qml" line="416" />
         <source>A video that is gone</source>
         <translation>사라진 동영상</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="448" />
+        <location filename="../qml/PlaylistsPage.qml" line="444" />
         <source>Take out of the playlist</source>
         <translation>재생목록에서 빼기</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="498" />
+        <location filename="../qml/PlaylistsPage.qml" line="494" />
         <source>Delete this playlist?</source>
         <translation>이 재생목록을 삭제할까요?</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="502" />
+        <location filename="../qml/PlaylistsPage.qml" line="498" />
         <source>“%1” goes. The videos in it stay in your library.</source>
         <translation>“%1”이(가) 삭제됩니다. 안의 동영상은 보관함에 남습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="509" />
+        <location filename="../qml/PlaylistsPage.qml" line="505" />
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
@@ -4373,17 +4391,7 @@
         <translation>반복</translation>
     </message>
     <message>
-        <location filename="../qml/QueuePanel.qml" line="65" />
-        <source>Crossfade songs · %1 s</source>
-        <translation>노래 크로스페이드 · %1초</translation>
-    </message>
-    <message>
-        <location filename="../qml/QueuePanel.qml" line="65" />
-        <source>Crossfade songs</source>
-        <translation>노래 크로스페이드</translation>
-    </message>
-    <message>
-        <location filename="../qml/QueuePanel.qml" line="109" />
+        <location filename="../qml/QueuePanel.qml" line="104" />
         <source>Not in the library any more</source>
         <translation>보관함에 더 이상 없음</translation>
     </message>

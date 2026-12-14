@@ -384,6 +384,29 @@
     </message>
 </context>
 <context>
+    <name>FadeStepper</name>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="34" />
+        <source>Shorter crossfade</source>
+        <translation>Crossfade ngắn hơn</translation>
+    </message>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="58" />
+        <source>Crossfade · %1 s</source>
+        <translation>Crossfade · %1 giây</translation>
+    </message>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="58" />
+        <source>Crossfade off</source>
+        <translation>Tắt crossfade</translation>
+    </message>
+    <message>
+        <location filename="../qml/FadeStepper.qml" line="71" />
+        <source>Longer crossfade</source>
+        <translation>Crossfade dài hơn</translation>
+    </message>
+</context>
+<context>
     <name>LessonCard</name>
     <message>
         <location filename="../qml/LessonCard.qml" line="77" />
@@ -4249,7 +4272,7 @@
     </message>
     <message>
         <location filename="../qml/PlaylistsPage.qml" line="301" />
-        <location filename="../qml/PlaylistsPage.qml" line="442" />
+        <location filename="../qml/PlaylistsPage.qml" line="438" />
         <source>Play</source>
         <translation>Phát</translation>
     </message>
@@ -4275,62 +4298,57 @@
     </message>
     <message>
         <location filename="../qml/PlaylistsPage.qml" line="316" />
-        <source>Crossfade songs</source>
-        <translation>Chuyển bài mượt (crossfade)</translation>
-    </message>
-    <message>
-        <location filename="../qml/PlaylistsPage.qml" line="320" />
         <source>Rename</source>
         <translation>Đổi tên</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="321" />
+        <location filename="../qml/PlaylistsPage.qml" line="317" />
         <source>Save</source>
         <translation>Lưu</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="322" />
-        <location filename="../qml/PlaylistsPage.qml" line="511" />
+        <location filename="../qml/PlaylistsPage.qml" line="318" />
+        <location filename="../qml/PlaylistsPage.qml" line="507" />
         <source>Delete</source>
         <translation>Xóa</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="335" />
+        <location filename="../qml/PlaylistsPage.qml" line="331" />
         <source>Nothing in it yet</source>
         <translation>Chưa có gì trong này</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="341" />
+        <location filename="../qml/PlaylistsPage.qml" line="337" />
         <source>In the library, open a video's menu and pick Add to playlist. In the player, a track's or an episode's card has it too.</source>
         <translation>Trong thư viện, mở menu của video và chọn Thêm vào danh sách phát. Trong trình phát, thẻ của bài hát hoặc tập phim cũng có.</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="387" />
+        <location filename="../qml/PlaylistsPage.qml" line="383" />
         <source>Move</source>
         <translation>Di chuyển</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="420" />
+        <location filename="../qml/PlaylistsPage.qml" line="416" />
         <source>A video that is gone</source>
         <translation>Video không còn nữa</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="448" />
+        <location filename="../qml/PlaylistsPage.qml" line="444" />
         <source>Take out of the playlist</source>
         <translation>Bỏ khỏi danh sách phát</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="498" />
+        <location filename="../qml/PlaylistsPage.qml" line="494" />
         <source>Delete this playlist?</source>
         <translation>Xóa danh sách phát này?</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="502" />
+        <location filename="../qml/PlaylistsPage.qml" line="498" />
         <source>“%1” goes. The videos in it stay in your library.</source>
         <translation>“%1” sẽ bị xóa. Các video trong đó vẫn ở trong thư viện.</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="509" />
+        <location filename="../qml/PlaylistsPage.qml" line="505" />
         <source>Cancel</source>
         <translation>Hủy</translation>
     </message>
@@ -4373,17 +4391,7 @@
         <translation>Lặp lại</translation>
     </message>
     <message>
-        <location filename="../qml/QueuePanel.qml" line="65" />
-        <source>Crossfade songs · %1 s</source>
-        <translation>Crossfade bài hát · %1 giây</translation>
-    </message>
-    <message>
-        <location filename="../qml/QueuePanel.qml" line="65" />
-        <source>Crossfade songs</source>
-        <translation>Chuyển bài mượt (crossfade)</translation>
-    </message>
-    <message>
-        <location filename="../qml/QueuePanel.qml" line="109" />
+        <location filename="../qml/QueuePanel.qml" line="104" />
         <source>Not in the library any more</source>
         <translation>Không còn trong thư viện</translation>
     </message>

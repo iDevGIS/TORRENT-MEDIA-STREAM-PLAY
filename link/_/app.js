@@ -5,7 +5,7 @@
 import { flow, h, ico, look, morph, poster } from './art.js';
 import { Deck, KEY_TRIES, KEY_WAIT } from './core/deck.js';
 import { LiveSeat } from './core/live.js';
-import { stage as fadeStage } from './core/fade.js';
+import { cleanSeconds, MAX as FADE_MAX, SECONDS as FADE_SECONDS, stage as fadeStage } from './core/fade.js';
 import { playOrder, startPlace, stepPlayable } from './core/queue.js';
 import { cleanKey } from './core/tmsp.js';
 import { t, setLang } from './i18n.js';
@@ -558,7 +558,24 @@ function listsScreen() {
 
 const canPlay = (it) => !!it && !it.gone && (ui.videos || []).some((v) => v.id === it.id);
 const repeatWord = () => (prefs.plRepeat === 'one' ? t('Repeat one') : prefs.plRepeat === 'all' ? t('Repeat all') : t('Repeat'));
-const fadeOn = () => canFade && prefs.plCrossfade !== false;      // song into song, 5 s (player.js); on unless turned off
+// song into song (player.js): prefs.plCrossfade is its length in seconds, 0 = off (it was true / false once)
+const fadeSecs = () => (canFade ? cleanSeconds(prefs.plCrossfade) : 0);
+const fadeOn = () => fadeSecs() > 0;
+function setFade(n) {
+  n = cleanSeconds(n);
+  if (n > 0) prefs.plCrossfadeLast = n;
+  setPref('plCrossfade', n);
+}
+/** Crossfade's length: the label switches it off and back on, − and + move it a second. Nothing where a page can't set the volume. */
+function fadeStepper(redraw) {
+  if (!canFade) return null;
+  const n = fadeSecs(), go = (v) => () => { setFade(v); redraw(); };
+  return h('div.pl-fade', { role: 'group', 'aria-label': t('Crossfade songs') },
+    h('button.pl-step.tap', { type: 'button', 'aria-label': t('Shorter crossfade'), disabled: n <= 0 ? '' : null, onclick: go(n - 1) }, ico('minus', 16, { stroke: 2.4 })),
+    h('button.pl-mode.tap', { type: 'button', 'aria-pressed': String(n > 0), onclick: go(n > 0 ? 0 : cleanSeconds(prefs.plCrossfadeLast) || FADE_SECONDS) },
+      ico('crossfade', 16, { stroke: 2 }), h('span', n > 0 ? t('Crossfade · {n} s', { n }) : t('Crossfade off'))),
+    h('button.pl-step.tap', { type: 'button', 'aria-label': t('Longer crossfade'), disabled: n >= FADE_MAX ? '' : null, onclick: go(n + 1) }, ico('plus', 16, { stroke: 2.4 })));
+}
 function nextRepeat() { setPref('plRepeat', prefs.plRepeat === 'all' ? 'one' : prefs.plRepeat === 'one' ? 'off' : 'all'); }
 
 function playlistScreen() {
@@ -608,11 +625,11 @@ function playlistScreen() {
       h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Shuffle'), 'aria-pressed': String(!!prefs.plShuffle), onclick: () => { setPref('plShuffle', !prefs.plShuffle); draw(); } }, ico('shuffle', 16, { stroke: 2 }), h('span', t('Shuffle'))),
       h('button.pl-mode.tap', { type: 'button', 'aria-label': repeatWord(), 'aria-pressed': String(!!prefs.plRepeat && prefs.plRepeat !== 'off'), onclick: () => { nextRepeat(); draw(); } },
         ico(prefs.plRepeat === 'one' ? 'repeat1' : 'repeat', 16, { stroke: 2 }), h('span', repeatWord())),
-      canFade ? h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Crossfade songs'), 'aria-pressed': String(fadeOn()), onclick: () => { setPref('plCrossfade', !fadeOn()); draw(); } }, ico('crossfade', 16, { stroke: 2 }), h('span', t('Crossfade songs'))) : null,
       h('span.grow'),
       h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Rename'),
         onclick: () => { ui.plRename = true; ui.plDel = false; draw(true); setTimeout(() => { const i = root.querySelector('#pl-rename'); if (i) { i.focus(); i.select(); } }, 0); } }, ico('pen', 16, { stroke: 2 })),
-      h('button.pl-mode.tap' + (ui.plDel ? '.danger' : ''), { type: 'button', 'aria-label': t('Delete this playlist'), onclick: del }, ico('trash', 16, { stroke: 2 }), ui.plDel ? h('span', t('Tap again to delete')) : null)),
+      h('button.pl-mode.tap' + (ui.plDel ? '.danger' : ''), { type: 'button', 'aria-label': t('Delete this playlist'), onclick: del }, ico('trash', 16, { stroke: 2 }), ui.plDel ? h('span', t('Tap again to delete')) : null),
+      fadeStepper(draw)),
     items === null ? h('div.empty', t('Reading…'))
       : !items.length ? h('div.empty', h('b', t('Nothing in it yet')), t('Open a video and tap Playlist, or the + on an episode or a song.'))
         : h('div.pl-rows', rows),
@@ -767,7 +784,7 @@ function queueLine() {
     h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Shuffle'), 'aria-pressed': String(!!prefs.plShuffle), onclick: () => { setPref('plShuffle', !prefs.plShuffle); reorder(); } }, ico('shuffle', 16, { stroke: 2 })),
     h('button.pl-mode.tap', { type: 'button', 'aria-label': repeatWord(), 'aria-pressed': String(!!prefs.plRepeat && prefs.plRepeat !== 'off'), onclick: () => { nextRepeat(); drawStage(); } },
       ico(prefs.plRepeat === 'one' ? 'repeat1' : 'repeat', 16, { stroke: 2 })),
-    canFade ? h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Crossfade songs'), 'aria-pressed': String(fadeOn()), onclick: () => { setPref('plCrossfade', !fadeOn()); drawStage(); } }, ico('crossfade', 16, { stroke: 2 })) : null);
+    fadeStepper(drawStage));
 }
 
 /**
@@ -779,7 +796,7 @@ function fadeTick() {
   const q = ui.queue;
   if (!q || !fadeOn() || prefs.plRepeat === 'one' || ui.view !== 'player') return;
   if (player.phase !== 'ready' || !player.music || !player.row || !player.row.music || media.paused || player.crossing) return;
-  const what = fadeStage(media.currentTime, media.duration);
+  const secs = fadeSecs(), what = fadeStage(media.currentTime, media.duration, secs);
   if (!what) return;
   const to = queueTo(1);
   if (to < 0 || to === q.pos) return;
@@ -791,7 +808,7 @@ function fadeTick() {
     if (fadeFor !== key) { fadeFor = key; player.preload(row, file); }      // once for this pair
     return;
   }
-  player.crossTo(row, file).then((ok) => {
+  player.crossTo(row, file, secs).then((ok) => {
     if (!ok || ui.queue !== q) return;
     q.pos = to;
     queuePlay(true);
@@ -1466,7 +1483,7 @@ function draw(force) {
   const online = deck.status === 'online';
   const r = ui.room;
   const what = !online ? 'gate:' + deck.status + deck.why : ui.view === 'player' && ui.open ? 'player:' + ui.open.row.id : ui.view === 'live' && r ? 'live'
-    : ui.tab === 'lists' ? 'lists:' + JSON.stringify([ui.lists, ui.plist, ui.plRename, ui.plDel, prefs.plShuffle, prefs.plRepeat, !!deck.tunnel, !!r, (ui.videos || []).length])
+    : ui.tab === 'lists' ? 'lists:' + JSON.stringify([ui.lists, ui.plist, ui.plRename, ui.plDel, prefs.plShuffle, prefs.plRepeat, prefs.plCrossfade, !!deck.tunnel, !!r, (ui.videos || []).length])
       : 'lib:' + JSON.stringify([ui.videos, ui.search !== null, deck.via, !!deck.tunnel, r && [r.title, r.name, r.watching, r.full, r.here]]);
   if (ui.drag && !force) return;                 // a row is being moved: nothing under the finger changes
   if (!force && what === ui.drawn) return;

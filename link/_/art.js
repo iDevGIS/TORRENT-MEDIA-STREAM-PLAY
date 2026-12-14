@@ -95,6 +95,7 @@ export const I = {
   back10: 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4h4M10 10v5M13 10h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2z',
   fwd10: 'M20 12a8 8 0 1 1-2.6-5.9M20 4v4h-4M9 10v5M12 10h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2z',
   plus: 'M12 6v12M6 12h12',
+  minus: 'M6 12h12',
   prev: 'M18.5 5.7v12.6a.8.8 0 0 1-1.25.66l-9-6.3a.8.8 0 0 1 0-1.32l9-6.3a.8.8 0 0 1 1.25.66zM5 5h2.2v14H5z',
   next: 'M5.5 5.7v12.6a.8.8 0 0 0 1.25.66l9-6.3a.8.8 0 0 0 0-1.32l-9-6.3a.8.8 0 0 0-1.25.66zM16.8 5H19v14h-2.2z',
   // playlists: the list with a play mark, the two ways through it, the handle a row is moved by, the bin

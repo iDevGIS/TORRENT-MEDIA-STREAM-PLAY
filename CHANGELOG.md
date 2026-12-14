@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.20] - 2026-12-14
+
+### Changed
+- **The crossfade's length is yours to set, from 0 (off) to 15 seconds**, on the PC, in TMSP Deck and on the Link
+  page (each remembers its own). It was 5 seconds, on or off. The **Crossfade** control by Shuffle and Repeat has
+  − and + for a second less or more; its middle switches between off and the length used last.
+
 ## [1.33.19] - 2026-12-14
 
 ### Added

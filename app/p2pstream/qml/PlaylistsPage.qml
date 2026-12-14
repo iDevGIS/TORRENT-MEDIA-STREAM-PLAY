@@ -311,11 +311,7 @@ Rectangle {
                                     text: backend.queueRepeat === "one" ? qsTr("Repeat one") : backend.queueRepeat === "all" ? qsTr("Repeat all") : qsTr("Repeat")
                                     onClicked: backend.queueRepeat = backend.queueRepeat === "off" ? "all" : backend.queueRepeat === "all" ? "one" : "off"
                                 }
-                                ModeButton {
-                                    glyph: "crossfade"; lit: backend.crossfade > 0
-                                    text: qsTr("Crossfade songs")
-                                    onClicked: backend.crossfade = backend.crossfade > 0 ? 0 : 5
-                                }
+                                FadeStepper {}
                                 Item { implicitWidth: 6 }
                                 AppButton { visible: !page.renaming; kind: "ghost"; compact: true; iconName: "edit"; text: qsTr("Rename"); onClicked: page.renaming = true }
                                 AppButton { visible: page.renaming; kind: "soft"; compact: true; iconName: "check"; text: qsTr("Save"); onClicked: renameField.save() }

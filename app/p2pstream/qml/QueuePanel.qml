@@ -58,13 +58,8 @@ Rectangle {
                 onClicked: backend.queueRepeat = backend.queueRepeat === "off" ? "all" : backend.queueRepeat === "all" ? "one" : "off"
             }
         }
-        // songs fade into each other (5 s); a video starts as it is
-        Mode {
-            Layout.fillWidth: true
-            glyph: "crossfade"; lit: backend.crossfade > 0
-            text: backend.crossfade > 0 ? qsTr("Crossfade songs · %1 s").arg(backend.crossfade) : qsTr("Crossfade songs")
-            onClicked: backend.crossfade = backend.crossfade > 0 ? 0 : 5
-        }
+        // songs fade into each other (0-15 s); a video starts as it is
+        FadeStepper { Layout.fillWidth: true }
         ListView {
             id: list
             Layout.fillWidth: true
