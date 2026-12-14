@@ -351,6 +351,22 @@ def test_the_pcs_picture_and_colour_reach_every_phone(deck):
     assert PhoneBook(srv.book.folder).pc_look == {"icon": "tv", "color": "coral"}
 
 
+def test_phones_learn_the_pcs_link_address_for_share_links(deck):
+    srv, _ = deck
+    offer = srv.new_offer()
+    p = Phone(srv.port)
+    assert p.pair(offer.code, offer.k)["t"] == "paired"
+    assert "share" not in p.wait("state")                      # Link is off: nothing to share by
+    srv.set_share("https://link.example/AAAAAAAAAAAAAAAAAAAAAA")
+    assert p.wait("state")["share"] == "https://link.example/AAAAAAAAAAAAAAAAAAAAAA"
+    p.close()
+    again = Phone(srv.port, token=p.token)
+    assert again.auth()["t"] == "authed" and again.wait("state")["share"].endswith("/AAAAAAAAAAAAAAAAAAAAAA")
+    srv.set_share("")                                          # Link turned off
+    assert "share" not in again.wait("state")
+    again.close()
+
+
 def test_a_blocked_phone_stays_paired_but_is_turned_away(deck, monkeypatch):
     srv, host = deck
     offer = srv.new_offer()

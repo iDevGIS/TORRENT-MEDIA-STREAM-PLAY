@@ -5,10 +5,12 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../core/share.dart';
 import '../deck/deck.dart';
 import 'kit.dart';
 import 'library_screen.dart';
 import 'live_screen.dart';
+import 'player_screen.dart';
 import 'remote_screen.dart';
 import 'settings_screen.dart';
 
@@ -40,6 +42,7 @@ class _ShellState extends State<Shell> {
       if (n.startsWith('unpaired:')) toast(context, '${n.substring(9)} unpaired this phone', icon: 'unlink', grad: kWarm);
     });
     deck.addListener(_onDeck);
+    WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _follow() : null); // the app was opened by a link
   }
 
   void _onDeck() {
@@ -54,6 +57,21 @@ class _ShellState extends State<Shell> {
     }
     _wasLive = deck.liveOn;
     setState(() {});
+    _follow();
+  }
+
+  /// A share link this phone was sent: its video opens once the library of its PC is here.
+  void _follow() {
+    final g = deck.wanted;
+    if (g == null || deck.status != DeckStatus.online || !deck.loaded || shareKey(deck.pc?.share ?? '') != g.key) return;
+    deck.wanted = null;
+    final v = deck.video(g.id);
+    if (v == null) return toast(context, "The video in this link isn't in ${deck.pcName}'s library.", icon: 'info', grad: kWarm);
+    final many = ((v['episodes'] as num?)?.toInt() ?? 0) >= 2;
+    final nav = Navigator.of(context);
+    nav.popUntil((r) => r.isFirst); // a player or a sheet that was open
+    nav.push(MaterialPageRoute(
+        builder: (_) => PlayerScreen(deck: deck, id: g.id, episode: many ? g.track : -1, at: g.t >= 0 ? g.t.toDouble() : null)));
   }
 
   @override

@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["RY57XSVEEQ.com.idevgis.tmspdeck"],
+        "components": [
+          { "/": "/??????????????????????", "comment": "a PC's address: 22 characters" }
+        ]
+      }
+    ]
+  }
+}

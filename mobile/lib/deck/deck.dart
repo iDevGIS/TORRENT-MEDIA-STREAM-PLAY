@@ -13,6 +13,7 @@ import '../core/crossfade.dart';
 import '../core/link.dart';
 import '../core/pair_uri.dart';
 import '../core/session.dart';
+import '../core/share.dart';
 import '../core/sub_style.dart';
 import '../version.dart';
 import 'p2p.dart';
@@ -189,6 +190,37 @@ class Deck extends ChangeNotifier {
 
   /// Short notices for a toast: "role:remote", "role:viewer".
   Stream<String> get notices => _notices.stream;
+
+  /// The PC's Link address while this phone is in touch with it ("" = Link is off there: nothing to share by).
+  String get shareBase => status == DeckStatus.online ? pc?.share ?? '' : '';
+
+  /// The link to a video of this PC ("" = can't be shared now): opens in this app where it is installed and paired
+  /// with the PC, else on the PC's Link page.
+  String shareLink(String id, {int track = -1, num t = -1}) =>
+      shareBase.isEmpty ? '' : shareUrl(shareBase, id, track: track, t: t);
+
+  /// A share link this phone was sent, waiting for its PC's library (the Shell opens it and sets this back to null).
+  ShareTarget? wanted;
+
+  /// A link the phone was asked to open. True = it is a video of a PC this phone is paired with: that PC becomes the
+  /// current one and [wanted] says what to open. False = not ours to open (the web page's).
+  bool openShared(Uri link) {
+    final g = parseShare(link);
+    if (g == null) return false;
+    final its = pcs.where((p) => shareKey(p.share) == g.key).firstOrNull;
+    if (its == null) return false;
+    wanted = g;
+    // a PC that can't be reached now: the link is not opened out of the blue an hour later
+    Timer(const Duration(seconds: 60), () {
+      if (identical(wanted, g)) wanted = null;
+    });
+    if (its.agentId != pc?.agentId) {
+      unawaited(select(its.agentId));
+    } else {
+      notifyListeners();
+    }
+    return true;
+  }
 
   /// Covers come from a small HTTP server on the PC, under a key made for this connection; on the LAN only ('' from
   /// outside the home: the drawn posters stand in).
@@ -440,7 +472,10 @@ class Deck extends ChangeNotifier {
 
   /// The PC tells its relay in its (sealed) state, so a phone paired at home learns the way in from outside; a PC
   /// whose state says how it is reached (1.28+) but names no relay has "Reach from anywhere" off: forget it.
+  /// Its Link address comes the same way (`share`; none = Link is off there): share links are made with it.
   SavedPc _learnRelay(SavedPc p, Map<String, dynamic> st) {
+    final share = st['share'] is String && shareKey(st['share'] as String).isNotEmpty ? st['share'] as String : '';
+    if (share != p.share) p = p.copyWith(share: share);
     final r = st['relay'];
     if (r is Map && r['r'] is String && r['w'] is String && relayUriOf(r['r'] as String, r['w'] as String) != null) {
       return r['r'] == p.rid && r['w'] == p.relay ? p : p.copyWith(rid: r['r'] as String, relay: r['w'] as String);

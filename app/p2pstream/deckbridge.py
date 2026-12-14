@@ -189,6 +189,8 @@ class DeckBridge(QObject):
             self._make_qr()                   # the relay came (or went): the same code, with or without the link
         if self._pair_uri or (srv is not None and srv.ask_req is not None):
             self.pairingChanged.emit()        # the countdown, the question
+        if srv is not None:                   # phones share videos by this PC's Link address ("" while Link is off)
+            srv.set_share(links_mod.link_url(relay.relay_host(), self.links.rid) if self.linkOn else "")
         self._changed = False
         self._traffic = self.host.traffic()
         self.phonesChanged.emit()

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.idevgis.tmspdeck",
+      "sha256_cert_fingerprints": ["6C:FC:87:39:8A:BE:C4:22:AE:DF:5C:35:73:5A:26:42:95:10:3C:F1:8E:7C:D1:1C:00:F2:7A:B3:08:86:99:24"]
+    }
+  }
+]

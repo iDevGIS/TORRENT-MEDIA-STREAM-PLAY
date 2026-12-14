@@ -31,11 +31,13 @@ import 'sub_style_sheet.dart';
 import 'tracks_sheet.dart';
 
 class PlayerScreen extends StatefulWidget {
-  const PlayerScreen({super.key, required this.deck, required this.id, this.episode = -1, this.fromStart = false, this.start = true, this.queue});
+  const PlayerScreen({super.key, required this.deck, required this.id, this.episode = -1, this.fromStart = false, this.start = true, this.queue, this.at});
   final Deck deck;
   final String id;
   final int episode;
   final bool fromStart;
+  /// Start at this second (a share link's), whatever was watched before.
+  final double? at;
 
   /// false: an album opened from the library: its page shows, and nothing plays until a track or Play is tapped.
   final bool start;
@@ -96,6 +98,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     super.initState();
     episode = widget.episode;
     fromStart = widget.fromStart;
+    _startAt = widget.at;
     _subs.addAll([
       player.stream.position.listen((p) {
         _fadeTick(p);
@@ -684,6 +687,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
   /// The sound alone (an album, or Audio only): the poster stays on the stage.
   bool get _soundOnly => deck.video(id)?['music'] == true || (hls != null && quality == 'audio');
 
+  /// Share what plays: this episode or track, at this second (a link to the PC's Link page, or into this app).
+  void _share(BuildContext c) => shareVideo(c, deck, id,
+      track: eps.length > 1 ? episode : -1, t: phase == 'playing' ? pos.inMilliseconds / 1000 : -1);
+
   Widget _stage({required bool fullScreen}) {
     final total = dur.inMilliseconds / 1000;
     final now = _seeking ? _seekTo : pos.inMilliseconds / 1000;
@@ -983,6 +990,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 Row(children: [
                   RoundBtn('chevD', overPicture: true, label: 'Back', onTap: () => Navigator.of(context).pop()),
                   const Spacer(),
+                  if (deck.shareBase.isNotEmpty) ...[
+                    Builder(builder: (c) => RoundBtn('share', overPicture: true, label: 'Share', onTap: () => _share(c))),
+                    const SizedBox(width: 8),
+                  ],
                   // the album on the PC (size, peers; a Remote stops or starts it there)
                   RoundBtn('info', overPicture: true, label: 'Details',
                       onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DetailsScreen(deck: deck, id: id)))),
@@ -1161,7 +1172,13 @@ class _PlayerScreenState extends State<PlayerScreen> {
         final head = Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: sora(22, color: t.text, height: 1.1)),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(child: Text(title, style: sora(22, color: t.text, height: 1.1))),
+              if (deck.shareBase.isNotEmpty) ...[
+                const SizedBox(width: 10),
+                Builder(builder: (c) => RoundBtn('share', label: 'Share', onTap: () => _share(c))),
+              ],
+            ]),
             if (ep != null && (eps.length > 1 || track)) ...[
               const SizedBox(height: 3),
               Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(12, color: t.dim)),

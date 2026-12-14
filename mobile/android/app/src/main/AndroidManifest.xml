@@ -35,6 +35,17 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Share links (https://link.idevgis.com/<host key>#/<video>...): a phone with this app opens them here
+                 (lib/main.dart _openLink), any other device on the Link page. Android asks the site for
+                 /.well-known/assetlinks.json (link/.well-known/) before it sends links here without asking. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="link.idevgis.com"/>
+            </intent-filter>
+            <!-- the app_links plugin reads the link; Flutter's own handler would take it for a route's name -->
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>
         </activity>
         <!-- audio_service: keeps the player alive in the background, with lock-screen and headset controls -->
         <service android:name="com.ryanheise.audioservice.AudioService"
@@ -65,6 +76,12 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- which app is the phone's browser (MainActivity "tmsp/browser"): a link that is not this app's goes there -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="https"/>
         </intent>
     </queries>
 </manifest>

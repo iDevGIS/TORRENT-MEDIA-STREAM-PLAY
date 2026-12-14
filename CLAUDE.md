@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.20)
+## The app (`app/`, v1.33.21)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 158 passed
+python -m pytest -q              # must print 159 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.20   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.21   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -690,6 +690,25 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   one, a list of one) asks the PC for `play` again: a finished media_kit player is not seeked. Reorder uses
   `onReorderItem` (its new index is the final place, what `pl.move` wants). The icons `playlist`, `shuffle`,
   `repeat`, `repeatOne`, `grip` are the PC's `Icons.js` paths: change both together.
+- **Share links on the phone** (`core/share.dart` = the page's `link/_/share.js`, `test/share_test.dart`; `Deck.shareBase`
+  / `shareLink` / `openShared` / `wanted`, `details_screen.dart shareVideo`, `main.dart _openLink`, `Shell._follow`):
+  the same link as the Link page's, `https://link.idevgis.com/<host key>#/<video>/<track>/<seconds>`. A phone is not
+  a Link member, so the PC tells it its Link address in the state (`share`, `DeckServer.set_share`, set every second
+  from `DeckBridge._tick`; none while Link is off: no Share button then) and the phone keeps it per PC
+  (`SavedPc.share`). **Opened where the app is, else on the web**: Android App Links (the manifest's `autoVerify`
+  filter for `link.idevgis.com`; the `app_links` plugin, `flutter_deeplinking_enabled` false) and iOS Universal
+  Links (`Runner.entitlements` `applinks:link.idevgis.com`, the App ID's Associated Domains, team `RY57XSVEEQ`) ask
+  the site for `link/.well-known/assetlinks.json` (the release key's SHA-256) and `apple-app-site-association`
+  (paths of 22 characters only); `deploy.ps1` puts them there and Caddy serves the two paths as JSON (PC-WRAP-LINK
+  `@applinks`; every other unknown path answers 200 text/plain). A link whose host key is a paired PC's switches to
+  that PC and opens the player at the track and second (`PlayerScreen.at`) once its library is here (dropped after
+  60 s). **Any other link at that host** (another PC's, an invite, the page) goes to the browser, and on Android
+  **never by a plain VIEW intent**: the system gives this app every link of that site, a Custom Tab's too, and
+  url_launcher's sent it straight back, round and round. `MainActivity`'s `tmsp/browser` channel finds the phone's
+  browser (who opens `https://example.com/`; the manifest's `<queries>`) and names its package; `_openLink` also
+  refuses the same link twice in 10 s. Check on a phone: `adb shell pm get-app-links com.idevgis.tmspdeck`
+  (`verified`; only an APK signed with the release key) and `am start -a android.intent.action.VIEW -d <link>`.
+  iOS: not tried on a device; Apple's servers cache the association file for a day or more.
 - **iPhone builds** (no Mac): Codemagic, `codemagic.yaml` at the repo root, workflow `ios-testflight`, started by hand.
   It signs with the account's API key `desktopdeck-asc`, the cert `idevgis-distribution` and the profile
   `tmspdeck_appstore` (App ID `com.idevgis.tmspdeck` with App Groups `group.com.idevgis.tmspdeck` and Push, for Live

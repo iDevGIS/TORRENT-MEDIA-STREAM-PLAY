@@ -2,6 +2,7 @@
 // stop or start it there; a Viewer reads), the file, the episodes of a series, and more from the PC. A video paused
 // on the PC opens the "Watch anyway" sheet first: the PC downloads only what you play and pauses it again after.
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../deck/deck.dart';
 import 'cards.dart';
@@ -9,6 +10,17 @@ import 'kit.dart';
 import 'player_screen.dart';
 import 'playlists_screen.dart';
 import 'remote_screen.dart' show endLive, goLive;
+
+/// Share: the link to a video of the PC (a series' episode or an album's track with [track], the second with [t]),
+/// through the phone's share sheet. Whoever gets it and has this app paired with the PC opens it here; anyone else
+/// lands on the PC's Link page. Nothing to share while Link is off on the PC ([Deck.shareBase] is "").
+Future<void> shareVideo(BuildContext context, Deck deck, String id, {int track = -1, num t = -1}) async {
+  final url = deck.shareLink(id, track: track, t: t);
+  if (url.isEmpty) return;
+  final box = context.findRenderObject();
+  await SharePlus.instance.share(ShareParams(
+      text: url, sharePositionOrigin: box is RenderBox ? box.localToGlobal(Offset.zero) & box.size : null)); // an iPad anchors the sheet
+}
 
 /// Play a video (an episode, from the start): a paused one asks first.
 Future<void> playVideo(BuildContext context, Deck deck, Map<String, dynamic> v, {int episode = -1, bool fromStart = false}) async {
@@ -258,6 +270,11 @@ Glass(
                     const SizedBox(width: 8),
                     RoundBtn('playlist', size: 46, label: 'Add to playlist',
                         onTap: () => showAddToPlaylist(context, deck, id: v['id'] as String, label: titleOf(v))),
+                  ],
+                  // a link to the video: opens in this app on a phone paired with the PC, else on the PC's Link page
+                  if (deck.shareBase.isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    Builder(builder: (c) => RoundBtn('share', size: 46, label: 'Share', onTap: () => shareVideo(c, deck, v['id'] as String))),
                   ],
                 ]),
                 // a Remote sends the PC live on this video (the PC's player opens it and leads the room)

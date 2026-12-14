@@ -9,7 +9,7 @@ import '../core/tmsp_crypto.dart';
 
 class SavedPc {
   const SavedPc({required this.agentId, required this.homeId, required this.name, required this.hosts, required this.port,
-      required this.token, this.icon = '', this.color = '', this.rid = '', this.relay = ''});
+      required this.token, this.icon = '', this.color = '', this.rid = '', this.relay = '', this.share = ''});
 
   final String agentId;
   final String homeId;
@@ -25,20 +25,26 @@ class SavedPc {
   /// The PC's room on the relay and the relay's host ("" = LAN only): from the pairing link or the PC's state.
   final String rid, relay;
 
-  SavedPc copyWith({String? name, List<String>? hosts, int? port, String? icon, String? color, String? rid, String? relay}) =>
+  /// The PC's Link address (its `state.share`; "" = Link is off there, or a PC from before share links): a link sent
+  /// to this phone that starts with it is opened in the app, on this PC.
+  final String share;
+
+  SavedPc copyWith({String? name, List<String>? hosts, int? port, String? icon, String? color, String? rid, String? relay, String? share}) =>
       SavedPc(agentId: agentId, homeId: homeId, name: name ?? this.name, hosts: hosts ?? this.hosts, port: port ?? this.port,
-          token: token, icon: icon ?? this.icon, color: color ?? this.color, rid: rid ?? this.rid, relay: relay ?? this.relay);
+          token: token, icon: icon ?? this.icon, color: color ?? this.color, rid: rid ?? this.rid, relay: relay ?? this.relay,
+          share: share ?? this.share);
 
   Map<String, dynamic> toJson() => {'agent': agentId, 'home': homeId, 'name': name, 'hosts': hosts, 'port': port,
         'token': token, if (icon.isNotEmpty) 'icon': icon, if (color.isNotEmpty) 'color': color,
-        if (rid.isNotEmpty) 'rid': rid, if (relay.isNotEmpty) 'relay': relay};
+        if (rid.isNotEmpty) 'rid': rid, if (relay.isNotEmpty) 'relay': relay,
+        if (share.isNotEmpty) 'share': share};
 
   static SavedPc? fromJson(Map<String, dynamic> j) {
     try {
       return SavedPc(agentId: j['agent'] as String, homeId: j['home'] as String? ?? '', name: j['name'] as String? ?? '',
           hosts: (j['hosts'] as List).cast<String>(), port: j['port'] as int, token: j['token'] as String,
           icon: j['icon'] as String? ?? '', color: j['color'] as String? ?? '', rid: j['rid'] as String? ?? '',
-          relay: j['relay'] as String? ?? '');
+          relay: j['relay'] as String? ?? '', share: j['share'] as String? ?? '');
     } on Object {
       return null;
     }

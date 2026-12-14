@@ -1,5 +1,7 @@
-# Put the page on the server: index.html and _/ go to /opt/tmsp-link/web (Caddy serves it at link.idevgis.com,
+# Put the page on the server: index.html, _/ and .well-known/ go to /opt/tmsp-link/web (Caddy serves it at link.idevgis.com,
 # see PC-WRAP-LINK server/Caddyfile). Tests, tools and this README stay here.
+# .well-known/assetlinks.json says which Android app may open this site's links (TMSP Deck, by its signing
+# certificate): share links open in the app on a phone that has it. Caddy has to serve that one path as JSON.
 #
 #   pwsh link/tools/deploy.ps1 -Server <ssh host>      # or set TMSP_LINK_SSH
 #
@@ -11,7 +13,7 @@ $link = Split-Path $PSScriptRoot -Parent
 $version = (Select-String -Path "$link/_/version.js" -Pattern "VERSION = '([^']+)'").Matches[0].Groups[1].Value
 $tar = Join-Path ([IO.Path]::GetTempPath()) "tmsp-link-web.tar.gz"
 # Windows' own tar: started from Git Bash, "tar" is GNU tar, which takes C:\... for a remote host
-& "$env:SystemRoot\System32\tar.exe" -czf $tar -C $link index.html _
+& "$env:SystemRoot\System32\tar.exe" -czf $tar -C $link index.html _ .well-known
 if ($LASTEXITCODE -ne 0) { throw "tar failed" }
 scp -q -o BatchMode=yes $tar "${Server}:/tmp/tmsp-link-web.tar.gz"
 if ($LASTEXITCODE -ne 0) { throw "upload failed" }

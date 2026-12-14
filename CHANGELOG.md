@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.21] - 2026-12-14
+
+### Added
+- **Share a video or a song from TMSP Deck.** A Share button on a video's page and in the player (a film, an
+  episode, a track) hands the phone's share sheet a link to it, at the second you are at: the same link the Link
+  web page makes. It needs Link turned on on the PC, since the link is the PC's Link address.
+- **A shared link opens in the app when the phone has it, else on the web.** On a phone with TMSP Deck paired
+  with that PC, the link opens the player there, on that track and second (and switches to that PC if another one
+  was current). On any other device it opens the PC's Link page in the browser, as before. A link to a PC the
+  phone is not paired with is handed on to the phone's browser.
+
 ## [1.33.20] - 2026-12-14
 
 ### Changed

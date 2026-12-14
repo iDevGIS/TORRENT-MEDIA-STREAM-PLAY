@@ -459,6 +459,26 @@ class DeckServer:
                     await s.push_state()
         self._call(go)
 
+    def set_share(self, url: str) -> None:
+        """This PC's Link address ("" = Link is off): a phone makes share links to a video with it, and knows which of
+        its PCs a link it was sent is for. Every phone connected now gets it (state)."""
+        if url == self.info.extra.get("share", ""):
+            return
+
+        def put(extra):
+            if url:
+                extra["share"] = url
+            else:
+                extra.pop("share", None)
+        put(self.info.extra)
+
+        async def go():
+            for s in self._every():
+                put(s.info.extra)
+                if s.ready:
+                    await s.push_state()
+        self._call(go)
+
     # -- the live room (deck/live.py): the PC's console calls these from the GUI thread ---------------------------------------
     def live_open(self, url: str, **kw) -> None:
         async def go():
