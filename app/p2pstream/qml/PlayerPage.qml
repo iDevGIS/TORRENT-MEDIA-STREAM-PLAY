@@ -2055,6 +2055,14 @@ Item {
         StyledMenuItem { iconName: "info"; text: qsTr("Download details"); checkable: false; onTriggered: player.drawer = !player.drawer }
         StyledMenuItem { iconName: "folder"; text: qsTr("Open folder"); onTriggered: backend.openFolder(backend.lessonId) }
         StyledMenuItem { iconName: "link"; text: qsTr("Copy magnet link"); onTriggered: backend.copyLink(backend.lessonId) }
+        // what plays (this episode or track) at this second, as a link on this PC's Link address
+        StyledMenuItem {
+            objectName: "playerCopyShareLink"
+            visible: deck.linkOn
+            height: visible ? implicitHeight : 0
+            iconName: "share"; text: qsTr("Copy share link")
+            onTriggered: player.appWindow.copyShare(backend.lessonId, true, player.pos)
+        }
     }
 
     // Cast to TV (design board "Cast to TV menu")

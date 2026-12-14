@@ -834,7 +834,7 @@ Object.assign(STR.en, { groups: 'Groups', vGrid: 'Grid', vTiles: 'Icons', vList:
   stDl: 'Downloading {p}%', aOfB: '{a} of {b}', left: '{t} left', sharedN: 'shared {s}', file1: '1 file',
   nEps: '{n} episodes', nTracks: '{n} tracks', epOf: 'Episode {a} of {b}', trackOf: 'Track {a} of {b}', ready: 'Ready', queued: 'Queued',
   cName: 'Name', cStatus: 'Status', cProgress: 'Progress', cSize: 'Size', cFiles: 'Files', cPeers: 'Peers', cSpeed: 'Speed', cShared: 'Shared', cAdded: 'Added',
-  watchWord: 'Watch', mDetails: 'Details and files', mFolder: 'Open folder', mCopy: 'Copy magnet link', mContinue: 'Continue',
+  watchWord: 'Watch', mDetails: 'Details and files', mFolder: 'Open folder', mCopy: 'Copy magnet link', mShare: 'Copy share link', mContinue: 'Continue',
   mPauseDl: 'Pause download', mRemove: 'Remove from library', mDelete: 'Remove and delete files' });
 Object.assign(STR.th, { groups: 'แยกกลุ่ม', vGrid: 'ตาราง', vTiles: 'ไอคอน', vList: 'รายการ', vDetails: 'รายละเอียด', vTree: 'แผนผัง', series: 'ซีรีส์', movies: 'ภาพยนตร์', music: 'เพลง', thisPc: 'เครื่องนี้', network: 'เครือข่าย', light: 'สว่าง', dark: 'มืด', onlineWord: 'ออนไลน์', linkMembers: 'สมาชิก Link', nowPlaying: 'กำลังเล่น' });
 Object.assign(STR.ja, { groups: 'グループ', vGrid: 'グリッド', vTiles: 'アイコン', vList: 'リスト', vDetails: '詳細', vTree: 'ツリー', series: 'シリーズ', movies: '映画', music: '音楽', thisPc: 'この PC', network: 'ネットワーク', light: 'ライト', dark: 'ダーク', onlineWord: 'オンライン', linkMembers: 'Link メンバー', nowPlaying: '再生中' });
@@ -974,8 +974,10 @@ class Component extends DCLogic {
       ['size', L.cSize, false, cols.size], ['files', L.cFiles, false, cols.files], ['peers', L.cPeers, false, cols.peers],
       ['speed', L.cSpeed, false, cols.speed], ['shared', L.cShared, false, cols.shared], ['added', L.cAdded, false, cols.added]].filter((h) => h[3] > 0);
     const openIds = s.openIds || (tree ? { cam: true, ost: true } : {});
-    const pauseLook = (paused, size) => paused
-      ? { pauseLabel: L.mContinue, pbBorder: '0', pbBg: c.amber, pbInk: c.card, pbIcon: 'M7 4.5v15l12.5-7.5z', pbFill: c.card, pbStroke: 'none', pbSize: Math.round(size * .4), pbNudge: '2px' }
+    // stopped: amber with the transfer arrows (a play triangle read as "watch"); the mini player's own play / pause (media) keeps the triangle
+    const pauseLook = (paused, size, media) => paused
+      ? media ? { pauseLabel: L.mContinue, pbBorder: '0', pbBg: c.amber, pbInk: c.card, pbIcon: 'M7 4.5v15l12.5-7.5z', pbFill: c.card, pbStroke: 'none', pbSize: Math.round(size * .4), pbNudge: '2px' }
+      : { pauseLabel: L.mContinue, pbBorder: '0', pbBg: c.amber, pbInk: c.card, pbIcon: 'M8 20V5M4 8.5 8 4.5l4 4M16 4v15M12 15.5l4 4 4-4', pbFill: 'none', pbStroke: 'currentColor', pbSize: Math.round(size * .5), pbNudge: '0' }
       : { pauseLabel: L.pauseAll, pbBorder: '1px solid ' + c.line, pbBg: dark ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.04)', pbInk: c.text, pbIcon: 'M9 6v12M15 6v12', pbFill: 'none', pbStroke: 'currentColor', pbSize: Math.round(size * .44), pbNudge: '0' };
     const kidsOf = (l) => (EPS[l.id] || []).map((e, i, a) => {
       const here = e.p >= 1;
@@ -991,7 +993,7 @@ class Component extends DCLogic {
     const closeMenu = (e) => { e.preventDefault(); this.setState({ menuId: '' }); };
     const menuOf = (l) => [
       { d: I.play, label: L.watchWord, href: playerHref }, { d: I.live, label: liveLabel, href: playerHref, hot: true },
-      { d: I.info, label: L.mDetails }, { d: I.folder, label: L.mFolder }, { d: I.link, label: L.mCopy }, { sep: true },
+      { d: I.info, label: L.mDetails }, { d: I.folder, label: L.mFolder }, { d: I.link, label: L.mCopy }, { d: I.share, label: L.mShare }, { sep: true },
       l.state === 'paused' ? { d: I.share, label: L.mContinue } : { d: I.pause, label: l.p >= 1 ? L.pauseAll : L.mPauseDl },
       { sep: true }, { d: I.close, label: L.mRemove }, { d: I.trash, label: L.mDelete, danger: true }
     ].map((m) => m.sep ? { sep: true } : { d: m.d, label: m.label, href: m.href || '#', pick: m.href ? undefined : closeMenu,
@@ -1056,7 +1058,7 @@ class Component extends DCLogic {
     })).concat([{ d: '', more: '+1', z: 5, ml: '-12px', bg: tint(droid, .12), ring: 'transparent', ink: c.link, dot: '' }]);
     // the mini player (app: Sidebar.qml miniCard)
     const miniPaused = !!s.miniPaused;
-    const miniLook = pauseLook(miniPaused, 32);
+    const miniLook = pauseLook(miniPaused, 32, true);
     const mini = {
       video: miniKind === 'video', music: miniKind === 'music', steps: films || miniKind === 'music',
       title: miniKind === 'music' ? 'The Ziggurat' : films ? 'Caminandes' : title(3),
@@ -1072,7 +1074,7 @@ class Component extends DCLogic {
     const addOpen = s.addOpen !== undefined ? s.addOpen : !!this.props.adding;
     const oc = off
       ? { off, dot: c.amber, dotRing: 'rgba(224,150,40,.2)', title: L.pausedTitle, titleInk: c.amber, titleSize: '12px', frame: 'rgba(224,150,40,.5)', dim: .5,
-          btnLabel: L.resumeAll, btnBorder: '0', btnBg: c.amber, btnInk: c.card, icon: 'M7 4.5v15l12.5-7.5z', iconFill: c.card, iconStroke: 'none', iconSize: 13, iconNudge: '2px' }
+          btnLabel: L.resumeAll, btnBorder: '0', btnBg: c.amber, btnInk: c.card, icon: 'M8 20V5M4 8.5 8 4.5l4 4M16 4v15M12 15.5l4 4 4-4', iconFill: 'none', iconStroke: 'currentColor', iconSize: 16, iconNudge: '0' }
       : { off, dot: c.green, dotRing: c.greenRing, title: L.online, titleInk: c.text, titleSize: '13px', frame: c.line, dim: 1,
           btnLabel: L.pauseAll, btnBorder: '1px solid ' + c.line, btnBg: theme === 'dark' ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.04)', btnInk: c.text, icon: 'M9 6v12M15 6v12', iconFill: 'none', iconStroke: 'currentColor', iconSize: 14, iconNudge: '0' };
     const reachOpen = reachBlocked && (s.reachOpen !== undefined ? s.reachOpen : true);

@@ -412,3 +412,15 @@ def test_a_remote_phone_runs_the_phones_and_link_pages(tmp_path, monkeypatch):
         shiboken6.delete(deck)
         fake.stop()
         app.processEvents()
+
+
+def test_a_share_link_is_the_one_the_page_and_the_phone_make():
+    """link/_/share.js targetHash and the phone's shareUrl: the video after the #, a track, a second (which needs a
+    track before it: 0 for a single file); no second at 0."""
+    a = "https://link.idevgis.com/" + "k" * 22
+    assert links.share_url(a, "ab12cd34") == a + "#/ab12cd34"
+    assert links.share_url(a, "ab12cd34", 3) == a + "#/ab12cd34/3"
+    assert links.share_url(a, "ab12cd34", 3, 45.9) == a + "#/ab12cd34/3/45"
+    assert links.share_url(a, "ab12cd34", -1, 20) == a + "#/ab12cd34/0/20"
+    assert links.share_url(a, "ab12cd34", 2, 0.4) == a + "#/ab12cd34/2/0"      # as the page: floor of a part second
+    assert links.share_url(a, "ab12cd34", -1, 0) == a + "#/ab12cd34"

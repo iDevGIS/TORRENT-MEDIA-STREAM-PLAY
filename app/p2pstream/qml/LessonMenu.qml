@@ -19,6 +19,14 @@ Item {
         StyledMenuItem { iconName: "info"; text: qsTr("Details and files"); onTriggered: lm.detailsRequested() }
         StyledMenuItem { iconName: "folder"; text: qsTr("Open folder"); onTriggered: backend.openFolder(lm.lesson.id) }
         StyledMenuItem { iconName: "link"; text: qsTr("Copy magnet link"); onTriggered: backend.copyLink(lm.lesson.id) }
+        // a link to this video on this PC's Link address (only while Link is on): for a phone with TMSP Deck or a browser
+        StyledMenuItem {
+            objectName: "copyShareLink"
+            visible: deck.linkOn
+            height: visible ? implicitHeight : 0
+            iconName: "share"; text: qsTr("Copy share link")
+            onTriggered: ApplicationWindow.window.copyShare(lm.lesson.id, false, 0)
+        }
         MenuSeparator { contentItem: Rectangle { implicitHeight: 1; color: Theme.line } }
         StyledMenuItem {
             iconName: lm.lesson.state === "paused" ? "share" : "pause"

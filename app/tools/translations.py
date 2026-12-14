@@ -38,6 +38,8 @@ T = {
     "More options": ("ตัวเลือกเพิ่มเติม", "その他のオプション", "더 보기", "更多选项", "Tùy chọn khác", "Opsi lainnya"),
     "Watch": ("ดู", "見る", "보기", "观看", "Xem", "Tonton"),
     "Open folder": ("เปิดโฟลเดอร์", "フォルダーを開く", "폴더 열기", "打开文件夹", "Mở thư mục", "Buka folder"),
+    "Copy share link": ("คัดลอกลิงก์แชร์", "共有リンクをコピー", "공유 링크 복사", "复制分享链接", "Sao chép liên kết chia sẻ", "Salin tautan berbagi"),
+    "Share link copied. It opens in TMSP Deck, or on your Link page.": ("คัดลอกลิงก์แชร์แล้ว เปิดได้ใน TMSP Deck หรือบนหน้า Link ของคุณ", "共有リンクをコピーしました。TMSP Deck か、あなたの Link ページで開きます。", "공유 링크를 복사했습니다. TMSP Deck이나 내 Link 페이지에서 열립니다.", "分享链接已复制，会在 TMSP Deck 或你的 Link 页面打开。", "Đã sao chép liên kết chia sẻ. Nó mở trong TMSP Deck hoặc trên trang Link của bạn.", "Tautan berbagi disalin. Tautan ini terbuka di TMSP Deck atau di halaman Link Anda."),
     "Copy magnet link": ("คัดลอกลิงก์ magnet", "magnet リンクをコピー", "magnet 링크 복사", "复制 magnet 链接", "Sao chép liên kết magnet", "Salin tautan magnet"),
     "Resume": ("ดูต่อ", "続きを見る", "이어서 보기", "继续观看", "Xem tiếp", "Lanjutkan"),
     "Pause sharing": ("หยุดแชร์ชั่วคราว", "共有を一時停止", "공유 일시 정지", "暂停分享", "Tạm dừng chia sẻ", "Jeda berbagi"),

@@ -128,6 +128,11 @@ ApplicationWindow {
     property bool playlistsOpen: false                // this PC's playlists (sidebar), over everything like Phones
     // Add to playlist, from a video's menu or a track's card: file -2 = all of the video
     function addToPlaylist(lid, file, label) { playlistPicker.ask(lid, file, label) }
+    // Copy share link, from a video's menu (the whole video) or the player's (what plays, at this second)
+    function copyShare(lid, playing, seconds) {
+        if (deck.copyShareLink(lid, playing, seconds))
+            toast.show("info", qsTr("Share link copied. It opens in TMSP Deck, or on your Link page."))
+    }
     property string peersLesson: ""
     property string peerView: "graph"                 // graph | list, kept for the session
     property var peerGraphCfg: ({})                  // what was changed from PeerGraph.defaults

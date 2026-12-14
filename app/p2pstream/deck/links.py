@@ -100,6 +100,15 @@ def link_url(host: str, rid: str) -> str:
     return f"https://{host}/{rid}"
 
 
+def share_url(address: str, lid: str, track: int = -1, t: float = -1) -> str:
+    """A link to one video, one track, one second, after the # of this PC's address: link/_/share.js targetHash and
+    the phone's core/share.dart shareUrl make the same one (a second needs a track before it, 0 for a single file)."""
+    secs = int(t) if t > 0 else -1
+    if secs >= 0:
+        return f"{address}#/{lid}/{track if track >= 0 else 0}/{secs}"
+    return f"{address}#/{lid}/{track}" if track >= 0 else f"{address}#/{lid}"
+
+
 def _text(v, cap: int) -> str:
     s = "".join(c if c.isprintable() else " " for c in v) if isinstance(v, str) else ""
     return " ".join(s.split())[:cap].strip()

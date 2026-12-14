@@ -548,6 +548,21 @@ class DeckBridge(QObject):
     def copyText(self, text: str):
         QGuiApplication.clipboard().setText(text)
 
+    @Slot(str, bool, float, result=bool)
+    def copyShareLink(self, lid: str, playing: bool, seconds: float):
+        """A link to a video onto the clipboard: it opens in TMSP Deck on a phone paired with this PC, else on the
+        Link page. playing: the file the player has open (an episode, a track) at this second. False while Link is
+        off: the link is this PC's Link address."""
+        if not self.linkOn or lid not in self.lib.lessons:
+            return False
+        track, st = -1, self.lib.streamer
+        if playing and lid == self.lib.streaming_id and st is not None and st.file_index >= 0 \
+                and len(self.lib._videos(lid)) >= 2:
+            track = st.file_index
+        address = links_mod.link_url(relay.relay_host(), self.links.rid)
+        QGuiApplication.clipboard().setText(links_mod.share_url(address, lid, track, seconds if playing else -1))
+        return True
+
     @Slot()
     def linkCopyAddress(self):
         if self.linkOn:

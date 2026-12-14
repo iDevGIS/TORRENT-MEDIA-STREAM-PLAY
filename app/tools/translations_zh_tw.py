@@ -10,6 +10,8 @@ ZH_TW = {
     'Watch': '觀看',
     'Open folder': '開啟資料夾',
     'Copy magnet link': '複製 magnet 連結',
+    'Copy share link': '複製分享連結',
+    'Share link copied. It opens in TMSP Deck, or on your Link page.': '分享連結已複製，會在 TMSP Deck 或你的 Link 頁面開啟。',
     'Resume': '繼續觀看',
     'Pause sharing': '暫停分享',
     'Pause download': '暫停下載',

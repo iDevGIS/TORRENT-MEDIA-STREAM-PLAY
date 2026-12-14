@@ -2,12 +2,14 @@ import QtQuick
 import QtQuick.Controls.Basic
 
 // The round stop / start button (the Online card: everything; a video's card: that video).
-// Running: a faint circle with a pause sign. Stopped (`off`): solid amber with a play sign, and with `pulse` a slow
+// Running: a faint circle with a pause sign. Stopped (`off`): solid amber with the transfer arrows (up and down; a play
+// triangle there read as "watch", next to the play button on the picture), and with `pulse` a slow
 // ring that calls you back (only the Online card pulses: a page of paused cards all pulsing was too much).
 AbstractButton {
     id: btn
     property bool off: false
     property bool pulse: false
+    property bool media: false       // the mini player's play / pause: there `off` is a play triangle
     property int size: 32
     implicitWidth: size; implicitHeight: size
     hoverEnabled: true
@@ -48,10 +50,11 @@ AbstractButton {
     contentItem: Item {
         Icon {
             anchors.centerIn: parent
-            anchors.horizontalCenterOffset: btn.off ? 1 : 0     // a triangle looks centred a bit right
-            name: btn.off ? "play" : "pause"
-            size: Math.round(btn.size * (btn.off ? 0.4 : 0.44))
-            filled: btn.off
+            readonly property bool tri: btn.off && btn.media
+            anchors.horizontalCenterOffset: tri ? 1 : 0     // a triangle looks centred a bit right
+            name: tri ? "play" : btn.off ? "transfer" : "pause"
+            size: Math.round(btn.size * (tri ? 0.4 : btn.off ? 0.5 : 0.44))
+            filled: tri
             stroke: 2.6
             color: btn.off ? Theme.card : btn.hovered ? Theme.link : Theme.text
         }

@@ -166,6 +166,7 @@ const Map<String, String> kIcons = {
   'smile': 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01',
   'pen': 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
   'live': 'M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14M12 13.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z',
+  'transfer': 'M8 20V5M4 8.5 8 4.5l4 4M16 4v15M12 15.5l4 4 4-4', // start the transfers again (the PC's Icons.js: change both together)
   'play': 'M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z',
   'pause': 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',
   'close': 'M6 6l12 12M18 6L6 18',

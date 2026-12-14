@@ -36,6 +36,8 @@ var paths = {
     library: "M4 4h6v7H4zM14 4h6v4h-6zM14 12h6v8h-6zM4 15h6v5H4z",
     down: "M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14",
     up: "M12 20V9M7.5 13.5 12 9l4.5 4.5M5 4.5h14",
+    // stop / start buttons: start the transfers again (never the play triangle: that is "watch")
+    transfer: "M8 20V5M4 8.5 8 4.5l4 4M16 4v15M12 15.5l4 4 4-4",
     share: "M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4",
     done: O(12, 12, 9) + "M8 12.5l2.7 2.7L16 9.8",
     pause: "M9 6v12M15 6v12",

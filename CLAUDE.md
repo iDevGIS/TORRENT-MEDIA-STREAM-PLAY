@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.22)
+## The app (`app/`, v1.33.23)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 159 passed
+python -m pytest -q              # must print 160 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.22   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.23   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -125,7 +125,9 @@ python tools/version.py --set 1.33.22   # a new version: writes it for Windows, 
   host:port (the row shows its URL when one seed is on that host), and a magnet's `x.pe` peers come with the
   `resume_data` source ("Link or saved list"). Half-open connections are hidden, so the panel and the Online card
   count the same peers. Rows sort by "sending or getting" then whole copies, never by speed (they would jump).
-  **Stop / start buttons** are `PauseButton.qml` (round; `off` = solid amber play; `pulse` = the ring, Online card
+  **Stop / start buttons** are `PauseButton.qml` (round; `off` = solid amber with the `transfer` icon, two arrows up and down:
+  เฮีย found the play triangle it had read as "watch", beside the play button on the picture; `media` = the mini
+  player's own play / pause, which keeps the triangle; the phone's Remote buttons use `transfer` too; `pulse` = the ring, Online card
   only): a video card's (`cardPauseButton`) while everything is paused runs that video only (`Library.set_paused`
   pauses the others one by one and lifts the global pause). **Adding a video** is the + by "My library" (`addVideoButton`), which
   slides `AddVideoPanel.qml` open under it (height animated, `clip`; not a popup: เฮีย chose a collapse over a pop;
@@ -709,6 +711,9 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   refuses the same link twice in 10 s. Check on a phone: `adb shell pm get-app-links com.idevgis.tmspdeck`
   (`verified`; only an APK signed with the release key) and `am start -a android.intent.action.VIEW -d <link>`.
   iOS: not tried on a device; Apple's servers cache the association file for a day or more.
+  **On the PC**: Copy share link in a video's menu (`LessonMenu`, the whole video) and the player's menu (what
+  plays, at its second: `lib.streamer.file_index` when the video has several files), `Main.copyShare` ->
+  `DeckBridge.copyShareLink` -> `links.share_url` (= `share.js targetHash`); hidden while Link is off.
   **Two things a link found** (`player_screen.dart`): the PC's `stop` ends whatever the phone plays (it takes no
   heed of the id), and a page pushed over an open player starts before the old page is disposed (once it has slid
   away), so the old page's `stop` cut the new stream: black, then "ended", the episode ticked and the next one

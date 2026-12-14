@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.23] - 2026-12-14
+
+### Added
+- **Copy share link on the PC.** A video's menu copies a link to it, and the player's menu a link to what plays
+  (the episode or the track, at the second you are at): the same link TMSP Deck and the Link page make. It opens
+  in TMSP Deck on a phone paired with this PC, else on the PC's Link page. The row shows while Link is on.
+
+### Changed
+- **The round stop / start button shows two arrows, up and down, when a video's transfers are stopped**, not a
+  play triangle: next to the play button on the picture it read as "watch this". On every view's rows and cards, on
+  the Online card, and on the Remote's buttons in TMSP Deck. The mini player's own play / pause is unchanged.
+
 ## [1.33.22] - 2026-12-14
 
 ### Fixed

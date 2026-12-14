@@ -374,7 +374,7 @@ input:focus{outline:none}
             </sc-for>
           </div>
           <sc-if value="{{film.canControl}}" hint-placeholder-val="{{ false }}">
-            <button type="button" class="tap" onClick="{{film.toggle}}" style="margin-top: 10px; width: 100%; height: 36px; border-radius: 18px; border: {{film.btnLine}}; background: {{film.btnBg}}; color: {{film.btnInk}}; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{film.btnIcon}}"></path></svg>{{film.btnLabel}}</button>
+            <button type="button" class="tap" onClick="{{film.toggle}}" style="margin-top: 10px; width: 100%; height: 36px; border-radius: 18px; border: {{film.btnLine}}; background: {{film.btnBg}}; color: {{film.btnInk}}; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="{{film.btnFill}}" stroke="currentColor" stroke-width="{{film.btnSw}}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{film.btnIcon}}"></path></svg>{{film.btnLabel}}</button>
           </sc-if>
           <sc-if value="{{film.readOnly}}" hint-placeholder-val="{{ true }}">
             <div style="margin-top: 8px; font-size: 10.5px; color: {{c.dim}}">You're a Viewer: only a Remote can stop or start it on the PC.</div>
@@ -441,7 +441,7 @@ input:focus{outline:none}
         <div style="margin-top: 10px; display: flex; gap: 8px">
           <button type="button" class="tap" onClick="{{togglePauseAll}}" style="position: relative; flex: 1; height: 40px; border: 0; border-radius: 25px; background: {{pauseAllBg}}; color: #1E1B33; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: {{pauseAllShadow}}">
             <sc-if value="{{allPaused}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: -3px; border-radius: 28px; border: 2px solid #FBBF24; animation: tmblink 1.4s infinite; display: block"></span></sc-if>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{pauseAllIcon}}"></path></svg>{{pauseAllLabel}}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="{{pauseAllFill}}" stroke="currentColor" stroke-width="{{pauseAllSw}}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pauseAllIcon}}"></path></svg>{{pauseAllLabel}}
           </button>
           <button type="button" class="tap glass" onClick="{{goLimits}}" style="height: 40px; padding: 0 14px; border-radius: 20px; font-size: 13px; border: 1px solid {{c.line}}; background: {{c.glass}}; color: {{c.text}}; font-weight: 700; display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{I.gauge}}"></path></svg>Limits</button>
         </div>
@@ -475,7 +475,7 @@ input:focus{outline:none}
                 <span style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 10.5px; color: {{c.dim}}"><span>{{v.peers}}</span><span style="font-family: 'Geist Mono', monospace">{{v.rates}}</span></span>
               </span>
             </button>
-            <button type="button" onClick="{{v.toggle}}" aria-label="{{v.toggleLabel}}" class="tap" style="width: 34px; height: 34px; border-radius: 17px; border: {{v.btnLine}}; background: {{v.btnBg}}; color: {{v.btnInk}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{v.btnIcon}}"></path></svg></button>
+            <button type="button" onClick="{{v.toggle}}" aria-label="{{v.toggleLabel}}" class="tap" style="width: 34px; height: 34px; border-radius: 17px; border: {{v.btnLine}}; background: {{v.btnBg}}; color: {{v.btnInk}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="{{v.btnFill}}" stroke="currentColor" stroke-width="{{v.btnSw}}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{v.btnIcon}}"></path></svg></button>
           </div>
         </sc-for>
       </div>
@@ -1501,6 +1501,8 @@ Object.assign(I, {
   note: 'M9 18V5.5l11-2V16M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0zM20 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0z',
   prev: 'M19 5.5v13l-9-6.5zM7 5v14',
   pen: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+  // start the transfers again on the PC (stop / start buttons): never the play triangle, which is "watch"
+  transfer: 'M8 20V5M4 8.5 8 4.5l4 4M16 4v15M12 15.5l4 4 4-4',
   share: 'M12 15V3.5M7.5 8L12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5'
 });
 const T = {
@@ -1683,7 +1685,7 @@ class Component extends DCLogic {
         ink: off ? c.amber : done ? c.green : c.accentInk,
         bar: off ? '#F3C27A' : done ? '#9BE3BE' : GRAD,
         btnBg: off ? 'linear-gradient(135deg,#F3C27A,#EFA07A)' : c.tile, btnInk: off ? '#1E1B33' : c.text,
-        btnLine: off ? '0' : '1px solid ' + c.line, btnIcon: off ? I.play : I.pause,
+        btnLine: off ? '0' : '1px solid ' + c.line, btnIcon: off ? I.transfer : I.pause, btnFill: off ? 'none' : 'currentColor', btnSw: off ? 2.6 : 0,
         toggleLabel: off ? 'Start ' + title : 'Stop ' + title,
         toggle: () => this.setState({ paused: { ...paused, [id]: !off } }),
         open: go('peers')
@@ -1932,7 +1934,7 @@ class Component extends DCLogic {
       liveOp: liveOn && liveOn !== fid ? 0.5 : 1,
       liveGo: liveOn === fid ? () => this.setState({ liveOn: '', toast: 'The live room has ended' })
         : liveOn ? () => {} : () => this.setState({ liveOn: fid, toast: 'The PC is going live. Join from the Live tab.' }),
-      btnLabel: fOff ? 'Start on the PC' : 'Stop on the PC', btnIcon: fOff ? I.play : I.pause,
+      btnLabel: fOff ? 'Start on the PC' : 'Stop on the PC', btnIcon: fOff ? I.transfer : I.pause, btnFill: fOff ? 'none' : 'currentColor', btnSw: fOff ? 2.6 : 0,
       btnBg: fOff ? 'linear-gradient(135deg,#F3C27A,#EFA07A)' : c.tile, btnInk: fOff ? '#1E1B33' : c.text, btnLine: fOff ? '0' : '1px solid ' + c.line,
       toggle: () => this.setState({ paused: { ...paused, [fid]: !fOff } }),
       facts: [[I.film, 'Video', fGb > 3 ? '3840×1716 · HEVC 10-bit' : '1920×800 · H.264'], [I.audio, 'Audio', (fid === 'tos' || fid === 'sintel' ? '5.1 · ' : 'Stereo · ') + 'English'], [I.cc, 'Subtitles', '11 languages'], [I.clock, 'Added', MORE[fid][3] < 3 ? 'This week' : 'Nov 2026']]
@@ -2130,7 +2132,7 @@ class Component extends DCLogic {
       pauseAllLabel: allPaused ? 'Start everything' : 'Stop everything',
       pauseAllBg: allPaused ? 'linear-gradient(135deg,#F3C27A,#EFA07A)' : 'linear-gradient(135deg,#7FD6A8,#6CCFC0)',
       pauseAllShadow: allPaused ? '0 10px 26px rgba(230,150,110,.22)' : '0 10px 26px rgba(110,200,170,.22)',
-      pauseAllIcon: allPaused ? I.play : I.pause,
+      pauseAllIcon: allPaused ? I.transfer : I.pause, pauseAllFill: allPaused ? 'none' : 'currentColor', pauseAllSw: allPaused ? 2.6 : 0,
       onlineBg: allPaused ? (dark ? 'rgba(251,191,36,.08)' : 'rgba(251,191,36,.12)') : c.glass,
       onlineLine: allPaused ? 'rgba(251,191,36,.5)' : c.line,
       onlineDim: allPaused ? 0.4 : 1,

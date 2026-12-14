@@ -54,7 +54,7 @@ class _RemoteScreenState extends State<RemoteScreen> {
     if (!r.ok) {
       showError(context, r.err);
     } else {
-      toast(context, paused ? 'Everything is stopped on the PC' : 'Everything runs again', icon: paused ? 'pause' : 'play', grad: paused ? kWarm : kMint);
+      toast(context, paused ? 'Everything is stopped on the PC' : 'Everything runs again', icon: paused ? 'pause' : 'transfer', grad: paused ? kWarm : kMint);
     }
     await _fetch();
     await deck.refresh();
@@ -135,7 +135,7 @@ class _RemoteScreenState extends State<RemoteScreen> {
                     child: _Blink(
                       on: paused,
                       child: Btn(paused ? 'Start everything' : 'Stop everything',
-                          icon: paused ? 'play' : 'pause',
+                          icon: paused ? 'transfer' : 'pause',
                           kind: paused ? 'warm' : 'mint',
                           height: 40,
                           size: 13,
@@ -521,7 +521,7 @@ class _VideoRow extends StatelessWidget {
             child: Center(
                 child: busy
                     ? SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: pcPaused ? kInk : t.text))
-                    : Ico(pcPaused ? 'play' : 'pause', size: 14, color: pcPaused ? kInk : t.text)),
+                    : Ico(pcPaused ? 'transfer' : 'pause', size: 15, color: pcPaused ? kInk : t.text)),
           ),
         ),
       ]),
@@ -807,7 +807,7 @@ class _PeersScreenState extends State<PeersScreen> with SingleTickerProviderStat
                 const SizedBox(width: 8),
                 Expanded(
                   child: Btn(pcPaused ? 'Start this video' : 'Stop this video',
-                      icon: pcPaused ? 'play' : 'pause',
+                      icon: pcPaused ? 'transfer' : 'pause',
                       kind: pcPaused ? 'mint' : 'warm',
                       height: 44,
                       size: 13,

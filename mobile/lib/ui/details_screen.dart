@@ -148,7 +148,7 @@ Glass(
     if (remote && s.kind != 'ready') ...[
       const SizedBox(height: 10),
       Btn(v['pcState'] == 'paused' ? 'Start on the PC' : 'Stop on the PC',
-          icon: v['pcState'] == 'paused' ? 'play' : 'pause',
+          icon: v['pcState'] == 'paused' ? 'transfer' : 'pause',
           kind: v['pcState'] == 'paused' ? 'mint' : 'tile',
           height: 36,
           size: 12.5,

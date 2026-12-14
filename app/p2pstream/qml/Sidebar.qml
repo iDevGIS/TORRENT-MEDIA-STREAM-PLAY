@@ -325,6 +325,7 @@ Item {
                     PauseButton {
                         objectName: "miniPause"
                         size: 32
+                        media: true
                         off: miniCard.pl !== null && miniCard.pl.isPaused
                         Accessible.name: off ? qsTr("Play") : qsTr("Pause")
                         onClicked: miniCard.pl.togglePlay()
