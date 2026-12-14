@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.22] - 2026-12-14
+
+### Fixed
+- **TMSP Deck: a shared link opened while something played showed a black picture.** The player page that was
+  open told the PC to stop as it closed, after the new page had asked for its video, and the PC stopped the new
+  one. After half a minute of black the phone took the episode for watched and went on to the next.
+- **TMSP Deck: a shared link to an episode began at 0**, not at its second. The file now begins where the link
+  (or where you stopped) says by the player's own start time, not by a seek sent as it opens.
+
 ## [1.33.21] - 2026-12-14
 
 ### Added

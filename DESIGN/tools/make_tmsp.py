@@ -15,10 +15,10 @@ SCREENS = [
     ("Pair", "pair", "viewer", "03a Pair · scan the QR on your PC (tap the code)"),
     ("Library", "library", "viewer", "03b Library · Viewer · swipeable hero (continue / new / downloading / series), live now, continue, rows by kind"),
     ("All", "all", "viewer", "03d See all · every video on the PC: grid / list, search, filter, sort"),
-    ("Details", "details", "viewer", "03e Film details · play / resume, what the PC has, file, more"),
+    ("Details", "details", "viewer", "03e Film details · play / resume, add to a playlist, Share (a link to this video), what the PC has, file, more"),
     ("Paused", "paused", "viewer", "03c Open a video that is paused on the PC"),
     ("Pcs", "pcs", "viewer", "03f Your PCs · paired with several PCs, watch one at a time: switch, pair another, forget · each PC with the picture and colour it set for itself"),
-    ("Player", "player", "viewer", "04a Player · watch while the PC downloads"),
+    ("Player", "player", "viewer", "04a Player · watch while the PC downloads; Share by the title (a link to this video, episode and second)"),
     ("Quality", "quality", "viewer", "04b Quality (ABR) and route"),
     ("Episodes", "episodes", "viewer", "04c Player · a series: every episode under the picture, like an album's tracks, with a still of each one watched"),
     ("Tracks", "tracks", "viewer", "04d Sound & subtitles · CC on the picture: the video's sound tracks and subtitles, subtitle files, Subtitle style"),
@@ -191,6 +191,7 @@ canvas = {
             "• 03b: the hero is a sharp picture drawing slowly closer; the bars under it fill and it turns every 7 s (tap a bar; swipe in the app): Resume → player · LIVE NOW card → room · a continue card → player · rows by kind (getting ready, series, movies; music as squares in the app), a badge only when not ready or new · Big Buck Bunny (paused on the PC) → 03c sheet → Watch anyway → player · See all → 03d · tabs\n"
             "• 03d: See all (from 03b) · Grid / List · type to search (empty state when nothing matches) · sort cycles Recent → A–Z → Size · chips filter\n"
             "• 03e: tap any poster (or ⓘ on the banner) → details · Play / Resume / Watch anyway · Remote gets Stop/Start on the PC · More on your PC → another film · back\n"
+            "• Share (03e by Play, 04a by the title; 1.33.21): the phone's share sheet with the same link as the Link page's, link.idevgis.com/<the PC's address>#/video/track/seconds. A phone with TMSP Deck paired with that PC opens it in the app, at that second; any other opens the Link page (an invite is still needed there). The button shows only while Link is on at the PC: the address comes from it\n"
             "• 03f: the PC chip (▾) on 03b or Settings ▸ Switch PC → Your PCs: pick the other PC (the chip and Settings follow, with a toast) · Pair another PC → 03a · Forget moves on to the next PC · each PC shows the picture and colour set on it (PC Phones ▸ Edit, like a channel's logo) on the chip, in the list and in Settings; a PC from before shows the app's logo\n"
             "• 07d: Settings → Phones on this PC · All / Online / Offline · tap a phone to open its build, OS, model, connection · a Viewer sees only its own phone (07e)\n"
             "• 04: play/pause · the quality chip → sheet (04b): Auto, the sizes, Audio, Original (the file as it is); the chip and rate follow · ⌄ back. Built: the PC transcodes only around where you watch and the phone picks each 4 s segment's size; the route card says how the video comes: Direct (your Wi-Fi), P2P from outside the home (the top bar says P2P · ms, the card Peer to peer), Relay only for the library and controls when no P2P link gets through · 04c (a series, from Continue ▸ Caminandes): the picture, head and route stay put and only the Episodes list scrolls, like an album's tracks; each row is the show's picture with the episode's number, how far this phone watched, a tick once watched; one watched or whole on the PC shows its still (a frame the PC kept), its number in the corner\n"

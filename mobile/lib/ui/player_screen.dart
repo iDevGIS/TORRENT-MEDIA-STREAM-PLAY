@@ -50,6 +50,10 @@ class PlayerScreen extends StatefulWidget {
 }
 
 class _PlayerScreenState extends State<PlayerScreen> {
+  /// The player page that asked the PC to play last. The PC's `stop` ends whatever this phone plays, so a page
+  /// that closes after another one has started (a share link opened over an open player: the old page is disposed
+  /// once it has slid away) must not send it, or the new page's stream is cut and its picture stays black.
+  static _PlayerScreenState? _last;
   late final player = Player();
   late final controller = VideoController(player);
   late final spectrum = Spectrum(player);
@@ -342,6 +346,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
 
   Future<void> _start() async {
     Playback.it?.attach(player, next: () => _step(1), previous: () => _step(-1));
+    _last = this;
     setState(() => phase = 'asking');
     unawaited(_loadEpisodes());
     final q = quality;
@@ -402,20 +407,30 @@ class _PlayerScreenState extends State<PlayerScreen> {
     await np.setProperty('alang', deck.alang);
     await np.setProperty('slang', deck.slang);
     _url = info != null && q != 'original' ? '' : url;
-    await player.open(Media(url), play: true);
+    // where to begin: a share link's second, else where this phone stopped
+    final begin = at != null ? at > 1 : resume > 5 && deck.resumePlayback && !fromStart;
+    final to = Duration(milliseconds: (resume * 1000).round());
+    // The file as it is begins there by mpv's own `start`. A seek sent when the length came was lost on a series'
+    // MKV (a share link's episode began at 0), and a length that came before `open` returned was never heard of.
+    final direct = hls == null;
+    await player.open(Media(url, start: begin && direct ? to : null), play: true);
     if (_fadeIn) _fadeUp();
     _nowPlaying();
     unawaited(_fileSubAfterOpen());
     if (deck.video(id)?['music'] == true) spectrum.load(deck.bandsUrl('$id:$episode'), onMissing: _loadEpisodes);
-    if (at != null ? at > 1 : resume > 5 && deck.resumePlayback && !fromStart) {
-      // seek once the file is open
-      late StreamSubscription<Duration> sub;
-      sub = player.stream.duration.listen((d) {
-        if (d > Duration.zero) {
-          player.seek(Duration(milliseconds: (resume * 1000).round()));
-          sub.cancel();
-        }
-      });
+    if (begin && !direct) {
+      // HLS: seek once the playlist is open
+      if (player.state.duration > Duration.zero) {
+        unawaited(player.seek(to));
+      } else {
+        late StreamSubscription<Duration> sub;
+        sub = player.stream.duration.listen((d) {
+          if (d > Duration.zero) {
+            player.seek(to);
+            sub.cancel();
+          }
+        });
+      }
     }
     setState(() => phase = 'playing');
     _save?.cancel();
@@ -668,7 +683,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final p = player.state.position.inMilliseconds / 1000;
     final d = player.state.duration.inMilliseconds / 1000;
     if (d > 0) deck.cmd('position', {'id': id, if (episode >= 0) 'episode': episode, 'position': p, 'duration': d});
-    if (phase != 'idle') deck.cmd('stop', {'id': id}); // the PC closes the stream (and pauses the video again if it was)
+    final mine = _last == null || identical(_last, this); // another page plays now: its `play` took this stream's place
+    if (mine) _last = null;
+    if (phase != 'idle' && mine) deck.cmd('stop', {'id': id}); // the PC closes the stream (and pauses the video again if it was)
     Playback.it?.detach(player);
     _tailDrop();
     _inTimer?.cancel();
