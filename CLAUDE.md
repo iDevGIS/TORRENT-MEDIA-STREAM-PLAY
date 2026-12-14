@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.33.24)
+## The app (`app/`, v1.33.25)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.33.24   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.33.25   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -711,6 +711,15 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   refuses the same link twice in 10 s. Check on a phone: `adb shell pm get-app-links com.idevgis.tmspdeck`
   (`verified`; only an APK signed with the release key) and `am start -a android.intent.action.VIEW -d <link>`.
   iOS: not tried on a device; Apple's servers cache the association file for a day or more.
+  **Chat programs' own browsers** (LINE, Facebook, Instagram: เฮีย tapped a link in LINE on an iPhone and got the page)
+  keep https links to themselves, so neither App Links nor Universal Links ever run. Two answers, both in every
+  maker (`share.js OUT` / `appLink` / `inApp`, `share.dart kShareOut` / `fromAppLink`, `links.SHARE_OUT`): the link
+  carries `?openExternalBrowser=1` before the # (LINE's own switch: it hands the link to the system; the page drops
+  it from the address bar), and in such a browser (`inApp(navigator.userAgent)`) a link to a video shows the
+  `.appbar` (outside `#app`, so no redraw touches it) with **Open in TMSP Deck** = `tmsp://open/<host key>/<video>/
+  <track>/<seconds>` (a path, no #: some web views drop it). The app takes the scheme (Android: a filter for host
+  `open` only; iOS `CFBundleURLTypes`, which also gets a scanned `tmsp://pair`: `fromAppLink` answers null and
+  `_openLink` drops it) and turns it back into the https link.
   **On the PC**: Copy share link in a video's menu (`LessonMenu`, the whole video) and the player's menu (what
   plays, at its second: `lib.streamer.file_index` when the video has several files), `Main.copyShare` ->
   `DeckBridge.copyShareLink` -> `links.share_url` (= `share.js targetHash`); hidden while Link is off.

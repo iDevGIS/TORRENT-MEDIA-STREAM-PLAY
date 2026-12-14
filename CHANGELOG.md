@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.33.25] - 2026-12-15
+
+### Fixed
+- **A share link sent in LINE opens in TMSP Deck.** LINE opens links in its own browser, so the phone never offered
+  the app and the link landed on the Link page. Links made now (on the PC, in TMSP Deck and on the Link page) carry
+  `?openExternalBrowser=1` before the `#`: LINE hands such a link to the phone itself, which opens it in the app.
+  Older links still work as before.
+
+### Added
+- **Open in TMSP Deck on the Link page.** A share link opened in a chat program's own browser (LINE, Facebook,
+  Instagram and the like) shows a bar on top with that button; it opens the same video, track and second in the
+  app. Not shown in Safari or Chrome, where the phone opens the app by itself.
+
 ## [1.33.24] - 2026-12-14
 
 ### Fixed

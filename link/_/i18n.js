@@ -127,6 +127,8 @@ export const WORDS = {
     "The video in this link isn't in this library.": 'วิดีโอในลิงก์นี้ไม่อยู่ในคลังนี้',
     'Link copied. Whoever opens it starts where you are.': 'คัดลอกลิงก์แล้ว คนที่เปิดจะเริ่มตรงที่คุณดูอยู่',
     "The link couldn't be copied.": 'คัดลอกลิงก์ไม่ได้',
+    'Have TMSP Deck on this phone?': 'มี TMSP Deck ในเครื่องนี้ไหม',
+    'Open in TMSP Deck': 'เปิดใน TMSP Deck',
     'Subtitles': 'ซับไตเติล',
     'Full screen': 'เต็มจอ',
     'Stereo': 'สเตอริโอ',

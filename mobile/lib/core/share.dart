@@ -41,9 +41,23 @@ ShareTarget? parseShare(Uri u) {
   return ShareTarget(u.pathSegments[0], m[1]!, track: m[2] == null ? -1 : int.parse(m[2]!), t: m[3] == null ? -1 : int.parse(m[3]!));
 }
 
+/// Goes between the address and the # (the page's share.js OUT, the PC's links.SHARE_OUT). LINE reads it and hands
+/// the link to the phone itself, which opens it here; LINE's own browser never would. Nothing else heeds it.
+const kShareOut = '?openExternalBrowser=1';
+
 /// The link to a video at the PC's Link [address] (a second needs a track before it: 0 for a single file).
 String shareUrl(String address, String id, {int track = -1, num t = -1}) {
   final secs = t > 0 ? t.floor() : -1;
-  if (secs >= 0) return '$address#/$id/${track >= 0 ? track : 0}/$secs';
-  return track >= 0 ? '$address#/$id/$track' : '$address#/$id';
+  if (secs >= 0) return '$address$kShareOut#/$id/${track >= 0 ? track : 0}/$secs';
+  return track >= 0 ? '$address$kShareOut#/$id/$track' : '$address$kShareOut#/$id';
+}
+
+/// The page's Open in TMSP Deck link (share.js appLink: `tmsp://open/<host key>/<video>/<track>/<seconds>`) as the
+/// share link it stands for, or null when [u] is not one.
+Uri? fromAppLink(Uri u) {
+  if (u.scheme != 'tmsp' || u.host != 'open') return null;
+  final p = u.pathSegments.where((s) => s.isNotEmpty).toList();
+  if (p.length < 2 || p.length > 4 || !_key.hasMatch(p[0])) return null;
+  final link = Uri.parse('https://link.idevgis.com/${p[0]}#/${p.sublist(1).join('/')}');
+  return parseShare(link) == null ? null : link;
 }

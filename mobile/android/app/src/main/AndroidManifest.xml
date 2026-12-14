@@ -44,6 +44,14 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="https" android:host="link.idevgis.com"/>
             </intent-filter>
+            <!-- The Link page's Open in TMSP Deck button (tmsp://open/<host key>/<video>...), for a page opened in a chat
+                 program's own browser: those keep https links to themselves. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="tmsp" android:host="open"/>
+            </intent-filter>
             <!-- the app_links plugin reads the link; Flutter's own handler would take it for a route's name -->
             <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>
         </activity>

@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'core/share.dart';
 import 'deck/deck.dart';
 import 'deck/playback.dart';
 import 'ui/kit.dart';
@@ -36,6 +37,7 @@ Future<void> main() async {
 /// A video of a PC this phone is paired with opens here; anything else at that address (another PC's video, an
 /// invite, the page itself) is the Link page's, in a browser.
 Future<void> _openLink(Deck deck, Uri u) async {
+  u = fromAppLink(u) ?? u; // the Link page's Open in TMSP Deck button
   for (var i = 0; i < 100 && deck.status == DeckStatus.starting; i++) {
     await Future<void>.delayed(const Duration(milliseconds: 100)); // the saved PCs are still being read
   }

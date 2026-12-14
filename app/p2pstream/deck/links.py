@@ -100,13 +100,18 @@ def link_url(host: str, rid: str) -> str:
     return f"https://{host}/{rid}"
 
 
+# Between the address and the # of a share link (link/_/share.js OUT, the phone's kShareOut): LINE reads it and hands
+# the link to the phone itself, which opens it in TMSP Deck; LINE's own browser never would. Nothing else heeds it.
+SHARE_OUT = "?openExternalBrowser=1"
+
+
 def share_url(address: str, lid: str, track: int = -1, t: float = -1) -> str:
     """A link to one video, one track, one second, after the # of this PC's address: link/_/share.js targetHash and
     the phone's core/share.dart shareUrl make the same one (a second needs a track before it, 0 for a single file)."""
     secs = int(t) if t > 0 else -1
     if secs >= 0:
-        return f"{address}#/{lid}/{track if track >= 0 else 0}/{secs}"
-    return f"{address}#/{lid}/{track}" if track >= 0 else f"{address}#/{lid}"
+        return f"{address}{SHARE_OUT}#/{lid}/{track if track >= 0 else 0}/{secs}"
+    return f"{address}{SHARE_OUT}#/{lid}/{track}" if track >= 0 else f"{address}{SHARE_OUT}#/{lid}"
 
 
 def _text(v, cap: int) -> str:

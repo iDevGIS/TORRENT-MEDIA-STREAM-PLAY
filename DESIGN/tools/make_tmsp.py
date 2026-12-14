@@ -162,6 +162,7 @@ canvas = {
             "• The same sealed tmsp/1 session as the phone app, through the relay; the picture comes straight from the PC (WebRTC, TURN when it must), as H.264 with Auto / 1080 / 720 / 480. No Original (a browser can't play every file)\n"
             "• One responsive page: a phone in portrait (390), an iPad (1024), a computer. The grey bar on top is the browser's own\n"
             "• The PC side is board 09 Link on the P2P Stream Play canvas\n"
+            "• A share link opened in a chat program's own browser (LINE, Facebook, Instagram; 1.33.25): those keep links to themselves, so the phone never offers the app. The page then shows a bar on top: Have TMSP Deck on this phone? · Open in TMSP Deck (a tmsp://open/… link only the app answers) · ×. Not in Safari or Chrome. Links made from 1.33.25 carry ?openExternalBrowser=1 before the #: LINE hands those to the phone itself\n"
             "• Playlists (10m–10q, 1.33.17): a member's lists are its own, kept on the PC under the member; removing the member deletes them. An item is one file. The playing list is a snapshot taken at Play\n"
             "• Crossfade on the page (1.33.18): music is read whole into memory, so the next song is read ahead and a second sound plays the old song's tail down over the seconds set (0 to 15, 5 at first; 1.33.20); it works with any PC. Not in Safari on iPhone / iPad (a page can't set the volume there): no control either"},
         "webPlay": {"x": -560, "y": WEB_Y + ROW_D, "w": 460, "size": "m", "fill": "green", "text":

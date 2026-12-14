@@ -7,11 +7,11 @@ const vid = '0123456789abcdef0123456789abcdef01234567';
 
 void main() {
   test('a link is made as the Link page makes it', () {
-    expect(shareUrl(pc, vid), '$pc#/$vid');
-    expect(shareUrl(pc, vid, track: 3), '$pc#/$vid/3');
-    expect(shareUrl(pc, vid, track: 3, t: 75.9), '$pc#/$vid/3/75');
-    expect(shareUrl(pc, vid, t: 12), '$pc#/$vid/0/12'); // a second needs a track before it
-    expect(shareUrl(pc, vid, track: 2, t: 0), '$pc#/$vid/2'); // the very start: no second
+    expect(shareUrl(pc, vid), '$pc$kShareOut#/$vid');
+    expect(shareUrl(pc, vid, track: 3), '$pc$kShareOut#/$vid/3');
+    expect(shareUrl(pc, vid, track: 3, t: 75.9), '$pc$kShareOut#/$vid/3/75');
+    expect(shareUrl(pc, vid, t: 12), '$pc$kShareOut#/$vid/0/12'); // a second needs a track before it
+    expect(shareUrl(pc, vid, track: 2, t: 0), '$pc$kShareOut#/$vid/2'); // the very start: no second
   });
 
   test('a link is read back, with or without an invite before it', () {
@@ -42,5 +42,20 @@ void main() {
     expect(shareKey(''), '');
     expect(shareKey('https://link.idevgis.com/'), '');
     expect(shareKey('https://link.idevgis.com/a/b'), '');
+  });
+
+  test("the page's Open in TMSP Deck link is the share link it stands for", () {
+    expect(parseShare(fromAppLink(Uri.parse('tmsp://open/$key/$vid'))!), const ShareTarget(key, vid));
+    expect(parseShare(fromAppLink(Uri.parse('tmsp://open/$key/$vid/3/75'))!), const ShareTarget(key, vid, track: 3, t: 75));
+    expect(fromAppLink(Uri.parse('tmsp://pair?v=1&c=123456')), isNull); // a pairing code is not a video
+    expect(fromAppLink(Uri.parse('tmsp://open/short/$vid')), isNull);
+    expect(fromAppLink(Uri.parse('tmsp://open/$key')), isNull);
+    expect(fromAppLink(Uri.parse('tmsp://open/$key/$vid/1/2/3')), isNull);
+    expect(fromAppLink(Uri.parse('$pc#/$vid')), isNull); // an https link goes the usual way
+  });
+
+  test('a link with the part for LINE is read as before', () {
+    expect(parseShare(Uri.parse('$pc$kShareOut#/$vid/3/75')), const ShareTarget(key, vid, track: 3, t: 75));
+    expect(shareKey('$pc$kShareOut'), key);
   });
 }

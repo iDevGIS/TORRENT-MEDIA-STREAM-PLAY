@@ -10,7 +10,7 @@ import { playOrder, startPlace, stepPlayable } from './core/queue.js';
 import { cleanKey } from './core/tmsp.js';
 import { t, setLang } from './i18n.js';
 import { canFade, Player } from './player.js';
-import { parseInvite, parseTarget, targetHash } from './share.js';
+import { appLink, inApp, OUT, parseInvite, parseTarget, targetHash } from './share.js';
 import { Spectrum } from './spectrum.js';
 import { BUILD, VERSION } from './version.js';
 
@@ -280,6 +280,18 @@ async function refresh() {
 }
 
 // ---- share links: #/<video>/<track>/<seconds> ----
+// "?openExternalBrowser=1" was for LINE (share.js OUT): out of the address bar once the page is open
+if (/^\?openExternalBrowser=1$/.test(location.search)) history.replaceState(history.state, '', location.pathname + location.hash);
+
+// A chat program's own browser keeps a link to itself, so the phone never offers the app: say so, with a link only
+// the app answers. Outside #app: the screens are redrawn under it. Gone at a tap on its x.
+if (ui.goto && /^[A-Za-z0-9_-]{22}$/.test(rid) && inApp(navigator.userAgent)) {
+  const bar = h('div.appbar', { role: 'region', 'aria-label': 'TMSP Deck' },
+    h('span.grow', t('Have TMSP Deck on this phone?')),
+    h('a.tap', { href: appLink(rid, ui.goto) }, t('Open in TMSP Deck')),
+    h('button.x.tap', { type: 'button', 'aria-label': t('Close'), onclick: () => bar.remove() }, ico('close', 14, { stroke: 2.3 })));
+  document.body.append(bar);
+}
 /** Opens what the address asked for, once: the library has to be here first (and the way in, for a new member). */
 function follow() {
   const g = ui.goto;
@@ -305,13 +317,13 @@ function shareUrl(at) {
   const o = ui.open;
   if (!o) return location.origin + '/' + rid;
   const many = o.row.episodes >= 2;
-  return location.origin + '/' + rid + targetHash({ id: o.row.id, track: many ? player.episode : -1, t: at && player.phase === 'ready' ? media.currentTime || 0 : -1 });
+  return location.origin + '/' + rid + OUT + targetHash({ id: o.row.id, track: many ? player.episode : -1, t: at && player.phase === 'ready' ? media.currentTime || 0 : -1 });
 }
 
 /** The address bar says what is open (the video and its track), so the address itself can be passed on. */
 function address() {
   if (deck.status !== 'online' || ui.goto) return;
-  const want = ui.view === 'player' && ui.open ? shareUrl(false).slice((location.origin + '/' + rid).length) : '';
+  const want = ui.view === 'player' && ui.open ? shareUrl(false).slice((location.origin + '/' + rid + OUT).length) : '';
   if (want === location.hash) return;
   if (!want && !parseTarget(location.hash)) return;            // an invite still being used stays
   history.replaceState(history.state, '', location.pathname + location.search + want);

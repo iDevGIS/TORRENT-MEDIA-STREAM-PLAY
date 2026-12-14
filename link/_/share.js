@@ -22,6 +22,24 @@ export function targetHash({ id, track = -1, t = -1 }) {
   return track >= 0 ? `#/${id}/${track}` : `#/${id}`;
 }
 
+/** Goes between the address and the #. LINE reads it and hands the link to the phone itself, which opens it in
+ * TMSP Deck when the app is there: LINE's own browser never would. Every other program takes no heed of it. */
+export const OUT = '?openExternalBrowser=1';
+
+/** The same video as a link only the app answers: tmsp://open/<host key>/<video>/<track>/<seconds>. For the page's
+ * Open in TMSP Deck button, in a chat program's own browser (those keep https links to themselves). */
+export function appLink(key, { id, track = -1, t = -1 }) {
+  return 'tmsp://open/' + key + targetHash({ id, track, t }).slice(1);
+}
+
+/** True in a chat program's own browser (LINE, Facebook, Instagram, an iPhone or Android web view). */
+export function inApp(ua) {
+  const s = String(ua || '');
+  if (/\bLine\/|FBAN|FBAV|FB_IAB|FBIOS|Instagram|MicroMessenger|KAKAOTALK|TikTok|musical_ly|Snapchat|Twitter/i.test(s)) return true;
+  if (/Android/.test(s)) return /; wv\)/.test(s);
+  return /iPhone|iPad|iPod/.test(s) && !/Safari\//.test(s);
+}
+
 /** The invite in a # (22 characters), or ''. */
 export function parseInvite(hash) {
   return (/^#i=([A-Za-z0-9_-]{22})(?=\/|$)/.exec(String(hash || '')) || [])[1] || '';

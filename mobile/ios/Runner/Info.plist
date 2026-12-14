@@ -9,6 +9,18 @@
 	<!-- the app_links plugin reads a share link; Flutter's own handler would take it for a route's name -->
 	<key>FlutterDeepLinkingEnabled</key>
 	<false/>
+	<!-- the Link page's Open in TMSP Deck button: tmsp://open/<host key>/<video>... (lib/core/share.dart fromAppLink) -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.idevgis.tmspdeck</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>tmsp</string>
+			</array>
+		</dict>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
