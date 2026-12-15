@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls.Basic
+import QtQuick.Effects
 
 // The live room over the host's video, like a live stream app: the room's chat rises at the bottom left and fades,
 // hearts the phones send float up the right side, and the host can say something from here (PlayerPage's stageUi;
@@ -9,6 +10,7 @@ Item {
     id: ov
     property bool canType: true
     property real bottomGap: 0                // the fullscreen controls float over the video: stay above them
+    property real subTop: 0                   // how far above the foot the subtitles reach (0 = none): the chat rises over them
     readonly property bool typing: say.activeFocus
     // how far subtitles move up to stay clear of the line the host types in (% of the height; they stand about
     // 3 % above the foot by themselves): the line sat on them, at the same place
@@ -50,7 +52,11 @@ Item {
 
     Column {
         id: chatCol
-        anchors { left: parent.left; bottom: field.visible ? field.top : parent.bottom; leftMargin: 22; bottomMargin: field.visible ? 10 : 22 + ov.bottomGap }
+        // over the host's line, and over the subtitles: a long message lay across them (they are in the middle,
+        // a message is up to 42 % wide)
+        anchors { left: parent.left; bottom: parent.bottom; leftMargin: 22
+                  bottomMargin: Math.max(22 + ov.bottomGap + (field.visible ? field.height + 10 : 0), ov.subTop + 8) }
+        Behavior on anchors.bottomMargin { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
         width: Math.min(440, ov.width * 0.42)
         spacing: 6
         move: Transition { NumberAnimation { properties: "y"; duration: 220; easing.type: Easing.OutCubic } }
@@ -109,48 +115,103 @@ Item {
     function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") }
 
     // -- the host's own line ----------------------------------------------------------------------------------------
-    Rectangle {
+    // a line that asks to be typed in (the owner: the plain grey pill was dull): a rim of light that flows from
+    // indigo through pink to cyan, a glow under it that comes up with the mouse or the keyboard, dark glass inside
+    property real flow: 0.5
+    SequentialAnimation on flow {
+        running: field.visible; loops: Animation.Infinite
+        NumberAnimation { to: 0.85; duration: 2600; easing.type: Easing.InOutSine }
+        NumberAnimation { to: 0.15; duration: 2600; easing.type: Easing.InOutSine }
+    }
+    property Gradient neon: Gradient {
+        orientation: Gradient.Horizontal
+        GradientStop { position: 0; color: "#8B93FF" }
+        GradientStop { position: ov.flow; color: "#FF5ECF" }
+        GradientStop { position: 1; color: "#4DD6FF" }
+    }
+    property Gradient warm: Gradient {
+        orientation: Gradient.Horizontal
+        GradientStop { position: 0; color: "#FF4D6D" }
+        GradientStop { position: 1; color: "#FF9F43" }
+    }
+    Item {
         id: field
         visible: ov.canType && !!room.chatOn
+        readonly property bool lit: say.activeFocus || fieldHover.hovered
+        readonly property bool open: say.activeFocus || say.text !== ""
         anchors { left: parent.left; bottom: parent.bottom; leftMargin: 22; bottomMargin: 22 + ov.bottomGap }
-        width: Math.min(400, ov.width * 0.4)
-        height: 44
-        radius: 22
-        color: say.activeFocus ? Qt.rgba(0, 0, 0, 0.62) : Qt.rgba(0, 0, 0, 0.4)
-        border.width: 1; border.color: say.activeFocus ? Qt.rgba(1, 1, 1, 0.45) : Qt.rgba(1, 1, 1, 0.18)
+        width: Math.min(open ? 520 : 420, ov.width * (open ? 0.5 : 0.42))
+        height: 50
+        Behavior on width { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
+        HoverHandler { id: fieldHover }
+        Rectangle { id: aura; anchors.fill: parent; radius: height / 2; gradient: ov.neon; visible: false; layer.enabled: true }
+        MultiEffect {
+            anchors.fill: aura
+            source: aura
+            blurEnabled: true; blur: 1.0; blurMax: 30
+            opacity: say.activeFocus ? 0.85 : field.lit ? 0.55 : 0.22
+            Behavior on opacity { NumberAnimation { duration: 220 } }
+        }
+        Rectangle {
+            anchors.fill: parent; radius: height / 2; gradient: ov.neon
+            opacity: field.lit ? 1 : 0.6
+            Behavior on opacity { NumberAnimation { duration: 220 } }
+        }
+        Rectangle {
+            anchors.fill: parent; anchors.margins: say.activeFocus ? 2 : 1.5
+            radius: height / 2
+            color: say.activeFocus ? Qt.rgba(0.04, 0.04, 0.09, 0.95) : Qt.rgba(0.04, 0.04, 0.09, 0.84)
+            Behavior on color { ColorAnimation { duration: 220 } }
+        }
+        Icon {
+            id: sayIco
+            anchors { left: parent.left; leftMargin: 18; verticalCenter: parent.verticalCenter }
+            name: "chat"; size: 17; stroke: 2
+            color: field.lit ? "#C9CDFF" : Qt.rgba(1, 1, 1, 0.6)
+        }
         TextField {
             id: say
             objectName: "liveOverlaySay"
-            anchors { left: parent.left; right: emojiBtn.left; verticalCenter: parent.verticalCenter; leftMargin: 16 }
+            anchors { left: sayIco.right; right: emojiBtn.left; verticalCenter: parent.verticalCenter; leftMargin: 4 }
             placeholderText: qsTr("Say something to the room")
-            placeholderTextColor: Qt.rgba(1, 1, 1, 0.6)
+            placeholderTextColor: field.lit ? Qt.rgba(1, 1, 1, 0.78) : Qt.rgba(1, 1, 1, 0.62)
             maximumLength: 300
-            font.family: Theme.font; font.pixelSize: 14
+            font.family: Theme.font; font.pixelSize: 15
             color: "white"
+            selectionColor: "#8B93FF"; selectedTextColor: "white"
             background: null
             onAccepted: ov.send()
             Keys.onEscapePressed: focus = false
         }
         AbstractButton {
             id: emojiBtn
-            anchors { right: sendBtn.left; rightMargin: 2; verticalCenter: parent.verticalCenter }
-            width: 34; height: 34
+            anchors { right: sendBtn.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
+            width: 36; height: 36
             Accessible.name: qsTr("Emoji")
             onClicked: ov.emojiOpen = !ov.emojiOpen
             HoverHandler { cursorShape: Qt.PointingHandCursor }
-            background: Rectangle { radius: 17; color: ov.emojiOpen || emojiBtn.hovered ? Qt.rgba(1, 1, 1, 0.16) : "transparent" }
-            contentItem: Text { text: "😊"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font.family: "Segoe UI Emoji"; font.pixelSize: 18 }
+            scale: emojiBtn.pressed ? 0.88 : emojiBtn.hovered ? 1.12 : 1
+            Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutBack } }
+            background: Rectangle { radius: 18; color: ov.emojiOpen || emojiBtn.hovered ? Qt.rgba(1, 1, 1, 0.16) : "transparent" }
+            contentItem: Text { text: "😊"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font.family: "Segoe UI Emoji"; font.pixelSize: 19 }
         }
         AbstractButton {
             id: sendBtn
-            anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
-            width: 34; height: 34
+            anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
+            width: 38; height: 38
             enabled: say.text.trim() !== ""
             Accessible.name: qsTr("Send")
             onClicked: ov.send()
             HoverHandler { cursorShape: Qt.PointingHandCursor }
-            background: Rectangle { radius: 17; color: sendBtn.enabled ? Theme.accent : Qt.rgba(1, 1, 1, 0.12) }
-            contentItem: Item { Icon { anchors.centerIn: parent; name: "send"; size: 15; stroke: 2.2; color: "white" } }
+            scale: sendBtn.pressed ? 0.9 : sendBtn.enabled && sendBtn.hovered ? 1.1 : 1
+            Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutBack } }
+            background: Item {
+                Rectangle { anchors.fill: parent; radius: 19; color: Qt.rgba(1, 1, 1, 0.12); visible: !sendBtn.enabled }
+                Rectangle { anchors.fill: parent; radius: 19; gradient: ov.neon; opacity: sendBtn.enabled ? 1 : 0
+                            Behavior on opacity { NumberAnimation { duration: 180 } } }
+            }
+            contentItem: Item { Icon { anchors.centerIn: parent; anchors.horizontalCenterOffset: -1; name: "send"; size: 16; stroke: 2.2
+                                       color: sendBtn.enabled ? "white" : Qt.rgba(1, 1, 1, 0.55) } }
         }
     }
     property bool emojiOpen: false
@@ -163,17 +224,37 @@ Item {
     AbstractButton {
         id: heartBtn
         visible: ov.canType && !!room.heartsOn
-        anchors { left: field.right; leftMargin: 8; verticalCenter: field.verticalCenter }
-        width: 44; height: 44
+        anchors { left: field.right; leftMargin: 10; verticalCenter: field.verticalCenter }
+        width: 50; height: 50
         Accessible.name: qsTr("Send a heart")
         onClicked: { deck.liveHeart(); pop.restart() }
         HoverHandler { cursorShape: Qt.PointingHandCursor }
-        background: Rectangle { radius: 22; color: heartBtn.hovered ? Qt.rgba(0, 0, 0, 0.62) : Qt.rgba(0, 0, 0, 0.4); border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.18) }
+        scale: heartBtn.pressed ? 0.9 : heartBtn.hovered ? 1.08 : 1
+        Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutBack } }
+        background: Item {
+            Rectangle { id: heartAura; anchors.fill: parent; radius: 25; gradient: ov.warm; visible: false; layer.enabled: true }
+            MultiEffect {
+                anchors.fill: heartAura; source: heartAura
+                blurEnabled: true; blur: 1.0; blurMax: 28
+                opacity: heartBtn.hovered ? 0.8 : 0.25
+                Behavior on opacity { NumberAnimation { duration: 220 } }
+            }
+            Rectangle { anchors.fill: parent; radius: 25; gradient: ov.warm; opacity: heartBtn.hovered ? 1 : 0.6 }
+            Rectangle { anchors.fill: parent; anchors.margins: 1.5; radius: height / 2; color: Qt.rgba(0.07, 0.03, 0.06, 0.86) }
+        }
         contentItem: Item {
-            Icon { id: heartIco; anchors.centerIn: parent; name: "heart"; filled: true; size: 20; stroke: 0; color: "#FF4D6D" }
+            Icon {
+                id: heartIco; anchors.centerIn: parent; name: "heart"; filled: true; size: 22; stroke: 0; color: "#FF4D6D"
+                SequentialAnimation on scale {      // a heartbeat
+                    running: heartBtn.visible && !pop.running; loops: Animation.Infinite
+                    NumberAnimation { to: 1.14; duration: 160; easing.type: Easing.OutQuad }
+                    NumberAnimation { to: 1; duration: 240; easing.type: Easing.InQuad }
+                    PauseAnimation { duration: 900 }
+                }
+            }
             SequentialAnimation {
                 id: pop
-                NumberAnimation { target: heartIco; property: "scale"; to: 1.35; duration: 90 }
+                NumberAnimation { target: heartIco; property: "scale"; to: 1.45; duration: 90 }
                 NumberAnimation { target: heartIco; property: "scale"; to: 1; duration: 180; easing.type: Easing.OutBack }
             }
         }

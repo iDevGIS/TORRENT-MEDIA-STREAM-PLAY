@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.34.5] - 2026-12-15
+
+### Changed
+- **The line you type in during a live room looks alive.** A rim of light that flows from indigo through pink to
+  cyan, a glow that comes up as you point at it or type, a send button in the same colours once there is
+  something to send, and a heart that beats. The line grows wider while you write.
+
+### Fixed
+- **A long chat message no longer lies across the subtitles in a live room.** On the PC the chat over the picture
+  now rises above the subtitles while a subtitle is on.
+
 ## [1.34.4] - 2026-12-15
 
 ### Changed

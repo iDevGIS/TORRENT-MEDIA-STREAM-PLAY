@@ -72,6 +72,11 @@ Item {
     property bool videoPanel: false     // the Video info panel (V)
     // Live (TMSP Deck): the host watches here as usual and the room follows this player, like a live stream
     readonly property bool liveHere: !!deck.live.on && deck.live.id === backend.lessonId
+    // how far above the foot of the stage the subtitles reach, in px (0 = no subtitle is on): they stand about 4 %
+    // above the foot, plus the style's lift and subRaise, and are taken as two lines of mpv's 38/720 size
+    readonly property real subTop: (video.tracks || []).some((t) => t.type === "sub" && t.selected) && video.height > 0
+        ? video.height * ((4 + (video.subStyle.lift || 0) + video.subRaise) / 100
+                          + 2 * 38 * 1.3 / 720 * (video.subStyle.size || 1)) : 0
     property bool liveOpen: false       // the Live panel (LivePanel.qml) in the drawer slot
     property bool leaveAfterEnd: false  // Back while live asked to end it: leave once it has ended
     onLiveOpenChanged: if (liveOpen) { drawer = false; tracksOpen = false; effectsOpen = false; queueOpen = false }
@@ -743,6 +748,7 @@ Item {
                 visible: player.liveHere && !player.bare
                 canType: !video.nativeActive          // HDR mode's overlay window takes no keyboard: the Live panel's
                 bottomGap: player.full && player.controlsShown ? controls.height + 24 : 0
+                subTop: player.subTop
             }
 
             // Picture in picture: drag the video to move the window, the corners resize it; on hover, play/pause,
