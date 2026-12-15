@@ -2119,42 +2119,42 @@
 <context>
     <name>MusicVisualizer</name>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="23" />
+        <location filename="../qml/MusicVisualizer.qml" line="24" />
         <source>Spectrum</source>
         <translation>頻譜</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="24" />
+        <location filename="../qml/MusicVisualizer.qml" line="25" />
         <source>Waveform</source>
         <translation>波形</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="25" />
+        <location filename="../qml/MusicVisualizer.qml" line="26" />
         <source>Sine wave</source>
         <translation>正弦波</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="26" />
+        <location filename="../qml/MusicVisualizer.qml" line="27" />
         <source>Ring</source>
         <translation>光環</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="27" />
+        <location filename="../qml/MusicVisualizer.qml" line="28" />
         <source>Terrain</source>
         <translation>地形</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="355" />
+        <location filename="../qml/MusicVisualizer.qml" line="356" />
         <source>Bass</source>
         <translation>低音</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="355" />
+        <location filename="../qml/MusicVisualizer.qml" line="356" />
         <source>Mid</source>
         <translation>中音</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="355" />
+        <location filename="../qml/MusicVisualizer.qml" line="356" />
         <source>Treble</source>
         <translation>高音</translation>
     </message>

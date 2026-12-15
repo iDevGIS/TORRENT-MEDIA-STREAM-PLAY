@@ -2119,42 +2119,42 @@
 <context>
     <name>MusicVisualizer</name>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="23" />
+        <location filename="../qml/MusicVisualizer.qml" line="24" />
         <source>Spectrum</source>
         <translation>Spectrum</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="24" />
+        <location filename="../qml/MusicVisualizer.qml" line="25" />
         <source>Waveform</source>
         <translation>Waveform</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="25" />
+        <location filename="../qml/MusicVisualizer.qml" line="26" />
         <source>Sine wave</source>
         <translation>Sine wave</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="26" />
+        <location filename="../qml/MusicVisualizer.qml" line="27" />
         <source>Ring</source>
         <translation>Ring</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="27" />
+        <location filename="../qml/MusicVisualizer.qml" line="28" />
         <source>Terrain</source>
         <translation>Terrain</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="355" />
+        <location filename="../qml/MusicVisualizer.qml" line="356" />
         <source>Bass</source>
         <translation>Bass</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="355" />
+        <location filename="../qml/MusicVisualizer.qml" line="356" />
         <source>Mid</source>
         <translation>Mid</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="355" />
+        <location filename="../qml/MusicVisualizer.qml" line="356" />
         <source>Treble</source>
         <translation>Treble</translation>
     </message>

@@ -2119,42 +2119,42 @@
 <context>
     <name>MusicVisualizer</name>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="23" />
+        <location filename="../qml/MusicVisualizer.qml" line="24" />
         <source>Spectrum</source>
         <translation>Phổ tần</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="24" />
+        <location filename="../qml/MusicVisualizer.qml" line="25" />
         <source>Waveform</source>
         <translation>Dạng sóng</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="25" />
+        <location filename="../qml/MusicVisualizer.qml" line="26" />
         <source>Sine wave</source>
         <translation>Sóng sin</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="26" />
+        <location filename="../qml/MusicVisualizer.qml" line="27" />
         <source>Ring</source>
         <translation>Vòng</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="27" />
+        <location filename="../qml/MusicVisualizer.qml" line="28" />
         <source>Terrain</source>
         <translation>Địa hình</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="355" />
+        <location filename="../qml/MusicVisualizer.qml" line="356" />
         <source>Bass</source>
         <translation>Âm trầm</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="355" />
+        <location filename="../qml/MusicVisualizer.qml" line="356" />
         <source>Mid</source>
         <translation>Âm trung</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="355" />
+        <location filename="../qml/MusicVisualizer.qml" line="356" />
         <source>Treble</source>
         <translation>Âm cao</translation>
     </message>

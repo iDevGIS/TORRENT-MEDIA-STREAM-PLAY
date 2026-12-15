@@ -44,6 +44,9 @@ MAX_FPS = 30
 MUSIC_SIZE = (1280, 720)   # a song has no picture: the room draws one (its cover and the sound's bars, music_graph)
 MUSIC_FPS = 25
 MUSIC_KBPS = 900           # that picture hardly moves
+MUSIC_PAINT_KBPS = 1800    # the host's visualizer drawn for the room (songpic.py): thin lines that move all over
+PAINT = True               # False: the picture made by ffmpeg filters (music_graph), which is also what is left when
+#                            the drawing can't start
 # Keeping the room on the host's second: the phones show a picture ~LEAD after the PC sends it (network, jitter
 # buffer), so the room runs LEAD ahead of the player. Ahead by more than AHEAD_SLACK, it slows down a little
 # (SLEW: each picture comes that much later) until it is back: the player's clock runs ~0.7 % slower than the room's
@@ -209,6 +212,9 @@ class Feed:
                  t0: float | None = None, on_sub: Callable[[str], None] = lambda text: None, cover: str = ""):
         self.url = url
         self.cover = cover           # a song's cover file, for one that has no picture of its own
+        self._art = cover            # the same, kept for the drawn picture (songpic.py)
+        self._levels = None          # songpic.LiveBands: the song's levels, for the whole feed
+        self._paint = PAINT
         self.music = False           # no picture in the file: the room draws one (music_graph)
         self.on_packet = on_packet
         self.on_end = on_end
@@ -284,6 +290,10 @@ class Feed:
         """The host picked another sound track or subtitle (or restyled it): a new run from here. False: the same."""
         t = clean_tracks(tracks)
         with self._lock:
+            if self.music and not t["aid"] and self.tracks["aid"] in (0, 1):
+                t["aid"] = self.tracks["aid"]      # a song's one sound track, named or not: not a reason to start again
+            elif self.music and t["aid"] == 1 and not self.tracks["aid"]:
+                self.tracks["aid"] = 1
             same = {k: v for k, v in t.items() if k != "style"} == {k: v for k, v in self.tracks.items() if k != "style"}
             if same and (text_subs(t) or t["style"] == self.tracks["style"]):
                 self.tracks = t        # a text subtitle's style is each phone's own: no new run for it
@@ -310,6 +320,8 @@ class Feed:
                 self.error = str(e) or type(e).__name__
         finally:
             self.ended = True
+            if self._levels is not None:
+                self._levels.stop()
             if not self._stop:
                 self.on_end()
 
@@ -380,7 +392,24 @@ class Feed:
             o.update({k.replace("-", "_"): v for k, v in subtitles.mpv_options(tracks["style"]).items()})
         if not info["audio"]:
             o["audio"] = "no"
-        if self.music:
+        url, song = self.url, None
+        if self.music and self._paint:
+            # the host's visualizer, drawn here and sent with the song as one stream the encoder reads like a video
+            from . import songpic
+            try:
+                if self._levels is None:
+                    self._levels = songpic.LiveBands(self.url, tracks["aid"])
+                song = songpic.SongStream(self.url, at, self.duration, tracks["viz"], self._art, self._levels, tracks["aid"])
+                at, url = song.start, f"tcp://127.0.0.1:{song.port}"
+                for k in ("start", "hr_seek", "aid", "sub_visibility", "sub_files"):
+                    o.pop(k, None)
+                o.update(sid="no", vf=hls.video_filter(w, h, fps, False),
+                         ovcopts=encode_options(self.encoder, MUSIC_FPS, MUSIC_PAINT_KBPS))
+                text = False
+            except Exception as e:  # noqa: BLE001 - PySide or the file said no: the filters' picture instead
+                log.warning("live: the song's picture can't be drawn (%s): the plain one instead", e)
+                self._paint, song = False, None
+        if self.music and song is None:
             # the picture comes from the sound: lavfi-complex names its own tracks, so no vf, aid or subtitles
             for k in ("vf", "aid", "sub_visibility", "sub_files"):
                 o.pop(k, None)
@@ -418,7 +447,7 @@ class Feed:
             p.observe_property("sub-text", on_text)
         conn = box = None
         try:
-            p.play(self.url)
+            p.play(url)
             try:
                 conn, _ = srv.accept()
             except socket.timeout:
@@ -430,6 +459,8 @@ class Feed:
             return self._send(box, at)
         finally:
             srv.close()
+            if song is not None:
+                song.stop()
             if box is not None:
                 try:
                     box.close()

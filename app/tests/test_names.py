@@ -16,6 +16,8 @@ def test_release_names_become_titles():
         "Open.Movie.Show.S01E02.Pilot.1080p.WEB-DL.DDP5.1.H.264-GRP": "Open Movie Show · S01E02",
         "[Group] Agent 327 - 05 (1080p) [ABCD1234].mkv": "Agent 327 - 05",
         "Artist - Album (2020) [FLAC 24-96]": "Artist - Album (2020)",
+        # who made it, in front in curly brackets
+        "{Open Encodes}_Spring.(2019).1080p.BluRay.x265.mkv": "Spring (2019)",
     }
     for name, title in cases.items():
         assert pretty_title(name) == title, name

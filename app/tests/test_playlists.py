@@ -331,15 +331,17 @@ def test_a_songs_tail_fades_out_and_the_next_one_comes_up(tmp_path):
         w.writeframes(b"".join(struct.pack("<hh", v, v) for v in
                                (int(12000 * math.sin(2 * math.pi * 440 * i / 48000)) for i in range(480000))))
     tail = crossfade.Tail()
+    said = []                                    # mpv's own words, shown if the tail never ends (it did not, now and then)
     assert tail.prepare(src, 6.0, 4.0, 100.0, False, "", "", ao="pcm", ao_pcm_file=out.replace("\\", "/"),
-                        audio_format="s16", audio_samplerate=48000, audio_channels="stereo") and tail.ready
+                        audio_format="s16", audio_samplerate=48000, audio_channels="stereo", loglevel="v",
+                        log_handler=lambda lvl, part, text: said.append(f"{part}: {text.strip()}")) and tail.ready
     time.sleep(0.5)
     assert not tail.started and tail.go() and tail.started
     for _ in range(100):                     # it stops itself at the end of the file
         if not tail.ready:
             break
         time.sleep(0.1)
-    assert not tail.ready and crossfade._tails == []
+    assert not tail.ready and crossfade._tails == [], "\n".join(said[-40:])
     with wave.open(out, "rb") as w:
         n, rate = w.getnframes(), w.getframerate()
         data = struct.unpack("<%dh" % (n * 2), w.readframes(n))

@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.34.7] - 2026-12-15
+
+### Changed
+- **A song in a live room is drawn exactly as the host's visualizer draws it.** In 1.34.6 the room's picture was only
+  something like the look picked on the PC. Now it is the same drawing: the 32 bars with their falling caps, the
+  three strings over the neon floor, the ring of rays around the cover, the ridges going into the distance, the last
+  three seconds of loudness. It moves in step with the sound, to the picture.
+
+### Fixed
+- **A video whose name starts with the releaser's name in curly brackets shows its title**, not the raw file name
+  (`{Group}_Title.(2023).1080p…` is now "Title (2023)"), on the PC, the phone and the web page.
+
 ## [1.34.6] - 2026-12-15
 
 ### Changed

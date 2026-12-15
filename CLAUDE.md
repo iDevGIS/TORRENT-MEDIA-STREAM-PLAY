@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.34.6)
+## The app (`app/`, v1.34.7)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 170 passed
+python -m pytest -q              # must print 175 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.34.6   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.34.7   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -542,6 +542,19 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   is slow. `dilation` and `lagfun` want planar pictures (`format=gbrap`; with rgba the graph gave no picture and no
   error). ffmpeg's `gradients` source did not spread four colours evenly. They are like the host's looks, not the same.
   No `vf`, `aid` (the graph names `[aidN]`) or subtitles then.
+  **Since 1.34.7 that filter picture is only the fallback** (`live.PAINT`, `Feed._paint`): เฮีย saw at once that it was
+  not the host's visualizer. The room's picture is now the same drawing: `deck/vizpaint.py` is `MusicVisualizer.qml`
+  in Python (same levels, easing, five looks; QPainter on a QImage, 5 - 19 ms a picture; **change one, change both**)
+  and `deck/songpic.py SongStream` reads the song with PyAV, draws 25 pictures a second and writes them raw (bgra)
+  with the song's own sound packets as one NUT stream on a socket, which the feed's mpv encodes like any video (no
+  `start`: the stream begins at `SongStream.start`, a packet's edge, and the run's `at` is that). The levels come
+  from `LiveBands`: a second libmpv decodes the song untimed through `bands.graph(direct=True)` into a text file read
+  while it grows (~50 x real time; a run waits up to `CATCH_UP` for them, and draws `LEAD_IN` 3 s unseen first so
+  trails and the waveform are full). **mpv can't join the two itself**: pictures as `external-files` are seeked with
+  the song (a stream can't: "EOF reached" after one picture), are not picked without `vid=N`, and mpv does not wait
+  for them (the whole song encoded in 0.3 s with one picture); it also takes the stream's first timestamp as 0. PyAV
+  refuses a socket's `makefile()` to write to: a small class with `write()`. Text (the axis, the legend) only with
+  a `QGuiApplication` (tests have none). A song's `aid` 0 and 1 are the same track: no new run for it.
   The room's title is the track's "title · artist"; `public()` has `music`. **Go live at once**: `deck.goLive(lid)`
   (a video's menu, the player's `playerGoLive` chip) emits `liveWanted`; `Main.goLive` starts the room for everyone,
   named after the video, then `backend.play`; with a room already on air it opens the console instead. Dev:

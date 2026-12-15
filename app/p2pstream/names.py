@@ -34,7 +34,7 @@ def _bare(t: str) -> str:
 def pretty_title(name: str) -> str:
     raw = (name or "").strip()
     base = _EXT.sub("", raw)
-    base = re.sub(r"^\[[^\]]*\]\s*", "", base)          # "[Group] Title ..."
+    base = re.sub(r"^(?:\[[^\]]*\]|\{[^}]*\})[\s._-]*(?=\S)", "", base)     # "[Group] Title ...", "{Group}_Title..."
     base = re.sub(r"[@＠][\w.-]+$", "", base)            # "...@Tracker"
     # a release name has no spaces: dots/underscores between words ("7.1" stays one word)
     split = re.sub(r"(?<!\b\d)[._]|[._](?!\d\b)", " ", base)

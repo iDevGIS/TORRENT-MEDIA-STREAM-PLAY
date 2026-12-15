@@ -6,6 +6,7 @@ import QtQuick.Shapes
 // The levels are 16 bands from 40 Hz to 16 kHz (MpvVideo.bands, audio.bands_filter), 30 a second, in step with
 // what is heard. They are eased on every display frame (quick up, slow down: what makes it feel musical), with an
 // auto gain so quiet music still moves. Tuned like Desktop Deck's sound panel (same palette, same easing).
+// deck/vizpaint.py is this drawing again in Python, for the live room's picture of a song: change one, change both.
 //   spectrum  32 bars with resting, then falling peak caps
 //   waveform  the loudness of the last 3 seconds, mirrored: bass above the line, treble below
 //   sine      three strings (bass, mid, treble) and their twins over a neon floor

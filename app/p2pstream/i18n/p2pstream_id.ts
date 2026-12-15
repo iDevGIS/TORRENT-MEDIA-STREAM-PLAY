@@ -2119,42 +2119,42 @@
 <context>
     <name>MusicVisualizer</name>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="23" />
+        <location filename="../qml/MusicVisualizer.qml" line="24" />
         <source>Spectrum</source>
         <translation>Spektrum</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="24" />
+        <location filename="../qml/MusicVisualizer.qml" line="25" />
         <source>Waveform</source>
         <translation>Bentuk gelombang</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="25" />
+        <location filename="../qml/MusicVisualizer.qml" line="26" />
         <source>Sine wave</source>
         <translation>Gelombang sinus</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="26" />
+        <location filename="../qml/MusicVisualizer.qml" line="27" />
         <source>Ring</source>
         <translation>Cincin</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="27" />
+        <location filename="../qml/MusicVisualizer.qml" line="28" />
         <source>Terrain</source>
         <translation>Lanskap</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="355" />
+        <location filename="../qml/MusicVisualizer.qml" line="356" />
         <source>Bass</source>
         <translation>Bass</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="355" />
+        <location filename="../qml/MusicVisualizer.qml" line="356" />
         <source>Mid</source>
         <translation>Tengah</translation>
     </message>
     <message>
-        <location filename="../qml/MusicVisualizer.qml" line="355" />
+        <location filename="../qml/MusicVisualizer.qml" line="356" />
         <source>Treble</source>
         <translation>Treble</translation>
     </message>

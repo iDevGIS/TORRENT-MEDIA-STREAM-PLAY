@@ -20,8 +20,9 @@ _FRAME = re.compile(r"pts_time:(-?[\d.]+)")
 _LEVEL = re.compile(r"lavfi\.astats\.(\d+)\.RMS_level=(\S+)")
 
 
-def graph(out: str) -> str:
-    """mpv's af: mono, the 16 bands side by side, their RMS per ~46 ms printed to `out`, then mono out to ao=null."""
+def graph(out: str, direct: bool = False) -> str:
+    """mpv's af: mono, the 16 bands side by side, their RMS per ~46 ms printed to `out`, then mono out to ao=null.
+    `direct`: each reading is written at once (deck/songpic.py reads the file while it grows)."""
     n = len(BANDS)
     split = "".join(f"[s{i}]" for i in range(n))
     bands = ";".join(f"[s{i}]bandpass=f={f}:width_type=o:w=0.5,bandpass=f={f}:width_type=o:w=0.5[o{i}]"
@@ -30,7 +31,7 @@ def graph(out: str) -> str:
     path = out.replace("\\", "/").replace(":", "\\:")          # ffmpeg's escaping: C\:/Users/...
     return (f"lavfi=[aformat=channel_layouts=mono,asplit={n}{split};{bands};{outs}amerge=inputs={n},"
             f"asetnsamples=n=2048,astats=metadata=1:reset=1:measure_perchannel=RMS_level:measure_overall=none,"
-            f"ametadata=mode=print:file='{path}',pan=mono|c0=c0]")
+            f"ametadata=mode=print:file='{path}'{':direct=1' if direct else ''},pan=mono|c0=c0]")
 
 
 def level(db: float) -> int:

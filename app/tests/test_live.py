@@ -590,9 +590,11 @@ def _pictures(packets):
 
 
 @pytest.mark.parametrize("with_cover", [True, False])
-def test_a_song_goes_live_with_a_picture_made_for_it(tmp_path, with_cover):
+def test_a_song_goes_live_with_a_picture_made_for_it(tmp_path, with_cover, monkeypatch):
     # a song has no picture, and every phone and browser shows the room as a video: the feed draws one (the cover in
-    # the middle over itself blurred, the sound's bars under it) and paces on it as on a video's
+    # the middle over itself blurred, the sound's bars under it) and paces on it as on a video's. This is the picture
+    # made by filters: what is left when the host's own drawing can't start (songpic.py, the test after the next)
+    monkeypatch.setattr(live, "PAINT", False)
     song = make_song(tmp_path / "song.flac")
     cover = tmp_path / "cover.png"
     if with_cover:
@@ -632,7 +634,8 @@ def test_a_song_goes_live_with_a_picture_made_for_it(tmp_path, with_cover):
 
 
 @pytest.mark.parametrize("look", ["waveform", "sine", "ring", "terrain"])
-def test_a_songs_picture_has_the_look_of_the_hosts_visualizer(tmp_path, look):
+def test_a_songs_picture_has_the_look_of_the_hosts_visualizer(tmp_path, look, monkeypatch):
+    monkeypatch.setattr(live, "PAINT", False)
     # the host picked another visualizer: the room's picture is drawn that way (each look is its own filter graph,
     # and a graph mpv refuses gives no picture at all), and picking another one while on air is a new run
     song = make_song(tmp_path / "song.flac")
@@ -656,6 +659,47 @@ def test_a_songs_picture_has_the_look_of_the_hosts_visualizer(tmp_path, look):
         assert not feed.retrack({"viz": look})
         assert feed.retrack({"viz": "spectrum"})
         assert live.clean_tracks({"viz": "nonsense"})["viz"] == "spectrum"
+    finally:
+        feed.stop()
+        feed.join(10)
+
+
+@pytest.mark.parametrize("look", ["spectrum", "waveform", "sine", "ring", "terrain"])
+def test_a_song_goes_live_drawn_as_the_hosts_visualizer_draws_it(tmp_path, look):
+    # the room's picture of a song is the host's visualizer itself (vizpaint.py = MusicVisualizer.qml), drawn 25 times
+    # a second and sent with the song's own sound packets as one stream to the encoder (songpic.py)
+    song = make_song(tmp_path / "song.flac")
+    cover = tmp_path / "cover.png"
+    img = np.zeros((300, 300, 3), np.uint8)
+    img[:, :] = (230, 30, 30)
+    av.VideoFrame.from_ndarray(img, format="rgb24").to_image().save(cover)
+    got = {"video": [], "audio": []}
+    feed = live.Feed(str(song), lambda k, p: got[k].append((time.monotonic(), p)), cover=str(cover),
+                     tracks={"viz": look}).start()
+    try:
+        end = time.monotonic() + 15
+        while not got["video"] and time.monotonic() < end:
+            time.sleep(0.02)
+        assert got["video"], feed.error
+        t0 = got["video"][0][0]
+        time.sleep(2.0)
+        n = len([1 for when, _p in got["video"] if when - t0 <= 2.0])
+        assert 40 <= n <= 60, n                      # 25 pictures a second, at real time
+        assert got["audio"] and feed._paint and feed._levels is not None
+        assert feed.music and feed.size == live.MUSIC_SIZE and abs(feed.duration - 6) < 0.5
+        assert 1.5 <= feed.position <= 3.0
+        pic = _pictures(got["video"][:45])[-1].to_ndarray(format="rgb24").astype(int)
+        assert pic.shape[:2] == (720, 1280)
+        assert pic[8, 8].max() < 40                  # the stage: nearly black in the corner
+        assert pic.max() > 150                       # and the sound drawn on it
+        r, g, b = pic[378, 640]                      # the heart of the ring: the cover, only there
+        assert (r > 120 and g < 90 and b < 110) == (look == "ring"), (r, g, b)
+        assert feed._levels.get(1.0) and max(feed._levels.get(1.0)) > 0.2     # the song's levels are there
+        feed.seek(4.0)                               # the host jumped: a new run there
+        end = time.monotonic() + 10
+        while not 3.9 <= feed.position <= 5.5 and time.monotonic() < end:
+            time.sleep(0.05)
+        assert 3.9 <= feed.position <= 5.5, feed.position
     finally:
         feed.stop()
         feed.join(10)
