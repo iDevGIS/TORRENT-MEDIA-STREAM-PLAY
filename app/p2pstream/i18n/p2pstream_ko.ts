@@ -3236,913 +3236,913 @@
 <context>
     <name>PlayerPage</name>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="394" />
+        <location filename="../qml/PlayerPage.qml" line="401" />
         <source>Track %1</source>
         <translation>트랙 %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="572" />
-        <location filename="../qml/PlayerPage.qml" line="2092" />
+        <location filename="../qml/PlayerPage.qml" line="579" />
+        <location filename="../qml/PlayerPage.qml" line="2099" />
         <source>Download details</source>
         <translation>다운로드 정보</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="597" />
+        <location filename="../qml/PlayerPage.qml" line="604" />
         <source>Downloaded · Sharing</source>
         <translation>다운로드 완료 · 공유 중</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="597" />
+        <location filename="../qml/PlayerPage.qml" line="604" />
         <source>Downloaded %1%</source>
         <translation>%1% 다운로드됨</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="891" />
+        <location filename="../qml/PlayerPage.qml" line="898" />
         <source>%n peer(s)</source>
         <translation><numerusform>피어 %n개</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="873" />
+        <location filename="../qml/PlayerPage.qml" line="880" />
         <source>Getting the start of the video…</source>
         <translation>영상 앞부분을 받는 중…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="885" />
+        <location filename="../qml/PlayerPage.qml" line="892" />
         <source>Playback starts in a moment. The rest keeps downloading while you watch.</source>
         <translation>곧 재생됩니다. 나머지는 보는 동안 계속 다운로드됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="917" />
+        <location filename="../qml/PlayerPage.qml" line="924" />
         <source>Loading this part first…</source>
         <translation>이 부분을 먼저 받는 중…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="790" />
-        <location filename="../qml/PlayerPage.qml" line="1211" />
+        <location filename="../qml/PlayerPage.qml" line="797" />
+        <location filename="../qml/PlayerPage.qml" line="1218" />
         <source>Play</source>
         <translation>재생</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="790" />
-        <location filename="../qml/PlayerPage.qml" line="1211" />
+        <location filename="../qml/PlayerPage.qml" line="797" />
+        <location filename="../qml/PlayerPage.qml" line="1218" />
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1225" />
+        <location filename="../qml/PlayerPage.qml" line="1232" />
         <source>Back 10 seconds</source>
         <translation>10초 뒤로</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1226" />
+        <location filename="../qml/PlayerPage.qml" line="1233" />
         <source>Forward 10 seconds</source>
         <translation>10초 앞으로</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1246" />
+        <location filename="../qml/PlayerPage.qml" line="1253" />
         <source>Unmute</source>
         <translation>음소거 해제</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1246" />
+        <location filename="../qml/PlayerPage.qml" line="1253" />
         <source>Mute</source>
         <translation>음소거</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1261" />
+        <location filename="../qml/PlayerPage.qml" line="1268" />
         <source>Volume</source>
         <translation>볼륨</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1320" />
-        <location filename="../qml/PlayerPage.qml" line="2048" />
+        <location filename="../qml/PlayerPage.qml" line="1327" />
+        <location filename="../qml/PlayerPage.qml" line="2055" />
         <source>Playback speed</source>
         <translation>재생 속도</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1330" />
-        <location filename="../qml/PlayerPage.qml" line="2053" />
+        <location filename="../qml/PlayerPage.qml" line="1337" />
+        <location filename="../qml/PlayerPage.qml" line="2060" />
         <source>Picture quality</source>
         <translation>화질</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1340" />
-        <location filename="../qml/PlayerPage.qml" line="2058" />
+        <location filename="../qml/PlayerPage.qml" line="1347" />
+        <location filename="../qml/PlayerPage.qml" line="2065" />
         <source>Subtitles</source>
         <translation>자막</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1349" />
-        <location filename="../qml/PlayerPage.qml" line="2063" />
+        <location filename="../qml/PlayerPage.qml" line="1356" />
+        <location filename="../qml/PlayerPage.qml" line="2070" />
         <source>Audio</source>
         <translation>오디오</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1356" />
+        <location filename="../qml/PlayerPage.qml" line="1363" />
         <source>More</source>
         <translation>더 보기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1378" />
+        <location filename="../qml/PlayerPage.qml" line="1385" />
         <source>Exit fullscreen</source>
         <translation>전체 화면 종료</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1378" />
+        <location filename="../qml/PlayerPage.qml" line="1385" />
         <source>Fullscreen</source>
         <translation>전체 화면</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="781" />
-        <location filename="../qml/PlayerPage.qml" line="1465" />
+        <location filename="../qml/PlayerPage.qml" line="788" />
+        <location filename="../qml/PlayerPage.qml" line="1472" />
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1481" />
+        <location filename="../qml/PlayerPage.qml" line="1488" />
         <source>↓ Download speed</source>
         <translation>↓ 다운로드 속도</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1484" />
+        <location filename="../qml/PlayerPage.qml" line="1491" />
         <source>Shared in total</source>
         <translation>총 공유량</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1486" />
+        <location filename="../qml/PlayerPage.qml" line="1493" />
         <source>File pieces</source>
         <translation>파일 조각</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1503" />
-        <location filename="../qml/PlayerPage.qml" line="2308" />
+        <location filename="../qml/PlayerPage.qml" line="1510" />
+        <location filename="../qml/PlayerPage.qml" line="2315" />
         <source>Downloaded</source>
         <translation>받음</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1504" />
+        <location filename="../qml/PlayerPage.qml" line="1511" />
         <source>Rushing</source>
         <translation>우선 받는 중</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1505" />
+        <location filename="../qml/PlayerPage.qml" line="1512" />
         <source>Not yet</source>
         <translation>아직 없음</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="432" />
+        <location filename="../qml/PlayerPage.qml" line="439" />
         <source>My videos</source>
         <translation>내 동영상</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="213" />
+        <location filename="../qml/PlayerPage.qml" line="220" />
         <source>Track %1 of %2</source>
         <translation>트랙 %1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="214" />
+        <location filename="../qml/PlayerPage.qml" line="221" />
         <source>Episode %1 of %2</source>
         <translation>%2화 중 %1화</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="337" />
+        <location filename="../qml/PlayerPage.qml" line="344" />
         <source>Smart TV (DLNA)</source>
         <translation>스마트 TV (DLNA)</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="340" />
+        <location filename="../qml/PlayerPage.qml" line="347" />
         <source>Chromecast · Sends subtitles too</source>
         <translation>Chromecast · 자막도 전송</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="341" />
+        <location filename="../qml/PlayerPage.qml" line="348" />
         <source>AirPlay · Asks for a code the first time · No subtitles</source>
         <translation>AirPlay · 처음에 코드 입력 · 자막 없음</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="342" />
+        <location filename="../qml/PlayerPage.qml" line="349" />
         <source>AirPlay · No subtitles</source>
         <translation>AirPlay · 자막 없음</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="343" />
+        <location filename="../qml/PlayerPage.qml" line="350" />
         <source>Smart TV (DLNA) · Subtitles depend on the TV</source>
         <translation>스마트 TV (DLNA) · 자막은 TV에 따라 다름</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="346" />
+        <location filename="../qml/PlayerPage.qml" line="353" />
         <source>The TV couldn’t reach this computer. Allow %1 in Windows Firewall for private networks, and check the TV is on the same Wi-Fi.</source>
         <translation>TV가 이 컴퓨터에 연결하지 못했습니다. Windows 방화벽에서 개인 네트워크에 %1을(를) 허용하고 TV가 같은 Wi-Fi에 있는지 확인하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="347" />
+        <location filename="../qml/PlayerPage.qml" line="354" />
         <source>Casting stopped: %1</source>
         <translation>전송이 중지됨: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="354" />
+        <location filename="../qml/PlayerPage.qml" line="361" />
         <source>Finished playing on %1.</source>
         <translation>%1에서 재생을 마쳤습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="363" />
+        <location filename="../qml/PlayerPage.qml" line="370" />
         <source>The sound output didn’t start, so the sound now plays through %1.</source>
         <translation>선택한 오디오 출력을 시작하지 못해 %1(으)로 재생합니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="422" />
+        <location filename="../qml/PlayerPage.qml" line="429" />
         <source>Hide sidebar</source>
         <translation>사이드바 숨기기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="422" />
+        <location filename="../qml/PlayerPage.qml" line="429" />
         <source>Show sidebar</source>
         <translation>사이드바 표시</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="515" />
-        <location filename="../qml/PlayerPage.qml" line="531" />
+        <location filename="../qml/PlayerPage.qml" line="522" />
+        <location filename="../qml/PlayerPage.qml" line="538" />
         <source>Go live</source>
         <translation>라이브 시작</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="531" />
+        <location filename="../qml/PlayerPage.qml" line="538" />
         <source>Getting the video ready…</source>
         <translation>동영상 준비 중…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="546" />
+        <location filename="../qml/PlayerPage.qml" line="553" />
         <source>Live room</source>
         <translation>라이브 방</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="596" />
-        <location filename="../qml/PlayerPage.qml" line="960" />
+        <location filename="../qml/PlayerPage.qml" line="603" />
+        <location filename="../qml/PlayerPage.qml" line="967" />
         <source>Playing on %1</source>
         <translation>%1에서 재생 중</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="597" />
+        <location filename="../qml/PlayerPage.qml" line="604" />
         <source>Downloaded · Not sharing</source>
         <translation>다운로드 완료 · 공유 안 함</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="631" />
+        <location filename="../qml/PlayerPage.qml" line="638" />
         <source>See the peers</source>
         <translation>피어 보기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="780" />
+        <location filename="../qml/PlayerPage.qml" line="787" />
         <source>Back to the app</source>
         <translation>앱으로 돌아가기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="786" />
+        <location filename="../qml/PlayerPage.qml" line="793" />
         <source>Back 10 s</source>
         <translation>10초 뒤로</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="793" />
+        <location filename="../qml/PlayerPage.qml" line="800" />
         <source>Forward 10 s</source>
         <translation>10초 앞으로</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="870" />
-        <location filename="../qml/PlayerPage.qml" line="917" />
+        <location filename="../qml/PlayerPage.qml" line="877" />
+        <location filename="../qml/PlayerPage.qml" line="924" />
         <source>Storage limit reached</source>
         <translation>용량 제한에 도달했습니다</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="871" />
+        <location filename="../qml/PlayerPage.qml" line="878" />
         <source>Looking for peers who have this video…</source>
         <translation>이 동영상을 가진 피어를 찾는 중…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="872" />
+        <location filename="../qml/PlayerPage.qml" line="879" />
         <source>This video can’t be played.</source>
         <translation>이 동영상을 재생할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="882" />
+        <location filename="../qml/PlayerPage.qml" line="889" />
         <source>Downloads are paused. Remove videos you’ve finished, or raise the limit.</source>
         <translation>다운로드가 일시 중지되었습니다. 다 본 동영상을 삭제하거나 제한을 올리세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="884" />
+        <location filename="../qml/PlayerPage.qml" line="891" />
         <source>Make sure at least one computer that has it is online.</source>
         <translation>이 파일을 가진 PC가 적어도 한 대는 온라인이어야 합니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="898" />
+        <location filename="../qml/PlayerPage.qml" line="905" />
         <source>Storage settings</source>
         <translation>저장 공간 설정</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="958" />
+        <location filename="../qml/PlayerPage.qml" line="965" />
         <source>Connecting to %1…</source>
         <translation>%1에 연결 중…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="959" />
+        <location filename="../qml/PlayerPage.qml" line="966" />
         <source>Pair with %1</source>
         <translation>%1와(과) 페어링</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="970" />
+        <location filename="../qml/PlayerPage.qml" line="977" />
         <source>That code didn’t match. Type the new code on the TV.</source>
         <translation>코드가 맞지 않습니다. TV의 새 코드를 입력하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="971" />
+        <location filename="../qml/PlayerPage.qml" line="978" />
         <source>Type the code shown on the TV.</source>
         <translation>TV에 표시된 코드를 입력하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="992" />
+        <location filename="../qml/PlayerPage.qml" line="999" />
         <source>Pair</source>
         <translation>페어링</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1004" />
+        <location filename="../qml/PlayerPage.qml" line="1011" />
         <source>The TV is loading the video. Parts that aren’t downloaded yet load first.</source>
         <translation>TV가 동영상을 불러오는 중입니다. 아직 받지 않은 부분을 먼저 가져옵니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1005" />
+        <location filename="../qml/PlayerPage.qml" line="1012" />
         <source>The TV pulls the video straight from this computer over Wi-Fi. Use the controls below as a remote. Keep the app open until you finish.</source>
         <translation>TV가 Wi-Fi로 이 컴퓨터에서 직접 동영상을 가져옵니다. 아래 버튼을 리모컨처럼 쓰세요. 다 볼 때까지 앱을 켜 두세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1017" />
+        <location filename="../qml/PlayerPage.qml" line="1024" />
         <source>Subtitles: sent along</source>
         <translation>자막: 함께 전송</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1018" />
+        <location filename="../qml/PlayerPage.qml" line="1025" />
         <source>Subtitles: not supported</source>
         <translation>자막: 지원 안 함</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1018" />
+        <location filename="../qml/PlayerPage.qml" line="1025" />
         <source>Subtitles: off</source>
         <translation>자막: 끔</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1039" />
-        <location filename="../qml/PlayerPage.qml" line="1111" />
+        <location filename="../qml/PlayerPage.qml" line="1046" />
+        <location filename="../qml/PlayerPage.qml" line="1118" />
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1039" />
+        <location filename="../qml/PlayerPage.qml" line="1046" />
         <source>Stop casting and play here</source>
         <translation>전송을 멈추고 여기서 재생</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="1082" />
+        <location filename="../qml/PlayerPage.qml" line="1089" />
         <source>Up next in %n second(s)</source>
         <translation><numerusform>%n초 후 다음 화</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1088" />
+        <location filename="../qml/PlayerPage.qml" line="1095" />
         <source>Episode %1</source>
         <translation>%1화</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1110" />
+        <location filename="../qml/PlayerPage.qml" line="1117" />
         <source>Play now</source>
         <translation>지금 재생</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1232" />
+        <location filename="../qml/PlayerPage.qml" line="1239" />
         <source>Previous in the playlist</source>
         <translation>재생목록의 이전 항목</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1240" />
+        <location filename="../qml/PlayerPage.qml" line="1247" />
         <source>Next episode</source>
         <translation>다음 화</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1240" />
+        <location filename="../qml/PlayerPage.qml" line="1247" />
         <source>Next track</source>
         <translation>다음 트랙</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1240" />
+        <location filename="../qml/PlayerPage.qml" line="1247" />
         <source>Next in the playlist</source>
         <translation>재생목록의 다음 항목</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1302" />
+        <location filename="../qml/PlayerPage.qml" line="1309" />
         <source>Playlist</source>
         <translation>재생목록</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1310" />
-        <location filename="../qml/PlayerPage.qml" line="2069" />
-        <location filename="../qml/PlayerPage.qml" line="2241" />
+        <location filename="../qml/PlayerPage.qml" line="1317" />
+        <location filename="../qml/PlayerPage.qml" line="2076" />
+        <location filename="../qml/PlayerPage.qml" line="2248" />
         <source>Episodes</source>
         <translation>에피소드</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1310" />
-        <location filename="../qml/PlayerPage.qml" line="2241" />
+        <location filename="../qml/PlayerPage.qml" line="1317" />
+        <location filename="../qml/PlayerPage.qml" line="2248" />
         <source>Tracks</source>
         <translation>트랙</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1365" />
-        <location filename="../qml/PlayerPage.qml" line="2073" />
-        <location filename="../qml/PlayerPage.qml" line="2122" />
+        <location filename="../qml/PlayerPage.qml" line="1372" />
+        <location filename="../qml/PlayerPage.qml" line="2080" />
+        <location filename="../qml/PlayerPage.qml" line="2129" />
         <source>Cast to TV</source>
         <translation>TV로 전송</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1373" />
+        <location filename="../qml/PlayerPage.qml" line="1380" />
         <source>Picture in picture</source>
         <translation>PIP 모드</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1464" />
+        <location filename="../qml/PlayerPage.qml" line="1471" />
         <source>Download &amp; sharing</source>
         <translation>다운로드 및 공유</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1482" />
+        <location filename="../qml/PlayerPage.qml" line="1489" />
         <source>↑ Sending to others</source>
         <translation>↑ 다른 사람에게 보내는 중</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1483" />
+        <location filename="../qml/PlayerPage.qml" line="1490" />
         <source>Peers connected</source>
         <translation>연결된 피어</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1508" />
+        <location filename="../qml/PlayerPage.qml" line="1515" />
         <source>This video</source>
         <translation>이 동영상</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1514" />
+        <location filename="../qml/PlayerPage.qml" line="1521" />
         <source>Share this video</source>
         <translation>이 동영상 공유</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1514" />
+        <location filename="../qml/PlayerPage.qml" line="1521" />
         <source>Download this video</source>
         <translation>이 동영상 다운로드</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1515" />
+        <location filename="../qml/PlayerPage.qml" line="1522" />
         <source>Not sharing. It still plays from your computer.</source>
         <translation>공유하지 않습니다. 이 PC에서는 계속 재생됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1516" />
+        <location filename="../qml/PlayerPage.qml" line="1523" />
         <source>Others can get it from you while %1 is open.</source>
         <translation>%1이(가) 열려 있는 동안 다른 사람이 받을 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1517" />
+        <location filename="../qml/PlayerPage.qml" line="1524" />
         <source>Paused. Playback stops at the first part that isn’t here yet.</source>
         <translation>일시 정지됨. 아직 받지 않은 부분에서 재생이 멈춥니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1518" />
+        <location filename="../qml/PlayerPage.qml" line="1525" />
         <source>Downloads while you watch, the part you’re at first.</source>
         <translation>보는 동안 다운로드하며, 보고 있는 부분부터 받습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1522" />
+        <location filename="../qml/PlayerPage.qml" line="1529" />
         <source>All videos</source>
         <translation>모든 동영상</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1526" />
+        <location filename="../qml/PlayerPage.qml" line="1533" />
         <source>Share with peers</source>
         <translation>다른 사람과 공유</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1527" />
+        <location filename="../qml/PlayerPage.qml" line="1534" />
         <source>Paused for every video. Downloads wait too.</source>
         <translation>모든 동영상이 일시 정지되었습니다. 다운로드도 멈춥니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1528" />
+        <location filename="../qml/PlayerPage.qml" line="1535" />
         <source>Every finished video is shared while %1 is open.</source>
         <translation>%1이(가) 열려 있는 동안 다 받은 동영상은 모두 공유됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1553" />
+        <location filename="../qml/PlayerPage.qml" line="1560" />
         <source>Speed limits</source>
         <translation>속도 제한</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1569" />
+        <location filename="../qml/PlayerPage.qml" line="1576" />
         <source>Same as all videos</source>
         <translation>모든 동영상과 같게</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1587" />
+        <location filename="../qml/PlayerPage.qml" line="1594" />
         <source>Limits for this video</source>
         <translation>이 동영상의 제한</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1598" />
-        <location filename="../qml/PlayerPage.qml" line="2093" />
+        <location filename="../qml/PlayerPage.qml" line="1605" />
+        <location filename="../qml/PlayerPage.qml" line="2100" />
         <source>Open folder</source>
         <translation>폴더 열기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1666" />
+        <location filename="../qml/PlayerPage.qml" line="1673" />
         <source>Normal</source>
         <translation>보통</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1688" />
+        <location filename="../qml/PlayerPage.qml" line="1695" />
         <source>Fit to screen</source>
         <translation>화면에 맞춤</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1689" />
+        <location filename="../qml/PlayerPage.qml" line="1696" />
         <source>Crop black bars</source>
         <translation>검은 띠 자르기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1690" />
+        <location filename="../qml/PlayerPage.qml" line="1697" />
         <source>Fill screen</source>
         <translation>화면 채우기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1691" />
-        <location filename="../qml/PlayerPage.qml" line="1701" />
+        <location filename="../qml/PlayerPage.qml" line="1698" />
+        <location filename="../qml/PlayerPage.qml" line="1708" />
         <source>Stretch</source>
         <translation>늘이기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1692" />
+        <location filename="../qml/PlayerPage.qml" line="1699" />
         <source>Original size</source>
         <translation>원본 크기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1698" />
+        <location filename="../qml/PlayerPage.qml" line="1705" />
         <source>Fit</source>
         <translation>맞춤</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1699" />
+        <location filename="../qml/PlayerPage.qml" line="1706" />
         <source>Crop bars</source>
         <translation>띠 자르기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1700" />
+        <location filename="../qml/PlayerPage.qml" line="1707" />
         <source>Fill</source>
         <translation>채우기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1715" />
+        <location filename="../qml/PlayerPage.qml" line="1722" />
         <source>Standard</source>
         <translation>표준</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1716" />
+        <location filename="../qml/PlayerPage.qml" line="1723" />
         <source>Sharp (high-quality scaler)</source>
         <translation>선명하게 (고품질 스케일러)</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1717" />
+        <location filename="../qml/PlayerPage.qml" line="1724" />
         <source>AMD FSR — crisp, light on the GPU</source>
         <translation>AMD FSR — 선명, GPU 부담 적음</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1718" />
+        <location filename="../qml/PlayerPage.qml" line="1725" />
         <source>NVIDIA Image Scaling</source>
         <translation>NVIDIA Image Scaling</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1719" />
+        <location filename="../qml/PlayerPage.qml" line="1726" />
         <source>AI super resolution — best for slides and text</source>
         <translation>AI 초해상도 — 슬라이드·글자에 최적</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1727" />
+        <location filename="../qml/PlayerPage.qml" line="1734" />
         <source>Picture size</source>
         <translation>화면 크기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1775" />
+        <location filename="../qml/PlayerPage.qml" line="1782" />
         <source>Upscaling</source>
         <translation>업스케일링</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1785" />
+        <location filename="../qml/PlayerPage.qml" line="1792" />
         <source>not installed</source>
         <translation>설치 안 됨</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1800" />
+        <location filename="../qml/PlayerPage.qml" line="1807" />
         <source>This video is shown smaller than it is, so upscaling has nothing to do here. It sharpens videos that are enlarged to fill the screen, like 720p or 1080p on a bigger screen.</source>
         <translation>이 동영상은 원래보다 작게 표시되고 있어 업스케일링이 할 일이 없습니다. 720p나 1080p를 더 큰 화면에 맞게 키울 때 선명하게 해 줍니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1806" />
+        <location filename="../qml/PlayerPage.qml" line="1813" />
         <source>Video info</source>
         <translation>영상 정보</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1813" />
+        <location filename="../qml/PlayerPage.qml" line="1820" />
         <source>HDR and RTX</source>
         <translation>HDR 및 RTX</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1816" />
+        <location filename="../qml/PlayerPage.qml" line="1823" />
         <source>HDR output</source>
         <translation>HDR 출력</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1824" />
+        <location filename="../qml/PlayerPage.qml" line="1831" />
         <source>RTX Video Super Resolution</source>
         <translation>RTX Video Super Resolution</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1825" />
-        <location filename="../qml/PlayerPage.qml" line="1834" />
+        <location filename="../qml/PlayerPage.qml" line="1832" />
+        <location filename="../qml/PlayerPage.qml" line="1841" />
         <source>needs an RTX card</source>
         <translation>RTX 카드 필요</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1825" />
-        <location filename="../qml/PlayerPage.qml" line="1834" />
+        <location filename="../qml/PlayerPage.qml" line="1832" />
+        <location filename="../qml/PlayerPage.qml" line="1841" />
         <source>needs HDR</source>
         <translation>HDR 필요</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1833" />
+        <location filename="../qml/PlayerPage.qml" line="1840" />
         <source>RTX Video HDR</source>
         <translation>RTX Video HDR</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1834" />
+        <location filename="../qml/PlayerPage.qml" line="1841" />
         <source>SDR to HDR</source>
         <translation>SDR을 HDR로</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1846" />
+        <location filename="../qml/PlayerPage.qml" line="1853" />
         <source>HDR output sends HDR videos to the screen in HDR. Turn on HDR in Windows display settings first. The RTX options need HDR output and an NVIDIA RTX graphics card.</source>
         <translation>HDR 출력은 HDR 동영상을 HDR 그대로 화면에 보냅니다. 먼저 Windows 디스플레이 설정에서 HDR을 켜세요. RTX 옵션은 HDR 출력과 NVIDIA RTX 그래픽 카드가 필요합니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1850" />
+        <location filename="../qml/PlayerPage.qml" line="1857" />
         <source>Adjust picture…</source>
         <translation>화면 조정…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1851" />
+        <location filename="../qml/PlayerPage.qml" line="1858" />
         <source>Changed</source>
         <translation>변경됨</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1855" />
+        <location filename="../qml/PlayerPage.qml" line="1862" />
         <source>Motion</source>
         <translation>움직임</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1858" />
+        <location filename="../qml/PlayerPage.qml" line="1865" />
         <source>Smooth motion</source>
         <translation>부드러운 움직임</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1870" />
+        <location filename="../qml/PlayerPage.qml" line="1877" />
         <source>Video %1p shown at %2p.</source>
         <translation>%1p 영상을 %2p로 표시 중.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1871" />
+        <location filename="../qml/PlayerPage.qml" line="1878" />
         <source>Smooth motion matches the video to your screen’s refresh rate and blends frames, so pans and scrolling look even. It does not invent new frames.</source>
         <translation>부드러운 움직임은 영상을 화면 주사율에 맞추고 프레임을 섞어 패닝·스크롤을 매끄럽게 합니다. 새 프레임을 만들어 내지는 않습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1880" />
-        <location filename="../qml/PlayerPage.qml" line="1947" />
-        <location filename="../qml/PlayerPage.qml" line="1952" />
-        <location filename="../qml/PlayerPage.qml" line="2002" />
+        <location filename="../qml/PlayerPage.qml" line="1887" />
+        <location filename="../qml/PlayerPage.qml" line="1954" />
+        <location filename="../qml/PlayerPage.qml" line="1959" />
+        <location filename="../qml/PlayerPage.qml" line="2009" />
         <source>Off</source>
         <translation>끄기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1900" />
+        <location filename="../qml/PlayerPage.qml" line="1907" />
         <source>Add subtitle file…</source>
         <translation>자막 파일 추가…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1901" />
+        <location filename="../qml/PlayerPage.qml" line="1908" />
         <source>Subtitle style…</source>
         <translation>자막 스타일…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1902" />
+        <location filename="../qml/PlayerPage.qml" line="1909" />
         <source>Bigger text</source>
         <translation>글자 크게</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1903" />
+        <location filename="../qml/PlayerPage.qml" line="1910" />
         <source>Smaller text</source>
         <translation>글자 작게</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1904" />
+        <location filename="../qml/PlayerPage.qml" line="1911" />
         <source>Show earlier</source>
         <translation>더 일찍 표시</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1905" />
+        <location filename="../qml/PlayerPage.qml" line="1912" />
         <source>Show later</source>
         <translation>더 늦게 표시</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1928" />
+        <location filename="../qml/PlayerPage.qml" line="1935" />
         <source>Audio track</source>
         <translation>오디오 트랙</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1944" />
+        <location filename="../qml/PlayerPage.qml" line="1951" />
         <source>Sound</source>
         <translation>사운드</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1951" />
+        <location filename="../qml/PlayerPage.qml" line="1958" />
         <source>Sound space…</source>
         <translation>음장…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1970" />
+        <location filename="../qml/PlayerPage.qml" line="1977" />
         <source>Audio sync</source>
         <translation>오디오 싱크</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1975" />
+        <location filename="../qml/PlayerPage.qml" line="1982" />
         <source>Audio earlier</source>
         <translation>오디오 앞당기기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1986" />
+        <location filename="../qml/PlayerPage.qml" line="1993" />
         <source>Audio later</source>
         <translation>오디오 늦추기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2087" />
+        <location filename="../qml/PlayerPage.qml" line="2094" />
         <source>Always on top</source>
         <translation>항상 위에 표시</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2100" />
+        <location filename="../qml/PlayerPage.qml" line="2107" />
         <source>Copy share link</source>
         <translation>공유 링크 복사</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2332" />
+        <location filename="../qml/PlayerPage.qml" line="2339" />
         <source>Snapshot saved to Pictures.</source>
         <translation>스냅샷을 사진 폴더에 저장했습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1956" />
+        <location filename="../qml/PlayerPage.qml" line="1963" />
         <source>Reset volume to 100%</source>
         <translation>볼륨 100%로 재설정</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1946" />
+        <location filename="../qml/PlayerPage.qml" line="1953" />
         <source>Equalizer…</source>
         <translation>이퀄라이저…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1992" />
+        <location filename="../qml/PlayerPage.qml" line="1999" />
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2000" />
+        <location filename="../qml/PlayerPage.qml" line="2007" />
         <source>Auto volume</source>
         <translation>자동 볼륨</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2007" />
+        <location filename="../qml/PlayerPage.qml" line="2014" />
         <source>Same level for every video</source>
         <translation>모든 동영상을 같은 음량으로</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2012" />
+        <location filename="../qml/PlayerPage.qml" line="2019" />
         <source>Night mode: clear speech</source>
         <translation>야간 모드: 또렷한 대사</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2012" />
+        <location filename="../qml/PlayerPage.qml" line="2019" />
         <source>Booms down</source>
         <translation>폭음 줄이기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2019" />
+        <location filename="../qml/PlayerPage.qml" line="2026" />
         <source>Sound output</source>
         <translation>사운드 출력</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2027" />
+        <location filename="../qml/PlayerPage.qml" line="2034" />
         <source>System default</source>
         <translation>시스템 기본값</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2028" />
+        <location filename="../qml/PlayerPage.qml" line="2035" />
         <source>your pick is unplugged</source>
         <translation>선택한 장치가 분리됨</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2083" />
+        <location filename="../qml/PlayerPage.qml" line="2090" />
         <source>Take a snapshot</source>
         <translation>스냅샷 찍기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2094" />
+        <location filename="../qml/PlayerPage.qml" line="2101" />
         <source>Copy magnet link</source>
         <translation>magnet 링크 복사</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2134" />
+        <location filename="../qml/PlayerPage.qml" line="2141" />
         <source>Searching this Wi-Fi…</source>
         <translation>이 Wi-Fi에서 찾는 중…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2143" />
+        <location filename="../qml/PlayerPage.qml" line="2150" />
         <source>Search again</source>
         <translation>다시 찾기</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2151" />
+        <location filename="../qml/PlayerPage.qml" line="2158" />
         <source>No TV found on this network.</source>
         <translation>이 네트워크에서 TV를 찾지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2180" />
-        <location filename="../qml/PlayerPage.qml" line="2306" />
+        <location filename="../qml/PlayerPage.qml" line="2187" />
+        <location filename="../qml/PlayerPage.qml" line="2313" />
         <source>Playing</source>
         <translation>재생 중</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2194" />
+        <location filename="../qml/PlayerPage.qml" line="2201" />
         <source>Stop casting · Play here</source>
         <translation>전송 중지 · 여기서 재생</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2204" />
+        <location filename="../qml/PlayerPage.qml" line="2211" />
         <source>The TV must be on the same Wi-Fi as this computer. Skip anywhere on the TV and that part still loads first.</source>
         <translation>TV는 이 컴퓨터와 같은 Wi-Fi에 있어야 합니다. TV에서 어디로 건너뛰어도 그 부분을 먼저 불러옵니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2212" />
+        <location filename="../qml/PlayerPage.qml" line="2219" />
         <source>No TV found? Mirror your whole screen instead with &lt;b&gt;%1&lt;/b&gt;.</source>
         <translation>TV가 없나요? &lt;b&gt;%1&lt;/b&gt;로 화면 전체를 미러링하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2212" />
+        <location filename="../qml/PlayerPage.qml" line="2219" />
         <source>Screen Mirroring</source>
         <translation>화면 미러링</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2247" />
+        <location filename="../qml/PlayerPage.qml" line="2254" />
         <source>%1 of %2 watched</source>
         <translation>%2화 중 %1화 시청</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2247" />
+        <location filename="../qml/PlayerPage.qml" line="2254" />
         <source>%1 of %2 played</source>
         <translation>%2곡 중 %1곡 재생함</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2307" />
+        <location filename="../qml/PlayerPage.qml" line="2314" />
         <source>Watched</source>
         <translation>시청 완료</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2307" />
+        <location filename="../qml/PlayerPage.qml" line="2314" />
         <source>Played</source>
         <translation>재생함</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2321" />
+        <location filename="../qml/PlayerPage.qml" line="2328" />
         <source>Only the track you play and the next one download. Tick others in Details and files to get them too.</source>
         <translation>재생 중인 트랙과 다음 트랙만 다운로드합니다. 다른 트랙도 받으려면 상세 정보 및 파일에서 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2322" />
+        <location filename="../qml/PlayerPage.qml" line="2329" />
         <source>Only the episode you watch and the next one download. Tick others in Details and files to get them too.</source>
         <translation>보고 있는 화와 다음 화만 다운로드합니다. 다른 화도 받으려면 '세부 정보 및 파일'에서 체크하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2339" />
+        <location filename="../qml/PlayerPage.qml" line="2346" />
         <source>Add subtitle file</source>
         <translation>자막 파일 추가</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2340" />
+        <location filename="../qml/PlayerPage.qml" line="2347" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>자막 (*.srt *.vtt *.ass *.ssa)</translation>
     </message>

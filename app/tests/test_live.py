@@ -629,3 +629,33 @@ def test_a_song_goes_live_with_a_picture_made_for_it(tmp_path, with_cover):
     finally:
         feed.stop()
         feed.join(10)
+
+
+@pytest.mark.parametrize("look", ["waveform", "sine", "ring", "terrain"])
+def test_a_songs_picture_has_the_look_of_the_hosts_visualizer(tmp_path, look):
+    # the host picked another visualizer: the room's picture is drawn that way (each look is its own filter graph,
+    # and a graph mpv refuses gives no picture at all), and picking another one while on air is a new run
+    song = make_song(tmp_path / "song.flac")
+    cover = tmp_path / "cover.png"
+    img = np.zeros((300, 300, 3), np.uint8)
+    img[:, :] = (230, 30, 30)
+    av.VideoFrame.from_ndarray(img, format="rgb24").to_image().save(cover)
+    got = []
+    feed = live.Feed(str(song), lambda k, p: got.append((time.monotonic(), p)) if k == "video" else None,
+                     cover=str(cover), tracks={"viz": look}).start()
+    try:
+        end = time.monotonic() + 15
+        while len(got) < 20 and time.monotonic() < end:
+            time.sleep(0.02)
+        assert len(got) >= 20, feed.error
+        pic = _pictures(got[:20])[-1]
+        assert (pic.width, pic.height) == live.MUSIC_SIZE
+        y = 360 if look == "ring" else 250            # ring: the cover is a circle in the very middle
+        r, g, b = pic.to_ndarray(format="rgb24")[y, 640].astype(int)
+        assert r > 150 and g < 90 and b < 90, (r, g, b)
+        assert not feed.retrack({"viz": look})
+        assert feed.retrack({"viz": "spectrum"})
+        assert live.clean_tracks({"viz": "nonsense"})["viz"] == "spectrum"
+    finally:
+        feed.stop()
+        feed.join(10)

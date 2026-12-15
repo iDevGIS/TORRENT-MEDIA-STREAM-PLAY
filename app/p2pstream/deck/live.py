@@ -74,11 +74,12 @@ def out_size(w: int, h: int, max_h: int = MAX_H) -> tuple[int, int]:
 def clean_tracks(t: dict | None) -> dict:
     """What the host plays: {"aid": sound track id (0 = mpv's choice), "sid": subtitle id (0 = none), "file": an
     external subtitle's path (it then gets the id after the file's own subtitles: "subs" of them), "style": the
-    host's subtitle style (subtitles.py)}."""
+    host's subtitle style (subtitles.py), "viz": the look of the host's music visualizer (a song's picture follows it)}."""
     t = dict(t or {})
     return {"aid": int(t.get("aid") or 0), "sid": int(t.get("sid") or 0), "file": str(t.get("file") or ""),
             "subs": int(t.get("subs") or 0), "image": bool(t.get("image")),
-            "style": subtitles.clean(dict(t.get("style") or {}))}
+            "style": subtitles.clean(dict(t.get("style") or {})),
+            "viz": t.get("viz") if t.get("viz") in VIZ else "spectrum"}
 
 
 def text_subs(t: dict) -> bool:
@@ -92,38 +93,100 @@ def burned_subs(t: dict) -> bool:
     return bool(t["sid"] or t["file"]) and bool(t["image"])
 
 
-def music_graph(aid: int, cover: bool) -> str:
+VIZ = ("spectrum", "waveform", "sine", "ring", "terrain")     # MusicVisualizer.modes
+
+
+def _ramp(ch, t):
+    """One colour channel of the host's ramp along t (0..1), as a geq expression."""
+    stops = [(0, (139, 92, 255)), (0.34, (91, 140, 255)), (0.68, (34, 211, 238)), (1, (61, 220, 132))]
+    e = str(stops[-1][1][ch])
+    for (t0, c0), (t1, c1) in reversed(list(zip(stops, stops[1:]))):
+        e = f"if(lt({t},{t1}),{c0[ch]}+({c1[ch] - c0[ch]})*({t}-{t0})/{t1 - t0},{e})"
+    return e
+
+
+def _tint(src, out, w, h, fade=False):
+    """`src` (a white shape, its alpha the shape) in the host's colours, low to high from the left -> `out`.
+    The colours are worked out once (one frame, repeated). fade: faint towards the foot and the two ends."""
+    once = "trim=end_frame=1,loop=-1:1"
+    mask = f"[{src}]alphaextract[{out}m]"
+    if fade:
+        mask = (f"[{src}]alphaextract[{out}a];color=c=black:s={w}x{h}:r={MUSIC_FPS},format=gray,"
+                f"geq=lum='255*clip(1.75-1.35*Y/H,0.3,1)*clip(min(X,W-X)/80,0,1)',{once}[{out}f];"
+                f"[{out}a][{out}f]blend=all_mode=multiply:shortest=1[{out}m]")
+    return (f"color=c=black:s={w}x{h}:r={MUSIC_FPS},format=gbrp,geq=r='{_ramp(0, 'X/W')}':g='{_ramp(1, 'X/W')}':"
+            f"b='{_ramp(2, 'X/W')}',{once},format=rgba[{out}g];"
+            f"{mask};[{out}g][{out}m]alphamerge=shortest=1[{out}]")
+
+
+def music_graph(aid: int, cover: bool, mode: str = "spectrum") -> str:
     """mpv's lavfi-complex for a song: the picture the room sends is made here, so every phone and browser shows it
     as it shows a video. The cover (vid1: the file's own picture, or the cover file given to mpv) soft behind, and
-    whole in the middle with round corners and a shadow; the sound's bars under it, each its own bar, mirrored
-    faintly below. The bars lead: they end with the song, and the cover's one frame is repeated under them
-    (overlay's own way with a stream that ended), so its corners and blurs are worked out once."""
+    whole in the middle with round corners and a shadow; under it the sound, **in the look the host's own
+    visualizer has** (`mode`, MusicVisualizer's ids) and in its colours: bars (spectrum), the wave itself
+    (waveform), its low notes as one smooth line (sine), a ridge that leaves a fading trail (terrain); ring puts
+    the cover in a circle and the bars around it (the strip of bars bent round by `remap`, whose two maps are
+    worked out once). They are ffmpeg's drawings, like the host's, not the same. The sound's drawing leads: it ends
+    with the song, and the cover's one frame is repeated under it (overlay's own way with a stream that ended)."""
     w, h = MUSIC_SIZE
-    n, bw, gap, bh, mirror = 40, 25, 9, 110, 40      # 40 bars of 16 px, 9 px apart, and how much of them shows below
-    # 48 columns from showfreqs, the top 8 (past ~10 kHz, mostly empty) left out; drawgrid cuts the gaps (its
-    # one line across is put outside the picture: twice the height, moved down by one)
-    bars = (f"[a]aformat=channel_layouts=mono,highshelf=f=700:g=12,volume=10dB,showfreqs=s={n + 8}x{bh}:rate={MUSIC_FPS}:mode=bar:fscale=log:"
-            f"ascale=cbrt:win_size=2048:averaging=2:colors=white,crop={n}:{bh}:0:0,"
-            f"scale={n * bw}:{bh}:flags=neighbor,format=rgba,"
-            f"drawgrid=w={bw}:h=ih*2:x=0:y=ih:t={gap}:c=black@0:replace=1,"
-            f"colorchannelmixer=rr=0.66:gg=0.70:bb=1:aa=0.95,split[b1][b2];"
-            f"[b2]vflip,crop={n * bw}:{mirror}:0:0,colorchannelmixer=aa=0.2[b3];[b1][b3]vstack[bars]")
-    head = f"[aid{aid}]asplit[ao][a];{bars};color=c=0x14121f:s={w}x{h}:r={MUSIC_FPS}[base]"
-    bx = (w - n * bw + gap) // 2
+    fps = MUSIC_FPS
+    head = f"[aid{aid}]asplit[ao][a];color=c=0x0A0C16:s={w}x{h}:r={fps}[base]"
+    loud = "aformat=channel_layouts=mono,highshelf=f=700:g=12,volume=10dB"
+    ring = mode == "ring"
+    if ring:
+        n, bw, bh, side, r0, r1 = 40, 8, 150, 700, 168, 346
+        sw = n * bw
+        fig = (f"[a]{loud},showfreqs=s={n + 8}x{bh}:rate={fps}:mode=bar:fscale=log:ascale=cbrt:win_size=2048:"
+               f"averaging=2:colors=white,crop={n}:{bh}:0:0,scale={sw}:{bh}:flags=neighbor,format=rgba,"
+               f"drawgrid=w={bw}:h=ih*2:x=0:y=ih:t=4:c=black@0:replace=1[f0];"
+               + _tint("f0", "f1", sw, bh) +
+               # low at the top, going round both ways: the strip and its mirror, one clear row above (what lies
+               # outside the ring reads that row)
+               f";[f1]split[f2][f3];[f3]hflip[f4];[f2][f4]hstack,pad=iw:ih+1:0:1:color=black@0,format=gbrap[strip];"
+               f"color=c=black:s={side}x{side}:r={fps},format=gray16le,split[m1][m2];"
+               f"[m1]geq=lum='mod(atan2(X-{side / 2},{side / 2}-Y)/(2*PI)+1,1)*{2 * sw - 1}',trim=end_frame=1,loop=-1:1[xm];"
+               f"[m2]geq=lum='between(hypot(X-{side / 2},Y-{side / 2}),{r0},{r1})*(1+max(0,{bh - 1}-(hypot(X-{side / 2},Y-{side / 2})-{r0})/{r1 - r0}*{bh - 1}*0.62))',"
+               f"trim=end_frame=1,loop=-1:1[ym];[strip][xm][ym]remap[fig]")
+        fx, fy = (w - side) // 2, (h - side) // 2
+    elif mode in ("waveform", "sine"):
+        fw, fh = 1040, 170
+        pre = "aformat=channel_layouts=mono,lowpass=f=160,lowpass=f=160,volume=8dB,alimiter=limit=0.9" if mode == "sine" else "aformat=channel_layouts=mono,volume=3dB"
+        draw = "mode=p2p:draw=full" if mode == "sine" else "mode=cline:draw=full"
+        thick = ",format=gbrap,dilation,dilation,format=rgba" if mode == "sine" else ""
+        fig = (f"[a]{pre},showwaves=s={fw}x{fh}:rate={fps}:{draw}:colors=white,format=rgba{thick}[f0];"
+               + _tint("f0", "fig", fw, fh))
+        fx, fy = (w - fw) // 2, 500
+    elif mode == "terrain":
+        # the bars made wide and smooth are a ridge; what it was a moment ago stays behind it, fading
+        fw, fh, n = 1040, 170, 40
+        fig = (f"[a]{loud},showfreqs=s={n + 8}x{fh}:rate={fps}:mode=bar:fscale=log:ascale=cbrt:win_size=2048:"
+               f"averaging=2:colors=white,crop={n}:{fh}:0:0,format=rgba,scale={fw}:{fh}:flags=neighbor,format=gbrap,gblur=sigma=12:sigmaV=1.5,"
+               f"lagfun=decay=0.94,format=rgba[f0];" + _tint("f0", "fig", fw, fh, fade=True))
+        fx, fy = (w - fw) // 2, 500
+    else:
+        n, bw, gap, bh, mirror = 40, 25, 9, 110, 40
+        fig = (f"[a]{loud},showfreqs=s={n + 8}x{bh}:rate={fps}:mode=bar:fscale=log:ascale=cbrt:win_size=2048:"
+               f"averaging=2:colors=white,crop={n}:{bh}:0:0,scale={n * bw}:{bh}:flags=neighbor,format=rgba,"
+               f"drawgrid=w={bw}:h=ih*2:x=0:y=ih:t={gap}:c=black@0:replace=1[f0];" + _tint("f0", "b0", n * bw, bh) +
+               f";[b0]split[b1][b2];[b2]vflip,crop={n * bw}:{mirror}:0:0,colorchannelmixer=aa=0.2[b3];[b1][b3]vstack[fig]")
+        fx, fy = (w - n * bw + gap) // 2, 505
     if not cover:
-        return f"{head};[base][bars]overlay={bx}:330:shortest=1,format=yuv420p[vo]"
-    side, r = 400, 28
+        if not ring:
+            fy -= 175
+        return f"{head};{fig};[base][fig]overlay={fx}:{fy}:shortest=1,format=yuv420p[vo]"
+    side_c, r = (2 * 158, 158) if ring else (400, 28)
+    cy = (h - side_c) // 2 if ring else 60
     corner = (f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*clip({r}+0.5-hypot(max(abs(X-W/2)-(W/2-{r}),0),"
               f"max(abs(Y-H/2)-(H/2-{r}),0)),0,1)'")
-    return (f"{head};[vid1]split[c1][c2];"
-            # blurred small and made big again: smooth, and nothing for the encoder to turn into blocks
+    fit = "increase,crop={0}:{0}".format(side_c) if ring else "decrease"
+    return (f"{head};{fig};[vid1]split[c1][c2];"
             f"[c1]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},scale=160:90,gblur=sigma=9,"
             f"scale={w}:{h}:flags=bicubic,eq=brightness=-0.22:saturation=1.25,vignette=angle=PI/3.2[bg];"
-            f"[c2]scale={side}:{side}:force_original_aspect_ratio=decrease,format=rgba,{corner},split[cov][s1];"
+            f"[c2]scale={side_c}:{side_c}:force_original_aspect_ratio={fit},format=rgba,{corner},split[cov][s1];"
             f"[s1]colorchannelmixer=rr=0:gg=0:bb=0:aa=0.75,pad=iw+120:ih+120:60:60:color=black@0,gblur=sigma=22[shade];"
-            f"[base][bg]overlay[x1];[x1][shade]overlay=(W-w)/2:60+({side}+120-h)/2-60+16[x2];"
-            f"[x2][cov]overlay=(W-w)/2:60+({side}-h)/2[x3];"
-            f"[x3][bars]overlay={bx}:505:shortest=1,format=yuv420p[vo]")
+            f"[base][bg]overlay[x1];[x1][shade]overlay=(W-w)/2:{cy}+({side_c}+120-h)/2-60+16[x2];"
+            f"[x2][cov]overlay=(W-w)/2:{cy}+({side_c}-h)/2[x3];"
+            f"[x3][fig]overlay={fx}:{fy}:shortest=1,format=yuv420p[vo]")
 
 
 def encode_options(encoder: str, fps: int, kbps: int = VIDEO_KBPS) -> str:
@@ -322,7 +385,7 @@ class Feed:
             for k in ("vf", "aid", "sub_visibility", "sub_files"):
                 o.pop(k, None)
             o.update(sid="no", ovcopts=encode_options(self.encoder, MUSIC_FPS, MUSIC_KBPS),
-                     lavfi_complex=music_graph(tracks["aid"] or 1, info["cover"]))
+                     lavfi_complex=music_graph(tracks["aid"] or 1, info["cover"], tracks["viz"]))
             if self.cover:
                 o["cover_art_files"] = self.cover
             text = False

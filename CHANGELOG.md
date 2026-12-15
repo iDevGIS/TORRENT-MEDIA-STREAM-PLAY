@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.34.6] - 2026-12-15
+
+### Changed
+- **A song in a live room looks the way the host's visualizer does.** Phones and browsers in the room now see the
+  sound drawn in the look picked on the PC (Spectrum, Waveform, Sine wave, Ring with the cover in its middle, or
+  Terrain) and in the same colours, violet through blue and cyan to mint. Picking another look while on air
+  changes the room's picture too.
+
 ## [1.34.5] - 2026-12-15
 
 ### Changed

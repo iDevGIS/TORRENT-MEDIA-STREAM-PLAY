@@ -92,7 +92,8 @@ Item {
                               || /\.(sup|idx|sub)$/i.test(s.file || ""))
         deck.liveTracks({ aid: a ? a.id : 0, sid: s && !s.external ? s.id : 0, file: s && s.external ? s.file : "",
                           subs: ts.filter((t) => t.type === "sub" && !t.external).length, image: image,
-                          style: video.subStyle })
+                          style: video.subStyle,
+                          viz: video.musicOnly ? backend.visualizer : "" })    // a song's picture in the room looks like the host's
     }
     onLiveHereChanged: if (liveHere) Qt.callLater(liveTracks)
     Timer { interval: 1000; repeat: true; running: player.liveHere; onTriggered: player.liveFollow() }
@@ -102,6 +103,12 @@ Item {
         function onPausedChanged() { player.liveFollow() }
         function onTracksChanged() { player.liveTracks() }
         function onSubStyleChanged() { player.liveTracks() }
+        function onVideoInfoChanged() { player.liveTracks() }      // musicOnly is known: a song's look goes too
+    }
+    Connections {
+        target: backend
+        enabled: player.liveHere && video.musicOnly
+        function onSettingsChanged() { player.liveTracks() }      // another visualizer picked: the room's picture follows
     }
     Connections {
         target: deck

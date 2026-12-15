@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.34.5)
+## The app (`app/`, v1.34.6)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 166 passed
+python -m pytest -q              # must print 170 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.34.5   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.34.6   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -532,6 +532,15 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   round corners are a `geq` on alpha, worked out once; the bars are cut apart by `drawgrid` (its one line across is
   put outside the picture: `h=ih*2:y=ih`) and mirrored; the bars' own copy of the sound gets `highshelf` +12 dB and
   +10 dB first (they sat low on the left; showfreqs' `minamp` can't go above 1e-6, so no `ascale=log`).
+  **It has the look of the host's visualizer** (`tracks["viz"]` = `backend.visualizer`, sent by
+  `PlayerPage.liveTracks` for a song only; another pick is a new run, as other tracks are): spectrum = those bars,
+  waveform = `showwaves` cline, sine = the low notes (two `lowpass` at 160 Hz) as a `p2p` line made thick by
+  `dilation`, terrain = the bars blurred into a ridge with `lagfun` trails, ring = the cover as a circle and the
+  strip of bars (and its mirror) bent round it by `remap`. All in the host's colours (`_ramp` = MusicVisualizer's
+  ramp, `_tint`: `alphaextract` + `alphamerge` over a gradient). **Anything that is the same in every picture (the
+  gradient, remap's two maps, a fade) is made by `geq` once: `trim=end_frame=1,loop=-1:1`**; geq on every picture
+  is slow. `dilation` and `lagfun` want planar pictures (`format=gbrap`; with rgba the graph gave no picture and no
+  error). ffmpeg's `gradients` source did not spread four colours evenly. They are like the host's looks, not the same.
   No `vf`, `aid` (the graph names `[aidN]`) or subtitles then.
   The room's title is the track's "title · artist"; `public()` has `music`. **Go live at once**: `deck.goLive(lid)`
   (a video's menu, the player's `playerGoLive` chip) emits `liveWanted`; `Main.goLive` starts the room for everyone,
