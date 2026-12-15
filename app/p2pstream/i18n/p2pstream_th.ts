@@ -2562,6 +2562,54 @@
     </message>
 </context>
 <context>
+    <name>PeerLimitMenu</name>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="18" />
+        <source>Same as all videos</source>
+        <translation>เหมือนทุกวิดีโอ</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="18" />
+        <source>Standard (%1)</source>
+        <translation>ค่ามาตรฐาน (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="26" />
+        <source>Most peers at once for this video</source>
+        <translation>จำนวนเครื่องสูงสุดพร้อมกัน ของวิดีโอนี้</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="26" />
+        <source>Most peers at once for all videos</source>
+        <translation>จำนวนเครื่องสูงสุดพร้อมกัน ทุกวิดีโอรวมกัน</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="53" />
+        <source>Custom</source>
+        <translation>กำหนดเอง</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="69" />
+        <source>Custom number of peers</source>
+        <translation>กำหนดจำนวนเครื่องเอง</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="76" />
+        <source>Set</source>
+        <translation>ตั้ง</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="85" />
+        <source>A video can have fewer peers than all videos together, never more. At least 2.</source>
+        <translation>วิดีโอหนึ่งตั้งได้น้อยกว่าค่าของทุกวิดีโอรวมกัน แต่มากกว่าไม่ได้ อย่างน้อย 2 เครื่อง</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="86" />
+        <source>Fewer peers is lighter on your router and this PC, but videos may start and download slower.</source>
+        <translation>เชื่อมต่อน้อยเครื่องลง เราเตอร์และคอมเครื่องนี้ทำงานเบาขึ้น แต่วิดีโออาจเริ่มเล่นและโหลดช้าลง</translation>
+    </message>
+</context>
+<context>
     <name>PeerList</name>
     <message>
         <location filename="../qml/PeerList.qml" line="38" />
@@ -2612,182 +2660,197 @@
 <context>
     <name>PeersPage</name>
     <message>
-        <location filename="../qml/PeersPage.qml" line="59" />
+        <location filename="../qml/PeersPage.qml" line="63" />
         <source>Tracker</source>
         <translation>Tracker</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="60" />
+        <location filename="../qml/PeersPage.qml" line="64" />
         <source>DHT</source>
         <translation>DHT</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="61" />
+        <location filename="../qml/PeersPage.qml" line="65" />
         <source>Peer exchange</source>
         <translation>แลกรายชื่อจากเครื่องอื่น (PEX)</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="62" />
+        <location filename="../qml/PeersPage.qml" line="66" />
         <source>Local network</source>
         <translation>วง LAN</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="63" />
+        <location filename="../qml/PeersPage.qml" line="67" />
         <source>Link or saved list</source>
         <translation>ลิงก์ หรือรายชื่อที่จำไว้</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="68" />
+        <location filename="../qml/PeersPage.qml" line="72" />
         <source>Web seed · HTTP</source>
         <translation>Web seed · HTTP</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="70" />
+        <location filename="../qml/PeersPage.qml" line="74" />
         <source>Encrypted</source>
         <translation>เข้ารหัส</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="71" />
+        <location filename="../qml/PeersPage.qml" line="75" />
         <source>They connected</source>
         <translation>เขาต่อเข้ามา</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="71" />
+        <location filename="../qml/PeersPage.qml" line="75" />
         <source>We connected</source>
         <translation>เราต่อไปหา</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="72" />
+        <location filename="../qml/PeersPage.qml" line="76" />
         <source>On your network</source>
         <translation>อยู่ในวง LAN เดียวกัน</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="73" />
+        <location filename="../qml/PeersPage.qml" line="77" />
         <source>Found by %1</source>
         <translation>เจอผ่าน %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="101" />
+        <location filename="../qml/PeersPage.qml" line="105" />
         <source>Web seed</source>
         <translation>เว็บซีด</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="103" />
+        <location filename="../qml/PeersPage.qml" line="107" />
         <source>Other programs</source>
         <translation>โปรแกรมอื่น</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="169" />
+        <location filename="../qml/PeersPage.qml" line="173" />
         <source>Back</source>
         <translation>กลับ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="209" />
+        <location filename="../qml/PeersPage.qml" line="213" />
         <source>Peers</source>
         <translation>เครื่องที่เชื่อมต่อ</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="241" />
+        <location filename="../qml/PeersPage.qml" line="245" />
         <source>%n tracker(s)</source>
         <translation><numerusform>%n tracker</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="242" />
+        <location filename="../qml/PeersPage.qml" line="246" />
         <source>Working: %1</source>
         <translation>ใช้ได้: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="243" />
+        <location filename="../qml/PeersPage.qml" line="247" />
         <source>With errors: %1</source>
         <translation>มีข้อผิดพลาด: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="244" />
+        <location filename="../qml/PeersPage.qml" line="248" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n เครื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="245" />
+        <location filename="../qml/PeersPage.qml" line="249" />
         <source>Sending to you: %1</source>
         <translation>ส่งให้เรา: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="246" />
+        <location filename="../qml/PeersPage.qml" line="250" />
         <source>Getting from you: %1</source>
         <translation>รับจากเรา: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="258" />
+        <location filename="../qml/PeersPage.qml" line="262" />
+        <source>Peer limit: %1</source>
+        <translation>จำกัดจำนวนเครื่อง: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="262" />
+        <source>Peer limit</source>
+        <translation>จำกัดจำนวนเครื่อง</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="264" />
+        <source>Limit the number of peers</source>
+        <translation>จำกัดจำนวนเครื่องที่เชื่อมต่อ</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="273" />
         <source>Find an address, program or video</source>
         <translation>ค้นหา address โปรแกรม หรือวิดีโอ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="263" />
+        <location filename="../qml/PeersPage.qml" line="278" />
         <source>Find a peer</source>
         <translation>ค้นหาเครื่อง</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="282" />
+        <location filename="../qml/PeersPage.qml" line="297" />
         <source>Graph</source>
         <translation>กราฟ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="282" />
+        <location filename="../qml/PeersPage.qml" line="297" />
         <source>World</source>
         <translation>แผนที่โลก</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="283" />
+        <location filename="../qml/PeersPage.qml" line="298" />
         <source>List</source>
         <translation>รายการ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="283" />
+        <location filename="../qml/PeersPage.qml" line="298" />
         <source>Trackers</source>
         <translation>Tracker</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="312" />
+        <location filename="../qml/PeersPage.qml" line="327" />
         <source>Exit full screen</source>
         <translation>ออกจากเต็มจอ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="312" />
+        <location filename="../qml/PeersPage.qml" line="327" />
         <source>Full screen</source>
         <translation>เต็มจอ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="366" />
+        <location filename="../qml/PeersPage.qml" line="384" />
         <source>No one is connected yet</source>
         <translation>ยังไม่มีเครื่องไหนเชื่อมต่อ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="374" />
+        <location filename="../qml/PeersPage.qml" line="392" />
         <source>Looking for peers through DHT and peer exchange.</source>
         <translation>กำลังหาเครื่องอื่นผ่าน DHT และการแลกรายชื่อจากเครื่องอื่น</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="375" />
+        <location filename="../qml/PeersPage.qml" line="393" />
         <source>Looking for peers through %n tracker(s).</source>
         <translation><numerusform>กำลังหาเครื่องอื่นผ่าน tracker %n ตัว</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="376" />
+        <location filename="../qml/PeersPage.qml" line="394" />
         <source>Looking for peers through %n tracker(s), DHT and peer exchange.</source>
         <translation><numerusform>กำลังหาเครื่องอื่นผ่าน tracker %n ตัว, DHT และการแลกรายชื่อจากเครื่องอื่น</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="383" />
+        <location filename="../qml/PeersPage.qml" line="401" />
         <source>Peers show up here as they connect.</source>
         <translation>เครื่องที่ต่อเข้ามาจะขึ้นที่นี่ทันที</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="408" />
+        <location filename="../qml/PeersPage.qml" line="426" />
         <source>Trackers: %1 of %2 answering</source>
         <translation>Tracker: ตอบ %1 จาก %2</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="409" />
+        <location filename="../qml/PeersPage.qml" line="427" />
         <source>See the trackers</source>
         <translation>ดู tracker</translation>
     </message>

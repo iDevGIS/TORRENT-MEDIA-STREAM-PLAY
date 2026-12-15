@@ -14,7 +14,7 @@ Dialog {
           code: "SHOGUN", c1: "#FFC861", c2: "#FF7A3D",
           role: qsTr("Founder & Project Lead"),
           desc: qsTr("Runs the whole show: product, code, releases and the community. Builds the AI agents that work alongside the team."),
-          tags: ["AI Agent Engineering", "Architecture", "Product"] },
+          tags: ["AI Agent Engineering", "Codec Engineering", "Realtime Ultra-Low Latency", "Architecture", "Product"] },
         { no: "02", photo: "team/top.jpg", name: "Top", handle: "KrisanathepB", github: "theidentify", lead: false,
           code: "NETCODE RONIN", c1: "#5AD1FF", c2: "#00A7FF",
           role: qsTr("Performance Tuning"),

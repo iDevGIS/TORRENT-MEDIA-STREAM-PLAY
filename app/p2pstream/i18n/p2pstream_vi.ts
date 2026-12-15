@@ -2562,6 +2562,54 @@
     </message>
 </context>
 <context>
+    <name>PeerLimitMenu</name>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="18" />
+        <source>Same as all videos</source>
+        <translation>Như mọi video</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="18" />
+        <source>Standard (%1)</source>
+        <translation>Tiêu chuẩn (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="26" />
+        <source>Most peers at once for this video</source>
+        <translation>Số peer tối đa cùng lúc cho video này</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="26" />
+        <source>Most peers at once for all videos</source>
+        <translation>Số peer tối đa cùng lúc cho mọi video</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="53" />
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="69" />
+        <source>Custom number of peers</source>
+        <translation>Số peer tùy chỉnh</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="76" />
+        <source>Set</source>
+        <translation>Đặt</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="85" />
+        <source>A video can have fewer peers than all videos together, never more. At least 2.</source>
+        <translation>Một video có thể có ít peer hơn giới hạn cho mọi video, không thể nhiều hơn. Ít nhất là 2.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="86" />
+        <source>Fewer peers is lighter on your router and this PC, but videos may start and download slower.</source>
+        <translation>Ít peer hơn thì bộ định tuyến và máy tính này nhẹ hơn, nhưng video có thể bắt đầu và tải xuống chậm hơn.</translation>
+    </message>
+</context>
+<context>
     <name>PeerList</name>
     <message>
         <location filename="../qml/PeerList.qml" line="38" />
@@ -2612,182 +2660,197 @@
 <context>
     <name>PeersPage</name>
     <message>
-        <location filename="../qml/PeersPage.qml" line="59" />
+        <location filename="../qml/PeersPage.qml" line="63" />
         <source>Tracker</source>
         <translation>Tracker</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="60" />
+        <location filename="../qml/PeersPage.qml" line="64" />
         <source>DHT</source>
         <translation>DHT</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="61" />
+        <location filename="../qml/PeersPage.qml" line="65" />
         <source>Peer exchange</source>
         <translation>Trao đổi peer (PEX)</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="62" />
+        <location filename="../qml/PeersPage.qml" line="66" />
         <source>Local network</source>
         <translation>Mạng nội bộ</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="63" />
+        <location filename="../qml/PeersPage.qml" line="67" />
         <source>Link or saved list</source>
         <translation>Liên kết hoặc danh sách đã lưu</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="68" />
+        <location filename="../qml/PeersPage.qml" line="72" />
         <source>Web seed · HTTP</source>
         <translation>Web seed · HTTP</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="70" />
+        <location filename="../qml/PeersPage.qml" line="74" />
         <source>Encrypted</source>
         <translation>Đã mã hóa</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="71" />
+        <location filename="../qml/PeersPage.qml" line="75" />
         <source>They connected</source>
         <translation>Họ kết nối tới</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="71" />
+        <location filename="../qml/PeersPage.qml" line="75" />
         <source>We connected</source>
         <translation>Ta kết nối tới</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="72" />
+        <location filename="../qml/PeersPage.qml" line="76" />
         <source>On your network</source>
         <translation>Cùng mạng của bạn</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="73" />
+        <location filename="../qml/PeersPage.qml" line="77" />
         <source>Found by %1</source>
         <translation>Tìm qua %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="101" />
+        <location filename="../qml/PeersPage.qml" line="105" />
         <source>Web seed</source>
         <translation>Web seed</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="103" />
+        <location filename="../qml/PeersPage.qml" line="107" />
         <source>Other programs</source>
         <translation>Chương trình khác</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="169" />
+        <location filename="../qml/PeersPage.qml" line="173" />
         <source>Back</source>
         <translation>Quay lại</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="209" />
+        <location filename="../qml/PeersPage.qml" line="213" />
         <source>Peers</source>
         <translation>Peer kết nối</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="241" />
+        <location filename="../qml/PeersPage.qml" line="245" />
         <source>%n tracker(s)</source>
         <translation><numerusform>%n tracker</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="242" />
+        <location filename="../qml/PeersPage.qml" line="246" />
         <source>Working: %1</source>
         <translation>Hoạt động: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="243" />
+        <location filename="../qml/PeersPage.qml" line="247" />
         <source>With errors: %1</source>
         <translation>Có lỗi: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="244" />
+        <location filename="../qml/PeersPage.qml" line="248" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="245" />
+        <location filename="../qml/PeersPage.qml" line="249" />
         <source>Sending to you: %1</source>
         <translation>Đang gửi cho bạn: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="246" />
+        <location filename="../qml/PeersPage.qml" line="250" />
         <source>Getting from you: %1</source>
         <translation>Đang nhận từ bạn: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="258" />
+        <location filename="../qml/PeersPage.qml" line="262" />
+        <source>Peer limit: %1</source>
+        <translation>Giới hạn số peer: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="262" />
+        <source>Peer limit</source>
+        <translation>Giới hạn số peer</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="264" />
+        <source>Limit the number of peers</source>
+        <translation>Giới hạn số lượng peer</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="273" />
         <source>Find an address, program or video</source>
         <translation>Tìm địa chỉ, chương trình hoặc video</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="263" />
+        <location filename="../qml/PeersPage.qml" line="278" />
         <source>Find a peer</source>
         <translation>Tìm peer</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="282" />
+        <location filename="../qml/PeersPage.qml" line="297" />
         <source>Graph</source>
         <translation>Đồ thị</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="282" />
+        <location filename="../qml/PeersPage.qml" line="297" />
         <source>World</source>
         <translation>Bản đồ thế giới</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="283" />
+        <location filename="../qml/PeersPage.qml" line="298" />
         <source>List</source>
         <translation>Danh sách</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="283" />
+        <location filename="../qml/PeersPage.qml" line="298" />
         <source>Trackers</source>
         <translation>Tracker</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="312" />
+        <location filename="../qml/PeersPage.qml" line="327" />
         <source>Exit full screen</source>
         <translation>Thoát toàn màn hình</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="312" />
+        <location filename="../qml/PeersPage.qml" line="327" />
         <source>Full screen</source>
         <translation>Toàn màn hình</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="366" />
+        <location filename="../qml/PeersPage.qml" line="384" />
         <source>No one is connected yet</source>
         <translation>Chưa có ai kết nối</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="374" />
+        <location filename="../qml/PeersPage.qml" line="392" />
         <source>Looking for peers through DHT and peer exchange.</source>
         <translation>Đang tìm peer qua DHT và trao đổi peer.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="375" />
+        <location filename="../qml/PeersPage.qml" line="393" />
         <source>Looking for peers through %n tracker(s).</source>
         <translation><numerusform>Đang tìm peer qua %n tracker.</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="376" />
+        <location filename="../qml/PeersPage.qml" line="394" />
         <source>Looking for peers through %n tracker(s), DHT and peer exchange.</source>
         <translation><numerusform>Đang tìm peer qua %n tracker, DHT và trao đổi peer.</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="383" />
+        <location filename="../qml/PeersPage.qml" line="401" />
         <source>Peers show up here as they connect.</source>
         <translation>Peer sẽ hiện ở đây khi kết nối.</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="408" />
+        <location filename="../qml/PeersPage.qml" line="426" />
         <source>Trackers: %1 of %2 answering</source>
         <translation>Tracker: %1/%2 phản hồi</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="409" />
+        <location filename="../qml/PeersPage.qml" line="427" />
         <source>See the trackers</source>
         <translation>Xem tracker</translation>
     </message>

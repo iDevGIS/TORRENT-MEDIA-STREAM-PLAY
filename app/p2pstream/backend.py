@@ -74,6 +74,7 @@ class Backend(QObject):
         if self._lang not in LANG_CODES:
             self._lang = "en"
         self.lib.set_rate_limits(int(settings.value("downLimit", 0)), int(settings.value("upLimit", 0)))
+        self.lib.set_peer_limit(int(settings.value("peerLimit", 0)))
         self.lib.set_storage_limit(int(settings.value("storageLimit", 0) or 0))
         hints = QGuiApplication.styleHints()
         hints.colorSchemeChanged.connect(lambda *_: self.themeChanged.emit())
@@ -974,6 +975,19 @@ class Backend(QObject):
     def setVideoLimits(self, lid: str, down: int, up: int):
         """One video's own speed limits, bytes/s; 0 = the limits for all videos. Kept in library.json."""
         self.lib.set_lesson_limits(lid, down, up)
+        self._tick()
+
+    @Slot(int)
+    def setPeerLimit(self, peers: int):
+        """The most peers at once over every video; 0 = the standard number. Remembered across restarts."""
+        self.settings.setValue("peerLimit", max(0, int(peers)))
+        self.lib.set_peer_limit(peers)
+        self._tick()
+
+    @Slot(str, int)
+    def setVideoPeerLimit(self, lid: str, peers: int):
+        """One video's own number of peers; 0 = only the number for all videos. Kept in library.json."""
+        self.lib.set_lesson_peer_limit(lid, peers)
         self._tick()
 
     @Slot(str, result="QVariantList")

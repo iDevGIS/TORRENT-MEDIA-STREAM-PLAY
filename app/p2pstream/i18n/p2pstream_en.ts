@@ -2562,6 +2562,54 @@
     </message>
 </context>
 <context>
+    <name>PeerLimitMenu</name>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="18" />
+        <source>Same as all videos</source>
+        <translation>Same as all videos</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="18" />
+        <source>Standard (%1)</source>
+        <translation>Standard (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="26" />
+        <source>Most peers at once for this video</source>
+        <translation>Most peers at once for this video</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="26" />
+        <source>Most peers at once for all videos</source>
+        <translation>Most peers at once for all videos</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="53" />
+        <source>Custom</source>
+        <translation>Custom</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="69" />
+        <source>Custom number of peers</source>
+        <translation>Custom number of peers</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="76" />
+        <source>Set</source>
+        <translation>Set</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="85" />
+        <source>A video can have fewer peers than all videos together, never more. At least 2.</source>
+        <translation>A video can have fewer peers than all videos together, never more. At least 2.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="86" />
+        <source>Fewer peers is lighter on your router and this PC, but videos may start and download slower.</source>
+        <translation>Fewer peers is lighter on your router and this PC, but videos may start and download slower.</translation>
+    </message>
+</context>
+<context>
     <name>PeerList</name>
     <message>
         <location filename="../qml/PeerList.qml" line="38" />
@@ -2612,182 +2660,197 @@
 <context>
     <name>PeersPage</name>
     <message>
-        <location filename="../qml/PeersPage.qml" line="59" />
+        <location filename="../qml/PeersPage.qml" line="63" />
         <source>Tracker</source>
         <translation>Tracker</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="60" />
+        <location filename="../qml/PeersPage.qml" line="64" />
         <source>DHT</source>
         <translation>DHT</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="61" />
+        <location filename="../qml/PeersPage.qml" line="65" />
         <source>Peer exchange</source>
         <translation>Peer exchange</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="62" />
+        <location filename="../qml/PeersPage.qml" line="66" />
         <source>Local network</source>
         <translation>Local network</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="63" />
+        <location filename="../qml/PeersPage.qml" line="67" />
         <source>Link or saved list</source>
         <translation>Link or saved list</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="68" />
+        <location filename="../qml/PeersPage.qml" line="72" />
         <source>Web seed · HTTP</source>
         <translation>Web seed · HTTP</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="70" />
+        <location filename="../qml/PeersPage.qml" line="74" />
         <source>Encrypted</source>
         <translation>Encrypted</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="71" />
+        <location filename="../qml/PeersPage.qml" line="75" />
         <source>They connected</source>
         <translation>They connected</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="71" />
+        <location filename="../qml/PeersPage.qml" line="75" />
         <source>We connected</source>
         <translation>We connected</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="72" />
+        <location filename="../qml/PeersPage.qml" line="76" />
         <source>On your network</source>
         <translation>On your network</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="73" />
+        <location filename="../qml/PeersPage.qml" line="77" />
         <source>Found by %1</source>
         <translation>Found by %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="101" />
+        <location filename="../qml/PeersPage.qml" line="105" />
         <source>Web seed</source>
         <translation>Web seed</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="103" />
+        <location filename="../qml/PeersPage.qml" line="107" />
         <source>Other programs</source>
         <translation>Other programs</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="169" />
+        <location filename="../qml/PeersPage.qml" line="173" />
         <source>Back</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="209" />
+        <location filename="../qml/PeersPage.qml" line="213" />
         <source>Peers</source>
         <translation>Peers</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="241" />
+        <location filename="../qml/PeersPage.qml" line="245" />
         <source>%n tracker(s)</source>
         <translation><numerusform>%n tracker</numerusform><numerusform>%n trackers</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="242" />
+        <location filename="../qml/PeersPage.qml" line="246" />
         <source>Working: %1</source>
         <translation>Working: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="243" />
+        <location filename="../qml/PeersPage.qml" line="247" />
         <source>With errors: %1</source>
         <translation>With errors: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="244" />
+        <location filename="../qml/PeersPage.qml" line="248" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform><numerusform>%n peers</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="245" />
+        <location filename="../qml/PeersPage.qml" line="249" />
         <source>Sending to you: %1</source>
         <translation>Sending to you: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="246" />
+        <location filename="../qml/PeersPage.qml" line="250" />
         <source>Getting from you: %1</source>
         <translation>Getting from you: %1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="258" />
+        <location filename="../qml/PeersPage.qml" line="262" />
+        <source>Peer limit: %1</source>
+        <translation>Peer limit: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="262" />
+        <source>Peer limit</source>
+        <translation>Peer limit</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="264" />
+        <source>Limit the number of peers</source>
+        <translation>Limit the number of peers</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="273" />
         <source>Find an address, program or video</source>
         <translation>Find an address, program or video</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="263" />
+        <location filename="../qml/PeersPage.qml" line="278" />
         <source>Find a peer</source>
         <translation>Find a peer</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="282" />
+        <location filename="../qml/PeersPage.qml" line="297" />
         <source>Graph</source>
         <translation>Graph</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="282" />
+        <location filename="../qml/PeersPage.qml" line="297" />
         <source>World</source>
         <translation>World</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="283" />
+        <location filename="../qml/PeersPage.qml" line="298" />
         <source>List</source>
         <translation>List</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="283" />
+        <location filename="../qml/PeersPage.qml" line="298" />
         <source>Trackers</source>
         <translation>Trackers</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="312" />
+        <location filename="../qml/PeersPage.qml" line="327" />
         <source>Exit full screen</source>
         <translation>Exit full screen</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="312" />
+        <location filename="../qml/PeersPage.qml" line="327" />
         <source>Full screen</source>
         <translation>Full screen</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="366" />
+        <location filename="../qml/PeersPage.qml" line="384" />
         <source>No one is connected yet</source>
         <translation>No one is connected yet</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="374" />
+        <location filename="../qml/PeersPage.qml" line="392" />
         <source>Looking for peers through DHT and peer exchange.</source>
         <translation>Looking for peers through DHT and peer exchange.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="375" />
+        <location filename="../qml/PeersPage.qml" line="393" />
         <source>Looking for peers through %n tracker(s).</source>
         <translation><numerusform>Looking for peers through %n tracker.</numerusform><numerusform>Looking for peers through %n trackers.</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="376" />
+        <location filename="../qml/PeersPage.qml" line="394" />
         <source>Looking for peers through %n tracker(s), DHT and peer exchange.</source>
         <translation><numerusform>Looking for peers through %n tracker, DHT and peer exchange.</numerusform><numerusform>Looking for peers through %n trackers, DHT and peer exchange.</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="383" />
+        <location filename="../qml/PeersPage.qml" line="401" />
         <source>Peers show up here as they connect.</source>
         <translation>Peers show up here as they connect.</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="408" />
+        <location filename="../qml/PeersPage.qml" line="426" />
         <source>Trackers: %1 of %2 answering</source>
         <translation>Trackers: %1 of %2 answering</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="409" />
+        <location filename="../qml/PeersPage.qml" line="427" />
         <source>See the trackers</source>
         <translation>See the trackers</translation>
     </message>

@@ -204,6 +204,7 @@ class PlayLib(FakeLib):
         self.moving = False
 
     def set_rate_limits(self, *a): pass
+    def set_peer_limit(self, *a): pass
     def set_storage_limit(self, *a): pass
     def poll(self): return []
     def save_index(self): pass

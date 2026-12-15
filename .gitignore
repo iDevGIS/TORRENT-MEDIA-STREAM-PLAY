@@ -34,3 +34,6 @@ desktop.ini
 
 # the relay key (deck/relay.py): written for release builds only, never in the public repository
 app/p2pstream/deck/relay_key.py
+
+# The site (tmsp.idevgis.com): kept local, not in this repo
+/www

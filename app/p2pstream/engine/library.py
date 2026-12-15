@@ -226,6 +226,8 @@ class Lesson:
     # this video's own speed limits, bytes/s; 0 = only the limits for all videos (set_rate_limits) apply
     down_limit: int = 0
     up_limit: int = 0
+    # the most peers this video connects to at once; 0 = no number of its own (set_peer_limit's is for all videos)
+    peer_limit: int = 0
     # web seeds the user added (BEP 19 URLs: an HTTP server holding the same files). Seeds that came in the
     # .torrent (url-list) or the magnet (ws=) are libtorrent's own and are not listed here.
     web_seeds: list = field(default_factory=list)
@@ -240,6 +242,8 @@ class Lesson:
 PEER_SOURCES = (("tracker", lt.peer_info.tracker), ("dht", lt.peer_info.dht), ("pex", lt.peer_info.pex),
                 ("lsd", lt.peer_info.lsd), ("resume", lt.peer_info.resume_data))
 UTP_SOCKET = 1 << 17                     # peer_info::utp_socket (the bindings leave it out)
+PEERS_STANDARD = int(lt.default_settings()["connections_limit"])    # 200: what libtorrent allows when nothing is set
+PEERS_LEAST = 2                          # libtorrent takes no fewer (a torrent's max_connections)
 
 
 def peer_row(p) -> dict:
@@ -1085,6 +1089,7 @@ class Library:
                 "reach": "" if self.all_paused else self.reach.state(), "reachWhy": self.reach.why(),
                 "port": self.ses.listen_port(),
                 "paused": self.all_paused, "downLimit": down_limit, "upLimit": up_limit,
+                "peerLimit": self.peer_limit(), "peerStandard": PEERS_STANDARD,
                 "used": self.used_bytes(), "storageLimit": self.storage_limit, "full": bool(self.full_paused),
                 "downloadDir": os.path.normpath(self.download_dir), "free": free_space(self.download_dir)}
 
@@ -1239,6 +1244,30 @@ class Library:
     def _apply_lesson_limits(lesson: Lesson, h: lt.torrent_handle) -> None:
         h.set_download_limit(lesson.down_limit if lesson.down_limit > 0 else -1)      # -1: no limit of its own
         h.set_upload_limit(lesson.up_limit if lesson.up_limit > 0 else -1)
+        h.set_max_connections(max(PEERS_LEAST, lesson.peer_limit) if lesson.peer_limit > 0 else -1)
+
+    # -- how many peers at once -----------------------------------------------------------
+    def set_peer_limit(self, peers: int) -> None:
+        """The most peers connected at once, over every video (0 = libtorrent's own number, PEERS_STANDARD).
+        Lowered while more are connected, libtorrent hangs up on the extra ones over the next seconds."""
+        peers = int(peers)
+        self.ses.apply_settings({"connections_limit": max(PEERS_LEAST, peers) if peers > 0 else PEERS_STANDARD})
+
+    def peer_limit(self) -> int:
+        n = int(self.ses.get_settings()["connections_limit"])
+        return 0 if n == PEERS_STANDARD else n
+
+    def set_lesson_peer_limit(self, lid: str, peers: int) -> None:
+        """One video's own number (0 = none: only the number for all videos holds). It counts inside that one,
+        as the speed limits do: a video can have fewer peers than all videos may, never more."""
+        lesson = self.lessons.get(lid)
+        if lesson is None:
+            return
+        lesson.peer_limit = max(PEERS_LEAST, int(peers)) if int(peers) > 0 else 0
+        h = self.handles.get(lid)
+        if h is not None and h.is_valid():
+            self._apply_lesson_limits(lesson, h)
+        self.save_index()
 
     # -- web seeds --------------------------------------------------------------
     # -- peers: who we are connected to ------------------------------------------------

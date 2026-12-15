@@ -341,7 +341,7 @@ def main(argv: list[str] | None = None) -> int:
             return next((k for k, v in library.lessons.items() if part in v.name.lower()),
                         next(iter(library.lessons)))
 
-        def dev_open():   # P2PSTREAM_DEV_OPEN=details|tree|limits|storage|about|ai[:on]|updates|whatsnew:<v>|play|phones[:pair|:link|:edit]|links[:link|:key|:new]|live[:on]: open a dialog/menu for the screenshot
+        def dev_open():   # P2PSTREAM_DEV_OPEN=details|tree|limits|storage|about|ai[:on]|updates|whatsnew:<v>|play|phones[:pair|:link|:edit]|links[:link|:key|:new]|live[:on]|peers[:limit|:video]: open a dialog/menu for the screenshot
             what = os.environ.get("P2PSTREAM_DEV_OPEN", "")
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
@@ -364,7 +364,7 @@ def main(argv: list[str] | None = None) -> int:
                 if what.endswith(":bottom"):
                     flick = window.findChild(QObject, "aboutFlick")
                     QTimer.singleShot(300, lambda: flick.setProperty(
-                        "contentY", max(0, flick.property("contentHeight") - flick.property("height"))))
+                        "contentY", int(os.environ.get("P2PSTREAM_DEV_Y", 0)) or max(0, flick.property("contentHeight") - flick.property("height"))))
             elif what == "updates":
                 QMetaObject.invokeMethod(window.findChild(QObject, "updates"), "showUpdates")
             elif what.startswith("whatsnew"):    # whatsnew:<version it was updated from>
@@ -391,6 +391,13 @@ def main(argv: list[str] | None = None) -> int:
                     if kind == "pick" and library.lessons:
                         QMetaObject.invokeMethod(window.findChild(QObject, "playlistPicker"), "ask", Q_ARG("QVariant", dev_video()),
                                                  Q_ARG("QVariant", -2), Q_ARG("QVariant", "A video"))
+            elif what.startswith("peers"):    # peers (the page), peers:limit (its limit menu), peers:video (one video's)
+                if what.endswith(":video") and library.lessons:
+                    window.setProperty("peersLesson", dev_video())
+                window.setProperty("peersOpen", True)
+                if ":" in what:
+                    QTimer.singleShot(600, lambda: QMetaObject.invokeMethod(
+                        window.findChild(QObject, "peersPage"), "openLimit"))
             elif what.startswith("live"):     # live (the Go live console), live:on (a room on air on the first video)
                 window.setProperty("liveOpen", True)
                 if what.endswith(":on") and library.lessons:

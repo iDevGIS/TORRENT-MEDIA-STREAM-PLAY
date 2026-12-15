@@ -132,6 +132,7 @@ def test_an_assistant_looks_plays_and_keeps_playlists(tmp_path):
         def set_paused(self, lid, paused): self.calls.append(("paused", lid, paused))
         def set_all_paused(self, paused): self.calls.append(("all_paused", paused))
         def set_rate_limits(self, down, up): self.calls.append(("limits", down, up))
+        def set_peer_limit(self, peers): pass
 
         def add(self, src):
             self.lessons["new"] = object()

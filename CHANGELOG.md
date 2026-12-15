@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.36.0] - 2026-12-16
+
+### Added
+- **Peer limit: how many peers the app connects to at once** (**Peers** page › **Peer limit**). For all videos
+  together (200 as standard; 20, 50, 100, 300, 500 or your own number), and, when the page shows one video, a number
+  of its own for that video, which can be lower than the one for all videos, never higher. Fewer peers is lighter on
+  a home router and on this PC; videos may start and download slower.
+
+### Changed
+- About: two more fields on the founder's card.
+
 ## [1.35.0] - 2026-12-15
 
 ### Added

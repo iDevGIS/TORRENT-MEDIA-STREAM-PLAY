@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.35.0)
+## The app (`app/`, v1.36.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 178 passed
+python -m pytest -q              # must print 179 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.35.0   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.36.0   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -105,6 +105,14 @@ python tools/version.py --set 1.35.0   # a new version: writes it for Windows, A
   the end (the Upload header landed at the bottom). Each section ends in a Custom row (a `TextField` in KB/s inside the
   menu, ticked when the limit is not a step); keep the steps few, the menu must fit the 620 px minimum window.
   The global `LimitMenu.qml` (9 steps + "Don't upload", 26 px rows) is exactly 620 px tall: a new row needs room made.
+- **Peer limit** (`Library.set_peer_limit` / `set_lesson_peer_limit`, setting `peerLimit`, `Lesson.peer_limit`,
+  `PeerLimitMenu.qml` on the Peers page's top bar: `peerLimitButton`; `tests/test_storage.py`): the most peers at
+  once. All videos = libtorrent's `connections_limit` (0 = its own 200, `PEERS_STANDARD`); one video =
+  `h.set_max_connections` (-1 = none of its own; set with the speed limits in `_apply_lesson_limits`), which counts
+  inside the first, as the speed limits do. libtorrent takes no fewer than 2. The page's button opens the video's
+  menu when the page shows one video, else all videos'; the menu is one file made twice (`video` is set where it
+  is made, so its Repeater's model never changes). Rows are plain numbers: `%n peer(s)` had no plural form in
+  this file's context and showed "20 peer(s)". Dev: `P2PSTREAM_DEV_OPEN=peers` / `peers:limit` / `peers:video`.
 - **Web seeds** (BEP 19; `Lesson.web_seeds`, `WebSeedPanel.qml`, `tests/test_webseed.py`, which serves files with its own
   Range server: `http.server` has no Range support). libtorrent joins web seed requests into ranges of up to
   `urlseed_max_request_bytes` (16 MB) sent in order on one connection, so the tail the player needs waited for the
@@ -757,7 +765,7 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   browser (who opens `https://example.com/`; the manifest's `<queries>`) and names its package; `_openLink` also
   refuses the same link twice in 10 s. Check on a phone: `adb shell pm get-app-links com.idevgis.tmspdeck`
   (`verified`; only an APK signed with the release key) and `am start -a android.intent.action.VIEW -d <link>`.
-  iOS: not tried on a device; Apple's servers cache the association file for a day or more.
+  iOS: เฮีย tried Universal Links on an iPhone (2026-12-16) and they work; Apple's servers cache the association file for a day or more.
   **Chat programs' own browsers** (LINE, Facebook, Instagram: เฮีย tapped a link in LINE on an iPhone and got the page)
   keep https links to themselves, so neither App Links nor Universal Links ever run. Two answers, both in every
   maker (`share.js OUT` / `appLink` / `inApp`, `share.dart kShareOut` / `fromAppLink`, `links.SHARE_OUT`): the link
@@ -975,6 +983,8 @@ copy ideas across instead. `cd POC && python test_stream.py` must print `ALL TES
 - **TMSP Deck**, beyond phase 1 (see its section above): watching from outside the home (relay + WebRTC, reusing
   Desktop Deck's desk_rtc; it plugs in under the HLS proxy), pairing links, a Live room (4 seats + broadcast), engine
   partners. Text subtitles as WebVTT and burned-in ASS / PGS when transcoding.
+- **A cluster hub** (เฮีย, 2026-12-16): the user's PCs linked to one another and working as one hub (the "engine
+  partners" above); not designed yet
 - Publish from the app
 - A signed catalog (a JSON list of magnets)
 - Code signing

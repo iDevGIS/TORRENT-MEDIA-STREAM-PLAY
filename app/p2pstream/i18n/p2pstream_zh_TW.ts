@@ -48,7 +48,7 @@
     <message>
         <location filename="../qml/AboutDialog.qml" line="16" />
         <source>Runs the whole show: product, code, releases and the community. Builds the AI agents that work alongside the team.</source>
-        <translation>統籌全局：產品、程式碼、發布和社群。也打造與團隊並肩工作的 AI AI 代理。</translation>
+        <translation>統籌全局：產品、程式碼、發布和社群。也打造與團隊並肩工作的 AI 代理。</translation>
     </message>
     <message>
         <location filename="../qml/AboutDialog.qml" line="20" />
@@ -2562,6 +2562,54 @@
     </message>
 </context>
 <context>
+    <name>PeerLimitMenu</name>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="18" />
+        <source>Same as all videos</source>
+        <translation>與所有影片相同</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="18" />
+        <source>Standard (%1)</source>
+        <translation>標準（%1）</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="26" />
+        <source>Most peers at once for this video</source>
+        <translation>同時連線的最大節點數（此影片）</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="26" />
+        <source>Most peers at once for all videos</source>
+        <translation>同時連線的最大節點數（所有影片）</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="53" />
+        <source>Custom</source>
+        <translation>自訂</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="69" />
+        <source>Custom number of peers</source>
+        <translation>自訂節點數</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="76" />
+        <source>Set</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="85" />
+        <source>A video can have fewer peers than all videos together, never more. At least 2.</source>
+        <translation>單一影片的節點數可以少於所有影片的上限，但不能更多。最少為 2。</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeerLimitMenu.qml" line="86" />
+        <source>Fewer peers is lighter on your router and this PC, but videos may start and download slower.</source>
+        <translation>節點越少，路由器和這台電腦的負擔越輕，但影片開始播放和下載可能會變慢。</translation>
+    </message>
+</context>
+<context>
     <name>PeerList</name>
     <message>
         <location filename="../qml/PeerList.qml" line="38" />
@@ -2612,182 +2660,197 @@
 <context>
     <name>PeersPage</name>
     <message>
-        <location filename="../qml/PeersPage.qml" line="59" />
+        <location filename="../qml/PeersPage.qml" line="63" />
         <source>Tracker</source>
         <translation>Tracker</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="60" />
+        <location filename="../qml/PeersPage.qml" line="64" />
         <source>DHT</source>
         <translation>DHT</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="61" />
+        <location filename="../qml/PeersPage.qml" line="65" />
         <source>Peer exchange</source>
         <translation>節點交換 (PEX)</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="62" />
+        <location filename="../qml/PeersPage.qml" line="66" />
         <source>Local network</source>
         <translation>區域網路</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="63" />
+        <location filename="../qml/PeersPage.qml" line="67" />
         <source>Link or saved list</source>
         <translation>連結或已儲存的清單</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="68" />
+        <location filename="../qml/PeersPage.qml" line="72" />
         <source>Web seed · HTTP</source>
         <translation>Web 種子 · HTTP</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="70" />
+        <location filename="../qml/PeersPage.qml" line="74" />
         <source>Encrypted</source>
         <translation>已加密</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="71" />
+        <location filename="../qml/PeersPage.qml" line="75" />
         <source>They connected</source>
         <translation>對方連入</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="71" />
+        <location filename="../qml/PeersPage.qml" line="75" />
         <source>We connected</source>
         <translation>我方連出</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="72" />
+        <location filename="../qml/PeersPage.qml" line="76" />
         <source>On your network</source>
         <translation>在你的區域網路內</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="73" />
+        <location filename="../qml/PeersPage.qml" line="77" />
         <source>Found by %1</source>
         <translation>透過 %1 找到</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="101" />
+        <location filename="../qml/PeersPage.qml" line="105" />
         <source>Web seed</source>
         <translation>Web 種子</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="103" />
+        <location filename="../qml/PeersPage.qml" line="107" />
         <source>Other programs</source>
         <translation>其他程式</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="169" />
+        <location filename="../qml/PeersPage.qml" line="173" />
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="209" />
+        <location filename="../qml/PeersPage.qml" line="213" />
         <source>Peers</source>
         <translation>連線的節點</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="241" />
+        <location filename="../qml/PeersPage.qml" line="245" />
         <source>%n tracker(s)</source>
         <translation><numerusform>%n 個 Tracker</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="242" />
+        <location filename="../qml/PeersPage.qml" line="246" />
         <source>Working: %1</source>
         <translation>正常：%1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="243" />
+        <location filename="../qml/PeersPage.qml" line="247" />
         <source>With errors: %1</source>
         <translation>出錯：%1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="244" />
+        <location filename="../qml/PeersPage.qml" line="248" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n 個節點</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="245" />
+        <location filename="../qml/PeersPage.qml" line="249" />
         <source>Sending to you: %1</source>
         <translation>正在傳給你：%1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="246" />
+        <location filename="../qml/PeersPage.qml" line="250" />
         <source>Getting from you: %1</source>
         <translation>正在從你接收：%1</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="258" />
+        <location filename="../qml/PeersPage.qml" line="262" />
+        <source>Peer limit: %1</source>
+        <translation>節點數限制：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="262" />
+        <source>Peer limit</source>
+        <translation>節點數限制</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="264" />
+        <source>Limit the number of peers</source>
+        <translation>限制節點數量</translation>
+    </message>
+    <message>
+        <location filename="../qml/PeersPage.qml" line="273" />
         <source>Find an address, program or video</source>
         <translation>依位址、程式或影片尋找</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="263" />
+        <location filename="../qml/PeersPage.qml" line="278" />
         <source>Find a peer</source>
         <translation>尋找節點</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="282" />
+        <location filename="../qml/PeersPage.qml" line="297" />
         <source>Graph</source>
         <translation>關係圖</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="282" />
+        <location filename="../qml/PeersPage.qml" line="297" />
         <source>World</source>
         <translation>世界地圖</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="283" />
+        <location filename="../qml/PeersPage.qml" line="298" />
         <source>List</source>
         <translation>清單</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="283" />
+        <location filename="../qml/PeersPage.qml" line="298" />
         <source>Trackers</source>
         <translation>Tracker</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="312" />
+        <location filename="../qml/PeersPage.qml" line="327" />
         <source>Exit full screen</source>
         <translation>結束全螢幕</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="312" />
+        <location filename="../qml/PeersPage.qml" line="327" />
         <source>Full screen</source>
         <translation>全螢幕</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="366" />
+        <location filename="../qml/PeersPage.qml" line="384" />
         <source>No one is connected yet</source>
         <translation>還沒有人連線</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="374" />
+        <location filename="../qml/PeersPage.qml" line="392" />
         <source>Looking for peers through DHT and peer exchange.</source>
         <translation>正在透過 DHT 和節點交換尋找節點。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="375" />
+        <location filename="../qml/PeersPage.qml" line="393" />
         <source>Looking for peers through %n tracker(s).</source>
         <translation><numerusform>正在透過 %n 個 Tracker 尋找節點。</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PeersPage.qml" line="376" />
+        <location filename="../qml/PeersPage.qml" line="394" />
         <source>Looking for peers through %n tracker(s), DHT and peer exchange.</source>
         <translation><numerusform>正在透過 %n 個 Tracker、DHT 和節點交換尋找節點。</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="383" />
+        <location filename="../qml/PeersPage.qml" line="401" />
         <source>Peers show up here as they connect.</source>
         <translation>節點連上後會顯示在這裡。</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="408" />
+        <location filename="../qml/PeersPage.qml" line="426" />
         <source>Trackers: %1 of %2 answering</source>
         <translation>Tracker：%2 個中 %1 個有回應</translation>
     </message>
     <message>
-        <location filename="../qml/PeersPage.qml" line="409" />
+        <location filename="../qml/PeersPage.qml" line="427" />
         <source>See the trackers</source>
         <translation>查看 Tracker</translation>
     </message>

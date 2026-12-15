@@ -29,6 +29,9 @@ Rectangle {
     readonly property int receivingCount: groups.reduce((n, g) => n + g.receiving, 0)
     readonly property real downTotal: groups.reduce((n, g) => n + g.rows.reduce((m, r) => m + r.down, 0), 0)
     readonly property real upTotal: groups.reduce((n, g) => n + g.rows.reduce((m, r) => m + r.up, 0), 0)
+    // the one video the page shows (its status), and the limit the button names: its own, else all videos'
+    readonly property var lesson: lessonId ? (backend.lessons.find((l) => l.id === lessonId) || null) : null
+    readonly property int limitNow: (lesson && lesson.peer_limit) || backend.totals.peerLimit || 0
     readonly property string filterTitle: lessonId && groups.length ? groups[0].title : ""
     readonly property int trackerCount: trackerGroups.reduce((n, g) => n + g.rows.length, 0)
     readonly property int trackersWorking: trackerGroups.reduce((n, g) => n + g.rows.filter((r) => r.state === "working").length, 0)
@@ -41,6 +44,7 @@ Rectangle {
         if (view === "trackers" || peerCount === 0) trackerGroups = backend.trackers(lessonId)
     }
     onLessonIdChanged: refresh()
+    function openLimit() { (lessonId !== "" ? videoPeerLimit : allPeerLimit).popup(limitBtn, 0, limitBtn.height + 6) }
     function setView(v) { view = v; if (appWindow) appWindow.peerView = v; refresh() }
     // a row of the list was clicked: the same peer on the map
     function showInGraph(key) { setView("graph"); graph.select(key, true) }
@@ -249,6 +253,17 @@ Rectangle {
                     elide: Text.ElideRight
                 }
             }
+            // how many peers at once: this video's own number when the page shows one video, else all videos'
+            AppButton {
+                id: limitBtn
+                objectName: "peerLimitButton"
+                kind: "ghost"; compact: true; implicitHeight: 36
+                iconName: "users"; iconSize: 16
+                text: page.limitNow > 0 ? qsTr("Peer limit: %1").arg(page.limitNow) : qsTr("Peer limit")
+                ink: page.limitNow > 0 ? Theme.accent : Theme.text
+                Accessible.name: qsTr("Limit the number of peers")
+                onClicked: page.openLimit()
+            }
             // search: dims everything else on the map, filters the list
             TextField {
                 id: search
@@ -314,6 +329,9 @@ Rectangle {
             }
         }
     }
+
+    PeerLimitMenu { id: allPeerLimit; objectName: "allPeerLimit" }
+    PeerLimitMenu { id: videoPeerLimit; objectName: "videoPeerLimit"; video: true; lesson: page.lesson }
 
     // -- the views ---------------------------------------------------------------------------------------------------
     PeerGraph {

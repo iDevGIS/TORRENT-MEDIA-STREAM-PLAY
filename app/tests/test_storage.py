@@ -102,6 +102,53 @@ def test_one_video_has_its_own_speed_limit(tmp_path, teacher):
     lib.shutdown()
 
 
+def test_the_number_of_peers_is_limited_for_all_videos_and_for_one(tmp_path, teacher):
+    """The most peers at once: libtorrent's connections_limit for every video, max_connections for one
+    (kept in library.json and set again when the library is opened)."""
+    import json
+
+    from p2pstream.engine.library import PEERS_STANDARD
+    src = tmp_path / "teacher" / "Lecture.mp4"
+    src.parent.mkdir(parents=True)
+    src.write_bytes(os.urandom(MB + 5))
+    magnet = teacher(str(src))
+    lib = student_library(tmp_path, limit=0)
+    assert lib.peer_limit() == 0 and lib.totals()["peerLimit"] == 0            # nothing set: libtorrent's own number
+    assert lib.ses.get_settings()["connections_limit"] == PEERS_STANDARD == lib.totals()["peerStandard"]
+    lib.set_peer_limit(50)
+    assert lib.ses.get_settings()["connections_limit"] == 50 and lib.totals()["peerLimit"] == 50
+    lib.set_peer_limit(1)                                                       # libtorrent takes no fewer than 2
+    assert lib.peer_limit() == 2
+    lib.set_peer_limit(0)
+    assert lib.ses.get_settings()["connections_limit"] == PEERS_STANDARD and lib.peer_limit() == 0
+
+    lesson, _ = lib.add(magnet)
+    h = lib.handles[lesson.id]
+    free = h.max_connections()                                                  # no number of its own
+    assert free > 100000 and lib.status(lesson.id)["peer_limit"] == 0
+    lib.set_lesson_peer_limit(lesson.id, 10)
+    assert h.max_connections() == 10 and lib.status(lesson.id)["peer_limit"] == 10
+    assert json.load(open(lib.index_path, encoding="utf-8"))["lessons"][0]["peer_limit"] == 10
+    lib.set_lesson_limits(lesson.id, 64 * 1024, 0)                              # a speed limit leaves it alone
+    assert h.max_connections() == 10
+    lib.set_lesson_peer_limit(lesson.id, 1)
+    assert h.max_connections() == 2
+    lib.set_lesson_peer_limit(lesson.id, 10)
+
+    h.connect_peer(("127.0.0.1", TEACHER_PORT))                                 # and it still downloads
+    wait(lambda: (lib.poll(), h.status().is_seeding)[1], 30, "the video with a limit of 10 peers")
+    lib.shutdown()
+
+    again = student_library(tmp_path, limit=0)                                  # opened again: the video's number is back
+    again.load()
+    assert again.lessons[lesson.id].peer_limit == 10
+    wait(lambda: lesson.id in again.handles and again.handles[lesson.id].is_valid(), 10, "the video again")
+    assert again.handles[lesson.id].max_connections() == 10
+    again.set_lesson_peer_limit(lesson.id, 0)
+    assert again.handles[lesson.id].max_connections() == free
+    again.shutdown()
+
+
 def test_start_one_while_everything_is_paused(tmp_path, teacher):
     """Pause everything, then start one video from its card: that one runs, the others stay paused (one by one),
     and a video paused by hand before stays paused too."""
