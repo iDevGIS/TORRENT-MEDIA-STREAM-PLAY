@@ -2041,77 +2041,77 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="134" />
+        <location filename="../qml/Main.qml" line="136" />
         <source>Share link copied. It opens in TMSP Deck, or on your Link page.</source>
         <translation>공유 링크를 복사했습니다. TMSP Deck이나 내 Link 페이지에서 열립니다.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="302" />
+        <location filename="../qml/Main.qml" line="304" />
         <source>%1 · %2 · %n watching</source>
         <translation><numerusform>%1 · %2 · %n대 시청 중</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="305" />
+        <location filename="../qml/Main.qml" line="307" />
         <source>Back to the player</source>
         <translation>플레이어로 돌아가기</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="311" />
+        <location filename="../qml/Main.qml" line="313" />
         <source>Open a .torrent file</source>
         <translation>.torrent 파일 열기</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="312" />
+        <location filename="../qml/Main.qml" line="314" />
         <source>Torrent files (*.torrent)</source>
         <translation>토렌트 파일 (*.torrent)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="356" />
+        <location filename="../qml/Main.qml" line="358" />
         <source>Drop to open</source>
         <translation>놓아서 열기</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="399" />
+        <location filename="../qml/Main.qml" line="401" />
         <source>The start of this video isn't here yet. Try again in a moment.</source>
         <translation>이 동영상의 앞부분이 아직 없습니다. 잠시 후 다시 시도하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="400" />
+        <location filename="../qml/Main.qml" line="402" />
         <source>This video isn't in the library any more.</source>
         <translation>이 동영상은 더 이상 보관함에 없습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="401" />
+        <location filename="../qml/Main.qml" line="403" />
         <source>The room could not start.</source>
         <translation>방을 시작할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="408" />
+        <location filename="../qml/Main.qml" line="410" />
         <source>Link copied. Anyone with it can watch.</source>
         <translation>링크를 복사했습니다. 링크가 있으면 누구나 볼 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="409" />
+        <location filename="../qml/Main.qml" line="411" />
         <source>Your videos are in the new folder.</source>
         <translation>동영상을 새 폴더로 옮겼습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="410" />
+        <location filename="../qml/Main.qml" line="412" />
         <source>The .torrent file is saved.</source>
         <translation>.torrent 파일을 저장했습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="411" />
+        <location filename="../qml/Main.qml" line="413" />
         <source>The .torrent file couldn’t be saved.</source>
         <translation>.torrent 파일을 저장하지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="412" />
+        <location filename="../qml/Main.qml" line="414" />
         <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
         <translation>동영상 정보가 아직 오지 않아 저장할 .torrent 파일이 없습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="362" />
+        <location filename="../qml/Main.qml" line="364" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>.torrent 파일 지원 · 앞부분만 받으면 바로 재생</translation>
     </message>

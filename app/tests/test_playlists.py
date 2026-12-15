@@ -244,6 +244,8 @@ def test_the_pc_plays_its_list_in_order_shuffled_and_again(tmp_path):
         changes, replays = [], []
         b.playlistsChanged.connect(lambda: changes.append(1))
         b.queueReplay.connect(lambda: replays.append(1))
+        moved = []
+        b.queueMoved.connect(lambda was, to: moved.append((was, to)))
         pid = b.newPlaylist("Mix")
         assert pid and b.newPlaylist("  ") == "" and changes
         assert b.addToPlaylist(pid, "album", -2) == 3 and b.addToPlaylist(pid, "film", -2) == 1
@@ -257,7 +259,9 @@ def test_the_pc_plays_its_list_in_order_shuffled_and_again(tmp_path):
         # in order, from the third item; Next and Previous; the end of the list
         assert b.playPlaylist(pid, 2) and lib.played[-1] == ("album", 2) and b.page == "player"
         assert b.queue["at"] == 2 and b.queue["no"] == 3 and b.queue["count"] == 5 and b.queue["next"] and b.queue["prev"]
+        assert not moved
         assert b.queueStep(1) and lib.played[-1] == ("film", 0) and b.lessonId == "film"
+        assert moved == [("album", "film")]       # on to another video: a live room goes along (deckbridge.liveMove)
         assert b.queueStep(1) and lib.played[-1] == ("show", 3) and not b.queue["next"]
         assert not b.queueStep(1) and b.queue["at"] == 4          # over: the last one stays
         assert b.queueStep(-1) and lib.played[-1] == ("film", 0)

@@ -2041,77 +2041,77 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="134" />
+        <location filename="../qml/Main.qml" line="136" />
         <source>Share link copied. It opens in TMSP Deck, or on your Link page.</source>
         <translation>分享链接已复制，会在 TMSP Deck 或你的 Link 页面打开。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="302" />
+        <location filename="../qml/Main.qml" line="304" />
         <source>%1 · %2 · %n watching</source>
         <translation><numerusform>%1 · %2 · %n 台在看</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="305" />
+        <location filename="../qml/Main.qml" line="307" />
         <source>Back to the player</source>
         <translation>返回播放器</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="311" />
+        <location filename="../qml/Main.qml" line="313" />
         <source>Open a .torrent file</source>
         <translation>打开 .torrent 文件</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="312" />
+        <location filename="../qml/Main.qml" line="314" />
         <source>Torrent files (*.torrent)</source>
         <translation>种子文件 (*.torrent)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="356" />
+        <location filename="../qml/Main.qml" line="358" />
         <source>Drop to open</source>
         <translation>松开即可打开</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="399" />
+        <location filename="../qml/Main.qml" line="401" />
         <source>The start of this video isn't here yet. Try again in a moment.</source>
         <translation>此视频的开头还没下载到。请稍后再试。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="400" />
+        <location filename="../qml/Main.qml" line="402" />
         <source>This video isn't in the library any more.</source>
         <translation>此视频已不在资料库中。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="401" />
+        <location filename="../qml/Main.qml" line="403" />
         <source>The room could not start.</source>
         <translation>房间无法启动。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="408" />
+        <location filename="../qml/Main.qml" line="410" />
         <source>Link copied. Anyone with it can watch.</source>
         <translation>链接已复制，拿到链接的人都能观看。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="409" />
+        <location filename="../qml/Main.qml" line="411" />
         <source>Your videos are in the new folder.</source>
         <translation>视频已移到新文件夹。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="410" />
+        <location filename="../qml/Main.qml" line="412" />
         <source>The .torrent file is saved.</source>
         <translation>.torrent 文件已保存。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="411" />
+        <location filename="../qml/Main.qml" line="413" />
         <source>The .torrent file couldn’t be saved.</source>
         <translation>无法保存 .torrent 文件。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="412" />
+        <location filename="../qml/Main.qml" line="414" />
         <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
         <translation>视频信息尚未到达，所以还没有可保存的 .torrent 文件。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="362" />
+        <location filename="../qml/Main.qml" line="364" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>支持 .torrent 文件 · 开头下载完即可播放</translation>
     </message>

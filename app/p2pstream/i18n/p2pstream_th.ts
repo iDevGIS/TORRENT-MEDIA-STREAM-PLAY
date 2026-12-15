@@ -2041,77 +2041,77 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="134" />
+        <location filename="../qml/Main.qml" line="136" />
         <source>Share link copied. It opens in TMSP Deck, or on your Link page.</source>
         <translation>คัดลอกลิงก์แชร์แล้ว เปิดได้ใน TMSP Deck หรือบนหน้า Link ของคุณ</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="302" />
+        <location filename="../qml/Main.qml" line="304" />
         <source>%1 · %2 · %n watching</source>
         <translation><numerusform>%1 · %2 · ดูอยู่ %n เครื่อง</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="305" />
+        <location filename="../qml/Main.qml" line="307" />
         <source>Back to the player</source>
         <translation>กลับไปที่เครื่องเล่น</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="311" />
+        <location filename="../qml/Main.qml" line="313" />
         <source>Open a .torrent file</source>
         <translation>เปิดไฟล์ .torrent</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="312" />
+        <location filename="../qml/Main.qml" line="314" />
         <source>Torrent files (*.torrent)</source>
         <translation>ไฟล์ทอร์เรนต์ (*.torrent)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="356" />
+        <location filename="../qml/Main.qml" line="358" />
         <source>Drop to open</source>
         <translation>ปล่อยเพื่อเปิด</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="399" />
+        <location filename="../qml/Main.qml" line="401" />
         <source>The start of this video isn't here yet. Try again in a moment.</source>
         <translation>ต้นวิดีโอนี้ยังโหลดมาไม่ถึง ลองใหม่อีกสักครู่</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="400" />
+        <location filename="../qml/Main.qml" line="402" />
         <source>This video isn't in the library any more.</source>
         <translation>วิดีโอนี้ไม่อยู่ในคลังแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="401" />
+        <location filename="../qml/Main.qml" line="403" />
         <source>The room could not start.</source>
         <translation>เปิดห้องไม่สำเร็จ</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="408" />
+        <location filename="../qml/Main.qml" line="410" />
         <source>Link copied. Anyone with it can watch.</source>
         <translation>คัดลอกลิงก์แล้ว ใครมีลิงก์นี้ก็ดูได้</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="409" />
+        <location filename="../qml/Main.qml" line="411" />
         <source>Your videos are in the new folder.</source>
         <translation>ย้ายวิดีโอไปโฟลเดอร์ใหม่แล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="410" />
+        <location filename="../qml/Main.qml" line="412" />
         <source>The .torrent file is saved.</source>
         <translation>บันทึกไฟล์ .torrent แล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="411" />
+        <location filename="../qml/Main.qml" line="413" />
         <source>The .torrent file couldn’t be saved.</source>
         <translation>บันทึกไฟล์ .torrent ไม่ได้</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="412" />
+        <location filename="../qml/Main.qml" line="414" />
         <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
         <translation>ยังไม่ได้ข้อมูลของวิดีโอ จึงยังไม่มีไฟล์ .torrent ให้บันทึก</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="362" />
+        <location filename="../qml/Main.qml" line="364" />
         <source>.torrent files · Plays as soon as the start arrives</source>
         <translation>รับไฟล์ .torrent · เริ่มเล่นได้ทันทีที่โหลดหัวไฟล์เสร็จ</translation>
     </message>

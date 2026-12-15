@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.34.8)
+## The app (`app/`, v1.34.9)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.34.8   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.34.9   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -394,8 +394,10 @@ python tools/version.py --set 1.34.8   # a new version: writes it for Windows, A
   `volume-gain` (dB, apart from the user's volume; a 40 ms timer from `file-loaded`, `crossfade.gain_db` = quarter
   sine, so the two add up to the same loudness), never an extra `af` (a rebuild gaps the sound). Song into song only
   (`queue.nextMusic`), not for Repeat one, casting or paused. **With a live room** (it was off there until 1.34.8:
-  songs cut, and เฮีย said so) only into a song of the same video (`queue.nextSame`: the room follows the player
-  inside one video): `PlayerPage.fadeTick` calls `deck.liveFade(file, length, seconds)` before it steps,
+  songs cut, and เฮีย said so; into another album's song since 1.34.9): **the room follows a playlist to another
+  video** (it stayed on the old one, ended, before): `Backend.queueMoved(from, to)` -> `Main` -> `deck.liveMove`
+  sets the room's `lid` and its `episode` to `MOVING`, so `liveFollow` leaves the old feed alone (it plays its
+  song out) and moves the room once the player has the new file. `PlayerPage.fadeTick` calls `deck.liveFade(file, length, seconds)` before it steps,
   `DeckBridge.liveFollow` then moves the room at the first report of the new file (no wait for "plays on
   steadily") with `tail=`, and the new `Feed`'s `SongStream` mixes the two itself (`songpic._Mix`: both decoded
   with PyAV to 48 kHz, `afade` qsin down / up from where the feed began in the new song, `amix normalize=0`, sent

@@ -31,6 +31,7 @@ from .deck.session import Info
 
 log = logging.getLogger("p2pstream.deck")
 GUI_WAIT = 10.0
+MOVING = -2          # live.Room.episode while the room waits for the player to open another video (liveMove)
 
 
 class _Gui(QObject):
@@ -791,7 +792,21 @@ class DeckBridge(QObject):
                 self._live_switch(room.lid, st.file_index, position)
             return
         self._live_seen = None
+        if room.episode == MOVING:       # the playlist went on to another video and its file is not open yet
+            return
         room.follow(position, paused)
+
+    @Slot(str)
+    def liveMove(self, lid: str):
+        """The playlist went on from the room's video to another one: the room goes along (liveFollow moves it once
+        the player has that file, with a crossfade when one began). The phones stay seated."""
+        if self.server is None or not self.server.live.on or lid not in self.lib.lessons:
+            return
+        room = self.server.live
+        room.lid, room.episode = lid, MOVING
+        self._live_seen = None
+        self._live_last = room.summary()
+        self.liveChanged.emit()
 
     @Slot(str, float, float)
     def liveFade(self, path: str, duration: float, seconds: float):

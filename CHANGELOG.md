@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.34.9] - 2026-12-15
+
+### Changed
+- **A live room goes along when a playlist moves on to another album or video.** It used to stay on the one it
+  was opened on, which had ended. Songs crossfade there too: from one album's song into another album's, on the
+  PC and in the room alike.
+
 ## [1.34.8] - 2026-12-15
 
 ### Changed

@@ -63,6 +63,8 @@ ApplicationWindow {
             else win.miniPlayer = false
         }
         function onPlayerRaised() { win.miniPlayer = false }
+        // a playlist went on to another video while its live room was on air: the room goes along
+        function onQueueMoved(from, to) { if (deck.live.on && deck.live.id === from) deck.liveMove(to) }
     }
     readonly property bool isFull: win.visibility === Window.FullScreen
     // Fullscreen one pixel taller than the screen. A window exactly the size of the screen makes the GPU driver

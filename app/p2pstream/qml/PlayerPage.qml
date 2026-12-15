@@ -271,13 +271,13 @@ Item {
         backend.queueJump(at)
     }
     // Crossfade: a song of a playlist into the next song (crossfade.py). The file must be all on this PC (the tail
-    // of the old song is read from disk); not for Repeat one or while casting. With a live room only into a song of
-    // the same album: the room mixes the two itself (deck.liveFade). A few seconds before the fade the tail is
-    // opened; at the fade the list steps on.
+    // of the old song is read from disk); not for Repeat one or while casting. With a live room the room mixes the
+    // two itself (deck.liveFade; into another album too: Main's onQueueMoved takes the room along). A few seconds
+    // before the fade the tail is opened; at the fade the list steps on.
     property bool fadeReady: false
     readonly property int fadeSecs: backend.crossfade
     readonly property bool canFade: queued && album && fadeSecs > 0 && !casting && !isPaused && !!queue.next && !!queue.nextMusic
-                                    && backend.queueRepeat !== "one" && (!deck.live.on || (liveHere && !!queue.nextSame))
+                                    && backend.queueRepeat !== "one" && (!deck.live.on || liveHere)
                                     && dur > fadeSecs * 3
     function fadeTick() {
         const left = dur - pos
