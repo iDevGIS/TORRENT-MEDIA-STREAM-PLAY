@@ -1120,6 +1120,30 @@
    "h": 800,
    "title": "10c One track or episode from the library · dark",
    "is_interactive": true
+  },
+  "MainAi.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01t AI control · an AI assistant on this PC runs the app over MCP: the switch (this PC only, with a key), what it may do (Look only / Play / Manage), Copy the command, what it asked lately",
+   "w": 1280,
+   "x": 59160,
+   "y": 0
+  },
+  "MainAiDark.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01t AI control · dark",
+   "w": 1280,
+   "x": 59160,
+   "y": 1200
+  },
+  "MainAiOff.dc.html": {
+   "h": 800,
+   "is_interactive": true,
+   "title": "01t AI control · off, as first met (nothing listens; This PC › AI control in the sidebar)",
+   "w": 1280,
+   "x": 60520,
+   "y": 0
   }
  },
  "createdOnFiles": {
@@ -1529,7 +1553,10 @@
   "PlaylistsPick.dc.html",
   "PlaylistsPickDark.dc.html",
   "PlaylistsTree.dc.html",
-  "PlaylistsTreeDark.dc.html"
+  "PlaylistsTreeDark.dc.html",
+  "MainAi.dc.html",
+  "MainAiDark.dc.html",
+  "MainAiOff.dc.html"
  ],
  "pages": [],
  "title": "P2P Stream Play — App Interface (Phase 1)"

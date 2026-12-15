@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.35.0] - 2026-12-15
+
+### Added
+- **AI control: an AI assistant on this PC can run the app** (**This PC › AI control** in the sidebar; off until you
+  turn it on). The app becomes an MCP server on this computer only (`127.0.0.1`, with a key): tell Claude, or any
+  assistant that knows MCP, "play the next episode", "make a playlist of the quiet songs", "what is playing?".
+  You pick what it may do: **Look only** (the library, what plays, playlists), **Play** (also the player and this
+  PC's playlists) or **Manage** (also pausing downloads, speed limits and adding a video by magnet link). No level
+  lets it remove a video or its files, or reach phones, Link, the live room or these settings. **Copy the command
+  for Claude Code** connects it in one paste; **New key** shuts every assistant out. PRIVACY.md says what an
+  assistant gets.
+
 ## [1.34.9] - 2026-12-15
 
 ### Changed

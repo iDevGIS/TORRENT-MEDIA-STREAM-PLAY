@@ -19,6 +19,7 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from . import APP_NAME, DISPLAY_NAME, ORG_NAME, TAGLINE, __version__, crossfade, geo, snapshots  # noqa: E402
 from .backend import Backend  # noqa: E402
+from .aibridge import AiBridge  # noqa: E402
 from .caster import Caster  # noqa: E402
 from .deckbridge import DeckBridge  # noqa: E402
 from .smtc import MediaControls  # noqa: E402
@@ -206,6 +207,8 @@ def main(argv: list[str] | None = None) -> int:
     deck = DeckBridge(library, data_dir)      # TMSP Deck: phones watch from this PC (listens only once one pairs)
     engine.rootContext().setContextProperty("deck", deck)
     backend.use_playlists(deck.lists)         # this PC's playlists live in the store the phones' are in
+    ai = AiBridge(library, backend, settings, data_dir)   # AI control: an MCP server on 127.0.0.1, off until asked for
+    engine.rootContext().setContextProperty("ai", ai)
     media_controls = MediaControls()
     engine.rootContext().setContextProperty("mediaControls", media_controls)
     engine.rootContext().setContextProperty("appName", DISPLAY_NAME)
@@ -261,6 +264,7 @@ def main(argv: list[str] | None = None) -> int:
             w.hide()
         app.processEvents()
         caster.stop()
+        ai.stop()
         deck.stop()
         crossfade.stop_all()
         media_controls.close()
@@ -337,7 +341,7 @@ def main(argv: list[str] | None = None) -> int:
             return next((k for k, v in library.lessons.items() if part in v.name.lower()),
                         next(iter(library.lessons)))
 
-        def dev_open():   # P2PSTREAM_DEV_OPEN=details|tree|limits|storage|about|updates|whatsnew:<v>|play|phones[:pair|:link|:edit]|links[:link|:key|:new]|live[:on]: open a dialog/menu for the screenshot
+        def dev_open():   # P2PSTREAM_DEV_OPEN=details|tree|limits|storage|about|ai[:on]|updates|whatsnew:<v>|play|phones[:pair|:link|:edit]|links[:link|:key|:new]|live[:on]: open a dialog/menu for the screenshot
             what = os.environ.get("P2PSTREAM_DEV_OPEN", "")
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
@@ -351,6 +355,10 @@ def main(argv: list[str] | None = None) -> int:
                 from PySide6.QtCore import QPoint
                 g = app.primaryScreen().availableGeometry()
                 tray.show_menu(QPoint(g.right() - 200, g.bottom() - 4))
+            elif what.startswith("ai"):        # ai, or ai:on (switched on for the picture: a scratch profile only)
+                if what == "ai:on":
+                    ai.on = True
+                QMetaObject.invokeMethod(window.findChild(QObject, "aiDialog"), "show")
             elif what.startswith("about"):     # about, or about:bottom (scrolled to the end)
                 QMetaObject.invokeMethod(window.findChild(QObject, "about"), "show")
                 if what.endswith(":bottom"):

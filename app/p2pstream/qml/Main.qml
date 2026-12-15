@@ -119,7 +119,7 @@ ApplicationWindow {
     // Menus become windows of their own while it is on (else they open hidden under the video); a dialog as a window
     // gets a system title bar, so while one is open the player leaves HDR mode instead (PlayerPage, nativeOutput)
     readonly property int popupKind: playerLoader.item ? playerLoader.item.popupKind : Popup.Item
-    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible || peersOpen || phonesOpen || linksOpen || liveOpen || playlistsOpen || playlistPicker.visible
+    readonly property bool dialogOpen: storageDialog.visible || updateDialog.visible || aboutDialog.visible || aiDialog.visible || peersOpen || phonesOpen || linksOpen || liveOpen || playlistsOpen || playlistPicker.visible
 
     // Peers: a page of its own over the library or the player (the player keeps playing under it). Opened from the
     // sidebar's Online card (every video) and the details dialog's Peers tile (that video).
@@ -162,6 +162,7 @@ ApplicationWindow {
         onOpenStorage: storageDialog.show()
         onOpenUpdates: updateDialog.showUpdates()
         onOpenAbout: aboutDialog.show()
+        onOpenAi: aiDialog.show()
         onOpenPeers: win.openPeers("")
         onOpenPhones: (pair) => {
             win.phonesOpen = true
@@ -203,6 +204,8 @@ ApplicationWindow {
     // About: the app and the people who make it (the sidebar's "About" link, the tray menu)
     function openAbout() { aboutDialog.show() }
     AboutDialog { id: aboutDialog; objectName: "about" }
+    // AI control: an assistant on this PC runs the app over MCP (the sidebar's card under This PC)
+    AiDialog { id: aiDialog; objectName: "aiDialog" }
     Component.onCompleted: {
         const before = updater.takeUpdatedFrom()      // the first start after an update: what changed
         if (before) Qt.callLater(() => updateDialog.showWhatsNew(before))

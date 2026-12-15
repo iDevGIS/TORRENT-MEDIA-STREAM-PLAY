@@ -171,6 +171,13 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
               </sc-if>
               <span style="font-size: 11.5px; color: {{c.dim}}">{{storageLine}}</span>
             </button>
+            <!-- AI control (aiCard): an assistant on this PC over MCP; one line, its state says the level -->
+            <button type="button" class="scard" onClick="{{ai.open}}" style="height: 42px; padding: 0 14px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{c.line}}; display: flex; align-items: center; gap: 8px; color: {{c.text}}; font: inherit; text-align: left; cursor: pointer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{ai.sparkInk}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ai.iSpark}}"></path></svg>
+              <strong style="flex: 1; font-size: 13px; font-weight: 600">AI control</strong>
+              <sc-if value="{{ai.on}}" hint-placeholder-val="{{ true }}"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{c.green}}" aria-hidden="true"></span></sc-if>
+              <span style="font-size: 11px; color: {{c.dim}}">{{ai.cardState}}</span>
+            </button>
           </div></div>
 
           <!-- Network: the Online card (onlineCard): header + pause/start everything (pauseAllButton) + gauge (speed
@@ -741,9 +748,73 @@ button:focus-visible,a:focus-visible{outline:2px solid #8B93FF;outline-offset:2p
       </div>
     </div>
   </sc-if>
+
+  <!-- AI control (AiDialog.qml): the switch on the MCP server (127.0.0.1 only, with a key), what an assistant may
+       do (look / play / manage), how to connect one (Copy puts the command with its key on the clipboard: the key
+       is never shown) and what it asked for lately. No level removes a video or reaches phones, Link or Live. -->
+  <sc-if value="{{ai.shown}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 10">
+      <div role="dialog" aria-modal="true" aria-label="AI control" style="width: 580px; box-sizing: border-box; padding: 22px; border-radius: 20px; background: {{c.card2}}; border: 1px solid {{c.line}}; box-shadow: {{c.shadow}}; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ai.iSpark}}"></path></svg>
+          <strong style="flex: 1; font-size: 20px; font-weight: 700">AI control</strong>
+          <button type="button" class="btn" onClick="{{ai.close}}" aria-label="{{t.close}}" style="width: 34px; height: 34px; border: 0; border-radius: 10px; background: transparent; color: {{c.text}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div style="padding: 12px 14px; border-radius: 14px; background: {{c.card}}; border: 1px solid {{ai.switchLine}}; display: flex; align-items: center; gap: 12px">
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+            <strong style="font-size: 14px; font-weight: 600">Let an AI assistant on this PC in</strong>
+            <span style="font-size: 12px; color: {{c.dim}}">{{ai.stateLine}}</span>
+          </span>
+          <button type="button" class="btn" role="switch" aria-checked="{{ai.on}}" aria-label="AI control" onClick="{{ai.toggle}}" style="width: 44px; height: 26px; flex-shrink: 0; padding: 0; border: 0; border-radius: 13px; background: {{ai.switchBg}}; position: relative; cursor: pointer"><span style="position: absolute; top: 3px; left: {{ai.knobX}}; width: 20px; height: 20px; border-radius: 10px; background: #FFFFFF; transition: left .12s"></span></button>
+        </div>
+        <strong style="font-size: 13px; font-weight: 600">What it may do</strong>
+        <div role="radiogroup" style="display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{ai.levels}}" as="lv" hint-placeholder-count="3">
+            <button type="button" class="btn" role="radio" aria-checked="{{lv.on}}" onClick="{{lv.pick}}" style="height: 46px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: {{lv.border}}; background: {{lv.bg}}; color: {{c.text}}; font: inherit; text-align: left; display: flex; align-items: center; gap: 10px; cursor: pointer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{lv.ink}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{lv.icon}}"></path></svg>
+              <strong style="width: 84px; font-size: 13px; font-weight: 600; color: {{lv.ink}}">{{lv.name}}</strong>
+              <span style="flex: 1; font-size: 12px; color: {{c.dim}}">{{lv.text}}</span>
+              <sc-if value="{{lv.on}}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+            </button>
+          </sc-for>
+        </div>
+        <span style="font-size: 12px; line-height: 1.45; color: {{c.faint}}">At no level can it remove a video or its files, or reach phones, Link, the live room or these settings.</span>
+        <strong style="margin-top: 2px; font-size: 13px; font-weight: 600">Connect an assistant</strong>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; opacity: {{ai.connectOpacity}}">
+          <button type="button" class="btn" onClick="{{ai.copy}}" style="height: 34px; padding: 0 14px 0 12px; border-radius: 10px; border: 0; background: {{c.primary}}; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; box-shadow: {{c.glowSm}}; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ai.copyIcon}}"></path></svg>{{ai.copyText}}</button>
+          <button type="button" class="btn" style="height: 34px; padding: 0 14px 0 12px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7l-5 5 5 5M15.5 7l5 5-5 5"></path></svg>Copy as JSON</button>
+          <sc-if value="{{ai.notAsking}}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="btn" onClick="{{ai.ask}}" style="height: 34px; padding: 0 14px 0 12px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 13l8-8M16 8l2.5 2.5M19 5l1.5 1.5"></path></svg>New key</button>
+          </sc-if>
+        </div>
+        <sc-if value="{{ai.asking}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 10px 10px 10px 12px; border-radius: 12px; background: {{ai.warnBg}}; display: flex; align-items: center; gap: 8px">
+            <span style="flex: 1; font-size: 12px; line-height: 1.4; color: {{ai.warnInk}}">A new key shuts out every assistant you connected, until you give it the new command.</span>
+            <button type="button" class="btn" onClick="{{ai.unask}}" style="height: 32px; padding: 0 12px; border-radius: 10px; border: 1px solid {{c.line}}; background: {{c.card}}; color: {{c.text}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Make a new key</button>
+            <button type="button" class="btn" onClick="{{ai.unask}}" style="height: 32px; padding: 0 12px; border-radius: 10px; border: 0; background: transparent; color: {{c.text}}; font: inherit; font-size: 13px; cursor: pointer">{{t.cancel}}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ai.notAsking}}" hint-placeholder-val="{{ true }}">
+          <span style="font-size: 12px; line-height: 1.45; color: {{c.faint}}">The command holds the key: paste it only into an assistant you trust. What an assistant reads here (titles, playlists) goes to the service that runs it.</span>
+        </sc-if>
+        <div style="margin-top: 2px; display: flex; align-items: baseline">
+          <strong style="flex: 1; font-size: 13px; font-weight: 600">Asked lately</strong>
+          <sc-if value="{{ai.on}}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; color: {{c.faint}}">Calls since the app started: 14</span></sc-if>
+        </div>
+        <sc-if value="{{ai.on}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; gap: 6px; flex-wrap: wrap">
+            <sc-for list="{{ai.calls}}" as="k" hint-placeholder-count="6">
+              <span style="height: 24px; padding: 0 9px; border-radius: 8px; background: {{k.bg}}; display: inline-flex; align-items: center; gap: 6px"><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{k.ink}}">{{k.tool}}</span><span style="font-size: 11px; color: {{c.faint}}">{{k.at}}</span></span>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ai.off}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: {{c.faint}}">Nothing yet.</span></sc-if>
+      </div>
+    </div>
+  </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"dropping":{"editor":"boolean","default":false},"lang":{"editor":"enum","options":["th","en","ja","ko","zh","vi","id"],"default":"en"},"langMenu":{"editor":"boolean","default":false},"dialog":{"editor":"enum","options":["none","storage","updates","whatsnew","about"],"default":"none"},"update":{"editor":"enum","options":["none","available","downloading","ready"],"default":"none"},"reach":{"editor":"enum","options":["ok","blocked"],"default":"ok"},"paused":{"editor":"boolean","default":false},"live":{"editor":"boolean","default":false},"adding":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["grid","tiles","list","details","tree"],"default":"grid"},"groups":{"editor":"boolean","default":false},"data":{"editor":"enum","options":["sample","films"],"default":"sample"},"sort":{"editor":"enum","options":["none","name","state","progress","size"],"default":"none"},"wide":{"editor":"boolean","default":false},"mini":{"editor":"enum","options":["none","video","music"],"default":"none"},"menu":{"editor":"enum","options":["none","video"],"default":"none"},"fold":{"editor":"enum","options":["none","library","phones","link","together","pc","network","several"],"default":"none"},"side":{"editor":"enum","options":["top","bottom"],"default":"top"},"playing":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"os":{"editor":"enum","options":["windows","mac"],"default":"windows"},"dropping":{"editor":"boolean","default":false},"lang":{"editor":"enum","options":["th","en","ja","ko","zh","vi","id"],"default":"en"},"langMenu":{"editor":"boolean","default":false},"dialog":{"editor":"enum","options":["none","storage","updates","whatsnew","about","ai","aiOff"],"default":"none"},"update":{"editor":"enum","options":["none","available","downloading","ready"],"default":"none"},"reach":{"editor":"enum","options":["ok","blocked"],"default":"ok"},"paused":{"editor":"boolean","default":false},"live":{"editor":"boolean","default":false},"adding":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["grid","tiles","list","details","tree"],"default":"grid"},"groups":{"editor":"boolean","default":false},"data":{"editor":"enum","options":["sample","films"],"default":"sample"},"sort":{"editor":"enum","options":["none","name","state","progress","size"],"default":"none"},"wide":{"editor":"boolean","default":false},"mini":{"editor":"enum","options":["none","video","music"],"default":"none"},"menu":{"editor":"enum","options":["none","video"],"default":"none"},"fold":{"editor":"enum","options":["none","library","phones","link","together","pc","network","several"],"default":"none"},"side":{"editor":"enum","options":["top","bottom"],"default":"top"},"playing":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
 // The app icon (app/p2pstream/qml/logo.svg), the same file as the window, tray and .exe icon.
 const LOGO_SRC = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MUEzMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwRiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjJEM0VFIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNDcyQjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDNEI1RkQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4QjVDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJodWIiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQTc4QkZBIiBzdG9wLW9wYWNpdHk9IjAuNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBNzhCRkEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0E1RjNGQyIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzIyRDNFRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4OTFCMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMjUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMC40OCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjEiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2wiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2IiIHgxPSIwIiB5MT0iMCIgeDI9IjAuMyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0Y1RjNGRiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDNEI1RkQiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JpbSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC4yIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC40NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnc2giIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuMDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2NvcmUiIGN4PSIwLjQiIGN5PSIwLjUiIHI9IjAuNjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhCNUNGNiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOEI1Q0Y2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNndykiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMDgiIHN0cm9rZS13aWR0aD0iNC41Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3JpbmcpIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAxNC41IDQuNiAwIDIwMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDMyIDMyKSIvPjxjaXJjbGUgY3g9IjMyLjUzIiBjeT0iMzIiIHI9IjE3LjY1IiBmaWxsPSJ1cmwoI2h1YikiLz48cGF0aCBkPSJNMjcuNDAgMjQuMjBMNDMuNDAgMzMuODBMMjcuNDAgNDMuNDBaIiBmaWxsPSIjMDIwNjE3IiBmaWxsLW9wYWNpdHk9Ii41IiBzdHJva2U9IiMwMjA2MTciIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnY29yZSkiIHN0cm9rZT0idXJsKCNnY29yZSkiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIyLjQwTDQzLjIwIDMyLjAwTDI3LjIwIDQxLjYwWiIgZmlsbD0idXJsKCNnYikiIHN0cm9rZT0idXJsKCNnYikiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3LjIwIDIzLjU1TDI4LjE2IDIyLjk4TDM4LjcyIDI5LjMxTDI3LjIwIDMyLjAwWiIgZmlsbD0idXJsKCNnc2gpIiBzdHJva2U9InVybCgjZ3NoKSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjcuMjAgMjIuNDBMNDMuMjAgMzIuMDBMMjcuMjAgNDEuNjBaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ3JpbSkiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSIyMi40MCIgcj0iNC4zMCIgZmlsbD0iI0E3OEJGQSIgZmlsbC1vcGFjaXR5PSIuMjUiLz48Y2lyY2xlIGN4PSIyNy4yMCIgY3k9IjIyLjQwIiByPSIzLjQwIiBmaWxsPSJ1cmwoI25kKSIvPjxjaXJjbGUgY3g9IjI2LjE4IiBjeT0iMjEuMjEiIHI9IjEuMDkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0My4yMCIgY3k9IjMyLjAwIiByPSI0LjMwIiBmaWxsPSIjQTc4QkZBIiBmaWxsLW9wYWNpdHk9Ii4yNSIvPjxjaXJjbGUgY3g9IjQzLjIwIiBjeT0iMzIuMDAiIHI9IjMuNDAiIGZpbGw9InVybCgjbmQpIi8+PGNpcmNsZSBjeD0iNDIuMTgiIGN5PSIzMC44MSIgcj0iMS4wOSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI3LjIwIiBjeT0iNDEuNjAiIHI9IjQuMzAiIGZpbGw9IiNBNzhCRkEiIGZpbGwtb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iMjcuMjAiIGN5PSI0MS42MCIgcj0iMy40MCIgZmlsbD0idXJsKCNuZCkiLz48Y2lyY2xlIGN4PSIyNi4xOCIgY3k9IjQwLjQxIiByPSIxLjA5IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZ2wpIi8+PHJlY3QgeD0iLjc1IiB5PSIuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTQiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9zdmc+';
 const O = (cx, cy, r) => 'M' + (cx + r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 1 ' + (-2 * r) + ' 0a' + r + ' ' + r + ' 0 1 1 ' + (2 * r) + ' 0';
@@ -1068,6 +1139,34 @@ class Component extends DCLogic {
       pbLabel: miniPaused ? 'Play' : 'Pause', pbBorder: miniLook.pbBorder, pbBg: miniLook.pbBg, pbInk: miniLook.pbInk, pbIcon: miniLook.pbIcon,
       pbFill: miniLook.pbFill, pbStroke: miniLook.pbStroke, pbSize: miniLook.pbSize, pbNudge: miniLook.pbNudge
     };
+    // AI control: dialog "ai" = on at the level Play, "aiOff" = as it is first met
+    const aiShown = s.aiShown !== undefined ? s.aiShown : (this.props.dialog === 'ai' || this.props.dialog === 'aiOff');
+    const aiOn = s.aiOn !== undefined ? s.aiOn : this.props.dialog !== 'aiOff';
+    const aiLevel = s.aiLevel || 'play', aiAsking = !!s.aiAsking, aiCopied = !!s.aiCopied;
+    const aiWarn = dark ? ['#33270F', '#F5B64A'] : ['#FFF0D6', '#8F5400'];
+    const ai = {
+      shown: aiShown, on: aiOn, off: !aiOn, asking: aiAsking, notAsking: !aiAsking,
+      iSpark: 'M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9-4.9-1.9 4.9-1.9zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z',
+      sparkInk: aiOn ? c.accent : c.dim,
+      cardState: !aiOn ? 'Off' : aiLevel === 'look' ? 'Look only' : aiLevel === 'manage' ? 'Manage' : 'Play',
+      stateLine: aiOn ? 'On · this PC only, with a key · 127.0.0.1:47311/mcp' : 'Off. Nothing listens. It speaks MCP, which Claude and other assistants know.',
+      switchLine: aiOn ? c.accent : c.line, switchBg: aiOn ? c.primary : c.track, knobX: aiOn ? '21px' : '3px',
+      connectOpacity: aiOn ? 1 : 0.45, warnBg: aiWarn[0], warnInk: aiWarn[1],
+      copyText: aiCopied ? 'Copied' : 'Copy the command for Claude Code',
+      copyIcon: aiCopied ? 'M5 12.5l4.5 4.5L19 7' : 'M9 9h10v11H9zM5 15V4h10',
+      levels: [['look', 'Look only', 'See the library, what plays and your playlists', 'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
+               ['play', 'Play', 'Also run the player and keep your playlists', 'M7 5l12 7-12 7z'],
+               ['manage', 'Manage', 'Also pause downloads, set speed limits and add videos by magnet link', 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5']]
+        .map(([id, name, text, icon]) => ({ name, text, icon, on: id === aiLevel, bg: id === aiLevel ? c.accentSoft : c.card,
+          border: id === aiLevel ? '2px solid ' + c.accent : '1px solid ' + c.line, ink: id === aiLevel ? c.accent : c.text,
+          pick: () => this.setState({ aiLevel: id }) })),
+      calls: [['play_playlist', '21:42', true], ['playlist_add', '21:42', true], ['playlist_create', '21:41', true], ['library', '21:41', true],
+              ['downloads', '21:40', false], ['now_playing', '21:40', true]]
+        .map(([tool, at, ok]) => ({ tool, at, bg: ok ? c.tile || c.track : aiWarn[0], ink: ok ? c.text : aiWarn[1] })),
+      open: () => this.setState({ aiShown: true }), close: () => this.setState({ aiShown: false }),
+      toggle: () => this.setState({ aiOn: !aiOn }), copy: () => this.setState({ aiCopied: true }),
+      ask: () => this.setState({ aiAsking: true }), unask: () => this.setState({ aiAsking: false })
+    };
     const storageOpen = s.storageOpen !== undefined ? s.storageOpen : this.props.dialog === 'storage';
     const reachBlocked = this.props.reach === 'blocked';
     const off = !!this.props.paused;
@@ -1118,7 +1217,7 @@ class Component extends DCLogic {
     const on = (yes) => ({ border: yes ? '2px solid ' + c.accent : '1px solid ' + c.line, bg: yes ? c.accentSoft : c.card, ink: yes ? c.link : c.text });
     return {
       c, I, theme, motif: MOTIF, logoSrc: LOGO_SRC,
-      storageOpen, limited, move, reachBlocked, reachOpen, oc,
+      ai, storageOpen, limited, move, reachBlocked, reachOpen, oc,
       updCard: upd !== 'none', updCardDl: upd === 'downloading', updCardIcon: upd === 'ready' ? I.sparkle : I.update,
       updCardTitle: upd === 'ready' ? L.restart : L.updAvail,
       updCardSub: upd === 'downloading' ? L.dlPct.replace('{p}', '42') : L.version.replace('{v}', NEW),

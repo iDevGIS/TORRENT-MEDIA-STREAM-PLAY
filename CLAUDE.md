@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.34.9)
+## The app (`app/`, v1.35.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 176 passed
+python -m pytest -q              # must print 178 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.34.9   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.35.0   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -895,6 +895,40 @@ TMSP Deck board 10 Link on the web). A Link member is **always a Viewer**; a sep
   same for every address. LINE took the `<title>` and the `<noscript>` text, not the og: tags ("needs JavaScript"
   as the card's text): keep both worded as an invitation. Chat apps cache a card per address for days.
 - iOS "Add to Home Screen" has its own storage: it is another browser to the PC and needs its own invite.
+
+## AI control: an MCP server (`app/p2pstream/aiserver.py`, `aibridge.py`, `AiDialog.qml`, `tests/test_ai.py`)
+An AI assistant on this PC runs the app over MCP (context property `ai`; the card under **This PC**). Off until
+turned on (setting `aiOn`); `aiAccess` = look | play (the first pick) | manage. Design: PC boards 01t (`MainAi*.dc.html`, Main's `dialog` ai | aiOff).
+- **`aiserver.py` is the protocol and the door, plain Python** (no `mcp` SDK in the build: it would bring starlette,
+  uvicorn and pydantic for five methods). Streamable HTTP in its simplest form: `POST /mcp`, one JSON-RPC message
+  in, JSON out, `GET` = 405 (nothing is pushed). `initialize` answers the client's protocol version when it is one
+  of `PROTOCOLS`, else the newest. **Four locks before a message is read:** 127.0.0.1 only; `Host` must be this
+  address (DNS rebinding); an `Origin` (a browser) must be too, and `OPTIONS` is 403: no web page may call it;
+  `Authorization: Bearer <token>` (`hmac.compare_digest`). `allow_reuse_address = False`: on Windows "reuse" lets
+  two programs listen on one port. Port 47311-47320, the one used last first (`ai.json`).
+- **The level is read at every call** (`Server._call`); `tools/list` is the same at every level, and a tool above
+  the level answers an `isError` result that says which level it needs and that only the owner can change it (so
+  the assistant can tell its user). Tool errors are results (`isError`), not JSON-RPC errors; a tool that raises
+  answers "failed" and the server lives on.
+- **The tools** (`AiBridge._tools`, 24): look = `library` (query, kind, pages of 50), `video`, `now_playing`,
+  `playlists`, `playlist`; play = `play` (id, `file` = an episode's or track's file index), `pause`, `resume`,
+  `seek`, `next`, `previous`, `set_volume` (**at most 100**; the player goes to 200), `stop`, `play_playlist`,
+  `playlist_create / rename / add / remove / move / delete` (owner "pc": the lists the Playlists page shows);
+  manage = `downloads`, `pause_downloads`, `set_speed_limits`, `add_video` (a magnet link only).
+  **Not there on purpose:** removing a video or files, storage, phones and roles, Link, the live room, updates,
+  quitting, this switch (the test checks the names). **An answer never holds** a path, a magnet link, a tracker's
+  or a peer's address: an assistant is somebody else's computer (PRIVACY says so; change both together).
+- **The player is QML's**: `PlayerPage.mediaTick` calls `ai.report(...)` every second (what `now_playing` answers)
+  and a `Connections` on `ai` does `pauseAsked` / `seekAsked` / `stepAsked` / `volumeAsked` / `episodeAsked` /
+  `stopAsked`, as it does for the media keys. Server threads reach the library through `deckbridge._Gui`
+  (`ai.stop()` closes it when quitting, before `deck.stop()`).
+- **The token** (32 random bytes, `<data>/ai.json`, DPAPI'd with `deck.phones.protect`) never reaches QML: the
+  dialog's Copy buttons call `ai.copy("command" | "config")`, which puts `claude mcp add --transport http p2pstream
+  <address> --header "Authorization: Bearer …"` (or the `mcpServers` JSON) on the clipboard. `newToken` = everyone
+  out. Never log it, a call's arguments or an answer: the log has tool names only.
+- The test calls from a thread while the test's thread runs `processEvents` (a tool waits for the GUI thread).
+  Dev: `P2PSTREAM_DEV_OPEN=ai` / `ai:on` (a scratch profile: it saves `aiOn`). A real client to try it with: the
+  `mcp` package's `streamablehttp_client` (dev only; it asked for 2025-11-25).
 
 ## Updates (`app/p2pstream/updater.py`)
 The app checks `api.github.com/repos/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases/latest` 20 s after start and then

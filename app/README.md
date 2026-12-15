@@ -108,6 +108,8 @@ Downloads: `Videos/P2P Stream Play`. Settings: registry `HKCU\Software\P2P Strea
   (`audio.eq_filter`, moved live with `af-command`); Adjust picture… (Picture quality menu) =
   brightness/contrast/saturation/gamma/hue (`MpvVideo.imageAdjust`).
 - Picture in picture (Ctrl+P, `Main.enterPip` / `leavePip`): the main window itself turns frameless and on top.
+- AI control (`aiserver.py`, `aibridge.py`, `AiDialog.qml`): an MCP server on 127.0.0.1 with a key, off by default;
+  an assistant looks at the library, runs the player and keeps playlists, at the level the owner picked.
 - Windows media controls (`smtc.py`): the media flyout, lock screen and media keys (WinRT, `winrt-*` packages).
 - Picture quality (✨ button, `U`): upscaling Standard / Sharp (mpv `ewa_lanczossharp`) /
   AMD FSR / NVIDIA Image Scaling / AI super resolution (FSRCNNX); the last three are GLSL shaders

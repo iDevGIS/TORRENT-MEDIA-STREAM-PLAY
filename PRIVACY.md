@@ -188,6 +188,23 @@ one-time address. It cannot be reached from other computers.
   deleted when the browser stops), as for a phone. A video that is all on this PC also gets the small pictures
   along its seek bar, cut on this PC and sent the same way.
 
+**AI control** (off until you turn it on under **This PC › AI control**; nothing of it runs before that):
+
+- **What listens:** a small server on this computer only (`127.0.0.1`, port 47311 or the next free one up to 47320),
+  never on your local network or the internet. It speaks MCP, the protocol AI assistants use for tools. A program
+  must send a key (32 random bytes, kept in `ai.json` in the app's data folder, encrypted for your Windows account);
+  a web page cannot call it.
+- **What an assistant gets:** what you allow, at one of three levels. **Look only**: the titles in your library, a
+  video's episodes or tracks, what plays and your playlists. **Play**: also the player and this PC's playlists.
+  **Manage**: also speeds, pausing downloads, speed limits and adding a video by a magnet link. It never gets a
+  folder path, a magnet link, a tracker's or a peer's address, and no level lets it remove a video or its files,
+  or reach phones, Link, the live room or these settings.
+- **Where that goes:** the app sends it only to the program on this computer that asked. An assistant is usually run
+  by a company (Anthropic for Claude, for example): what it reads from the app (titles, playlists) goes to that
+  company as part of your conversation, under its privacy policy. Connect only an assistant you trust, and choose
+  **New key** to shut out every one you connected.
+- **The log** keeps the name of each tool an assistant called (not what it asked for or got).
+
 **Updates** (on by default; turn off **Check for updates automatically** under **Version · Updates** in the sidebar):
 
 - About 20 seconds after the app starts, and then once a day, it asks GitHub for the latest release

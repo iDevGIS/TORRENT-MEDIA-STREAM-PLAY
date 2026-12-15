@@ -25,6 +25,7 @@ Item {
     property int popupKind: Popup.Item      // Popup.Window while the player shows HDR video (Main.popupKind)
     signal openUpdates()
     signal openAbout()
+    signal openAi()                      // AI control: the MCP server's switch and levels (Main)
     signal openPeers()                   // the Online card: the Peers page (Main)
     signal openPhones(bool pair)         // the Phones card: TMSP Deck's phones (Main); pair = open the Pair dialog too
     signal openLinks()                   // Link: the people who watch from a browser (Main)
@@ -772,6 +773,41 @@ Item {
                             font.family: Theme.font; font.pixelSize: 11
                             color: storageCard.full ? Theme.amber : Theme.faint
                             elide: Text.ElideRight
+                        }
+                    }
+                }
+                // AI control (AiDialog.qml): an assistant on this PC, over MCP. One line: its state says the level
+                Rectangle {
+                    id: aiCard
+                    objectName: "aiCard"
+                    readonly property bool live: ai.state === "on"
+                    Layout.fillWidth: true
+                    Layout.bottomMargin: 6
+                    implicitHeight: 42
+                    radius: 14
+                    color: aiHover.hovered ? Theme.card2 : Theme.card
+                    border.color: aiHover.hovered ? Theme.accent : Theme.line
+                    Accessible.role: Accessible.Button
+                    Accessible.name: qsTr("AI control")
+                    Accessible.onPressAction: page.openAi()
+                    HoverHandler { id: aiHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: page.openAi() }
+                    RowLayout {
+                        anchors { fill: parent; leftMargin: 14; rightMargin: 14 }
+                        spacing: 8
+                        Icon { name: "sparkle"; size: 15; color: aiCard.live ? Theme.accent : Theme.dim }
+                        Text {
+                            Layout.fillWidth: true
+                            text: qsTr("AI control")
+                            font.family: Theme.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: Theme.text
+                            elide: Text.ElideRight
+                        }
+                        Rectangle { visible: aiCard.live; width: 7; height: 7; radius: 4; color: Theme.green }
+                        Text {
+                            text: ai.state === "busy" ? qsTr("No port") : !aiCard.live ? qsTr("Off")
+                                : ai.access === "look" ? qsTr("Look only") : ai.access === "manage" ? qsTr("Manage") : qsTr("Play")
+                            font.family: Theme.font; font.pixelSize: 11
+                            color: ai.state === "busy" ? Theme.amber : Theme.dim
                         }
                     }
                 }

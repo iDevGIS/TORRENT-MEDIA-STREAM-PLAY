@@ -163,11 +163,13 @@ Item {
         // release(): silent now, mpv's core closes on a worker thread (shutdown() here froze the app for ~1 s)
         video.release()
         if (media) media.hide()
+        if (aiCtl) aiCtl.gone()
         backend.leavePlayer(p, d)
     }
     Component.onDestruction: {      // any other way out: at least the sound stops
         video.stop()
         if (media) media.hide()
+        if (aiCtl) aiCtl.gone()
     }
 
     // ---- Windows media controls (smtc.py): the flyout and the media keys show and drive what plays here
@@ -187,6 +189,7 @@ Item {
         nowCover = cover
         nowTitle = title
         nowArtist = artist || albumName
+        if (aiCtl) aiCtl.report(title, artist, albumName, isPaused, pos, dur, Math.round(video.volume), canNext, canPrev)
         if (!media) return
         const key = [title, artist, albumName, cover, album, canNext, canPrev].join("
 ")
@@ -210,6 +213,23 @@ Item {
             else player.step(-1)
         }
         function onSeekRequested(s) { player.seekTo(s) }
+    }
+
+    // ---- AI control (aibridge.py): an assistant's tools drive the player as the media keys do
+    readonly property var aiCtl: typeof ai !== "undefined" ? ai : null
+    Connections {
+        target: player.aiCtl
+        function onPlayAsked() { if (player.isPaused) player.togglePlay() }
+        function onPauseAsked() { if (!player.isPaused) player.togglePlay() }
+        function onSeekAsked(s) { player.seekTo(s) }
+        function onStepAsked(by) {
+            if (by > 0) { if (player.canNext) player.step(1) }
+            else if (player.pos > 3 || !player.canPrev) player.seekTo(0)
+            else player.step(-1)
+        }
+        function onVolumeAsked(n) { video.volume = n; if (video.muted) video.muted = false }
+        function onEpisodeAsked(index) { player.playEpisode(index) }
+        function onStopAsked() { player.quit() }
     }
 
     // ---- episodes: a torrent with several videos (a series, a course)
