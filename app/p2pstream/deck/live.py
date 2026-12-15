@@ -209,8 +209,11 @@ class Feed:
 
     def __init__(self, url: str, on_packet: Callable[[str, av.Packet], None], *, start: float = 0.0,
                  on_end: Callable[[], None] = lambda: None, max_h: int = MAX_H, tracks: dict | None = None,
-                 t0: float | None = None, on_sub: Callable[[str], None] = lambda text: None, cover: str = ""):
+                 t0: float | None = None, on_sub: Callable[[str], None] = lambda text: None, cover: str = "",
+                 tail: tuple | None = None):
         self.url = url
+        self.tail = tail             # (file, its length, seconds): the song before, faded out under this one's start
+        self._fade_from: float | None = None    # where in this song that fade began (later runs go on along it)
         self.cover = cover           # a song's cover file, for one that has no picture of its own
         self._art = cover            # the same, kept for the drawn picture (songpic.py)
         self._levels = None          # songpic.LiveBands: the song's levels, for the whole feed
@@ -399,7 +402,14 @@ class Feed:
             try:
                 if self._levels is None:
                     self._levels = songpic.LiveBands(self.url, tracks["aid"])
-                song = songpic.SongStream(self.url, at, self.duration, tracks["viz"], self._art, self._levels, tracks["aid"])
+                fade = None
+                if self.tail is not None and at < self.tail[2] - 1 and os.path.isfile(self.tail[0]):
+                    if self._fade_from is None:
+                        self._fade_from = at
+                        log.info("live: crossfade, %.0f s from %.1f", self.tail[2] - at, at)
+                    fade = (*self.tail, self._fade_from)
+                song = songpic.SongStream(self.url, at, self.duration, tracks["viz"], self._art, self._levels,
+                                          tracks["aid"], fade=fade)
                 at, url = song.start, f"tcp://127.0.0.1:{song.port}"
                 for k in ("start", "hr_seek", "aid", "sub_visibility", "sub_files"):
                     o.pop(k, None)
@@ -827,7 +837,7 @@ class Room:
         await self.tell()
 
     async def switch(self, url: str, *, title: str, episode: int, start: float = 0.0, cleanup=lambda: None,
-                     cover: str = "") -> None:
+                     cover: str = "", tail: tuple | None = None) -> None:
         """Another video for the same room (the host's player went to another episode): the phones stay seated and
         their tracks go on, the new feed keeps the room's clock so packet times never go back."""
         if not self.on:
@@ -839,8 +849,12 @@ class Room:
             tracks.update(aid=0, sid=0, file="", subs=0)
         self.title, self.episode, self.error = title, episode, ""
         self._cleanup = cleanup
+        if old is not None and not old.paused:
+            # where the player will be when the new feed's first picture goes out (it started 1 s behind each time,
+            # and a second run to catch up followed: a gap of a second at every song)
+            start += LEAD + old.startup
         self.feed = Feed(url, self.fan.put, start=start, on_end=self._ended, tracks=tracks,
-                         t0=old._t0 if old is not None else None, on_sub=self._sub, cover=cover)
+                         t0=old._t0 if old is not None else None, on_sub=self._sub, cover=cover, tail=tail)
         self.fan.attach(self.loop, self.feed)
         if old is not None:
             old.stop()

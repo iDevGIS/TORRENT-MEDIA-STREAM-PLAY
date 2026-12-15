@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.34.8] - 2026-12-15
+
+### Changed
+- **A crossfade now also happens while you are live.** Playing a playlist of an album's songs in a live room, one
+  song used to stop and the next begin at once, on the PC and for everyone watching. Now the song that ends goes
+  down slowly while the next one comes up, over the seconds you set, on the PC and in the room alike.
+- **A live room no longer skips for a second each time the next song or episode starts.**
+
 ## [1.34.7] - 2026-12-15
 
 ### Changed

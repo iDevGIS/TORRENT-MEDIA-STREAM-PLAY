@@ -271,12 +271,14 @@ Item {
         backend.queueJump(at)
     }
     // Crossfade: a song of a playlist into the next song (crossfade.py). The file must be all on this PC (the tail
-    // of the old song is read from disk); not for Repeat one, while casting, or with a live room (phones follow
-    // this player's position). A few seconds before the fade the tail is opened; at the fade the list steps on.
+    // of the old song is read from disk); not for Repeat one or while casting. With a live room only into a song of
+    // the same album: the room mixes the two itself (deck.liveFade). A few seconds before the fade the tail is
+    // opened; at the fade the list steps on.
     property bool fadeReady: false
     readonly property int fadeSecs: backend.crossfade
     readonly property bool canFade: queued && album && fadeSecs > 0 && !casting && !isPaused && !!queue.next && !!queue.nextMusic
-                                    && backend.queueRepeat !== "one" && !deck.live.on && dur > fadeSecs * 3
+                                    && backend.queueRepeat !== "one" && (!deck.live.on || (liveHere && !!queue.nextSame))
+                                    && dur > fadeSecs * 3
     function fadeTick() {
         const left = dur - pos
         if (!canFade || left > fadeSecs + 4) {
@@ -287,7 +289,11 @@ Item {
             if (left > fadeSecs + 0.5) fadeReady = video.crossfadePrepare(backend.queueFilePath(), fadeSecs)
         } else if (left <= fadeSecs) {
             fadeReady = false
-            if (video.crossfadeGo(fadeSecs)) step(1)
+            const from = backend.queueFilePath(), was = dur
+            if (video.crossfadeGo(fadeSecs)) {
+                if (liveHere) deck.liveFade(from, was, fadeSecs)     // the room fades the two songs into each other too
+                step(1)
+            }
         }
     }
     onPosChanged: if (queued) fadeTick()

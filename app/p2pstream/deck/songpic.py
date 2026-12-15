@@ -138,6 +138,96 @@ class LiveBands:
             self._cond.notify_all()
 
 
+MIX_RATE = 48000
+
+
+class _Mix:
+    """A crossfade as the host's player does it (crossfade.py), for the room: the song before goes down along a
+    quarter sine while this one comes up along the other quarter, so the two stay as loud together. Both are
+    decoded, put on this song's time, faded by ffmpeg's `afade` and added by `amix`. Frames come out as 16-bit
+    stereo with `pts` in samples from the run's start."""
+
+    def __init__(self, sound, start: float, path: str, length: float, seconds: float, began: float):
+        self.start = start
+        over = max(0.5, seconds - began)                 # what is left of the fade, from where it began in this song
+        self._old = av.open(path)
+        olds = self._old.streams.audio
+        if not olds:
+            self._old.close()
+            raise RuntimeError("no sound in the song before")
+        self._old_from = max(0.0, length - seconds + start)          # the old song at this run's first sample
+        self._old.seek(int(self._old_from * av.time_base))
+        self._old_frames = self._old.decode(olds[0])
+        self._old_origin = (olds[0].start_time or 0) * olds[0].time_base
+        self._rs = [av.AudioResampler(format="fltp", layout="stereo", rate=MIX_RATE) for _ in range(2)]
+        self._n = [0, 0]                                 # samples pushed: this song's, the old one's
+        self._base = round(start * MIX_RATE)
+        self._old_done = False
+        g = self._g = av.filter.Graph()
+        tb = fractions.Fraction(1, MIX_RATE)
+        self._in = [g.add_abuffer(sample_rate=MIX_RATE, format="fltp", layout="stereo", time_base=tb) for _ in range(2)]
+        up = g.add("afade", f"t=in:st={began:.3f}:d={over:.3f}:curve=qsin")
+        down = g.add("afade", f"t=out:st={began:.3f}:d={over:.3f}:curve=qsin")
+        add = g.add("amix", "inputs=2:duration=first:dropout_transition=0:normalize=0")
+        fmt = g.add("aformat", f"sample_fmts=s16:sample_rates={MIX_RATE}:channel_layouts=stereo")
+        self._out = g.add("abuffersink")
+        self._in[0].link_to(up)
+        self._in[1].link_to(down)
+        up.link_to(add, 0, 0)
+        down.link_to(add, 0, 1)
+        add.link_to(fmt)
+        fmt.link_to(self._out)
+        g.configure()
+
+    def _push(self, which: int, frame) -> None:
+        for fr in self._rs[which].resample(frame):
+            fr.pts = self._base + self._n[which]
+            fr.time_base = fractions.Fraction(1, MIX_RATE)
+            self._n[which] += fr.samples
+            self._in[which].push(fr)
+
+    def _old_until(self, n: int) -> None:
+        """Feeds the old song until it is as far as this one (`n` samples), or over."""
+        while not self._old_done and self._n[1] < n:
+            fr = next(self._old_frames, None)
+            if fr is None:
+                self._old_done = True
+                self._in[1].push(None)
+                self._old.close()
+                return
+            if fr.pts is not None and float(fr.pts * fr.time_base - self._old_origin) + fr.samples / fr.sample_rate < self._old_from:
+                continue                                 # before the place the seek was for
+            self._push(1, fr)
+
+    def _pull(self) -> list:
+        out = []
+        while True:
+            try:
+                fr = self._out.pull()
+            except (BlockingIOError, EOFError, av.FFmpegError):
+                return out
+            fr.pts = (fr.pts or 0) - self._base
+            fr.time_base = fractions.Fraction(1, MIX_RATE)
+            out.append(fr)
+
+    def take(self, packet) -> list:
+        """This song's next packet in, the mixed frames that are ready out."""
+        if packet.pts is None or not packet.size:
+            return []
+        for fr in packet.decode():
+            self._push(0, fr)
+        self._old_until(self._n[0])
+        return self._pull()
+
+    def finish(self) -> list:
+        if not self._old_done:
+            self._old_done = True
+            self._in[1].push(None)
+            self._old.close()
+        self._in[0].push(None)
+        return self._pull()
+
+
 def _cover(box, path: str):
     """The cover as a QImage: the file given, else the picture inside the song. None: no cover."""
     from PySide6.QtGui import QImage
@@ -160,8 +250,10 @@ class SongStream:
     """One run of a song from `at` on: `port` is where the feed's encoder reads it, `start` the second of the song
     its first sound packet begins at (a packet's edge, at or just before `at`)."""
 
-    def __init__(self, url: str, at: float, duration: float, mode: str, cover: str, levels: LiveBands, aid: int = 0):
+    def __init__(self, url: str, at: float, duration: float, mode: str, cover: str, levels: LiveBands, aid: int = 0,
+                 fade: tuple | None = None):
         self.levels, self.mode, self.duration = levels, mode, duration
+        self.fade = fade             # (the song before: file, length, the crossfade's seconds; where it began here)
         self._stop = False
         self._conn = None
         self._in = av.open(url, timeout=30)
@@ -224,7 +316,17 @@ class SongStream:
             box = av.open(Out(), "w", format="nut")
             pic = box.add_stream("rawvideo", rate=FPS)
             pic.width, pic.height, pic.pix_fmt = w, h, "bgra"
-            sound = box.add_stream_from_template(self._sound)
+            mix = None
+            if self.fade is not None:
+                try:
+                    mix = _Mix(self._sound, self.start, *self.fade)
+                except Exception as e:  # noqa: BLE001 - the old song's file said no: this song alone
+                    log.info("live: no crossfade (%s)", e)
+            if mix is not None:
+                sound = box.add_stream("pcm_s16le", rate=MIX_RATE)
+                sound.layout = "stereo"
+            else:
+                sound = box.add_stream_from_template(self._sound)
             painter = Painter(self.mode, SIZE, self._art)
             painter.t = max(0.0, self.start - LEAD_IN)
             self.levels.wait_for(self.start, CATCH_UP)
@@ -250,7 +352,21 @@ class SongStream:
                     n += 1
             pkt = self._first
             end = 0.0
-            while pkt is not None and not self._stop:
+            while mix is not None and not self._stop:
+                # two songs into one: decoded, faded and mixed (_Mix), sent on as plain samples
+                frames = mix.take(pkt) if pkt is not None else mix.finish()
+                for fr in frames:
+                    t = fr.pts / MIX_RATE
+                    pictures(t)
+                    end = t + fr.samples / MIX_RATE
+                    for pk in sound.encode(fr):
+                        box.mux(pk)
+                if pkt is None:
+                    for pk in sound.encode(None):
+                        box.mux(pk)
+                    break
+                pkt = next(self._packets, None)
+            while mix is None and pkt is not None and not self._stop:
                 if pkt.pts is not None and pkt.size:
                     t = float((pkt.pts - self._pts0) * tb)
                     pictures(t)

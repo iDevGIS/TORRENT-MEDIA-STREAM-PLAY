@@ -550,7 +550,14 @@ class Backend(QObject):
         rep = self.queueRepeat
         return {"id": q["id"], "name": q["name"], "count": len(q["items"]), "at": q["order"][q["pos"]],
                 "no": q["pos"] + 1, "next": playlists.step(q["order"], q["pos"], 1, rep) >= 0,
-                "prev": q["pos"] > 0 or rep == "all", "nextMusic": self._next_is_music(q, rep)}
+                "prev": q["pos"] > 0 or rep == "all", "nextMusic": self._next_is_music(q, rep),
+                "nextSame": self._next_is_here(q, rep)}
+
+    def _next_is_here(self, q: dict, rep: str) -> bool:
+        """The item after the one that plays is in the same video (an album's next track): a live room goes along
+        with a crossfade into it (deckbridge.liveFade)."""
+        to = playlists.step(q["order"], q["pos"], 1, rep)
+        return to >= 0 and to != q["pos"] and q["items"][q["order"][to]][0] == self._lesson_id
 
     def _next_is_music(self, q: dict, rep: str) -> bool:
         """The item after the one that plays is a song (the player crossfades from a song into a song)."""

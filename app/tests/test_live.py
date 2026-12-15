@@ -559,13 +559,13 @@ def test_a_profile_picture_must_be_a_small_jpeg_or_png():
     assert live.clean_pic("not base64!") is None and live.clean_pic("") is None and live.clean_pic(5) is None
 
 
-def make_song(path, secs=6):
+def make_song(path, secs=6, hz=440):
     """A song with no picture: a 440 Hz tone (FLAC)."""
     box = av.open(str(path), "w")
     aus = box.add_stream("flac", rate=48000)
     aus.layout = "stereo"
     t = np.arange(secs * 48000) / 48000
-    tone = (np.sin(2 * np.pi * 440 * t) * 8000).astype(np.int16)
+    tone = (np.sin(2 * np.pi * hz * t) * 8000).astype(np.int16)
     for k in range(0, len(tone), 4096):
         a = tone[k:k + 4096]
         fr = av.AudioFrame.from_ndarray(np.stack([a, a]).T.reshape(1, -1).copy(), format="s16", layout="stereo")
@@ -703,3 +703,35 @@ def test_a_song_goes_live_drawn_as_the_hosts_visualizer_draws_it(tmp_path, look)
     finally:
         feed.stop()
         feed.join(10)
+
+
+def test_a_crossfade_reaches_the_room(tmp_path):
+    # the host's playlist fades one song into the next (crossfade.py): the room's new feed gets the old song's file
+    # and mixes its end under the new song's start, one going down as the other comes up
+    old = make_song(tmp_path / "old.flac", hz=440)
+    new = make_song(tmp_path / "new.flac", hz=1320)
+    got = []
+    feed = live.Feed(str(new), lambda k, p: got.append(p) if k == "audio" else None,
+                     tail=(str(old), 6.0, 4.0)).start()
+    try:
+        end = time.monotonic() + 20
+        while feed.position < 5.0 and time.monotonic() < end:
+            time.sleep(0.05)
+        assert feed.position >= 5.0, feed.error
+    finally:
+        feed.stop()
+        feed.join(10)
+    dec = av.CodecContext.create("opus", "r")
+    rs = av.AudioResampler(format="s16", layout="mono", rate=48000)
+    pcm = np.concatenate([r.to_ndarray()[0] for p in got for f in dec.decode(p) for r in rs.resample(f)])
+    rate = 48000
+
+    def tone(at, hz):                            # how loud `hz` is in the half second from `at`
+        part = pcm[int(at * rate):int((at + 0.5) * rate)].astype(float)
+        spec = np.abs(np.fft.rfft(part * np.hanning(len(part))))
+        return spec[int(hz * len(part) / rate) - 3:int(hz * len(part) / rate) + 4].max()
+    old0, old2, old45 = tone(0.2, 440), tone(2.0, 440), tone(4.4, 440)
+    new0, new2, new45 = tone(0.2, 1320), tone(2.0, 1320), tone(4.4, 1320)
+    assert old0 > 4 * new0, (old0, new0)         # it begins as the old song
+    assert old0 > old2 > 6 * old45, (old0, old2, old45)      # which goes down and is gone after the 4 seconds
+    assert new45 > new2 > 2 * new0 and new45 > 6 * old45, (new0, new2, new45)   # while the new one comes up
