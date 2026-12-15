@@ -3242,7 +3242,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="567" />
-        <location filename="../qml/PlayerPage.qml" line="2085" />
+        <location filename="../qml/PlayerPage.qml" line="2086" />
         <source>Download details</source>
         <translation>ダウンロードの詳細</translation>
     </message>
@@ -3257,135 +3257,135 @@
         <translation>%1% ダウンロード済み</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="884" />
+        <location filename="../qml/PlayerPage.qml" line="885" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n ピア</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="866" />
+        <location filename="../qml/PlayerPage.qml" line="867" />
         <source>Getting the start of the video…</source>
         <translation>動画の先頭を取得しています…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="878" />
+        <location filename="../qml/PlayerPage.qml" line="879" />
         <source>Playback starts in a moment. The rest keeps downloading while you watch.</source>
         <translation>まもなく再生が始まります。残りは視聴中にダウンロードされます。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="910" />
+        <location filename="../qml/PlayerPage.qml" line="911" />
         <source>Loading this part first…</source>
         <translation>この部分を優先して読み込み中…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="783" />
-        <location filename="../qml/PlayerPage.qml" line="1204" />
+        <location filename="../qml/PlayerPage.qml" line="784" />
+        <location filename="../qml/PlayerPage.qml" line="1205" />
         <source>Play</source>
         <translation>再生</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="783" />
-        <location filename="../qml/PlayerPage.qml" line="1204" />
+        <location filename="../qml/PlayerPage.qml" line="784" />
+        <location filename="../qml/PlayerPage.qml" line="1205" />
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1218" />
+        <location filename="../qml/PlayerPage.qml" line="1219" />
         <source>Back 10 seconds</source>
         <translation>10秒戻る</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1219" />
+        <location filename="../qml/PlayerPage.qml" line="1220" />
         <source>Forward 10 seconds</source>
         <translation>10秒進む</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1239" />
+        <location filename="../qml/PlayerPage.qml" line="1240" />
         <source>Unmute</source>
         <translation>ミュート解除</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1239" />
+        <location filename="../qml/PlayerPage.qml" line="1240" />
         <source>Mute</source>
         <translation>ミュート</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1254" />
+        <location filename="../qml/PlayerPage.qml" line="1255" />
         <source>Volume</source>
         <translation>音量</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1313" />
-        <location filename="../qml/PlayerPage.qml" line="2041" />
+        <location filename="../qml/PlayerPage.qml" line="1314" />
+        <location filename="../qml/PlayerPage.qml" line="2042" />
         <source>Playback speed</source>
         <translation>再生速度</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1323" />
-        <location filename="../qml/PlayerPage.qml" line="2046" />
+        <location filename="../qml/PlayerPage.qml" line="1324" />
+        <location filename="../qml/PlayerPage.qml" line="2047" />
         <source>Picture quality</source>
         <translation>画質</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1333" />
-        <location filename="../qml/PlayerPage.qml" line="2051" />
+        <location filename="../qml/PlayerPage.qml" line="1334" />
+        <location filename="../qml/PlayerPage.qml" line="2052" />
         <source>Subtitles</source>
         <translation>字幕</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1342" />
-        <location filename="../qml/PlayerPage.qml" line="2056" />
+        <location filename="../qml/PlayerPage.qml" line="1343" />
+        <location filename="../qml/PlayerPage.qml" line="2057" />
         <source>Audio</source>
         <translation>オーディオ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1349" />
+        <location filename="../qml/PlayerPage.qml" line="1350" />
         <source>More</source>
         <translation>その他</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1371" />
+        <location filename="../qml/PlayerPage.qml" line="1372" />
         <source>Exit fullscreen</source>
         <translation>全画面を終了</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1371" />
+        <location filename="../qml/PlayerPage.qml" line="1372" />
         <source>Fullscreen</source>
         <translation>全画面</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="774" />
-        <location filename="../qml/PlayerPage.qml" line="1458" />
+        <location filename="../qml/PlayerPage.qml" line="775" />
+        <location filename="../qml/PlayerPage.qml" line="1459" />
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1474" />
+        <location filename="../qml/PlayerPage.qml" line="1475" />
         <source>↓ Download speed</source>
         <translation>↓ ダウンロード速度</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1477" />
+        <location filename="../qml/PlayerPage.qml" line="1478" />
         <source>Shared in total</source>
         <translation>共有した合計</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1479" />
+        <location filename="../qml/PlayerPage.qml" line="1480" />
         <source>File pieces</source>
         <translation>ファイルのピース</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1496" />
-        <location filename="../qml/PlayerPage.qml" line="2301" />
+        <location filename="../qml/PlayerPage.qml" line="1497" />
+        <location filename="../qml/PlayerPage.qml" line="2302" />
         <source>Downloaded</source>
         <translation>取得済み</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1497" />
+        <location filename="../qml/PlayerPage.qml" line="1498" />
         <source>Rushing</source>
         <translation>優先取得中</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1498" />
+        <location filename="../qml/PlayerPage.qml" line="1499" />
         <source>Not yet</source>
         <translation>未取得</translation>
     </message>
@@ -3477,7 +3477,7 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="591" />
-        <location filename="../qml/PlayerPage.qml" line="953" />
+        <location filename="../qml/PlayerPage.qml" line="954" />
         <source>Playing on %1</source>
         <translation>%1 で再生中</translation>
     </message>
@@ -3492,657 +3492,657 @@
         <translation>ピアを見る</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="773" />
+        <location filename="../qml/PlayerPage.qml" line="774" />
         <source>Back to the app</source>
         <translation>アプリに戻る</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="779" />
+        <location filename="../qml/PlayerPage.qml" line="780" />
         <source>Back 10 s</source>
         <translation>10 秒戻る</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="786" />
+        <location filename="../qml/PlayerPage.qml" line="787" />
         <source>Forward 10 s</source>
         <translation>10 秒進む</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="863" />
-        <location filename="../qml/PlayerPage.qml" line="910" />
+        <location filename="../qml/PlayerPage.qml" line="864" />
+        <location filename="../qml/PlayerPage.qml" line="911" />
         <source>Storage limit reached</source>
         <translation>容量の上限に達しました</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="864" />
+        <location filename="../qml/PlayerPage.qml" line="865" />
         <source>Looking for peers who have this video…</source>
         <translation>この動画を持つピアを探しています…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="865" />
+        <location filename="../qml/PlayerPage.qml" line="866" />
         <source>This video can’t be played.</source>
         <translation>この動画は再生できません。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="875" />
+        <location filename="../qml/PlayerPage.qml" line="876" />
         <source>Downloads are paused. Remove videos you’ve finished, or raise the limit.</source>
         <translation>ダウンロードは一時停止中です。見終わった動画を削除するか、上限を上げてください。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="877" />
+        <location filename="../qml/PlayerPage.qml" line="878" />
         <source>Make sure at least one computer that has it is online.</source>
         <translation>このファイルを持つPCが少なくとも1台オンラインである必要があります。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="891" />
+        <location filename="../qml/PlayerPage.qml" line="892" />
         <source>Storage settings</source>
         <translation>保存先の設定</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="951" />
+        <location filename="../qml/PlayerPage.qml" line="952" />
         <source>Connecting to %1…</source>
         <translation>%1 に接続中…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="952" />
+        <location filename="../qml/PlayerPage.qml" line="953" />
         <source>Pair with %1</source>
         <translation>%1 とペアリング</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="963" />
+        <location filename="../qml/PlayerPage.qml" line="964" />
         <source>That code didn’t match. Type the new code on the TV.</source>
         <translation>コードが一致しません。テレビの新しいコードを入力してください。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="964" />
+        <location filename="../qml/PlayerPage.qml" line="965" />
         <source>Type the code shown on the TV.</source>
         <translation>テレビに表示されたコードを入力してください。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="985" />
+        <location filename="../qml/PlayerPage.qml" line="986" />
         <source>Pair</source>
         <translation>ペアリング</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="997" />
+        <location filename="../qml/PlayerPage.qml" line="998" />
         <source>The TV is loading the video. Parts that aren’t downloaded yet load first.</source>
         <translation>テレビが動画を読み込んでいます。まだダウンロードされていない部分を先に取得します。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="998" />
+        <location filename="../qml/PlayerPage.qml" line="999" />
         <source>The TV pulls the video straight from this computer over Wi-Fi. Use the controls below as a remote. Keep the app open until you finish.</source>
         <translation>テレビはWi-Fi経由でこのPCから直接動画を取得します。下のボタンをリモコンとして使えます。見終わるまでアプリを開いたままにしてください。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1010" />
+        <location filename="../qml/PlayerPage.qml" line="1011" />
         <source>Subtitles: sent along</source>
         <translation>字幕: 送信済み</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1011" />
+        <location filename="../qml/PlayerPage.qml" line="1012" />
         <source>Subtitles: not supported</source>
         <translation>字幕: 非対応</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1011" />
+        <location filename="../qml/PlayerPage.qml" line="1012" />
         <source>Subtitles: off</source>
         <translation>字幕: オフ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1032" />
-        <location filename="../qml/PlayerPage.qml" line="1104" />
+        <location filename="../qml/PlayerPage.qml" line="1033" />
+        <location filename="../qml/PlayerPage.qml" line="1105" />
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1032" />
+        <location filename="../qml/PlayerPage.qml" line="1033" />
         <source>Stop casting and play here</source>
         <translation>キャストを止めてここで再生</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="1075" />
+        <location filename="../qml/PlayerPage.qml" line="1076" />
         <source>Up next in %n second(s)</source>
         <translation><numerusform>あと %n 秒で次へ</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1081" />
+        <location filename="../qml/PlayerPage.qml" line="1082" />
         <source>Episode %1</source>
         <translation>第%1話</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1103" />
+        <location filename="../qml/PlayerPage.qml" line="1104" />
         <source>Play now</source>
         <translation>今すぐ再生</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1225" />
+        <location filename="../qml/PlayerPage.qml" line="1226" />
         <source>Previous in the playlist</source>
         <translation>プレイリストの前へ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1233" />
+        <location filename="../qml/PlayerPage.qml" line="1234" />
         <source>Next episode</source>
         <translation>次のエピソード</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1233" />
+        <location filename="../qml/PlayerPage.qml" line="1234" />
         <source>Next track</source>
         <translation>次のトラック</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1233" />
+        <location filename="../qml/PlayerPage.qml" line="1234" />
         <source>Next in the playlist</source>
         <translation>プレイリストの次へ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1295" />
+        <location filename="../qml/PlayerPage.qml" line="1296" />
         <source>Playlist</source>
         <translation>プレイリスト</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1303" />
-        <location filename="../qml/PlayerPage.qml" line="2062" />
-        <location filename="../qml/PlayerPage.qml" line="2234" />
+        <location filename="../qml/PlayerPage.qml" line="1304" />
+        <location filename="../qml/PlayerPage.qml" line="2063" />
+        <location filename="../qml/PlayerPage.qml" line="2235" />
         <source>Episodes</source>
         <translation>エピソード</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1303" />
-        <location filename="../qml/PlayerPage.qml" line="2234" />
+        <location filename="../qml/PlayerPage.qml" line="1304" />
+        <location filename="../qml/PlayerPage.qml" line="2235" />
         <source>Tracks</source>
         <translation>トラック</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1358" />
-        <location filename="../qml/PlayerPage.qml" line="2066" />
-        <location filename="../qml/PlayerPage.qml" line="2115" />
+        <location filename="../qml/PlayerPage.qml" line="1359" />
+        <location filename="../qml/PlayerPage.qml" line="2067" />
+        <location filename="../qml/PlayerPage.qml" line="2116" />
         <source>Cast to TV</source>
         <translation>テレビにキャスト</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1366" />
+        <location filename="../qml/PlayerPage.qml" line="1367" />
         <source>Picture in picture</source>
         <translation>ピクチャー・イン・ピクチャー</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1457" />
+        <location filename="../qml/PlayerPage.qml" line="1458" />
         <source>Download &amp; sharing</source>
         <translation>ダウンロードと共有</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1475" />
+        <location filename="../qml/PlayerPage.qml" line="1476" />
         <source>↑ Sending to others</source>
         <translation>↑ 他の人に送信中</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1476" />
+        <location filename="../qml/PlayerPage.qml" line="1477" />
         <source>Peers connected</source>
         <translation>接続中のピア</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1501" />
+        <location filename="../qml/PlayerPage.qml" line="1502" />
         <source>This video</source>
         <translation>この動画</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1507" />
+        <location filename="../qml/PlayerPage.qml" line="1508" />
         <source>Share this video</source>
         <translation>この動画を共有</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1507" />
+        <location filename="../qml/PlayerPage.qml" line="1508" />
         <source>Download this video</source>
         <translation>この動画をダウンロード</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1508" />
+        <location filename="../qml/PlayerPage.qml" line="1509" />
         <source>Not sharing. It still plays from your computer.</source>
         <translation>共有していません。このPCからの再生はそのままできます。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1509" />
+        <location filename="../qml/PlayerPage.qml" line="1510" />
         <source>Others can get it from you while %1 is open.</source>
         <translation>%1 を開いている間、ほかの人があなたから受け取れます。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1510" />
+        <location filename="../qml/PlayerPage.qml" line="1511" />
         <source>Paused. Playback stops at the first part that isn’t here yet.</source>
         <translation>一時停止中。まだ届いていない部分で再生が止まります。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1511" />
+        <location filename="../qml/PlayerPage.qml" line="1512" />
         <source>Downloads while you watch, the part you’re at first.</source>
         <translation>見ながらダウンロード。今見ている部分から先に。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1515" />
+        <location filename="../qml/PlayerPage.qml" line="1516" />
         <source>All videos</source>
         <translation>すべての動画</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1519" />
+        <location filename="../qml/PlayerPage.qml" line="1520" />
         <source>Share with peers</source>
         <translation>ほかの人と共有</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1520" />
+        <location filename="../qml/PlayerPage.qml" line="1521" />
         <source>Paused for every video. Downloads wait too.</source>
         <translation>すべての動画で一時停止中。ダウンロードも止まります。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1521" />
+        <location filename="../qml/PlayerPage.qml" line="1522" />
         <source>Every finished video is shared while %1 is open.</source>
         <translation>%1 を開いている間、ダウンロード済みの動画はすべて共有されます。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1546" />
+        <location filename="../qml/PlayerPage.qml" line="1547" />
         <source>Speed limits</source>
         <translation>速度制限</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1562" />
+        <location filename="../qml/PlayerPage.qml" line="1563" />
         <source>Same as all videos</source>
         <translation>すべての動画と同じ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1580" />
+        <location filename="../qml/PlayerPage.qml" line="1581" />
         <source>Limits for this video</source>
         <translation>この動画の制限</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1591" />
-        <location filename="../qml/PlayerPage.qml" line="2086" />
+        <location filename="../qml/PlayerPage.qml" line="1592" />
+        <location filename="../qml/PlayerPage.qml" line="2087" />
         <source>Open folder</source>
         <translation>フォルダーを開く</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1659" />
+        <location filename="../qml/PlayerPage.qml" line="1660" />
         <source>Normal</source>
         <translation>標準</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1681" />
+        <location filename="../qml/PlayerPage.qml" line="1682" />
         <source>Fit to screen</source>
         <translation>画面に合わせる</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1682" />
+        <location filename="../qml/PlayerPage.qml" line="1683" />
         <source>Crop black bars</source>
         <translation>黒帯をカット</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1683" />
+        <location filename="../qml/PlayerPage.qml" line="1684" />
         <source>Fill screen</source>
         <translation>画面いっぱい</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1684" />
-        <location filename="../qml/PlayerPage.qml" line="1694" />
+        <location filename="../qml/PlayerPage.qml" line="1685" />
+        <location filename="../qml/PlayerPage.qml" line="1695" />
         <source>Stretch</source>
         <translation>引き伸ばし</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1685" />
+        <location filename="../qml/PlayerPage.qml" line="1686" />
         <source>Original size</source>
         <translation>元のサイズ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1691" />
+        <location filename="../qml/PlayerPage.qml" line="1692" />
         <source>Fit</source>
         <translation>フィット</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1692" />
+        <location filename="../qml/PlayerPage.qml" line="1693" />
         <source>Crop bars</source>
         <translation>黒帯カット</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1693" />
+        <location filename="../qml/PlayerPage.qml" line="1694" />
         <source>Fill</source>
         <translation>フィル</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1708" />
+        <location filename="../qml/PlayerPage.qml" line="1709" />
         <source>Standard</source>
         <translation>標準</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1709" />
+        <location filename="../qml/PlayerPage.qml" line="1710" />
         <source>Sharp (high-quality scaler)</source>
         <translation>シャープ（高品質スケーラー）</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1710" />
+        <location filename="../qml/PlayerPage.qml" line="1711" />
         <source>AMD FSR — crisp, light on the GPU</source>
         <translation>AMD FSR — くっきり・GPU負荷が軽い</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1711" />
+        <location filename="../qml/PlayerPage.qml" line="1712" />
         <source>NVIDIA Image Scaling</source>
         <translation>NVIDIA Image Scaling</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1712" />
+        <location filename="../qml/PlayerPage.qml" line="1713" />
         <source>AI super resolution — best for slides and text</source>
         <translation>AI 超解像 — スライドや文字に最適</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1720" />
+        <location filename="../qml/PlayerPage.qml" line="1721" />
         <source>Picture size</source>
         <translation>画面サイズ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1768" />
+        <location filename="../qml/PlayerPage.qml" line="1769" />
         <source>Upscaling</source>
         <translation>アップスケーリング</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1778" />
+        <location filename="../qml/PlayerPage.qml" line="1779" />
         <source>not installed</source>
         <translation>未インストール</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1793" />
+        <location filename="../qml/PlayerPage.qml" line="1794" />
         <source>This video is shown smaller than it is, so upscaling has nothing to do here. It sharpens videos that are enlarged to fill the screen, like 720p or 1080p on a bigger screen.</source>
         <translation>この動画は元より小さく表示されているため、アップスケーリングは働きません。720p や 1080p を大きな画面いっぱいに拡大するときに鮮明にします。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1799" />
+        <location filename="../qml/PlayerPage.qml" line="1800" />
         <source>Video info</source>
         <translation>映像の情報</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1806" />
+        <location filename="../qml/PlayerPage.qml" line="1807" />
         <source>HDR and RTX</source>
         <translation>HDR と RTX</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1809" />
+        <location filename="../qml/PlayerPage.qml" line="1810" />
         <source>HDR output</source>
         <translation>HDR 出力</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1817" />
+        <location filename="../qml/PlayerPage.qml" line="1818" />
         <source>RTX Video Super Resolution</source>
         <translation>RTX Video Super Resolution</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1818" />
-        <location filename="../qml/PlayerPage.qml" line="1827" />
+        <location filename="../qml/PlayerPage.qml" line="1819" />
+        <location filename="../qml/PlayerPage.qml" line="1828" />
         <source>needs an RTX card</source>
         <translation>RTX カードが必要</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1818" />
-        <location filename="../qml/PlayerPage.qml" line="1827" />
+        <location filename="../qml/PlayerPage.qml" line="1819" />
+        <location filename="../qml/PlayerPage.qml" line="1828" />
         <source>needs HDR</source>
         <translation>HDR が必要</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1826" />
+        <location filename="../qml/PlayerPage.qml" line="1827" />
         <source>RTX Video HDR</source>
         <translation>RTX Video HDR</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1827" />
+        <location filename="../qml/PlayerPage.qml" line="1828" />
         <source>SDR to HDR</source>
         <translation>SDR を HDR に</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1839" />
+        <location filename="../qml/PlayerPage.qml" line="1840" />
         <source>HDR output sends HDR videos to the screen in HDR. Turn on HDR in Windows display settings first. The RTX options need HDR output and an NVIDIA RTX graphics card.</source>
         <translation>HDR 出力は HDR 映像を HDR のまま画面に送ります。先に Windows のディスプレイ設定で HDR をオンにしてください。RTX のオプションには HDR 出力と NVIDIA RTX グラフィックカードが必要です。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1843" />
+        <location filename="../qml/PlayerPage.qml" line="1844" />
         <source>Adjust picture…</source>
         <translation>映像の調整…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1844" />
+        <location filename="../qml/PlayerPage.qml" line="1845" />
         <source>Changed</source>
         <translation>変更あり</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1848" />
+        <location filename="../qml/PlayerPage.qml" line="1849" />
         <source>Motion</source>
         <translation>動き</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1851" />
+        <location filename="../qml/PlayerPage.qml" line="1852" />
         <source>Smooth motion</source>
         <translation>なめらかモーション</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1863" />
+        <location filename="../qml/PlayerPage.qml" line="1864" />
         <source>Video %1p shown at %2p.</source>
         <translation>動画 %1p を %2p で表示中。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1864" />
+        <location filename="../qml/PlayerPage.qml" line="1865" />
         <source>Smooth motion matches the video to your screen’s refresh rate and blends frames, so pans and scrolling look even. It does not invent new frames.</source>
         <translation>なめらかモーションは動画を画面のリフレッシュレートに合わせてフレームを補間し、パンやスクロールのカクつきを抑えます。新しいフレームを生成するものではありません。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1873" />
-        <location filename="../qml/PlayerPage.qml" line="1940" />
-        <location filename="../qml/PlayerPage.qml" line="1945" />
-        <location filename="../qml/PlayerPage.qml" line="1995" />
+        <location filename="../qml/PlayerPage.qml" line="1874" />
+        <location filename="../qml/PlayerPage.qml" line="1941" />
+        <location filename="../qml/PlayerPage.qml" line="1946" />
+        <location filename="../qml/PlayerPage.qml" line="1996" />
         <source>Off</source>
         <translation>オフ</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1893" />
+        <location filename="../qml/PlayerPage.qml" line="1894" />
         <source>Add subtitle file…</source>
         <translation>字幕ファイルを追加…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1894" />
+        <location filename="../qml/PlayerPage.qml" line="1895" />
         <source>Subtitle style…</source>
         <translation>字幕のスタイル…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1895" />
+        <location filename="../qml/PlayerPage.qml" line="1896" />
         <source>Bigger text</source>
         <translation>文字を大きく</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1896" />
+        <location filename="../qml/PlayerPage.qml" line="1897" />
         <source>Smaller text</source>
         <translation>文字を小さく</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1897" />
+        <location filename="../qml/PlayerPage.qml" line="1898" />
         <source>Show earlier</source>
         <translation>早めに表示</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1898" />
+        <location filename="../qml/PlayerPage.qml" line="1899" />
         <source>Show later</source>
         <translation>遅めに表示</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1921" />
+        <location filename="../qml/PlayerPage.qml" line="1922" />
         <source>Audio track</source>
         <translation>音声トラック</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1937" />
+        <location filename="../qml/PlayerPage.qml" line="1938" />
         <source>Sound</source>
         <translation>サウンド</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1944" />
+        <location filename="../qml/PlayerPage.qml" line="1945" />
         <source>Sound space…</source>
         <translation>音場…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1963" />
+        <location filename="../qml/PlayerPage.qml" line="1964" />
         <source>Audio sync</source>
         <translation>音ずれ補正</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1968" />
+        <location filename="../qml/PlayerPage.qml" line="1969" />
         <source>Audio earlier</source>
         <translation>音声を早める</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1979" />
+        <location filename="../qml/PlayerPage.qml" line="1980" />
         <source>Audio later</source>
         <translation>音声を遅らせる</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2080" />
+        <location filename="../qml/PlayerPage.qml" line="2081" />
         <source>Always on top</source>
         <translation>常に手前に表示</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2093" />
+        <location filename="../qml/PlayerPage.qml" line="2094" />
         <source>Copy share link</source>
         <translation>共有リンクをコピー</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2325" />
+        <location filename="../qml/PlayerPage.qml" line="2326" />
         <source>Snapshot saved to Pictures.</source>
         <translation>スナップショットをピクチャフォルダーに保存しました。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1949" />
+        <location filename="../qml/PlayerPage.qml" line="1950" />
         <source>Reset volume to 100%</source>
         <translation>音量を 100% に戻す</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1939" />
+        <location filename="../qml/PlayerPage.qml" line="1940" />
         <source>Equalizer…</source>
         <translation>イコライザー…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1985" />
+        <location filename="../qml/PlayerPage.qml" line="1986" />
         <source>Reset</source>
         <translation>リセット</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1993" />
+        <location filename="../qml/PlayerPage.qml" line="1994" />
         <source>Auto volume</source>
         <translation>音量の自動調整</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2000" />
+        <location filename="../qml/PlayerPage.qml" line="2001" />
         <source>Same level for every video</source>
         <translation>どの動画も同じ音量</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2005" />
+        <location filename="../qml/PlayerPage.qml" line="2006" />
         <source>Night mode: clear speech</source>
         <translation>ナイトモード: 台詞くっきり</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2005" />
+        <location filename="../qml/PlayerPage.qml" line="2006" />
         <source>Booms down</source>
         <translation>爆音を抑える</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2012" />
+        <location filename="../qml/PlayerPage.qml" line="2013" />
         <source>Sound output</source>
         <translation>音声の出力先</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2020" />
+        <location filename="../qml/PlayerPage.qml" line="2021" />
         <source>System default</source>
         <translation>システムの既定</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2021" />
+        <location filename="../qml/PlayerPage.qml" line="2022" />
         <source>your pick is unplugged</source>
         <translation>選んだ機器が未接続</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2076" />
+        <location filename="../qml/PlayerPage.qml" line="2077" />
         <source>Take a snapshot</source>
         <translation>スナップショットを撮る</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2087" />
+        <location filename="../qml/PlayerPage.qml" line="2088" />
         <source>Copy magnet link</source>
         <translation>magnet リンクをコピー</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2127" />
+        <location filename="../qml/PlayerPage.qml" line="2128" />
         <source>Searching this Wi-Fi…</source>
         <translation>このWi-Fiを検索中…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2136" />
+        <location filename="../qml/PlayerPage.qml" line="2137" />
         <source>Search again</source>
         <translation>再検索</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2144" />
+        <location filename="../qml/PlayerPage.qml" line="2145" />
         <source>No TV found on this network.</source>
         <translation>このネットワークにテレビが見つかりません。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2173" />
-        <location filename="../qml/PlayerPage.qml" line="2299" />
+        <location filename="../qml/PlayerPage.qml" line="2174" />
+        <location filename="../qml/PlayerPage.qml" line="2300" />
         <source>Playing</source>
         <translation>再生中</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2187" />
+        <location filename="../qml/PlayerPage.qml" line="2188" />
         <source>Stop casting · Play here</source>
         <translation>キャスト停止 · ここで再生</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2197" />
+        <location filename="../qml/PlayerPage.qml" line="2198" />
         <source>The TV must be on the same Wi-Fi as this computer. Skip anywhere on the TV and that part still loads first.</source>
         <translation>テレビはこのPCと同じWi-Fiに接続してください。テレビでどこに飛んでも、その部分が先に読み込まれます。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2205" />
+        <location filename="../qml/PlayerPage.qml" line="2206" />
         <source>No TV found? Mirror your whole screen instead with &lt;b&gt;%1&lt;/b&gt;.</source>
         <translation>テレビが見つからない場合は &lt;b&gt;%1&lt;/b&gt; で画面全体をミラーリングできます。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2205" />
+        <location filename="../qml/PlayerPage.qml" line="2206" />
         <source>Screen Mirroring</source>
         <translation>画面ミラーリング</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2240" />
+        <location filename="../qml/PlayerPage.qml" line="2241" />
         <source>%1 of %2 watched</source>
         <translation>%2話中 %1話 視聴済み</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2240" />
+        <location filename="../qml/PlayerPage.qml" line="2241" />
         <source>%1 of %2 played</source>
         <translation>%2 曲中 %1 曲再生済み</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2300" />
+        <location filename="../qml/PlayerPage.qml" line="2301" />
         <source>Watched</source>
         <translation>視聴済み</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2300" />
+        <location filename="../qml/PlayerPage.qml" line="2301" />
         <source>Played</source>
         <translation>再生済み</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2314" />
+        <location filename="../qml/PlayerPage.qml" line="2315" />
         <source>Only the track you play and the next one download. Tick others in Details and files to get them too.</source>
         <translation>再生中のトラックと次のトラックだけをダウンロードします。ほかも欲しい場合は「詳細とファイル」でチェックしてください。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2315" />
+        <location filename="../qml/PlayerPage.qml" line="2316" />
         <source>Only the episode you watch and the next one download. Tick others in Details and files to get them too.</source>
         <translation>ダウンロードするのは視聴中と次のエピソードだけです。ほかも欲しい場合は「詳細とファイル」でチェックしてください。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2332" />
+        <location filename="../qml/PlayerPage.qml" line="2333" />
         <source>Add subtitle file</source>
         <translation>字幕ファイルを追加</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2333" />
+        <location filename="../qml/PlayerPage.qml" line="2334" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>字幕 (*.srt *.vtt *.ass *.ssa)</translation>
     </message>

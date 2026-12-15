@@ -3307,13 +3307,13 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="567" />
-        <location filename="../qml/PlayerPage.qml" line="2085" />
+        <location filename="../qml/PlayerPage.qml" line="2086" />
         <source>Download details</source>
         <translation>下載詳情</translation>
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="591" />
-        <location filename="../qml/PlayerPage.qml" line="953" />
+        <location filename="../qml/PlayerPage.qml" line="954" />
         <source>Playing on %1</source>
         <translation>正在 %1 上播放</translation>
     </message>
@@ -3338,12 +3338,12 @@
         <translation>查看節點</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="884" />
+        <location filename="../qml/PlayerPage.qml" line="885" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n 個節點</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="773" />
+        <location filename="../qml/PlayerPage.qml" line="774" />
         <source>Back to the app</source>
         <translation>返回應用程式</translation>
     </message>
@@ -3369,780 +3369,780 @@
         <translation>直播房間</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="774" />
-        <location filename="../qml/PlayerPage.qml" line="1458" />
+        <location filename="../qml/PlayerPage.qml" line="775" />
+        <location filename="../qml/PlayerPage.qml" line="1459" />
         <source>Close</source>
         <translation>關閉</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="779" />
+        <location filename="../qml/PlayerPage.qml" line="780" />
         <source>Back 10 s</source>
         <translation>後退 10 秒</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="783" />
-        <location filename="../qml/PlayerPage.qml" line="1204" />
+        <location filename="../qml/PlayerPage.qml" line="784" />
+        <location filename="../qml/PlayerPage.qml" line="1205" />
         <source>Play</source>
         <translation>播放</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="783" />
-        <location filename="../qml/PlayerPage.qml" line="1204" />
+        <location filename="../qml/PlayerPage.qml" line="784" />
+        <location filename="../qml/PlayerPage.qml" line="1205" />
         <source>Pause</source>
         <translation>暫停</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="786" />
+        <location filename="../qml/PlayerPage.qml" line="787" />
         <source>Forward 10 s</source>
         <translation>前進 10 秒</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="863" />
-        <location filename="../qml/PlayerPage.qml" line="910" />
+        <location filename="../qml/PlayerPage.qml" line="864" />
+        <location filename="../qml/PlayerPage.qml" line="911" />
         <source>Storage limit reached</source>
         <translation>已達空間上限</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="864" />
+        <location filename="../qml/PlayerPage.qml" line="865" />
         <source>Looking for peers who have this video…</source>
         <translation>正在尋找擁有此影片的節點…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="865" />
+        <location filename="../qml/PlayerPage.qml" line="866" />
         <source>This video can’t be played.</source>
         <translation>無法播放此影片。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="866" />
+        <location filename="../qml/PlayerPage.qml" line="867" />
         <source>Getting the start of the video…</source>
         <translation>正在取得影片開頭…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="875" />
+        <location filename="../qml/PlayerPage.qml" line="876" />
         <source>Downloads are paused. Remove videos you’ve finished, or raise the limit.</source>
         <translation>下載已暫停。刪除看完的影片，或提高上限。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="877" />
+        <location filename="../qml/PlayerPage.qml" line="878" />
         <source>Make sure at least one computer that has it is online.</source>
         <translation>請確保至少有一台擁有該檔案的電腦線上。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="878" />
+        <location filename="../qml/PlayerPage.qml" line="879" />
         <source>Playback starts in a moment. The rest keeps downloading while you watch.</source>
         <translation>馬上開始播放，其餘部分會邊看邊下載。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="891" />
+        <location filename="../qml/PlayerPage.qml" line="892" />
         <source>Storage settings</source>
         <translation>儲存設定</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="910" />
+        <location filename="../qml/PlayerPage.qml" line="911" />
         <source>Loading this part first…</source>
         <translation>正在優先載入這一段…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="951" />
+        <location filename="../qml/PlayerPage.qml" line="952" />
         <source>Connecting to %1…</source>
         <translation>正在連線 %1…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="952" />
+        <location filename="../qml/PlayerPage.qml" line="953" />
         <source>Pair with %1</source>
         <translation>與 %1 配對</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="963" />
+        <location filename="../qml/PlayerPage.qml" line="964" />
         <source>That code didn’t match. Type the new code on the TV.</source>
         <translation>程式碼不正確。請輸入電視上的新程式碼。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="964" />
+        <location filename="../qml/PlayerPage.qml" line="965" />
         <source>Type the code shown on the TV.</source>
         <translation>輸入電視上顯示的程式碼。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="985" />
+        <location filename="../qml/PlayerPage.qml" line="986" />
         <source>Pair</source>
         <translation>配對</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="997" />
+        <location filename="../qml/PlayerPage.qml" line="998" />
         <source>The TV is loading the video. Parts that aren’t downloaded yet load first.</source>
         <translation>電視正在載入影片。尚未下載的部分會優先取得。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="998" />
+        <location filename="../qml/PlayerPage.qml" line="999" />
         <source>The TV pulls the video straight from this computer over Wi-Fi. Use the controls below as a remote. Keep the app open until you finish.</source>
         <translation>電視透過 Wi-Fi 直接從這台電腦取得影片。下方按鈕可當遙控器使用。看完之前請保持應用程式開啟。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1010" />
+        <location filename="../qml/PlayerPage.qml" line="1011" />
         <source>Subtitles: sent along</source>
         <translation>字幕：已傳送</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1011" />
+        <location filename="../qml/PlayerPage.qml" line="1012" />
         <source>Subtitles: not supported</source>
         <translation>字幕：不支援</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1011" />
+        <location filename="../qml/PlayerPage.qml" line="1012" />
         <source>Subtitles: off</source>
         <translation>字幕：關</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1032" />
-        <location filename="../qml/PlayerPage.qml" line="1104" />
+        <location filename="../qml/PlayerPage.qml" line="1033" />
+        <location filename="../qml/PlayerPage.qml" line="1105" />
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1032" />
+        <location filename="../qml/PlayerPage.qml" line="1033" />
         <source>Stop casting and play here</source>
         <translation>停止投放並在此播放</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="1075" />
+        <location filename="../qml/PlayerPage.qml" line="1076" />
         <source>Up next in %n second(s)</source>
         <translation><numerusform>%n 秒後播放下一集</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1081" />
+        <location filename="../qml/PlayerPage.qml" line="1082" />
         <source>Episode %1</source>
         <translation>第 %1 集</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1103" />
+        <location filename="../qml/PlayerPage.qml" line="1104" />
         <source>Play now</source>
         <translation>立即播放</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1218" />
+        <location filename="../qml/PlayerPage.qml" line="1219" />
         <source>Back 10 seconds</source>
         <translation>後退 10 秒</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1219" />
+        <location filename="../qml/PlayerPage.qml" line="1220" />
         <source>Forward 10 seconds</source>
         <translation>前進 10 秒</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1225" />
+        <location filename="../qml/PlayerPage.qml" line="1226" />
         <source>Previous in the playlist</source>
         <translation>播放清單中的上一個</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1233" />
+        <location filename="../qml/PlayerPage.qml" line="1234" />
         <source>Next track</source>
         <translation>下一首</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1233" />
+        <location filename="../qml/PlayerPage.qml" line="1234" />
         <source>Next episode</source>
         <translation>下一集</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1233" />
+        <location filename="../qml/PlayerPage.qml" line="1234" />
         <source>Next in the playlist</source>
         <translation>播放清單中的下一個</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1239" />
+        <location filename="../qml/PlayerPage.qml" line="1240" />
         <source>Unmute</source>
         <translation>取消靜音</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1239" />
+        <location filename="../qml/PlayerPage.qml" line="1240" />
         <source>Mute</source>
         <translation>靜音</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1254" />
+        <location filename="../qml/PlayerPage.qml" line="1255" />
         <source>Volume</source>
         <translation>音量</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1295" />
+        <location filename="../qml/PlayerPage.qml" line="1296" />
         <source>Playlist</source>
         <translation>播放清單</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1303" />
-        <location filename="../qml/PlayerPage.qml" line="2234" />
+        <location filename="../qml/PlayerPage.qml" line="1304" />
+        <location filename="../qml/PlayerPage.qml" line="2235" />
         <source>Tracks</source>
         <translation>曲目</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1303" />
-        <location filename="../qml/PlayerPage.qml" line="2062" />
-        <location filename="../qml/PlayerPage.qml" line="2234" />
+        <location filename="../qml/PlayerPage.qml" line="1304" />
+        <location filename="../qml/PlayerPage.qml" line="2063" />
+        <location filename="../qml/PlayerPage.qml" line="2235" />
         <source>Episodes</source>
         <translation>劇集</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1313" />
-        <location filename="../qml/PlayerPage.qml" line="2041" />
+        <location filename="../qml/PlayerPage.qml" line="1314" />
+        <location filename="../qml/PlayerPage.qml" line="2042" />
         <source>Playback speed</source>
         <translation>播放速度</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1323" />
-        <location filename="../qml/PlayerPage.qml" line="2046" />
+        <location filename="../qml/PlayerPage.qml" line="1324" />
+        <location filename="../qml/PlayerPage.qml" line="2047" />
         <source>Picture quality</source>
         <translation>畫質</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1333" />
-        <location filename="../qml/PlayerPage.qml" line="2051" />
+        <location filename="../qml/PlayerPage.qml" line="1334" />
+        <location filename="../qml/PlayerPage.qml" line="2052" />
         <source>Subtitles</source>
         <translation>字幕</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1342" />
-        <location filename="../qml/PlayerPage.qml" line="2056" />
+        <location filename="../qml/PlayerPage.qml" line="1343" />
+        <location filename="../qml/PlayerPage.qml" line="2057" />
         <source>Audio</source>
         <translation>音訊</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1349" />
+        <location filename="../qml/PlayerPage.qml" line="1350" />
         <source>More</source>
         <translation>更多</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1358" />
-        <location filename="../qml/PlayerPage.qml" line="2066" />
-        <location filename="../qml/PlayerPage.qml" line="2115" />
+        <location filename="../qml/PlayerPage.qml" line="1359" />
+        <location filename="../qml/PlayerPage.qml" line="2067" />
+        <location filename="../qml/PlayerPage.qml" line="2116" />
         <source>Cast to TV</source>
         <translation>投放到電視</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1366" />
+        <location filename="../qml/PlayerPage.qml" line="1367" />
         <source>Picture in picture</source>
         <translation>子母畫面</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1371" />
+        <location filename="../qml/PlayerPage.qml" line="1372" />
         <source>Exit fullscreen</source>
         <translation>結束全螢幕</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1371" />
+        <location filename="../qml/PlayerPage.qml" line="1372" />
         <source>Fullscreen</source>
         <translation>全螢幕</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1457" />
+        <location filename="../qml/PlayerPage.qml" line="1458" />
         <source>Download &amp; sharing</source>
         <translation>下載與分享</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1474" />
+        <location filename="../qml/PlayerPage.qml" line="1475" />
         <source>↓ Download speed</source>
         <translation>↓ 下載速度</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1475" />
+        <location filename="../qml/PlayerPage.qml" line="1476" />
         <source>↑ Sending to others</source>
         <translation>↑ 正在傳送給他人</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1476" />
+        <location filename="../qml/PlayerPage.qml" line="1477" />
         <source>Peers connected</source>
         <translation>已連線節點</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1477" />
+        <location filename="../qml/PlayerPage.qml" line="1478" />
         <source>Shared in total</source>
         <translation>累計分享</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1479" />
+        <location filename="../qml/PlayerPage.qml" line="1480" />
         <source>File pieces</source>
         <translation>檔案分塊</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1496" />
-        <location filename="../qml/PlayerPage.qml" line="2301" />
+        <location filename="../qml/PlayerPage.qml" line="1497" />
+        <location filename="../qml/PlayerPage.qml" line="2302" />
         <source>Downloaded</source>
         <translation>已下載</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1497" />
+        <location filename="../qml/PlayerPage.qml" line="1498" />
         <source>Rushing</source>
         <translation>正在加急</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1498" />
+        <location filename="../qml/PlayerPage.qml" line="1499" />
         <source>Not yet</source>
         <translation>尚未下載</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1501" />
+        <location filename="../qml/PlayerPage.qml" line="1502" />
         <source>This video</source>
         <translation>此影片</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1507" />
+        <location filename="../qml/PlayerPage.qml" line="1508" />
         <source>Share this video</source>
         <translation>分享此影片</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1507" />
+        <location filename="../qml/PlayerPage.qml" line="1508" />
         <source>Download this video</source>
         <translation>下載此影片</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1508" />
+        <location filename="../qml/PlayerPage.qml" line="1509" />
         <source>Not sharing. It still plays from your computer.</source>
         <translation>未分享。仍可從你的電腦播放。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1509" />
+        <location filename="../qml/PlayerPage.qml" line="1510" />
         <source>Others can get it from you while %1 is open.</source>
         <translation>%1 開啟時，其他人可以從你這裡取得。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1510" />
+        <location filename="../qml/PlayerPage.qml" line="1511" />
         <source>Paused. Playback stops at the first part that isn’t here yet.</source>
         <translation>已暫停。播放到尚未下載的部分時會停住。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1511" />
+        <location filename="../qml/PlayerPage.qml" line="1512" />
         <source>Downloads while you watch, the part you’re at first.</source>
         <translation>邊看邊下載，優先下載你正在看的部分。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1515" />
+        <location filename="../qml/PlayerPage.qml" line="1516" />
         <source>All videos</source>
         <translation>全部影片</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1519" />
+        <location filename="../qml/PlayerPage.qml" line="1520" />
         <source>Share with peers</source>
         <translation>與他人分享</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1520" />
+        <location filename="../qml/PlayerPage.qml" line="1521" />
         <source>Paused for every video. Downloads wait too.</source>
         <translation>所有影片已暫停，下載也會等待。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1521" />
+        <location filename="../qml/PlayerPage.qml" line="1522" />
         <source>Every finished video is shared while %1 is open.</source>
         <translation>%1 開啟時，所有已下載完的影片都會分享。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1546" />
+        <location filename="../qml/PlayerPage.qml" line="1547" />
         <source>Speed limits</source>
         <translation>速度限制</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1562" />
+        <location filename="../qml/PlayerPage.qml" line="1563" />
         <source>Same as all videos</source>
         <translation>與所有影片相同</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1580" />
+        <location filename="../qml/PlayerPage.qml" line="1581" />
         <source>Limits for this video</source>
         <translation>此影片的限速</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1591" />
-        <location filename="../qml/PlayerPage.qml" line="2086" />
+        <location filename="../qml/PlayerPage.qml" line="1592" />
+        <location filename="../qml/PlayerPage.qml" line="2087" />
         <source>Open folder</source>
         <translation>開啟資料夾</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1659" />
+        <location filename="../qml/PlayerPage.qml" line="1660" />
         <source>Normal</source>
         <translation>正常</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1681" />
+        <location filename="../qml/PlayerPage.qml" line="1682" />
         <source>Fit to screen</source>
         <translation>適應螢幕</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1682" />
+        <location filename="../qml/PlayerPage.qml" line="1683" />
         <source>Crop black bars</source>
         <translation>裁掉黑邊</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1683" />
+        <location filename="../qml/PlayerPage.qml" line="1684" />
         <source>Fill screen</source>
         <translation>填滿螢幕</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1684" />
-        <location filename="../qml/PlayerPage.qml" line="1694" />
+        <location filename="../qml/PlayerPage.qml" line="1685" />
+        <location filename="../qml/PlayerPage.qml" line="1695" />
         <source>Stretch</source>
         <translation>拉伸</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1685" />
+        <location filename="../qml/PlayerPage.qml" line="1686" />
         <source>Original size</source>
         <translation>原始尺寸</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1691" />
+        <location filename="../qml/PlayerPage.qml" line="1692" />
         <source>Fit</source>
         <translation>適應</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1692" />
+        <location filename="../qml/PlayerPage.qml" line="1693" />
         <source>Crop bars</source>
         <translation>裁黑邊</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1693" />
+        <location filename="../qml/PlayerPage.qml" line="1694" />
         <source>Fill</source>
         <translation>填滿</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1708" />
+        <location filename="../qml/PlayerPage.qml" line="1709" />
         <source>Standard</source>
         <translation>標準</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1709" />
+        <location filename="../qml/PlayerPage.qml" line="1710" />
         <source>Sharp (high-quality scaler)</source>
         <translation>銳利（高品質縮放）</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1710" />
+        <location filename="../qml/PlayerPage.qml" line="1711" />
         <source>AMD FSR — crisp, light on the GPU</source>
         <translation>AMD FSR — 清晰，GPU 負擔小</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1711" />
+        <location filename="../qml/PlayerPage.qml" line="1712" />
         <source>NVIDIA Image Scaling</source>
         <translation>NVIDIA 影像縮放</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1712" />
+        <location filename="../qml/PlayerPage.qml" line="1713" />
         <source>AI super resolution — best for slides and text</source>
         <translation>AI 超解析度 — 最適合投影片和文字</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1720" />
+        <location filename="../qml/PlayerPage.qml" line="1721" />
         <source>Picture size</source>
         <translation>畫面尺寸</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1768" />
+        <location filename="../qml/PlayerPage.qml" line="1769" />
         <source>Upscaling</source>
         <translation>畫面放大</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1778" />
+        <location filename="../qml/PlayerPage.qml" line="1779" />
         <source>not installed</source>
         <translation>未安裝</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1793" />
+        <location filename="../qml/PlayerPage.qml" line="1794" />
         <source>This video is shown smaller than it is, so upscaling has nothing to do here. It sharpens videos that are enlarged to fill the screen, like 720p or 1080p on a bigger screen.</source>
         <translation>此影片顯示得比原尺寸小，所以畫面放大在這裡不起作用。它會在影片被放大鋪滿螢幕時（例如在更大的螢幕上播放 720p 或 1080p）讓畫面更清晰。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1799" />
+        <location filename="../qml/PlayerPage.qml" line="1800" />
         <source>Video info</source>
         <translation>影片資訊</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1806" />
+        <location filename="../qml/PlayerPage.qml" line="1807" />
         <source>HDR and RTX</source>
         <translation>HDR 與 RTX</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1809" />
+        <location filename="../qml/PlayerPage.qml" line="1810" />
         <source>HDR output</source>
         <translation>HDR 輸出</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1817" />
+        <location filename="../qml/PlayerPage.qml" line="1818" />
         <source>RTX Video Super Resolution</source>
         <translation>RTX Video Super Resolution</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1818" />
-        <location filename="../qml/PlayerPage.qml" line="1827" />
+        <location filename="../qml/PlayerPage.qml" line="1819" />
+        <location filename="../qml/PlayerPage.qml" line="1828" />
         <source>needs an RTX card</source>
         <translation>需要 RTX 顯示卡</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1818" />
-        <location filename="../qml/PlayerPage.qml" line="1827" />
+        <location filename="../qml/PlayerPage.qml" line="1819" />
+        <location filename="../qml/PlayerPage.qml" line="1828" />
         <source>needs HDR</source>
         <translation>需開啟 HDR</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1826" />
+        <location filename="../qml/PlayerPage.qml" line="1827" />
         <source>RTX Video HDR</source>
         <translation>RTX Video HDR</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1827" />
+        <location filename="../qml/PlayerPage.qml" line="1828" />
         <source>SDR to HDR</source>
         <translation>SDR 轉 HDR</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1839" />
+        <location filename="../qml/PlayerPage.qml" line="1840" />
         <source>HDR output sends HDR videos to the screen in HDR. Turn on HDR in Windows display settings first. The RTX options need HDR output and an NVIDIA RTX graphics card.</source>
         <translation>HDR 輸出會把 HDR 影片以 HDR 送到螢幕。請先在 Windows 顯示設定中開啟 HDR。RTX 選項需要開啟 HDR 輸出並使用 NVIDIA RTX 顯示卡。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1843" />
+        <location filename="../qml/PlayerPage.qml" line="1844" />
         <source>Adjust picture…</source>
         <translation>調整畫面…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1844" />
+        <location filename="../qml/PlayerPage.qml" line="1845" />
         <source>Changed</source>
         <translation>已調整</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1848" />
+        <location filename="../qml/PlayerPage.qml" line="1849" />
         <source>Motion</source>
         <translation>動態</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1851" />
+        <location filename="../qml/PlayerPage.qml" line="1852" />
         <source>Smooth motion</source>
         <translation>流暢動態</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1863" />
+        <location filename="../qml/PlayerPage.qml" line="1864" />
         <source>Video %1p shown at %2p.</source>
         <translation>影片 %1p，顯示為 %2p。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1864" />
+        <location filename="../qml/PlayerPage.qml" line="1865" />
         <source>Smooth motion matches the video to your screen’s refresh rate and blends frames, so pans and scrolling look even. It does not invent new frames.</source>
         <translation>流暢動態會讓影片匹配螢幕更新率並混合影格，使平移和捲動更順滑。它不會生成新的影格。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1873" />
-        <location filename="../qml/PlayerPage.qml" line="1940" />
-        <location filename="../qml/PlayerPage.qml" line="1945" />
-        <location filename="../qml/PlayerPage.qml" line="1995" />
+        <location filename="../qml/PlayerPage.qml" line="1874" />
+        <location filename="../qml/PlayerPage.qml" line="1941" />
+        <location filename="../qml/PlayerPage.qml" line="1946" />
+        <location filename="../qml/PlayerPage.qml" line="1996" />
         <source>Off</source>
         <translation>關閉</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1893" />
+        <location filename="../qml/PlayerPage.qml" line="1894" />
         <source>Add subtitle file…</source>
         <translation>新增字幕檔…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1894" />
+        <location filename="../qml/PlayerPage.qml" line="1895" />
         <source>Subtitle style…</source>
         <translation>字幕樣式…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1895" />
+        <location filename="../qml/PlayerPage.qml" line="1896" />
         <source>Bigger text</source>
         <translation>字體變大</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1896" />
+        <location filename="../qml/PlayerPage.qml" line="1897" />
         <source>Smaller text</source>
         <translation>字體變小</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1897" />
+        <location filename="../qml/PlayerPage.qml" line="1898" />
         <source>Show earlier</source>
         <translation>提前顯示</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1898" />
+        <location filename="../qml/PlayerPage.qml" line="1899" />
         <source>Show later</source>
         <translation>延後顯示</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1921" />
+        <location filename="../qml/PlayerPage.qml" line="1922" />
         <source>Audio track</source>
         <translation>音軌</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1937" />
+        <location filename="../qml/PlayerPage.qml" line="1938" />
         <source>Sound</source>
         <translation>聲音</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1939" />
+        <location filename="../qml/PlayerPage.qml" line="1940" />
         <source>Equalizer…</source>
         <translation>均衡器…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1944" />
+        <location filename="../qml/PlayerPage.qml" line="1945" />
         <source>Sound space…</source>
         <translation>音場…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1949" />
+        <location filename="../qml/PlayerPage.qml" line="1950" />
         <source>Reset volume to 100%</source>
         <translation>音量重置為 100%</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1963" />
+        <location filename="../qml/PlayerPage.qml" line="1964" />
         <source>Audio sync</source>
         <translation>音畫同步</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1968" />
+        <location filename="../qml/PlayerPage.qml" line="1969" />
         <source>Audio earlier</source>
         <translation>音訊提前</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1979" />
+        <location filename="../qml/PlayerPage.qml" line="1980" />
         <source>Audio later</source>
         <translation>音訊延後</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1985" />
+        <location filename="../qml/PlayerPage.qml" line="1986" />
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1993" />
+        <location filename="../qml/PlayerPage.qml" line="1994" />
         <source>Auto volume</source>
         <translation>自動音量</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2000" />
+        <location filename="../qml/PlayerPage.qml" line="2001" />
         <source>Same level for every video</source>
         <translation>每個影片音量一致</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2005" />
+        <location filename="../qml/PlayerPage.qml" line="2006" />
         <source>Night mode: clear speech</source>
         <translation>夜間模式：對白清晰</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2005" />
+        <location filename="../qml/PlayerPage.qml" line="2006" />
         <source>Booms down</source>
         <translation>壓低爆炸聲</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2012" />
+        <location filename="../qml/PlayerPage.qml" line="2013" />
         <source>Sound output</source>
         <translation>聲音輸出</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2020" />
+        <location filename="../qml/PlayerPage.qml" line="2021" />
         <source>System default</source>
         <translation>系統預設</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2021" />
+        <location filename="../qml/PlayerPage.qml" line="2022" />
         <source>your pick is unplugged</source>
         <translation>所選裝置已拔出</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2076" />
+        <location filename="../qml/PlayerPage.qml" line="2077" />
         <source>Take a snapshot</source>
         <translation>截圖</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2080" />
+        <location filename="../qml/PlayerPage.qml" line="2081" />
         <source>Always on top</source>
         <translation>視窗置頂</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2087" />
+        <location filename="../qml/PlayerPage.qml" line="2088" />
         <source>Copy magnet link</source>
         <translation>複製 magnet 連結</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2093" />
+        <location filename="../qml/PlayerPage.qml" line="2094" />
         <source>Copy share link</source>
         <translation>複製分享連結</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2127" />
+        <location filename="../qml/PlayerPage.qml" line="2128" />
         <source>Searching this Wi-Fi…</source>
         <translation>正在搜尋此 Wi-Fi…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2136" />
+        <location filename="../qml/PlayerPage.qml" line="2137" />
         <source>Search again</source>
         <translation>重新搜尋</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2144" />
+        <location filename="../qml/PlayerPage.qml" line="2145" />
         <source>No TV found on this network.</source>
         <translation>此網路中未找到電視。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2173" />
-        <location filename="../qml/PlayerPage.qml" line="2299" />
+        <location filename="../qml/PlayerPage.qml" line="2174" />
+        <location filename="../qml/PlayerPage.qml" line="2300" />
         <source>Playing</source>
         <translation>正在播放</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2187" />
+        <location filename="../qml/PlayerPage.qml" line="2188" />
         <source>Stop casting · Play here</source>
         <translation>停止投放 · 在此播放</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2197" />
+        <location filename="../qml/PlayerPage.qml" line="2198" />
         <source>The TV must be on the same Wi-Fi as this computer. Skip anywhere on the TV and that part still loads first.</source>
         <translation>電視必須與這台電腦連線同一 Wi-Fi。在電視上跳到任意位置，該部分都會優先載入。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2205" />
+        <location filename="../qml/PlayerPage.qml" line="2206" />
         <source>No TV found? Mirror your whole screen instead with &lt;b&gt;%1&lt;/b&gt;.</source>
         <translation>找不到電視？可用 &lt;b&gt;%1&lt;/b&gt; 鏡像整個螢幕。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2205" />
+        <location filename="../qml/PlayerPage.qml" line="2206" />
         <source>Screen Mirroring</source>
         <translation>螢幕鏡像</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2240" />
+        <location filename="../qml/PlayerPage.qml" line="2241" />
         <source>%1 of %2 played</source>
         <translation>已播放 %1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2240" />
+        <location filename="../qml/PlayerPage.qml" line="2241" />
         <source>%1 of %2 watched</source>
         <translation>已看 %1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2300" />
+        <location filename="../qml/PlayerPage.qml" line="2301" />
         <source>Played</source>
         <translation>已播放</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2300" />
+        <location filename="../qml/PlayerPage.qml" line="2301" />
         <source>Watched</source>
         <translation>已看完</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2314" />
+        <location filename="../qml/PlayerPage.qml" line="2315" />
         <source>Only the track you play and the next one download. Tick others in Details and files to get them too.</source>
         <translation>只下載正在播放的曲目和下一首。想要其他曲目，請在「詳情與檔案」中勾選。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2315" />
+        <location filename="../qml/PlayerPage.qml" line="2316" />
         <source>Only the episode you watch and the next one download. Tick others in Details and files to get them too.</source>
         <translation>只下載正在看的這一集和下一集。想要其他集，請在「詳情和檔案」中勾選。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2325" />
+        <location filename="../qml/PlayerPage.qml" line="2326" />
         <source>Snapshot saved to Pictures.</source>
         <translation>截圖已儲存到「圖片」資料夾。</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2332" />
+        <location filename="../qml/PlayerPage.qml" line="2333" />
         <source>Add subtitle file</source>
         <translation>新增字幕檔</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2333" />
+        <location filename="../qml/PlayerPage.qml" line="2334" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>字幕 (*.srt *.vtt *.ass *.ssa)</translation>
     </message>

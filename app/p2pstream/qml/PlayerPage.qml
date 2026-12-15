@@ -732,7 +732,8 @@ Item {
                 // the seek bar starts 20 px into the controls; fullscreen's controls float 24 px in and stand over the video
                 readonly property real barX: (player.full ? 24 : 0) + 20
                 x: Math.max(8, Math.min(parent.width - width - 8, barX + seek.hoverX - width / 2))
-                y: parent.height - height - 10 - (player.full ? 24 + controls.height : 0)
+                y: parent.height - height - 8 - (player.full ? 24 + controls.height : 0)
+                aim: barX + seek.hoverX - x
             }
 
             // on air: the room's chat and the phones' hearts over the video, and the host's own line

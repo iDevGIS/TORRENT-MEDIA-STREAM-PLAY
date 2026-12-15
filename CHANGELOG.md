@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.34.4] - 2026-12-15
+
+### Changed
+- **The picture of the moment on the PC's seek bar looks better.** Round corners, a soft shadow and a thin edge
+  in place of the white frame; the time stands in a pill under it with a small pointer to the spot, and the
+  picture is a little bigger and fades in.
+- **A song in a live room looks better on phones and in browsers.** The picture the PC draws for a song has a
+  smooth background from the cover, a bigger cover with round corners and a shadow, and the sound as 40 separate
+  bars with a faint reflection; the bars no longer sit low on the left.
+
 ## [1.34.3] - 2026-12-15
 
 ### Fixed

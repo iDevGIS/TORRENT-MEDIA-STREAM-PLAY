@@ -94,21 +94,36 @@ def burned_subs(t: dict) -> bool:
 
 def music_graph(aid: int, cover: bool) -> str:
     """mpv's lavfi-complex for a song: the picture the room sends is made here, so every phone and browser shows it
-    as it shows a video. The cover (vid1: the file's own picture, or the cover file given to mpv) blurred behind and
-    whole in the middle, the sound's bars under it. The bars lead: they end with the song, and the cover's one frame
-    is repeated under them (overlay's own way with a stream that ended)."""
+    as it shows a video. The cover (vid1: the file's own picture, or the cover file given to mpv) soft behind, and
+    whole in the middle with round corners and a shadow; the sound's bars under it, each its own bar, mirrored
+    faintly below. The bars lead: they end with the song, and the cover's one frame is repeated under them
+    (overlay's own way with a stream that ended), so its corners and blurs are worked out once."""
     w, h = MUSIC_SIZE
-    bars = (f"[a]aformat=channel_layouts=mono,showfreqs=s=64x150:rate={MUSIC_FPS}:mode=bar:fscale=log:ascale=cbrt:"
-            f"win_size=2048:averaging=2:colors=white,scale=1024:150:flags=neighbor,format=rgba,"
-            f"colorchannelmixer=aa=0.7[bars]")
+    n, bw, gap, bh, mirror = 40, 25, 9, 110, 40      # 40 bars of 16 px, 9 px apart, and how much of them shows below
+    # 48 columns from showfreqs, the top 8 (past ~10 kHz, mostly empty) left out; drawgrid cuts the gaps (its
+    # one line across is put outside the picture: twice the height, moved down by one)
+    bars = (f"[a]aformat=channel_layouts=mono,highshelf=f=700:g=12,volume=10dB,showfreqs=s={n + 8}x{bh}:rate={MUSIC_FPS}:mode=bar:fscale=log:"
+            f"ascale=cbrt:win_size=2048:averaging=2:colors=white,crop={n}:{bh}:0:0,"
+            f"scale={n * bw}:{bh}:flags=neighbor,format=rgba,"
+            f"drawgrid=w={bw}:h=ih*2:x=0:y=ih:t={gap}:c=black@0:replace=1,"
+            f"colorchannelmixer=rr=0.66:gg=0.70:bb=1:aa=0.95,split[b1][b2];"
+            f"[b2]vflip,crop={n * bw}:{mirror}:0:0,colorchannelmixer=aa=0.2[b3];[b1][b3]vstack[bars]")
     head = f"[aid{aid}]asplit[ao][a];{bars};color=c=0x14121f:s={w}x{h}:r={MUSIC_FPS}[base]"
+    bx = (w - n * bw + gap) // 2
     if not cover:
-        return f"{head};[base][bars]overlay=128:285:shortest=1,format=yuv420p[vo]"
+        return f"{head};[base][bars]overlay={bx}:330:shortest=1,format=yuv420p[vo]"
+    side, r = 400, 28
+    corner = (f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*clip({r}+0.5-hypot(max(abs(X-W/2)-(W/2-{r}),0),"
+              f"max(abs(Y-H/2)-(H/2-{r}),0)),0,1)'")
     return (f"{head};[vid1]split[c1][c2];"
-            f"[c1]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},gblur=sigma=40,eq=brightness=-0.25[bg];"
-            f"[c2]scale=360:360:force_original_aspect_ratio=decrease[cov];"
-            f"[base][bg]overlay[x1];[x1][cov]overlay=(W-w)/2:90+(360-h)/2[x2];"
-            f"[x2][bars]overlay=128:530:shortest=1,format=yuv420p[vo]")
+            # blurred small and made big again: smooth, and nothing for the encoder to turn into blocks
+            f"[c1]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},scale=160:90,gblur=sigma=9,"
+            f"scale={w}:{h}:flags=bicubic,eq=brightness=-0.22:saturation=1.25,vignette=angle=PI/3.2[bg];"
+            f"[c2]scale={side}:{side}:force_original_aspect_ratio=decrease,format=rgba,{corner},split[cov][s1];"
+            f"[s1]colorchannelmixer=rr=0:gg=0:bb=0:aa=0.75,pad=iw+120:ih+120:60:60:color=black@0,gblur=sigma=22[shade];"
+            f"[base][bg]overlay[x1];[x1][shade]overlay=(W-w)/2:60+({side}+120-h)/2-60+16[x2];"
+            f"[x2][cov]overlay=(W-w)/2:60+({side}-h)/2[x3];"
+            f"[x3][bars]overlay={bx}:505:shortest=1,format=yuv420p[vo]")
 
 
 def encode_options(encoder: str, fps: int, kbps: int = VIDEO_KBPS) -> str:

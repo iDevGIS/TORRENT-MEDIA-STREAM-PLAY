@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.34.3)
+## The app (`app/`, v1.34.4)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.34.3   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.34.4   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -524,7 +524,12 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   picture still goes out as H.264, so no phone or browser changed: mpv's `lavfi-complex` draws it (the cover = `vid1`,
   the file's own picture or `cover_art_files` from `host.live_source`'s 5th value; blurred behind and whole in the
   middle; `showfreqs` bars under it; 1280x720, 25 fps, 900 kb/s). The bars' stream leads and `overlay` repeats the
-  cover's one frame, so the run ends with the song. No `vf`, `aid` (the graph names `[aidN]`) or subtitles then.
+  cover's one frame, so the run ends with the song. **Its look** (เฮีย: the first one was not pretty): the background is the
+  cover made small, blurred and made big again (a blur at full size came out as blotches after encoding); the cover's
+  round corners are a `geq` on alpha, worked out once; the bars are cut apart by `drawgrid` (its one line across is
+  put outside the picture: `h=ih*2:y=ih`) and mirrored; the bars' own copy of the sound gets `highshelf` +12 dB and
+  +10 dB first (they sat low on the left; showfreqs' `minamp` can't go above 1e-6, so no `ascale=log`).
+  No `vf`, `aid` (the graph names `[aidN]`) or subtitles then.
   The room's title is the track's "title · artist"; `public()` has `music`. **Go live at once**: `deck.goLive(lid)`
   (a video's menu, the player's `playerGoLive` chip) emits `liveWanted`; `Main.goLive` starts the room for everyone,
   named after the video, then `backend.play`; with a room already on air it opens the console instead. Dev:
@@ -773,7 +778,8 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   under it**, not `sourceClipRect` (one cached pixmap for every tile). The strip makes the seek bar, and so the
   controls, 40 px taller (`controls.height` follows `seek.implicitHeight`). **The peek lives in `stageUi`**, not in
   the seek bar: it stands over the picture, and in HDR mode only that layer (moved into `stageOverlay`) can.
-  QML: `left` is Item's own (FINAL), hence `barX`. Dev: `P2PSTREAM_DEV_SHOW=film` (`SeekBar.devHover`).
+  QML: `left` is Item's own (FINAL), hence `barX`. The peek's round corners are a `MultiEffect` mask and its shadow a
+  `MultiEffect` shadow (stacked faint shapes showed as rings over a bright picture); `aim` = where the mouse is. Dev: `P2PSTREAM_DEV_SHOW=film` (`SeekBar.devHover`).
 - Tests: `tests/test_deck.py` (ports: random; the video test uses 46896/46897 like test_cast), `tests/test_version.py`.
 
 ## Link members: browsers (`app/p2pstream/deck/links.py`, `LinksPage.qml`, `link/`, `tests/test_links.py`, `test_link_web.py`)

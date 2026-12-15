@@ -2,7 +2,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.34.3 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.34.4 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -146,6 +146,9 @@ a source, so the more people watch a video, the faster it reaches the next perso
 <td width="50%" valign="top"><img src="docs/screenshots/live-web.jpg" alt="The live room in a browser"><br><b>The room in a browser.</b> A Link member (here) or a paired phone joins from the LIVE card in its library and gets the picture and the sound in step with the host, the seats, the chat and hearts. Nothing to install, and nothing to allow: the page only receives.</td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><img src="docs/screenshots/strip.jpg" alt="Pictures along the seek bar"><br><b>Pictures along the seek bar.</b> Over the seek bar, a strip of small pictures of the whole video; point at the bar and the picture of that moment comes up with its time, and a click goes there. The same strip is in TMSP Deck on your phone and on the Link page in a browser, where it follows a dragging finger. For a video that is all on the PC.</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="docs/screenshots/stream.jpg" alt="Stream while downloading"><br><b>Stream while downloading.</b> Playing at 4 % downloaded. The panel shows the speed, the peers and the file pieces (the piece the player needs next is rushed, in orange), and switches to pause this download or sharing, or to set speed limits, without leaving the video.</td>
 <td width="50%" valign="top"><img src="docs/screenshots/substyle.jpg" alt="Subtitles and their style"><br><b>Subtitles and their style.</b> Found in the torrent, or added from your own <code>.srt</code>, shown earlier or later as you need. Subtitle style sets the font, size, colour, an outline, a shadow or a box behind, and the height on the picture, with six ready-made looks and your own presets. The subtitle on the video follows every change, and the phone uses the same style.</td>
 </tr>
@@ -202,12 +205,12 @@ a source, so the more people watch a video, the faster it reaches the next perso
 ## Download
 
 - **Windows 10/11 (64-bit):** from the [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page get
-  - `TORRENT-MEDIA-STREAM-PLAY-1.34.3-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
+  - `TORRENT-MEDIA-STREAM-PLAY-1.34.4-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
     prompt), adds a Start menu shortcut and can open `.torrent` files and magnet links. Updating keeps your library,
     and uninstalling (Settings → Apps) keeps your library and downloaded videos.
-  - or `TORRENT-MEDIA-STREAM-PLAY-1.34.3-windows-x64.zip`, the portable version: unzip it anywhere and run
+  - or `TORRENT-MEDIA-STREAM-PLAY-1.34.4-windows-x64.zip`, the portable version: unzip it anywhere and run
     `TORRENT-MEDIA-STREAM-PLAY.exe`, keeping it next to its `_internal` folder.
-- **Android phone (TMSP Deck):** `TMSP-Deck-1.34.3-android.apk` from the same release. Allow installing from your
+- **Android phone (TMSP Deck):** `TMSP-Deck-1.34.4-android.apk` from the same release. Allow installing from your
   browser or file manager when Android asks, then pair it from **Phones › Pair a phone** on the PC.
 
   The build is not code-signed yet, so Windows SmartScreen may ask you to confirm (More info → Run anyway). Allow it
