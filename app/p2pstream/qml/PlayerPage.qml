@@ -19,7 +19,8 @@ Item {
         if (what.indexOf(",") > 0) { for (const w of what.split(",")) devShow(w); return }
         if (what === "hdr") { backend.hdrOutput = !backend.hdrOutput; return }     // switch HDR mode while playing
         if (what === "full") { toggleFull(); return }
-        if (what === "film") { seek.devHover = 0.62; return }  // the seek bar's picture, as if the mouse pointed there
+        // the seek bar's picture, as if the mouse pointed there ("film:0.2" = a fifth of the way along)
+        if (what === "film" || what.indexOf("film:") === 0) { seek.devHover = parseFloat(what.slice(5)) || 0.62; return }
         if (what === "pip") { togglePip(); return }
         if (what === "mini") { leave(); return }             // on to the library while it plays: the mini player
         if (what === "cast") { openCast(); return }
@@ -102,6 +103,11 @@ Item {
         function onLiveEnded(summary) { if (player.leaveAfterEnd) player.quit(true) }
     }
     property bool controlsShown: true
+    // how far subtitles move up while the fullscreen controls float over the picture (% of the height; they stand
+    // about 3 % above the foot by themselves). Declared here, not on the MpvVideo: a QML property added to that
+    // item left HDR mode's picture black in fullscreen
+    readonly property real barRaise: full && controlsShown && !bare && video.height > 0
+        ? Math.max(0, Math.ceil((controls.height + 24 + 12) / video.height * 100 - 3)) : 0
     readonly property var cur: backend.current
     readonly property bool ready: backend.phase === "ready"
     // pictures along the seek bar (SeekBar.film): asked when a file is ready, and again now and then while it
@@ -671,7 +677,8 @@ Item {
             spaceAmount: backend.soundSpaceAmount
             imageAdjust: backend.pictureAdjust
             subStyle: backend.subStyle
-            subRaise: liveOverlay.visible ? liveOverlay.footRaise : 0     // clear of the host's line in a live room
+            // clear of the host's line in a live room, and of the fullscreen controls while they float over the picture
+            subRaise: Math.max(player.barRaise, liveOverlay.visible ? liveOverlay.footRaise : 0)
             audioDevice: backend.audioDevice
             // HDR / RTX mode: mpv in a native HDR window (not while casting: the TV plays then)
             // (not under a dialog of the main window: Qt can't draw it over the native video, see Main.dialogOpen)
@@ -734,7 +741,7 @@ Item {
                 anchors.fill: parent
                 visible: player.liveHere && !player.bare
                 canType: !video.nativeActive          // HDR mode's overlay window takes no keyboard: the Live panel's
-                bottomGap: player.full && player.controlsShown ? 128 : 0
+                bottomGap: player.full && player.controlsShown ? controls.height + 24 : 0
             }
 
             // Picture in picture: drag the video to move the window, the corners resize it; on hover, play/pause,

@@ -841,7 +841,10 @@ class MpvVideo(QQuickFramebufferObject):
         if self._player is None or self._dead:
             return
         try:
-            self._player["sub-pos"] = max(40, round(100 - self._sub_style["lift"] - self._sub_raise))
+            # never waiting for mpv: this runs as the fullscreen controls come and go, while HDR mode's own window
+            # may be changing size
+            self._player.command_async("set", "sub-pos",
+                                       str(max(40, round(100 - self._sub_style["lift"] - self._sub_raise))))
         except Exception as e:
             log.debug("subtitle place: %s", e)
 

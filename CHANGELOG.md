@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.34.3] - 2026-12-15
+
+### Fixed
+- **Subtitles stay clear of the fullscreen controls.** While the controls float over the picture in fullscreen,
+  subtitles move up above them and go back down when the controls hide. The strip of pictures made the controls
+  taller, and they sat on the lower line. In a live room the line the host types in stands clear of the taller
+  controls too.
+
 ## [1.34.2] - 2026-12-15
 
 ### Added
