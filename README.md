@@ -4,7 +4,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.36.2 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.37.0 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -188,7 +188,7 @@ The app in 44 seconds, with sound (also [on the site](https://tmsp.idevgis.com/#
 <td width="50%" valign="top"><img src="docs/screenshots/light-th.png" alt="8 languages, light and dark"><br><b>8 languages, light and dark.</b> Here in Thai with the light theme. It follows your system's language and theme until you pick one.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/screenshots/playlists.jpg" alt="Playlists"><br><b>Playlists.</b> Lists of your own, under My library: whole videos, single episodes and single songs mixed, in the order you drag them into. Add from a video's menu, or one track or episode from its row in the Tree view. Phones and browsers each keep their own.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/playlists.jpg" alt="Playlists"><br><b>Playlists.</b> Lists of your own, under My library: whole videos, single episodes and single songs mixed, in the order you drag them into. Add from a video's menu, or one track or episode from its row in the Tree view. Phones and browsers keep their own too; everyone sees and plays everyone's, and only its owner changes one.</td>
 <td width="50%" valign="top"><img src="docs/screenshots/queue.jpg" alt="A playlist playing"><br><b>A playlist playing.</b> The list goes on by itself, with Next and Previous, Shuffle and Repeat; the playlist button shows it beside the picture. Songs crossfade into each other, over as many seconds as you set (0 to 15), on the PC, in TMSP Deck and on the Link page.</td>
 </tr>
 <tr>
@@ -216,12 +216,12 @@ The app in 44 seconds, with sound (also [on the site](https://tmsp.idevgis.com/#
 ## Download
 
 - **Windows 10/11 (64-bit):** from the [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page get
-  - `TORRENT-MEDIA-STREAM-PLAY-1.36.2-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
+  - `TORRENT-MEDIA-STREAM-PLAY-1.37.0-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
     prompt), adds a Start menu shortcut and can open `.torrent` files and magnet links. Updating keeps your library,
     and uninstalling (Settings → Apps) keeps your library and downloaded videos.
-  - or `TORRENT-MEDIA-STREAM-PLAY-1.36.2-windows-x64.zip`, the portable version: unzip it anywhere and run
+  - or `TORRENT-MEDIA-STREAM-PLAY-1.37.0-windows-x64.zip`, the portable version: unzip it anywhere and run
     `TORRENT-MEDIA-STREAM-PLAY.exe`, keeping it next to its `_internal` folder.
-- **Android phone (TMSP Deck):** `TMSP-Deck-1.36.2-android.apk` from the same release. Allow installing from your
+- **Android phone (TMSP Deck):** `TMSP-Deck-1.37.0-android.apk` from the same release. Allow installing from your
   browser or file manager when Android asks, then pair it from **Phones › Pair a phone** on the PC.
 
   The build is not code-signed yet, so Windows SmartScreen may ask you to confirm (More info → Run anyway). Allow it

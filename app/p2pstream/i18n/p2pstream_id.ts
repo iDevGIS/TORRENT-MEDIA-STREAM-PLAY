@@ -4402,166 +4402,181 @@
 <context>
     <name>PlaylistsPage</name>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="43" />
+        <location filename="../qml/PlaylistsPage.qml" line="47" />
         <source>There is no room for another playlist</source>
         <translation>Tidak bisa menambah playlist lagi</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="49" />
+        <location filename="../qml/PlaylistsPage.qml" line="53" />
         <source>Nothing in this playlist can play now</source>
         <translation>Tidak ada isi playlist ini yang bisa diputar sekarang</translation>
     </message>
+    <message>
+        <location filename="../qml/PlaylistsPage.qml" line="55" />
+        <source>by %1</source>
+        <translation>oleh %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistsPage.qml" line="55" />
+        <source>someone else</source>
+        <translation>orang lain</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../qml/PlaylistsPage.qml" line="52" />
-        <location filename="../qml/PlaylistsPage.qml" line="215" />
+        <location filename="../qml/PlaylistsPage.qml" line="57" />
+        <location filename="../qml/PlaylistsPage.qml" line="230" />
         <source>%n item(s)</source>
         <translation><numerusform>%n item</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="56" />
+        <location filename="../qml/PlaylistsPage.qml" line="61" />
         <source>Not in the library any more</source>
         <translation>Sudah tidak ada di pustaka</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="56" />
+        <location filename="../qml/PlaylistsPage.qml" line="61" />
         <source>Not downloaded yet: it plays as it comes</source>
         <translation>Belum diunduh: diputar sambil diunduh</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="103" />
+        <location filename="../qml/PlaylistsPage.qml" line="108" />
         <source>Back</source>
         <translation>Kembali</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="131" />
+        <location filename="../qml/PlaylistsPage.qml" line="136" />
         <source>Playlists</source>
         <translation>Playlist</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlaylistsPage.qml" line="134" />
+        <location filename="../qml/PlaylistsPage.qml" line="139" />
         <source>%n playlist(s)</source>
         <translation><numerusform>%n playlist</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="134" />
-        <source>yours on this PC; each phone and browser keeps its own</source>
-        <translation>milik Anda di PC ini; tiap ponsel dan browser punya sendiri</translation>
+        <location filename="../qml/PlaylistsPage.qml" line="139" />
+        <source>everyone sees them all; only its owner changes one</source>
+        <translation>semua orang bisa melihatnya; hanya pemiliknya yang bisa mengubah</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="166" />
-        <location filename="../qml/PlaylistsPage.qml" line="170" />
+        <location filename="../qml/PlaylistsPage.qml" line="171" />
+        <location filename="../qml/PlaylistsPage.qml" line="175" />
         <source>A new playlist's name</source>
         <translation>Nama playlist baru</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="180" />
+        <location filename="../qml/PlaylistsPage.qml" line="185" />
         <source>Create</source>
         <translation>Buat</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="222" />
+        <location filename="../qml/PlaylistsPage.qml" line="204" />
+        <source>From others</source>
+        <translation>Dari orang lain</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistsPage.qml" line="237" />
         <source>Playing</source>
         <translation>Diputar</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="242" />
+        <location filename="../qml/PlaylistsPage.qml" line="258" />
         <source>Make your first playlist</source>
         <translation>Buat playlist pertama Anda</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="247" />
+        <location filename="../qml/PlaylistsPage.qml" line="263" />
         <source>Name it on the left. Then put videos, single episodes or single songs in it from their menus (Add to playlist), from any album or series, in the order you like.</source>
         <translation>Beri nama di sebelah kiri. Lalu masukkan video, satu episode, atau satu lagu dari menunya (Tambahkan ke playlist), dari album atau serial mana pun, dengan urutan yang Anda suka.</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="265" />
+        <location filename="../qml/PlaylistsPage.qml" line="281" />
         <source>PLAYLIST</source>
         <translation>PLAYLIST</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="284" />
+        <location filename="../qml/PlaylistsPage.qml" line="300" />
         <source>Playlist name</source>
         <translation>Nama playlist</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="301" />
-        <location filename="../qml/PlaylistsPage.qml" line="438" />
+        <location filename="../qml/PlaylistsPage.qml" line="317" />
+        <location filename="../qml/PlaylistsPage.qml" line="455" />
         <source>Play</source>
         <translation>Putar</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="306" />
+        <location filename="../qml/PlaylistsPage.qml" line="322" />
         <source>Shuffle</source>
         <translation>Acak</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="311" />
+        <location filename="../qml/PlaylistsPage.qml" line="327" />
         <source>Repeat one</source>
         <translation>Ulangi satu</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="311" />
+        <location filename="../qml/PlaylistsPage.qml" line="327" />
         <source>Repeat all</source>
         <translation>Ulangi semua</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="311" />
+        <location filename="../qml/PlaylistsPage.qml" line="327" />
         <source>Repeat</source>
         <translation>Ulangi</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="316" />
+        <location filename="../qml/PlaylistsPage.qml" line="332" />
         <source>Rename</source>
         <translation>Ganti nama</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="317" />
+        <location filename="../qml/PlaylistsPage.qml" line="333" />
         <source>Save</source>
         <translation>Simpan</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="318" />
-        <location filename="../qml/PlaylistsPage.qml" line="507" />
+        <location filename="../qml/PlaylistsPage.qml" line="334" />
+        <location filename="../qml/PlaylistsPage.qml" line="525" />
         <source>Delete</source>
         <translation>Hapus</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="331" />
+        <location filename="../qml/PlaylistsPage.qml" line="347" />
         <source>Nothing in it yet</source>
         <translation>Belum ada isinya</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="337" />
+        <location filename="../qml/PlaylistsPage.qml" line="353" />
         <source>In the library, open a video's menu and pick Add to playlist. In the player, a track's or an episode's card has it too.</source>
         <translation>Di pustaka, buka menu video lalu pilih Tambahkan ke playlist. Di pemutar, kartu lagu atau episode juga punya.</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="383" />
+        <location filename="../qml/PlaylistsPage.qml" line="400" />
         <source>Move</source>
         <translation>Pindahkan</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="416" />
+        <location filename="../qml/PlaylistsPage.qml" line="433" />
         <source>A video that is gone</source>
         <translation>Video yang sudah tidak ada</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="444" />
+        <location filename="../qml/PlaylistsPage.qml" line="462" />
         <source>Take out of the playlist</source>
         <translation>Keluarkan dari playlist</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="494" />
+        <location filename="../qml/PlaylistsPage.qml" line="512" />
         <source>Delete this playlist?</source>
         <translation>Hapus playlist ini?</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="498" />
+        <location filename="../qml/PlaylistsPage.qml" line="516" />
         <source>“%1” goes. The videos in it stay in your library.</source>
         <translation>“%1” akan dihapus. Video di dalamnya tetap ada di pustaka.</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="505" />
+        <location filename="../qml/PlaylistsPage.qml" line="523" />
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>

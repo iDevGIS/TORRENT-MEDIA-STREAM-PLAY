@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.37.0] - 2026-12-17
+
+### Added
+- **Playlists are seen by everyone who is connected to the PC.** This PC, its phones and its Link members each see
+  the others' playlists under their own (**From others**, with whose each one is) and can play them. Only the owner
+  can rename, reorder, add to, take out of or delete a playlist. Names of phones and browsers are shown with their
+  playlists; empty playlists are not shown to others.
+
 ## [1.36.2] - 2026-12-16
 
 ### Changed

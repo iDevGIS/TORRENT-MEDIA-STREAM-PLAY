@@ -105,6 +105,7 @@ class DeckBridge(QObject):
         # playlists: this PC's own (owner "pc", Backend uses the same store) and each phone's / member's (pl.* commands);
         # whoever is unpaired or removed, on the PC or by a Remote phone, loses its lists the next time the lists change
         self.lists = playlists.Playlists(os.path.join(data_dir, "playlists.json"))
+        self.lists.name_of = self._owner_name
         self.host.lists = self.lists
         self.phonesChanged.connect(self._prune_lists)
         self.linksChanged.connect(self._prune_lists)
@@ -422,6 +423,12 @@ class DeckBridge(QObject):
         else:
             self.book.unblock(device)
         self.phonesChanged.emit()
+
+    def _owner_name(self, owner: str) -> str:
+        """Whose playlist it is, as the others see it: this PC's name, the phone's or the member's."""
+        if owner == playlists.PC:
+            return self.book.pc_name or local_name()
+        return self.book.name_of(owner) or self.links.name_of(owner)
 
     def _prune_lists(self) -> None:
         try:

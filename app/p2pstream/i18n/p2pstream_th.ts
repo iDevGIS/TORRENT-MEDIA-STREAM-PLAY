@@ -4402,166 +4402,181 @@
 <context>
     <name>PlaylistsPage</name>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="43" />
+        <location filename="../qml/PlaylistsPage.qml" line="47" />
         <source>There is no room for another playlist</source>
         <translation>สร้างเพลย์ลิสต์เพิ่มไม่ได้แล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="49" />
+        <location filename="../qml/PlaylistsPage.qml" line="53" />
         <source>Nothing in this playlist can play now</source>
         <translation>ตอนนี้ไม่มีรายการไหนในเพลย์ลิสต์นี้เล่นได้</translation>
     </message>
+    <message>
+        <location filename="../qml/PlaylistsPage.qml" line="55" />
+        <source>by %1</source>
+        <translation>ของ %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistsPage.qml" line="55" />
+        <source>someone else</source>
+        <translation>คนอื่น</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../qml/PlaylistsPage.qml" line="52" />
-        <location filename="../qml/PlaylistsPage.qml" line="215" />
+        <location filename="../qml/PlaylistsPage.qml" line="57" />
+        <location filename="../qml/PlaylistsPage.qml" line="230" />
         <source>%n item(s)</source>
         <translation><numerusform>%n รายการ</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="56" />
+        <location filename="../qml/PlaylistsPage.qml" line="61" />
         <source>Not in the library any more</source>
         <translation>ไม่อยู่ในคลังแล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="56" />
+        <location filename="../qml/PlaylistsPage.qml" line="61" />
         <source>Not downloaded yet: it plays as it comes</source>
         <translation>ยังโหลดไม่ครบ: เล่นไปโหลดไป</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="103" />
+        <location filename="../qml/PlaylistsPage.qml" line="108" />
         <source>Back</source>
         <translation>กลับ</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="131" />
+        <location filename="../qml/PlaylistsPage.qml" line="136" />
         <source>Playlists</source>
         <translation>เพลย์ลิสต์</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlaylistsPage.qml" line="134" />
+        <location filename="../qml/PlaylistsPage.qml" line="139" />
         <source>%n playlist(s)</source>
         <translation><numerusform>%n เพลย์ลิสต์</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="134" />
-        <source>yours on this PC; each phone and browser keeps its own</source>
-        <translation>ของคุณบน PC นี้ มือถือและเบราว์เซอร์แต่ละเครื่องมีของตัวเอง</translation>
+        <location filename="../qml/PlaylistsPage.qml" line="139" />
+        <source>everyone sees them all; only its owner changes one</source>
+        <translation>ทุกคนเห็นของกัน แต่แก้ได้แค่เจ้าของ</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="166" />
-        <location filename="../qml/PlaylistsPage.qml" line="170" />
+        <location filename="../qml/PlaylistsPage.qml" line="171" />
+        <location filename="../qml/PlaylistsPage.qml" line="175" />
         <source>A new playlist's name</source>
         <translation>ชื่อเพลย์ลิสต์ใหม่</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="180" />
+        <location filename="../qml/PlaylistsPage.qml" line="185" />
         <source>Create</source>
         <translation>สร้าง</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="222" />
+        <location filename="../qml/PlaylistsPage.qml" line="204" />
+        <source>From others</source>
+        <translation>ของคนอื่น</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistsPage.qml" line="237" />
         <source>Playing</source>
         <translation>กำลังเล่น</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="242" />
+        <location filename="../qml/PlaylistsPage.qml" line="258" />
         <source>Make your first playlist</source>
         <translation>สร้างเพลย์ลิสต์แรกของคุณ</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="247" />
+        <location filename="../qml/PlaylistsPage.qml" line="263" />
         <source>Name it on the left. Then put videos, single episodes or single songs in it from their menus (Add to playlist), from any album or series, in the order you like.</source>
         <translation>ตั้งชื่อทางซ้าย แล้วใส่วิดีโอ ตอนเดี่ยว หรือเพลงเดี่ยวจากเมนูของมัน (เพิ่มลงเพลย์ลิสต์) จากอัลบั้มหรือซีรีส์ไหนก็ได้ เรียงตามใจชอบ</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="265" />
+        <location filename="../qml/PlaylistsPage.qml" line="281" />
         <source>PLAYLIST</source>
         <translation>เพลย์ลิสต์</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="284" />
+        <location filename="../qml/PlaylistsPage.qml" line="300" />
         <source>Playlist name</source>
         <translation>ชื่อเพลย์ลิสต์</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="301" />
-        <location filename="../qml/PlaylistsPage.qml" line="438" />
+        <location filename="../qml/PlaylistsPage.qml" line="317" />
+        <location filename="../qml/PlaylistsPage.qml" line="455" />
         <source>Play</source>
         <translation>เล่น</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="306" />
+        <location filename="../qml/PlaylistsPage.qml" line="322" />
         <source>Shuffle</source>
         <translation>สุ่ม</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="311" />
+        <location filename="../qml/PlaylistsPage.qml" line="327" />
         <source>Repeat one</source>
         <translation>เล่นซ้ำรายการเดียว</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="311" />
+        <location filename="../qml/PlaylistsPage.qml" line="327" />
         <source>Repeat all</source>
         <translation>เล่นซ้ำทั้งหมด</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="311" />
+        <location filename="../qml/PlaylistsPage.qml" line="327" />
         <source>Repeat</source>
         <translation>เล่นซ้ำ</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="316" />
+        <location filename="../qml/PlaylistsPage.qml" line="332" />
         <source>Rename</source>
         <translation>เปลี่ยนชื่อ</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="317" />
+        <location filename="../qml/PlaylistsPage.qml" line="333" />
         <source>Save</source>
         <translation>บันทึก</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="318" />
-        <location filename="../qml/PlaylistsPage.qml" line="507" />
+        <location filename="../qml/PlaylistsPage.qml" line="334" />
+        <location filename="../qml/PlaylistsPage.qml" line="525" />
         <source>Delete</source>
         <translation>ลบ</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="331" />
+        <location filename="../qml/PlaylistsPage.qml" line="347" />
         <source>Nothing in it yet</source>
         <translation>ยังไม่มีอะไรในนี้</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="337" />
+        <location filename="../qml/PlaylistsPage.qml" line="353" />
         <source>In the library, open a video's menu and pick Add to playlist. In the player, a track's or an episode's card has it too.</source>
         <translation>ในคลัง เปิดเมนูของวิดีโอแล้วเลือก เพิ่มลงเพลย์ลิสต์ ในตัวเล่น การ์ดของเพลงหรือตอนก็มีปุ่มนี้เหมือนกัน</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="383" />
+        <location filename="../qml/PlaylistsPage.qml" line="400" />
         <source>Move</source>
         <translation>ย้าย</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="416" />
+        <location filename="../qml/PlaylistsPage.qml" line="433" />
         <source>A video that is gone</source>
         <translation>วิดีโอที่ไม่อยู่แล้ว</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="444" />
+        <location filename="../qml/PlaylistsPage.qml" line="462" />
         <source>Take out of the playlist</source>
         <translation>เอาออกจากเพลย์ลิสต์</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="494" />
+        <location filename="../qml/PlaylistsPage.qml" line="512" />
         <source>Delete this playlist?</source>
         <translation>ลบเพลย์ลิสต์นี้ไหม</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="498" />
+        <location filename="../qml/PlaylistsPage.qml" line="516" />
         <source>“%1” goes. The videos in it stay in your library.</source>
         <translation>“%1” จะถูกลบ วิดีโอในนั้นยังอยู่ในคลังของคุณ</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="505" />
+        <location filename="../qml/PlaylistsPage.qml" line="523" />
         <source>Cancel</source>
         <translation>ยกเลิก</translation>
     </message>

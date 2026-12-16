@@ -63,10 +63,12 @@ ACTIONS = {
     "live.profile": VIEWER, # {"name", "face", "color", "pic"?} -> {}: how this phone shows in the room (also live.join's
                             # "profile"); "pic" = a JPEG/PNG ≤ 6 KB in base64 ("" = none, absent = keep)
     "live.pic": VIEWER,     # {"key"} -> {"pic": base64}: someone's picture, by the key seats, chat and hearts carry
-    # playlists: each phone's (and each Link member's) own, kept on the PC (playlists.py). An item is [video id, file
+    # playlists: each phone's (and each Link member's) own, kept on the PC (playlists.py). Everyone sees and plays
+    # everyone's (pl.shared, pl.get); the rest works on this device's own alone (another's = not_found). An item is [video id, file
     # index] (-1 = a video of one file); to play one, `play` with "episode" = the file index
     "pl.lists": VIEWER,     # {"from"?} -> {"lists":[{"id","name","count","art":[cover keys]}], "next"}
-    "pl.get": VIEWER,       # {"id","from"?} -> {"id","name","count","items":[{"id","file","title","sub","music","ready",
+    "pl.shared": VIEWER,    # {"from"?} -> as pl.lists, the others' (this PC's too), each with "by" = whose it is
+    "pl.get": VIEWER,       # {"id","from"?} -> {"id","name","count","mine","by","items":[{"id","file","title","sub","music","ready",
                             #                    "art","length","gone"}], "next"}; "art" = a cover key or ""
     "pl.new": VIEWER,       # {"name"} -> {"id"}; err full
     "pl.rename": VIEWER,    # {"id","name"}

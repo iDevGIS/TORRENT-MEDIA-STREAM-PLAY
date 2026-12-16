@@ -479,7 +479,7 @@
    "y": 0,
    "w": 390,
    "h": 844,
-   "title": "09a Playlists · Home, scrolled down: the Your playlists row after the rows by kind, a tile each and one to make another",
+   "title": "09a Playlists · Home, scrolled down: the Playlists row after the rows by kind, a tile each (the others' say whose) and one to make another",
    "is_interactive": true
   },
   "PlHomeDark.dc.html": {
@@ -487,7 +487,7 @@
    "y": 1204,
    "w": 390,
    "h": 844,
-   "title": "09a Playlists · Home, scrolled down: the Your playlists row after the rows by kind, a tile each and one to make another · dark",
+   "title": "09a Playlists · Home, scrolled down: the Playlists row after the rows by kind, a tile each (the others' say whose) and one to make another · dark",
    "is_interactive": true
   },
   "Playlists.dc.html": {
@@ -495,7 +495,7 @@
    "y": 0,
    "w": 390,
    "h": 844,
-   "title": "09b Playlists · this phone's own lists, kept on the PC: a picture of the first covers, name, how many",
+   "title": "09b Playlists · this phone's own lists, then From others: a picture of the first covers, name, how many, whose",
    "is_interactive": true
   },
   "PlaylistsDark.dc.html": {
@@ -503,7 +503,7 @@
    "y": 1204,
    "w": 390,
    "h": 844,
-   "title": "09b Playlists · this phone's own lists, kept on the PC: a picture of the first covers, name, how many · dark",
+   "title": "09b Playlists · this phone's own lists, then From others: a picture of the first covers, name, how many, whose · dark",
    "is_interactive": true
   },
   "Playlist.dc.html": {
@@ -751,7 +751,7 @@
    "y": 3812,
    "w": 390,
    "h": 844,
-   "title": "10m Playlists in a phone browser · the bar's Playlists tab: this browser's own lists, a field that names a new one",
+   "title": "10m Playlists in a phone browser · the bar's Playlists tab: this browser's own lists, a field that names a new one, then From others",
    "is_interactive": true
   },
   "WebListsDark.dc.html": {
@@ -759,7 +759,7 @@
    "y": 5016,
    "w": 390,
    "h": 844,
-   "title": "10m Playlists in a phone browser · the bar's Playlists tab: this browser's own lists, a field that names a new one · dark",
+   "title": "10m Playlists in a phone browser · the bar's Playlists tab: this browser's own lists, a field that names a new one, then From others · dark",
    "is_interactive": true
   },
   "WebPlist.dc.html": {
@@ -986,7 +986,7 @@
    "w": 460,
    "size": "m",
    "fill": "blue",
-   "text": "10 Link on the web — assumptions\n\n• A web page at link.idevgis.com/{host-key}: the PC's address, fixed until the host makes a new one. Viewer only: no Remote tab, no Live room yet\n• The address alone lets nobody in. An invite link (…#i=…, once, a day) makes the first browser a Link member: a token kept in that browser. A used link asks for an invite key the host makes on the PC (once, a day, 3 tries)\n• New address on the PC = this link is dead (10c) and every member needs a new invite\n• The same sealed tmsp/1 session as the phone app, through the relay; the picture comes straight from the PC (WebRTC, TURN when it must), as H.264 with Auto / 1080 / 720 / 480. No Original (a browser can't play every file)\n• One responsive page: a phone in portrait (390), an iPad (1024), a computer. The grey bar on top is the browser's own\n• The PC side is board 09 Link on the P2P Stream Play canvas\n• A share link opened in a chat program's own browser (LINE, Facebook, Instagram; 1.33.25): those keep links to themselves, so the phone never offers the app. The page then shows a bar on top: Have TMSP Deck on this phone? · Open in TMSP Deck (a tmsp://open/… link only the app answers) · ×. Not in Safari or Chrome. Links made from 1.33.25 carry ?openExternalBrowser=1 before the #: LINE hands those to the phone itself\n• Playlists (10m–10q, 1.33.17): a member's lists are its own, kept on the PC under the member; removing the member deletes them. An item is one file. The playing list is a snapshot taken at Play\n• Crossfade on the page (1.33.18): music is read whole into memory, so the next song is read ahead and a second sound plays the old song's tail down over the seconds set (0 to 15, 5 at first; 1.33.20); it works with any PC. Not in Safari on iPhone / iPad (a page can't set the volume there): no control either"
+   "text": "10 Link on the web — assumptions\n\n• A web page at link.idevgis.com/{host-key}: the PC's address, fixed until the host makes a new one. Viewer only: no Remote tab, no Live room yet\n• The address alone lets nobody in. An invite link (…#i=…, once, a day) makes the first browser a Link member: a token kept in that browser. A used link asks for an invite key the host makes on the PC (once, a day, 3 tries)\n• New address on the PC = this link is dead (10c) and every member needs a new invite\n• The same sealed tmsp/1 session as the phone app, through the relay; the picture comes straight from the PC (WebRTC, TURN when it must), as H.264 with Auto / 1080 / 720 / 480. No Original (a browser can't play every file)\n• One responsive page: a phone in portrait (390), an iPad (1024), a computer. The grey bar on top is the browser's own\n• The PC side is board 09 Link on the P2P Stream Play canvas\n• A share link opened in a chat program's own browser (LINE, Facebook, Instagram; 1.33.25): those keep links to themselves, so the phone never offers the app. The page then shows a bar on top: Have TMSP Deck on this phone? · Open in TMSP Deck (a tmsp://open/… link only the app answers) · ×. Not in Safari or Chrome. Links made from 1.33.25 carry ?openExternalBrowser=1 before the #: LINE hands those to the phone itself\n• Playlists (10m–10q, 1.33.17): a member's lists are its own, kept on the PC under the member; removing the member deletes them. Everyone's are seen and played (From others), only the owner changes one (1.37.0). An item is one file. The playing list is a snapshot taken at Play\n• Crossfade on the page (1.33.18): music is read whole into memory, so the next song is read ahead and a second sound plays the old song's tail down over the seconds set (0 to 15, 5 at first; 1.33.20); it works with any PC. Not in Safari on iPhone / iPad (a page can't set the volume there): no control either"
   },
   "webPlay": {
    "x": -560,
@@ -1032,7 +1032,7 @@
    "w": 460,
    "size": "m",
    "fill": "blue",
-   "text": "09 Playlists — assumptions (1.33.17 / 1.33.18)\n\n• The lists are this phone's own. They are kept on the PC, under the phone, as its watch positions are: still there after the app is installed again; unpairing the phone deletes them. Nobody sees another device's lists (the PC, each phone and each browser have their own)\n• An item is one file: a whole video, one episode, one song, mixed from any series and album. A series or an album put in whole goes in episode by episode, track by track. At most 50 lists, 500 items\n• A video that left the PC stays in the list, greyed (\"A video that is gone\"), and is stepped over\n• The phone plays the list: the order (Shuffle keeps what plays first), Repeat off / all / one. The playing list is a snapshot taken at Play\n• Crossfade (0 to 15 s, 5 at first, song into song only; − / + step a second, the middle switches between off and the length used last; 1.33.20): needs 1.33.18 on the PC, which keeps the ending song readable while the next starts; with an older PC the control is hidden. A PC from before playlists hides the whole feature\n• Icons are the PC's own paths (Icons.js): playlist, shuffle, repeat, repeatOne, crossfade, grip"
+   "text": "09 Playlists — assumptions (1.33.17 – 1.37.0)\n\n• The lists are this phone's own. They are kept on the PC, under the phone, as its watch positions are: still there after the app is installed again; unpairing the phone deletes them. The PC, each phone and each browser have their own; everyone sees and plays everyone's (From others), and only the owner changes or deletes one: another's opens with no rename, delete, handle or × (1.37.0). With an older PC only its own show\n• An item is one file: a whole video, one episode, one song, mixed from any series and album. A series or an album put in whole goes in episode by episode, track by track. At most 50 lists, 500 items\n• A video that left the PC stays in the list, greyed (\"A video that is gone\"), and is stepped over\n• The phone plays the list: the order (Shuffle keeps what plays first), Repeat off / all / one. The playing list is a snapshot taken at Play\n• Crossfade (0 to 15 s, 5 at first, song into song only; − / + step a second, the middle switches between off and the length used last; 1.33.20): needs 1.33.18 on the PC, which keeps the ending song readable while the next starts; with an older PC the control is hidden. A PC from before playlists hides the whole feature\n• Icons are the PC's own paths (Icons.js): playlist, shuffle, repeat, repeatOne, crossfade, grip"
   },
   "plPlay": {
    "x": 14900,

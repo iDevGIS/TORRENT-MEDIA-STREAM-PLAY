@@ -4402,166 +4402,181 @@
 <context>
     <name>PlaylistsPage</name>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="43" />
+        <location filename="../qml/PlaylistsPage.qml" line="47" />
         <source>There is no room for another playlist</source>
         <translation>无法再创建播放列表</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="49" />
+        <location filename="../qml/PlaylistsPage.qml" line="53" />
         <source>Nothing in this playlist can play now</source>
         <translation>这个播放列表里现在没有可播放的内容</translation>
     </message>
+    <message>
+        <location filename="../qml/PlaylistsPage.qml" line="55" />
+        <source>by %1</source>
+        <translation>来自 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistsPage.qml" line="55" />
+        <source>someone else</source>
+        <translation>其他人</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../qml/PlaylistsPage.qml" line="52" />
-        <location filename="../qml/PlaylistsPage.qml" line="215" />
+        <location filename="../qml/PlaylistsPage.qml" line="57" />
+        <location filename="../qml/PlaylistsPage.qml" line="230" />
         <source>%n item(s)</source>
         <translation><numerusform>%n 项</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="56" />
+        <location filename="../qml/PlaylistsPage.qml" line="61" />
         <source>Not in the library any more</source>
         <translation>已不在媒体库中</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="56" />
+        <location filename="../qml/PlaylistsPage.qml" line="61" />
         <source>Not downloaded yet: it plays as it comes</source>
         <translation>尚未下载：边下边播</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="103" />
+        <location filename="../qml/PlaylistsPage.qml" line="108" />
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="131" />
+        <location filename="../qml/PlaylistsPage.qml" line="136" />
         <source>Playlists</source>
         <translation>播放列表</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlaylistsPage.qml" line="134" />
+        <location filename="../qml/PlaylistsPage.qml" line="139" />
         <source>%n playlist(s)</source>
         <translation><numerusform>%n 个播放列表</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="134" />
-        <source>yours on this PC; each phone and browser keeps its own</source>
-        <translation>这台电脑上你的列表；每部手机和浏览器各有自己的</translation>
+        <location filename="../qml/PlaylistsPage.qml" line="139" />
+        <source>everyone sees them all; only its owner changes one</source>
+        <translation>所有人都能看到；只有创建者可以更改</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="166" />
-        <location filename="../qml/PlaylistsPage.qml" line="170" />
+        <location filename="../qml/PlaylistsPage.qml" line="171" />
+        <location filename="../qml/PlaylistsPage.qml" line="175" />
         <source>A new playlist's name</source>
         <translation>新播放列表的名称</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="180" />
+        <location filename="../qml/PlaylistsPage.qml" line="185" />
         <source>Create</source>
         <translation>创建</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="222" />
+        <location filename="../qml/PlaylistsPage.qml" line="204" />
+        <source>From others</source>
+        <translation>其他人的播放列表</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistsPage.qml" line="237" />
         <source>Playing</source>
         <translation>正在播放</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="242" />
+        <location filename="../qml/PlaylistsPage.qml" line="258" />
         <source>Make your first playlist</source>
         <translation>创建你的第一个播放列表</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="247" />
+        <location filename="../qml/PlaylistsPage.qml" line="263" />
         <source>Name it on the left. Then put videos, single episodes or single songs in it from their menus (Add to playlist), from any album or series, in the order you like.</source>
         <translation>在左侧为它命名。然后从各自的菜单（添加到播放列表）把视频、单集或单曲放进去，可来自任何专辑或剧集，顺序随你。</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="265" />
+        <location filename="../qml/PlaylistsPage.qml" line="281" />
         <source>PLAYLIST</source>
         <translation>播放列表</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="284" />
+        <location filename="../qml/PlaylistsPage.qml" line="300" />
         <source>Playlist name</source>
         <translation>播放列表名称</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="301" />
-        <location filename="../qml/PlaylistsPage.qml" line="438" />
+        <location filename="../qml/PlaylistsPage.qml" line="317" />
+        <location filename="../qml/PlaylistsPage.qml" line="455" />
         <source>Play</source>
         <translation>播放</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="306" />
+        <location filename="../qml/PlaylistsPage.qml" line="322" />
         <source>Shuffle</source>
         <translation>随机播放</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="311" />
+        <location filename="../qml/PlaylistsPage.qml" line="327" />
         <source>Repeat one</source>
         <translation>单曲循环</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="311" />
+        <location filename="../qml/PlaylistsPage.qml" line="327" />
         <source>Repeat all</source>
         <translation>列表循环</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="311" />
+        <location filename="../qml/PlaylistsPage.qml" line="327" />
         <source>Repeat</source>
         <translation>循环</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="316" />
+        <location filename="../qml/PlaylistsPage.qml" line="332" />
         <source>Rename</source>
         <translation>重命名</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="317" />
+        <location filename="../qml/PlaylistsPage.qml" line="333" />
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="318" />
-        <location filename="../qml/PlaylistsPage.qml" line="507" />
+        <location filename="../qml/PlaylistsPage.qml" line="334" />
+        <location filename="../qml/PlaylistsPage.qml" line="525" />
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="331" />
+        <location filename="../qml/PlaylistsPage.qml" line="347" />
         <source>Nothing in it yet</source>
         <translation>里面还没有内容</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="337" />
+        <location filename="../qml/PlaylistsPage.qml" line="353" />
         <source>In the library, open a video's menu and pick Add to playlist. In the player, a track's or an episode's card has it too.</source>
         <translation>在媒体库中打开视频的菜单，选择“添加到播放列表”。在播放器中，曲目或剧集的卡片上也有。</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="383" />
+        <location filename="../qml/PlaylistsPage.qml" line="400" />
         <source>Move</source>
         <translation>移动</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="416" />
+        <location filename="../qml/PlaylistsPage.qml" line="433" />
         <source>A video that is gone</source>
         <translation>已不存在的视频</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="444" />
+        <location filename="../qml/PlaylistsPage.qml" line="462" />
         <source>Take out of the playlist</source>
         <translation>从播放列表中移除</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="494" />
+        <location filename="../qml/PlaylistsPage.qml" line="512" />
         <source>Delete this playlist?</source>
         <translation>删除这个播放列表？</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="498" />
+        <location filename="../qml/PlaylistsPage.qml" line="516" />
         <source>“%1” goes. The videos in it stay in your library.</source>
         <translation>“%1”将被删除。其中的视频仍在你的媒体库中。</translation>
     </message>
     <message>
-        <location filename="../qml/PlaylistsPage.qml" line="505" />
+        <location filename="../qml/PlaylistsPage.qml" line="523" />
         <source>Cancel</source>
         <translation>取消</translation>
     </message>

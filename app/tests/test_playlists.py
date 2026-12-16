@@ -69,6 +69,18 @@ def test_each_owner_has_its_own_lists_and_they_are_kept(tmp_path):
     assert [p["id"] for p in pl.lists("phone-a")] == [b] and [p["id"] for p in pl.lists(PC)] == [a]
     with pytest.raises(Refused, match="not_found"):
         pl.get("phone-a", a)                                                # never another owner's list
+    # everyone sees and plays everyone's, and only the owner changes one
+    pl.name_of = {PC: "Den", "phone-a": "Ann"}.get
+    pl.create("phone-a", "Empty")                                           # nothing in it: nobody else is shown it
+    assert [(p["id"], p["by"]) for p in pl.others(PC)] == [(b, "Ann")] and [p["by"] for p in pl.others("phone-a")] == ["Den"]
+    assert pl.look("phone-a", a)["items"] == pl.get(PC, a)["items"]
+    assert (pl.look("phone-a", a)["mine"], pl.look("phone-a", a)["by"]) == (False, "Den")
+    assert (pl.look(PC, a)["mine"], pl.look(PC, a)["by"]) == (True, "")
+    for no in (lambda: pl.delete("phone-a", a), lambda: pl.rename("phone-a", a, "x"), lambda: pl.remove("phone-a", a, 0),
+               lambda: pl.move("phone-a", a, 0, 1), lambda: pl.add("phone-a", a, [("film", 0)]),
+               lambda: pl.delete(PC, b), lambda: pl.look(PC, "none")):
+        with pytest.raises(Refused, match="not_found"):
+            no()
     for bad in (lambda: pl.create(PC, " \n "), lambda: pl.remove(PC, a, 9), lambda: pl.move(PC, a, 0, 3),
                 lambda: pl.add(PC, a, [["", 0]]), lambda: pl.add(PC, a, "x")):
         with pytest.raises(Refused, match="bad_args"):
@@ -129,7 +141,7 @@ def test_the_order_a_list_plays_in():
 
 
 def test_a_phone_keeps_its_own_playlists_on_the_pc(tmp_path):
-    """pl.*: every phone is a Viewer and may make lists; nobody reaches another phone's; unpairing drops them."""
+    """pl.*: every phone is a Viewer and may make lists; another phone's can be seen, never changed; unpairing drops them."""
     assert all(ACTIONS[a] == "viewer" for a in ACTIONS if a.startswith("pl."))
     book = PhoneBook(str(tmp_path / "deck"))
     host = LibraryHost(FakeLib(), book)
@@ -163,10 +175,18 @@ def test_a_phone_keeps_its_own_playlists_on_the_pc(tmp_path):
         assert a.cmd("pl.rename", id=pid, name="Morning")["ok"]
         assert a.cmd("pl.lists")["r"]["lists"] == [{"id": pid, "name": "Morning", "count": 4, "art": []}]
 
-        assert b.cmd("pl.lists")["r"]["lists"] == []                        # the other phone has none of it
-        for action, args in (("pl.get", {}), ("pl.rename", {"name": "x"}), ("pl.delete", {}), ("pl.remove", {"at": 0}),
-                             ("pl.add", {"items": [["film", -2]]})):
+        # the other phone has none of its own; it sees and reads this one, and can't touch it
+        host.lists.name_of = lambda owner: owner.title()
+        assert b.cmd("pl.lists")["r"]["lists"] == [] and a.cmd("pl.shared")["r"]["lists"] == []
+        assert b.cmd("pl.shared")["r"] == {"lists": [{"id": pid, "name": "Morning", "count": 4, "art": [], "by": "Phone-A"}],
+                                           "next": -1, "keep": 20.0}
+        got = b.cmd("pl.get", id=pid)["r"]
+        assert len(got["items"]) == 4 and got["mine"] is False and got["by"] == "Phone-A"
+        assert a.cmd("pl.get", id=pid)["r"]["mine"] is True
+        for action, args in (("pl.rename", {"name": "x"}), ("pl.delete", {}), ("pl.remove", {"at": 0}),
+                             ("pl.move", {"from": 0, "to": 1}), ("pl.add", {"items": [["film", -2]]})):
             assert b.cmd(action, id=pid, **args)["err"] == "not_found"
+        assert len(a.cmd("pl.get", id=pid)["r"]["items"]) == 4
         assert a.cmd("pl.delete", id=pid)["ok"] and a.cmd("pl.lists")["r"]["lists"] == []
 
         keep = b.cmd("pl.new", name="B's")["r"]["id"]
@@ -309,6 +329,25 @@ def test_the_pc_plays_its_list_in_order_shuffled_and_again(tmp_path):
         assert b.playlistItems(one)[0]["gone"]
         b.deletePlaylist(one)
         assert [p["name"] for p in b.playlists()] == ["Mix"]
+
+        # a phone's list: it shows and plays here, this PC can't change it, and it is followed as its owner edits it
+        import threading
+        store = b._lists
+        store.name_of = lambda owner: "Ann"
+        theirs = store.create("phone-a", "Hers")
+        store.add("phone-a", theirs, [("album", 0), ("album", 1)])
+        assert [(p["id"], p["by"], p["other"]) for p in b.sharedPlaylists()] == [(theirs, "Ann", True)]
+        b.queueRepeat = "off"
+        assert b.playPlaylist(theirs, 0) and lib.played[-1] == ("album", 0) and b.queue["count"] == 2
+        b.deletePlaylist(theirs); b.renamePlaylist(theirs, "x"); b.removeFromPlaylist(theirs, 0)
+        assert b.addToPlaylist(theirs, "show", 3) == -2 and store.get("phone-a", theirs)["name"] == "Hers"
+        app.processEvents()
+        n = len(changes)
+        t = threading.Thread(target=lambda: store.add("phone-a", theirs, [("album", 2)]))     # from a deck thread
+        t.start(); t.join()
+        assert len(changes) == n                                    # not on that thread
+        app.processEvents()
+        assert len(changes) == n + 1 and b.queue["count"] == 3
     finally:
         b._timer.stop()
         shiboken6.delete(b)

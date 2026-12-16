@@ -45,7 +45,8 @@ class Backend(QObject):
     lessonFinished = Signal(str)             # name (tray notification)
     showWindowRequested = Signal()
     quitRequested = Signal()
-    playlistsChanged = Signal()      # this PC's playlists changed (the page and the menus read them again)
+    playlistsChanged = Signal()      # someone's playlists changed (the page and the menus read them again)
+    _listsTouched = Signal()         # a phone's or a browser's did, told from a deck thread: queued to the GUI thread
     queueMoved = Signal(str, str)    # the playlist went on from one video (its id) to another
     queueReplay = Signal()           # the playlist's next item is the file that plays: start it again
     queueChanged = Signal()          # the playlist that plays: another item, shuffle, repeat, or it is over
@@ -419,20 +420,20 @@ class Backend(QObject):
     # -- playlists: this PC's own (owner "pc" in the store phones and browsers keep theirs in) --------------------------
     def use_playlists(self, store) -> None:
         self._lists = store
-        store.on_change = self._lists_changed
+        store.on_change = lambda owner: self._lists_changed() if owner == playlists.PC else self._listsTouched.emit()
+        self._listsTouched.connect(self._lists_changed, Qt.ConnectionType.QueuedConnection)
 
-    def _lists_changed(self, owner: str) -> None:
-        if owner != playlists.PC:
-            return                        # a phone's or a browser's list (from a deck thread): not ours
+    def _lists_changed(self) -> None:
         q = self._queue
         if q is not None:                 # the list that plays was edited: play on in its new order
             try:
-                items = self._lists.get(playlists.PC, q["id"])["items"]
+                p = self._lists.look(playlists.PC, q["id"])
+                items = p["items"]
                 now = q["items"][q["order"][q["pos"]]]
                 if now in items:
                     at = items.index(now)
                     q.update(items=items, order=playlists.play_order(len(items), at, self.queueShuffle),
-                             pos=0 if self.queueShuffle else at, name=self._lists.get(playlists.PC, q["id"])["name"])
+                             pos=0 if self.queueShuffle else at, name=p["name"])
             except playlists.Refused:     # the list was deleted: what plays goes on, with what it had
                 pass
             self.queueChanged.emit()
@@ -450,17 +451,24 @@ class Backend(QObject):
         """This PC's playlists, newest first: id, name, count, covers (of its first items, at most 4)."""
         if self._lists is None:
             return []
-        out = []
-        for p in self._lists.lists(playlists.PC):
-            firsts = playlists.rows(self.lib, [tuple(i) for i in p["first"]])
-            out.append({"id": p["id"], "name": p["name"], "count": p["count"],
-                        "covers": [c for c in (self._row_cover(r) for r in firsts) if c]})
-        return out
+        return [self._pl_head(p) for p in self._lists.lists(playlists.PC)]
+
+    @Slot(result="QVariantList")
+    def sharedPlaylists(self):
+        """The phones' and browsers' playlists, to see and play: as `playlists`, with `by` (whose) and `other`."""
+        if self._lists is None:
+            return []
+        return [dict(self._pl_head(p), by=p["by"], other=True) for p in self._lists.others(playlists.PC)]
+
+    def _pl_head(self, p: dict) -> dict:
+        firsts = playlists.rows(self.lib, [tuple(i) for i in p["first"]])
+        return {"id": p["id"], "name": p["name"], "count": p["count"],
+                "covers": [c for c in (self._row_cover(r) for r in firsts) if c]}
 
     @Slot(str, result="QVariantList")
     def playlistItems(self, pid: str):
         try:
-            return [self._pl_row(r) for r in playlists.rows(self.lib, self._lists.get(playlists.PC, pid)["items"])]
+            return [self._pl_row(r) for r in playlists.rows(self.lib, self._lists.look(playlists.PC, pid)["items"])]
         except (playlists.Refused, AttributeError):
             return []
 
@@ -634,7 +642,7 @@ class Backend(QObject):
     def playPlaylist(self, pid: str, at: int) -> bool:
         """Plays a list from its item `at` (-1 = from the top, or anywhere when shuffle is on)."""
         try:
-            p = self._lists.get(playlists.PC, pid)
+            p = self._lists.look(playlists.PC, pid)
         except (playlists.Refused, AttributeError):
             return False
         items = p["items"]

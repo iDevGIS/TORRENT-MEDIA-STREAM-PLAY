@@ -60,9 +60,11 @@ out.keyJoin = await c.join('key', key);
 out.keyStatus = c.status;
 out.keyDevice = c.member && c.member.device;
 {
-  const theirs = await c.paged('pl.lists', {}, 'lists');                 // another member sees none of the first one's
+  const theirs = await c.paged('pl.lists', {}, 'lists');                 // another member has none of its own; it reads the first one's
   out.plOther = theirs.ok ? theirs.r.lists.length : theirs.err;
-  out.plOtherGet = (await c.cmd('pl.get', { id: out.plId })).err;
+  const read = await c.paged('pl.get', { id: out.plId }, 'items');
+  out.plOtherGet = read.ok ? [read.r.name, read.r.mine] : read.err;
+  out.plOtherDelete = (await c.cmd('pl.delete', { id: out.plId })).err;       // and can't delete it
 }
 c.stop();
 

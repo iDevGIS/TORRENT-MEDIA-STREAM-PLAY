@@ -5,19 +5,22 @@ import QtQuick.Layouts
 // Playlists: this PC's own lists of things to play (videos, single episodes, single songs, mixed as you like).
 // A page of its own like Phones (Main.playlistsOpen; from the sidebar's Playlists row). The lists on the left, the
 // picked one's items on the right: play from any row, drag a row by its handle to move it, take one out.
-// Things go in from a video's menu and a track's card (Add to playlist: PlaylistPicker). Phones and browsers keep
-// their own lists (on this PC too, but nobody sees another's): playlists.py.
+// Things go in from a video's menu and a track's card (Add to playlist: PlaylistPicker). Under this PC's own lists are
+// the phones' and browsers' (From others): they play here, and only their owner changes them (playlists.py).
 Rectangle {
     id: page
     color: Theme.bg
     property var appWindow: null
     signal back()
 
-    property var lists: []
+    property var lists: []                 // this PC's own
+    property var shared: []                // the others', each with `by`
+    readonly property var all: lists.concat(shared)
     property string selId: ""
     property var items: []
     property bool renaming: false
-    readonly property var sel: lists.find((p) => p.id === selId) || null
+    readonly property var sel: all.find((p) => p.id === selId) || null
+    readonly property bool mine: !!sel && !sel.other
     readonly property var queue: backend.queue
     readonly property bool playingThis: !!sel && queue.id === sel.id
     readonly property real total: items.reduce((a, r) => a + (r.length || 0), 0)
@@ -25,7 +28,8 @@ Rectangle {
 
     function reload() {
         lists = backend.playlists()
-        if (!lists.find((p) => p.id === selId)) selId = lists.length ? lists[0].id : ""
+        shared = backend.sharedPlaylists()
+        if (!all.find((p) => p.id === selId)) selId = all.length ? all[0].id : ""
         items = selId ? backend.playlistItems(selId) : []
     }
     onSelIdChanged: { renaming = false; items = selId ? backend.playlistItems(selId) : []; view.contentY = 0 }
@@ -48,6 +52,7 @@ Rectangle {
         if (backend.playPlaylist(selId, at)) page.back()
         else backend.toast("error", qsTr("Nothing in this playlist can play now"))
     }
+    function byText(p) { return qsTr("by %1").arg(p.by || qsTr("someone else")) }
     function summary() {
         const n = qsTr("%n item(s)", "", items.length)
         return total > 0 ? n + " · " + Theme.time(total) : n
@@ -131,7 +136,7 @@ Rectangle {
                     Text { text: qsTr("Playlists"); font.family: Theme.font; font.pixelSize: 15; font.weight: Font.DemiBold; color: Theme.text }
                     Text {
                         Layout.fillWidth: true
-                        text: qsTr("%n playlist(s)", "", page.lists.length) + " · " + qsTr("yours on this PC; each phone and browser keeps its own")
+                        text: qsTr("%n playlist(s)", "", page.all.length) + " · " + qsTr("everyone sees them all; only its owner changes one")
                         font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
                         elide: Text.ElideRight
                     }
@@ -187,14 +192,24 @@ Rectangle {
                         Layout.fillHeight: true
                         clip: true
                         spacing: 4
-                        model: page.lists.length
+                        model: page.all.length
                         boundsBehavior: Flickable.StopAtBounds
-                        delegate: AbstractButton {
+                        delegate: Column {
+                          id: cell
+                          required property int index
+                          width: listView.width
+                          Text {      // over the first of the others' lists
+                              visible: cell.index === page.lists.length
+                              leftPadding: 8; topPadding: cell.index > 0 ? 12 : 4; bottomPadding: 8
+                              text: qsTr("From others")
+                              font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.dim
+                          }
+                          AbstractButton {
                             id: lrow
-                            required property int index
-                            readonly property var p: page.lists[index] || ({})
+                            readonly property int index: cell.index
+                            readonly property var p: page.all[index] || ({})
                             readonly property bool on: p.id === page.selId
-                            width: listView.width
+                            width: cell.width
                             implicitHeight: 60
                             hoverEnabled: true
                             Accessible.name: p.name || ""
@@ -212,7 +227,7 @@ Rectangle {
                                     Layout.fillWidth: true
                                     spacing: 2
                                     Text { Layout.fillWidth: true; text: lrow.p.name || ""; elide: Text.ElideRight; font.family: Theme.font; font.pixelSize: 14; font.weight: Font.DemiBold; color: Theme.text }
-                                    Text { text: qsTr("%n item(s)", "", lrow.p.count || 0); font.family: Theme.font; font.pixelSize: 12; color: Theme.dim }
+                                    Text { Layout.fillWidth: true; elide: Text.ElideRight; text: qsTr("%n item(s)", "", lrow.p.count || 0) + (lrow.p.other ? " · " + page.byText(lrow.p) : ""); font.family: Theme.font; font.pixelSize: 12; color: Theme.dim }
                                 }
                                 Rectangle {
                                     visible: page.queue.id === lrow.p.id
@@ -222,6 +237,7 @@ Rectangle {
                                     Text { id: nowText; anchors.centerIn: parent; text: qsTr("Playing"); font.family: Theme.font; font.pixelSize: 11; font.weight: Font.DemiBold; color: Theme.green }
                                 }
                             }
+                          }
                         }
                     }
                 }
@@ -258,7 +274,7 @@ Rectangle {
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 18
-                        PlaylistCover { implicitWidth: 104; implicitHeight: 104; covers: page.sel ? page.sel.covers : []; tone: Math.max(0, page.lists.indexOf(page.sel)) }
+                        PlaylistCover { implicitWidth: 104; implicitHeight: 104; covers: page.sel ? page.sel.covers : []; tone: Math.max(0, page.all.indexOf(page.sel)) }
                         ColumnLayout {
                             Layout.fillWidth: true
                             spacing: 6
@@ -289,7 +305,7 @@ Rectangle {
                                 onVisibleChanged: if (visible) { text = page.sel ? page.sel.name : ""; selectAll(); forceActiveFocus() }
                                 background: Rectangle { radius: 10; color: Theme.card; border.width: 1; border.color: Qt.alpha(Theme.accent, 0.55) }
                             }
-                            Text { text: page.summary(); font.family: Theme.font; font.pixelSize: 13; color: Theme.dim }
+                            Text { Layout.fillWidth: true; elide: Text.ElideRight; text: page.summary() + (page.sel && page.sel.other ? " · " + page.byText(page.sel) : ""); font.family: Theme.font; font.pixelSize: 13; color: Theme.dim }
                             RowLayout {
                                 Layout.topMargin: 4
                                 spacing: 8
@@ -313,9 +329,9 @@ Rectangle {
                                 }
                                 FadeStepper {}
                                 Item { implicitWidth: 6 }
-                                AppButton { visible: !page.renaming; kind: "ghost"; compact: true; iconName: "edit"; text: qsTr("Rename"); onClicked: page.renaming = true }
+                                AppButton { visible: page.mine && !page.renaming; kind: "ghost"; compact: true; iconName: "edit"; text: qsTr("Rename"); onClicked: page.renaming = true }
                                 AppButton { visible: page.renaming; kind: "soft"; compact: true; iconName: "check"; text: qsTr("Save"); onClicked: renameField.save() }
-                                AppButton { kind: "ghost"; compact: true; iconName: "trash"; text: qsTr("Delete"); onClicked: confirmDelete.open() }
+                                AppButton { visible: page.mine; kind: "ghost"; compact: true; iconName: "trash"; text: qsTr("Delete"); onClicked: confirmDelete.open() }
                             }
                         }
                     }
@@ -379,6 +395,7 @@ Rectangle {
                                 spacing: 10
                                 // the handle
                                 Item {
+                                    visible: page.mine
                                     implicitWidth: 26; implicitHeight: 40
                                     Accessible.name: qsTr("Move")
                                     Icon { anchors.centerIn: parent; name: "grip"; size: 16; stroke: 2.6; color: grip.pressed ? Theme.accent : rowHover.hovered ? Theme.dim : Theme.faint; opacity: rowHover.hovered || grip.pressed ? 1 : 0.5 }
@@ -439,6 +456,7 @@ Rectangle {
                                     onClicked: page.play(row.index)
                                 }
                                 AppButton {
+                                    visible: page.mine
                                     opacity: rowHover.hovered ? 1 : 0.35
                                     kind: "ghost"; compact: true; pill: true; iconName: "close"; iconSize: 14
                                     Accessible.name: qsTr("Take out of the playlist")

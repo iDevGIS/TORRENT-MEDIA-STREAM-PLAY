@@ -288,7 +288,14 @@ class CrossfadeStepper extends StatelessWidget {
   }
 }
 
-/// Every playlist of this phone, and a new one.
+/// "by Ann": whose a shared playlist is (pl.shared, pl.get); null = this phone's own.
+String? byOf(Map<String, dynamic> p) {
+  if (!p.containsKey('by') || p['mine'] == true) return null;
+  final by = p['by'] as String? ?? '';
+  return 'by ${by.isEmpty ? 'someone else' : by}';
+}
+
+/// Every playlist of this phone, the others' under them (to play, not to change), and a new one.
 class PlaylistsScreen extends StatefulWidget {
   const PlaylistsScreen({super.key, required this.deck});
   final Deck deck;
@@ -316,8 +323,36 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
     if (mounted) _open(r.r['id'] as String? ?? '', name);
   }
 
-  void _open(String id, String name) =>
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => PlaylistScreen(deck: deck, id: id, name: name)));
+  void _open(String id, String name, [String? by]) =>
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => PlaylistScreen(deck: deck, id: id, name: name, by: by)));
+
+  Widget _card(Tok t, Map<String, dynamic> p) {
+    final by = byOf(p), name = p['name'] as String? ?? '';
+    final count = itemsText((p['count'] as num?)?.toInt() ?? 0);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Tap(
+        onTap: () => _open(p['id'] as String, name, by),
+        label: name,
+        child: Glass(
+          radius: 20,
+          padding: const EdgeInsets.fromLTRB(10, 10, 14, 10),
+          child: Row(children: [
+            SizedBox(width: 64, height: 64, child: PlaylistArt(deck: deck, art: artOf(p))),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: sora(15.5, color: t.text)),
+                const SizedBox(height: 3),
+                Text(by == null ? count : '$count · $by', maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(12, color: t.dim)),
+              ]),
+            ),
+            Ico('chevR', size: 16, color: t.dim),
+          ]),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -329,7 +364,7 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
         ListenableBuilder(
           listenable: deck,
           builder: (context, _) {
-            final lists = deck.playlists;
+            final lists = deck.playlists, shared = deck.sharedLists;
             return ListView(padding: EdgeInsets.fromLTRB(16, top + 8, 16, 40), children: [
               Row(children: [
                 BackBtn(onTap: () => Navigator.of(context).pop()),
@@ -337,7 +372,7 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('Playlists', style: sora(22, color: t.text)),
-                    Text('Yours on this phone · kept on ${deck.pcName}', maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11.5, color: t.dim)),
+                    Text('Kept on ${deck.pcName}', maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11.5, color: t.dim)),
                   ]),
                 ),
                 RoundBtn('plus', label: 'New playlist', onTap: _new),
@@ -362,30 +397,17 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
                   ]),
                 )
               else
-                for (final p in lists)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Tap(
-                      onTap: () => _open(p['id'] as String, p['name'] as String? ?? ''),
-                      label: p['name'] as String? ?? '',
-                      child: Glass(
-                        radius: 20,
-                        padding: const EdgeInsets.fromLTRB(10, 10, 14, 10),
-                        child: Row(children: [
-                          SizedBox(width: 64, height: 64, child: PlaylistArt(deck: deck, art: artOf(p))),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              Text(p['name'] as String? ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: sora(15.5, color: t.text)),
-                              const SizedBox(height: 3),
-                              Text(itemsText((p['count'] as num?)?.toInt() ?? 0), style: tx(12, color: t.dim)),
-                            ]),
-                          ),
-                          Ico('chevR', size: 16, color: t.dim),
-                        ]),
-                      ),
-                    ),
-                  ),
+                for (final p in lists) _card(t, p),
+              if (shared.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 14, 4, 10),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('From others', style: sora(16, color: t.text)),
+                    Text('Yours to play. Only their owner changes them.', style: tx(11.5, color: t.dim)),
+                  ]),
+                ),
+                for (final p in shared) _card(t, p),
+              ],
             ]);
           },
         ),
@@ -395,10 +417,12 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
 }
 
 /// One playlist: its head (picture, name, Play, Shuffle, Repeat, rename, delete) stays; its items scroll under it.
+/// [by] = somebody else's ("by Ann"): it plays, with nothing to change it.
 class PlaylistScreen extends StatefulWidget {
-  const PlaylistScreen({super.key, required this.deck, required this.id, this.name = ''});
+  const PlaylistScreen({super.key, required this.deck, required this.id, this.name = '', this.by});
   final Deck deck;
   final String id, name;
+  final String? by;
 
   @override
   State<PlaylistScreen> createState() => _PlaylistScreenState();
@@ -406,6 +430,7 @@ class PlaylistScreen extends StatefulWidget {
 
 class _PlaylistScreenState extends State<PlaylistScreen> {
   late String name = widget.name;
+  late String? by = widget.by;
   List<QueueItem>? items; // null until loaded
   String error = '';
   Deck get deck => widget.deck;
@@ -426,6 +451,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
     setState(() {
       error = '';
       name = r.r['name'] as String? ?? name;
+      by = byOf(r.r);
       items = [for (final j in ((r.r['items'] as List?) ?? const []).cast<Map<String, dynamic>>()) QueueItem.from(j)];
     });
   }
@@ -511,9 +537,11 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
               Row(children: [
                 BackBtn(onTap: () => Navigator.of(context).pop()),
                 const Spacer(),
-                RoundBtn('pen', label: 'Rename', onTap: _rename),
-                const SizedBox(width: 8),
-                RoundBtn('trash', label: 'Delete', onTap: _delete),
+                if (by == null) ...[
+                  RoundBtn('pen', label: 'Rename', onTap: _rename),
+                  const SizedBox(width: 8),
+                  RoundBtn('trash', label: 'Delete', onTap: _delete),
+                ],
               ]),
               const SizedBox(height: 16),
               Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
@@ -528,7 +556,8 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('PLAYLIST', style: tx(10.5, w: 800, spacing: .8, color: t.accentInk)),
+                    Text(by == null ? 'PLAYLIST' : 'PLAYLIST ${by!.toUpperCase()}',
+                        maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(10.5, w: 800, spacing: .8, color: t.accentInk)),
                     const SizedBox(height: 4),
                     Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: sora(20, color: t.text, height: 1.12)),
                     const SizedBox(height: 5),
@@ -579,15 +608,19 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                             deck: deck,
                             item: its[i],
                             onTap: its[i].gone ? null : () => _play(i),
-                            leading: ReorderableDragStartListener(
-                              index: i,
-                              child: SizedBox(width: 30, height: 44, child: Center(child: Ico('grip', size: 17, color: t.dim, stroke: 2.6))),
-                            ),
-                            trailing: Tap(
-                              onTap: () => _remove(i),
-                              label: 'Take out of the playlist',
-                              child: SizedBox(width: 34, height: 44, child: Center(child: Ico('close', size: 15, color: t.dim))),
-                            ),
+                            leading: by != null
+                                ? null
+                                : ReorderableDragStartListener(
+                                    index: i,
+                                    child: SizedBox(width: 30, height: 44, child: Center(child: Ico('grip', size: 17, color: t.dim, stroke: 2.6))),
+                                  ),
+                            trailing: by != null
+                                ? null
+                                : Tap(
+                                    onTap: () => _remove(i),
+                                    label: 'Take out of the playlist',
+                                    child: SizedBox(width: 34, height: 44, child: Center(child: Ico('close', size: 15, color: t.dim))),
+                                  ),
                           ),
                         ),
                       ),

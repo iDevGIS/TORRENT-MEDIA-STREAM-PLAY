@@ -66,6 +66,7 @@ const ui = {
   sheet: '',                // '' | me | quality | add (to a playlist)
   tab: 'home',              // the library's page: home | lists (this browser's playlists)
   lists: null,              // the playlists (null: not fetched yet)
+  shared: [],               // the others' playlists, each with `by`
   plist: null,              // the playlist that is open: {id, name, items (null while fetching)}
   plNew: '', plRename: false, plDel: false, drag: null,
   add: null,                // what the Add to playlist sheet puts in: {picks: [[video, file]], label}
@@ -487,7 +488,8 @@ function library() {
   return el;
 }
 
-// ---- playlists: this browser's own lists, kept on the PC (pl.* commands; nobody else sees them) ----
+// ---- playlists: this browser's own lists, kept on the PC (pl.* commands), and the others' to see and play (pl.shared:
+// `by` = whose; only the owner changes one) ----
 // A list holds single files: a video, one episode, one song, from anywhere in the library, in the order you like.
 function setTab(tab) {
   ui.tab = tab; ui.plist = null; ui.search = null; ui.plRename = false; ui.plDel = false;
@@ -503,6 +505,8 @@ async function loadLists() {
   if (!a.ok) return;
   const first = ui.lists === null;
   ui.lists = a.r.lists;
+  const s = await deck.paged('pl.shared', {}, 'lists');
+  if (s.ok) ui.shared = s.r.lists; else if (s.err === 'unknown_action') ui.shared = [];      // a PC from before it
   if (ui.view === 'library' && ui.tab === 'lists') draw();
   if (first && ui.sheet === 'add') drawSheet();
 }
@@ -514,12 +518,12 @@ async function loadList(id) {
     if (a.err === 'not_found') { ui.plist = null; loadLists(); }
     return draw();
   }
-  ui.plist = { id, name: a.r.name, items: a.r.items };
+  ui.plist = { id, name: a.r.name, items: a.r.items, other: a.r.mine === false, by: a.r.by || '' };
   draw();
 }
 
 function openList(p) {
-  ui.plist = { id: p.id, name: p.name, items: null };
+  ui.plist = { id: p.id, name: p.name, items: null, other: 'by' in p, by: p.by || '' };
   ui.plRename = false; ui.plDel = false;
   draw(true);
   const l = root.querySelector('.lib');
@@ -557,15 +561,19 @@ function newListField(then) {
 
 const countWord = (n) => (n === 1 ? t('1 item') : t('{n} items', { n }));
 
+const byWord = (p) => t('by {name}', { name: p.by || t('someone else') });
+
 function listsScreen() {
   const lists = ui.lists;
+  const cards = (ps) => h('div.pl-cards', ps.map((p) => h('button.pl-card.tap', { type: 'button', onclick: () => openList(p) },
+    mosaic(p.art), h('span.grow', h('b.clip', p.name), h('small.clip', countWord(p.count) + ('by' in p ? ' · ' + byWord(p) : ''))))));
   return h('div.screen.lib.plain.pl', { 'data-page': 'lists' },
-    h('div.pl-top', h('b.sora', t('Playlists')), h('small', t('Yours in this browser, kept on the PC'))),
+    h('div.pl-top', h('b.sora', t('Playlists')), h('small', t('Kept on the PC. Only its owner changes one.'))),
     newListField(),
     lists === null ? h('div.empty', t('Reading…'))
       : !lists.length ? h('div.empty', h('b', t('No playlist yet')), t('Name one above. Then add videos, single episodes or single songs to it from their pages.'))
-        : h('div.pl-cards', lists.map((p) => h('button.pl-card.tap', { type: 'button', onclick: () => openList(p) },
-          mosaic(p.art), h('span.grow', h('b.clip', p.name), h('small', countWord(p.count)))))),
+        : cards(lists),
+    ui.shared.length ? [h('h2.pl-others.sora', t('From others')), cards(ui.shared)] : null,
     h('div.pl-pad'), tabs());
 }
 
@@ -615,12 +623,12 @@ function playlistScreen() {
     const sub = [it.sub, it.length ? clock(it.length) : '', it.gone ? t('not on the PC any more') : it.ready ? '' : t('still coming to the PC')].filter(Boolean).join(' · ');
     return h('div.pl-row' + (it.gone ? '.gone' : '') + (it.music ? '.track' : ''), { role: 'button', tabindex: 0, 'aria-label': it.title || '',
       onclick: () => playList(i), onkeydown: (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) playList(i); } },
-      h('span.grip', { 'aria-hidden': 'true', onpointerdown: (e) => dragStart(e, i), onclick: (e) => e.stopPropagation() }, ico('grip', 18, { stroke: 2.8 })),
+      p.other ? h('span.pl-gap') : h('span.grip', { 'aria-hidden': 'true', onpointerdown: (e) => dragStart(e, i), onclick: (e) => e.stopPropagation() }, ico('grip', 18, { stroke: 2.8 })),
       h('span.thumb', poster(key, { artOf: it.id, music: it.music, cover: it.art ? cover(it.art, true) : null }), h('span.no', String(i + 1))),
       h('span.grow', h('b.clip', it.title || t('A video that is gone')), h('small.clip', sub || ' ')),
-      h('button.pl-x.tap', { type: 'button', 'aria-label': t('Take out of the playlist'), onclick: (e) => { e.stopPropagation(); removeItem(i); } }, ico('close', 14, { stroke: 2.3 })));
+      p.other ? null : h('button.pl-x.tap', { type: 'button', 'aria-label': t('Take out of the playlist'), onclick: (e) => { e.stopPropagation(); removeItem(i); } }, ico('close', 14, { stroke: 2.3 })));
   });
-  const known = (ui.lists || []).find((l) => l.id === p.id);
+  const known = [...(ui.lists || []), ...ui.shared].find((l) => l.id === p.id);
   return h('div.screen.lib.plain.pl', { 'data-page': 'list:' + p.id },
     h('div.pl-top.row',
       h('button.back-pill.tap', { type: 'button', 'aria-label': t('Back to the playlists'), onclick: () => setTab('lists') }, ico('back', 16, { stroke: 2.6 }), h('span', t('Playlists')))),
@@ -632,16 +640,16 @@ function playlistScreen() {
           ? h('input#pl-rename', { type: 'text', maxlength: 60, value: p.name, 'aria-label': t('Playlist name'),
             onkeydown: (e) => { if (e.key === 'Enter') rename(); else if (e.key === 'Escape') { ui.plRename = false; draw(true); } }, onblur: rename })
           : h('h1.sora.clip', p.name),
-        h('small', items === null ? t('Reading…') : countWord(items.length) + (total >= 60 ? ' · ' + span(total) : '')))),
+        h('small', items === null ? t('Reading…') : countWord(items.length) + (total >= 60 ? ' · ' + span(total) : '') + (p.other ? ' · ' + byWord(p) : '')))),
     h('div.pl-acts',
       h('button.btn-main.tap', { type: 'button', disabled: items && items.some(canPlay) ? null : '', onclick: () => playList(-1) }, ico('play', 15, { fill: true }), t('Play')),
       h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Shuffle'), 'aria-pressed': String(!!prefs.plShuffle), onclick: () => { setPref('plShuffle', !prefs.plShuffle); draw(); } }, ico('shuffle', 16, { stroke: 2 }), h('span', t('Shuffle'))),
       h('button.pl-mode.tap', { type: 'button', 'aria-label': repeatWord(), 'aria-pressed': String(!!prefs.plRepeat && prefs.plRepeat !== 'off'), onclick: () => { nextRepeat(); draw(); } },
         ico(prefs.plRepeat === 'one' ? 'repeat1' : 'repeat', 16, { stroke: 2 }), h('span', repeatWord())),
       h('span.grow'),
-      h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Rename'),
+      p.other ? null : h('button.pl-mode.tap', { type: 'button', 'aria-label': t('Rename'),
         onclick: () => { ui.plRename = true; ui.plDel = false; draw(true); setTimeout(() => { const i = root.querySelector('#pl-rename'); if (i) { i.focus(); i.select(); } }, 0); } }, ico('pen', 16, { stroke: 2 })),
-      h('button.pl-mode.tap' + (ui.plDel ? '.danger' : ''), { type: 'button', 'aria-label': t('Delete this playlist'), onclick: del }, ico('trash', 16, { stroke: 2 }), ui.plDel ? h('span', t('Tap again to delete')) : null),
+      p.other ? null : h('button.pl-mode.tap' + (ui.plDel ? '.danger' : ''), { type: 'button', 'aria-label': t('Delete this playlist'), onclick: del }, ico('trash', 16, { stroke: 2 }), ui.plDel ? h('span', t('Tap again to delete')) : null),
       fadeStepper(draw)),
     items === null ? h('div.empty', t('Reading…'))
       : !items.length ? h('div.empty', h('b', t('Nothing in it yet')), t('Open a video and tap Playlist, or the + on an episode or a song.'))
@@ -1569,7 +1577,7 @@ function draw(force) {
   const online = deck.status === 'online';
   const r = ui.room;
   const what = !online ? 'gate:' + deck.status + deck.why : ui.view === 'player' && ui.open ? 'player:' + ui.open.row.id : ui.view === 'live' && r ? 'live'
-    : ui.tab === 'lists' ? 'lists:' + JSON.stringify([ui.lists, ui.plist, ui.plRename, ui.plDel, prefs.plShuffle, prefs.plRepeat, prefs.plCrossfade, !!deck.tunnel, !!r, (ui.videos || []).length])
+    : ui.tab === 'lists' ? 'lists:' + JSON.stringify([ui.lists, ui.shared, ui.plist, ui.plRename, ui.plDel, prefs.plShuffle, prefs.plRepeat, prefs.plCrossfade, !!deck.tunnel, !!r, (ui.videos || []).length])
       : 'lib:' + JSON.stringify([ui.videos, ui.search !== null, deck.via, !!deck.tunnel, r && [r.title, r.name, r.watching, r.full, r.here]]);
   if (ui.drag && !force) return;                 // a row is being moved: nothing under the finger changes
   if (!force && what === ui.drawn) return;

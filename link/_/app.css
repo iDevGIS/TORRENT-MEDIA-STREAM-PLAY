@@ -438,6 +438,8 @@ svg { display: block; flex-shrink: 0; }
 .mosaic.four { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
 .mosaic.none { display: flex; align-items: center; justify-content: center; background: var(--grad); color: var(--ink); box-shadow: none; }
 .pl-cards { margin-top: 18px; padding: 0 var(--pad); display: grid; grid-template-columns: 1fr; gap: 8px; }
+.pl-others { margin-top: 26px; margin-bottom: -6px; padding: 0 var(--pad); font-size: 16px; font-weight: 700; }
+.pl-card .grow { min-width: 0; }
 .pl-card { padding: 9px 14px 9px 9px; border: 1px solid var(--line); border-radius: 20px; background: var(--glass); color: var(--text); display: flex; align-items: center; gap: 13px; text-align: left; }
 .pl-card b { display: block; font-size: 15px; font-weight: 700; }
 .pl-card small { display: block; margin-top: 2px; font-size: 12px; color: var(--dim); }
@@ -465,6 +467,7 @@ svg { display: block; flex-shrink: 0; }
 .pl-row.gone { opacity: .5; }
 .pl-row.moving { z-index: 5; transition: none; background: var(--card-solid); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
 .pl-row .grip { width: 34px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--dim); cursor: grab; touch-action: none; }
+.pl-row .pl-gap { width: 0; }
 .pl-row.moving .grip { cursor: grabbing; color: var(--accent-ink); }
 .pl-row .thumb { position: relative; width: 72px; height: 44px; flex-shrink: 0; border-radius: 9px; overflow: hidden; display: block; }
 .pl-row.track .thumb { width: 44px; }

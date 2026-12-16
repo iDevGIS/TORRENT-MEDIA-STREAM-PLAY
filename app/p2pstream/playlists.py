@@ -1,8 +1,9 @@
 """
 Playlists: named, ordered lists of things to play, each owner's own.
 
-An owner is this PC ("pc"), a paired phone or a Link member (its device id): nobody sees another owner's lists. The
-phones' and browsers' lists are kept here on the PC, as their watch positions are, so a phone that installs the app
+An owner is this PC ("pc"), a paired phone or a Link member (its device id). Everyone sees and plays everyone's lists
+(`others`, `look`); only the owner changes or deletes one: every change looks in the owner's own lists alone (`_find`),
+so another's is "not_found" there. The phones' and browsers' lists are kept here on the PC, as their watch positions are, so a phone that installs the app
 again finds them; unpairing a phone or removing a member drops its lists (`drop_owner`).
 
 An item is one file of one video: `[lid, file index]`. A series or an album put in whole is put in file by file
@@ -65,6 +66,7 @@ class Playlists:
         self._lock = threading.RLock()
         self._data: dict = {"owners": {}}
         self.on_change = lambda owner: None       # called after every change, with the owner whose lists changed
+        self.name_of = lambda owner: ""           # an owner's name as others see it (DeckBridge), "" = it gave none
         try:
             with open(path, encoding="utf-8") as f:
                 d = json.load(f)
@@ -110,6 +112,22 @@ class Playlists:
         with self._lock:
             p = self._find(owner, pid)
             return {"id": p["id"], "name": p["name"], "made": p.get("made", 0), "items": [tuple(i) for i in p["items"]]}
+
+    def others(self, owner: str) -> list[dict]:
+        """Everyone else's lists as `lists` gives them, with `by` (whose it is), newest first. Empty ones are left out."""
+        with self._lock:
+            rows = [dict(r, by=self.name_of(o)) for o in self._data["owners"] if o != str(owner)
+                    for r in self.lists(o) if r["count"]]
+        return sorted(rows, key=lambda r: -r["made"])
+
+    def look(self, owner: str, pid: str) -> dict:
+        """Any list, to show or play it: as `get`, with `mine` (this owner may change it) and `by` ("" when it is)."""
+        with self._lock:
+            for o, ps in self._data["owners"].items():
+                if any(p["id"] == pid for p in ps):
+                    mine = o == str(owner)
+                    return dict(self.get(o, pid), mine=mine, by="" if mine else self.name_of(o))
+        raise Refused("not_found")
 
     # -- changing -------------------------------------------------------------------------------------------------------
     def create(self, owner: str, name) -> str:

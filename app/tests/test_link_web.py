@@ -9,8 +9,11 @@ import subprocess
 import pytest
 
 from p2pstream.deck import links
+from p2pstream.deck.host import LibraryHost
+from p2pstream.playlists import Playlists
 
 from test_links import setup  # noqa: F401  (the relay, the PC and its Link gate)
+from test_playlists import FakeLib
 
 NODE = shutil.which("node")
 LINK = os.path.join(os.path.dirname(__file__), "..", "..", "link")
@@ -22,8 +25,13 @@ def test_the_pages_crypto_matches_the_vectors():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
-def test_the_pages_connection_code_joins_comes_back_and_is_refused(setup):  # noqa: F811
+def test_the_pages_connection_code_joins_comes_back_and_is_refused(setup, tmp_path, monkeypatch):  # noqa: F811
     srv, gate, book, host, fake = setup
+    real = LibraryHost(FakeLib(), srv.book)          # the playlists' commands answered by the real host
+    real.lists = Playlists(str(tmp_path / "playlists.json"))
+    run = host.run
+    monkeypatch.setattr(host, "run", lambda device, role, action, v, session:
+                        (real.run if action.startswith("pl.") else run)(device, role, action, v, session))
     link, key = book.new_invite(links.LINK), book.new_invite(links.KEY)
     r = subprocess.run([NODE, "test/e2e.mjs", fake.url, book.rid, link["secret"], links.show_key(key["secret"])],
                        cwd=LINK, capture_output=True, text=True, timeout=90)
@@ -39,6 +47,9 @@ def test_the_pages_connection_code_joins_comes_back_and_is_refused(setup):  # no
     assert out["second"] == "join" and out["secondJoin"] == "used" and out["secondStatus"] == ["key", "used"]
     assert out["wrongKey"] == "bad_invite" and out["keyJoin"] == "" and out["keyStatus"] == "online"
     assert out["keyDevice"].startswith("web-") and out["keyDevice"] != out["device"]
+    # playlists: the first browser's own; the second reads it and can't delete it
+    assert out["pl"]["made"] is True and out["pl"]["name"] == "Mix"
+    assert out["plOther"] == 0 and out["plOtherGet"] == ["Mix", False] and out["plOtherDelete"] == "not_found"
     assert out["stale"] == "gone" and out["staleKept"] is False                    # a wrong token: forgotten
     assert out["nobody"] == "offline"                                              # no PC behind that address
     names = sorted(m["name"] for m in book.members())

@@ -116,16 +116,18 @@ class _LibraryScreenState extends State<LibraryScreen> {
             if (series.isNotEmpty) ...[_Head('Series', count: series.length), row(series)],
             if (movies.isNotEmpty) ...[_Head('Movies', count: movies.length), row(movies)],
             if (music.isNotEmpty) ...[_Head('Music', count: music.length), row(music, square: true)],
-            // this phone's own playlists (kept on the PC): a tile each, and one to make another
+            // the playlists kept on the PC, a tile each: this phone's own, the others', and one to make another
             if (deck.playlistsOk) ...[
-              _Head('Your playlists', count: deck.playlists.isEmpty ? null : deck.playlists.length, onAll: () => _playlists(context)),
+              _Head('Playlists',
+                  count: deck.playlists.isEmpty && deck.sharedLists.isEmpty ? null : deck.playlists.length + deck.sharedLists.length,
+                  onAll: () => _playlists(context)),
               TileRow(gap: 12, children: [
-                for (final p in deck.playlists.take(20))
+                for (final p in deck.playlists.take(20).followedBy(deck.sharedLists.take(20)))
                   _ListTile(
                       deck: deck,
                       p: p,
                       onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                          builder: (_) => PlaylistScreen(deck: deck, id: p['id'] as String, name: p['name'] as String? ?? '')))),
+                          builder: (_) => PlaylistScreen(deck: deck, id: p['id'] as String, name: p['name'] as String? ?? '', by: byOf(p))))),
                 _ListTile(deck: deck, p: null, onTap: () => _playlists(context)),
               ]),
             ],
@@ -236,7 +238,8 @@ class _ListTile extends StatelessWidget {
           ),
           const SizedBox(height: 7),
           Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(13, w: 700, color: t.text)),
-          Text(p == null ? 'Your own order' : itemsText((p['count'] as num?)?.toInt() ?? 0), style: tx(11, color: t.dim)),
+          Text(p == null ? 'Your own order' : byOf(p) ?? itemsText((p['count'] as num?)?.toInt() ?? 0),
+              maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(11, color: t.dim)),
         ]),
       ),
     );

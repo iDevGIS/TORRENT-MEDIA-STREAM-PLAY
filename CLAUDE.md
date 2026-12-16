@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.36.2)
+## The app (`app/`, v1.37.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.36.2   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.37.0   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -376,7 +376,10 @@ python tools/version.py --set 1.36.2   # a new version: writes it for Windows, A
 - **Playlists** (`playlists.py`, `tests/test_playlists.py`; PC `PlaylistsPage.qml`, `PlaylistPicker.qml`,
   `QueuePanel.qml`, `PlaylistCover.qml`; deck `pl.*`): one store, `<data>/playlists.json`, made by `DeckBridge`
   (`deck.lists`) and handed to the Backend (`use_playlists`): owner "pc" = this PC, a phone's or a Link member's id =
-  theirs (`host._playlist`, every `pl.*` is a Viewer action; `_prune_lists` drops the lists of whoever is unpaired or
+  theirs (`host._playlist`, every `pl.*` is a Viewer action; **everyone sees and plays everyone's, only the owner
+  changes one** (เฮีย, 2026-12-17): `others` / `look` = `pl.shared` and `pl.get`'s `mine` / `by`, every change looks in the
+  owner's own lists alone; the owner's name is `store.name_of`, a change by a phone reaches QML through the queued
+  `_listsTouched`; `_prune_lists` drops the lists of whoever is unpaired or
   removed). **An item is one file**: `[lid, file index]` (-1 = a single video); a series or an album put in whole
   (`expand`, file -2) goes in file by file, so playing is always "play this file" and rows can be mixed and moved one
   by one. A video that left the library stays in the list as `gone`. Limits: 50 lists, 500 items, 100 picks per

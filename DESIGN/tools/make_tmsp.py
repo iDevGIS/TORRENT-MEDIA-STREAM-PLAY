@@ -41,8 +41,8 @@ SCREENS = [
     ("Phones", "phones", "remote", "07d Phones on this PC · Remote: every phone, online / offline, OS, model, Deck build"),
     ("PhonesViewer", "phones", "viewer", "07e Phones on this PC · what a Viewer sees (its own phone only)"),
     ("Banners", "banners", "viewer", "08 In-app banners · update, offline, relay, ready, live, role"),
-    ("PlHome", "plhome", "viewer", "09a Playlists · Home, scrolled down: the Your playlists row after the rows by kind, a tile each and one to make another"),
-    ("Playlists", "playlists", "viewer", "09b Playlists · this phone's own lists, kept on the PC: a picture of the first covers, name, how many"),
+    ("PlHome", "plhome", "viewer", "09a Playlists · Home, scrolled down: the Playlists row after the rows by kind, a tile each (the others' say whose) and one to make another"),
+    ("Playlists", "playlists", "viewer", "09b Playlists · this phone's own lists, then From others: a picture of the first covers, name, how many, whose"),
     ("Playlist", "playlist", "viewer", "09c One playlist · Play, Shuffle / Repeat, Crossfade with − / + (0 to 15 s), items in their order: a film, an episode, a song; a handle to move a row, × to take it out, one that is gone"),
     ("PlAdd", "pladd", "viewer", "09d Add to playlist · from a video's page (the whole video; a series goes in episode by episode) or the + on an episode or track row"),
     ("PlPlayer", "plplayer", "viewer", "09e Player · a playlist plays: its name and 2 of 12, Previous / Next, Shuffle / Repeat, the crossfade's − / + under it, its items in the order they play"),
@@ -115,7 +115,7 @@ WEB = [
     ("WebJoinPad", "join", "tablet", "10j An invite on an iPad"),
     ("WebLive", "live", "phone", "10k The live room in a phone browser · a seat like a phone's: the PC's picture and sound, chat, hearts (the heart button, or two taps on the picture: a double tap never zooms the page); the host and the seats in a row, glass chat; the library shows LIVE NOW while the room is on"),
     ("WebLivePad", "live", "tablet", "10l The live room on an iPad · the chat beside the picture"),
-    ("WebLists", "lists", "phone", "10m Playlists in a phone browser · the bar's Playlists tab: this browser's own lists, a field that names a new one"),
+    ("WebLists", "lists", "phone", "10m Playlists in a phone browser · the bar's Playlists tab: this browser's own lists, a field that names a new one, then From others"),
     ("WebPlist", "plist", "phone", "10n One playlist · Play, Shuffle / Repeat (words on a wide page), Crossfade with − / + on its own line, rename, delete; numbered rows moved by their handle"),
     ("WebPlAdd", "pladd", "phone", "10o Add to playlist · the sheet over the player: pick a list or name a new one"),
     ("WebQueue", "qplayer", "phone", "10p Player while a playlist plays · Previous / Next in place of the 10-second jumps, the playlist's line with Shuffle / Repeat and the crossfade's − / +, its items under the picture"),
@@ -163,7 +163,7 @@ canvas = {
             "• One responsive page: a phone in portrait (390), an iPad (1024), a computer. The grey bar on top is the browser's own\n"
             "• The PC side is board 09 Link on the P2P Stream Play canvas\n"
             "• A share link opened in a chat program's own browser (LINE, Facebook, Instagram; 1.33.25): those keep links to themselves, so the phone never offers the app. The page then shows a bar on top: Have TMSP Deck on this phone? · Open in TMSP Deck (a tmsp://open/… link only the app answers) · ×. Not in Safari or Chrome. Links made from 1.33.25 carry ?openExternalBrowser=1 before the #: LINE hands those to the phone itself\n"
-            "• Playlists (10m–10q, 1.33.17): a member's lists are its own, kept on the PC under the member; removing the member deletes them. An item is one file. The playing list is a snapshot taken at Play\n"
+            "• Playlists (10m–10q, 1.33.17): a member's lists are its own, kept on the PC under the member; removing the member deletes them. Everyone's are seen and played (From others), only the owner changes one (1.37.0). An item is one file. The playing list is a snapshot taken at Play\n"
             "• Crossfade on the page (1.33.18): music is read whole into memory, so the next song is read ahead and a second sound plays the old song's tail down over the seconds set (0 to 15, 5 at first; 1.33.20); it works with any PC. Not in Safari on iPhone / iPad (a page can't set the volume there): no control either"},
         "webPlay": {"x": -560, "y": WEB_Y + ROW_D, "w": 460, "size": "m", "fill": "green", "text":
             "Play — what works\n\n"
@@ -210,8 +210,8 @@ canvas = {
             "• 07a: System / Light / Dark switches the whole prototype · toggles flip · Language → 07b, pick one (the row shows it) · About → 07c, Check for updates\n\n"
             "Still static: value rows in Settings, seek, flip camera"},
         "plAssume": {"x": PL_X, "y": -960, "w": 460, "size": "m", "fill": "blue", "text":
-            "09 Playlists — assumptions (1.33.17 / 1.33.18)\n\n"
-            "• The lists are this phone's own. They are kept on the PC, under the phone, as its watch positions are: still there after the app is installed again; unpairing the phone deletes them. Nobody sees another device's lists (the PC, each phone and each browser have their own)\n"
+            "09 Playlists — assumptions (1.33.17 – 1.37.0)\n\n"
+            "• The lists are this phone's own. They are kept on the PC, under the phone, as its watch positions are: still there after the app is installed again; unpairing the phone deletes them. The PC, each phone and each browser have their own; everyone sees and plays everyone's (From others), and only the owner changes or deletes one: another's opens with no rename, delete, handle or × (1.37.0). With an older PC only its own show\n"
             "• An item is one file: a whole video, one episode, one song, mixed from any series and album. A series or an album put in whole goes in episode by episode, track by track. At most 50 lists, 500 items\n"
             "• A video that left the PC stays in the list, greyed (\"A video that is gone\"), and is stepped over\n"
             "• The phone plays the list: the order (Shuffle keeps what plays first), Repeat off / all / one. The playing list is a snapshot taken at Play\n"

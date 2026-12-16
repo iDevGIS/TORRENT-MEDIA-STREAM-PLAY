@@ -89,6 +89,10 @@ class Deck extends ChangeNotifier {
   /// This phone's own playlists, kept on the PC (pl.* commands): id, name, count, art (cover keys of the first items).
   /// [playlistsOk] is false on a PC from before playlists (it answers unknown_action): the app then hides them.
   List<Map<String, dynamic>> playlists = const [];
+
+  /// The others' playlists (pl.shared: the PC's own, other phones', browsers'), each with `by` = whose it is: to see
+  /// and play, never to change. Empty on a PC from before it.
+  List<Map<String, dynamic>> sharedLists = const [];
   bool playlistsOk = true;
   int _listPolls = 0;
 
@@ -409,6 +413,7 @@ class Deck extends ChangeNotifier {
     videos = const [];
     loaded = false;
     playlists = const [];
+    sharedLists = const [];
     playlistsOk = true;
     fadeOk = false;
     _listPolls = 0;
@@ -717,7 +722,7 @@ class Deck extends ChangeNotifier {
     videos = (r.r['videos'] as List? ?? []).cast<Map<String, dynamic>>();
     loaded = true;
     notifyListeners();
-    // the lists change only from this phone: now and then is enough (a PC without them is asked again every 5 min:
+    // this phone's lists change only from it, the others' now and then: that is enough (a PC without them is asked again every 5 min:
     // it may have been updated)
     if (_listPolls++ % (playlistsOk ? 5 : 100) == 0) unawaited(refreshPlaylists());
   }
@@ -727,12 +732,18 @@ class Deck extends ChangeNotifier {
     if (status != DeckStatus.online) return;
     final was = pc?.agentId;
     final r = await paged('pl.lists', 'lists');
+    final theirs = r.ok ? await paged('pl.shared', 'lists') : r;
     if (_disposed || was != pc?.agentId) return; // another PC now: its lists are not these
     if (!r.ok) {
       if (r.err == 'unknown_action') playlistsOk = false; // a PC before playlists
       return;
     }
     playlists = (r.r['lists'] as List? ?? []).cast<Map<String, dynamic>>();
+    if (theirs.ok) {
+      sharedLists = (theirs.r['lists'] as List? ?? []).cast<Map<String, dynamic>>();
+    } else if (theirs.err == 'unknown_action') {
+      sharedLists = const []; // a PC from before shared playlists
+    }
     fadeOk = ((r.r['keep'] as num?) ?? 0) >= kFadeKeep;
     playlistsOk = true;
     notifyListeners();

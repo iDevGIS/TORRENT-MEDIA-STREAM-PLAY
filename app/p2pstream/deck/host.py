@@ -99,7 +99,7 @@ class LibraryHost(DeckHost):
         self.go_live = lambda lid: "failed"
         self.end_live = lambda: None
         self.manage = None                  # (device, action, v) -> dict: the mg.* commands (DeckBridge._manage)
-        self.lists = None                   # playlists.Playlists: every phone's and member's own lists (DeckBridge)
+        self.lists = None                   # playlists.Playlists: every owner's lists (DeckBridge)
 
     def _book(self, device: str):
         """Where this device's watch positions are kept: the phones' book, or the Link members'."""
@@ -323,27 +323,30 @@ class LibraryHost(DeckHost):
             return self.manage(device, action, v)
         raise Refused("unknown_action")
 
-    # -- playlists: this device's own (playlists.py) ---------------------------------------------------------------------
+    # -- playlists (playlists.py): this device's own to change, everyone's to see and play -------------------------------
     def _playlist(self, device: str, action: str, v: dict) -> dict:
         lists = self.lists
         if lists is None:
             raise Refused("failed")
         try:
-            if action == "pl.lists":
+            if action in ("pl.lists", "pl.shared"):
                 def get():
                     out = []
-                    for p in lists.lists(device):
+                    for p in lists.lists(device) if action == "pl.lists" else lists.others(device):
                         firsts = playlists.rows(self.lib, [tuple(i) for i in p["first"]])
-                        out.append({"id": p["id"], "name": p["name"], "count": p["count"],
-                                    "art": [k for k in (self._item_art(r) for r in firsts) if k]})
+                        row = {"id": p["id"], "name": p["name"], "count": p["count"],
+                               "art": [k for k in (self._item_art(r) for r in firsts) if k]}
+                        if action == "pl.shared":
+                            row["by"] = p["by"]
+                        out.append(row)
                     return out
                 page, nxt = _page(self.gui(get), int(v.get("from", 0)), PAGE_BYTES)
                 return {"lists": page, "next": nxt, "keep": KEEP_MAX}
             pid = str(v.get("id") or "")
             if action == "pl.get":
-                p = lists.get(device, pid)
+                p = lists.look(device, pid)
                 items = self.gui(lambda: [self._item(r) for r in playlists.rows(self.lib, p["items"])])
-                head = {"id": p["id"], "name": p["name"], "count": len(items)}
+                head = {"id": p["id"], "name": p["name"], "count": len(items), "mine": p["mine"], "by": p["by"]}
                 head["items"], head["next"] = _page(items, int(v.get("from", 0)), PAGE_BYTES - _size(head))
                 return head
             if action == "pl.new":
