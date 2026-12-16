@@ -13,6 +13,11 @@ a source, so the more people watch a video, the faster it reaches the next perso
 > and events, a creator's own releases, or open-licensed films such as the Blender open movies.
 > This project does not support fetching or streaming pirated material.
 
+[![Watch the clip: the app in 44 seconds](docs/screenshots/clip.jpg)](https://tmsp.idevgis.com/#clip)
+
+**[▶ Watch the clip](https://tmsp.idevgis.com/#clip)** (44 seconds, with sound). Films in it: *Sintel*, *Big Buck Bunny* and
+*Tears of Steel* © Blender Foundation, CC BY 3.0.
+
 ![The library: continue watching, and videos that are downloading, shared or watched](docs/screenshots/library.png)
 
 ## Who it is for
