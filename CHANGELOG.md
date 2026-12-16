@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.36.1] - 2026-12-16
+
+### Fixed
+- **Closing the window to the tray from the player in HDR mode left a piece of the player on the desktop.** The
+  layer drawn over the picture is a window of its own; it stayed shown, frameless, with nothing to close it with,
+  until the app was opened again from the tray. It now hides and comes back with the app's window.
+
 ## [1.36.0] - 2026-12-16
 
 ### Added

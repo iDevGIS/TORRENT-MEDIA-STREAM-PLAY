@@ -672,6 +672,11 @@ class MpvVideo(QQuickFramebufferObject):
         tl = self.mapToScene(QPointF(0, 0))
         local = QRect(round(tl.x()), round(tl.y()), round(self.width()), round(self.height()))
         glob = QRect(win.mapToGlobal(local.topLeft()), local.size())
+        # the overlay is a window of its own: closed to the tray, the app window hides without moving, and the
+        # overlay stayed on the desktop alone (frameless, nothing to close it with)
+        shown = self.isVisible() and win.isVisible() and win.visibility() != QWindow.Visibility.Minimized
+        if self._overlay is not None and self._overlay.isVisible() != shown:
+            self._overlay.setVisible(shown)
         if (local, glob) == self._placed:
             return
         self._placed = (local, glob)
@@ -679,7 +684,6 @@ class MpvVideo(QQuickFramebufferObject):
             self._host.setGeometry(local)
         if self._overlay is not None:
             self._overlay.setGeometry(glob)
-            self._overlay.setVisible(self.isVisible() and win.visibility() != QWindow.Visibility.Minimized)
 
     def _apply_af(self):
         """mpv's audio filters: the meter first (it reads the film's own levels), then Auto volume."""
