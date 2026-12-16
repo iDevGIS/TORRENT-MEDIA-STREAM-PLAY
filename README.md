@@ -13,7 +13,7 @@ a source, so the more people watch a video, the faster it reaches the next perso
 > and events, a creator's own releases, or open-licensed films such as the Blender open movies.
 > This project does not support fetching or streaming pirated material.
 
-https://github.com/user-attachments/assets/31b03d39-d4da-4620-ab67-b2a4d2bab37c
+https://github.com/user-attachments/assets/53b03ffa-4867-43a0-b1c5-df60533a54c0
 
 The app in 44 seconds, with sound (also [on the site](https://tmsp.idevgis.com/#clip)). Films in it: *Sintel*, *Big Buck Bunny* and
 *Tears of Steel* © Blender Foundation, CC BY 3.0.
