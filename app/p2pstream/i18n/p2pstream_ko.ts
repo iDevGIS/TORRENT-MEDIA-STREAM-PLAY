@@ -1431,7 +1431,7 @@
     </message>
     <message>
         <location filename="../qml/LinksPage.qml" line="295" />
-        <location filename="../qml/LinksPage.qml" line="891" />
+        <location filename="../qml/LinksPage.qml" line="892" />
         <source>New address</source>
         <translation>새 주소</translation>
     </message>
@@ -1591,99 +1591,99 @@
         <translation>다른 브라우저가 링크를 먼저 열어 버린 사람을 위한 것입니다. 페이지가 키를 묻습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="714" />
+        <location filename="../qml/LinksPage.qml" line="715" />
         <source>Or let them scan this</source>
         <translation>또는 이것을 스캔하게 하세요</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="724" />
+        <location filename="../qml/LinksPage.qml" line="725" />
         <source>Send this link to one person</source>
         <translation>이 링크를 한 사람에게 보내세요</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="731" />
+        <location filename="../qml/LinksPage.qml" line="732" />
         <source>The first browser that opens it becomes a Link member of this PC. After that the link is spent.</source>
         <translation>처음 여는 브라우저가 이 PC의 Link 멤버가 됩니다. 그 뒤로 링크는 쓸 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="750" />
+        <location filename="../qml/LinksPage.qml" line="751" />
         <source>Works once</source>
         <translation>한 번만 사용 가능</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="751" />
+        <location filename="../qml/LinksPage.qml" line="752" />
         <source>Good for one day, until %1</source>
         <translation>하루 동안 유효(%1까지)</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="752" />
+        <location filename="../qml/LinksPage.qml" line="753" />
         <source>They can watch, never control this PC</source>
         <translation>시청만 가능, 이 PC 제어는 불가</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="768" />
-        <location filename="../qml/LinksPage.qml" line="837" />
+        <location filename="../qml/LinksPage.qml" line="769" />
+        <location filename="../qml/LinksPage.qml" line="838" />
         <source>Done</source>
         <translation>완료</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="772" />
-        <location filename="../qml/LinksPage.qml" line="840" />
+        <location filename="../qml/LinksPage.qml" line="773" />
+        <location filename="../qml/LinksPage.qml" line="841" />
         <source>Copied</source>
         <translation>복사됨</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="772" />
+        <location filename="../qml/LinksPage.qml" line="773" />
         <source>Copy link</source>
         <translation>링크 복사</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="801" />
+        <location filename="../qml/LinksPage.qml" line="802" />
         <source>An invite key for one browser</source>
         <translation>브라우저 하나를 위한 초대 키</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="808" />
+        <location filename="../qml/LinksPage.qml" line="809" />
         <source>For someone who opened this PC's address, or a link that was already used: the page asks for a key. Tell them this one.</source>
         <translation>이 PC의 주소나 이미 사용된 링크를 연 사람을 위한 것입니다. 페이지가 키를 물으면 이 키를 알려 주세요.</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="828" />
+        <location filename="../qml/LinksPage.qml" line="829" />
         <source>Works once · good until %1</source>
         <translation>한 번만 사용 · %1까지 유효</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="840" />
+        <location filename="../qml/LinksPage.qml" line="841" />
         <source>Copy key</source>
         <translation>키 복사</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="868" />
+        <location filename="../qml/LinksPage.qml" line="869" />
         <source>Make a new address?</source>
         <translation>새 주소를 만들까요?</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="876" />
+        <location filename="../qml/LinksPage.qml" line="877" />
         <source>The address in use now stops working at once.</source>
         <translation>지금 쓰는 주소는 즉시 작동을 멈춥니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="877" />
+        <location filename="../qml/LinksPage.qml" line="878" />
         <source>Every Link member is removed (%1 now)</source>
         <translation>모든 Link 멤버가 삭제됩니다(현재 %1명)</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="878" />
+        <location filename="../qml/LinksPage.qml" line="879" />
         <source>and the invites that wait are cancelled: everyone has to be invited again at the new address. Phones paired with TMSP Deck are not touched.</source>
         <translation>대기 중인 초대도 취소됩니다. 모두 새 주소로 다시 초대해야 합니다. TMSP Deck으로 페어링한 휴대폰은 영향을 받지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="887" />
+        <location filename="../qml/LinksPage.qml" line="888" />
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="895" />
+        <location filename="../qml/LinksPage.qml" line="896" />
         <source>New address · everyone needs a new invite</source>
         <translation>새 주소 · 모두 새 초대가 필요합니다</translation>
     </message>
@@ -2885,7 +2885,7 @@
     <message>
         <location filename="../qml/PhonesPage.qml" line="47" />
         <location filename="../qml/PhonesPage.qml" line="94" />
-        <location filename="../qml/PhonesPage.qml" line="919" />
+        <location filename="../qml/PhonesPage.qml" line="920" />
         <source>A phone</source>
         <translation>휴대폰</translation>
     </message>
@@ -3250,7 +3250,7 @@
     </message>
     <message>
         <location filename="../qml/PhonesPage.qml" line="674" />
-        <location filename="../qml/PhonesPage.qml" line="1054" />
+        <location filename="../qml/PhonesPage.qml" line="1055" />
         <source>Unpair</source>
         <translation>페어링 해제</translation>
     </message>
@@ -3270,163 +3270,163 @@
         <translation>페어링 코드</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="764" />
+        <location filename="../qml/PhonesPage.qml" line="765" />
         <source>This PC could not open its port for phones. Close other copies of the app and try again.</source>
         <translation>이 PC가 휴대폰용 포트를 열지 못했습니다. 다른 앱 창을 닫고 다시 시도하세요.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="775" />
+        <location filename="../qml/PhonesPage.qml" line="776" />
         <source>A new code in %1 · one phone per code</source>
         <translation>%1 후 새 코드 · 코드 하나에 휴대폰 한 대</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="785" />
+        <location filename="../qml/PhonesPage.qml" line="786" />
         <source>Install TMSP Deck on the phone.</source>
         <translation>휴대폰에 TMSP Deck을 설치합니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="785" />
+        <location filename="../qml/PhonesPage.qml" line="786" />
         <source>Open it and tap Scan to pair.</source>
         <translation>앱을 열고 Scan to pair를 누릅니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="786" />
+        <location filename="../qml/PhonesPage.qml" line="787" />
         <source>Point the camera at this code. The phone must be on the same Wi-Fi as this PC.</source>
         <translation>카메라를 이 코드에 비춥니다. 휴대폰은 이 PC와 같은 Wi-Fi에 있어야 합니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="813" />
+        <location filename="../qml/PhonesPage.qml" line="814" />
         <source>No camera? Type this code on the phone</source>
         <translation>카메라가 없나요? 이 코드를 휴대폰에 입력하세요</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="835" />
+        <location filename="../qml/PhonesPage.qml" line="836" />
         <source>Not next to the PC? Send a pairing link</source>
         <translation>PC 옆에 없나요? 페어링 링크 보내기</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="839" />
-        <location filename="../qml/PhonesPage.qml" line="845" />
+        <location filename="../qml/PhonesPage.qml" line="840" />
+        <location filename="../qml/PhonesPage.qml" line="846" />
         <source>Reach from anywhere</source>
         <translation>어디서나 연결</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="879" />
+        <location filename="../qml/PhonesPage.qml" line="880" />
         <source>Copied</source>
         <translation>복사됨</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="879" />
+        <location filename="../qml/PhonesPage.qml" line="880" />
         <source>Copy link</source>
         <translation>링크 복사</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="886" />
+        <location filename="../qml/PhonesPage.qml" line="887" />
         <source>Works once, for 5 minutes. Send it only to someone you'd let watch your videos. You allow the phone here before it joins.</source>
         <translation>한 번만, 5분 동안 사용할 수 있습니다. 동영상을 보여 줘도 되는 사람에게만 보내세요. 휴대폰이 들어오기 전에 여기서 허용합니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="907" />
+        <location filename="../qml/PhonesPage.qml" line="908" />
         <source>A PHONE WANTS TO JOIN</source>
         <translation>휴대폰이 참여를 요청합니다</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="930" />
+        <location filename="../qml/PhonesPage.qml" line="931" />
         <source>Check the phone shows the same words:</source>
         <translation>휴대폰에 같은 단어가 보이는지 확인하세요:</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="942" />
+        <location filename="../qml/PhonesPage.qml" line="943" />
         <source>It joins as a Viewer. You can make it a Remote later.</source>
         <translation>시청자로 참여합니다. 나중에 리모컨으로 바꿀 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="953" />
+        <location filename="../qml/PhonesPage.qml" line="954" />
         <source>Refuse</source>
         <translation>거부</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="955" />
+        <location filename="../qml/PhonesPage.qml" line="956" />
         <source>The phone</source>
         <translation>휴대폰</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="957" />
+        <location filename="../qml/PhonesPage.qml" line="958" />
         <source>Refused · %1 was not paired</source>
         <translation>거부함 · %1은(는) 페어링되지 않았습니다</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="960" />
+        <location filename="../qml/PhonesPage.qml" line="961" />
         <source>Allow as Viewer</source>
         <translation>시청자로 허용</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="985" />
+        <location filename="../qml/PhonesPage.qml" line="986" />
         <source>Waiting for a phone…</source>
         <translation>휴대폰을 기다리는 중…</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="990" />
+        <location filename="../qml/PhonesPage.qml" line="991" />
         <source>It joins as a Viewer. You can make it a Remote later, here.</source>
         <translation>시청자로 참여합니다. 나중에 여기서 리모트로 바꿀 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1019" />
+        <location filename="../qml/PhonesPage.qml" line="1020" />
         <source>Make %1 a Remote?</source>
         <translation>%1을(를) 리모트로 만들까요?</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1020" />
+        <location filename="../qml/PhonesPage.qml" line="1021" />
         <source>Unpair %1?</source>
         <translation>%1의 페어링을 해제할까요?</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1026" />
+        <location filename="../qml/PhonesPage.qml" line="1027" />
         <source>A Remote can control this PC:</source>
         <translation>리모트는 이 PC를 조작할 수 있습니다:</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1027" />
+        <location filename="../qml/PhonesPage.qml" line="1028" />
         <source>It stops at once and can't reach this PC again until it is paired anew. Its watch positions are deleted from this PC.</source>
         <translation>바로 중지되며 다시 페어링할 때까지 이 PC에 연결할 수 없습니다. 시청 위치는 이 PC에서 삭제됩니다.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1031" />
+        <location filename="../qml/PhonesPage.qml" line="1032" />
         <source>Stop and start any video, or everything</source>
         <translation>어떤 동영상이든, 또는 전체를 멈추고 시작</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1032" />
+        <location filename="../qml/PhonesPage.qml" line="1033" />
         <source>Change the speed limits of this PC</source>
         <translation>이 PC의 속도 제한 변경</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1033" />
+        <location filename="../qml/PhonesPage.qml" line="1034" />
         <source>See the peers, speeds and storage of this PC</source>
         <translation>이 PC의 피어, 속도, 저장 공간 보기</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1034" />
+        <location filename="../qml/PhonesPage.qml" line="1035" />
         <source>Change roles or pair phones: that stays on this PC</source>
         <translation>역할 변경이나 휴대폰 페어링: 이 PC에서만 할 수 있습니다</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1048" />
+        <location filename="../qml/PhonesPage.qml" line="1049" />
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1054" />
+        <location filename="../qml/PhonesPage.qml" line="1055" />
         <source>Make Remote</source>
         <translation>리모트로 만들기</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1060" />
+        <location filename="../qml/PhonesPage.qml" line="1061" />
         <source>%1 is a Remote now</source>
         <translation>%1은(는) 이제 리모트입니다</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1063" />
+        <location filename="../qml/PhonesPage.qml" line="1064" />
         <source>%1 is unpaired</source>
         <translation>%1의 페어링을 해제했습니다</translation>
     </message>

@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.36.1)
+## The app (`app/`, v1.36.2)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.36.1   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.36.2   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -696,6 +696,11 @@ Live's stage (voice, camera, raised hands) and broadcast (audience ≤ 30; needs
   full. `cache-secs` 30 for HLS, so the level last fetched is ~30 s ahead of the picture: the chip and route card show
   `HlsProxy.levelAt(position)` (Auto), or the size picked. Switching Auto ↔ a size is seamless from the next segment
   not yet fetched; Original / Audio open again at the position.
+- **The logo in the QR codes** (`QrLogo.qml` in the Pair and Invite link dialogs; the phone's `QrBox` / `qrPng`,
+  `test/qr_logo_test.dart`): a white plate 19 % of a side, drawn over the finished code. **The code stays at error level M:**
+  measured with OpenCV on blurred, tilted, dim pictures (60 each): at 280 px M reads 59 without and 56 with a plate of
+  18 %, Q 52 / 49, H 32 / 21: a higher level's smaller squares cost more than its repair gives. Don't make the logo bigger
+  (26 %: 42). Change the PC and the phone together.
 - **Block** (`PhoneBook.block` / `blocked`, `DeckServer.block` / `unblock`, the Phones page's Block menu: 15 min, an
   hour, a day, or until unblocked): the phone stays paired (role, positions, token kept) but `_auth` answers
   `{"t":"error","code":"blocked","until":<epoch, 0 = no end>}`, only after its MAC checked out (nobody else learns of

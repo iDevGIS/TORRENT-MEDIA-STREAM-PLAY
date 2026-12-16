@@ -1431,7 +1431,7 @@
     </message>
     <message>
         <location filename="../qml/LinksPage.qml" line="295" />
-        <location filename="../qml/LinksPage.qml" line="891" />
+        <location filename="../qml/LinksPage.qml" line="892" />
         <source>New address</source>
         <translation>Alamat baru</translation>
     </message>
@@ -1591,99 +1591,99 @@
         <translation>untuk orang yang tautannya sudah dibuka browser lain. Halaman akan memintanya.</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="714" />
+        <location filename="../qml/LinksPage.qml" line="715" />
         <source>Or let them scan this</source>
         <translation>Atau biarkan mereka memindai ini</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="724" />
+        <location filename="../qml/LinksPage.qml" line="725" />
         <source>Send this link to one person</source>
         <translation>Kirim tautan ini ke satu orang</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="731" />
+        <location filename="../qml/LinksPage.qml" line="732" />
         <source>The first browser that opens it becomes a Link member of this PC. After that the link is spent.</source>
         <translation>Browser pertama yang membukanya menjadi anggota Link PC ini. Setelah itu tautan tidak berlaku lagi.</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="750" />
+        <location filename="../qml/LinksPage.qml" line="751" />
         <source>Works once</source>
         <translation>Berlaku sekali</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="751" />
+        <location filename="../qml/LinksPage.qml" line="752" />
         <source>Good for one day, until %1</source>
         <translation>Berlaku sehari, sampai %1</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="752" />
+        <location filename="../qml/LinksPage.qml" line="753" />
         <source>They can watch, never control this PC</source>
         <translation>Mereka bisa menonton, tidak pernah mengendalikan PC ini</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="768" />
-        <location filename="../qml/LinksPage.qml" line="837" />
+        <location filename="../qml/LinksPage.qml" line="769" />
+        <location filename="../qml/LinksPage.qml" line="838" />
         <source>Done</source>
         <translation>Selesai</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="772" />
-        <location filename="../qml/LinksPage.qml" line="840" />
+        <location filename="../qml/LinksPage.qml" line="773" />
+        <location filename="../qml/LinksPage.qml" line="841" />
         <source>Copied</source>
         <translation>Disalin</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="772" />
+        <location filename="../qml/LinksPage.qml" line="773" />
         <source>Copy link</source>
         <translation>Salin tautan</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="801" />
+        <location filename="../qml/LinksPage.qml" line="802" />
         <source>An invite key for one browser</source>
         <translation>Kunci undangan untuk satu browser</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="808" />
+        <location filename="../qml/LinksPage.qml" line="809" />
         <source>For someone who opened this PC's address, or a link that was already used: the page asks for a key. Tell them this one.</source>
         <translation>Untuk orang yang membuka alamat PC ini, atau tautan yang sudah dipakai: halaman meminta kunci. Beri tahu kunci ini.</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="828" />
+        <location filename="../qml/LinksPage.qml" line="829" />
         <source>Works once · good until %1</source>
         <translation>Berlaku sekali · sampai %1</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="840" />
+        <location filename="../qml/LinksPage.qml" line="841" />
         <source>Copy key</source>
         <translation>Salin kunci</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="868" />
+        <location filename="../qml/LinksPage.qml" line="869" />
         <source>Make a new address?</source>
         <translation>Buat alamat baru?</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="876" />
+        <location filename="../qml/LinksPage.qml" line="877" />
         <source>The address in use now stops working at once.</source>
         <translation>Alamat yang dipakai sekarang langsung berhenti berfungsi.</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="877" />
+        <location filename="../qml/LinksPage.qml" line="878" />
         <source>Every Link member is removed (%1 now)</source>
         <translation>Semua anggota Link dihapus (%1 saat ini)</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="878" />
+        <location filename="../qml/LinksPage.qml" line="879" />
         <source>and the invites that wait are cancelled: everyone has to be invited again at the new address. Phones paired with TMSP Deck are not touched.</source>
         <translation>dan undangan yang menunggu dibatalkan: semua harus diundang lagi di alamat baru. Ponsel yang dipasangkan dengan TMSP Deck tidak terpengaruh.</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="887" />
+        <location filename="../qml/LinksPage.qml" line="888" />
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="895" />
+        <location filename="../qml/LinksPage.qml" line="896" />
         <source>New address · everyone needs a new invite</source>
         <translation>Alamat baru · semua perlu undangan baru</translation>
     </message>
@@ -2885,7 +2885,7 @@
     <message>
         <location filename="../qml/PhonesPage.qml" line="47" />
         <location filename="../qml/PhonesPage.qml" line="94" />
-        <location filename="../qml/PhonesPage.qml" line="919" />
+        <location filename="../qml/PhonesPage.qml" line="920" />
         <source>A phone</source>
         <translation>Sebuah ponsel</translation>
     </message>
@@ -3250,7 +3250,7 @@
     </message>
     <message>
         <location filename="../qml/PhonesPage.qml" line="674" />
-        <location filename="../qml/PhonesPage.qml" line="1054" />
+        <location filename="../qml/PhonesPage.qml" line="1055" />
         <source>Unpair</source>
         <translation>Lepas pasangan</translation>
     </message>
@@ -3270,163 +3270,163 @@
         <translation>Kode pemasangan</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="764" />
+        <location filename="../qml/PhonesPage.qml" line="765" />
         <source>This PC could not open its port for phones. Close other copies of the app and try again.</source>
         <translation>PC ini tidak bisa membuka port untuk ponsel. Tutup salinan aplikasi lainnya lalu coba lagi.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="775" />
+        <location filename="../qml/PhonesPage.qml" line="776" />
         <source>A new code in %1 · one phone per code</source>
         <translation>Kode baru dalam %1 · satu ponsel per kode</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="785" />
+        <location filename="../qml/PhonesPage.qml" line="786" />
         <source>Install TMSP Deck on the phone.</source>
         <translation>Pasang TMSP Deck di ponsel.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="785" />
+        <location filename="../qml/PhonesPage.qml" line="786" />
         <source>Open it and tap Scan to pair.</source>
         <translation>Buka aplikasinya lalu ketuk Scan to pair.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="786" />
+        <location filename="../qml/PhonesPage.qml" line="787" />
         <source>Point the camera at this code. The phone must be on the same Wi-Fi as this PC.</source>
         <translation>Arahkan kamera ke kode ini. Ponsel harus di Wi-Fi yang sama dengan PC ini.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="813" />
+        <location filename="../qml/PhonesPage.qml" line="814" />
         <source>No camera? Type this code on the phone</source>
         <translation>Tidak ada kamera? Ketik kode ini di ponsel</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="835" />
+        <location filename="../qml/PhonesPage.qml" line="836" />
         <source>Not next to the PC? Send a pairing link</source>
         <translation>Tidak di dekat PC? Kirim tautan pemasangan</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="839" />
-        <location filename="../qml/PhonesPage.qml" line="845" />
+        <location filename="../qml/PhonesPage.qml" line="840" />
+        <location filename="../qml/PhonesPage.qml" line="846" />
         <source>Reach from anywhere</source>
         <translation>Jangkau dari mana saja</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="879" />
+        <location filename="../qml/PhonesPage.qml" line="880" />
         <source>Copied</source>
         <translation>Disalin</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="879" />
+        <location filename="../qml/PhonesPage.qml" line="880" />
         <source>Copy link</source>
         <translation>Salin tautan</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="886" />
+        <location filename="../qml/PhonesPage.qml" line="887" />
         <source>Works once, for 5 minutes. Send it only to someone you'd let watch your videos. You allow the phone here before it joins.</source>
         <translation>Berlaku sekali, selama 5 menit. Kirim hanya ke orang yang boleh menonton videomu. Kamu mengizinkan ponsel di sini sebelum ia bergabung.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="907" />
+        <location filename="../qml/PhonesPage.qml" line="908" />
         <source>A PHONE WANTS TO JOIN</source>
         <translation>SEBUAH PONSEL INGIN BERGABUNG</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="930" />
+        <location filename="../qml/PhonesPage.qml" line="931" />
         <source>Check the phone shows the same words:</source>
         <translation>Pastikan ponsel menampilkan kata yang sama:</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="942" />
+        <location filename="../qml/PhonesPage.qml" line="943" />
         <source>It joins as a Viewer. You can make it a Remote later.</source>
         <translation>Bergabung sebagai Penonton. Nanti bisa dijadikan Remote.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="953" />
+        <location filename="../qml/PhonesPage.qml" line="954" />
         <source>Refuse</source>
         <translation>Tolak</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="955" />
+        <location filename="../qml/PhonesPage.qml" line="956" />
         <source>The phone</source>
         <translation>Ponsel</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="957" />
+        <location filename="../qml/PhonesPage.qml" line="958" />
         <source>Refused · %1 was not paired</source>
         <translation>Ditolak · %1 tidak dipasangkan</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="960" />
+        <location filename="../qml/PhonesPage.qml" line="961" />
         <source>Allow as Viewer</source>
         <translation>Izinkan sebagai Penonton</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="985" />
+        <location filename="../qml/PhonesPage.qml" line="986" />
         <source>Waiting for a phone…</source>
         <translation>Menunggu ponsel…</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="990" />
+        <location filename="../qml/PhonesPage.qml" line="991" />
         <source>It joins as a Viewer. You can make it a Remote later, here.</source>
         <translation>Ponsel itu bergabung sebagai Penonton. Nanti bisa dijadikan Remote, di sini.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1019" />
+        <location filename="../qml/PhonesPage.qml" line="1020" />
         <source>Make %1 a Remote?</source>
         <translation>Jadikan %1 Remote?</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1020" />
+        <location filename="../qml/PhonesPage.qml" line="1021" />
         <source>Unpair %1?</source>
         <translation>Lepas pasangan %1?</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1026" />
+        <location filename="../qml/PhonesPage.qml" line="1027" />
         <source>A Remote can control this PC:</source>
         <translation>Remote bisa mengendalikan PC ini:</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1027" />
+        <location filename="../qml/PhonesPage.qml" line="1028" />
         <source>It stops at once and can't reach this PC again until it is paired anew. Its watch positions are deleted from this PC.</source>
         <translation>Ponsel itu langsung berhenti dan tidak bisa menjangkau PC ini lagi sampai dipasangkan ulang. Posisi tontonannya dihapus dari PC ini.</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1031" />
+        <location filename="../qml/PhonesPage.qml" line="1032" />
         <source>Stop and start any video, or everything</source>
         <translation>Menghentikan dan memulai video mana pun, atau semuanya</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1032" />
+        <location filename="../qml/PhonesPage.qml" line="1033" />
         <source>Change the speed limits of this PC</source>
         <translation>Mengubah batas kecepatan PC ini</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1033" />
+        <location filename="../qml/PhonesPage.qml" line="1034" />
         <source>See the peers, speeds and storage of this PC</source>
         <translation>Melihat peer, kecepatan, dan penyimpanan PC ini</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1034" />
+        <location filename="../qml/PhonesPage.qml" line="1035" />
         <source>Change roles or pair phones: that stays on this PC</source>
         <translation>Mengubah peran atau memasangkan ponsel: itu tetap di PC ini</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1048" />
+        <location filename="../qml/PhonesPage.qml" line="1049" />
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1054" />
+        <location filename="../qml/PhonesPage.qml" line="1055" />
         <source>Make Remote</source>
         <translation>Jadikan Remote</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1060" />
+        <location filename="../qml/PhonesPage.qml" line="1061" />
         <source>%1 is a Remote now</source>
         <translation>%1 sekarang Remote</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1063" />
+        <location filename="../qml/PhonesPage.qml" line="1064" />
         <source>%1 is unpaired</source>
         <translation>%1 dilepas</translation>
     </message>

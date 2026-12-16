@@ -1431,7 +1431,7 @@
     </message>
     <message>
         <location filename="../qml/LinksPage.qml" line="295" />
-        <location filename="../qml/LinksPage.qml" line="891" />
+        <location filename="../qml/LinksPage.qml" line="892" />
         <source>New address</source>
         <translation>新網址</translation>
     </message>
@@ -1591,99 +1591,99 @@
         <translation>給連結已被其他瀏覽器開啟過的人。頁面會向對方索取金鑰。</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="714" />
+        <location filename="../qml/LinksPage.qml" line="715" />
         <source>Or let them scan this</source>
         <translation>或讓對方掃描這個</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="724" />
+        <location filename="../qml/LinksPage.qml" line="725" />
         <source>Send this link to one person</source>
         <translation>把這個連結傳給一個人</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="731" />
+        <location filename="../qml/LinksPage.qml" line="732" />
         <source>The first browser that opens it becomes a Link member of this PC. After that the link is spent.</source>
         <translation>第一個開啟它的瀏覽器成為本機的 Link 成員。之後連結即失效。</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="750" />
+        <location filename="../qml/LinksPage.qml" line="751" />
         <source>Works once</source>
         <translation>只能用一次</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="751" />
+        <location filename="../qml/LinksPage.qml" line="752" />
         <source>Good for one day, until %1</source>
         <translation>效期一天，至 %1</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="752" />
+        <location filename="../qml/LinksPage.qml" line="753" />
         <source>They can watch, never control this PC</source>
         <translation>只能觀看，無法控制本機</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="768" />
-        <location filename="../qml/LinksPage.qml" line="837" />
+        <location filename="../qml/LinksPage.qml" line="769" />
+        <location filename="../qml/LinksPage.qml" line="838" />
         <source>Done</source>
         <translation>完成</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="772" />
-        <location filename="../qml/LinksPage.qml" line="840" />
+        <location filename="../qml/LinksPage.qml" line="773" />
+        <location filename="../qml/LinksPage.qml" line="841" />
         <source>Copied</source>
         <translation>已複製</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="772" />
+        <location filename="../qml/LinksPage.qml" line="773" />
         <source>Copy link</source>
         <translation>複製連結</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="801" />
+        <location filename="../qml/LinksPage.qml" line="802" />
         <source>An invite key for one browser</source>
         <translation>供一個瀏覽器使用的邀請金鑰</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="808" />
+        <location filename="../qml/LinksPage.qml" line="809" />
         <source>For someone who opened this PC's address, or a link that was already used: the page asks for a key. Tell them this one.</source>
         <translation>給開啟了本機網址或已用過連結的人：頁面會要求輸入金鑰，把這個告訴對方。</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="828" />
+        <location filename="../qml/LinksPage.qml" line="829" />
         <source>Works once · good until %1</source>
         <translation>只能用一次 · 有效至 %1</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="840" />
+        <location filename="../qml/LinksPage.qml" line="841" />
         <source>Copy key</source>
         <translation>複製金鑰</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="868" />
+        <location filename="../qml/LinksPage.qml" line="869" />
         <source>Make a new address?</source>
         <translation>產生新網址？</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="876" />
+        <location filename="../qml/LinksPage.qml" line="877" />
         <source>The address in use now stops working at once.</source>
         <translation>目前使用的網址會立即失效。</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="877" />
+        <location filename="../qml/LinksPage.qml" line="878" />
         <source>Every Link member is removed (%1 now)</source>
         <translation>所有 Link 成員都會被移除（目前 %1 位）</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="878" />
+        <location filename="../qml/LinksPage.qml" line="879" />
         <source>and the invites that wait are cancelled: everyone has to be invited again at the new address. Phones paired with TMSP Deck are not touched.</source>
         <translation>待用的邀請也會被取消：所有人都要在新網址重新受邀。用 TMSP Deck 配對的手機不受影響。</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="887" />
+        <location filename="../qml/LinksPage.qml" line="888" />
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../qml/LinksPage.qml" line="895" />
+        <location filename="../qml/LinksPage.qml" line="896" />
         <source>New address · everyone needs a new invite</source>
         <translation>新網址 · 所有人都需要新的邀請</translation>
     </message>
@@ -2885,7 +2885,7 @@
     <message>
         <location filename="../qml/PhonesPage.qml" line="47" />
         <location filename="../qml/PhonesPage.qml" line="94" />
-        <location filename="../qml/PhonesPage.qml" line="919" />
+        <location filename="../qml/PhonesPage.qml" line="920" />
         <source>A phone</source>
         <translation>一台手機</translation>
     </message>
@@ -3250,7 +3250,7 @@
     </message>
     <message>
         <location filename="../qml/PhonesPage.qml" line="674" />
-        <location filename="../qml/PhonesPage.qml" line="1054" />
+        <location filename="../qml/PhonesPage.qml" line="1055" />
         <source>Unpair</source>
         <translation>取消配對</translation>
     </message>
@@ -3270,163 +3270,163 @@
         <translation>配對碼</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="764" />
+        <location filename="../qml/PhonesPage.qml" line="765" />
         <source>This PC could not open its port for phones. Close other copies of the app and try again.</source>
         <translation>這台電腦無法開啟手機用的連接埠。請關閉其他已開啟的本應用程式後再試一次。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="775" />
+        <location filename="../qml/PhonesPage.qml" line="776" />
         <source>A new code in %1 · one phone per code</source>
         <translation>%1 後換新碼 · 一個碼只配一台手機</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="785" />
+        <location filename="../qml/PhonesPage.qml" line="786" />
         <source>Install TMSP Deck on the phone.</source>
         <translation>在手機上安裝 TMSP Deck。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="785" />
+        <location filename="../qml/PhonesPage.qml" line="786" />
         <source>Open it and tap Scan to pair.</source>
         <translation>開啟應用程式，點「Scan to pair」。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="786" />
+        <location filename="../qml/PhonesPage.qml" line="787" />
         <source>Point the camera at this code. The phone must be on the same Wi-Fi as this PC.</source>
         <translation>用相機對準這個碼。手機必須和這台電腦連同一個 Wi-Fi。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="813" />
+        <location filename="../qml/PhonesPage.qml" line="814" />
         <source>No camera? Type this code on the phone</source>
         <translation>沒有相機？在手機上輸入這個碼</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="835" />
+        <location filename="../qml/PhonesPage.qml" line="836" />
         <source>Not next to the PC? Send a pairing link</source>
         <translation>不在電腦旁？傳送配對連結</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="839" />
-        <location filename="../qml/PhonesPage.qml" line="845" />
+        <location filename="../qml/PhonesPage.qml" line="840" />
+        <location filename="../qml/PhonesPage.qml" line="846" />
         <source>Reach from anywhere</source>
         <translation>隨處連線</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="879" />
+        <location filename="../qml/PhonesPage.qml" line="880" />
         <source>Copied</source>
         <translation>已複製</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="879" />
+        <location filename="../qml/PhonesPage.qml" line="880" />
         <source>Copy link</source>
         <translation>複製連結</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="886" />
+        <location filename="../qml/PhonesPage.qml" line="887" />
         <source>Works once, for 5 minutes. Send it only to someone you'd let watch your videos. You allow the phone here before it joins.</source>
         <translation>只能使用一次，有效 5 分鐘。只傳給你願意讓他看影片的人。手機加入前要在這裡允許。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="907" />
+        <location filename="../qml/PhonesPage.qml" line="908" />
         <source>A PHONE WANTS TO JOIN</source>
         <translation>有手機要求加入</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="930" />
+        <location filename="../qml/PhonesPage.qml" line="931" />
         <source>Check the phone shows the same words:</source>
         <translation>確認手機顯示相同的字詞：</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="942" />
+        <location filename="../qml/PhonesPage.qml" line="943" />
         <source>It joins as a Viewer. You can make it a Remote later.</source>
         <translation>以觀眾身分加入。之後可以改為遙控。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="953" />
+        <location filename="../qml/PhonesPage.qml" line="954" />
         <source>Refuse</source>
         <translation>拒絕</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="955" />
+        <location filename="../qml/PhonesPage.qml" line="956" />
         <source>The phone</source>
         <translation>手機</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="957" />
+        <location filename="../qml/PhonesPage.qml" line="958" />
         <source>Refused · %1 was not paired</source>
         <translation>已拒絕 · %1 未配對</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="960" />
+        <location filename="../qml/PhonesPage.qml" line="961" />
         <source>Allow as Viewer</source>
         <translation>允許為觀眾</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="985" />
+        <location filename="../qml/PhonesPage.qml" line="986" />
         <source>Waiting for a phone…</source>
         <translation>正在等待手機…</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="990" />
+        <location filename="../qml/PhonesPage.qml" line="991" />
         <source>It joins as a Viewer. You can make it a Remote later, here.</source>
         <translation>它以觀眾身份加入。之後可以在這裡改為遙控。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1019" />
+        <location filename="../qml/PhonesPage.qml" line="1020" />
         <source>Make %1 a Remote?</source>
         <translation>把 %1 設為遙控？</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1020" />
+        <location filename="../qml/PhonesPage.qml" line="1021" />
         <source>Unpair %1?</source>
         <translation>取消與 %1 的配對？</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1026" />
+        <location filename="../qml/PhonesPage.qml" line="1027" />
         <source>A Remote can control this PC:</source>
         <translation>遙控可以控制這台電腦：</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1027" />
+        <location filename="../qml/PhonesPage.qml" line="1028" />
         <source>It stops at once and can't reach this PC again until it is paired anew. Its watch positions are deleted from this PC.</source>
         <translation>它會立即停止，在重新配對前無法再連線這台電腦。它的觀看進度會從這台電腦刪除。</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1031" />
+        <location filename="../qml/PhonesPage.qml" line="1032" />
         <source>Stop and start any video, or everything</source>
         <translation>停止和開始任意影片，或全部</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1032" />
+        <location filename="../qml/PhonesPage.qml" line="1033" />
         <source>Change the speed limits of this PC</source>
         <translation>更改這台電腦的限速</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1033" />
+        <location filename="../qml/PhonesPage.qml" line="1034" />
         <source>See the peers, speeds and storage of this PC</source>
         <translation>查看這台電腦的節點、速度和儲存</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1034" />
+        <location filename="../qml/PhonesPage.qml" line="1035" />
         <source>Change roles or pair phones: that stays on this PC</source>
         <translation>更改角色或配對手機：只能在這台電腦上做</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1048" />
+        <location filename="../qml/PhonesPage.qml" line="1049" />
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1054" />
+        <location filename="../qml/PhonesPage.qml" line="1055" />
         <source>Make Remote</source>
         <translation>設為遙控</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1060" />
+        <location filename="../qml/PhonesPage.qml" line="1061" />
         <source>%1 is a Remote now</source>
         <translation>%1 現在是遙控</translation>
     </message>
     <message>
-        <location filename="../qml/PhonesPage.qml" line="1063" />
+        <location filename="../qml/PhonesPage.qml" line="1064" />
         <source>%1 is unpaired</source>
         <translation>已取消與 %1 的配對</translation>
     </message>

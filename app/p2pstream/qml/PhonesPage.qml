@@ -754,6 +754,7 @@ Rectangle {
                             fillMode: Image.PreserveAspectFit
                             Accessible.role: Accessible.Graphic
                             Accessible.name: qsTr("Pairing code")
+                            QrLogo { }
                         }
                         Text {
                             visible: !deck.pairQr

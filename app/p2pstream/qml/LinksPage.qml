@@ -707,6 +707,7 @@ Rectangle {
                         fillMode: Image.PreserveAspectFit
                         Accessible.role: Accessible.Graphic
                         Accessible.name: qsTr("Invite link")
+                        QrLogo { }
                     }
                 }
                 Text {

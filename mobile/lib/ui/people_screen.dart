@@ -6,7 +6,7 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import 'package:flutter/services.dart' show Clipboard, ClipboardData, rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:qr/qr.dart';
 import 'package:share_plus/share_plus.dart';
@@ -15,7 +15,11 @@ import '../deck/deck.dart';
 import 'cards.dart';
 import 'kit.dart';
 
-/// A QR code, dark on white (a scanner needs the contrast in both themes).
+/// The logo's white plate in the middle of a QR, and the logo on it: parts of the code's side. As the PC's QrLogo.qml
+/// (change both): the code stays at level M, whose bigger squares read better than a higher level's repair.
+const _plate = .19, _mark = _plate * .86;
+
+/// A QR code, dark on white (a scanner needs the contrast in both themes), the app's logo in its middle.
 class QrBox extends StatelessWidget {
   const QrBox(this.text, {super.key, this.size = 220});
   final String text;
@@ -27,7 +31,19 @@ class QrBox extends StatelessWidget {
         height: size,
         padding: EdgeInsets.all(size * .06),
         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
-        child: CustomPaint(painter: _QrPaint(text)),
+        child: LayoutBuilder(builder: (_, box) {
+          final s = box.biggest.shortestSide;
+          return Stack(alignment: Alignment.center, children: [
+            Positioned.fill(child: CustomPaint(painter: _QrPaint(text))),
+            Container(
+              width: s * _plate,
+              height: s * _plate,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(s * _plate * .24)),
+              child: Logo(size: s * _mark, radius: s * _mark * .24),
+            ),
+          ]);
+        }),
       );
 }
 
@@ -56,6 +72,20 @@ class _QrPaint extends CustomPainter {
   bool shouldRepaint(_QrPaint old) => old.text != text;
 }
 
+Future<void> _drawLogo(Canvas c, double s) async {
+  final codec = await ui.instantiateImageCodec((await rootBundle.load('assets/logo.png')).buffer.asUint8List());
+  final logo = (await codec.getNextFrame()).image;
+  final mid = Offset(s / 2, s / 2);
+  RRect square(double side) => RRect.fromRectAndRadius(Rect.fromCenter(center: mid, width: side, height: side), Radius.circular(side * .24));
+  c.drawRRect(square(s * _plate), Paint()..color = Colors.white);
+  final mark = square(s * _mark);
+  c.save();
+  c.clipRRect(mark);
+  c.drawImageRect(logo, Rect.fromLTWH(0, 0, logo.width.toDouble(), logo.height.toDouble()), mark.outerRect, Paint()..filterQuality = FilterQuality.high);
+  c.restore();
+  codec.dispose();
+}
+
 /// The QR as a PNG (white, with a quiet edge), to share.
 Future<Uint8List> qrPng(String text, {int side = 720}) async {
   final rec = ui.PictureRecorder();
@@ -63,7 +93,9 @@ Future<Uint8List> qrPng(String text, {int side = 720}) async {
   c.drawRect(Rect.fromLTWH(0, 0, side.toDouble(), side.toDouble()), Paint()..color = Colors.white);
   final pad = side * .07;
   c.translate(pad, pad);
-  _drawQr(c, Size.square(side - 2 * pad), text);
+  final s = side - 2 * pad;
+  _drawQr(c, Size.square(s), text);
+  await _drawLogo(c, s);
   final img = await rec.endRecording().toImage(side, side);
   final data = await img.toByteData(format: ui.ImageByteFormat.png);
   return data!.buffer.asUint8List();

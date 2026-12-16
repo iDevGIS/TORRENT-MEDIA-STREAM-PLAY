@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.36.2] - 2026-12-16
+
+### Changed
+- **The QR codes carry the app's logo in the middle**: pairing a phone and inviting a browser, on the PC and in
+  TMSP Deck (also in the picture **Share the QR** sends). The codes work as before.
+
 ## [1.36.1] - 2026-12-16
 
 ### Fixed
