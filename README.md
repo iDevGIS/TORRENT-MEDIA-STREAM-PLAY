@@ -1,5 +1,7 @@
 # P2P Stream Play
 
+### Your own enterprise-grade media streaming server
+
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
 The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.36.2 for Windows · **macOS coming soon**).
