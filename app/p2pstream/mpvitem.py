@@ -142,6 +142,8 @@ GRAB_OPTS = {"screenshot-sw": True, "sws-allow-zimg": False, "sws-fast": True}
 # HDR mode's first frame took ~0.79 s, ~0.38 s with the cache.
 SHADER_CACHE = ""
 
+BLIND_MS = 1500     # how long a file waits for the window to draw (the context takes ~0.1-0.3 s in a shown one)
+
 _closing: list[threading.Thread] = []      # players being terminated in the background (MpvVideo.release)
 
 
@@ -268,6 +270,13 @@ class MpvVideo(QQuickFramebufferObject):
         self._vf = ""
         self._vf_error = ""
         self._placed = (QRect(), QRect())
+        # Qt draws nothing in a minimised window or one closed to the tray, so there is no render context there: a
+        # file asked for then (AI control, the tray, a playlist) starts without its picture after this long
+        self._no_picture = False                # the file was opened with vid=no; the picture joins in _on_ctx_ready
+        self._blind_timer = QTimer(self)
+        self._blind_timer.setSingleShot(True)
+        self._blind_timer.setInterval(BLIND_MS)
+        self._blind_timer.timeout.connect(self._load_blind)
         # picture size (video.fit_options); "crop" zooms onto the picture inside burned-in black bars
         self._fit = "fit"
         self._crop = video.CropTracker()
@@ -326,7 +335,7 @@ class MpvVideo(QQuickFramebufferObject):
         except Exception:
             self._lead = 0.23
         self._frameReady.connect(self.update)
-        self._ctxReady.connect(self._load_source)
+        self._ctxReady.connect(self._on_ctx_ready)
         self._propChanged.connect(self._apply_prop)
         # mpv answers observe_property at once, on its own thread. A signal emitted there while this thread was
         # still building the item crashed now and then (an access violation in __init__), so those first values
@@ -892,7 +901,8 @@ class MpvVideo(QQuickFramebufferObject):
         try:
             self._player["audio-device"] = nxt
             if self._source:
-                self._player.command_async("loadfile", self._source, "replace", "-1", f"start={self._position:.3f}")
+                self._player.command_async("loadfile", self._source, "replace", "-1",
+                                           f"start={self._position:.3f}" + (",vid=no" if self._no_picture else ""))
         except Exception as e:
             log.warning("audio fallback to %s failed: %s", nxt, e)
             return
@@ -1084,6 +1094,7 @@ class MpvVideo(QQuickFramebufferObject):
             return
         self._dead = True
         self._fade_timer.stop()
+        self._blind_timer.stop()
         threading.Thread(target=self._tail.stop, daemon=True, name="crossfade-stop").start()
         self._meter.stop()
         self._crop_timer.stop()
@@ -1142,6 +1153,24 @@ class MpvVideo(QQuickFramebufferObject):
         # can hang, and the process is exiting anyway.
 
     @Slot()
+    def _on_ctx_ready(self):
+        self._blind_timer.stop()
+        if self._no_picture and self._source and self._player is not None and not self._dead:
+            self._no_picture = False            # it plays already: only the picture was missing
+            self._player.command_async("set", "vid", "auto")
+            return
+        self._load_source()
+
+    @Slot()
+    def _load_blind(self):
+        if self._player is None or self._dead or self._render_ctx is not None or not self._source:
+            return
+        log.info("the window isn't drawn: playing without the picture until it is")
+        self._no_picture = True
+        self._player.command_async("loadfile", self._source, "replace", "-1", "vid=no")
+        self._player.command_async("set", "pause", "no")
+
+    @Slot()
     def _load_source(self):
         if self._player is None or self._render_ctx is None:
             return
@@ -1161,11 +1190,17 @@ class MpvVideo(QQuickFramebufferObject):
         self._source = url
         if self._player is not None:
             if not url:
+                self._blind_timer.stop()
+                self._no_picture = False
                 self._player.command("stop")
             elif self._render_ctx is not None:
                 self._load_source()
             else:
                 self.update()      # first render creates the context, then loads
+                if self._no_picture:
+                    self._load_blind()          # the next song, the window still not drawn
+                else:
+                    self._blind_timer.start()
         self.sourceChanged.emit()
 
     source = Property(str, _get_source, _set_source, notify=sourceChanged)

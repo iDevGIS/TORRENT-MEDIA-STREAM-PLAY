@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.37.1] - 2026-12-26
+
+### Fixed
+- **A song or video started while the app's window was minimised or in the tray did not play until the window was
+  opened** (for example a playlist started by an AI assistant). It now starts at once with its sound, and the picture
+  joins, without starting over, when the window is shown.
+- **AI control:** `now_playing` said `ready` while the file was still opening. It now says so only once it is open.
+
 ## [1.37.0] - 2026-12-17
 
 ### Added

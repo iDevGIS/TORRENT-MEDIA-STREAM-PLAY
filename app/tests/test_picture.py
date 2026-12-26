@@ -72,3 +72,56 @@ def test_upscale_and_smooth_motion(tmp_path):
         import shiboken6
         shiboken6.delete(view)
         app.processEvents()
+
+
+def test_a_file_plays_in_a_window_that_is_not_drawn(tmp_path):
+    """Minimised or in the tray, Qt draws nothing: no render context, and a song asked for by an assistant waited
+    until the window was opened. It starts without the picture, which joins when the window shows."""
+    from PySide6.QtCore import QUrl
+    from PySide6.QtGui import QGuiApplication
+    from PySide6.QtQuick import QQuickView, QQuickWindow, QSGRendererInterface
+
+    QQuickWindow.setGraphicsApi(QSGRendererInterface.GraphicsApi.OpenGL)
+    app = QGuiApplication.instance() or QGuiApplication([])
+    from p2pstream import mpvitem  # noqa: F401  (registers MpvVideo)
+
+    clips = []
+    for name in ("a", "b"):
+        clips.append(tmp_path / f"{name}.mp4")
+        subprocess.run([FFMPEG, "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=320x180:rate=30:duration=30",
+                        "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest", "-c:v", "libx264",
+                        "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", str(clips[-1])], check=True)
+    qml = tmp_path / "t.qml"
+    qml.write_text("import QtQuick\nimport P2PStream.Video\nMpvVideo { width: 320; height: 180 }\n")
+
+    view = QQuickView()
+    view.setSource(QUrl.fromLocalFile(str(qml)))
+    view.resize(320, 180)
+    view.showMinimized()
+    item = view.rootObject()
+    p = item._player
+
+    def until(ok, seconds=15):
+        end = time.time() + seconds
+        while time.time() < end and not ok():
+            app.processEvents()
+            time.sleep(0.02)
+        return ok()
+
+    try:
+        for clip in clips:                                      # and the next one, the window still minimised
+            item.setProperty("source", str(clip))
+            assert until(lambda: p.filename == clip.name and (p.time_pos or 0) > 3)
+            assert item._render_ctx is None and not p.vid
+        at = p.time_pos                                         # (mpv's own: the item's lags at a new file)
+        view.showNormal()
+        assert until(lambda: p.vid == 1 and p.video_params), "the picture joins"
+        assert p.time_pos > at - 1, "it went on, it did not start again"
+        item.setProperty("source", str(clips[0]))               # from here on as ever
+        assert until(lambda: p.filename == "a.mp4" and p.vid == 1 and p.video_params)
+    finally:
+        item.shutdown()
+        view.close()
+        import shiboken6
+        shiboken6.delete(view)
+        app.processEvents()

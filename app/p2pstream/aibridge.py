@@ -229,7 +229,8 @@ class AiBridge(QObject):
                  "`playlist_add` take), title, artist, length in seconds, whether it is watched and how much of it is "
                  "downloaded.", self.t_video, args={**vid, **page}, need=("id",), reads=True),
             Tool("now_playing", LOOK, "What the player plays now: title, position and duration in seconds, paused, "
-                 "volume, and the playlist it is in. `playing` false = the player is closed.", self.t_now, reads=True),
+                 "volume, and the playlist it is in. `playing` false = the player is closed; "
+                 "`ready` false = it is still opening.", self.t_now, reads=True),
             Tool("playlists", LOOK, "This PC's playlists: id, name, how many items.", self.t_lists, reads=True),
             Tool("playlist", LOOK, "A playlist's items in order: `at` (its place), the video's id, `file`, title, "
                  "artist or show, length.", self.t_list, args={**lst, **page}, need=("id",), reads=True),
@@ -349,6 +350,8 @@ class AiBridge(QObject):
                 out["file"] = self.lib.current_video(b.lessonId)
             if self._now:
                 out.update({k: x for k, x in self._now.items() if x != ""})
+            # the stream being up is not the sound: the file is open once the player knows its length
+            out["ready"] = out["ready"] and self._now.get("duration", 0) > 0
             q = b.queue
             if q:
                 out["playlist"] = {"id": q["id"], "name": q["name"], "at": q["at"], "count": q["count"],
