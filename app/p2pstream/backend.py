@@ -14,6 +14,7 @@ from PySide6.QtGui import QDesktopServices, QGuiApplication
 
 from . import __version__, audio, crossfade, geo, playlists, snapshots, subtitles, video
 from .engine import Library, SourceError
+from .engine.local import MEDIA_EXT
 from .names import pretty_title
 from .mpvitem import upscalers_available
 
@@ -42,6 +43,7 @@ class Backend(QObject):
     langChanged = Signal()
     settingsChanged = Signal()
     toast = Signal(str, str)                 # kind (info|error), text key or message
+    folderRead = Signal(str, int)            # a media folder was read for the first time: its name, how many videos
     lessonFinished = Signal(str)             # name (tray notification)
     showWindowRequested = Signal()
     quitRequested = Signal()
@@ -60,6 +62,7 @@ class Backend(QObject):
         self.settings = settings
         self._set_language = set_language
         self._lessons: list[dict] = []
+        self._lessons_json: tuple = (None, "[]")
         self._totals: dict = {"down": 0, "up": 0, "peers": 0, "paused": False}
         self._page = "library"
         self._lesson_id = ""
@@ -103,10 +106,14 @@ class Backend(QObject):
                 self.toast.emit("error", detail)
             elif kind == "moved" and not self.lib.moving:
                 self.toast.emit("info", "moved")
+            elif kind == "folder":
+                self.folderRead.emit(os.path.basename(lid.rstrip("\\/")) or lid, int(detail))
             elif kind in ("exported", "export_failed"):
                 self._export_done(kind)
-        self._lessons = self.lib.snapshot()
-        self.lessonsChanged.emit()
+        lessons = self.lib.snapshot()
+        if lessons != self._lessons:            # nothing moved: the whole library's bindings stay as they are
+            self._lessons = lessons
+            self.lessonsChanged.emit()
         self._totals = self.lib.totals()
         self.totalsChanged.emit()
         if self._page == "player":
@@ -149,9 +156,16 @@ class Backend(QObject):
     def version(self):
         return __version__
 
-    @Property("QVariantList", notify=lessonsChanged)
-    def lessons(self):
+    @property
+    def lessons(self) -> list[dict]:
         return self._lessons
+
+    @Property(str, notify=lessonsChanged)
+    def lessonsJson(self):
+        """The library for QML, which reads it through Lessons.qml only (see there for why it is text)."""
+        if self._lessons_json[0] is not self._lessons:
+            self._lessons_json = (self._lessons, json.dumps(self._lessons))
+        return self._lessons_json[1]
 
     @Property("QVariantMap", notify=totalsChanged)
     def totals(self):
@@ -853,18 +867,63 @@ class Backend(QObject):
     # -- opening lessons -----------------------------------------------------------
     @Slot(str, result=str)
     def openSource(self, text: str) -> str:
-        """Add a magnet / .torrent and start watching. Returns an error code or ''."""
+        """Add a magnet / .torrent, or a video, song or folder on this PC, and start watching (a folder is only
+        added). Returns an error code or ''."""
         src = text.strip()
         if src.startswith("file:"):
             src = QUrl(src).toLocalFile()
+        path = src.strip('"')
         try:
-            lesson, _new = self.lib.add(src)
+            if os.path.isabs(path) and os.path.isdir(path):
+                return self.lib.add_folder(path)
+            if os.path.isabs(path) and path.lower().endswith(MEDIA_EXT):
+                lesson, _new = self.lib.add_file(path)
+            else:
+                lesson, _new = self.lib.add(src)
         except SourceError as e:
             return e.code
         except Exception:  # noqa: BLE001
             return "bad_torrent"
         self.play(lesson.id)
         return ""
+
+    @Slot("QVariantList", result=str)
+    def addFiles(self, urls) -> str:
+        """Videos, songs and folders on this PC into the library (no torrent), without opening the player. Returns
+        the last error code or ''."""
+        err = ""
+        for u in urls:
+            u = u.toString() if isinstance(u, QUrl) else str(u)
+            path = QUrl(u).toLocalFile() if u.startswith("file:") else u
+            try:
+                if os.path.isdir(path):
+                    err = self.lib.add_folder(path) or err
+                else:
+                    self.lib.add_file(path)
+            except SourceError as e:
+                err = e.code
+        self._tick()
+        return err
+
+    @Property(str, constant=True)
+    def mediaPatterns(self):
+        """For the file dialog: "*.mp4 *.mkv ..."."""
+        return " ".join("*" + e for e in MEDIA_EXT)
+
+    @Slot(result="QVariantList")
+    def mediaFolders(self):
+        """The media folders the library follows: path, name, count, state ("", looking, away)."""
+        return self.lib.media_folders()
+
+    @Slot(str)
+    def removeMediaFolder(self, path: str):
+        self.lib.remove_folder(path)
+        self._tick()
+
+    @Slot()
+    def lookAgain(self):
+        """Look through the media folders now (a button; it happens every two minutes by itself)."""
+        self.lib.rescan()
 
     @Slot(result=str)
     def clipboardText(self) -> str:

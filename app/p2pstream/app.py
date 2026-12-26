@@ -341,7 +341,7 @@ def main(argv: list[str] | None = None) -> int:
             return next((k for k, v in library.lessons.items() if part in v.name.lower()),
                         next(iter(library.lessons)))
 
-        def dev_open():   # P2PSTREAM_DEV_OPEN=details|tree|limits|storage|about|ai[:on]|updates|whatsnew:<v>|play|phones[:pair|:link|:edit]|links[:link|:key|:new]|live[:on]|peers[:limit|:video]: open a dialog/menu for the screenshot
+        def dev_open():   # P2PSTREAM_DEV_OPEN=details|tree|add|limits|storage|about|ai[:on]|updates|whatsnew:<v>|play|phones[:pair|:link|:edit]|links[:link|:key|:new]|live[:on]|peers[:limit|:video]: open a dialog/menu for the screenshot
             what = os.environ.get("P2PSTREAM_DEV_OPEN", "")
             if what == "details" and library.lessons:
                 obj = window.findChild(QObject, "details")
@@ -349,6 +349,8 @@ def main(argv: list[str] | None = None) -> int:
             elif what == "tree":     # the library's Tree view with every series and album open
                 page = window.findChild(QObject, "libraryPage")
                 page.setProperty("openIds", {k: True for k in library.lessons})
+            elif what == "add":      # the + by My library: its panel open
+                window.findChild(QObject, "addVideoPanel").setProperty("open", True)
             elif what == "traypanel" and tray is not None:
                 tray.show_panel()
             elif what == "traymenu" and tray is not None:

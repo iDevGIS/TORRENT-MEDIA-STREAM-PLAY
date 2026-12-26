@@ -30,7 +30,7 @@ Rectangle {
     readonly property real downTotal: groups.reduce((n, g) => n + g.rows.reduce((m, r) => m + r.down, 0), 0)
     readonly property real upTotal: groups.reduce((n, g) => n + g.rows.reduce((m, r) => m + r.up, 0), 0)
     // the one video the page shows (its status), and the limit the button names: its own, else all videos'
-    readonly property var lesson: lessonId ? (backend.lessons.find((l) => l.id === lessonId) || null) : null
+    readonly property var lesson: lessonId ? (Lessons.all.find((l) => l.id === lessonId) || null) : null
     readonly property int limitNow: (lesson && lesson.peer_limit) || backend.totals.peerLimit || 0
     readonly property string filterTitle: lessonId && groups.length ? groups[0].title : ""
     readonly property int trackerCount: trackerGroups.reduce((n, g) => n + g.rows.length, 0)

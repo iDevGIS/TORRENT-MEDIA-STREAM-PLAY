@@ -34,6 +34,7 @@ Item {
     Connections { target: backend; function onPlaylistsChanged() { page.playlistCount = backend.playlists().length } }
     signal openLive()                    // Go live: TMSP Deck's live room console (Main)
     property bool phonesActive: false
+    signal addMedia(bool folder)         // the user's own files or a folder, no torrent (Main's dialogs)
     signal openTorrentFile()             // the "Open .torrent" link under the magnet field (Main's file dialog)
     property var errorText: (code) => code   // Main gives the library page's wording for openSource's codes
 
@@ -55,9 +56,7 @@ Item {
         return true
     }
     function count(f) {
-        let n = 0
-        for (const l of backend.lessons) if (inFilter(l, f)) n++
-        return n
+        return Lessons.all.filter((l) => inFilter(l, f)).length
     }
 
     Rectangle {
@@ -384,7 +383,7 @@ Item {
                 height: Math.max(implicitHeight, sideFlick.height - 12)
                 spacing: 4
 
-                // "My library" with its + : add a video (a magnet link or a .torrent file) in a panel that slides open below
+                // "My library" with its + : add a video (a magnet link, a .torrent file, or files and folders on this PC) in a panel that slides open below
                 Item {
                     Layout.fillWidth: true
                     Layout.bottomMargin: 4
@@ -425,6 +424,7 @@ Item {
                     Layout.fillWidth: true
                     errorText: page.errorText
                     onOpenTorrentFile: page.openTorrentFile()
+                    onAddMedia: (folder) => page.addMedia(folder)
                 }
                 Fold {
                     open: page.isOpen("library")

@@ -172,6 +172,7 @@ ApplicationWindow {
         onOpenPlaylists: win.playlistsOpen = true
         onOpenLive: win.liveOpen = true
         onOpenTorrentFile: fileDialog.open()
+        onAddMedia: (folder) => win.addMedia(folder)
         errorText: (code) => library.errorText(code)
     }
 
@@ -311,6 +312,25 @@ ApplicationWindow {
         }
     }
 
+    // the user's own files and folders, no torrent (AddVideoPanel)
+    function addMedia(folder) { if (folder) mediaFolderDialog.open(); else mediaDialog.open() }
+    function addUrls(urls) {
+        const err = backend.addFiles(urls)
+        if (err) toast.show("error", library.errorText(err))
+    }
+    FileDialog {
+        id: mediaDialog
+        title: qsTr("Add videos or music from this PC")
+        fileMode: FileDialog.OpenFiles
+        nameFilters: [qsTr("Videos and music") + " (" + backend.mediaPatterns + ")"]
+        onAccepted: win.addUrls(selectedFiles.map((u) => u.toString()))
+    }
+    FolderDialog {
+        id: mediaFolderDialog
+        title: qsTr("Add a folder of videos or music")
+        onAccepted: win.addUrls([selectedFolder.toString()])
+    }
+
     FileDialog {
         id: fileDialog
         title: qsTr("Open a .torrent file")
@@ -321,7 +341,7 @@ ApplicationWindow {
         }
     }
 
-    // Drop a .torrent (or a magnet link as text) anywhere in the window.
+    // Drop a .torrent (or a magnet link as text), videos, music or folders anywhere in the window.
     DropArea {
         id: drop
         anchors.fill: parent
@@ -329,6 +349,11 @@ ApplicationWindow {
         keys: ["text/uri-list", "text/plain"]
         onDropped: (ev) => {
             let src = ""
+            if (ev.hasUrls && ev.urls.length > 1 && !ev.urls.some((u) => /\.torrent$/i.test(u.toString()))) {
+                win.addUrls(ev.urls.map((u) => u.toString()))
+                ev.acceptProposedAction()
+                return
+            }
             if (ev.hasUrls && ev.urls.length) src = ev.urls[0].toString()
             else if (ev.hasText) src = ev.text
             const err = backend.openSource(src)
@@ -364,7 +389,7 @@ ApplicationWindow {
                 }
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: qsTr(".torrent files · Plays as soon as the start arrives")
+                    text: qsTr(".torrent files, or your own videos, music and folders")
                     font.family: Theme.font; font.pixelSize: 14
                     color: Theme.dim
                 }
@@ -384,7 +409,7 @@ ApplicationWindow {
             else win.liveOpen = true
             return
         }
-        const l = backend.lessons.find((x) => x.id === lid)
+        const l = Lessons.all.find((x) => x.id === lid)
         if (!l) return
         liveLaunch = lid
         deck.liveStart(lid, -1, l.title || l.name, "all", [], true, true)
@@ -409,8 +434,13 @@ ApplicationWindow {
 
     Connections {
         target: backend
+        function onFolderRead(name, count) {
+            toast.show("info", count > 0 ? qsTr("“%1” is in your library: %n item(s).", "", count).arg(name)
+                                         : qsTr("No videos or music were found in “%1”.").arg(name))
+        }
         function onToast(kind, text) {
             toast.show(kind, text === "copied" ? qsTr("Link copied. Anyone with it can watch.")
+                           : text === "file_gone" ? library.errorText(text)
                            : text === "moved" ? qsTr("Your videos are in the new folder.")
                            : text === "exported" ? qsTr("The .torrent file is saved.")
                            : text === "export_failed" ? qsTr("The .torrent file couldn’t be saved.")

@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.39.0] - 2026-12-27
+
+### Added
+- **Your own files and folders, without a torrent.** The + by **My library** has **Files** and **Folder** (or drop them
+  on the window): films, series and albums on this PC, an external drive or a network drive play from where they are.
+  Nothing is copied, nothing is shared over BitTorrent, and removing one from the library never deletes a file.
+- **Media folders:** the app sorts a folder into films, series (S01E02, Season folders) and albums, finds subtitles
+  and cover pictures beside them, and looks again every two minutes, so new files show up by themselves. When the
+  drive is not connected its videos say **Not there now** and come back with it.
+- Phones, Link members, playlists, the live room, casting and AI control take these videos like any other.
+
+### Changed
+- **A library of many hundreds of videos opens and scrolls quickly.** Only the cards near what you see are made.
+
 ## [1.38.0] - 2026-12-27
 
 ### Added

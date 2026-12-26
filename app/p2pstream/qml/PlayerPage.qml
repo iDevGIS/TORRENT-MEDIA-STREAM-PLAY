@@ -610,6 +610,7 @@ Item {
                 Accessible.name: qsTr("Download details")
                 onClicked: player.drawer = !player.drawer
                 readonly property bool done: (player.cur.progress || 0) >= 1
+                readonly property bool own: !!player.cur.local        // the user's own file: no speed, no peers
                 readonly property color dot: player.casting ? Theme.accent : done ? Theme.green : player.cur.state === "paused" ? Theme.amberDot : Theme.accent
                 background: Rectangle {
                     radius: height / 2
@@ -632,20 +633,24 @@ Item {
                         Layout.leftMargin: 8
                         Layout.alignment: Qt.AlignVCenter
                         text: player.casting ? qsTr("Playing on %1").arg(caster.deviceName)
+                            : pill.own ? qsTr("On this PC")
                             : pill.done ? ((backend.totals.upLimit || 0) < 0 || player.cur.state === "paused" || backend.allPaused ? qsTr("Downloaded · Not sharing") : qsTr("Downloaded · Sharing")) : qsTr("Downloaded %1%").arg(Math.floor((player.cur.progress || 0) * 100))
                         font.family: Theme.font; font.pixelSize: 13; font.weight: Font.Medium; color: Theme.text
                         font.features: { "tnum": 1 }
                     }
                     Rectangle {
+                        visible: !pill.own
                         Layout.leftMargin: 12; Layout.rightMargin: 12
                         Layout.alignment: Qt.AlignVCenter
                         width: 1; height: 14; color: Theme.line
                     }
                     Icon {
+                        visible: !pill.own
                         Layout.alignment: Qt.AlignVCenter
                         name: pill.done ? "up" : "down"; size: 14; stroke: 2; color: Theme.dim
                     }
                     Text {
+                        visible: !pill.own
                         Layout.leftMargin: 4
                         Layout.alignment: Qt.AlignVCenter
                         Layout.minimumWidth: rateMetrics.advanceWidth   // keeps the pill from jumping as speeds change
@@ -659,6 +664,7 @@ Item {
                     AbstractButton {
                         id: peersBtn
                         objectName: "playerPeersButton"
+                        visible: !pill.own
                         Layout.leftMargin: 6
                         Layout.rightMargin: -8
                         Layout.alignment: Qt.AlignVCenter
@@ -906,6 +912,7 @@ Item {
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: player.cur.state === "full" ? qsTr("Storage limit reached")
+                        : backend.phase === "error" && player.cur.local ? qsTr("The file isn’t there now.")
                         : backend.phase === "metadata" ? qsTr("Looking for peers who have this video…")
                         : backend.phase === "error" ? qsTr("This video can’t be played.")
                         : qsTr("Getting the start of the video…")
@@ -918,6 +925,7 @@ Item {
                     wrapMode: Text.Wrap
                     text: player.cur.state === "full"
                           ? qsTr("Downloads are paused. Remove videos you’ve finished, or raise the limit.")
+                          : player.cur.local ? (backend.phase === "error" ? qsTr("It was moved, or its drive is off.") : "")
                           : backend.phase === "metadata"
                           ? qsTr("Make sure at least one computer that has it is online.")
                           : qsTr("Playback starts in a moment. The rest keeps downloading while you watch.")
@@ -925,7 +933,7 @@ Item {
                 }
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    visible: player.cur.state !== "full"
+                    visible: player.cur.state !== "full" && !player.cur.local
                     text: qsTr("%n peer(s)", "", player.cur.peers || 0) + " · ↓ " + Theme.rate(player.cur.down || 0)
                     font.family: Theme.mono; font.pixelSize: 12; color: "#8A93A3"
                 }
@@ -1499,19 +1507,34 @@ Item {
                 spacing: 16
                 RowLayout {
                     Layout.fillWidth: true
-                    Text { text: qsTr("Download & sharing"); font.family: Theme.font; font.pixelSize: 16; font.weight: Font.Bold; color: Theme.text; Layout.fillWidth: true }
+                    Text { text: player.cur.local ? qsTr("Your own file") : qsTr("Download & sharing"); font.family: Theme.font; font.pixelSize: 16; font.weight: Font.Bold; color: Theme.text; Layout.fillWidth: true }
                     AppButton { kind: "ghost"; compact: true; iconName: "close"; implicitWidth: 32; Accessible.name: qsTr("Close"); onClicked: player.drawer = false }
                 }
+                // no torrent: where it is and how big, nothing that downloads or is shared
                 Text {
+                    visible: !!player.cur.local
+                    Layout.fillWidth: true
+                    text: qsTr("It plays from where it is on this PC. The app never copies or deletes it, and peers don’t get it.")
+                    wrapMode: Text.Wrap
+                    font.family: Theme.font; font.pixelSize: 13; color: Theme.dim
+                }
+                Text {
+                    visible: !!player.cur.local
+                    Layout.fillWidth: true
+                    text: (player.cur.location || "") + "\n" + Theme.bytes(player.cur.size || 0)
+                    wrapMode: Text.WrapAnywhere
+                    font.family: Theme.mono; font.pixelSize: 12; color: Theme.dim
+                }
+                Text { visible: !player.cur.local
                     text: Math.floor((player.cur.progress || 0) * 100) + "%"
                     font.family: Theme.font; font.pixelSize: 34; font.weight: Font.Bold; color: Theme.text
                 }
-                Text {
+                Text { visible: !player.cur.local
                     text: Theme.bytes(player.cur.done || 0) + " / " + Theme.bytes(player.cur.size || 0)
                     font.family: Theme.mono; font.pixelSize: 12; color: Theme.dim
                     Layout.topMargin: -12
                 }
-                GridLayout {
+                GridLayout { visible: !player.cur.local
                     Layout.fillWidth: true
                     columns: 2
                     columnSpacing: 10
@@ -1521,8 +1544,8 @@ Item {
                     Stat { label: qsTr("Peers connected"); value: (player.cur.peers || 0) + "" }
                     Stat { label: qsTr("Shared in total"); value: Theme.bytes(player.cur.uploaded || 0) }
                 }
-                Text { text: qsTr("File pieces"); font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.text }
-                Grid {
+                Text { visible: !player.cur.local; text: qsTr("File pieces"); font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.text }
+                Grid { visible: !player.cur.local
                     Layout.fillWidth: true
                     columns: 25
                     spacing: 2
@@ -1535,7 +1558,7 @@ Item {
                         }
                     }
                 }
-                Flow {
+                Flow { visible: !player.cur.local
                     Layout.fillWidth: true
                     spacing: 14
                     Legend { swatch: Theme.have; text: qsTr("Downloaded") }
@@ -1543,8 +1566,8 @@ Item {
                     Legend { swatch: Theme.track; text: qsTr("Not yet") }
                 }
                 // ---- control the transfers while you watch
-                Text { text: qsTr("This video"); font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.text; Layout.topMargin: 4 }
-                ControlRow {
+                Text { visible: !player.cur.local; text: qsTr("This video"); font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.text; Layout.topMargin: 4 }
+                ControlRow { visible: !player.cur.local
                     objectName: "videoTransfer"
                     readonly property bool done: (player.cur.progress || 0) >= 1
                     readonly property bool paused: player.cur.state === "paused"
@@ -1557,8 +1580,8 @@ Item {
                     on: !paused
                     onClicked: backend.setPaused(backend.lessonId, on)
                 }
-                Text { text: qsTr("All videos"); font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.text; Layout.topMargin: 4 }
-                ControlRow {
+                Text { visible: !player.cur.local; text: qsTr("All videos"); font.family: Theme.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: Theme.text; Layout.topMargin: 4 }
+                ControlRow { visible: !player.cur.local
                     objectName: "allTransfer"
                     iconName: "up"
                     title: qsTr("Share with peers")
@@ -1568,7 +1591,7 @@ Item {
                     onClicked: backend.setAllPaused(on)
                 }
                 // speed limits for everything (same menu as the sidebar's Online card)
-                AbstractButton {
+                AbstractButton { visible: !player.cur.local
                     id: limitsBtn
                     objectName: "limitsButton"
                     Layout.fillWidth: true
@@ -1601,7 +1624,7 @@ Item {
                     }
                 }
                 // this video's own limits (0 = the same as all videos)
-                AbstractButton {
+                AbstractButton { visible: !player.cur.local
                     id: videoLimitsBtn
                     readonly property bool own: (player.cur.down_limit || 0) > 0 || (player.cur.up_limit || 0) > 0
                     function short(v) { return v > 0 ? Theme.rate(v) : qsTr("Same as all videos") }
@@ -2127,9 +2150,9 @@ Item {
             enabled: !player.pip                // picture in picture is on top anyway
             onTriggered: backend.alwaysOnTop = !backend.alwaysOnTop
         }
-        StyledMenuItem { iconName: "info"; text: qsTr("Download details"); checkable: false; onTriggered: player.drawer = !player.drawer }
+        StyledMenuItem { iconName: "info"; text: player.cur.local ? qsTr("File details") : qsTr("Download details"); checkable: false; onTriggered: player.drawer = !player.drawer }
         StyledMenuItem { iconName: "folder"; text: qsTr("Open folder"); onTriggered: backend.openFolder(backend.lessonId) }
-        StyledMenuItem { iconName: "link"; text: qsTr("Copy magnet link"); onTriggered: backend.copyLink(backend.lessonId) }
+        StyledMenuItem { visible: !player.cur.local; height: visible ? implicitHeight : 0; iconName: "link"; text: qsTr("Copy magnet link"); onTriggered: backend.copyLink(backend.lessonId) }
         // what plays (this episode or track) at this second, as a link on this PC's Link address
         StyledMenuItem {
             objectName: "playerCopyShareLink"

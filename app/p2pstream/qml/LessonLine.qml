@@ -126,6 +126,7 @@ Item {
             spacing: 2
             PauseButton {
                 size: 26
+                visible: !line.lesson.local
                 off: line.lesson.state === "paused"
                 Accessible.name: off ? qsTr("Continue") : (line.lesson.progress >= 1 ? qsTr("Pause sharing") : qsTr("Pause download"))
                 onClicked: backend.setPaused(line.lesson.id, !off)

@@ -63,6 +63,7 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | `p2pstream/cast/` | No Qt. Cast to TV: `CastManager`, `dlna.py` (SSDP + SOAP), `chromecast.py` (pychromecast), `airplay.py` (pyatv, pairing) |
 | `p2pstream/caster.py` | The QObject for casting (`caster` in QML), polls `CastManager` |
 | `p2pstream/tray.py` | System tray: open, downloads folder, pause all sharing, quit |
+| `p2pstream/engine/local.py` | No Qt. The user's own files and media folders: sorts a folder into films, series and albums; `LocalHandle` stands in for a torrent handle, `LocalStreamer` serves the files |
 | `p2pstream/single.py` | One app per profile: a second start hands its magnet/`.torrent` to the running app (local socket) |
 | `p2pstream/app.py` | Entry point: forces Qt Quick onto OpenGL, loads translations, wires everything |
 | `p2pstream/qml/` | `Main`, `Sidebar`, `LibraryPage`, `LessonCard`, `Thumb`, `PlayerPage`, `SeekBar`, `AudioMeter` (the sound panel, with `VideoBadge` for the picture), `VideoInfoPanel` (V), `LimitMenu`, `VideoLimitMenu`, `WebSeedPanel`, `AboutDialog` (+ `team/` photos), `Theme` (design colours), `Icons.js` |
@@ -72,6 +73,7 @@ python tools/package.py            # -> dist/...-setup.exe (needs Inno Setup 6) 
 | `tools/seed_lesson.py` | Dev: share a test file as the first seeder and print a magnet with `x.pe=127.0.0.1:port` |
 | `tests/test_engine.py` | Offline E2E: magnet-only join, Range reads mid-download, resume after restart, mpv seeking ahead |
 | `tests/test_cast.py` | Casting against a fake DLNA TV, subtitle conversion, the no-pull (firewall) error |
+| `tests/test_local.py` | Own files and media folders: how a folder is sorted, nothing is deleted, new and missing files, a phone plays an episode |
 | `tests/test_single.py` | A second start hands over its magnet to the running app |
 | `tests/test_episodes.py` | A torrent with several videos: episode order, only the watched and next episodes download, positions per episode; an album's tracks |
 | `tests/test_updater.py` | Updates against a fake GitHub: version order, release notes, the CHANGELOG sections for "What's new", a download that doesn't match its SHA-256 is thrown away, and the Updater's states |

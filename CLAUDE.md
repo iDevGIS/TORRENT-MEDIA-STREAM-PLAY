@@ -12,20 +12,20 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.38.0)
+## The app (`app/`, v1.39.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
 ```
 cd app
 python -m p2pstream              # run (P2PSTREAM_PROFILE=<dir> runs with a throwaway profile)
-python -m pytest -q              # must print 180 passed
+python -m pytest -q              # must print 184 passed
 python tools/i18n.py --check     # after changing any qsTr()/translate() text
 python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.38.0   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.39.0   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -92,6 +92,21 @@ python tools/version.py --set 1.38.0   # a new version: writes it for Windows, A
 - **Test streaming with a slow seeder.** A fast LAN seeder finishes the whole file before anyone notices that the tail
   was never rushed. `test_tail_is_rushed_from_a_slow_seeder` throttles the seeder's upload instead.
 - `create_torrent` makes **hybrid v1+v2** torrents by default in libtorrent 2.x, so pad files appear in the file list.
+- **Own files, no torrent** (`engine/local.py`, `tests/test_local.py`; `Library.add_file` / `add_folder` / `remove_folder` /
+  `rescan`; `AddVideoPanel.qml` Files / Folder): a `Lesson` with `local` True whose handle is a `LocalHandle` (stands
+  in for libtorrent's) and whose streamer is a `LocalStreamer`: open streams with `local.open_stream`, never
+  `Streamer(...)` directly. Anything that calls libtorrent on a lesson must check `l.local` first. The id is
+  `sha1("tmsp-local:" + path)`, 40 hex like an info-hash. **File indexes never move**: a file that is gone keeps its
+  slot at size 0 and new ones go to the end (positions, playlists and stills go by index). States `local` and `away`
+  (the drive is off; phones see "ready" / "error"). Media folders (`folders` in library.json, with the ids removed by
+  hand in `hidden`) are read on a worker thread at start, every `SCAN_EVERY` (120 s) and when asked; `poll` takes the
+  result. A scan that could not read everything (`whole` False) or found no root removes nothing. **Never delete the
+  user's own files**: `remove(delete_files=True)` ignores the flag for them.
+- **QML reads the library as `Lessons.all`, never `backend.lessons`** (`Lessons.qml`, a singleton that parses
+  `backend.lessonsJson` once per change): a list Property of a Python object is converted whole again for every
+  element a script touches, and 1000 videos froze the window for 13-27 s. `LibraryPage.Cell` builds only the cells near
+  the viewport (`look()` tells them to check; binding `active` to the position loops), and a card's menu is built the
+  first time it opens.
 - **A window that is not drawn (minimised, in the tray) never gives mpv its render context**, so a song asked for by
   an assistant waited until the window was opened. After `mpvitem.BLIND_MS` (1.5 s) the file opens with `vid=no` and
   `_on_ctx_ready` sets `vid=auto` once the window draws. `MpvVideo.playState` says what

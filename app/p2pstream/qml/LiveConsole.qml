@@ -26,9 +26,9 @@ Rectangle {
     property bool heartsOn: true
     property string failed: ""
 
-    readonly property var videos: backend.lessons       // albums too: the room draws a picture for a song (live.music_graph)
+    readonly property var videos: Lessons.all       // albums too: the room draws a picture for a song (live.music_graph)
     readonly property var picked: videos.find((l) => l.id === pick) || (videos.length ? videos[0] : null)
-    readonly property var onAirVideo: backend.lessons.find((l) => l.id === room.id) || null
+    readonly property var onAirVideo: Lessons.all.find((l) => l.id === room.id) || null
     readonly property var phones: deck.phones
     // who can be asked in: the phones, and the browsers (Link members) while Link is on
     readonly property var browsers: deck.linkOn ? deck.linkMembers.filter((m) => !m.block) : []
@@ -37,6 +37,7 @@ Rectangle {
     function phoneName(p) { return p.name || p.model || qsTr("A phone") }
     function stateText(l) {
         if (l.state === "paused") return qsTr("Paused · %1%").arg(Math.floor(l.progress * 100))
+        if (l.state === "away") return qsTr("Not there now")
         if (l.progress >= 1) return qsTr("Ready")
         return qsTr("Getting it · %1%").arg(Math.floor(l.progress * 100))
     }

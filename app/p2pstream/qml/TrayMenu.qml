@@ -8,10 +8,7 @@ import QtQuick.Window
 Window {
     id: menu
     property var appWindow
-    readonly property var last: {
-        for (const l of backend.lessons) if (l.last_opened > 0) return l
-        return null
-    }
+    readonly property var last: Lessons.all.find((l) => l.last_opened > 0) || null
 
     flags: Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.NoDropShadowWindowHint
     color: "transparent"

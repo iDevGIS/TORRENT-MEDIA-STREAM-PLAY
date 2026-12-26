@@ -8,6 +8,7 @@ LANGS = ["th", "ja", "ko", "zh", "vi", "id"]
 
 # English plural forms for %n strings (the en .qm only carries these).
 EN_PLURALS = {
+    "“%1” is in your library: %n item(s).": ["“%1” is in your library: %n item.", "“%1” is in your library: %n items."],
     "%n item(s)": ["%n item", "%n items"],
     "%n playlist(s)": ["%n playlist", "%n playlists"],
     "%n peer(s)": ["%n peer", "%n peers"],
@@ -103,13 +104,6 @@ T = {
     "Open a .torrent file": ("เปิดไฟล์ .torrent", ".torrent ファイルを開く", ".torrent 파일 열기", "打开 .torrent 文件", "Mở tệp .torrent", "Buka file .torrent"),
     "Torrent files (*.torrent)": ("ไฟล์ทอร์เรนต์ (*.torrent)", "Torrent ファイル (*.torrent)", "토렌트 파일 (*.torrent)", "种子文件 (*.torrent)", "Tệp torrent (*.torrent)", "File torrent (*.torrent)"),
     "Drop to open": ("ปล่อยเพื่อเปิด", "ドロップして開く", "놓아서 열기", "松开即可打开", "Thả để mở", "Lepas untuk membuka"),
-    ".torrent files · Plays as soon as the start arrives": (
-        "รับไฟล์ .torrent · เริ่มเล่นได้ทันทีที่โหลดหัวไฟล์เสร็จ",
-        ".torrent ファイルに対応 · 先頭が届けばすぐ再生",
-        ".torrent 파일 지원 · 앞부분만 받으면 바로 재생",
-        "支持 .torrent 文件 · 开头下载完即可播放",
-        "Hỗ trợ tệp .torrent · Phát ngay khi tải xong phần đầu",
-        "File .torrent · Langsung diputar setelah bagian awal terunduh"),
     "Link copied. Anyone with it can watch.": ("คัดลอกลิงก์แล้ว ใครมีลิงก์นี้ก็ดูได้", "リンクをコピーしました。リンクを持つ人なら誰でも視聴できます。", "링크를 복사했습니다. 링크가 있으면 누구나 볼 수 있습니다.", "链接已复制，拿到链接的人都能观看。", "Đã sao chép liên kết. Ai có liên kết đều xem được.", "Tautan disalin. Siapa pun yang punya tautan bisa menonton."),
 
     # --- player ----------------------------------------------------------------
@@ -1434,4 +1428,28 @@ T = {
     'Calls since the app started: %1': ('จำนวนครั้งที่ถูกเรียกตั้งแต่เปิดแอป: %1', 'アプリ起動後の呼び出し: %1', '앱 시작 후 호출: %1', '应用启动以来的调用：%1', 'Số lần gọi từ khi mở ứng dụng: %1', 'Panggilan sejak aplikasi dibuka: %1'),
     'Nothing yet.': ('ยังไม่มี', 'まだありません。', '아직 없습니다.', '暂时没有。', 'Chưa có gì.', 'Belum ada.'),
     'No port': ('ไม่มีพอร์ต', 'ポートなし', '포트 없음', '无端口', 'Không có cổng', 'Tanpa port'),
+    '.torrent files, or your own videos, music and folders': ('ไฟล์ .torrent หรือวิดีโอ เพลง และโฟลเดอร์ของคุณเอง', '.torrent ファイル、または自分の動画・音楽・フォルダー', '.torrent 파일 또는 내 동영상, 음악, 폴더', '.torrent 文件，或你自己的视频、音乐和文件夹', 'Tệp .torrent, hoặc video, nhạc và thư mục của bạn', 'File .torrent, atau video, musik, dan folder Anda sendiri'),
+    'Add a folder of videos or music': ('เพิ่มโฟลเดอร์วิดีโอหรือเพลง', '動画や音楽のフォルダーを追加', '동영상 또는 음악 폴더 추가', '添加视频或音乐文件夹', 'Thêm thư mục video hoặc nhạc', 'Tambahkan folder video atau musik'),
+    'Add videos or music from this PC': ('เพิ่มวิดีโอหรือเพลงจากเครื่องนี้', 'この PC の動画や音楽を追加', '이 PC의 동영상 또는 음악 추가', '从这台电脑添加视频或音乐', 'Thêm video hoặc nhạc từ máy này', 'Tambahkan video atau musik dari PC ini'),
+    'File details': ('รายละเอียดไฟล์', 'ファイルの詳細', '파일 정보', '文件详情', 'Chi tiết tệp', 'Detail file'),
+    'From this PC, no torrent': ('จากเครื่องนี้ ไม่ต้องใช้ torrent', 'この PC から（torrent 不要）', '이 PC에서, 토렌트 없이', '来自这台电脑，无需种子', 'Từ máy này, không cần torrent', 'Dari PC ini, tanpa torrent'),
+    'It plays from where it is on this PC. The app never copies or deletes it, and peers don’t get it.': ('เล่นจากที่เดิมในเครื่องนี้ แอปไม่คัดลอกหรือลบไฟล์ และไม่ส่งให้เพียร์', 'この PC の元の場所から再生します。アプリがコピーや削除をすることはなく、ピアにも送りません。', '이 PC의 원래 위치에서 재생합니다. 앱이 복사하거나 삭제하지 않으며 피어에게도 보내지 않습니다.', '从这台电脑上的原位置播放。应用不会复制或删除它，也不会发送给其他用户。', 'Phát từ đúng vị trí trên máy này. Ứng dụng không bao giờ sao chép hay xóa tệp, và không gửi cho peer.', 'Diputar dari lokasinya di PC ini. Aplikasi tidak pernah menyalin atau menghapusnya, dan peer tidak mendapatkannya.'),
+    'It was moved, or its drive is off.': ('ไฟล์ถูกย้าย หรือไดรฟ์ไม่ได้ต่ออยู่', '移動されたか、ドライブが接続されていません。', '파일이 옮겨졌거나 드라이브가 연결되어 있지 않습니다.', '文件已被移动，或其驱动器未连接。', 'Tệp đã bị di chuyển, hoặc ổ đĩa chưa được kết nối.', 'File dipindahkan, atau drive-nya tidak terhubung.'),
+    'Looking…': ('กำลังดู…', '確認中…', '확인 중…', '正在查找…', 'Đang tìm…', 'Mencari…'),
+    'New files in these folders show up by themselves. Phones and Link members see them too.': ('ไฟล์ใหม่ในโฟลเดอร์เหล่านี้จะขึ้นมาเอง มือถือและสมาชิก Link ก็เห็นด้วย', 'これらのフォルダーの新しいファイルは自動で表示されます。スマホと Link メンバーにも見えます。', '이 폴더의 새 파일은 자동으로 나타납니다. 휴대폰과 Link 멤버에게도 보입니다.', '这些文件夹中的新文件会自动出现。手机和 Link 成员也能看到。', 'Tệp mới trong các thư mục này sẽ tự xuất hiện. Điện thoại và thành viên Link cũng thấy.', 'File baru di folder ini muncul sendiri. Ponsel dan anggota Link juga melihatnya.'),
+    'No videos or music were found in “%1”.': ('ไม่พบวิดีโอหรือเพลงใน “%1”', '「%1」に動画や音楽は見つかりませんでした。', '“%1”에서 동영상이나 음악을 찾지 못했습니다.', '在“%1”中没有找到视频或音乐。', 'Không tìm thấy video hay nhạc trong “%1”.', 'Tidak ada video atau musik di “%1”.'),
+    'Not there now': ('ตอนนี้ไม่อยู่', '現在ありません', '지금 없음', '现在不在', 'Hiện không có', 'Sedang tidak ada'),
+    'Not there now · Its drive is off, or it was moved': ('ตอนนี้ไม่อยู่ · ไดรฟ์ไม่ได้ต่อ หรือไฟล์ถูกย้าย', '現在ありません · ドライブ未接続、または移動済み', '지금 없음 · 드라이브가 꺼졌거나 옮겨짐', '现在不在 · 驱动器未连接或文件已移动', 'Hiện không có · Ổ đĩa chưa kết nối hoặc tệp đã bị di chuyển', 'Sedang tidak ada · Drive tidak terhubung atau file dipindahkan'),
+    'On this PC': ('อยู่ในเครื่องนี้', 'この PC にあります', '이 PC에 있음', '在这台电脑上', 'Trên máy này', 'Di PC ini'),
+    'Take it out?': ('เอาออกไหม?', '外しますか？', '제외할까요?', '要移出吗？', 'Bỏ ra?', 'Keluarkan?'),
+    'That file isn’t a video or music this app can play.': ('ไฟล์นี้ไม่ใช่วิดีโอหรือเพลงที่แอปเล่นได้', 'このアプリで再生できる動画や音楽ではありません。', '이 앱에서 재생할 수 있는 동영상이나 음악이 아닙니다.', '该文件不是本应用能播放的视频或音乐。', 'Tệp đó không phải video hay nhạc mà ứng dụng phát được.', 'File itu bukan video atau musik yang bisa diputar aplikasi ini.'),
+    'That folder can’t be opened.': ('เปิดโฟลเดอร์นั้นไม่ได้', 'そのフォルダーを開けません。', '그 폴더를 열 수 없습니다.', '无法打开该文件夹。', 'Không mở được thư mục đó.', 'Folder itu tidak bisa dibuka.'),
+    'The file isn’t there now.': ('ตอนนี้ไฟล์ไม่อยู่แล้ว', 'ファイルが見つかりません。', '파일이 지금 없습니다.', '文件现在不在。', 'Tệp hiện không có ở đó.', 'File sedang tidak ada.'),
+    'The file isn’t there now. It was moved, or its drive is off.': ('ตอนนี้ไฟล์ไม่อยู่ ถูกย้ายไปแล้วหรือไดรฟ์ไม่ได้ต่ออยู่', 'ファイルが見つかりません。移動されたか、ドライブが接続されていません。', '파일이 지금 없습니다. 옮겨졌거나 드라이브가 연결되어 있지 않습니다.', '文件现在不在。它已被移动，或其驱动器未连接。', 'Tệp hiện không có ở đó. Tệp đã bị di chuyển, hoặc ổ đĩa chưa được kết nối.', 'File sedang tidak ada. File dipindahkan, atau drive-nya tidak terhubung.'),
+    'The files stay': ('ไฟล์ยังอยู่', 'ファイルは残ります', '파일은 그대로 남음', '文件会保留', 'Tệp vẫn còn', 'File tetap ada'),
+    'Videos and music': ('วิดีโอและเพลง', '動画と音楽', '동영상 및 음악', '视频和音乐', 'Video và nhạc', 'Video dan musik'),
+    'Watched · On this PC': ('ดูแล้ว · อยู่ในเครื่องนี้', '視聴済み · この PC', '시청함 · 이 PC에 있음', '已观看 · 在这台电脑上', 'Đã xem · Trên máy này', 'Sudah ditonton · Di PC ini'),
+    'Your own file': ('ไฟล์ของคุณเอง', '自分のファイル', '내 파일', '你自己的文件', 'Tệp của bạn', 'File Anda sendiri'),
+    'Your own files. They play from where they are. The app never copies or deletes them, and peers don’t get them.': ('ไฟล์ของคุณเอง เล่นจากที่เดิม แอปไม่คัดลอกหรือลบไฟล์ และไม่ส่งให้เพียร์', '自分のファイルです。元の場所から再生します。アプリがコピーや削除をすることはなく、ピアにも送りません。', '내 파일입니다. 원래 위치에서 재생합니다. 앱이 복사하거나 삭제하지 않으며 피어에게도 보내지 않습니다.', '你自己的文件，从原位置播放。应用不会复制或删除它们，也不会发送给其他用户。', 'Tệp của bạn, phát từ đúng vị trí của chúng. Ứng dụng không bao giờ sao chép hay xóa, và không gửi cho peer.', 'File Anda sendiri, diputar dari lokasinya. Aplikasi tidak pernah menyalin atau menghapusnya, dan peer tidak mendapatkannya.'),
+    '“%1” is in your library: %n item(s).': ('“%1” อยู่ในคลังแล้ว: %n รายการ', '「%1」をライブラリに追加しました: %n 件', '“%1”이(가) 라이브러리에 있습니다: %n개', '“%1”已在媒体库中：%n 项。', '“%1” đã có trong thư viện: %n mục.', '“%1” ada di pustaka Anda: %n item.'),
 }

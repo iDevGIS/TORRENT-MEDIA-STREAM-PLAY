@@ -4,7 +4,7 @@
 
 **Watch videos over BitTorrent while they download, then keep sharing them. There is no central server.**
 
-The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.38.0 for Windows · **macOS coming soon**).
+The desktop app is **TORRENT-MEDIA-STREAM-PLAY** (v1.39.0 for Windows · **macOS coming soon**).
 Paste a magnet link or open a `.torrent` file. The video starts playing within seconds, long before
 the download finishes. When it is done, the app keeps sharing it from the tray. Each viewer is also
 a source, so the more people watch a video, the faster it reaches the next person.
@@ -124,6 +124,7 @@ The app in 44 seconds, with sound (also [on the site](https://tmsp.idevgis.com/#
   can tell it apart.
 - **Know when others can't reach you**: if many peers connect and none of them can connect to you, the Online card
   says so and why (your internet provider shares one address, your router, or a firewall), and what to do about it.
+- **Your own files, no torrent**: add files or whole folders from this PC, an external drive or a network drive. They play from where they are, sorted into films, series and albums; new files in a folder show up by themselves. They are never copied, shared over BitTorrent or deleted.
 - **Web seeds**: add the address of your own copy on a web or cloud server (details dialog → Web seed), and viewers get the parts no peer has from there. The app checks the address and says what is wrong; **Copy magnet link** takes it along. Give the address of the `.torrent` file too (`xs=`), and a magnet link starts with no peer online at all; **Save .torrent…** writes one with the web seeds in it.
 - **Cast to TV**: DLNA smart TVs, Chromecast and AirPlay on the same Wi-Fi. The TV pulls the video from your computer
   while it downloads, and the player becomes the remote. Picked subtitles go along to DLNA TVs and Chromecast.
@@ -216,12 +217,12 @@ The app in 44 seconds, with sound (also [on the site](https://tmsp.idevgis.com/#
 ## Download
 
 - **Windows 10/11 (64-bit):** from the [Releases](https://github.com/iDevGIS/TORRENT-MEDIA-STREAM-PLAY/releases) page get
-  - `TORRENT-MEDIA-STREAM-PLAY-1.38.0-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
+  - `TORRENT-MEDIA-STREAM-PLAY-1.39.0-windows-x64-setup.exe`, the installer. It installs for your user only (no admin
     prompt), adds a Start menu shortcut and can open `.torrent` files and magnet links. Updating keeps your library,
     and uninstalling (Settings → Apps) keeps your library and downloaded videos.
-  - or `TORRENT-MEDIA-STREAM-PLAY-1.38.0-windows-x64.zip`, the portable version: unzip it anywhere and run
+  - or `TORRENT-MEDIA-STREAM-PLAY-1.39.0-windows-x64.zip`, the portable version: unzip it anywhere and run
     `TORRENT-MEDIA-STREAM-PLAY.exe`, keeping it next to its `_internal` folder.
-- **Android phone (TMSP Deck):** `TMSP-Deck-1.38.0-android.apk` from the same release. Allow installing from your
+- **Android phone (TMSP Deck):** `TMSP-Deck-1.39.0-android.apk` from the same release. Allow installing from your
   browser or file manager when Android asks, then pair it from **Phones › Pair a phone** on the PC.
 
   The build is not code-signed yet, so Windows SmartScreen may ask you to confirm (More info → Run anyway). Allow it

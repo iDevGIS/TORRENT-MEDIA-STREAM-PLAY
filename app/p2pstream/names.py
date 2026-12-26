@@ -30,7 +30,7 @@ def _bare(t: str) -> str:
     return t.strip("()[]{},")
 
 
-@functools.lru_cache(maxsize=512)          # the library asks for every video, every second
+@functools.lru_cache(maxsize=8192)         # the library asks for every video, every second
 def pretty_title(name: str) -> str:
     raw = (name or "").strip()
     base = _EXT.sub("", raw)

@@ -9,13 +9,9 @@ Dialog {
     property string lessonId: ""
     property var stateText: function (l) { return "" }
     property var stateIcon: function (l) { return "info" }
-    // live copy of the lesson from backend.lessons (refreshes every tick)
-    readonly property var lesson: {
-        const all = backend.lessons
-        for (let i = 0; i < all.length; i++)
-            if (all[i].id === lessonId) return all[i]
-        return null
-    }
+    // live copy of the lesson from Lessons.all (refreshes every tick)
+    readonly property var lesson: lessonId ? Lessons.all.find((l) => l.id === lessonId) || null : null
+    readonly property bool own: !!lesson && !!lesson.local      // the user's own files, no torrent
     property var files: []
 
     function show(id) { lessonId = id; refreshFiles(); open() }
@@ -76,8 +72,8 @@ Dialog {
                     spacing: 6
                     Icon {
                         name: dlg.lesson ? dlg.stateIcon(dlg.lesson) : ""; size: 14
-                        color: !dlg.lesson ? Theme.dim : dlg.lesson.state === "seeding" ? Theme.green
-                             : dlg.lesson.state === "error" ? Theme.err : dlg.lesson.state === "paused" || dlg.lesson.state === "full" ? Theme.amber : Theme.accent
+                        color: !dlg.lesson ? Theme.dim : dlg.lesson.state === "seeding" || dlg.lesson.state === "local" ? Theme.green
+                             : dlg.lesson.state === "error" ? Theme.err : dlg.lesson.state === "paused" || dlg.lesson.state === "full" || dlg.lesson.state === "away" ? Theme.amber : Theme.accent
                     }
                     Text {
                         text: dlg.lesson ? dlg.stateText(dlg.lesson) : ""
@@ -96,6 +92,7 @@ Dialog {
         // -- progress -----------------------------------------------------------------
         ColumnLayout {
             Layout.fillWidth: true
+            visible: !dlg.own
             spacing: 8
             RowLayout {
                 Layout.fillWidth: true
@@ -141,15 +138,16 @@ Dialog {
             columns: 4
             columnSpacing: 10
             rowSpacing: 10
-            Stat { iconName: "down"; label: qsTr("Download speed"); value: dlg.lesson ? Theme.rate(dlg.lesson.down) : "" }
-            Stat { iconName: "up"; label: qsTr("Upload speed"); value: dlg.lesson ? Theme.rate(dlg.lesson.up) : "" }
+            Stat { visible: !dlg.own; iconName: "down"; label: qsTr("Download speed"); value: dlg.lesson ? Theme.rate(dlg.lesson.down) : "" }
+            Stat { visible: !dlg.own; iconName: "up"; label: qsTr("Upload speed"); value: dlg.lesson ? Theme.rate(dlg.lesson.up) : "" }
             Stat {
                 objectName: "peersStat"
+                visible: !dlg.own
                 iconName: "users"; label: qsTr("Peers"); value: dlg.lesson ? dlg.lesson.peers + "" : ""
                 hint: qsTr("See the peers")
                 onTapped: { const lid = dlg.lessonId; dlg.close(); ApplicationWindow.window.openPeers(lid) }   // the Peers page
             }
-            Stat { iconName: "share"; label: qsTr("Shared with others"); value: dlg.lesson ? Theme.bytes(dlg.lesson.uploaded) : "" }
+            Stat { visible: !dlg.own; iconName: "share"; label: qsTr("Shared with others"); value: dlg.lesson ? Theme.bytes(dlg.lesson.uploaded) : "" }
             Stat { iconName: "file"; label: qsTr("Size"); value: dlg.lesson ? Theme.bytes(dlg.lesson.size) : "" }
             Stat { iconName: "library"; label: qsTr("Files"); value: dlg.lesson ? dlg.lesson.files + "" : "" }
             Stat { iconName: "recent"; label: qsTr("Added"); value: dlg.lesson ? dlg.addedText(dlg.lesson.added) : "" }
@@ -190,6 +188,7 @@ Dialog {
             AbstractButton {
                 id: seedCard
                 objectName: "webSeedCard"
+                visible: !dlg.own
                 readonly property int count: dlg.lesson ? (dlg.lesson.webSeeds || 0) : 0
                 readonly property int sending: dlg.lesson ? (dlg.lesson.webSeedDown || 0) : 0
                 Layout.preferredWidth: 210
@@ -237,7 +236,7 @@ Dialog {
             RowLayout {
                 Layout.fillWidth: true
                 Text {
-                    text: qsTr("Files in this torrent")
+                    text: dlg.own ? qsTr("Files") : qsTr("Files in this torrent")
                     font.family: Theme.font; font.pixelSize: 14; font.weight: Font.DemiBold; color: Theme.text
                 }
                 Item { Layout.fillWidth: true }
@@ -245,7 +244,7 @@ Dialog {
                     text: dlg.lesson && dlg.lesson.episodes > 1 ? qsTr("Tick an episode to download it in the background")
                                                                 : qsTr("Untick a file to skip it")
                     font.family: Theme.font; font.pixelSize: 12; color: Theme.faint
-                    visible: dlg.files.length > 1
+                    visible: dlg.files.length > 1 && !dlg.own
                 }
             }
             Rectangle {
@@ -285,6 +284,7 @@ Dialog {
                             // tick box: download this file or skip it (the video is always downloaded)
                             AbstractButton {
                                 id: tick
+                                visible: !dlg.own
                                 implicitWidth: 20; implicitHeight: 20
                                 padding: 0
                                 enabled: !row.modelData.video
@@ -325,6 +325,7 @@ Dialog {
                             }
                             // per-file progress
                             Item {
+                                visible: !dlg.own
                                 implicitWidth: 92; implicitHeight: 16
                                 Rectangle {
                                     anchors.verticalCenter: parent.verticalCenter
@@ -355,10 +356,12 @@ Dialog {
             Layout.topMargin: 4
             spacing: 8
             AppButton {
+                visible: !dlg.own
                 kind: "soft"; compact: true; iconName: "link"; text: qsTr("Copy magnet link")
                 onClicked: backend.copyLink(dlg.lessonId)
             }
             AppButton {
+                visible: !dlg.own
                 kind: "soft"; compact: true
                 iconName: dlg.lesson && dlg.lesson.state === "paused" ? "share" : "pause"
                 text: !dlg.lesson ? "" : dlg.lesson.state === "paused" ? qsTr("Continue")
@@ -367,12 +370,20 @@ Dialog {
             }
             AppButton {
                 id: limitBtn
+                visible: !dlg.own
                 kind: "soft"; compact: true; iconName: "speed"
                 text: qsTr("Speed limits")
                 ink: dlg.lesson && ((dlg.lesson.down_limit || 0) > 0 || (dlg.lesson.up_limit || 0) > 0) ? Theme.accent : Theme.text
                 onClicked: detailLimits.popup(limitBtn, 0, limitBtn.height + 6)
             }
-            Item { Layout.fillWidth: true }
+            Text {
+                Layout.fillWidth: true
+                visible: dlg.own
+                text: qsTr("Your own files. They play from where they are. The app never copies or deletes them, and peers don’t get them.")
+                wrapMode: Text.Wrap
+                font.family: Theme.font; font.pixelSize: 12; color: Theme.dim
+            }
+            Item { Layout.fillWidth: true; visible: !dlg.own }
             AppButton {
                 id: removeBtn
                 kind: "soft"; compact: true; iconName: "trash"; text: qsTr("Remove…")
@@ -391,6 +402,8 @@ Dialog {
             onTriggered: { backend.remove(dlg.lessonId, false); dlg.close() }
         }
         StyledMenuItem {
+            visible: !dlg.own
+            height: visible ? implicitHeight : 0
             iconName: "trash"; danger: true; text: qsTr("Remove and delete files")
             onTriggered: confirmDelete.open()
         }

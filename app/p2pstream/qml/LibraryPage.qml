@@ -14,6 +14,9 @@ Item {
         case "bad_magnet": return qsTr("This magnet link is broken. Check that it was copied in full.")
         case "not_found": return qsTr("That .torrent file can’t be found.")
         case "bad_torrent": return qsTr("That file isn’t a valid .torrent.")
+        case "not_media": return qsTr("That file isn’t a video or music this app can play.")
+        case "file_gone": return qsTr("The file isn’t there now. It was moved, or its drive is off.")
+        case "folder_gone": return qsTr("That folder can’t be opened.")
         }
         return code
     }
@@ -26,6 +29,8 @@ Item {
         case "seeding":
             if (page.uploadOff) return l.watched ? qsTr("Watched · Not sharing") : qsTr("Ready · Not sharing")
             return l.watched ? qsTr("Watched · Sharing") : qsTr("Ready · Sharing with peers")
+        case "local": return l.watched ? qsTr("Watched · On this PC") : qsTr("On this PC")
+        case "away": return qsTr("Not there now · Its drive is off, or it was moved")
         case "paused": return l.progress >= 1 ? qsTr("Sharing paused") : qsTr("Download paused")
         case "error": return qsTr("Problem: %1").arg(l.error)
         case "full": return qsTr("Paused · Storage limit reached")
@@ -34,8 +39,9 @@ Item {
         return ""
     }
     function stateIcon(l) {
-        return l.state === "seeding" ? (l.watched || page.uploadOff ? "done" : "up")
-             : l.state === "paused" ? "pause" : l.state === "error" || l.state === "full" ? "alert"
+        return l.state === "local" ? (l.watched ? "done" : "folder")
+             : l.state === "seeding" ? (l.watched || page.uploadOff ? "done" : "up")
+             : l.state === "paused" ? "pause" : l.state === "error" || l.state === "full" || l.state === "away" ? "alert"
              : l.state === "moving" ? "folder" : "down"
     }
     function inFilter(l, f) {
@@ -45,13 +51,11 @@ Item {
         return true
     }
     function count(f) {
-        let n = 0
-        for (const l of backend.lessons) if (inFilter(l, f)) n++
-        return n
+        return Lessons.all.filter((l) => inFilter(l, f)).length
     }
     function stateColor(l) {
-        return l.state === "seeding" ? Theme.green : l.state === "error" ? Theme.err
-             : l.state === "paused" || l.state === "full" ? Theme.amber : Theme.accent
+        return l.state === "seeding" || l.state === "local" ? Theme.green : l.state === "error" ? Theme.err
+             : l.state === "paused" || l.state === "full" || l.state === "away" ? Theme.amber : Theme.accent
     }
     function addedText(t) {
         return t > 0 ? new Date(t * 1000).toLocaleDateString(Qt.locale(backend.lang), Locale.ShortFormat) : "–"
@@ -83,7 +87,7 @@ Item {
     }
     function kindOf(l) { return l.music ? "music" : (l.episodes || 0) > 1 ? "series" : "movies" }
     readonly property var shown: {
-        const a = backend.lessons.filter(l => inFilter(l, filter))
+        const a = Lessons.all.filter(l => inFilter(l, filter))
         if (view !== "details" || !sortKey) return a
         const key = sortKey, dir = sortDown ? -1 : 1
         return a.map((l, i) => [sortValue(l, key), i, l])
@@ -119,9 +123,41 @@ Item {
                  files: w > 820 ? 86 : 0, peers: w > 1240 ? 48 : 0, speed: w > 980 ? 84 : 0,
                  shared: w > 1100 ? 70 : 0, added: w > 1340 ? 84 : 0 }
     }
-    readonly property var hero: {
-        for (const l of backend.lessons) if (l.last_opened > 0) return l
-        return null
+    readonly property var hero: Lessons.all.find((l) => l.last_opened > 0) || null
+
+    // Only the videos near the window's part of the page are built (Cell): a media folder can hold thousands, and a
+    // card takes milliseconds to make. In steps of 200 px, so that scrolling doesn't ask every cell on every frame.
+    // Told by a signal once the layout is done, not by a binding: a built cell's height moves the ones after it.
+    readonly property real seenTop: Math.floor((flick.contentY - 400) / 200) * 200
+    readonly property real seenBottom: Math.ceil((flick.contentY + flick.height + 400) / 200) * 200
+    signal look()
+    onSeenTopChanged: Qt.callLater(look)
+    onSeenBottomChanged: Qt.callLater(look)
+    onSectionsChanged: Qt.callLater(look)
+    onViewChanged: Qt.callLater(look)
+    component Cell: Item {
+        id: cell
+        property real from: 0            // where its view begins in the scrolled page
+        property real guess: 60          // its height until it is built
+        property bool uniform: true      // every cell as tall as the others; false = it remembers its own (an open tree row)
+        property real seen: 0
+        property Component body
+        implicitHeight: made.item ? made.item.implicitHeight : !uniform && seen > 0 ? seen : guess
+        height: implicitHeight
+        onImplicitHeightChanged: if (made.item) seen = implicitHeight
+        Loader {
+            id: made
+            width: cell.width
+            active: false
+            sourceComponent: cell.body
+        }
+        Connections {
+            target: page
+            function onLook() {
+                const near = cell.from + cell.y < page.seenBottom && cell.from + cell.y + cell.height > page.seenTop
+                if (made.active !== near) made.active = near
+            }
+        }
     }
 
     Rectangle { anchors.fill: parent; color: Theme.bg }
@@ -209,7 +245,7 @@ Item {
                 radius: 20
                 color: Theme.card
                 border.color: Theme.line
-                visible: backend.lessons.length === 0
+                visible: Lessons.all.length === 0
                 ColumnLayout {
                     anchors.centerIn: parent
                     spacing: 12
@@ -240,7 +276,7 @@ Item {
             // Lessons
             RowLayout {
                 Layout.fillWidth: true
-                visible: backend.lessons.length > 0
+                visible: Lessons.all.length > 0
                 Text {
                     text: qsTr("Videos on this computer")
                     font.family: Theme.font; font.pixelSize: 18; font.weight: Font.Bold; color: Theme.text
@@ -305,13 +341,14 @@ Item {
             }
 
             Text {
-                visible: backend.lessons.length > 0 && page.shown.length === 0
+                visible: Lessons.all.length > 0 && page.shown.length === 0
                 text: qsTr("Nothing here yet.")
                 font.family: Theme.font; font.pixelSize: 14; color: Theme.dim
             }
 
             Flickable {
                 id: flick
+                onContentHeightChanged: Qt.callLater(page.look)
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.topMargin: -6
@@ -379,6 +416,8 @@ Item {
                             }
 
                             Loader {
+                                id: viewLoader
+                                readonly property real from: listCol.y + sect.y + y
                                 Layout.fillWidth: true
                                 sourceComponent: page.view === "tiles" ? tilesView : page.view === "list" ? listView
                                                : page.view === "details" ? detailsView : page.view === "tree" ? treeView : gridView
@@ -394,16 +433,21 @@ Item {
                                     readonly property real cardW: Math.min(260, (width - spacing * (cols - 1)) / cols)
                                     Repeater {
                                         model: sect.items.length
-                                        LessonCard {
+                                        Cell {
+                                            id: cell
                                             required property int index
                                             readonly property var info: sect.items[index] || null
                                             visible: info !== null
                                             width: grid.cardW
-                                            onDetailsRequested: details.show(info.id)
-                                            lesson: info || ({})
-                                            tone: index % 4
-                                            statusText: info ? page.stateText(info) : ""
-                                            statusIcon: info ? page.stateIcon(info) : ""
+                                            from: viewLoader.from
+                                            guess: grid.cardW * 0.5625 + 130
+                                            body: LessonCard {
+                                                onDetailsRequested: details.show(cell.info.id)
+                                                lesson: cell.info || ({})
+                                                tone: cell.index % 4
+                                                statusText: cell.info ? page.stateText(cell.info) : ""
+                                                statusIcon: cell.info ? page.stateIcon(cell.info) : ""
+                                            }
                                         }
                                     }
                                 }
@@ -417,15 +461,20 @@ Item {
                                     readonly property real tileW: Math.min(170, (width - spacing * (cols - 1)) / cols)
                                     Repeater {
                                         model: sect.items.length
-                                        LessonTile {
+                                        Cell {
+                                            id: cell
                                             required property int index
                                             readonly property var info: sect.items[index] || null
                                             visible: info !== null
                                             width: tiles.tileW
-                                            lesson: info || ({})
-                                            tone: index % 4
-                                            stateColor: info ? page.stateColor(info) : Theme.accent
-                                            onDetailsRequested: details.show(info.id)
+                                            from: viewLoader.from
+                                            guess: tiles.tileW * 0.5625 + 40
+                                            body: LessonTile {
+                                                lesson: cell.info || ({})
+                                                tone: cell.index % 4
+                                                stateColor: cell.info ? page.stateColor(cell.info) : Theme.accent
+                                                onDetailsRequested: details.show(cell.info.id)
+                                            }
                                         }
                                     }
                                 }
@@ -433,28 +482,33 @@ Item {
                             Component {
                                 id: listView
                                 Rectangle {
-                                    implicitHeight: listCol.implicitHeight
+                                    implicitHeight: rowsCol.implicitHeight
                                     radius: 16
                                     color: Theme.card
                                     border.color: Theme.line
                                     clip: true
                                     Column {
-                                        id: listCol
+                                        id: rowsCol
                                         width: parent.width
                                         Repeater {
                                             model: sect.items.length
-                                            LessonRow {
+                                            Cell {
+                                                id: cell
                                                 required property int index
                                                 readonly property var info: sect.items[index] || null
                                                 visible: info !== null
-                                                width: listCol.width
-                                                lesson: info || ({})
-                                                tone: index % 4
-                                                last: index === sect.items.length - 1
-                                                statusText: info ? page.stateText(info) : ""
-                                                statusIcon: info ? page.stateIcon(info) : ""
-                                                stateColor: info ? page.stateColor(info) : Theme.accent
-                                                onDetailsRequested: details.show(info.id)
+                                                width: rowsCol.width
+                                                from: viewLoader.from
+                                                guess: 68
+                                                body: LessonRow {
+                                                    lesson: cell.info || ({})
+                                                    tone: cell.index % 4
+                                                    last: cell.index === sect.items.length - 1
+                                                    statusText: cell.info ? page.stateText(cell.info) : ""
+                                                    statusIcon: cell.info ? page.stateIcon(cell.info) : ""
+                                                    stateColor: cell.info ? page.stateColor(cell.info) : Theme.accent
+                                                    onDetailsRequested: details.show(cell.info.id)
+                                                }
                                             }
                                         }
                                     }
@@ -473,21 +527,27 @@ Item {
                                         width: parent.width
                                         Repeater {
                                             model: sect.items.length
-                                            LessonRow {
+                                            Cell {
+                                                id: cell
                                                 required property int index
                                                 readonly property var info: sect.items[index] || null
                                                 visible: info !== null
                                                 width: treeCol.width
-                                                tree: true
-                                                open: info !== null && page.openIds[info.id] === true
-                                                onToggled2: page.toggleOpen(info.id)
-                                                lesson: info || ({})
-                                                tone: index % 4
-                                                last: index === sect.items.length - 1
-                                                statusText: info ? page.stateText(info) : ""
-                                                statusIcon: info ? page.stateIcon(info) : ""
-                                                stateColor: info ? page.stateColor(info) : Theme.accent
-                                                onDetailsRequested: details.show(info.id)
+                                                from: viewLoader.from
+                                                guess: 52
+                                                uniform: false
+                                                body: LessonRow {
+                                                    tree: true
+                                                    open: cell.info !== null && page.openIds[cell.info.id] === true
+                                                    onToggled2: page.toggleOpen(cell.info.id)
+                                                    lesson: cell.info || ({})
+                                                    tone: cell.index % 4
+                                                    last: cell.index === sect.items.length - 1
+                                                    statusText: cell.info ? page.stateText(cell.info) : ""
+                                                    statusIcon: cell.info ? page.stateIcon(cell.info) : ""
+                                                    stateColor: cell.info ? page.stateColor(cell.info) : Theme.accent
+                                                    onDetailsRequested: details.show(cell.info.id)
+                                                }
                                             }
                                         }
                                     }
@@ -527,19 +587,24 @@ Item {
                                         }
                                         Repeater {
                                             model: sect.items.length
-                                            LessonLine {
+                                            Cell {
+                                                id: cell
                                                 required property int index
                                                 readonly property var info: sect.items[index] || null
                                                 visible: info !== null
                                                 width: tableCol.width
-                                                lesson: info || ({})
-                                                cols: page.cols
-                                                last: index === sect.items.length - 1
-                                                added: info ? page.addedText(info.added) : ""
-                                                statusText: info ? page.stateText(info) : ""
-                                                statusIcon: info ? page.stateIcon(info) : ""
-                                                stateColor: info ? page.stateColor(info) : Theme.accent
-                                                onDetailsRequested: details.show(info.id)
+                                                from: viewLoader.from
+                                                guess: 42
+                                                body: LessonLine {
+                                                    lesson: cell.info || ({})
+                                                    cols: page.cols
+                                                    last: cell.index === sect.items.length - 1
+                                                    added: cell.info ? page.addedText(cell.info.added) : ""
+                                                    statusText: cell.info ? page.stateText(cell.info) : ""
+                                                    statusIcon: cell.info ? page.stateIcon(cell.info) : ""
+                                                    stateColor: cell.info ? page.stateColor(cell.info) : Theme.accent
+                                                    onDetailsRequested: details.show(cell.info.id)
+                                                }
                                             }
                                         }
                                     }
@@ -599,12 +664,12 @@ Item {
     component StatusChip: Rectangle {
         id: chip
         property var lesson: null
-        readonly property color ink: !lesson ? Theme.dim : good ? Theme.greenInk : lesson.state === "paused" ? Theme.amber : Theme.link
+        readonly property color ink: !lesson ? Theme.dim : good ? Theme.greenInk : lesson.state === "paused" || lesson.state === "away" ? Theme.amber : Theme.link
         implicitWidth: chipRow.implicitWidth + 20
         implicitHeight: 28
         radius: 14
-        readonly property bool good: lesson && lesson.state === "seeding"
-        color: !lesson ? "transparent" : good ? Theme.greenSoft : lesson.state === "paused" ? Theme.amberSoft : Theme.accentSoft
+        readonly property bool good: lesson && (lesson.state === "seeding" || lesson.state === "local")
+        color: !lesson ? "transparent" : good ? Theme.greenSoft : lesson.state === "paused" || lesson.state === "away" ? Theme.amberSoft : Theme.accentSoft
         Row {
             id: chipRow
             anchors.centerIn: parent

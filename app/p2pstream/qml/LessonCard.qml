@@ -57,6 +57,7 @@ Rectangle {
                 Layout.alignment: Qt.AlignTop
                 Layout.rightMargin: 2
                 size: 28
+                visible: !card.lesson.local          // the user's own file: nothing to stop
                 off: card.lesson.state === "paused"
                 Accessible.name: off ? qsTr("Continue") : (card.lesson.progress >= 1 ? qsTr("Pause sharing") : qsTr("Pause download"))
                 onClicked: backend.setPaused(card.lesson.id, !off)
@@ -83,8 +84,8 @@ Rectangle {
             spacing: 6
             Icon {
                 name: card.statusIcon; size: 14
-                color: card.lesson.state === "seeding" ? Theme.green : card.lesson.state === "error" ? Theme.err
-                     : card.lesson.state === "paused" || card.lesson.state === "full" ? Theme.amber : Theme.accent
+                color: card.lesson.state === "seeding" || card.lesson.state === "local" ? Theme.green : card.lesson.state === "error" ? Theme.err
+                     : card.lesson.state === "paused" || card.lesson.state === "full" || card.lesson.state === "away" ? Theme.amber : Theme.accent
             }
             Text {
                 Layout.fillWidth: true
@@ -119,7 +120,7 @@ Rectangle {
             Layout.fillWidth: true
             height: 4; radius: 2
             color: Theme.track
-            opacity: card.lesson.progress < 1 ? 1 : 0
+            opacity: card.lesson.progress < 1 && !card.lesson.local ? 1 : 0
             Rectangle {
                 height: parent.height; radius: 2
                 width: parent.width * card.lesson.progress

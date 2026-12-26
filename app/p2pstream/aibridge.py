@@ -230,7 +230,8 @@ class AiBridge(QObject):
         page = {"offset": {**_INT, "description": "rows to skip (an answer's `next`)"}}
         return [
             Tool("library", LOOK, "The videos, series and albums on this PC, newest first: id, title, kind (video / "
-                 "series / music), how much is downloaded, how many episodes or tracks. `next` >= 0 = more rows: ask "
+                 "series / music), how much is downloaded, how many episodes or tracks. `state` away = its drive is not "
+                 "connected. `next` >= 0 = more rows: ask "
                  "again with it as `offset`.", self.t_library, reads=True,
                  args={"query": {**_STR, "description": "only titles that hold these words"},
                        "kind": {"type": "string", "enum": ["video", "series", "music"]}, **page}),

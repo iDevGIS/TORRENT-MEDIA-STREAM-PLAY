@@ -8,7 +8,7 @@ import QtQuick.Window
 Window {
     id: panel
     property var appWindow                       // Main.qml's window
-    readonly property var lessons: backend.lessons
+    readonly property var lessons: Lessons.all
     readonly property var t: backend.totals
     readonly property var loading: lessons.filter(l => ["downloading", "metadata", "full", "checking", "moving"].indexOf(l.state) >= 0)
     readonly property var sharing: lessons.filter(l => l.state === "seeding")

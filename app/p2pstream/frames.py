@@ -30,6 +30,22 @@ def dark(path: str) -> bool:
     return sum(luma) / len(luma) < 28 or max(luma) - min(luma) < 12
 
 
+def picture(src: str | bytes, out: str) -> bool:
+    """A picture (a file, or its bytes) as a video's card, `out` (JPEG)."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtGui import QImage
+    img = QImage.fromData(src) if isinstance(src, bytes) else QImage(src)
+    if img.isNull():
+        return False
+    if img.width() > WIDTH:
+        img = img.scaledToWidth(WIDTH, Qt.SmoothTransformation)
+    tmp = out + ".tmp"
+    if not img.convertToFormat(QImage.Format_RGB32).save(tmp, "JPG", 88):
+        return False
+    os.replace(tmp, out)
+    return True
+
+
 def grab(src: str, out: str) -> bool:
     """Write a frame of the video `src` to `out` (JPEG). False when none could be made (the last dark one is kept
     only if nothing better turned up, so the row still shows the episode rather than a number)."""

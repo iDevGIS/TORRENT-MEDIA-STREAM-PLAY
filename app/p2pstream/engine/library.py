@@ -5,6 +5,8 @@ Library: the lessons this computer has, kept across restarts.
 - resume/<id>.resume holds libtorrent resume data with the info dict, so a lesson
   added by magnet comes back without asking peers for metadata, and finished
   lessons start seeding again without re-hashing.
+- a local video (local.py: the user's own files, no torrent) is a lesson with `local` set; `folders` in
+  library.json are the media folders it looks through.
 - thumbs/<id>.jpg is a frame from the video, taken by the player (see thumb_path).
 
 No Qt here: the UI polls `poll()` and `snapshot()` on a timer.
@@ -16,6 +18,7 @@ import json
 import logging
 import os
 import pathlib
+import random
 import shutil
 import socket
 import threading
@@ -30,12 +33,15 @@ import libtorrent as lt
 from .reach import Reach
 from .session import CLIENT_NAME, set_upload_off, upload_is_off
 from .. import __version__, geo, tags
+from . import local
+from .local import LocalHandle, open_stream
 from ..names import pretty_title
 from .streamer import AUDIO_EXT, SUB_EXT, Streamer, pad_parts, pick_video, plan_priorities, set_priorities, video_files
 
 log = logging.getLogger("p2pstream")
 
 SAVE_EVERY = 60.0  # seconds between periodic resume-data saves
+SCAN_EVERY = 120.0  # seconds between looks at the media folders (on a worker thread)
 
 
 class SourceError(ValueError):
@@ -234,6 +240,13 @@ class Lesson:
     # where the user put this video's .torrent file on the web; Copy magnet link adds it as xs= so a viewer
     # can start without any peer (a web seed can't give a magnet its metadata)
     torrent_url: str = ""
+    # the user's own files, no torrent (local.py): `save_path` is the folder they are under, `paths` their
+    # [path, size] in it, `folder` the media folder they were found in ("" = picked by hand), `poster` the
+    # picture kept beside them
+    local: bool = False
+    folder: str = ""
+    paths: list = field(default_factory=list)
+    poster: str = ""
 
     def record(self) -> dict:
         return asdict(self)
@@ -395,20 +408,40 @@ class Library:
         self.storage_limit = 0
         self.full_paused: set[str] = set()
         self.moving: set[str] = set()       # videos being moved to a new folder (move_storage)
+        # media folders: {"path", "hidden": [ids the user removed]}; what the last look said of each is in
+        # `_folder_state` ("" = fine, "looking", "away" = not there now)
+        self.folders: list[dict] = []
+        self._folder_state: dict[str, str] = {}
+        self._folder_new: set[str] = set()              # added just now: the first look is told to the user
+        self._scans: list[tuple] = []                   # what the scan thread found, for poll()
+        self._scanning = False
+        self._scan_again = False
+        self._last_scan = -1e9
+        self._local_status: dict[str, tuple] = {}       # lid -> (what it was made from, good until, status)
 
     # -- persistence ----------------------------------------------------------
     def load(self) -> None:
         try:
             with open(self.index_path, encoding="utf-8") as f:
-                records = json.load(f).get("lessons", [])
+                data = json.load(f)
+            records = data.get("lessons", [])
+            self.folders = [{"path": str(d["path"]), "hidden": [str(i) for i in d.get("hidden", [])]}
+                            for d in data.get("folders", [])]
         except FileNotFoundError:
             records = []
-        except (OSError, ValueError):
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
             records = []
         for r in records:
             try:
                 lesson = Lesson(**{k: v for k, v in r.items() if k in Lesson.__dataclass_fields__})
             except TypeError:
+                continue
+            if lesson.local:
+                try:
+                    self.handles[lesson.id] = LocalHandle(lesson.paths)
+                    self.lessons[lesson.id] = lesson
+                except (TypeError, ValueError):
+                    pass
                 continue
             atp = self._resume_params(lesson.id)
             if atp is None:
@@ -422,7 +455,7 @@ class Library:
 
     def save_index(self) -> None:
         tmp = self.index_path + ".tmp"
-        data = {"version": 1, "lessons": [l.record() for l in self.lessons.values()]}
+        data = {"version": 1, "lessons": [l.record() for l in self.lessons.values()], "folders": self.folders}
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
         os.replace(tmp, self.index_path)
@@ -470,15 +503,37 @@ class Library:
                 if not self._frames_jobs:
                     return
                 lid, i, src = self._frames_jobs[0]
-            out = self.episode_thumb_path(lid, i)
+            out = self.thumb_path(lid) if i < 0 else self.episode_thumb_path(lid, i)
             try:
                 if lid in self.lessons and not os.path.exists(out):
                     os.makedirs(os.path.dirname(out), exist_ok=True)
-                    frames.grab(src, out)
+                    if i >= 0:
+                        frames.grab(src, out)
+                    elif not (src.lower().endswith(local.IMAGE_EXT) and frames.picture(src, out)):
+                        self._card_picture(lid, src, out)
             except Exception as e:
                 log.debug("episode frame %s/%s: %s", lid, i, e)
             with self._frames_lock:
                 self._frames_jobs.pop(0)
+
+    def _card_picture(self, lid: str, src: str, out: str) -> None:
+        """A local video's card before it was ever played: a frame, or for music the cover in its tags."""
+        from .. import frames
+        if src.lower().endswith(local.IMAGE_EXT):       # a poster that can't be read: the video itself
+            src = self.file_on_disk(lid)
+        if src.lower().endswith(AUDIO_EXT):
+            found = tags.read(src, lambda n: True, os.path.getsize(src)) or {}
+            if found.get("cover"):
+                frames.picture(found["cover"], out)
+        elif src:
+            frames.grab(src, out)
+
+    def _want_card(self, lid: str) -> None:
+        lesson = self.lessons[lid]
+        if not os.path.exists(self.thumb_path(lid)):
+            src = lesson.poster or self.file_on_disk(lid)
+            if src:
+                self._want_frame(lid, -1, src)
 
     def _resume_path(self, lid: str) -> str:
         return os.path.join(self.resume_dir, lid + ".resume")
@@ -494,7 +549,7 @@ class Library:
         ids = [lid] if lid else list(self.handles)
         for i in ids:
             h = self.handles.get(i)
-            if h is None or not h.is_valid():
+            if h is None or not h.is_valid() or isinstance(h, LocalHandle):
                 continue
             try:
                 h.save_resume_data(lt.save_resume_flags_t.save_info_dict)
@@ -543,6 +598,8 @@ class Library:
         # The same lesson may arrive under another hash (v1-only vs hybrid magnet).
         for ih in (atp.ti.info_hashes() if atp.ti is not None else atp.info_hashes,):
             for known_id, h in self.handles.items():
+                if isinstance(h, LocalHandle):
+                    continue
                 try:
                     kh = h.info_hashes()
                 except Exception:
@@ -558,6 +615,173 @@ class Library:
         else:
             self.fetch_metadata(lid)   # xs=: the .torrent on the web, while peers are looked for too
         return lesson, True
+
+    # -- the user's own files, no torrent (local.py) -------------------------------------
+    def add_file(self, path: str) -> tuple[Lesson, bool]:
+        """Add a video or a song that is on this PC. It plays from where it is. Returns (lesson, is_new)."""
+        item = local.file_item(path)
+        if item is None:
+            raise SourceError("not_media" if os.path.isfile(path) else "file_gone", path)
+        for f in self.folders:          # removed from a media folder before, and wanted after all
+            if item.id in f["hidden"]:
+                f["hidden"].remove(item.id)
+        new = item.id not in self.lessons
+        lesson = self._put_local(item, "")
+        if new:
+            lesson.added = time.time()
+        self.save_index()
+        return lesson, new
+
+    def add_folder(self, path: str) -> str:
+        """Keep a folder's videos and music in the library: read now (poll() has the answer) and again every
+        SCAN_EVERY. Returns "" or an error code."""
+        path = os.path.abspath(path)
+        if not os.path.isdir(path):
+            return "folder_gone"
+        f = self._folder(path)
+        if f is None:
+            self.folders.append({"path": path, "hidden": []})
+        else:
+            f["hidden"] = []            # asked for again: everything in it
+            path = f["path"]
+        self._folder_new.add(path)
+        self.save_index()
+        self.rescan()
+        return ""
+
+    def _folder(self, path: str) -> dict | None:
+        key = os.path.normcase(os.path.abspath(path))
+        return next((f for f in self.folders if os.path.normcase(f["path"]) == key), None)
+
+    def remove_folder(self, path: str) -> None:
+        """Forget a media folder and the videos found in it. The files stay where they are."""
+        f = self._folder(path)
+        if f is None:
+            return
+        self.folders.remove(f)
+        self._folder_state.pop(f["path"], None)
+        self._folder_new.discard(f["path"])
+        for lid in [l.id for l in self.lessons.values() if l.local and l.folder == f["path"]]:
+            self._forget(lid)
+        self.save_index()
+        self.rescan()                   # a folder over or under it may hold the same videos
+
+    def media_folders(self) -> list[dict]:
+        """The media folders: path, name, how many videos came from each, state ("", looking, away)."""
+        return [{"path": f["path"], "name": os.path.basename(f["path"].rstrip("\\/")) or f["path"],
+                 "count": sum(1 for l in self.lessons.values() if l.local and l.folder == f["path"]),
+                 "state": self._folder_state.get(f["path"], "looking")} for f in self.folders]
+
+    def _put_local(self, item: local.Item, folder: str) -> Lesson:
+        """A video found on this PC goes into the library, or its files are brought up to date."""
+        lid = item.id
+        lesson, h = self.lessons.get(lid), self.handles.get(lid)
+        if lesson is None:
+            lesson = Lesson(id=lid, name=item.name, source=item.key, save_path=item.base, added=item.added,
+                            local=True, folder=folder, poster=item.poster)
+            self.lessons[lid] = lesson
+            h = self.handles[lid] = LocalHandle(item.files)
+        else:
+            lesson.poster = item.poster
+            h.away = False
+            if h.update(item.files):
+                self._tags = {k: v for k, v in self._tags.items() if k[0] != lid}
+                with self._frames_lock:
+                    self._frames_tried = {k for k in self._frames_tried if k[0] != lid}
+        lesson.paths = [list(f) for f in h.info.files]
+        self._want_card(lid)
+        return lesson
+
+    def rescan(self) -> None:
+        """Look through the media folders again, on a worker thread. poll() takes in what it finds."""
+        self._last_scan = time.monotonic()
+        if self._scanning:
+            self._scan_again = True
+            return
+        folders = [f["path"] for f in self.folders]
+        singles = [(l.id, l.source) for l in self.lessons.values() if l.local and not l.folder]
+        if not folders and not singles:
+            return
+        self._scanning = True
+        for p in folders:
+            if self._folder_state.get(p) != "away":
+                self._folder_state[p] = "looking"
+        torrents = [(l.save_path, h) for lid, l in self.lessons.items()
+                    if not l.local and (h := self.handles.get(lid)) is not None]
+
+        def run():
+            try:
+                skip = set()            # what the torrents download: theirs, and maybe half there
+                for base, h in torrents:
+                    try:
+                        fs = h.torrent_file().layout()
+                        skip.update(os.path.normcase(os.path.abspath(os.path.join(base, fs.file_path(i))))
+                                    for i in range(fs.num_files()))
+                    except Exception:   # no metadata yet, or removed meanwhile
+                        pass
+                for p in folders:
+                    try:
+                        self._scans.append(("folder", p, local.scan(p, skip)))
+                    except Exception:
+                        log.exception("media folder")
+                        self._scans.append(("folder", p, None))
+                for lid, path in singles:
+                    self._scans.append(("file", lid, local.file_item(path)))
+            finally:
+                self._scans.append(("done", "", None))
+
+        threading.Thread(target=run, name="media-scan", daemon=True).start()
+
+    def _take_scans(self) -> list[tuple[str, str, str]]:
+        events, changed = [], False
+        while self._scans:
+            kind, key, found = self._scans.pop(0)
+            changed = True
+            if kind == "done":
+                self._scanning = False
+                if self._scan_again:
+                    self._scan_again = False
+                    self.rescan()
+            elif kind == "file":
+                if key in self.lessons and not self.lessons[key].folder:
+                    if found is None:
+                        self.handles[key].away = True
+                    else:
+                        self._put_local(found, "")
+            elif (f := self._folder(key)) is not None:
+                self._take_folder(f, found)
+                if key in self._folder_new and self._folder_state.get(key) != "looking":
+                    self._folder_new.discard(key)
+                    events.append(("folder", key, str(sum(1 for l in self.lessons.values() if l.folder == key))))
+        if changed:
+            self.save_index()
+        return events
+
+    def _take_folder(self, f: dict, found) -> None:
+        path = f["path"]
+        mine = [l.id for l in self.lessons.values() if l.local and l.folder == path]
+        items, whole = found if found is not None else ([], False)
+        # the folder is not there, or empty where there were videos (a mount point with its drive off): they wait
+        if found is None or (not items and mine):
+            self._folder_state[path] = "away"
+            for lid in mine:
+                self.handles[lid].away = True
+            return
+        self._folder_state[path] = ""
+        seen = set()
+        for item in items:
+            lid = item.id
+            seen.add(lid)
+            if lid in f["hidden"] and lid not in self.lessons:
+                continue
+            self._put_local(item, path)
+        for lid in mine:
+            if lid in seen:
+                continue
+            if whole and lid != self.streaming_id:
+                self._forget(lid)       # deleted or moved away on the disk
+            else:
+                self.handles[lid].away = True
 
     def fetch_metadata(self, lid: str) -> None:
         """A magnet with xs= (the address of its .torrent file): download that file on a worker thread and give
@@ -588,11 +812,22 @@ class Library:
         threading.Thread(target=run, name="xs-fetch", daemon=True).start()
 
     def remove(self, lid: str, delete_files: bool = False) -> None:
+        lesson = self.lessons.get(lid)
+        if lesson is not None and lesson.local:
+            at = os.path.normcase(os.path.join(lesson.save_path, ""))
+            for f in self.folders:              # or the next look at its folder would bring it back
+                if at.startswith(os.path.normcase(os.path.join(f["path"], ""))) and lid not in f["hidden"]:
+                    f["hidden"].append(lid)
+        self._forget(lid, delete_files)
+        self.save_index()
+
+    def _forget(self, lid: str, delete_files: bool = False) -> None:
         if self.streaming_id == lid:
             self.stop_stream()
         h = self.handles.pop(lid, None)
-        lesson = self.lessons.pop(lid, None)
-        if h is not None and h.is_valid():
+        self.lessons.pop(lid, None)
+        # a local video's files are the user's: never deleted, whatever was asked
+        if h is not None and h.is_valid() and not isinstance(h, LocalHandle):
             flags = lt.session.delete_files if delete_files else 0
             self.ses.remove_torrent(h, flags)
         for path in (self._resume_path(lid), self.thumb_path(lid)):
@@ -604,6 +839,7 @@ class Library:
         shutil.rmtree(os.path.join(self.thumb_dir, lid), ignore_errors=True)
         self._tags = {k: v for k, v in self._tags.items() if k[0] != lid}
         self.errors.pop(lid, None)
+        self._local_status.pop(lid, None)
         self.seed_checks.pop(lid, None)
         self.tracker_log.pop(lid, None)
         self.torrent_checks.pop(lid, None)
@@ -611,12 +847,13 @@ class Library:
         self._prio_pending.pop(lid, None)
         self.full_paused.discard(lid)
         self.moving.discard(lid)
-        self.save_index()
+        with self._frames_lock:
+            self._frames_tried = {k for k in self._frames_tried if k[0] != lid}
 
     # -- pause / resume -----------------------------------------------------
     def set_paused(self, lid: str, paused: bool) -> None:
         h, lesson = self.handles.get(lid), self.lessons.get(lid)
-        if h is None or lesson is None:
+        if h is None or lesson is None or lesson.local:      # a local video sends and gets nothing
             return
         if not paused and self.all_paused:
             # Everything is paused and this one is started (its card's play button): run this one only. The
@@ -653,10 +890,10 @@ class Library:
         lesson = self.lessons[lid]
         if lesson.paused:
             self.set_paused(lid, False)
-        if self.all_paused:
+        if self.all_paused and not lesson.local:
             self.set_all_paused(False)
         lesson.last_opened = time.time()
-        self.streamer = Streamer(h, lesson.save_path, file_index=lesson.episode, wanted=lesson.wanted)
+        self.streamer = open_stream(h, lesson.save_path, file_index=lesson.episode, wanted=lesson.wanted)
         self.streaming_id = lid
         self.save_index()
         return self.streamer
@@ -665,7 +902,7 @@ class Library:
         if self.streamer is not None:
             self.streamer.stop()
             h = self.handles.get(self.streaming_id or "")
-            if h is not None and h.is_valid():
+            if h is not None and h.is_valid() and not isinstance(h, LocalHandle):
                 try:
                     h.unset_flags(lt.torrent_flags.sequential_download)
                     h.clear_piece_deadlines()
@@ -889,7 +1126,7 @@ class Library:
         """Download only what the current episode needs (see plan_priorities)."""
         h = self.handles.get(lid)
         lesson = self.lessons.get(lid)
-        if h is None or lesson is None or not h.is_valid() or h.torrent_file() is None:
+        if h is None or lesson is None or lesson.local or not h.is_valid() or h.torrent_file() is None:
             return
         fs = h.torrent_file().layout()
         prios = plan_priorities(fs, pick_video(fs, lesson.episode), self._priorities(lid, h), lesson.wanted)
@@ -904,7 +1141,7 @@ class Library:
     # -- polling ----------------------------------------------------------------
     def _id_of(self, h: lt.torrent_handle) -> str | None:
         for lid, hh in self.handles.items():
-            if hh == h:
+            if not isinstance(hh, LocalHandle) and hh == h:
                 return lid
         return None
 
@@ -996,6 +1233,9 @@ class Library:
                     self.errors[lid] = _words(a.message) or _error_text(a.error)
                     events.append(("error", lid, self.errors[lid]))
         self._enforce_storage()
+        events += self._take_scans()
+        if time.monotonic() - self._last_scan > SCAN_EVERY:
+            self.rescan()
         if time.monotonic() - self._last_save > SAVE_EVERY:
             self._last_save = time.monotonic()
             for lid, h in self.handles.items():
@@ -1009,6 +1249,20 @@ class Library:
 
     def status(self, lid: str) -> dict:
         lesson = self.lessons[lid]
+        if not lesson.local:
+            return self._status(lid)
+        # the UI asks for every video twice a second, and a media folder can hold thousands that never change:
+        # the last answer is kept a few seconds (its picture is the one thing `key` doesn't see change)
+        h, now = self.handles[lid], time.monotonic()
+        key = (h.info, h.away, self.streaming_id == lid, lesson.last_opened, lesson.position, lesson.duration,
+               lesson.watched, lesson.episode, lesson.poster)
+        old = self._local_status.get(lid)
+        if old is None or old[0] != key or now > old[1]:
+            old = self._local_status[lid] = (key, now + 3 + random.random() * 3, self._status(lid))
+        return dict(old[2])
+
+    def _status(self, lid: str) -> dict:
+        lesson = self.lessons[lid]
         h = self.handles.get(lid)
         d = lesson.record()
         d.update(state="missing", progress=0.0, down=0, up=0, peers=0, seeds=0,
@@ -1016,9 +1270,14 @@ class Library:
                  location=os.path.normpath(lesson.save_path), error=self.errors.get(lid, ""), video="", videoTitle="",
                  thumb=self.thumb_url(lid), episodes=0, episodeNo=0, nextEpisode=-1, prevEpisode=-1,
                  episodesWatched=0, nextName="", title=pretty_title(lesson.name), webSeeds=0, webSeedDown=0)
-        d.pop("wanted", None)
-        d.pop("episode", None)
+        for k in ("wanted", "episode", "paths", "poster"):
+            d.pop(k, None)
         if h is None or not h.is_valid():
+            return d
+        if lesson.local:
+            size = 0 if h.away else sum(h.info.file_size(i) for i in self._videos(lid))
+            d.update(state="away" if h.away else "local", progress=0.0 if h.away else 1.0, size=size, done=size, total=size)
+            self._episode_status(d, lid, h)
             return d
         s = h.status()
         paused = bool(s.flags & lt.torrent_flags.paused) or self.all_paused
@@ -1054,25 +1313,30 @@ class Library:
         except Exception:
             pass
         if s.has_metadata:
-            try:
-                ti = h.torrent_file()
-                fs = ti.layout()
-                videos = video_files(fs)
-                cur = self.current_video(lid)
-                d["video"] = os.path.basename(fs.file_path(cur)) if cur >= 0 else ""
-                d["videoTitle"] = pretty_title(d["video"]) if d["video"] else ""
-                d["files"] = sum(1 for i in range(fs.num_files()) if not fs.file_flags(i) & lt.file_storage.flag_pad_file)
-                d["music"] = bool(videos) and fs.file_path(videos[0]).lower().endswith(AUDIO_EXT)   # an album
-                if len(videos) >= 2 and cur in videos:
-                    k = videos.index(cur)
-                    d.update(episodes=len(videos), episodeNo=k + 1,
-                             nextEpisode=videos[k + 1] if k + 1 < len(videos) else -1,
-                             prevEpisode=videos[k - 1] if k > 0 else -1,
-                             episodesWatched=sum(1 for i in videos if lesson.episodes.get(str(i), {}).get("w")),
-                             nextName=os.path.basename(fs.file_path(videos[k + 1])) if k + 1 < len(videos) else "")
-            except Exception:
-                pass
+            self._episode_status(d, lid, h)
         return d
+
+    def _episode_status(self, d: dict, lid: str, h) -> None:
+        """What `status` says about the files: which one plays, how many episodes, the next one."""
+        lesson = self.lessons[lid]
+        try:
+            fs = h.torrent_file().layout()
+            videos = video_files(fs)
+            cur = self.current_video(lid)
+            d["video"] = os.path.basename(fs.file_path(cur)) if cur >= 0 else ""
+            d["videoTitle"] = pretty_title(d["video"]) if d["video"] else ""
+            d["files"] = sum(1 for i in range(fs.num_files()) if not fs.file_flags(i) & lt.file_storage.flag_pad_file
+                             and not (lesson.local and fs.file_size(i) == 0))
+            d["music"] = bool(videos) and fs.file_path(videos[0]).lower().endswith(AUDIO_EXT)   # an album
+            if len(videos) >= 2 and cur in videos:
+                k = videos.index(cur)
+                d.update(episodes=len(videos), episodeNo=k + 1,
+                         nextEpisode=videos[k + 1] if k + 1 < len(videos) else -1,
+                         prevEpisode=videos[k - 1] if k > 0 else -1,
+                         episodesWatched=sum(1 for i in videos if lesson.episodes.get(str(i), {}).get("w")),
+                         nextName=os.path.basename(fs.file_path(videos[k + 1])) if k + 1 < len(videos) else "")
+        except Exception:
+            pass
 
     def snapshot(self) -> list[dict]:
         """All lessons, most recently opened/added first."""
@@ -1145,7 +1409,7 @@ class Library:
         if move and os.path.normcase(path) != old:
             for lid, lesson in self.lessons.items():
                 h = self.handles.get(lid)
-                if lid == self.streaming_id or h is None or not h.is_valid():
+                if lid == self.streaming_id or h is None or not h.is_valid() or lesson.local:
                     continue
                 if os.path.normcase(os.path.abspath(lesson.save_path)) == old:
                     h.move_storage(path)
@@ -1170,7 +1434,8 @@ class Library:
         multi = len(videos) >= 2
         out = []
         for i in range(fs.num_files()):
-            if fs.file_flags(i) & lt.file_storage.flag_pad_file:
+            if fs.file_flags(i) & lt.file_storage.flag_pad_file or \
+                    (fs.file_size(i) == 0 and self.lessons[lid].local):      # gone from the disk
                 continue
             size = fs.file_size(i)
             got = min(int(done[i]) if i < len(done) else 0, size)
@@ -1183,7 +1448,7 @@ class Library:
     def set_file_wanted(self, lid: str, index: int, wanted: bool) -> None:
         """Skip (priority 0) or download a file. The video itself can't be skipped."""
         h = self.handles.get(lid)
-        if h is None or not h.is_valid() or h.torrent_file() is None:
+        if h is None or not h.is_valid() or isinstance(h, LocalHandle) or h.torrent_file() is None:
             return
         fs = h.torrent_file().layout()
         if not 0 <= index < fs.num_files() or index == self.current_video(lid):
@@ -1224,7 +1489,7 @@ class Library:
         if was_off and int(up) >= 0:
             # libtorrent never unchokes the peers it choked while uploads were off, so reconnect them
             for h in self.handles.values():
-                if h.is_valid() and not h.status().flags & lt.torrent_flags.paused:
+                if h.is_valid() and not isinstance(h, LocalHandle) and not h.status().flags & lt.torrent_flags.paused:
                     h.pause()
                     h.resume()
 
@@ -1236,7 +1501,7 @@ class Library:
             return
         lesson.down_limit, lesson.up_limit = max(0, int(down)), max(0, int(up))
         h = self.handles.get(lid)
-        if h is not None and h.is_valid():
+        if h is not None and h.is_valid() and not lesson.local:
             self._apply_lesson_limits(lesson, h)
         self.save_index()
 
@@ -1265,7 +1530,7 @@ class Library:
             return
         lesson.peer_limit = max(PEERS_LEAST, int(peers)) if int(peers) > 0 else 0
         h = self.handles.get(lid)
-        if h is not None and h.is_valid():
+        if h is not None and h.is_valid() and not lesson.local:
             self._apply_lesson_limits(lesson, h)
         self.save_index()
 
@@ -1358,7 +1623,7 @@ class Library:
     def check_web_seed(self, lid: str, url: str) -> None:
         """Check a web seed on a worker thread: is the video's file there, the right size, with Range support?"""
         h = self.handles.get(lid)
-        if h is None or not h.is_valid():
+        if h is None or not h.is_valid() or isinstance(h, LocalHandle):
             return
         target, size = url, -1
         try:
@@ -1383,7 +1648,7 @@ class Library:
     def add_web_seed(self, lid: str, url: str) -> str:
         """Add a web seed and check it. Returns "" or an error code: bad_url, exists."""
         h, lesson = self.handles.get(lid), self.lessons.get(lid)
-        if h is None or lesson is None or not h.is_valid():
+        if h is None or lesson is None or lesson.local or not h.is_valid():
             return "bad_url"
         url = check_web_seed(url)
         if not url:
@@ -1412,7 +1677,7 @@ class Library:
     def magnet_link(self, lid: str) -> str:
         """A magnet link to share: the one it was added with (or made from the torrent), plus its web seeds."""
         h, lesson = self.handles.get(lid), self.lessons.get(lid)
-        if h is None or lesson is None:
+        if h is None or lesson is None or lesson.local:
             return ""
         link = lesson.source if lesson.source.startswith("magnet:") else ""
         if not link:
@@ -1433,7 +1698,7 @@ class Library:
     def set_torrent_url(self, lid: str, url: str) -> str:
         """Where the video's .torrent file is on the web ("" = none). Checked at once. Returns "" or bad_url."""
         lesson = self.lessons.get(lid)
-        if lesson is None:
+        if lesson is None or lesson.local:
             return "bad_url"
         url = url.strip()
         if url and not check_web_seed(url):
@@ -1473,7 +1738,7 @@ class Library:
         ("exported" / "export_failed" / "export_no_meta", lid, path), or None when it waits for libtorrent's
         resume data (a hybrid torrent added by magnet has its v2 piece layers there; poll() writes it)."""
         h = self.handles.get(lid)
-        if h is None or not h.is_valid() or h.torrent_file() is None:
+        if h is None or not h.is_valid() or isinstance(h, LocalHandle) or h.torrent_file() is None:
             return ("export_no_meta", lid, path)
         p = lt.add_torrent_params()
         p.ti = h.torrent_file()

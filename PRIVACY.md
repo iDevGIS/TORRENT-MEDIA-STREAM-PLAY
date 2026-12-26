@@ -16,8 +16,8 @@ It does not report crashes or count usage. From version 1.4.0 it checks GitHub f
 
 | What | Where (Windows) | Contents |
 |---|---|---|
-| Library | `%APPDATA%\P2P Stream Play\P2P Stream Play\library.json` | For each video: its name, the magnet link or the path of the `.torrent` file you opened, the save folder, when you added and last opened it, how far you watched, whether you finished it, whether you paused it, its own speed limits if you set any, the web seeds you added to it, and the web address of its `.torrent` file if you gave one |
-| Thumbnails | `…\P2P Stream Play\thumbs\<id>.jpg` | One frame from each video you have played, shown on its library card. Deleted when you remove the video |
+| Library | `%APPDATA%\P2P Stream Play\P2P Stream Play\library.json` | For each video: its name, the magnet link or the path of the `.torrent` file you opened, the save folder, when you added and last opened it, how far you watched, whether you finished it, whether you paused it, its own speed limits if you set any, the web seeds you added to it, and the web address of its `.torrent` file if you gave one. For your own files added without a torrent: their paths. Also the media folders you added, and which of their videos you removed from the library |
+| Thumbnails | `…\P2P Stream Play\thumbs\<id>.jpg` | One frame from each video you have played or added from this PC (or the cover picture beside it), shown on its library card. Deleted when you remove the video |
 | Resume data | `…\P2P Stream Play\resume\<id>.resume` | Download progress and the torrent's metadata, so a video restarts without the original `.torrent` file. It may also list the addresses of peers seen recently |
 | Log | `…\P2P Stream Play\p2pstream.log` | When the app starts, its version, and warnings and errors. These can include file paths and video names |
 | Settings | Registry: `HKEY_CURRENT_USER\Software\P2P Stream Play\P2P Stream Play` | Theme, language, picture modes, the equalizer and picture adjustments, speed limits, the downloads folder and its space limit, whether closing the window keeps the app in the tray, whether to check for updates (with when it last checked, the last version it told you about and the version that ran last, for "What's new"), and the pairing keys of AirPlay TVs you paired with (so they don't ask for a code again) |
@@ -39,8 +39,12 @@ Uninstalling or deleting the app folder alone does not remove them, so a reinsta
 
 ## 3. What the app can access, and when
 
-- **Files:** only what you open (a `.torrent` file, a subtitle file) and the downloads folder. When a video plays,
-  the player also looks for subtitle files with a matching name in that video's folder.
+- **Files:** only what you open (a `.torrent` file, a subtitle file), the files and media folders you add, and the
+  downloads folder. When a video plays, the player also looks for subtitle files with a matching name in that
+  video's folder. A **media folder** is read again about every two minutes while the app runs, with its subfolders:
+  file names, sizes and dates, to find new videos. The app never changes, moves or deletes files you added this way,
+  and never shares them over BitTorrent. **Phones you paired and Link members can watch them**, like everything in
+  your library, so add only folders you want them to see.
 - **Clipboard:** read only when you press **Open** with the link box empty, to paste a magnet link.
   The app writes to the clipboard only when you choose **Copy magnet link**.
 - **Network:** see the next section. While it runs, the app also listens on a local named pipe that only your

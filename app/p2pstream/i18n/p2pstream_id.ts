@@ -124,24 +124,80 @@
 <context>
     <name>AddVideoPanel</name>
     <message>
-        <location filename="../qml/AddVideoPanel.qml" line="71" />
+        <location filename="../qml/AddVideoPanel.qml" line="78" />
         <source>Paste a magnet link</source>
         <translation>Tempel tautan magnet</translation>
     </message>
     <message>
-        <location filename="../qml/AddVideoPanel.qml" line="77" />
+        <location filename="../qml/AddVideoPanel.qml" line="84" />
         <source>Magnet link</source>
         <translation>Tautan magnet</translation>
     </message>
     <message>
-        <location filename="../qml/AddVideoPanel.qml" line="88" />
+        <location filename="../qml/AddVideoPanel.qml" line="95" />
         <source>Open</source>
         <translation>Buka</translation>
     </message>
     <message>
-        <location filename="../qml/AddVideoPanel.qml" line="136" />
+        <location filename="../qml/AddVideoPanel.qml" line="126" />
         <source>Open .torrent</source>
         <translation>Buka .torrent</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="135" />
+        <source>From this PC, no torrent</source>
+        <translation>Dari PC ini, tanpa torrent</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="145" />
+        <source>Files</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="151" />
+        <source>Folder</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="175" />
+        <source>Take it out?</source>
+        <translation>Keluarkan?</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="181" />
+        <source>The files stay</source>
+        <translation>File tetap ada</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="182" />
+        <source>Not there now</source>
+        <translation>Sedang tidak ada</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="183" />
+        <source>Looking…</source>
+        <translation>Mencari…</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/AddVideoPanel.qml" line="184" />
+        <source>%n item(s)</source>
+        <translation><numerusform>%n item</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="196" />
+        <location filename="../qml/AddVideoPanel.qml" line="202" />
+        <source>Remove from library</source>
+        <translation>Hapus dari pustaka (simpan file)</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="202" />
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddVideoPanel.qml" line="212" />
+        <source>New files in these folders show up by themselves. Phones and Link members see them too.</source>
+        <translation>File baru di folder ini muncul sendiri. Ponsel dan anggota Link juga melihatnya.</translation>
     </message>
 </context>
 <context>
@@ -544,52 +600,52 @@
 <context>
     <name>LessonCard</name>
     <message>
-        <location filename="../qml/LessonCard.qml" line="77" />
+        <location filename="../qml/LessonCard.qml" line="78" />
         <source>More options</source>
         <translation>Opsi lainnya</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="69" />
+        <location filename="../qml/LessonCard.qml" line="70" />
         <source>Details and files</source>
         <translation>Detail dan file</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="108" />
+        <location filename="../qml/LessonCard.qml" line="109" />
         <source>%1 of %2</source>
         <translation>%1 dari %2</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="109" />
+        <location filename="../qml/LessonCard.qml" line="110" />
         <source>%1 left</source>
         <translation>sisa %1</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="111" />
+        <location filename="../qml/LessonCard.qml" line="112" />
         <source>Episode %1 of %2</source>
         <translation>Episode %1 dari %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LessonCard.qml" line="112" />
+        <location filename="../qml/LessonCard.qml" line="113" />
         <source>%n file(s)</source>
         <translation><numerusform>%n file</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="113" />
+        <location filename="../qml/LessonCard.qml" line="114" />
         <source>shared %1</source>
         <translation>dibagikan %1</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="61" />
+        <location filename="../qml/LessonCard.qml" line="62" />
         <source>Pause sharing</source>
         <translation>Jeda berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="61" />
+        <location filename="../qml/LessonCard.qml" line="62" />
         <source>Pause download</source>
         <translation>Jeda unduhan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonCard.qml" line="61" />
+        <location filename="../qml/LessonCard.qml" line="62" />
         <source>Continue</source>
         <translation>Lanjutkan</translation>
     </message>
@@ -597,117 +653,118 @@
 <context>
     <name>LessonDetails</name>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="58" />
+        <location filename="../qml/LessonDetails.qml" line="54" />
         <source>Video details</source>
         <translation>Detail video</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="91" />
+        <location filename="../qml/LessonDetails.qml" line="87" />
         <source>Close</source>
         <translation>Tutup</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="111" />
+        <location filename="../qml/LessonDetails.qml" line="108" />
         <source>%1 of %2</source>
         <translation>%1 dari %2</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="120" />
+        <location filename="../qml/LessonDetails.qml" line="117" />
         <source>%1 left</source>
         <translation>sisa %1</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="144" />
+        <location filename="../qml/LessonDetails.qml" line="141" />
         <source>Download speed</source>
         <translation>Kecepatan unduh</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="145" />
+        <location filename="../qml/LessonDetails.qml" line="142" />
         <source>Upload speed</source>
         <translation>Kecepatan unggah</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="148" />
+        <location filename="../qml/LessonDetails.qml" line="146" />
         <source>Peers</source>
         <translation>Peer terhubung</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="149" />
+        <location filename="../qml/LessonDetails.qml" line="147" />
         <source>See the peers</source>
         <translation>Lihat peer</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="152" />
+        <location filename="../qml/LessonDetails.qml" line="150" />
         <source>Shared with others</source>
         <translation>Dibagikan ke orang lain</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="153" />
+        <location filename="../qml/LessonDetails.qml" line="151" />
         <source>Size</source>
         <translation>Ukuran</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="154" />
+        <location filename="../qml/LessonDetails.qml" line="152" />
+        <location filename="../qml/LessonDetails.qml" line="239" />
         <source>Files</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="155" />
+        <location filename="../qml/LessonDetails.qml" line="153" />
         <source>Added</source>
         <translation>Ditambahkan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="156" />
+        <location filename="../qml/LessonDetails.qml" line="154" />
         <source>Watched</source>
         <translation>Selesai ditonton</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="157" />
+        <location filename="../qml/LessonDetails.qml" line="155" />
         <source>%1 of %2 episodes</source>
         <translation>%1 dari %2 episode</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="185" />
+        <location filename="../qml/LessonDetails.qml" line="183" />
         <source>Open folder</source>
         <translation>Buka folder</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="198" />
+        <location filename="../qml/LessonDetails.qml" line="197" />
         <source>Web seeds</source>
         <translation>Web seed</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="212" />
+        <location filename="../qml/LessonDetails.qml" line="211" />
         <source>Web seed</source>
         <translation>Web seed</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="215" />
+        <location filename="../qml/LessonDetails.qml" line="214" />
         <source>Sending %1</source>
         <translation>Mengirim %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LessonDetails.qml" line="216" />
+        <location filename="../qml/LessonDetails.qml" line="215" />
         <source>%n web seed(s)</source>
         <translation><numerusform>%n web seed</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="217" />
+        <location filename="../qml/LessonDetails.qml" line="216" />
         <source>None · add one</source>
         <translation>Belum ada · tambah</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="240" />
+        <location filename="../qml/LessonDetails.qml" line="239" />
         <source>Files in this torrent</source>
         <translation>File dalam torrent ini</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="245" />
+        <location filename="../qml/LessonDetails.qml" line="244" />
         <source>Tick an episode to download it in the background</source>
         <translation>Centang episode untuk mengunduhnya di latar belakang</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="261" />
+        <location filename="../qml/LessonDetails.qml" line="260" />
         <source>Getting video info…</source>
         <translation>Mengambil info video…</translation>
     </message>
@@ -717,72 +774,77 @@
         <translation>Putar episode ini</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="371" />
+        <location filename="../qml/LessonDetails.qml" line="375" />
         <source>Speed limits</source>
         <translation>Batas kecepatan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="409" />
+        <location filename="../qml/LessonDetails.qml" line="422" />
         <source>Delete this video?</source>
         <translation>Hapus video ini?</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="246" />
+        <location filename="../qml/LessonDetails.qml" line="245" />
         <source>Untick a file to skip it</source>
         <translation>Hapus centang untuk melewati file</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="341" />
+        <location filename="../qml/LessonDetails.qml" line="342" />
         <source>Skipped</source>
         <translation>Dilewati</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="358" />
+        <location filename="../qml/LessonDetails.qml" line="360" />
         <source>Copy magnet link</source>
         <translation>Salin tautan magnet</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="364" />
+        <location filename="../qml/LessonDetails.qml" line="367" />
         <source>Continue</source>
         <translation>Lanjutkan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="365" />
+        <location filename="../qml/LessonDetails.qml" line="368" />
         <source>Pause sharing</source>
         <translation>Jeda berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="365" />
+        <location filename="../qml/LessonDetails.qml" line="368" />
         <source>Pause download</source>
         <translation>Jeda unduhan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="378" />
+        <location filename="../qml/LessonDetails.qml" line="382" />
+        <source>Your own files. They play from where they are. The app never copies or deletes them, and peers don’t get them.</source>
+        <translation>File Anda sendiri, diputar dari lokasinya. Aplikasi tidak pernah menyalin atau menghapusnya, dan peer tidak mendapatkannya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LessonDetails.qml" line="389" />
         <source>Remove…</source>
         <translation>Hapus…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="390" />
+        <location filename="../qml/LessonDetails.qml" line="401" />
         <source>Remove from library</source>
         <translation>Hapus dari pustaka (simpan file)</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="394" />
+        <location filename="../qml/LessonDetails.qml" line="407" />
         <source>Remove and delete files</source>
         <translation>Hapus beserta file</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="413" />
+        <location filename="../qml/LessonDetails.qml" line="426" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>“%1” akan dihapus dari perangkat ini dan tidak dibagikan lagi.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="420" />
+        <location filename="../qml/LessonDetails.qml" line="433" />
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="../qml/LessonDetails.qml" line="422" />
+        <location filename="../qml/LessonDetails.qml" line="435" />
         <source>Delete</source>
         <translation>Hapus</translation>
     </message>
@@ -810,27 +872,27 @@
         <translation><numerusform>%n file</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LessonLine.qml" line="130" />
+        <location filename="../qml/LessonLine.qml" line="131" />
         <source>Continue</source>
         <translation>Lanjutkan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonLine.qml" line="130" />
+        <location filename="../qml/LessonLine.qml" line="131" />
         <source>Pause sharing</source>
         <translation>Jeda berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/LessonLine.qml" line="130" />
+        <location filename="../qml/LessonLine.qml" line="131" />
         <source>Pause download</source>
         <translation>Jeda unduhan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonLine.qml" line="137" />
+        <location filename="../qml/LessonLine.qml" line="138" />
         <source>Details and files</source>
         <translation>Detail dan file</translation>
     </message>
     <message>
-        <location filename="../qml/LessonLine.qml" line="144" />
+        <location filename="../qml/LessonLine.qml" line="145" />
         <source>More options</source>
         <translation>Opsi lainnya</translation>
     </message>
@@ -838,82 +900,82 @@
 <context>
     <name>LessonMenu</name>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="15" />
+        <location filename="../qml/LessonMenu.qml" line="21" />
         <source>Watch</source>
         <translation>Tonton</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="17" />
+        <location filename="../qml/LessonMenu.qml" line="23" />
         <source>Go live</source>
         <translation>Mulai live</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="18" />
+        <location filename="../qml/LessonMenu.qml" line="24" />
         <source>Add to playlist…</source>
         <translation>Tambahkan ke playlist…</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="19" />
+        <location filename="../qml/LessonMenu.qml" line="25" />
         <source>Details and files</source>
         <translation>Detail dan file</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="20" />
+        <location filename="../qml/LessonMenu.qml" line="26" />
         <source>Open folder</source>
         <translation>Buka folder</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="21" />
+        <location filename="../qml/LessonMenu.qml" line="27" />
         <source>Copy magnet link</source>
         <translation>Salin tautan magnet</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="27" />
+        <location filename="../qml/LessonMenu.qml" line="33" />
         <source>Copy share link</source>
         <translation>Salin tautan berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="33" />
+        <location filename="../qml/LessonMenu.qml" line="41" />
         <source>Continue</source>
         <translation>Lanjutkan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="33" />
+        <location filename="../qml/LessonMenu.qml" line="41" />
         <source>Pause sharing</source>
         <translation>Jeda berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="33" />
+        <location filename="../qml/LessonMenu.qml" line="41" />
         <source>Pause download</source>
         <translation>Jeda unduhan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="37" />
+        <location filename="../qml/LessonMenu.qml" line="45" />
         <source>Remove from library</source>
         <translation>Hapus dari pustaka (simpan file)</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="38" />
+        <location filename="../qml/LessonMenu.qml" line="47" />
         <source>Remove and delete files</source>
         <translation>Hapus beserta file</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="52" />
+        <location filename="../qml/LessonMenu.qml" line="61" />
         <source>Delete this video?</source>
         <translation>Hapus video ini?</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="56" />
+        <location filename="../qml/LessonMenu.qml" line="65" />
         <source>“%1” will be deleted from this computer and you stop sharing it.</source>
         <translation>“%1” akan dihapus dari perangkat ini dan tidak dibagikan lagi.</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="63" />
+        <location filename="../qml/LessonMenu.qml" line="72" />
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="../qml/LessonMenu.qml" line="65" />
+        <location filename="../qml/LessonMenu.qml" line="74" />
         <source>Delete</source>
         <translation>Hapus</translation>
     </message>
@@ -951,42 +1013,42 @@
         <translation><numerusform>%n file</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LessonRow.qml" line="133" />
+        <location filename="../qml/LessonRow.qml" line="134" />
         <source>Continue</source>
         <translation>Lanjutkan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonRow.qml" line="133" />
+        <location filename="../qml/LessonRow.qml" line="134" />
         <source>Pause sharing</source>
         <translation>Jeda berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/LessonRow.qml" line="133" />
+        <location filename="../qml/LessonRow.qml" line="134" />
         <source>Pause download</source>
         <translation>Jeda unduhan</translation>
     </message>
     <message>
-        <location filename="../qml/LessonRow.qml" line="140" />
+        <location filename="../qml/LessonRow.qml" line="141" />
         <source>Details and files</source>
         <translation>Detail dan file</translation>
     </message>
     <message>
-        <location filename="../qml/LessonRow.qml" line="147" />
+        <location filename="../qml/LessonRow.qml" line="148" />
         <source>More options</source>
         <translation>Opsi lainnya</translation>
     </message>
     <message>
-        <location filename="../qml/LessonRow.qml" line="217" />
+        <location filename="../qml/LessonRow.qml" line="218" />
         <source>Ready</source>
         <translation>Siap</translation>
     </message>
     <message>
-        <location filename="../qml/LessonRow.qml" line="218" />
+        <location filename="../qml/LessonRow.qml" line="219" />
         <source>Queued</source>
         <translation>Antre</translation>
     </message>
     <message>
-        <location filename="../qml/LessonRow.qml" line="229" />
+        <location filename="../qml/LessonRow.qml" line="230" />
         <source>Add to playlist…</source>
         <translation>Tambahkan ke playlist…</translation>
     </message>
@@ -1014,37 +1076,37 @@
         <translation>File ini bukan .torrent yang valid.</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="24" />
+        <location filename="../qml/LibraryPage.qml" line="27" />
         <source>Checking files…</source>
         <translation>Memeriksa file…</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="25" />
+        <location filename="../qml/LibraryPage.qml" line="28" />
         <source>Downloading %1%</source>
         <translation>Mengunduh %1%</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="28" />
+        <location filename="../qml/LibraryPage.qml" line="31" />
         <source>Watched · Sharing</source>
         <translation>Selesai · Dibagikan</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="28" />
+        <location filename="../qml/LibraryPage.qml" line="31" />
         <source>Ready · Sharing with peers</source>
         <translation>Siap ditonton · Dibagikan</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="29" />
+        <location filename="../qml/LibraryPage.qml" line="34" />
         <source>Sharing paused</source>
         <translation>Berbagi dijeda</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="29" />
+        <location filename="../qml/LibraryPage.qml" line="34" />
         <source>Download paused</source>
         <translation>Unduhan dijeda</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="30" />
+        <location filename="../qml/LibraryPage.qml" line="35" />
         <source>Problem: %1</source>
         <translation>Masalah: %1</translation>
     </message>
@@ -1054,163 +1116,193 @@
         <translation>Tautan magnet ini rusak. Pastikan tautan tersalin lengkap.</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="23" />
+        <location filename="../qml/LibraryPage.qml" line="26" />
         <source>Getting video info…</source>
         <translation>Mengambil info video…</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="27" />
+        <location filename="../qml/LibraryPage.qml" line="30" />
         <source>Watched · Not sharing</source>
         <translation>Sudah ditonton · Tidak dibagikan</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="27" />
+        <location filename="../qml/LibraryPage.qml" line="30" />
         <source>Ready · Not sharing</source>
         <translation>Siap · Tidak dibagikan</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="31" />
+        <location filename="../qml/LibraryPage.qml" line="36" />
         <source>Paused · Storage limit reached</source>
         <translation>Dijeda · Batas ruang tercapai</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="32" />
+        <location filename="../qml/LibraryPage.qml" line="37" />
         <source>Moving to the new folder…</source>
         <translation>Memindahkan ke folder baru…</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LibraryPage.qml" line="182" />
+        <location filename="../qml/LibraryPage.qml" line="218" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="180" />
+        <location filename="../qml/LibraryPage.qml" line="216" />
         <source>Episode %1 of %2</source>
         <translation>Episode %1 dari %2</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="225" />
+        <location filename="../qml/LibraryPage.qml" line="261" />
         <source>Open your first video</source>
         <translation>Buka video pertamamu</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="233" />
+        <location filename="../qml/LibraryPage.qml" line="269" />
         <source>Paste a magnet link or drop a .torrent file here. The video starts playing while it downloads, and you share it with others at the same time.</source>
         <translation>Tempel tautan magnet atau seret file .torrent ke sini. Video langsung diputar sambil diunduh, dan sekaligus dibagikan ke orang lain.</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="245" />
+        <location filename="../qml/LibraryPage.qml" line="281" />
         <source>Videos on this computer</source>
         <translation>Video di komputer ini</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="167" />
+        <location filename="../qml/LibraryPage.qml" line="203" />
         <source>Continue watching</source>
         <translation>Lanjutkan menonton</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="93" />
+        <location filename="../qml/LibraryPage.qml" line="17" />
+        <source>That file isn’t a video or music this app can play.</source>
+        <translation>File itu bukan video atau musik yang bisa diputar aplikasi ini.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="18" />
+        <source>The file isn’t there now. It was moved, or its drive is off.</source>
+        <translation>File sedang tidak ada. File dipindahkan, atau drive-nya tidak terhubung.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="19" />
+        <source>That folder can’t be opened.</source>
+        <translation>Folder itu tidak bisa dibuka.</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="32" />
+        <source>Watched · On this PC</source>
+        <translation>Sudah ditonton · Di PC ini</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="32" />
+        <source>On this PC</source>
+        <translation>Di PC ini</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="33" />
+        <source>Not there now · Its drive is off, or it was moved</source>
+        <translation>Sedang tidak ada · Drive tidak terhubung atau file dipindahkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/LibraryPage.qml" line="97" />
         <source>Series</source>
         <translation>Serial</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="94" />
+        <location filename="../qml/LibraryPage.qml" line="98" />
         <source>Movies</source>
         <translation>Film</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="95" />
+        <location filename="../qml/LibraryPage.qml" line="99" />
         <source>Music</source>
         <translation>Musik</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="179" />
+        <location filename="../qml/LibraryPage.qml" line="215" />
         <source>%1 of %2</source>
         <translation>%1 dari %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LibraryPage.qml" line="181" />
+        <location filename="../qml/LibraryPage.qml" line="217" />
         <source>%n file(s)</source>
         <translation><numerusform>%n file</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="183" />
+        <location filename="../qml/LibraryPage.qml" line="219" />
         <source>shared %1</source>
         <translation>dibagikan %1</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="192" />
+        <location filename="../qml/LibraryPage.qml" line="228" />
         <source>Resume</source>
         <translation>Lanjutkan</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="194" />
+        <location filename="../qml/LibraryPage.qml" line="230" />
         <source>Details and files</source>
         <translation>Detail dan file</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="198" />
+        <location filename="../qml/LibraryPage.qml" line="234" />
         <source>Open folder</source>
         <translation>Buka folder</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="261" />
-        <location filename="../qml/LibraryPage.qml" line="280" />
+        <location filename="../qml/LibraryPage.qml" line="297" />
+        <location filename="../qml/LibraryPage.qml" line="316" />
         <source>Groups</source>
         <translation>Grup</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="309" />
+        <location filename="../qml/LibraryPage.qml" line="345" />
         <source>Nothing here yet.</source>
         <translation>Belum ada apa-apa.</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="515" />
+        <location filename="../qml/LibraryPage.qml" line="575" />
         <source>Name</source>
         <translation>Nama</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="516" />
+        <location filename="../qml/LibraryPage.qml" line="576" />
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="517" />
+        <location filename="../qml/LibraryPage.qml" line="577" />
         <source>Progress</source>
         <translation>Progres</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="518" />
+        <location filename="../qml/LibraryPage.qml" line="578" />
         <source>Size</source>
         <translation>Ukuran</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="519" />
+        <location filename="../qml/LibraryPage.qml" line="579" />
         <source>Files</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="520" />
+        <location filename="../qml/LibraryPage.qml" line="580" />
         <source>Peers</source>
         <translation>Peer terhubung</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="521" />
+        <location filename="../qml/LibraryPage.qml" line="581" />
         <source>Speed</source>
         <translation>Kecepatan</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="522" />
+        <location filename="../qml/LibraryPage.qml" line="582" />
         <source>Shared</source>
         <translation>Dibagikan</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="523" />
+        <location filename="../qml/LibraryPage.qml" line="583" />
         <source>Added</source>
         <translation>Ditambahkan</translation>
     </message>
     <message>
-        <location filename="../qml/LibraryPage.qml" line="619" />
+        <location filename="../qml/LibraryPage.qml" line="684" />
         <source>Watch now, no waiting</source>
         <translation>Tonton sekarang tanpa menunggu</translation>
     </message>
@@ -1701,121 +1793,121 @@
         <translation>Dijeda · %1%</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="40" />
+        <location filename="../qml/LiveConsole.qml" line="41" />
         <source>Ready</source>
         <translation>Siap</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="41" />
+        <location filename="../qml/LiveConsole.qml" line="42" />
         <source>Getting it · %1%</source>
         <translation>Mengambil · %1%</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="45" />
+        <location filename="../qml/LiveConsole.qml" line="46" />
         <source>The start of this video isn't here yet. Try again in a moment.</source>
         <translation>Awal video ini belum ada. Coba lagi sebentar lagi.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="46" />
+        <location filename="../qml/LiveConsole.qml" line="47" />
         <source>This video isn't in the library any more.</source>
         <translation>Video ini sudah tidak ada di pustaka.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="47" />
+        <location filename="../qml/LiveConsole.qml" line="48" />
         <source>The room could not start.</source>
         <translation>Ruang tidak bisa dimulai.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="62" />
-        <location filename="../qml/LiveConsole.qml" line="245" />
+        <location filename="../qml/LiveConsole.qml" line="63" />
+        <location filename="../qml/LiveConsole.qml" line="246" />
         <source>Movie night</source>
         <translation>Malam nonton</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="87" />
-        <location filename="../qml/LiveConsole.qml" line="100" />
+        <location filename="../qml/LiveConsole.qml" line="88" />
+        <location filename="../qml/LiveConsole.qml" line="101" />
         <source>Back</source>
         <translation>Kembali</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="112" />
+        <location filename="../qml/LiveConsole.qml" line="113" />
         <source>Live room ended</source>
         <translation>Ruang live berakhir</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="112" />
-        <location filename="../qml/LiveConsole.qml" line="357" />
+        <location filename="../qml/LiveConsole.qml" line="113" />
+        <location filename="../qml/LiveConsole.qml" line="358" />
         <source>Go live</source>
         <translation>Mulai live</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="118" />
+        <location filename="../qml/LiveConsole.qml" line="119" />
         <source>On air %1 · %2 · Back keeps the room on air</source>
         <translation>Siaran %1 · %2 · Kembali tetap menjaga ruang siaran</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="119" />
+        <location filename="../qml/LiveConsole.qml" line="120" />
         <source>%1 · %2 min</source>
         <translation>%1 · %2 mnt</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="120" />
+        <location filename="../qml/LiveConsole.qml" line="121" />
         <source>Watch one video together, at the same second on every phone</source>
         <translation>Tonton satu video bersama, di detik yang sama di setiap ponsel</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="125" />
+        <location filename="../qml/LiveConsole.qml" line="126" />
         <source>watching</source>
         <translation>menonton</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="125" />
+        <location filename="../qml/LiveConsole.qml" line="126" />
         <source>on the graphics card</source>
         <translation>di kartu grafis</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="125" />
+        <location filename="../qml/LiveConsole.qml" line="126" />
         <source>on the processor</source>
         <translation>di prosesor</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="144" />
-        <location filename="../qml/LiveConsole.qml" line="613" />
+        <location filename="../qml/LiveConsole.qml" line="145" />
+        <location filename="../qml/LiveConsole.qml" line="614" />
         <source>End live</source>
         <translation>Akhiri live</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="173" />
+        <location filename="../qml/LiveConsole.qml" line="174" />
         <source>Preview · what every phone will see</source>
         <translation>Pratinjau · yang akan dilihat setiap ponsel</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="177" />
+        <location filename="../qml/LiveConsole.qml" line="178" />
         <source>No video yet</source>
         <translation>Belum ada video</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="180" />
+        <location filename="../qml/LiveConsole.qml" line="181" />
         <source>What to show</source>
         <translation>Yang ditampilkan</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="183" />
+        <location filename="../qml/LiveConsole.qml" line="184" />
         <source>Add a video to your library first.</source>
         <translation>Tambahkan video ke pustaka dulu.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="239" />
+        <location filename="../qml/LiveConsole.qml" line="240" />
         <source>ROOM NAME</source>
         <translation>NAMA RUANG</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="252" />
+        <location filename="../qml/LiveConsole.qml" line="253" />
         <source>WHO CAN WATCH</source>
         <translation>SIAPA YANG BISA MENONTON</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LiveConsole.qml" line="258" />
+        <location filename="../qml/LiveConsole.qml" line="259" />
         <source>%n phone(s) · Viewers too</source>
         <translation><numerusform>%n ponsel · termasuk Penonton</numerusform></translation>
     </message>
@@ -1825,217 +1917,222 @@
         <translation>Sebuah browser</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="257" />
+        <location filename="../qml/LiveConsole.qml" line="40" />
+        <source>Not there now</source>
+        <translation>Sedang tidak ada</translation>
+    </message>
+    <message>
+        <location filename="../qml/LiveConsole.qml" line="258" />
         <source>Everyone</source>
         <translation>Semua orang</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="257" />
+        <location filename="../qml/LiveConsole.qml" line="258" />
         <source>%1 phones · %2 browsers (Link)</source>
         <translation>%1 ponsel · %2 browser (Link)</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="259" />
+        <location filename="../qml/LiveConsole.qml" line="260" />
         <source>Only the ones you tick</source>
         <translation>Hanya yang kamu centang</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="259" />
+        <location filename="../qml/LiveConsole.qml" line="260" />
         <source>Choose who</source>
         <translation>Pilih sendiri</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="290" />
+        <location filename="../qml/LiveConsole.qml" line="291" />
         <source>No phone is paired yet.</source>
         <translation>Belum ada ponsel yang dipasangkan.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="296" />
+        <location filename="../qml/LiveConsole.qml" line="297" />
         <source>Link</source>
         <translation>Link</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="315" />
+        <location filename="../qml/LiveConsole.qml" line="316" />
         <source>Chat</source>
         <translation>Obrolan</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="315" />
+        <location filename="../qml/LiveConsole.qml" line="316" />
         <source>Shown on every phone; not kept after the room</source>
         <translation>Tampil di setiap ponsel; tidak disimpan setelah ruang</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="316" />
+        <location filename="../qml/LiveConsole.qml" line="317" />
         <source>Hearts</source>
         <translation>Hati</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="316" />
+        <location filename="../qml/LiveConsole.qml" line="317" />
         <source>A tap sends a heart across the picture</source>
         <translation>Satu ketukan mengirim hati melintasi gambar</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="330" />
+        <location filename="../qml/LiveConsole.qml" line="331" />
         <source>Up to 4 phones, straight to this PC</source>
         <translation>Hingga 4 ponsel, langsung ke PC ini</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="335" />
+        <location filename="../qml/LiveConsole.qml" line="336" />
         <source>Each phone in the room takes about 4 Mb/s of your upload. The picture is made once on this PC, however many watch.</source>
         <translation>Setiap ponsel di ruang memakai sekitar 4 Mb/s unggahanmu. Gambar dibuat sekali di PC ini, berapa pun yang menonton.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="357" />
+        <location filename="../qml/LiveConsole.qml" line="358" />
         <source>Getting the video ready…</source>
         <translation>Menyiapkan video…</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="377" />
+        <location filename="../qml/LiveConsole.qml" line="378" />
         <source>%1 · what everyone sees now</source>
         <translation>%1 · yang dilihat semua orang sekarang</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="384" />
+        <location filename="../qml/LiveConsole.qml" line="385" />
         <source>The video stopped: %1</source>
         <translation>Video berhenti: %1</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="384" />
+        <location filename="../qml/LiveConsole.qml" line="385" />
         <source>The video has ended</source>
         <translation>Video telah berakhir</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="384" />
+        <location filename="../qml/LiveConsole.qml" line="385" />
         <source>Paused for everyone</source>
         <translation>Dijeda untuk semua</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="394" />
+        <location filename="../qml/LiveConsole.qml" line="395" />
         <source>Play for everyone</source>
         <translation>Putar untuk semua</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="394" />
+        <location filename="../qml/LiveConsole.qml" line="395" />
         <source>Pause for everyone</source>
         <translation>Jeda untuk semua</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="425" />
+        <location filename="../qml/LiveConsole.qml" line="426" />
         <source>Watching · %1 of %2 · straight to this PC</source>
         <translation>Menonton · %1 dari %2 · langsung ke PC ini</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="453" />
+        <location filename="../qml/LiveConsole.qml" line="454" />
         <source>Watching</source>
         <translation>Menonton</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="453" />
+        <location filename="../qml/LiveConsole.qml" line="454" />
         <source>Connecting…</source>
         <translation>Menghubungkan…</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="460" />
+        <location filename="../qml/LiveConsole.qml" line="461" />
         <source>Move %1 out of the room</source>
         <translation>Keluarkan %1 dari ruang</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="471" />
+        <location filename="../qml/LiveConsole.qml" line="472" />
         <source>Free seat</source>
         <translation>Kursi kosong</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="472" />
+        <location filename="../qml/LiveConsole.qml" line="473" />
         <source>Join from the phone's Live tab</source>
         <translation>Bergabung dari tab Live di ponsel</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="489" />
+        <location filename="../qml/LiveConsole.qml" line="490" />
         <source>Chat %1</source>
         <translation>Obrolan %1</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="503" />
+        <location filename="../qml/LiveConsole.qml" line="504" />
         <source>You</source>
         <translation>Kamu</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="509" />
+        <location filename="../qml/LiveConsole.qml" line="510" />
         <source>Nobody has said anything yet</source>
         <translation>Belum ada yang bicara</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="509" />
+        <location filename="../qml/LiveConsole.qml" line="510" />
         <source>Chat is off for this room</source>
         <translation>Obrolan dimatikan untuk ruang ini</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="523" />
+        <location filename="../qml/LiveConsole.qml" line="524" />
         <source>Say something to the room</source>
         <translation>Katakan sesuatu ke ruang</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="534" />
+        <location filename="../qml/LiveConsole.qml" line="535" />
         <source>Send</source>
         <translation>Kirim</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LiveConsole.qml" line="543" />
+        <location filename="../qml/LiveConsole.qml" line="544" />
         <source>%n heart(s) · chat isn't saved after the room ends</source>
         <translation><numerusform>%n hati · obrolan tidak disimpan setelah ruang berakhir</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="557" />
+        <location filename="../qml/LiveConsole.qml" line="558" />
         <source>%1 has ended</source>
         <translation>%1 telah berakhir</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="558" />
+        <location filename="../qml/LiveConsole.qml" line="559" />
         <source>%1 stays on this PC. The phones went back to their libraries.</source>
         <translation>%1 tetap ada di PC ini. Ponsel sudah kembali ke pustakanya.</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="563" />
+        <location filename="../qml/LiveConsole.qml" line="564" />
         <source>min on air</source>
         <translation>menit siaran</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="564" />
+        <location filename="../qml/LiveConsole.qml" line="565" />
         <source>watched at most</source>
         <translation>penonton terbanyak</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="564" />
+        <location filename="../qml/LiveConsole.qml" line="565" />
         <source>messages</source>
         <translation>pesan</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="565" />
+        <location filename="../qml/LiveConsole.qml" line="566" />
         <source>hearts</source>
         <translation>hati</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="581" />
+        <location filename="../qml/LiveConsole.qml" line="582" />
         <source>Back to my videos</source>
         <translation>Kembali ke videoku</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="582" />
+        <location filename="../qml/LiveConsole.qml" line="583" />
         <source>Go live again</source>
         <translation>Live lagi</translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="602" />
+        <location filename="../qml/LiveConsole.qml" line="603" />
         <source>End the live room?</source>
         <translation>Akhiri ruang live?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/LiveConsole.qml" line="605" />
+        <location filename="../qml/LiveConsole.qml" line="606" />
         <source>%n phone(s) are watching. The video stops for everyone; it stays on this PC.</source>
         <translation><numerusform>%n ponsel sedang menonton. Video berhenti untuk semua orang; tetap ada di PC ini.</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/LiveConsole.qml" line="612" />
+        <location filename="../qml/LiveConsole.qml" line="613" />
         <source>Keep going</source>
         <translation>Lanjutkan</translation>
     </message>
@@ -2181,74 +2278,99 @@
         <translation>Tautan berbagi disalin. Tautan ini terbuka di TMSP Deck atau di halaman Link Anda.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="307" />
+        <location filename="../qml/Main.qml" line="308" />
         <source>%1 · %2 · %n watching</source>
         <translation><numerusform>%1 · %2 · %n menonton</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="310" />
+        <location filename="../qml/Main.qml" line="311" />
         <source>Back to the player</source>
         <translation>Kembali ke pemutar</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="316" />
+        <location filename="../qml/Main.qml" line="323" />
+        <source>Add videos or music from this PC</source>
+        <translation>Tambahkan video atau musik dari PC ini</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="325" />
+        <source>Videos and music</source>
+        <translation>Video dan musik</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="330" />
+        <source>Add a folder of videos or music</source>
+        <translation>Tambahkan folder video atau musik</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="336" />
         <source>Open a .torrent file</source>
         <translation>Buka file .torrent</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="317" />
+        <location filename="../qml/Main.qml" line="337" />
         <source>Torrent files (*.torrent)</source>
         <translation>File torrent (*.torrent)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="361" />
+        <location filename="../qml/Main.qml" line="386" />
         <source>Drop to open</source>
         <translation>Lepas untuk membuka</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="404" />
+        <location filename="../qml/Main.qml" line="392" />
+        <source>.torrent files, or your own videos, music and folders</source>
+        <translation>File .torrent, atau video, musik, dan folder Anda sendiri</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="429" />
         <source>The start of this video isn't here yet. Try again in a moment.</source>
         <translation>Awal video ini belum ada. Coba lagi sebentar lagi.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="405" />
+        <location filename="../qml/Main.qml" line="430" />
         <source>This video isn't in the library any more.</source>
         <translation>Video ini sudah tidak ada di pustaka.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="406" />
+        <location filename="../qml/Main.qml" line="431" />
         <source>The room could not start.</source>
         <translation>Ruang tidak bisa dimulai.</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../qml/Main.qml" line="438" />
+        <source>“%1” is in your library: %n item(s).</source>
+        <translation><numerusform>“%1” ada di pustaka Anda: %n item.</numerusform></translation>
+    </message>
     <message>
-        <location filename="../qml/Main.qml" line="413" />
+        <location filename="../qml/Main.qml" line="439" />
+        <source>No videos or music were found in “%1”.</source>
+        <translation>Tidak ada video atau musik di “%1”.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="442" />
         <source>Link copied. Anyone with it can watch.</source>
         <translation>Tautan disalin. Siapa pun yang punya tautan bisa menonton.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="414" />
+        <location filename="../qml/Main.qml" line="444" />
         <source>Your videos are in the new folder.</source>
         <translation>Video Anda sudah di folder baru.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="415" />
+        <location filename="../qml/Main.qml" line="445" />
         <source>The .torrent file is saved.</source>
         <translation>File .torrent sudah disimpan.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="416" />
+        <location filename="../qml/Main.qml" line="446" />
         <source>The .torrent file couldn’t be saved.</source>
         <translation>File .torrent tidak bisa disimpan.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="417" />
+        <location filename="../qml/Main.qml" line="447" />
         <source>The video’s info hasn’t arrived yet, so there is no .torrent file to save.</source>
         <translation>Info video belum tiba, jadi belum ada file .torrent untuk disimpan.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="367" />
-        <source>.torrent files · Plays as soon as the start arrives</source>
-        <translation>File .torrent · Langsung diputar setelah bagian awal terunduh</translation>
     </message>
 </context>
 <context>
@@ -3440,150 +3562,150 @@
     </message>
     <message>
         <location filename="../qml/PlayerPage.qml" line="610" />
-        <location filename="../qml/PlayerPage.qml" line="2130" />
+        <location filename="../qml/PlayerPage.qml" line="2153" />
         <source>Download details</source>
         <translation>Detail unduhan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="635" />
+        <location filename="../qml/PlayerPage.qml" line="637" />
         <source>Downloaded · Sharing</source>
         <translation>Terunduh · Dibagikan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="635" />
+        <location filename="../qml/PlayerPage.qml" line="637" />
         <source>Downloaded %1%</source>
         <translation>Terunduh %1%</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="929" />
+        <location filename="../qml/PlayerPage.qml" line="937" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="911" />
+        <location filename="../qml/PlayerPage.qml" line="918" />
         <source>Getting the start of the video…</source>
         <translation>Mengambil awal video…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="923" />
+        <location filename="../qml/PlayerPage.qml" line="931" />
         <source>Playback starts in a moment. The rest keeps downloading while you watch.</source>
         <translation>Sebentar lagi diputar. Sisanya terus diunduh selama kamu menonton.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="955" />
+        <location filename="../qml/PlayerPage.qml" line="963" />
         <source>Loading this part first…</source>
         <translation>Memuat bagian ini dulu…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="828" />
-        <location filename="../qml/PlayerPage.qml" line="1249" />
+        <location filename="../qml/PlayerPage.qml" line="834" />
+        <location filename="../qml/PlayerPage.qml" line="1257" />
         <source>Play</source>
         <translation>Putar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="828" />
-        <location filename="../qml/PlayerPage.qml" line="1249" />
+        <location filename="../qml/PlayerPage.qml" line="834" />
+        <location filename="../qml/PlayerPage.qml" line="1257" />
         <source>Pause</source>
         <translation>Jeda</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1263" />
+        <location filename="../qml/PlayerPage.qml" line="1271" />
         <source>Back 10 seconds</source>
         <translation>Mundur 10 detik</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1264" />
+        <location filename="../qml/PlayerPage.qml" line="1272" />
         <source>Forward 10 seconds</source>
         <translation>Maju 10 detik</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1284" />
+        <location filename="../qml/PlayerPage.qml" line="1292" />
         <source>Unmute</source>
         <translation>Bunyikan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1284" />
+        <location filename="../qml/PlayerPage.qml" line="1292" />
         <source>Mute</source>
         <translation>Bisukan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1299" />
+        <location filename="../qml/PlayerPage.qml" line="1307" />
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1358" />
-        <location filename="../qml/PlayerPage.qml" line="2086" />
+        <location filename="../qml/PlayerPage.qml" line="1366" />
+        <location filename="../qml/PlayerPage.qml" line="2109" />
         <source>Playback speed</source>
         <translation>Kecepatan putar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1368" />
-        <location filename="../qml/PlayerPage.qml" line="2091" />
+        <location filename="../qml/PlayerPage.qml" line="1376" />
+        <location filename="../qml/PlayerPage.qml" line="2114" />
         <source>Picture quality</source>
         <translation>Kualitas gambar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1378" />
-        <location filename="../qml/PlayerPage.qml" line="2096" />
+        <location filename="../qml/PlayerPage.qml" line="1386" />
+        <location filename="../qml/PlayerPage.qml" line="2119" />
         <source>Subtitles</source>
         <translation>Subtitle</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1387" />
-        <location filename="../qml/PlayerPage.qml" line="2101" />
+        <location filename="../qml/PlayerPage.qml" line="1395" />
+        <location filename="../qml/PlayerPage.qml" line="2124" />
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1394" />
+        <location filename="../qml/PlayerPage.qml" line="1402" />
         <source>More</source>
         <translation>Lainnya</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1416" />
+        <location filename="../qml/PlayerPage.qml" line="1424" />
         <source>Exit fullscreen</source>
         <translation>Keluar layar penuh</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1416" />
+        <location filename="../qml/PlayerPage.qml" line="1424" />
         <source>Fullscreen</source>
         <translation>Layar penuh</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="819" />
-        <location filename="../qml/PlayerPage.qml" line="1503" />
+        <location filename="../qml/PlayerPage.qml" line="825" />
+        <location filename="../qml/PlayerPage.qml" line="1511" />
         <source>Close</source>
         <translation>Tutup</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1519" />
+        <location filename="../qml/PlayerPage.qml" line="1542" />
         <source>↓ Download speed</source>
         <translation>↓ Kecepatan unduh</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1522" />
+        <location filename="../qml/PlayerPage.qml" line="1545" />
         <source>Shared in total</source>
         <translation>Total dibagikan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1524" />
+        <location filename="../qml/PlayerPage.qml" line="1547" />
         <source>File pieces</source>
         <translation>Potongan file</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1541" />
-        <location filename="../qml/PlayerPage.qml" line="2346" />
+        <location filename="../qml/PlayerPage.qml" line="1564" />
+        <location filename="../qml/PlayerPage.qml" line="2369" />
         <source>Downloaded</source>
         <translation>Terunduh</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1542" />
+        <location filename="../qml/PlayerPage.qml" line="1565" />
         <source>Rushing</source>
         <translation>Diprioritaskan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1543" />
+        <location filename="../qml/PlayerPage.qml" line="1566" />
         <source>Not yet</source>
         <translation>Belum</translation>
     </message>
@@ -3674,673 +3796,703 @@
         <translation>Ruang live</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="634" />
-        <location filename="../qml/PlayerPage.qml" line="998" />
+        <location filename="../qml/PlayerPage.qml" line="635" />
+        <location filename="../qml/PlayerPage.qml" line="1006" />
         <source>Playing on %1</source>
         <translation>Diputar di %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="635" />
+        <location filename="../qml/PlayerPage.qml" line="636" />
+        <source>On this PC</source>
+        <translation>Di PC ini</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="637" />
         <source>Downloaded · Not sharing</source>
         <translation>Sudah diunduh · Tidak dibagikan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="669" />
+        <location filename="../qml/PlayerPage.qml" line="675" />
         <source>See the peers</source>
         <translation>Lihat peer</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="818" />
+        <location filename="../qml/PlayerPage.qml" line="824" />
         <source>Back to the app</source>
         <translation>Kembali ke aplikasi</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="824" />
+        <location filename="../qml/PlayerPage.qml" line="830" />
         <source>Back 10 s</source>
         <translation>Mundur 10 dtk</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="831" />
+        <location filename="../qml/PlayerPage.qml" line="837" />
         <source>Forward 10 s</source>
         <translation>Maju 10 dtk</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="908" />
-        <location filename="../qml/PlayerPage.qml" line="955" />
+        <location filename="../qml/PlayerPage.qml" line="914" />
+        <location filename="../qml/PlayerPage.qml" line="963" />
         <source>Storage limit reached</source>
         <translation>Batas ruang tercapai</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="909" />
+        <location filename="../qml/PlayerPage.qml" line="915" />
+        <source>The file isn’t there now.</source>
+        <translation>File sedang tidak ada.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="916" />
         <source>Looking for peers who have this video…</source>
         <translation>Mencari peer yang punya video ini…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="910" />
+        <location filename="../qml/PlayerPage.qml" line="917" />
         <source>This video can’t be played.</source>
         <translation>Video ini tidak bisa diputar.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="920" />
+        <location filename="../qml/PlayerPage.qml" line="927" />
         <source>Downloads are paused. Remove videos you’ve finished, or raise the limit.</source>
         <translation>Unduhan dijeda. Hapus video yang sudah selesai, atau naikkan batas.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="922" />
+        <location filename="../qml/PlayerPage.qml" line="928" />
+        <source>It was moved, or its drive is off.</source>
+        <translation>File dipindahkan, atau drive-nya tidak terhubung.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="930" />
         <source>Make sure at least one computer that has it is online.</source>
         <translation>Pastikan setidaknya satu komputer yang punya file ini sedang online.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="936" />
+        <location filename="../qml/PlayerPage.qml" line="944" />
         <source>Storage settings</source>
         <translation>Pengaturan penyimpanan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="996" />
+        <location filename="../qml/PlayerPage.qml" line="1004" />
         <source>Connecting to %1…</source>
         <translation>Menghubungkan ke %1…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="997" />
+        <location filename="../qml/PlayerPage.qml" line="1005" />
         <source>Pair with %1</source>
         <translation>Pasangkan dengan %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1008" />
+        <location filename="../qml/PlayerPage.qml" line="1016" />
         <source>That code didn’t match. Type the new code on the TV.</source>
         <translation>Kode tidak cocok. Ketik kode baru di TV.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1009" />
+        <location filename="../qml/PlayerPage.qml" line="1017" />
         <source>Type the code shown on the TV.</source>
         <translation>Ketik kode yang muncul di TV.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1030" />
+        <location filename="../qml/PlayerPage.qml" line="1038" />
         <source>Pair</source>
         <translation>Pasangkan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1042" />
+        <location filename="../qml/PlayerPage.qml" line="1050" />
         <source>The TV is loading the video. Parts that aren’t downloaded yet load first.</source>
         <translation>TV sedang memuat video. Bagian yang belum terunduh diambil lebih dulu.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1043" />
+        <location filename="../qml/PlayerPage.qml" line="1051" />
         <source>The TV pulls the video straight from this computer over Wi-Fi. Use the controls below as a remote. Keep the app open until you finish.</source>
         <translation>TV mengambil video langsung dari komputer ini lewat Wi-Fi. Pakai tombol di bawah sebagai remote. Biarkan aplikasi terbuka sampai selesai.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1055" />
+        <location filename="../qml/PlayerPage.qml" line="1063" />
         <source>Subtitles: sent along</source>
         <translation>Subtitel: ikut dikirim</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1056" />
+        <location filename="../qml/PlayerPage.qml" line="1064" />
         <source>Subtitles: not supported</source>
         <translation>Subtitel: tidak didukung</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1056" />
+        <location filename="../qml/PlayerPage.qml" line="1064" />
         <source>Subtitles: off</source>
         <translation>Subtitel: mati</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1077" />
-        <location filename="../qml/PlayerPage.qml" line="1149" />
+        <location filename="../qml/PlayerPage.qml" line="1085" />
+        <location filename="../qml/PlayerPage.qml" line="1157" />
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1077" />
+        <location filename="../qml/PlayerPage.qml" line="1085" />
         <source>Stop casting and play here</source>
         <translation>Hentikan transmisi dan putar di sini</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/PlayerPage.qml" line="1120" />
+        <location filename="../qml/PlayerPage.qml" line="1128" />
         <source>Up next in %n second(s)</source>
         <translation><numerusform>Berikutnya dalam %n detik</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1126" />
+        <location filename="../qml/PlayerPage.qml" line="1134" />
         <source>Episode %1</source>
         <translation>Episode %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1148" />
+        <location filename="../qml/PlayerPage.qml" line="1156" />
         <source>Play now</source>
         <translation>Putar sekarang</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1270" />
+        <location filename="../qml/PlayerPage.qml" line="1278" />
         <source>Previous in the playlist</source>
         <translation>Sebelumnya di playlist</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1278" />
+        <location filename="../qml/PlayerPage.qml" line="1286" />
         <source>Next episode</source>
         <translation>Episode berikutnya</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1278" />
+        <location filename="../qml/PlayerPage.qml" line="1286" />
         <source>Next track</source>
         <translation>Lagu berikutnya</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1278" />
+        <location filename="../qml/PlayerPage.qml" line="1286" />
         <source>Next in the playlist</source>
         <translation>Berikutnya di playlist</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1340" />
+        <location filename="../qml/PlayerPage.qml" line="1348" />
         <source>Playlist</source>
         <translation>Playlist</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1348" />
-        <location filename="../qml/PlayerPage.qml" line="2107" />
-        <location filename="../qml/PlayerPage.qml" line="2279" />
+        <location filename="../qml/PlayerPage.qml" line="1356" />
+        <location filename="../qml/PlayerPage.qml" line="2130" />
+        <location filename="../qml/PlayerPage.qml" line="2302" />
         <source>Episodes</source>
         <translation>Episode</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1348" />
-        <location filename="../qml/PlayerPage.qml" line="2279" />
+        <location filename="../qml/PlayerPage.qml" line="1356" />
+        <location filename="../qml/PlayerPage.qml" line="2302" />
         <source>Tracks</source>
         <translation>Daftar lagu</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1403" />
-        <location filename="../qml/PlayerPage.qml" line="2111" />
-        <location filename="../qml/PlayerPage.qml" line="2160" />
+        <location filename="../qml/PlayerPage.qml" line="1411" />
+        <location filename="../qml/PlayerPage.qml" line="2134" />
+        <location filename="../qml/PlayerPage.qml" line="2183" />
         <source>Cast to TV</source>
         <translation>Transmisikan ke TV</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1411" />
+        <location filename="../qml/PlayerPage.qml" line="1419" />
         <source>Picture in picture</source>
         <translation>Gambar dalam gambar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1502" />
+        <location filename="../qml/PlayerPage.qml" line="1510" />
         <source>Download &amp; sharing</source>
         <translation>Unduhan &amp; berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1520" />
+        <location filename="../qml/PlayerPage.qml" line="1510" />
+        <source>Your own file</source>
+        <translation>File Anda sendiri</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="1543" />
         <source>↑ Sending to others</source>
         <translation>↑ Mengirim ke orang lain</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1521" />
+        <location filename="../qml/PlayerPage.qml" line="1544" />
         <source>Peers connected</source>
         <translation>Peer terhubung</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1546" />
+        <location filename="../qml/PlayerPage.qml" line="1569" />
         <source>This video</source>
         <translation>Video ini</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1552" />
+        <location filename="../qml/PlayerPage.qml" line="1575" />
         <source>Share this video</source>
         <translation>Bagikan video ini</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1552" />
+        <location filename="../qml/PlayerPage.qml" line="1575" />
         <source>Download this video</source>
         <translation>Unduh video ini</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1553" />
+        <location filename="../qml/PlayerPage.qml" line="1576" />
         <source>Not sharing. It still plays from your computer.</source>
         <translation>Tidak dibagikan. Tetap diputar dari komputer Anda.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1554" />
+        <location filename="../qml/PlayerPage.qml" line="1577" />
         <source>Others can get it from you while %1 is open.</source>
         <translation>Orang lain bisa mengambilnya dari Anda selama %1 terbuka.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1555" />
+        <location filename="../qml/PlayerPage.qml" line="1578" />
         <source>Paused. Playback stops at the first part that isn’t here yet.</source>
         <translation>Dijeda. Pemutaran berhenti di bagian yang belum terunduh.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1556" />
+        <location filename="../qml/PlayerPage.qml" line="1579" />
         <source>Downloads while you watch, the part you’re at first.</source>
         <translation>Diunduh sambil menonton, mulai dari bagian yang sedang ditonton.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1560" />
+        <location filename="../qml/PlayerPage.qml" line="1583" />
         <source>All videos</source>
         <translation>Semua video</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1564" />
+        <location filename="../qml/PlayerPage.qml" line="1587" />
         <source>Share with peers</source>
         <translation>Bagikan ke peer</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1565" />
+        <location filename="../qml/PlayerPage.qml" line="1588" />
         <source>Paused for every video. Downloads wait too.</source>
         <translation>Dijeda untuk semua video. Unduhan juga menunggu.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1566" />
+        <location filename="../qml/PlayerPage.qml" line="1589" />
         <source>Every finished video is shared while %1 is open.</source>
         <translation>Semua video yang selesai dibagikan selama %1 terbuka.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1591" />
+        <location filename="../qml/PlayerPage.qml" line="1614" />
         <source>Speed limits</source>
         <translation>Batas kecepatan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1607" />
+        <location filename="../qml/PlayerPage.qml" line="1630" />
         <source>Same as all videos</source>
         <translation>Sama seperti semua video</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1625" />
+        <location filename="../qml/PlayerPage.qml" line="1648" />
         <source>Limits for this video</source>
         <translation>Batas untuk video ini</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1636" />
-        <location filename="../qml/PlayerPage.qml" line="2131" />
+        <location filename="../qml/PlayerPage.qml" line="1659" />
+        <location filename="../qml/PlayerPage.qml" line="2154" />
         <source>Open folder</source>
         <translation>Buka folder</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1704" />
+        <location filename="../qml/PlayerPage.qml" line="1727" />
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1726" />
+        <location filename="../qml/PlayerPage.qml" line="1749" />
         <source>Fit to screen</source>
         <translation>Pas layar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1727" />
+        <location filename="../qml/PlayerPage.qml" line="1750" />
         <source>Crop black bars</source>
         <translation>Potong bilah hitam</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1728" />
+        <location filename="../qml/PlayerPage.qml" line="1751" />
         <source>Fill screen</source>
         <translation>Penuhi layar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1729" />
-        <location filename="../qml/PlayerPage.qml" line="1739" />
+        <location filename="../qml/PlayerPage.qml" line="1752" />
+        <location filename="../qml/PlayerPage.qml" line="1762" />
         <source>Stretch</source>
         <translation>Regangkan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1730" />
+        <location filename="../qml/PlayerPage.qml" line="1753" />
         <source>Original size</source>
         <translation>Ukuran asli</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1736" />
+        <location filename="../qml/PlayerPage.qml" line="1759" />
         <source>Fit</source>
         <translation>Pas</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1737" />
+        <location filename="../qml/PlayerPage.qml" line="1760" />
         <source>Crop bars</source>
         <translation>Potong bilah</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1738" />
+        <location filename="../qml/PlayerPage.qml" line="1761" />
         <source>Fill</source>
         <translation>Penuh</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1753" />
+        <location filename="../qml/PlayerPage.qml" line="1776" />
         <source>Standard</source>
         <translation>Standar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1754" />
+        <location filename="../qml/PlayerPage.qml" line="1777" />
         <source>Sharp (high-quality scaler)</source>
         <translation>Tajam (scaler kualitas tinggi)</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1755" />
+        <location filename="../qml/PlayerPage.qml" line="1778" />
         <source>AMD FSR — crisp, light on the GPU</source>
         <translation>AMD FSR — tajam, ringan untuk GPU</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1756" />
+        <location filename="../qml/PlayerPage.qml" line="1779" />
         <source>NVIDIA Image Scaling</source>
         <translation>NVIDIA Image Scaling</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1757" />
+        <location filename="../qml/PlayerPage.qml" line="1780" />
         <source>AI super resolution — best for slides and text</source>
         <translation>AI super resolution — terbaik untuk slide dan teks</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1765" />
+        <location filename="../qml/PlayerPage.qml" line="1788" />
         <source>Picture size</source>
         <translation>Ukuran gambar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1813" />
+        <location filename="../qml/PlayerPage.qml" line="1836" />
         <source>Upscaling</source>
         <translation>Upscaling</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1823" />
+        <location filename="../qml/PlayerPage.qml" line="1846" />
         <source>not installed</source>
         <translation>belum terpasang</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1838" />
+        <location filename="../qml/PlayerPage.qml" line="1861" />
         <source>This video is shown smaller than it is, so upscaling has nothing to do here. It sharpens videos that are enlarged to fill the screen, like 720p or 1080p on a bigger screen.</source>
         <translation>Video ini ditampilkan lebih kecil dari ukuran aslinya, jadi upscaling tidak berpengaruh di sini. Upscaling menajamkan video yang diperbesar memenuhi layar, seperti 720p atau 1080p di layar yang lebih besar.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1844" />
+        <location filename="../qml/PlayerPage.qml" line="1867" />
         <source>Video info</source>
         <translation>Info video</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1851" />
+        <location filename="../qml/PlayerPage.qml" line="1874" />
         <source>HDR and RTX</source>
         <translation>HDR dan RTX</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1854" />
+        <location filename="../qml/PlayerPage.qml" line="1877" />
         <source>HDR output</source>
         <translation>Output HDR</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1862" />
+        <location filename="../qml/PlayerPage.qml" line="1885" />
         <source>RTX Video Super Resolution</source>
         <translation>RTX Video Super Resolution</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1863" />
-        <location filename="../qml/PlayerPage.qml" line="1872" />
+        <location filename="../qml/PlayerPage.qml" line="1886" />
+        <location filename="../qml/PlayerPage.qml" line="1895" />
         <source>needs an RTX card</source>
         <translation>perlu kartu RTX</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1863" />
-        <location filename="../qml/PlayerPage.qml" line="1872" />
+        <location filename="../qml/PlayerPage.qml" line="1886" />
+        <location filename="../qml/PlayerPage.qml" line="1895" />
         <source>needs HDR</source>
         <translation>perlu HDR</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1871" />
+        <location filename="../qml/PlayerPage.qml" line="1894" />
         <source>RTX Video HDR</source>
         <translation>RTX Video HDR</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1872" />
+        <location filename="../qml/PlayerPage.qml" line="1895" />
         <source>SDR to HDR</source>
         <translation>SDR ke HDR</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1884" />
+        <location filename="../qml/PlayerPage.qml" line="1907" />
         <source>HDR output sends HDR videos to the screen in HDR. Turn on HDR in Windows display settings first. The RTX options need HDR output and an NVIDIA RTX graphics card.</source>
         <translation>Output HDR mengirim video HDR ke layar dalam HDR. Nyalakan HDR di pengaturan layar Windows dulu. Opsi RTX memerlukan output HDR dan kartu grafis NVIDIA RTX.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1888" />
+        <location filename="../qml/PlayerPage.qml" line="1911" />
         <source>Adjust picture…</source>
         <translation>Atur gambar…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1889" />
+        <location filename="../qml/PlayerPage.qml" line="1912" />
         <source>Changed</source>
         <translation>Diubah</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1893" />
+        <location filename="../qml/PlayerPage.qml" line="1916" />
         <source>Motion</source>
         <translation>Gerakan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1896" />
+        <location filename="../qml/PlayerPage.qml" line="1919" />
         <source>Smooth motion</source>
         <translation>Gerakan halus</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1908" />
+        <location filename="../qml/PlayerPage.qml" line="1931" />
         <source>Video %1p shown at %2p.</source>
         <translation>Video %1p ditampilkan di %2p.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1909" />
+        <location filename="../qml/PlayerPage.qml" line="1932" />
         <source>Smooth motion matches the video to your screen’s refresh rate and blends frames, so pans and scrolling look even. It does not invent new frames.</source>
         <translation>Gerakan halus menyamakan video dengan refresh rate layar dan memadukan frame, sehingga geseran dan gulir terlihat mulus. Tidak membuat frame baru.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1918" />
-        <location filename="../qml/PlayerPage.qml" line="1985" />
-        <location filename="../qml/PlayerPage.qml" line="1990" />
-        <location filename="../qml/PlayerPage.qml" line="2040" />
+        <location filename="../qml/PlayerPage.qml" line="1941" />
+        <location filename="../qml/PlayerPage.qml" line="2008" />
+        <location filename="../qml/PlayerPage.qml" line="2013" />
+        <location filename="../qml/PlayerPage.qml" line="2063" />
         <source>Off</source>
         <translation>Mati</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1938" />
+        <location filename="../qml/PlayerPage.qml" line="1961" />
         <source>Add subtitle file…</source>
         <translation>Tambah file subtitle…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1939" />
+        <location filename="../qml/PlayerPage.qml" line="1962" />
         <source>Subtitle style…</source>
         <translation>Gaya subtitle…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1940" />
+        <location filename="../qml/PlayerPage.qml" line="1963" />
         <source>Bigger text</source>
         <translation>Teks lebih besar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1941" />
+        <location filename="../qml/PlayerPage.qml" line="1964" />
         <source>Smaller text</source>
         <translation>Teks lebih kecil</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1942" />
+        <location filename="../qml/PlayerPage.qml" line="1965" />
         <source>Show earlier</source>
         <translation>Tampilkan lebih awal</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1943" />
+        <location filename="../qml/PlayerPage.qml" line="1966" />
         <source>Show later</source>
         <translation>Tampilkan lebih lambat</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1966" />
+        <location filename="../qml/PlayerPage.qml" line="1989" />
         <source>Audio track</source>
         <translation>Trek audio</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1982" />
+        <location filename="../qml/PlayerPage.qml" line="2005" />
         <source>Sound</source>
         <translation>Suara</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1989" />
+        <location filename="../qml/PlayerPage.qml" line="2012" />
         <source>Sound space…</source>
         <translation>Ruang suara…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2008" />
+        <location filename="../qml/PlayerPage.qml" line="2031" />
         <source>Audio sync</source>
         <translation>Sinkron audio</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2013" />
+        <location filename="../qml/PlayerPage.qml" line="2036" />
         <source>Audio earlier</source>
         <translation>Audio lebih awal</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2024" />
+        <location filename="../qml/PlayerPage.qml" line="2047" />
         <source>Audio later</source>
         <translation>Audio lebih lambat</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2125" />
+        <location filename="../qml/PlayerPage.qml" line="2148" />
         <source>Always on top</source>
         <translation>Selalu di atas</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2138" />
+        <location filename="../qml/PlayerPage.qml" line="2153" />
+        <source>File details</source>
+        <translation>Detail file</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="2161" />
         <source>Copy share link</source>
         <translation>Salin tautan berbagi</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2370" />
+        <location filename="../qml/PlayerPage.qml" line="2393" />
         <source>Snapshot saved to Pictures.</source>
         <translation>Cuplikan disimpan di folder Gambar.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1994" />
+        <location filename="../qml/PlayerPage.qml" line="2017" />
         <source>Reset volume to 100%</source>
         <translation>Atur ulang volume ke 100%</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="1984" />
+        <location filename="../qml/PlayerPage.qml" line="1517" />
+        <source>It plays from where it is on this PC. The app never copies or deletes it, and peers don’t get it.</source>
+        <translation>Diputar dari lokasinya di PC ini. Aplikasi tidak pernah menyalin atau menghapusnya, dan peer tidak mendapatkannya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlayerPage.qml" line="2007" />
         <source>Equalizer…</source>
         <translation>Equalizer…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2030" />
+        <location filename="../qml/PlayerPage.qml" line="2053" />
         <source>Reset</source>
         <translation>Atur ulang</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2038" />
+        <location filename="../qml/PlayerPage.qml" line="2061" />
         <source>Auto volume</source>
         <translation>Volume otomatis</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2045" />
+        <location filename="../qml/PlayerPage.qml" line="2068" />
         <source>Same level for every video</source>
         <translation>Sama keras untuk semua video</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2050" />
+        <location filename="../qml/PlayerPage.qml" line="2073" />
         <source>Night mode: clear speech</source>
         <translation>Mode malam: dialog jelas</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2050" />
+        <location filename="../qml/PlayerPage.qml" line="2073" />
         <source>Booms down</source>
         <translation>Ledakan dikecilkan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2057" />
+        <location filename="../qml/PlayerPage.qml" line="2080" />
         <source>Sound output</source>
         <translation>Keluaran suara</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2065" />
+        <location filename="../qml/PlayerPage.qml" line="2088" />
         <source>System default</source>
         <translation>Bawaan sistem</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2066" />
+        <location filename="../qml/PlayerPage.qml" line="2089" />
         <source>your pick is unplugged</source>
         <translation>pilihan Anda sedang dicabut</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2121" />
+        <location filename="../qml/PlayerPage.qml" line="2144" />
         <source>Take a snapshot</source>
         <translation>Ambil cuplikan</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2132" />
+        <location filename="../qml/PlayerPage.qml" line="2155" />
         <source>Copy magnet link</source>
         <translation>Salin tautan magnet</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2172" />
+        <location filename="../qml/PlayerPage.qml" line="2195" />
         <source>Searching this Wi-Fi…</source>
         <translation>Mencari di Wi-Fi ini…</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2181" />
+        <location filename="../qml/PlayerPage.qml" line="2204" />
         <source>Search again</source>
         <translation>Cari lagi</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2189" />
+        <location filename="../qml/PlayerPage.qml" line="2212" />
         <source>No TV found on this network.</source>
         <translation>Tidak ada TV di jaringan ini.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2218" />
-        <location filename="../qml/PlayerPage.qml" line="2344" />
+        <location filename="../qml/PlayerPage.qml" line="2241" />
+        <location filename="../qml/PlayerPage.qml" line="2367" />
         <source>Playing</source>
         <translation>Diputar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2232" />
+        <location filename="../qml/PlayerPage.qml" line="2255" />
         <source>Stop casting · Play here</source>
         <translation>Hentikan · Putar di sini</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2242" />
+        <location filename="../qml/PlayerPage.qml" line="2265" />
         <source>The TV must be on the same Wi-Fi as this computer. Skip anywhere on the TV and that part still loads first.</source>
         <translation>TV harus di Wi-Fi yang sama dengan komputer ini. Lompat ke mana pun di TV, bagian itu tetap dimuat lebih dulu.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2250" />
+        <location filename="../qml/PlayerPage.qml" line="2273" />
         <source>No TV found? Mirror your whole screen instead with &lt;b&gt;%1&lt;/b&gt;.</source>
         <translation>Tidak ada TV? Cerminkan seluruh layar dengan &lt;b&gt;%1&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2250" />
+        <location filename="../qml/PlayerPage.qml" line="2273" />
         <source>Screen Mirroring</source>
         <translation>Pencerminan Layar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2285" />
+        <location filename="../qml/PlayerPage.qml" line="2308" />
         <source>%1 of %2 watched</source>
         <translation>%1 dari %2 ditonton</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2285" />
+        <location filename="../qml/PlayerPage.qml" line="2308" />
         <source>%1 of %2 played</source>
         <translation>%1 dari %2 diputar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2345" />
+        <location filename="../qml/PlayerPage.qml" line="2368" />
         <source>Watched</source>
         <translation>Selesai ditonton</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2345" />
+        <location filename="../qml/PlayerPage.qml" line="2368" />
         <source>Played</source>
         <translation>Sudah diputar</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2359" />
+        <location filename="../qml/PlayerPage.qml" line="2382" />
         <source>Only the track you play and the next one download. Tick others in Details and files to get them too.</source>
         <translation>Hanya lagu yang diputar dan lagu berikutnya yang diunduh. Centang lagu lain di Detail dan file untuk mengunduhnya juga.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2360" />
+        <location filename="../qml/PlayerPage.qml" line="2383" />
         <source>Only the episode you watch and the next one download. Tick others in Details and files to get them too.</source>
         <translation>Hanya episode yang ditonton dan berikutnya yang diunduh. Centang yang lain di Detail dan file untuk mengunduhnya juga.</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2377" />
+        <location filename="../qml/PlayerPage.qml" line="2400" />
         <source>Add subtitle file</source>
         <translation>Tambah file subtitle</translation>
     </message>
     <message>
-        <location filename="../qml/PlayerPage.qml" line="2378" />
+        <location filename="../qml/PlayerPage.qml" line="2401" />
         <source>Subtitles (*.srt *.vtt *.ass *.ssa)</source>
         <translation>Subtitle (*.srt *.vtt *.ass *.ssa)</translation>
     </message>
@@ -4640,7 +4792,7 @@
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../qml/Sidebar.qml" line="394" />
+        <location filename="../qml/Sidebar.qml" line="393" />
         <source>My library</source>
         <translation>Pustaka saya</translation>
     </message>
@@ -4697,59 +4849,59 @@
         <translation>Nonton bareng</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="131" />
+        <location filename="../qml/Sidebar.qml" line="130" />
         <source>Restart to update</source>
         <translation>Mulai ulang untuk memperbarui</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="131" />
+        <location filename="../qml/Sidebar.qml" line="130" />
         <source>Update available</source>
         <translation>Pembaruan tersedia</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="138" />
+        <location filename="../qml/Sidebar.qml" line="137" />
         <source>Downloading %1%</source>
         <translation>Mengunduh %1%</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="139" />
-        <location filename="../qml/Sidebar.qml" line="215" />
+        <location filename="../qml/Sidebar.qml" line="138" />
+        <location filename="../qml/Sidebar.qml" line="214" />
         <source>Version %1</source>
         <translation>Versi %1</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="297" />
+        <location filename="../qml/Sidebar.qml" line="296" />
         <source>Now playing</source>
         <translation>Sedang diputar</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="323" />
+        <location filename="../qml/Sidebar.qml" line="322" />
         <source>Previous</source>
         <translation>Sebelumnya</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="331" />
+        <location filename="../qml/Sidebar.qml" line="330" />
         <location filename="../qml/Sidebar.qml" line="808" />
         <source>Play</source>
         <translation>Putar</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="331" />
+        <location filename="../qml/Sidebar.qml" line="330" />
         <source>Pause</source>
         <translation>Jeda</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="341" />
+        <location filename="../qml/Sidebar.qml" line="340" />
         <source>Next</source>
         <translation>Berikutnya</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="356" />
+        <location filename="../qml/Sidebar.qml" line="355" />
         <source>Back to the player</source>
         <translation>Kembali ke pemutar</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="364" />
+        <location filename="../qml/Sidebar.qml" line="363" />
         <source>Close</source>
         <translation>Tutup</translation>
     </message>
@@ -4832,7 +4984,7 @@
         <translation>Batas kecepatan</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="402" />
+        <location filename="../qml/Sidebar.qml" line="401" />
         <source>Add a video</source>
         <translation>Tambah video</translation>
     </message>
@@ -4946,38 +5098,38 @@
         <translation>Batas</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="169" />
+        <location filename="../qml/Sidebar.qml" line="168" />
         <source>Dark</source>
         <translation>Gelap</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="169" />
+        <location filename="../qml/Sidebar.qml" line="168" />
         <source>Light</source>
         <translation>Terang</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="169" />
+        <location filename="../qml/Sidebar.qml" line="168" />
         <source>Match system</source>
         <translation>Ikuti sistem</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="176" />
+        <location filename="../qml/Sidebar.qml" line="175" />
         <source>Always on top</source>
         <translation>Selalu di atas</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="186" />
+        <location filename="../qml/Sidebar.qml" line="185" />
         <source>Language</source>
         <translation>Bahasa</translation>
     </message>
     <message>
+        <location filename="../qml/Sidebar.qml" line="214" />
         <location filename="../qml/Sidebar.qml" line="215" />
-        <location filename="../qml/Sidebar.qml" line="216" />
         <source>Updates</source>
         <translation>Pembaruan</translation>
     </message>
     <message>
-        <location filename="../qml/Sidebar.qml" line="222" />
+        <location filename="../qml/Sidebar.qml" line="221" />
         <source>About</source>
         <translation>Tentang</translation>
     </message>
@@ -5644,72 +5796,72 @@
 <context>
     <name>TrayMenu</name>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="63" />
+        <location filename="../qml/TrayMenu.qml" line="60" />
         <source>Sharing paused</source>
         <translation>Berbagi dijeda</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/TrayMenu.qml" line="65" />
+        <location filename="../qml/TrayMenu.qml" line="62" />
         <source>%n peer(s)</source>
         <translation><numerusform>%n peer</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="70" />
+        <location filename="../qml/TrayMenu.qml" line="67" />
         <source>Open %1</source>
         <translation>Buka %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="74" />
+        <location filename="../qml/TrayMenu.qml" line="71" />
         <source>Continue: %1 · %2%</source>
         <translation>Lanjutkan: %1 · %2%</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="77" />
+        <location filename="../qml/TrayMenu.qml" line="74" />
         <source>Open a video…</source>
         <translation>Buka video…</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="78" />
+        <location filename="../qml/TrayMenu.qml" line="75" />
         <source>Open magnet link from clipboard</source>
         <translation>Buka tautan magnet dari papan klip</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="81" />
+        <location filename="../qml/TrayMenu.qml" line="78" />
         <source>Share videos with peers</source>
         <translation>Bagikan video ke peer</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="85" />
+        <location filename="../qml/TrayMenu.qml" line="82" />
         <source>Always on top</source>
         <translation>Selalu di atas</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="88" />
+        <location filename="../qml/TrayMenu.qml" line="85" />
         <source>Storage…</source>
         <translation>Penyimpanan…</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="89" />
+        <location filename="../qml/TrayMenu.qml" line="86" />
         <source>Open downloads folder</source>
         <translation>Buka folder unduhan</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="94" />
+        <location filename="../qml/TrayMenu.qml" line="91" />
         <source>Restart to update</source>
         <translation>Mulai ulang untuk memperbarui</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="94" />
+        <location filename="../qml/TrayMenu.qml" line="91" />
         <source>Update to %1</source>
         <translation>Perbarui ke %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="97" />
+        <location filename="../qml/TrayMenu.qml" line="94" />
         <source>About %1</source>
         <translation>Tentang %1</translation>
     </message>
     <message>
-        <location filename="../qml/TrayMenu.qml" line="98" />
+        <location filename="../qml/TrayMenu.qml" line="95" />
         <source>Quit %1</source>
         <translation>Keluar dari %1</translation>
     </message>

@@ -24,6 +24,7 @@ import urllib.parse
 import urllib.request
 import time
 
+from ..engine.local import open_stream
 from ..engine.streamer import Streamer
 from .. import playlists
 from ..names import pretty_title
@@ -39,6 +40,13 @@ log = logging.getLogger("p2pstream.deck")
 KEEP_MAX = 20.0            # a crossfade: the song that ends may be read this long after the next one was asked for
 READY_WAIT = 25.0          # play waits this long for the head and tail pieces, then says not_ready (the phone retries)
 RATE_WINDOW = 5.0          # the "now" rate to a phone is averaged over this long: players read in bursts
+
+
+def _setup(st: Streamer) -> None:
+    try:
+        st.setup()
+    except FileNotFoundError:       # one of the user's own files, moved or on a drive that is off
+        raise Refused("not_found") from None
 
 
 class _PhoneStream:
@@ -161,7 +169,7 @@ class LibraryHost(DeckHost):
         row = {"id": s["id"], "title": s.get("title") or s["name"], "name": s["name"],
                "state": "ready" if ready else ("waiting" if state in ("metadata", "checking", "moving") else
                                                 "paused" if state in ("paused", "full") else
-                                                "error" if state == "error" else "downloading"),
+                                                "error" if state in ("error", "away") else "downloading"),
                "progress": round(float(s["progress"]), 4), "size": int(s["size"]), "added": s["added"],
                "opened": s["last_opened"], "episodes": int(s["episodes"]), "episodeNo": int(s["episodeNo"]),
                "cover": bool(self.cover(s["id"])), "music": self.lib.is_music(s["id"]),
@@ -431,7 +439,7 @@ class LibraryHost(DeckHost):
                 self.lib.set_paused(lid, False)          # a Viewer may watch a paused video (rule 5)
                 repause = True
             # host: the localhost server is the transcoder's (serve() below); the phone gets serve_lan's
-            st = Streamer(h, lesson.save_path, host="127.0.0.1", file_index=episode if episode >= 0 else lesson.episode)
+            st = open_stream(h, lesson.save_path, host="127.0.0.1", file_index=episode if episode >= 0 else lesson.episode)
             return lesson, st, repause
 
         lesson, st, repause = self.gui(start)
@@ -441,7 +449,7 @@ class LibraryHost(DeckHost):
         until = time.monotonic() + READY_WAIT
         while not st.ready:
             if st.has_metadata():
-                st.setup()
+                _setup(st)
                 self.gui(lambda: self.lib.note_priorities(lid, st.priorities))
                 st.serve_lan(ip)
                 break
@@ -595,7 +603,7 @@ class LibraryHost(DeckHost):
             if lesson.paused and not self.lib.all_paused and lid not in self.lib.full_paused:
                 self.lib.set_paused(lid, False)
                 repause = True
-            st = Streamer(h, lesson.save_path, host="127.0.0.1", file_index=episode if episode >= 0 else lesson.episode)
+            st = open_stream(h, lesson.save_path, host="127.0.0.1", file_index=episode if episode >= 0 else lesson.episode)
             return lesson, st, repause
 
         lesson, st, repause = self.gui(start)
@@ -613,7 +621,7 @@ class LibraryHost(DeckHost):
             until = time.monotonic() + READY_WAIT
             while not st.ready:
                 if st.has_metadata():
-                    st.setup()
+                    _setup(st)
                     self.gui(lambda: self.lib.note_priorities(lid, st.priorities))
                     break
                 if time.monotonic() > until or st.stopped:
