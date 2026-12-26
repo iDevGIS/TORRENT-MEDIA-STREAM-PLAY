@@ -100,19 +100,30 @@ def test_the_door_lets_in_only_this_pc_with_the_token():
         post(port, rpc("ping"))
 
 
-def test_an_assistant_looks_plays_and_keeps_playlists(tmp_path):
+def test_an_assistant_looks_plays_and_keeps_playlists(tmp_path, monkeypatch):
     import shiboken6
-    from PySide6.QtCore import QSettings
+    from PySide6.QtCore import QSettings, QTimer
     from PySide6.QtGui import QGuiApplication
     from test_playlists import PlayLib
 
+    from p2pstream import aibridge
     from p2pstream.aibridge import AiBridge
     from p2pstream.backend import Backend
     from p2pstream.playlists import Playlists
     app = QGuiApplication.instance() or QGuiApplication([])
 
+    monkeypatch.setattr(aibridge, "START_WAIT", 0.0)     # no player page here: nothing ever starts by itself
+
     class Lib(PlayLib):
         calls = []
+        songs = [("ขี้แง (Boys Don’t Cry)", "PROXIE"), ("Proxies", "Nobody"), ("น้ำตา", "The Band")]
+
+        def episodes(self, lid):
+            rows = super().episodes(lid)
+            if lid == "album":
+                for r, (title, artist) in zip(rows, self.songs):
+                    r.update(title=title, artist=artist)
+            return rows
         all_paused = False
 
         def status(self, lid):
@@ -187,28 +198,51 @@ def test_an_assistant_looks_plays_and_keeps_playlists(tmp_path):
         text = json.dumps(got)
         assert "secret" not in text     # no paths, no links
         v = call("video", {"id": "album"})
-        assert [f["file"] for f in v["files"]] == [0, 1, 2] and v["files"][0]["title"] == "Song 1"
-        assert v["files"][0]["artist"] == "The Band"
+        assert [f["file"] for f in v["files"]] == [0, 1, 2] and v["files"][0]["title"] == lib.songs[0][0]
+        assert v["files"][0]["artist"] == "PROXIE"
         assert call("video", {"id": "nothing"}).startswith("not_found")
-        assert call("now_playing") == {"playing": False}
+        assert call("now_playing") == {"playing": False, "state": "closed"}
         assert call("pause").startswith("nothing_plays")                 # the player is closed
+
+        # a song by its name or its artist, in any language, ready to be played
+        got = call("search_tracks", {"query": "ขี้แง"})
+        assert got == {"tracks": [{"id": "album", "file": 0, "title": lib.songs[0][0], "artist": "PROXIE", "album": "Album",
+                                   "length": 200, "downloaded": 100}], "total": 1, "next": -1}
+        assert [t["file"] for t in call("search_tracks", {"query": "proxie"})["tracks"]] == [1, 0]   # a title comes first
+        assert [t["file"] for t in call("search_tracks", {"query": "PROXIE boys don't"})["tracks"]] == [0]
+        assert [t["file"] for t in call("search_tracks", {"query": "น้ำตา"})["tracks"]] == [2]
+        assert call("search_tracks", {"query": "น\u0e49\u0e4dาตา"})["total"] == 1     # the same word, its vowel in two parts
+        assert call("search_tracks", {"query": "S01E01"})["total"] == 0 and call("search_tracks", {"query": " "}) == "bad_args"
 
         # play: a video, an episode of another, then the player page is asked for the rest
         assert call("play", {"id": "film"})["title"] == "Film" and b.page == "player" and b.lessonId == "film"
         assert call("play", {"id": "show", "file": 3}) and lib.played[-1] == ("show", 3)
         assert call("play", {"id": "show", "file": 9}).startswith("not_found")
-        ai.report("Ep", "Show", "", False, 12.34, 100.0, 80, True, False)
+        assert call("now_playing")["state"] == "loading" and not call("now_playing")["playing"]    # asked for, silent yet
+        ai.report("Ep", "Show", "", False, 12.34, 100.0, 80, True, False, "playing", "")
         now = call("now_playing")
         assert now["playing"] and now["id"] == "show" and now["file"] == 3 and now["position"] == 12.3
-        assert now["volume"] == 80 and "playlist" not in now
+        assert now["volume"] == 80 and "playlist" not in now and now["state"] == "playing" and "why" not in now
+        for state in ("paused", "buffering", "loading", "error"):
+            ai.report("Ep", "Show", "", state == "paused", 12.34, 100.0, 80, True, False, state, "http://127.0.0.1/secret")
+            now = call("now_playing")
+            assert now["state"] == state and not now["playing"] and ("why" in now) == (state != "paused")
+            assert "secret" not in json.dumps(now)
+        # it waits for parts of the file while everything is paused: it says so
+        monkeypatch.setattr(lib, "totals", lambda: dict(Lib.totals(lib), paused=True))
+        ai.report("Ep", "Show", "", False, 12.34, 100.0, 80, True, False, "buffering", "")
+        assert call("now_playing")["state"] == "blocked" and "paused" in call("now_playing")["why"]
+        monkeypatch.undo()
+        monkeypatch.setattr(aibridge, "START_WAIT", 0.0)
         call("play", {"id": "show", "file": 1})                          # another episode of what plays: the page's own way
-        assert asked == [("episode", 1)]
+        assert ("episode", 1) in asked
+        asked[:] = [("episode", 1)]                                      # (the fake library has one stream address for all)
         for name, args in (("pause", {}), ("resume", {}), ("seek", {"position": 42.5}), ("next", {}), ("previous", {}),
                            ("set_volume", {"volume": 30}), ("set_volume", {"volume": 500})):
             assert call(name, args) == {}
         assert asked[1:] == ["pauseAsked", "playAsked", ("seek", 42.5), ("step", 1), ("step", -1), ("volume", 30),
                              ("volume", 100)]                            # never louder than 100
-        ai.report("Ep", "Show", "", False, 1.0, 100.0, 80, False, True)
+        ai.report("Ep", "Show", "", False, 1.0, 100.0, 80, False, True, "playing", "")
         assert call("next").startswith("no_more")
         assert call("seek", {"position": -1}) == "bad_args" and call("seek", {"position": "x"}) == "bad_args"
 
@@ -224,17 +258,23 @@ def test_an_assistant_looks_plays_and_keeps_playlists(tmp_path):
         items = call("playlist", {"id": pid})["items"]
         assert [(i["id"], i.get("file", -1)) for i in items] == [("album", 0), ("album", 1), ("album", 2), ("film", -1),
                                                                  ("show", 3)]
-        assert items[0] == {"at": 0, "id": "album", "file": 0, "title": "Song 1", "by": "The Band",
+        assert items[0] == {"at": 0, "id": "album", "file": 0, "title": lib.songs[0][0], "by": "PROXIE",
                             "length": items[0]["length"]}
         assert call("playlist_move", {"id": pid, "from": 4, "to": 0}) == {} and call("playlist_remove", {"id": pid, "at": 1}) == {}
         assert [(i["id"], i.get("file", -1)) for i in call("playlist", {"id": pid})["items"]] == [
             ("show", 3), ("album", 1), ("album", 2), ("film", -1)]
         assert call("playlist_rename", {"id": pid, "name": "Night"}) == {} and b.playlists()[0]["name"] == "Night"
         got = call("play_playlist", {"id": pid, "at": 1, "repeat": "all", "shuffle": False})
-        assert got == {"name": "Night", "count": 4, "at": 1} and lib.played[-1] == ("album", 1) and b.queueRepeat == "all"
+        assert (got["name"], got["count"], got["at"], got["state"]) == ("Night", 4, 1, "loading") and lib.played[-1] == ("album", 1) and b.queueRepeat == "all"
         assert call("now_playing")["playlist"] == {"id": pid, "name": "Night", "at": 1, "count": 4, "shuffle": False,
                                                    "repeat": "all"}
         assert call("play_playlist", {"id": "no-list"}).startswith("not_found")
+        # play answers when the sound runs, not before
+        monkeypatch.setattr(aibridge, "START_WAIT", 10.0)
+        QTimer.singleShot(1200, lambda: ai.report("Ep", "", "", False, 0.4, 100.0, 80, True, True, "playing", ""))
+        t0 = time.time()
+        assert call("play", {"id": "show", "file": 3})["state"] == "playing" and 1.0 < time.time() - t0 < 5
+        monkeypatch.setattr(aibridge, "START_WAIT", 0.0)
         assert call("stop") == {} and asked[-1] == "stopAsked"
 
         # the levels: look only looks; manage is its own step up

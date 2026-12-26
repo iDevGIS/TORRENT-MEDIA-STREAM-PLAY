@@ -5,6 +5,7 @@ Checks that "sharp" and "smooth motion" actually reach mpv, and that standard re
 from __future__ import annotations
 
 import os
+import random
 import shutil
 import subprocess
 import time
@@ -112,13 +113,22 @@ def test_a_file_plays_in_a_window_that_is_not_drawn(tmp_path):
         for clip in clips:                                      # and the next one, the window still minimised
             item.setProperty("source", str(clip))
             assert until(lambda: p.filename == clip.name and (p.time_pos or 0) > 3)
-            assert item._render_ctx is None and not p.vid
+            assert item._render_ctx is None and not p.vid and item.property("playState") == "playing"
         at = p.time_pos                                         # (mpv's own: the item's lags at a new file)
         view.showNormal()
         assert until(lambda: p.vid == 1 and p.video_params), "the picture joins"
         assert p.time_pos > at - 1, "it went on, it did not start again"
+        item.setProperty("source", str(tmp_path / "gone.mp4"))
+        assert item.property("playState") == "loading" and until(lambda: item.property("playState") == "error")
+        (tmp_path / "noise.mp3").write_bytes(random.Random(1).randbytes(300_000))
+        item.setProperty("source", str(tmp_path / "noise.mp3"))                 # it opens, and there is nothing in it
+        assert until(lambda: item.property("playState") == "error")
         item.setProperty("source", str(clips[0]))               # from here on as ever
+        assert item.property("playState") == "loading"
         assert until(lambda: p.filename == "a.mp4" and p.vid == 1 and p.video_params)
+        assert until(lambda: item.property("playState") == "playing")
+        item.setProperty("paused", True)
+        assert until(lambda: item.property("playState") == "paused")
     finally:
         item.shutdown()
         view.close()

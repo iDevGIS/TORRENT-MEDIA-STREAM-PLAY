@@ -189,7 +189,9 @@ Item {
         nowCover = cover
         nowTitle = title
         nowArtist = artist || albumName
-        if (aiCtl) aiCtl.report(title, artist, albumName, isPaused, pos, dur, Math.round(video.volume), canNext, canPrev)
+        if (aiCtl) aiCtl.report(title, artist, albumName, isPaused, pos, dur, Math.round(video.volume), canNext, canPrev,
+                                     casting ? (caster.state === "connecting" ? "loading" : caster.state) : video.playState,
+                                     casting ? "" : video.playError)
         if (!media) return
         const key = [title, artist, albumName, cover, album, canNext, canPrev].join("
 ")
@@ -219,7 +221,10 @@ Item {
     readonly property var aiCtl: typeof ai !== "undefined" ? ai : null
     Connections {
         target: player.aiCtl
-        function onPlayAsked() { if (player.isPaused) player.togglePlay() }
+        function onPlayAsked() {        // set, not toggled: isPaused can be a moment old
+            if (player.casting) { if (player.isPaused) player.togglePlay() }
+            else if (player.isPaused) video.paused = false
+        }
         function onPauseAsked() { if (!player.isPaused) player.togglePlay() }
         function onSeekAsked(s) { player.seekTo(s) }
         function onStepAsked(by) {

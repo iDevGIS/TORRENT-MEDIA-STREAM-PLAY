@@ -12,7 +12,7 @@ The project overview is in `README.md`, and the history of changes is in `CHANGE
 > private tracker passkeys. To test, use torrents you make yourself (the tests do this), or legal ones such as the
 > Ubuntu ISO or the Blender open movies (Big Buck Bunny, Sintel).
 
-## The app (`app/`, v1.37.1)
+## The app (`app/`, v1.38.0)
 Python 3.12, PySide6 6.12 (QML), libtorrent 2.1.3 and libmpv (python-mpv 1.0.8). The file
 `app/vendor/mpv/libmpv-2.dll` is a GPL build of libmpv and is stored in Git LFS. Read `app/README.md` first:
 it covers the layout, the commands and the gotchas.
@@ -25,7 +25,7 @@ python tools/make_icon.py        # after changing p2pstream/qml/logo.svg
 python tools/make_mobile_icons.py # same: TMSP Deck's icons (iOS full squares, Android adaptive) from logo.svg
 python -m PyInstaller p2pstream.spec --noconfirm   # Windows build -> dist/TORRENT-MEDIA-STREAM-PLAY/
 python tools/package.py           # release files: -setup.exe (Inno Setup, installer.iss) + portable .zip
-python tools/version.py --set 1.37.1   # a new version: writes it for Windows, Android and iOS (see below)
+python tools/version.py --set 1.38.0   # a new version: writes it for Windows, Android and iOS (see below)
 ```
 - **One version everywhere:** `__version__` in `p2pstream/__init__.py` is the only source. The build number comes
   from it (`build_number`: 1.19.0 → 11900, major·10000 + minor·100 + patch, so minor and patch stay under 100 and the
@@ -94,7 +94,8 @@ python tools/version.py --set 1.37.1   # a new version: writes it for Windows, A
 - `create_torrent` makes **hybrid v1+v2** torrents by default in libtorrent 2.x, so pad files appear in the file list.
 - **A window that is not drawn (minimised, in the tray) never gives mpv its render context**, so a song asked for by
   an assistant waited until the window was opened. After `mpvitem.BLIND_MS` (1.5 s) the file opens with `vid=no` and
-  `_on_ctx_ready` sets `vid=auto` once the window draws. `now_playing`'s `ready` is true only once the length is known.
+  `_on_ctx_ready` sets `vid=auto` once the window draws. `MpvVideo.playState` says what
+  really happens (loading until the position moves, paused, buffering, error); `ai.report` carries it.
 - libmpv needs a render context before `loadfile`. Keep Python references to the objects that PySide returns from
   virtual methods, or they get garbage-collected. Free the render context before `terminate()`.
 - **There is no upload limit of 0**: `upload_rate_limit = 0` means no limit, and LAN peers skip rate limits and
@@ -930,8 +931,8 @@ turned on (setting `aiOn`); `aiAccess` = look | play (the first pick) | manage. 
   the level answers an `isError` result that says which level it needs and that only the owner can change it (so
   the assistant can tell its user). Tool errors are results (`isError`), not JSON-RPC errors; a tool that raises
   answers "failed" and the server lives on.
-- **The tools** (`AiBridge._tools`, 24): look = `library` (query, kind, pages of 50), `video`, `now_playing`,
-  `playlists`, `playlist`; play = `play` (id, `file` = an episode's or track's file index), `pause`, `resume`,
+- **The tools** (`AiBridge._tools`, 25): look = `library` (query, kind, pages of 50), `video`, `now_playing`,
+  `search_tracks` (songs by title / artist / album, one album per GUI call), `playlists`, `playlist`; play = `play` (id, `file` = an episode's or track's file index), `pause`, `resume`,
   `seek`, `next`, `previous`, `set_volume` (**at most 100**; the player goes to 200), `stop`, `play_playlist`,
   `playlist_create / rename / add / remove / move / delete` (owner "pc": the lists the Playlists page shows);
   manage = `downloads`, `pause_downloads`, `set_speed_limits`, `add_video` (a magnet link only).
@@ -942,6 +943,9 @@ turned on (setting `aiOn`); `aiAccess` = look | play (the first pick) | manage. 
   and a `Connections` on `ai` does `pauseAsked` / `seekAsked` / `stepAsked` / `volumeAsked` / `episodeAsked` /
   `stopAsked`, as it does for the media keys. Server threads reach the library through `deckbridge._Gui`
   (`ai.stop()` closes it when quitting, before `deck.stop()`).
+- **`play` / `play_playlist` answer when the sound runs** (`_started`, up to `START_WAIT` 12 s, waiting on the server's
+  thread), else with the `state` it got to and `why` (`_state_now`: also "blocked" = downloading is paused or the storage
+  is full while the file still needs parts). mpv's own error words are not passed on (they can hold an address).
 - **The token** (32 random bytes, `<data>/ai.json`, DPAPI'd with `deck.phones.protect`) never reaches QML: the
   dialog's Copy buttons call `ai.copy("command" | "config")`, which puts `claude mcp add --transport http p2pstream
   <address> --header "Authorization: Bearer …"` (or the `mcpServers` JSON) on the clipboard. `newToken` = everyone

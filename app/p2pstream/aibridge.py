@@ -26,6 +26,7 @@ import logging
 import os
 import secrets
 import time
+import unicodedata
 
 from PySide6.QtCore import Property, QObject, Signal, Slot
 from PySide6.QtGui import QGuiApplication
@@ -40,9 +41,11 @@ log = logging.getLogger("p2pstream.ai")
 NAME = "p2pstream"
 PAGE = 50                  # rows an answer holds at most
 VOLUME_MAX = 100           # the player goes to 200: an assistant does not
+START_WAIT = 12.0          # seconds `play` waits for the sound to run before it says "still loading"
 KEPT = 40                  # calls the dialog remembers
 ABOUT = ("P2P Stream Play on this PC: a library of the owner's videos and music, a player and playlists. Find a "
-         "video's id with `library`, a series' episodes or an album's tracks (their `file` numbers) with `video`. "
+         "video's id with `library`, a series' episodes or an album's tracks (their `file` numbers) with `video`, "
+         "a song by its name or artist with `search_tracks`. "
          "A video plays while it still downloads. What you may do is set by the owner in the app (AI control): a "
          "tool that answers not_allowed needs them to raise the level; you cannot.")
 
@@ -55,6 +58,11 @@ def _int(v, low: int, high: int) -> int:
     if isinstance(v, bool) or not isinstance(v, (int, float)) or v != v:
         raise ValueError
     return max(low, min(high, int(v)))
+
+
+def _plain(s) -> str:
+    """For comparing titles: one form of the same letters (Thai vowels, full width), no case, one apostrophe."""
+    return unicodedata.normalize("NFKC", str(s)).casefold().replace("\u2019", "'").replace("\u2018", "'")
 
 
 class AiBridge(QObject):
@@ -191,11 +199,12 @@ class AiBridge(QObject):
         log.info("ai: a new token")
         self.changed.emit()
 
-    @Slot(str, str, str, bool, float, float, int, bool, bool)
-    def report(self, title, artist, album, paused, position, duration, volume, can_next, can_prev) -> None:
+    @Slot(str, str, str, bool, float, float, int, bool, bool, str, str)
+    def report(self, title, artist, album, paused, position, duration, volume, can_next, can_prev, state, error) -> None:
         self._now = {"title": title, "artist": artist, "album": album, "paused": bool(paused),
                      "position": round(float(position), 1), "duration": round(float(duration), 1),
-                     "volume": int(volume), "next": bool(can_next), "prev": bool(can_prev)}
+                     "volume": int(volume), "next": bool(can_next), "prev": bool(can_prev),
+                     "state": state, "error": error}
 
     @Slot()
     def gone(self) -> None:
@@ -229,14 +238,23 @@ class AiBridge(QObject):
                  "`playlist_add` take), title, artist, length in seconds, whether it is watched and how much of it is "
                  "downloaded.", self.t_video, args={**vid, **page}, need=("id",), reads=True),
             Tool("now_playing", LOOK, "What the player plays now: title, position and duration in seconds, paused, "
-                 "volume, and the playlist it is in. `playing` false = the player is closed; "
-                 "`ready` false = it is still opening.", self.t_now, reads=True),
+                 "volume, and the playlist it is in. `state`: playing (the sound runs) / paused / loading (opening it, "
+                 "or its first parts are still coming) / buffering (it waits for more of the file) / blocked (it "
+                 "can't go on until the owner does something) / error / closed; `why` says more. `playing` is true "
+                 "only while it really plays.", self.t_now, reads=True),
+            Tool("search_tracks", LOOK, "Finds songs in the whole library by title, artist or album (every word must "
+                 "match, any language): id and `file` as `play` and `playlist_add` take them, title, artist, album, "
+                 "length. The closest titles come first.", self.t_search, reads=True,
+                 args={"query": {**_STR, "description": "words of a song's title, its artist or album"},
+                       "offset": page["offset"]}, need=("query",)),
             Tool("playlists", LOOK, "This PC's playlists: id, name, how many items.", self.t_lists, reads=True),
             Tool("playlist", LOOK, "A playlist's items in order: `at` (its place), the video's id, `file`, title, "
                  "artist or show, length.", self.t_list, args={**lst, **page}, need=("id",), reads=True),
 
             Tool("play", PLAY, "Plays a video in the PC's player, from where it was left. `file` = one episode or "
-                 "track (from `video`); without it a series goes on with the episode it was at.", self.t_play,
+                 "track (from `video`); without it a series goes on with the episode it was at. "
+                 "Answers once it really plays (`state` playing) or, after some seconds, says how far it got and "
+                 "`why`, as `now_playing` does.", self.t_play,
                  args={**vid, "file": {**_INT, "description": "an episode's or a track's `file` number"}},
                  need=("id",)),
             Tool("pause", PLAY, "Pauses the player.", lambda v: self._ask(self.pauseAsked)),
@@ -250,7 +268,8 @@ class AiBridge(QObject):
                  args={"volume": {"type": "integer", "minimum": 0, "maximum": VOLUME_MAX}}, need=("volume",)),
             Tool("stop", PLAY, "Closes the player (where it was is kept).", lambda v: self._ask(self.stopAsked)),
             Tool("play_playlist", PLAY, "Plays a playlist. `at` = start from that item; `shuffle` and `repeat` "
-                 "(off / all / one) set how every playlist plays from now on.", self.t_play_list,
+                 "(off / all / one) set how every playlist plays from now on. Answers when it plays, as "
+                 "`play` does.", self.t_play_list,
                  args={**lst, "at": _INT, "shuffle": _BOOL, "repeat": {"type": "string", "enum": ["off", "all", "one"]}},
                  need=("id",)),
             Tool("playlist_create", PLAY, "Makes a new, empty playlist; answers its id.", self.t_list_new,
@@ -342,22 +361,85 @@ class AiBridge(QObject):
         def get():
             b = self.backend
             if b.page != "player" or not b.lessonId:
-                return {"playing": False}
+                return {"playing": False, "state": "closed"}
             cur = b.current or {}
-            out = {"playing": True, "id": b.lessonId, "title": cur.get("title") or cur.get("name") or "",
-                   "kind": self._kind(cur), "ready": b.phase == "ready"}
+            state, why = self._state_now(cur)
+            out = {"playing": state == "playing", "state": state, "id": b.lessonId,
+                   "title": cur.get("title") or cur.get("name") or "", "kind": self._kind(cur)}
+            if why:
+                out["why"] = why
             if (cur.get("episodes") or 0) > 1:
                 out["file"] = self.lib.current_video(b.lessonId)
             if self._now:
-                out.update({k: x for k, x in self._now.items() if x != ""})
-            # the stream being up is not the sound: the file is open once the player knows its length
-            out["ready"] = out["ready"] and self._now.get("duration", 0) > 0
+                out.update({k: x for k, x in self._now.items() if x != "" and k not in ("state", "error")})
             q = b.queue
             if q:
                 out["playlist"] = {"id": q["id"], "name": q["name"], "at": q["at"], "count": q["count"],
                                    "shuffle": bool(b.queueShuffle), "repeat": b.queueRepeat}
             return out
         return self._gui(get)
+
+    def _state_now(self, cur: dict) -> tuple[str, str]:
+        """What the player really does, and why it does not play. On the GUI thread, the player open."""
+        phase, state = self.backend.phase, self._now.get("state") or "loading"
+        if phase == "error":
+            return "error", "the video could not be opened"
+        if phase == "ready" and state == "error":
+            return "error", "the player can't open this file"          # mpv's own words can hold an address
+        waits = phase != "ready" or state == "buffering"                # for parts of the file, not for the player
+        if waits and float(cur.get("progress") or 0) < 1:
+            if cur.get("state") == "full":
+                return "blocked", "the storage limit is reached: this video can't download"
+            if self.lib.totals()["paused"] or cur.get("state") == "paused":
+                return "blocked", "downloading is paused on this PC"
+        if phase == "metadata":
+            return "loading", "waiting for the video's details"
+        if phase != "ready":
+            return "loading", "waiting for the first parts of the file"
+        if state == "buffering":
+            return state, "waiting for more of the file"
+        return state, "opening the file" if state == "loading" else ""
+
+    def _started(self, out: dict) -> dict:
+        """After a play command, on the server's thread: waits until it plays, or can't, and says which."""
+        t0 = time.monotonic()
+        stuck = 0.0                          # since when it is blocked: a paused video is resumed for its viewing
+        while True:
+            now, t = self.t_now({}), time.monotonic()
+            stuck = (stuck or t) if now["state"] == "blocked" else 0.0
+            if now["state"] in ("playing", "error", "closed") or (stuck and t - stuck >= 2) or t - t0 >= START_WAIT:
+                break
+            time.sleep(0.2)
+        out.update({k: now[k] for k in ("state", "why", "title", "artist", "file") if k in now})
+        return out
+
+    def t_search(self, v: dict) -> dict:
+        query, start = " ".join(_plain(v["query"]).split()), _int(v.get("offset", 0), 0, 1 << 30)
+        if not query:
+            raise ValueError
+        words, found = query.split(), []
+        albums = self._gui(lambda: [(s["id"], s.get("title") or s["name"]) for s in self.lib.snapshot() if s.get("music")])
+        for lid, album in albums:            # one album at a time: the window goes on in between
+            try:
+                rows = self._gui(lambda lid=lid: self.lib.episodes(lid) if lid in self.lib.lessons else [])
+            except Exception:                # noqa: BLE001 (a magnet whose details have not come yet)
+                continue
+            for e in rows:
+                title, artist = e.get("title") or e["name"], e.get("artist") or ""
+                name = _plain(title)
+                text = _plain(f"{title} {artist} {album} {e.get('album') or ''} {e['name']}")
+                if not all(w in text for w in words):
+                    continue
+                rank = (0 if name == query else 1 if name.startswith(query) else 2 if query in name
+                        else 3 if query in _plain(artist) else 4)
+                row = {"id": lid, "file": e["index"], "title": title, "artist": artist, "album": album,
+                       "length": round(float(e.get("length") or 0)), "downloaded": round(float(e["progress"]) * 100)}
+                if len(rows) < 2:
+                    del row["file"]          # a song of its own: the id is enough
+                found.append((rank, row))
+        found.sort(key=lambda f: f[0])
+        return {"tracks": [r for _, r in found[start:start + PAGE]], "total": len(found),
+                "next": start + PAGE if start + PAGE < len(found) else -1}
 
     def _lists(self):
         lists = self.backend._lists
@@ -419,6 +501,7 @@ class AiBridge(QObject):
             if by > 0 and self._now and not self._now["next"]:
                 raise Refused("no_more", "nothing comes after this")
             self.stepAsked.emit(by)
+            self._now = {}                   # it was about the one before; the player tells again within a second
         self._gui(go)
         return {}
 
@@ -436,6 +519,7 @@ class AiBridge(QObject):
 
         def go():
             b, lid = self.backend, self._known(v["id"])
+            was = b.streamUrl
             videos = list(self.lib._videos(lid))
             if file >= 0 and len(videos) >= 2:
                 if file not in videos:
@@ -450,9 +534,12 @@ class AiBridge(QObject):
                     b.play(lid)
             else:
                 b.play(lid)
+            if was and b.streamUrl == was:
+                self.playAsked.emit()        # it was open already, maybe paused: it plays on
+            self._now = {}
             s = self.lib.status(lid)
             return {"title": s.get("title") or s["name"], "downloaded": round(float(s.get("progress") or 0) * 100)}
-        return self._gui(go)
+        return self._started(self._gui(go))
 
     def t_play_list(self, v: dict) -> dict:
         at = _int(v["at"], 0, playlists.MAX_ITEMS) if "at" in v else -1
@@ -461,6 +548,7 @@ class AiBridge(QObject):
 
         def go():
             b = self.backend
+            was = b.streamUrl
             if "shuffle" in v:
                 b.queueShuffle = bool(v["shuffle"])
             if "repeat" in v:
@@ -471,9 +559,12 @@ class AiBridge(QObject):
                 raise Refused("not_found", "no playlist has this id: see `playlists`") from None
             if not b.playPlaylist(str(v["id"]), at):
                 raise Refused("empty", "nothing in this playlist can play")
+            if was and b.streamUrl == was:
+                self.playAsked.emit()
+            self._now = {}
             q = b.queue
             return {"name": q.get("name", ""), "count": q.get("count", 0), "at": q.get("at", 0)}
-        return self._gui(go)
+        return self._started(self._gui(go))
 
     def t_list_new(self, v: dict) -> dict:
         return {"id": self._pl(lambda L: L.create(playlists.PC, str(v["name"])))}

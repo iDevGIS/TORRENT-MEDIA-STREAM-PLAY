@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.38.0] - 2026-12-27
+
+### Added
+- **AI control: `search_tracks`** finds songs in the whole library by title, artist or album, in any language, ready
+  to be played or put in a playlist.
+
+### Changed
+- **AI control: `play` and `play_playlist` answer once the sound really runs**, or say how far it got and why.
+  `now_playing` has a `state` (playing, paused, loading, buffering, blocked, error, closed) with the reason, in place
+  of `ready`; `playing` is true only while it really plays.
+
+### Fixed
+- **AI control:** `play` on what is open and paused now plays on.
+
 ## [1.37.1] - 2026-12-26
 
 ### Fixed

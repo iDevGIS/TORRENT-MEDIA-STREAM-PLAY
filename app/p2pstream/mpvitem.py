@@ -272,6 +272,9 @@ class MpvVideo(QQuickFramebufferObject):
         self._placed = (QRect(), QRect())
         # Qt draws nothing in a minimised window or one closed to the tray, so there is no render context there: a
         # file asked for then (AI control, the tray, a playlist) starts without its picture after this long
+        self._opened = self._moved = False      # the source's file is open / its position has moved (playState)
+        self._first_pos: float | None = None
+        self._error = ""                        # why mpv could not open it
         self._no_picture = False                # the file was opened with vid=no; the picture joins in _on_ctx_ready
         self._blind_timer = QTimer(self)
         self._blind_timer.setSingleShot(True)
@@ -397,6 +400,10 @@ class MpvVideo(QQuickFramebufferObject):
             self._paused = bool(value); self.pausedChanged.emit()
         elif name == "time-pos":
             self._position = float(value or 0.0); self.positionChanged.emit()
+            if self._opened and not self._moved and value is not None:
+                if self._first_pos is None:
+                    self._first_pos = float(value)
+                self._moved = float(value) > self._first_pos
         elif name == "duration":
             self._duration = float(value or 0.0); self.durationChanged.emit()
         elif name == "volume":
@@ -442,6 +449,7 @@ class MpvVideo(QQuickFramebufferObject):
             if value:
                 self.endReached.emit()
         elif name == "__loaded":
+            self._opened, self._moved, self._first_pos, self._error = True, False, None, ""
             if self._fit == "crop":          # a new file: its bars are found again
                 self._crop.reset()
                 self._move_view(video.FULL, animate=False)
@@ -456,6 +464,7 @@ class MpvVideo(QQuickFramebufferObject):
             if self._af == value:       # mpv kept the chain it had: try again on the next change
                 self._af = None
         elif name == "__error":
+            self._error = str(value) or "failed"
             self.errorOccurred.emit(value)
 
     # -- sound: the track's audio system and live channel levels ------------------
@@ -1188,6 +1197,7 @@ class MpvVideo(QQuickFramebufferObject):
         if url == self._source:
             return
         self._source = url
+        self._opened, self._moved, self._first_pos, self._error = False, False, None, ""
         if self._player is not None:
             if not url:
                 self._blind_timer.stop()
@@ -1204,6 +1214,25 @@ class MpvVideo(QQuickFramebufferObject):
         self.sourceChanged.emit()
 
     source = Property(str, _get_source, _set_source, notify=sourceChanged)
+
+    def _get_play_state(self):
+        """What really happens to the source: loading until its position moves (a file that is open but silent, its
+        sound output still starting, is not playing yet)."""
+        if self._error:
+            return "error"
+        if not self._source or not self._opened:
+            return "loading"
+        if not self._moved and self._duration <= 0 and self._obs.get("eof-reached"):
+            return "error"              # it opened, held nothing to play, and keep-open paused it at its "end"
+        if self._paused:
+            return "paused"
+        if self._buffering:
+            return "buffering"
+        return "playing" if self._moved else "loading"
+
+    # loading | playing | paused | buffering | error; no signal: PlayerPage.mediaTick reads it every second
+    playState = Property(str, _get_play_state)
+    playError = Property(str, lambda self: self._error)
 
     def _get_paused(self):
         return self._paused
